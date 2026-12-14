@@ -259,9 +259,9 @@ class Offline(unittest.TestCase):
     def test_export(self):
         export, inner = CODEC['export'], CODEC['inner']
         failed = {'status': 'failed', 'reason': 'peer', 'predicate': 'none'}
-        packet = dict(failed, role='ladder', relay=None, teardown=TEARDOWN)
+        packet = dict(failed, role='ladder', relay=None, relay_down=None, teardown=TEARDOWN)
         self.assertEqual(json.loads(export(json.dumps(packet).encode())), packet)
-        full = dict(ladder_record(), role='ladder', relay=RELAY, teardown=TEARDOWN)
+        full = dict(ladder_record(), role='ladder', relay=RELAY, relay_down=None, teardown=TEARDOWN)
         self.assertEqual(json.loads(export(json.dumps(full).encode())), full)
         self.assertEqual(inner(json.dumps(ladder_record()).encode()), ladder_record())
         with self.assertRaises(ValueError):
@@ -341,7 +341,7 @@ class Offline(unittest.TestCase):
                 evidence['messages'], evidence['boot']['window'] = messages, window
                 for reason in ('permission-before-window', 'display-before-window'):
                     failed = dict(evidence, status='failed', reason=reason, predicate='none')
-                    for parse, packet in [(CODEC['inner'], failed), (CODEC['export'], dict(failed, role='ladder', relay=None,
+                    for parse, packet in [(CODEC['inner'], failed), (CODEC['export'], dict(failed, role='ladder', relay=None, relay_down=None,
                                                                                             teardown=TEARDOWN))]:
                         with self.subTest(messages=messages, window=window, reason=reason, parse=parse.__name__):
                             data = CODEC['encode'](packet)
@@ -424,7 +424,7 @@ class Offline(unittest.TestCase):
             record = json.loads(drive(plan, {}, 'ladder', 'g', Mock(), None, clock=lambda: now[0]))
         self.assertGreater(now[0], 61)
         self.assertEqual(record, dict(evidence, status='failed', reason='containment', predicate='lease-children',
-                                      role='ladder', relay=None, teardown=TEARDOWN))
+                                      role='ladder', relay=None, relay_down=None, teardown=TEARDOWN))
         success = ladder_record()
         record = json.loads(DRIVER['outer'](CODEC['encode'](success), 'containment', 'canary', RELAY, TEARDOWN, 'lease-pumps'))
         self.assertEqual((record['reason'], record['predicate']), ('containment', 'lease-pumps'))
@@ -1164,7 +1164,7 @@ class Offline(unittest.TestCase):
             inner = {'status': 'probe', 'negatives': checks}
             record = DRIVER['outer'](json.dumps(inner).encode(), 'state', 'probe', relay, TEARDOWN)
             expected = inner if success else {'status': 'failed', 'reason': 'containment', 'predicate': 'probe'}
-            self.assertEqual(json.loads(record), dict(expected, role='probe', relay=relay, teardown=TEARDOWN))
+            self.assertEqual(json.loads(record), dict(expected, role='probe', relay=relay, relay_down=None, teardown=TEARDOWN))
 
     def test_typing_step_sample(self):
         step = runpy.run_path(str(SCRIPTS / 'cadr-display.py'))['step']
@@ -2769,12 +2769,33 @@ ctypes.CDLL(None).pthread_exit(None)
             with self.assertRaises(ValueError):
                 DRIVER['keep_scan']([keep], CONFIG)
 
+    def test_relay_down(self):
+        drive = DRIVER['drive']
+        plan = {'programs': {'helper': ['unused'], 'ip': ['unused']}, 'generations': {'g': {'deadline': 60}}}
+        classes = ('relay-setup', 'host-socket', 'host-drain', 'inner-socket', 'inner-drain', 'pump-start')
+        for reason in (*classes, 'unlisted'):
+            with self.subTest(reason=reason):
+                lease = Mock(records=f'down reason={reason} value=12345\n'.encode(), output=b'')
+                lease.process.poll.return_value = None
+                lease.open.return_value = False
+                lease.process.wait.side_effect = [subprocess.TimeoutExpired('helper', 1), -9]
+                lease.kill.side_effect = lambda: setattr(lease.process.poll, 'return_value', -9)
+                with patch.dict(drive.__globals__, Lease=lambda *_: lease, teardown=lambda *_: TEARDOWN):
+                    data = drive(plan, {}, 'probe', 'g', Mock(), None)
+                self.assertEqual(lease.process.wait.call_args_list[0].kwargs, {'timeout': 1})
+                expected = reason if reason in classes else 'other'
+                self.assertEqual(json.loads(data), dict(status='failed', reason='state', exception='none', predicate='none',
+                                                       role='probe', relay=None, relay_down=expected, teardown=TEARDOWN))
+        for value in ('unlisted', 'host-socket value=12345', 12345, False):
+            with self.assertRaises(ValueError):
+                CODEC['export'](CODEC['encode'](dict(json.loads(data), relay_down=value)))
+
     def test_driver(self):
         parse = DRIVER['parse_status']
         ready = 'ready class=live\n' + ''.join(f'count flow={k} forwarded=1 drained=0 empty=0 error=0\n' for k in RELAY)
-        self.assertEqual(parse(ready), (True, RELAY, False))
-        self.assertEqual(parse(ready + 'down reason=pump-exit flow=u-in value=1\n')[2], True)
-        self.assertEqual(parse('down reason=host-socket value=13\n'), (False, None, True))
+        self.assertEqual(parse(ready), (True, RELAY, None))
+        self.assertEqual(parse(ready + 'down reason=pump-exit flow=u-in value=1\n'), (True, RELAY, 'other'))
+        self.assertEqual(parse('down reason=host-socket value=13\n'), (False, None, 'host-socket'))
         self.assertEqual(parse(ready.rsplit('count', 1)[0])[1], None)
         with self.assertRaises(ValueError):
             parse(ready + 'count flow=x forwarded=1 drained=0 empty=0 error=0\n')

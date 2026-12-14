@@ -1,5 +1,6 @@
 from collections import Counter
 import errno
+import fcntl
 import hashlib
 import json
 import os
@@ -8,6 +9,7 @@ import pwd
 import runpy
 import shutil
 import socket
+import struct
 import subprocess
 import sys
 import threading
@@ -150,6 +152,10 @@ def usim_surrogate(scratch, peer, main=None):
                     (main if main is not None else HERE.with_name('cadr-usim-main.lisp').read_bytes())}
 
 
+POST_DOWN = ('post-ready-down', 'post-ready-kill')
+DOWN = ('pre-ready-down', 'down-kill', 'down-foreign', *POST_DOWN)
+
+
 def layout(scratch, peer, cell, mode, make_inputs):
     if scratch.exists() or ROOT in scratch.parents:
         sys.exit(64)
@@ -165,10 +171,17 @@ def layout(scratch, peer, cell, mode, make_inputs):
     shutil.copytree(ROOT / 'scripts', candidate / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
     plants = {'fault-early-release': ('e2e-cadr.py', "if fresh and boot['ready'] and not boot['released']:",
                                       "if fresh and not boot['released']:"),
+              'down-kill': ('e2e-cadr-driver.py', 'lease.process.wait(timeout=1)', 'lease.kill()'),
+              'down-foreign': ('e2e-cadr-driver.py', '    record = drive(plan,',
+                               "    (lease_dir / 'foreign').touch(exist_ok=False)\n    record = drive(plan,"),
               'single-read': ('e2e-cadr.py', 'last = frame', 'return frame'),
               'old-greeting': ('cadr-ladder.lisp', '(:greeting "")', '(:greeting "TTEST")')}
-    if mode in plants:
-        filename, original, plant = plants[mode]
+    plants['post-ready-kill'] = plants['down-kill']
+    changes = [plants[mode]] if mode in plants else []
+    if mode in POST_DOWN:
+        attested = 'attested = (inner, relay, pumps)'
+        changes.append(('e2e-cadr-driver.py', attested, attested + '\n                    os.kill(pumps[0], 9)'))
+    for filename, original, plant in changes:
         target = candidate / 'scripts' / filename
         text = target.read_text()
         assert text.count(original) == 1
@@ -223,7 +236,10 @@ def prepare(scratch, peer, cell, mode='legs'):
                                              f'expires {int(time.time()) + 900}\n')
     host = runpy.run_path(str(ROOT / 'scripts/cadr-host-acceptance.py'))
     host['enter_wrapper'](scratch)
-    if mode == 'legs':
+    if mode in DOWN:
+        generation, = generations
+        report = down_leg(mode, candidate, booking, private, generation, host['DISPATCH'])
+    elif mode == 'legs':
         report = legs(scratch, candidate, booking, private, list(generations), host['DISPATCH'])
     elif mode in FAULTS:
         report = fault_leg(mode, candidate, booking, private, config, list(generations)[0], host['DISPATCH'])
@@ -357,6 +373,39 @@ def armed(private, name):
     return (private / 'arm' / name).exists(), (private / 'spent' / name).exists()
 
 
+def remove_address(candidate, private):
+    siocsifaddr = 0x8916
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as control:
+        fcntl.ioctl(control, siocsifaddr, struct.pack('16sH22x', b'lo', socket.AF_INET))
+        try:
+            control.bind((SYNTHETIC['local_ip'], 0))
+        except OSError as error:
+            assert error.errno == errno.EADDRNOTAVAIL
+        else:
+            raise AssertionError('synthetic local address still available')
+    check = subprocess.run([sys.executable, '-IB', candidate / 'scripts/cadr-policy.py', 'host-check',
+                            '--class', 'synthetic', '--private-dir', private], capture_output=True)
+    assert (check.returncode, json.loads(check.stdout), check.stderr) == (1, dict(carrier=True, address=False), b'')
+
+
+def down_leg(mode, candidate, booking, private, generation, dispatch):
+    assert socket.if_nameindex() == [(1, 'lo')]
+    if mode in POST_DOWN:
+        relay = {flow: dict(forwarded=0, drained=0, empty=0, error=0) for flow in FLOWS}
+        reason = 'other'
+    else:
+        remove_address(candidate, private)
+        relay, reason = None, 'host-socket'
+    code, lines = drive(dispatch, candidate, booking, sha(booking), generation)
+    clean = mode in ('pre-ready-down', 'post-ready-down')
+    expected = dict(status='failed', reason='state', exception='none', predicate='none', role='canary',
+                    relay=relay, relay_down=reason, teardown=dict(TEARDOWN, lease=clean))
+    expected.update(runpy.run_path(str(ROOT / 'scripts/cadr-export.py'))['boot_evidence']())
+    assert (code, [json.loads(line) for line in lines]) == (0 if clean else 1, [expected]), (code, lines, drive.errors)
+    assert armed(private, generation) == (False, True)
+    return {mode: expected}
+
+
 def ladder_leg(mode, candidate, booking, private, config, generation, dispatch):
     bridge = Bridge(config)
     bridge.start()
@@ -463,7 +512,8 @@ def legs(scratch, candidate, booking, private, generations, dispatch):
     assert armed(private, canary) == (False, True)
     report['canary'] = 'helper, relay, launcher and vault copy ran; rung-0 input refusal exported with relay counts and clean teardown'
     code, lines = drive(dispatch, candidate, booking, sha(booking), canary)
-    replay = {'status': 'failed', 'reason': 'admission', 'predicate': 'none', 'role': 'canary', 'relay': None, 'teardown': TEARDOWN}
+    replay = dict(status='failed', reason='admission', predicate='none', role='canary', relay=None, relay_down=None,
+                  teardown=TEARDOWN)
     replay.update(runpy.run_path(str(ROOT / 'scripts/cadr-export.py'))['boot_evidence']())
     assert (code, [json.loads(line) for line in lines]) == (0, [replay]), (code, lines)
     report['replay'] = 'spent generation refused by the helper; admission failure exported, no relay'
@@ -571,7 +621,7 @@ def keyboard(scratch, peer):
 if __name__ == '__main__':
     if len(sys.argv) == 4 and sys.argv[1] == 'keyboard':
         keyboard(Path(sys.argv[2]).resolve(), sys.argv[3])
-    elif len(sys.argv) == 5 and sys.argv[1] in ('prepare', *GRIDS):
+    elif len(sys.argv) == 5 and sys.argv[1] in ('prepare', *GRIDS, *DOWN):
         prepare(Path(sys.argv[2]).resolve(), sys.argv[3], sys.argv[4], 'legs' if sys.argv[1] == 'prepare' else sys.argv[1])
     elif len(sys.argv) == 5 and sys.argv[1] in FAULTS:
         prepare(Path(sys.argv[2]).resolve(), sys.argv[3],

@@ -6,6 +6,7 @@ from pathlib import Path
 import pwd
 import re
 import stat
+import subprocess
 import sys
 import tempfile
 
@@ -91,10 +92,16 @@ def pin(private, lease, route_class, launcher, booking, keeps):
     install(private / 'relay.conf', relay)
 
 
+def host_check(config, links):
+    link, = (row for row in links if row['ifname'] == config['local_if'])
+    return dict(carrier={'UP', 'LOWER_UP'} <= set(link['flags']),
+                address=any(a['family'] == 'inet' and a['local'] == config['local_ip'] for a in link['addr_info']))
+
+
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest='command', required=True)
-    for cmd in ('validate', 'pin'):
+    for cmd in ('validate', 'host-check', 'pin'):
         sub = commands.add_parser(cmd)
         sub.add_argument('--private-dir', type=Path, default=STATE / 'ttest-mc')
         sub.add_argument('--class', dest='route_class', required=True, choices=('live', 'synthetic'))
@@ -104,6 +111,17 @@ def main():
             sub.add_argument('--booking', type=Path, required=True)
             sub.add_argument('--keep', type=Path, action='append', default=[])
     args = parser.parse_args()
+    if args.command == 'host-check':
+        try:
+            private_dir(args.private_dir)
+            config = read_config(args.private_dir / 'chaos-route.json', args.route_class)
+            data = subprocess.check_output(['/run/current-system/sw/bin/ip', '-j', 'address', 'show'],
+                                           stderr=subprocess.DEVNULL, timeout=5)
+            result = host_check(config, json.loads(data))
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError):
+            result = dict(carrier=False, address=False)
+        print(json.dumps(result))
+        sys.exit(0 if all(result.values()) else 1)
     try:
         if args.command == 'validate':
             private_dir(args.private_dir)

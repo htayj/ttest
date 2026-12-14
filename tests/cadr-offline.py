@@ -1,4 +1,6 @@
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 import hashlib
 import json
 import os
@@ -46,6 +48,42 @@ class Offline(unittest.TestCase):
                                                               for p in range(21100, 21106))]:
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 validate(dict(CONFIG, **{key: value}), 'synthetic')
+
+    def test_host_check(self):
+        link = dict(ifname=CONFIG['local_if'], flags=['UP', 'LOWER_UP'],
+                    addr_info=[dict(family='inet', local=CONFIG['local_ip'])])
+        other = dict(link, ifname='other')
+        for row, carrier, address in [(link, True, True), (dict(link, flags=['UP']), False, True),
+                                      (dict(link, addr_info=[]), True, False),
+                                      (dict(link, addr_info=[dict(family='inet', local=CONFIG['bridge_ip'])]), True, False)]:
+            self.assertEqual(POLICY['host_check'](CONFIG, [other, row]), dict(carrier=carrier, address=address))
+        with self.assertRaises(ValueError):
+            POLICY['host_check'](CONFIG, [other])
+
+    def test_host_check_missing_address(self):
+        link = dict(ifname=CONFIG['local_if'], flags=['UP', 'LOWER_UP'], addr_info=[])
+        with tempfile.TemporaryDirectory() as private:
+            route = Path(private) / 'chaos-route.json'
+            route.write_text(json.dumps(CONFIG))
+            route.chmod(0o600)
+            argv = [str(SCRIPT), 'host-check', '--class', 'synthetic', '--private-dir', private]
+            with (patch.object(sys, 'argv', argv), patch.object(sys, 'stdout', StringIO()) as output,
+                  patch.object(subprocess, 'check_output', return_value=json.dumps([link]).encode()),
+                  self.assertRaises(SystemExit) as exit_status):
+                POLICY['main']()
+        self.assertEqual(exit_status.exception.code, 1)
+        self.assertEqual(json.loads(output.getvalue()), dict(carrier=True, address=False))
+
+    def test_host_check_missing_route(self):
+        with tempfile.TemporaryDirectory() as private:
+            result = subprocess.run([sys.executable, '-IB', SCRIPT, 'host-check', '--class', 'synthetic',
+                                     '--private-dir', private], capture_output=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stderr, b'')
+        status = json.loads(result.stdout)
+        self.assertEqual(set(status), {'carrier', 'address'})
+        self.assertIs(status['carrier'], False)
+        self.assertIs(status['address'], False)
 
     def test_pin(self):
         with tempfile.TemporaryDirectory(dir='/tmp') as root:
