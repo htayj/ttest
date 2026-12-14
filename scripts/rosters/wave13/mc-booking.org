@@ -17,7 +17,9 @@ python3 -IB scripts/cadr-booking.py booking "$PINS" "$SCOPE" "$PREFIX" "$LEASE" 
 python3 -IB scripts/cadr-booking.py roster --exact > /dev/null
 #+end_src
 
-Inventory is read-only: require both booleans true before booking. Use fresh output paths; discard output on nonzero exit. Keep the booking under the clean candidate, at its top level. No command here arms a generation, writes relay configuration or opens a socket.
+Inventory is read-only: require both booleans true before booking. Use fresh output paths; discard output on nonzero exit. Keep the booking under the clean candidate, at its top level. No command above arms a generation, writes relay configuration or opens a socket.
+
+Immediately before arming each generation (P, A and every session), run =python3 -IB scripts/cadr-policy.py host-check --class live= from the pinned candidate against the same validated route used for the pin. Require exit zero and both booleans true: the pinned device is up with carrier (=carrier=) and that same device holds the exact pinned local IPv4 address (=address=). The check reads local interface state only. If either check fails or cannot be verified, do not arm or dispatch. This host prerequisite is re-bookable and charges neither a session nor lock time. Do not substitute another device or address. A failed lease after arming is still subject to the normal closure rules.
 
 Deadlines are seconds in P, A, S1 through S5 order. Use setup scope for P and A: its keeps are the lease directory and candidate only. The input directory must not be visible to the setup lease or scanned by its driver. Use sessions scope for a ladder: it adds the inputs as the third keep. Before each release the coordinator must pin the selected booking and matching keeps, confirm the tree and remaining time under §7.1, and arm only the unused generation being released. Later session limits depend on actual time remaining; regenerate and re-pin before arming if a limit changes. A booking is not a release.
 

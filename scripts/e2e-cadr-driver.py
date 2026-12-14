@@ -250,21 +250,27 @@ def attestation(pumps, config, ip):
     require(len(route) == 1 and route[0].get('dev') == config['local_if'], 'route')
 
 
+def down_class(line):
+    match = re.fullmatch(r'down reason=([a-z-]+)(?: value=[0-9]+)?', line)
+    return match[1] if match and match[1] in CODEC['RELAY_DOWN'] else 'other'
+
+
 def parse_status(text):
     lines = text.splitlines()
-    counts, down = {}, False
+    ready = bool(lines) and lines[0] in ('ready class=synthetic', 'ready class=live')
+    counts = {}
+    down = down_class(lines[0]) if lines and not ready else None
     for line in lines[1:]:
         words = line.split()
         if not words or words[0] == 'down':
-            down = True
+            down = down_class(line) if down is None else 'other'
             continue
         require(words[0] == 'count')
         values = dict(word.split('=', 1) for word in words[1:])
         flow = values.pop('flow')
         require(flow in FLOWS and values.keys() == {'forwarded', 'drained', 'empty', 'error'})
         counts[flow] = {k: int(v) for k, v in values.items()}
-    ready = bool(lines) and lines[0] in ('ready class=synthetic', 'ready class=live')
-    return ready, (counts if ready and counts.keys() == set(FLOWS) else None), down or (bool(lines) and not ready)
+    return ready, (counts if ready and counts.keys() == set(FLOWS) else None), down
 
 
 class Lease:
@@ -342,7 +348,7 @@ def teardown(state, config, plan, role, lease_dir, deadline=10):
             'lease': empty}
 
 
-def outer(inner_data, reason, role, relay, teardown_record, predicate='none'):
+def outer(inner_data, reason, role, relay, teardown_record, predicate='none', relay_down=None):
     try:
         record = CODEC['inner'](inner_data)
     except ValueError:
@@ -366,7 +372,7 @@ def outer(inner_data, reason, role, relay, teardown_record, predicate='none'):
     if record['status'] == 'probe' and (not all(record['negatives'].values()) or relay is None or
                                         any(any(counts.values()) for counts in relay.values())):
         record = {'status': 'failed', 'reason': 'containment', 'predicate': 'probe'}
-    record.update(role=role, relay=relay, teardown=teardown_record)
+    record.update(role=role, relay=relay, relay_down=relay_down, teardown=teardown_record)
     return CODEC['export'](CODEC['encode'](record))
 
 
@@ -376,6 +382,7 @@ def drive(plan, config, role, generation, lease_dir, lock, clock=time.monotonic)
     lease = Lease(helper, role, generation)
     state = {'pids': {lease.process.pid}, 'net': None, 'mnt': None}
     reason, predicate, checked, seen, attested = 'admission', 'none', 0, False, False
+    waited_down = False
     try:
         while lease.process.poll() is None or lease.open():
             lease.pump(.5)
@@ -386,6 +393,12 @@ def drive(plan, config, role, generation, lease_dir, lock, clock=time.monotonic)
             ready, _, down = parse_status(lease.records.decode('ascii', 'replace'))
             seen = seen or ready
             if down and reason != 'containment':
+                if not waited_down and re.search(rb'^down reason=', lease.records, re.MULTILINE):
+                    waited_down = True
+                    try:
+                        lease.process.wait(timeout=1)
+                    except subprocess.TimeoutExpired:
+                        pass
                 reason = 'state'
                 lease.kill()
             if ready and reason != 'containment' and lease.process.poll() is None and clock() >= checked:
@@ -412,12 +425,12 @@ def drive(plan, config, role, generation, lease_dir, lock, clock=time.monotonic)
     finally:
         lease.kill()
         lease.process.wait()
-    _, counts, _ = parse_status(lease.records.decode('ascii', 'replace'))
+    _, counts, down = parse_status(lease.records.decode('ascii', 'replace'))
     output = lease.output.strip()
     if seen and not attested and reason == 'admission':
         reason, predicate = 'containment', 'unattested'
     inner = output if (attested or reason == 'containment') and reason != 'deadline' and b'\n' not in output else b''
-    return outer(inner, reason, role, counts, teardown(state, config, plan, role, lease_dir), predicate)
+    return outer(inner, reason, role, counts, teardown(state, config, plan, role, lease_dir), predicate, down)
 
 
 def main(args):

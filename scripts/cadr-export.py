@@ -113,7 +113,9 @@ TEARDOWN = fields(processes=BOOL, namespace=BOOL, ports=BOOL, vault=BOOL, disk=B
 MESSAGES = counters({'permission', 'display', 'disk', 'unknown'})
 BOOT_FAILURE = dict(inventory=INVENTORY, boot=BOOT, gate=counters(GATE), messages=MESSAGES,
                     socket_class=enum('none', 'expected', 'wrong-source', 'other'))
-ENVELOPE = dict(role=enum('probe', 'canary', 'acceptance', 'ladder'), relay=optional(RELAY), teardown=TEARDOWN)
+RELAY_DOWN = ('relay-setup', 'host-socket', 'host-drain', 'inner-socket', 'inner-drain', 'pump-start', 'other')
+ENVELOPE = dict(role=enum('probe', 'canary', 'acceptance', 'ladder'), relay=optional(RELAY),
+                relay_down=optional(enum(*RELAY_DOWN)), teardown=TEARDOWN)
 INNER = {
     'failed': dict(failed=failing),
     'failed_boot': dict(failed=failing, **BOOT_FAILURE),
