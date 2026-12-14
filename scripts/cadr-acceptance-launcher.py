@@ -119,28 +119,37 @@ def visible_tree():
                     pending.append(Path(entry.path))
                 elif stat.S_ISSOCK(mode):
                     require(lease in Path(entry.path).parents, 'socket outside lease')
+                elif stat.S_ISREG(mode) and not private.intersection(Path(entry.path).parents) and lease not in Path(entry.path).parents:
+                    require(not os.access(entry.path, os.W_OK), 'writable file outside private mounts')
 
 
-def check_view(config):
+def shared_view(config):
+    hosts = [line.strip() for line in Path('/etc/nsswitch.conf').read_text().splitlines() if line.lstrip().startswith('hosts:')]
+    require(hosts == ['hosts: files'], 'files-only lookup')
     require(socket.gethostname() == 'ttest-cadr' and socket.gethostbyname('ttest-cadr') == '127.0.0.1', 'hostname')
-    require('hosts: files' in Path('/etc/nsswitch.conf').read_text().splitlines(), 'files-only lookup')
     require(set(os.listdir('/run')) == {'current-system'}, 'run mask')
     for path in HOST_SOCKETS:
         require(not os.path.lexists(path), 'host socket visible')
+        with socket.socket(socket.AF_UNIX) as stream:
+            require(failure(lambda: stream.connect(path)) == 'ENOENT', 'host socket connect')
     require(not os.path.lexists(config['private']), 'private configuration visible')
     require(any(' /dev/shm ' in line and ' - tmpfs ttest-vault ' in line and 'size=524288k' in line
                 for line in Path('/proc/self/mountinfo').read_text().splitlines()), 'vault')
     for keep in config['keeps']:
         require(os.statvfs(keep).f_flag & os.ST_RDONLY, 'read-only keep')
     visible_tree()
-    device_view('cadr-udp', config['outer-pts'])
-    check_absent(config['absent-devices'])
     try:
         socket.getaddrinfo(config['sentinel'], None)
     except socket.gaierror as exc:
         require(exc.errno == socket.EAI_NONAME, 'files-only sentinel')
     else:
         raise ValueError('sentinel resolved')
+
+
+def check_view(config):
+    shared_view(config)
+    device_view('cadr-udp', config['outer-pts'])
+    check_absent(config['absent-devices'])
 
 
 def failure(action):
@@ -242,4 +251,5 @@ def main():
         print(json.dumps(echo(config)), flush=True)
 
 
-main()
+if __name__ == '__main__':
+    main()

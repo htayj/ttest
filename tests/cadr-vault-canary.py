@@ -4,6 +4,7 @@ import io
 import json
 import os
 from pathlib import Path
+import time
 import runpy
 import secrets
 import shlex
@@ -108,17 +109,28 @@ def unit_launcher(root):
     cell.write_text('#!' + shutil.which('bash') + '\nexec sbcl --script ' + shlex.quote(str(work / 'emitter.lisp')) + '\n')
     cell.chmod(0o700)
     class Gate:
-        def __init__(self, **_): pass
+        def __init__(self, **_): self.counts = {}
         def serve(self, owned, ready): ready()
+    @contextlib.contextmanager
+    def display(_, work, started, glx):
+        with subprocess.Popen([sys.executable, '-IB', '-c', 'import os; os.read(0, 1)'], stdin=subprocess.PIPE) as server:
+            started(server.pid)
+            yield os.environ.copy()
+
+    def no_window(env, pid, timeout, check):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            check()
+            time.sleep(.05)
     def load(path):
         modules = {'cadr-vault.py': dict(VAULT, inventory=lambda *_: (True, True)), 'cadr-writers.py': WRITERS,
-                   'cadr-display.py': {'display': lambda *_: contextlib.nullcontext(os.environ.copy())},
+                   'cadr-display.py': {'display': display, 'window_of': no_window},
                    'cadr-chaos-gate.py': {'Gate': Gate}, 'cadr-export.py': DRIVER['CODEC'],
                    'e2e-device-view.py': {'device_view': lambda mode: None}}
         return modules[Path(path).name]
     module = LAUNCH['main'].__globals__
-    with patch.dict(module, preflight=lambda *_: None, booking=lambda *_: plan, pinned=lambda *_: str(cell),
-                    allowed_sockets=lambda *_: True, udp_rows=lambda: {}, VAULT=root), \
+    with patch.dict(module, view=lambda *_: None, preflight=lambda *_: None, booking=lambda *_: plan, pinned=lambda *_: str(cell),
+                    sample_lease=lambda **_: None, allowed_sockets=lambda *_: True, udp_table=lambda: {}, VAULT=root), \
          patch.dict(WRITERS['write'].__globals__, VAULT=root), patch.object(runpy, 'run_path', load):
         return LAUNCH['main'](['canary', 'unit', 'unit', '0' * 64])
 
@@ -195,7 +207,11 @@ def unit(root):
                            capture_output=True, timeout=40)
     if child.returncode != 70:
         raise RuntimeError(f'unit launcher exit {child.returncode}; stderr size {len(child.stderr)}')
-    assert child.stdout == b'{"reason":"subject","status":"failed"}\n' and not child.stderr, 'wrong failure envelope'
+    failed = DRIVER['CODEC']['inner'](child.stdout)
+    assert failed['status'] == 'failed' and failed['reason'] == 'subject' and not child.stderr, 'wrong failure envelope'
+    assert failed['inventory']['keys'] and failed['inventory']['runtime'] and failed['inventory']['copied_bytes'] > 0
+    assert not any(failed['boot'][k] for k in ('window', 'released', 'attested', 'ready'))
+    assert failed['socket_class'] == 'none' and not failed['gate'] and failed['messages'] == {'unknown': 2}
     private = root / 'cadr'
     payload = (private / 'surrogate-output').read_bytes()
     assert set(payload.decode().split()) == {*markers.values(), *strings(CONFIG)}

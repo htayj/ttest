@@ -27,9 +27,15 @@ RELAY, PUMP = 'ttest-cadr-relay'[:15], 'ttest-cadr-pump'
 DRIVER_PROGRAMS = {'helper', 'ip'}
 
 
-def require(ok):
+class Refused(ValueError):
+    def __init__(self, predicate):
+        super().__init__('driver refused')
+        self.predicate = predicate
+
+
+def require(ok, predicate='driver-check'):
     if not ok:
-        raise ValueError('driver refused')
+        raise Refused(predicate)
 
 
 def keep_scan(roots, config):
@@ -104,6 +110,8 @@ def preflight(booking, digest, generation, role, private):
     require(Path(plan['lease']) == keeps[0])
     if role in ('ladder', 'canary'):
         require(Path(plan['inputs']['directory']) in keeps)
+    if role != 'canary':
+        LAUNCHER['live_plan'](plan, HERE.parent, role)
     pins(plan, role, HERE.parent)
     keep_scan(keeps, config)
     return plan, config
@@ -135,7 +143,7 @@ def descriptors(pid):
 
 
 def socket_inodes(pid):
-    return {int(t[8:-1]) for t, _ in descriptors(pid).values() if t.startswith('socket:[')}
+    return LAUNCHER['held_sockets'](pid)
 
 
 def table(name):
@@ -162,41 +170,73 @@ def inet_inodes():
 
 def no_inet(pids):
     held = set().union(*(socket_inodes(pid) for pid in pids))
-    require(not held & inet_inodes())
+    require(not held & inet_inodes(), 'inet-descriptor')
 
 
-def lease_tree(helper):
+def await_filters(helper, relay, pumps):
+    inherited = int(fields(helper)['Seccomp_filters'])
+    deadline = time.monotonic() + .5
+    while True:
+        pending = False
+        for pid in (relay, *pumps):
+            count = int(fields(pid)['Seccomp_filters'])
+            if pid != relay:
+                name = comm(pid)
+                require(name == PUMP or (name == RELAY and count == inherited), 'lease-pumps')
+            require(count in (inherited, inherited + 1), 'pump-status')
+            pending |= count == inherited
+        if not pending:
+            return
+        if time.monotonic() >= deadline:
+            require(all(comm(pid) == PUMP for pid in pumps), 'lease-pumps')
+            raise Refused('pump-status')
+        time.sleep(.005)
+
+
+def lease_tree(helper, startup=False):
     found = children(helper)
     relays = [pid for pid in found if comm(pid) == RELAY]
     host = os.stat('/proc/self/ns/net')
     inner = [pid for pid in found if pid not in relays and not os.path.samestat(os.stat(f'/proc/{pid}/ns/net'), host)]
-    require(len(relays) == 1 and len(inner) == 1)
+    require(len(relays) == 1 and len(inner) == 1, 'lease-children')
     pumps = children(relays[0])
-    require(len(pumps) == 4 and all(comm(pid) == PUMP for pid in pumps))
+    require(len(pumps) == 4, 'lease-pumps')
+    if startup:
+        await_filters(helper, relays[0], pumps)
+        require(set(children(relays[0])) == set(pumps), 'lease-pumps')
+    require(all(comm(pid) == PUMP for pid in pumps), 'lease-pumps')
     return inner[0], relays[0], pumps, [pid for pid in found if pid not in relays + inner]
 
 
-def confinement(helper, status_inode, lease, lock):
-    inner, relay, pumps, others = lease_tree(helper)
+def confinement(helper, status_inode, lease, lock, startup=False):
+    inner, relay, pumps, others = lease_tree(helper, startup)
     no_inet(others)
     inet = set(table('udp'))
     for pid in (relay, *pumps):
         info = fields(pid)
-        require(info['Seccomp'].strip() == '2' and info['NoNewPrivs'].strip() == '1')
-        require(all(int(info[k], 16) == 0 for k in ('CapInh', 'CapPrm', 'CapEff', 'CapAmb')))
+        require(info['Seccomp'].strip() == '2' and info['NoNewPrivs'].strip() == '1', 'pump-status')
+        require(all(int(info[k], 16) == 0 for k in ('CapInh', 'CapPrm', 'CapEff', 'CapAmb')), 'pump-status')
     pump_pipes = set()
     for pid in pumps:
         held = descriptors(pid)
         kinds = sorted('socket' if t.startswith('socket:[') else 'pipe' if t.startswith('pipe:[') else 'other'
                        for t, _ in held.values())
-        require(kinds == ['pipe', 'socket', 'socket'])
+        require(kinds == ['pipe', 'socket', 'socket'], 'pump-descriptors')
         pump_pipes |= {t for t, _ in held.values() if t.startswith('pipe:[')}
     held = descriptors(relay)
     pipes = {t for t, _ in held.values() if t.startswith('pipe:[')}
-    require(len(held) == 6 and pipes == pump_pipes | {f'pipe:[{status_inode}]'} and not socket_inodes(relay) & inet)
+    require(len(held) == 6 and pipes == pump_pipes | {f'pipe:[{status_inode}]'} and not socket_inodes(relay) & inet,
+            'relay-descriptors')
     for _, info in held.values():
-        require(not stat.S_ISDIR(info.st_mode) and not os.path.samestat(info, lock) and not os.path.samestat(info, lease))
+        require(not stat.S_ISDIR(info.st_mode) and not os.path.samestat(info, lock) and not os.path.samestat(info, lease),
+                'relay-descriptors')
     return inner, relay, pumps
+
+
+def dismantling(helper, tree):
+    inner, relay, pumps = tree
+    found = set(children(helper))
+    return found < {inner, relay} or (found == {inner, relay} and set(children(relay)) < set(pumps))
 
 
 def attestation(pumps, config, ip):
@@ -204,10 +244,10 @@ def attestation(pumps, config, ip):
     owned = sorted(rows[i] for pid in pumps for i in socket_inodes(pid) if i in rows)
     bridge = hex_endpoint(config['bridge_ip'], config['bridge_port'])
     require(owned == sorted((hex_endpoint(config['local_ip'], config[k]), bridge)
-                            for k in ('usim_port', 'ttest_port') for _ in (0, 1)))
+                            for k in ('usim_port', 'ttest_port') for _ in (0, 1)), 'relay-sockets')
     route = json.loads(subprocess.check_output([ip, '-j', 'route', 'get', config['bridge_ip'], 'from', config['local_ip']],
                                                timeout=5, stderr=subprocess.DEVNULL))
-    require(len(route) == 1 and route[0].get('dev') == config['local_if'])
+    require(len(route) == 1 and route[0].get('dev') == config['local_if'], 'route')
 
 
 def parse_status(text):
@@ -302,11 +342,30 @@ def teardown(state, config, plan, role, lease_dir, deadline=10):
             'lease': empty}
 
 
-def outer(inner_data, reason, role, relay, teardown_record):
+def outer(inner_data, reason, role, relay, teardown_record, predicate='none'):
     try:
         record = CODEC['inner'](inner_data)
     except ValueError:
-        record = {'status': 'failed', 'reason': reason}
+        record = {'status': 'failed', 'reason': reason, 'predicate': 'none'}
+        if reason == 'state':
+            record['exception'] = 'none'
+    if reason == 'containment':
+        evidence = {}
+        if role in ('canary', 'ladder'):
+            evidence = {k: record[k] for k in CODEC['BOOT_FAILURE'] if k in record}
+            if record['status'] == 'ladder' and record['boot']['attested']:
+                evidence['socket_class'] = 'expected'
+        record = dict(evidence, status='failed', reason=reason, predicate=predicate)
+    if role in ('canary', 'ladder') and record['status'] == 'failed':
+        record = dict(CODEC['boot_evidence'](), **record)
+        if record['reason'] == 'wrong-source-port':
+            gate = record['gate']
+            if (gate.get('out-forwarded') or gate.get('in-forwarded') or relay is None or
+                    any(counts['forwarded'] for counts in relay.values())):
+                record.update(reason='containment', predicate='fresh-forwarded', socket_class='other')
+    if record['status'] == 'probe' and (not all(record['negatives'].values()) or relay is None or
+                                        any(any(counts.values()) for counts in relay.values())):
+        record = {'status': 'failed', 'reason': 'containment', 'predicate': 'probe'}
     record.update(role=role, relay=relay, teardown=teardown_record)
     return CODEC['export'](CODEC['encode'](record))
 
@@ -316,35 +375,39 @@ def drive(plan, config, role, generation, lease_dir, lock, clock=time.monotonic)
     deadline = clock() + plan['generations'][generation]['deadline'] + 60
     lease = Lease(helper, role, generation)
     state = {'pids': {lease.process.pid}, 'net': None, 'mnt': None}
-    reason, checked, seen, attested = 'admission', 0, False, False
+    reason, predicate, checked, seen, attested = 'admission', 'none', 0, False, False
     try:
         while lease.process.poll() is None or lease.open():
             lease.pump(.5)
             if clock() > deadline:
-                reason = 'deadline'
+                if reason != 'containment':
+                    reason = 'deadline'
                 lease.kill()
             ready, _, down = parse_status(lease.records.decode('ascii', 'replace'))
             seen = seen or ready
             if down and reason != 'containment':
                 reason = 'state'
                 lease.kill()
-            if ready and lease.process.poll() is None and clock() >= checked:
+            if ready and reason != 'containment' and lease.process.poll() is None and clock() >= checked:
                 try:
-                    inner, relay, pumps = confinement(lease.process.pid, lease.status_inode, lease_dir.stat(), lock)
+                    inner, relay, pumps = confinement(lease.process.pid, lease.status_inode, lease_dir.stat(), lock, not attested)
                     state['pids'] |= {inner, relay, *pumps}
                     if state['net'] is None:
                         ids = [os.stat(f'/proc/{inner}/ns/{n}') for n in ('net', 'mnt')]
                         state['net'], state['mnt'] = [(s.st_dev, s.st_ino) for s in ids]
                     attestation(pumps, config, ip)
                     no_inet([int(os.environ['TTEST_DISPATCH_PID']), os.getppid(), os.getpid(), lease.process.pid, relay])
-                    attested = True
+                    attested = (inner, relay, pumps)
                     if reason == 'admission':
                         reason = 'state'
                 except (FileNotFoundError, ProcessLookupError):
                     pass
-                except (OSError, ValueError, KeyError, subprocess.SubprocessError):
-                    reason = 'containment'
-                    lease.kill()
+                except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+                    lease.pump(0)
+                    if lease.process.poll() is None and not (
+                            attested and lease.output.endswith(b'\n') and dismantling(lease.process.pid, attested)):
+                        reason, predicate = 'containment', getattr(error, 'predicate', 'driver-check')
+                        lease.kill()
                 checked = clock() + 5
     finally:
         lease.kill()
@@ -352,9 +415,9 @@ def drive(plan, config, role, generation, lease_dir, lock, clock=time.monotonic)
     _, counts, _ = parse_status(lease.records.decode('ascii', 'replace'))
     output = lease.output.strip()
     if seen and not attested and reason == 'admission':
-        reason = 'containment'
-    inner = output if attested and reason not in ('containment', 'deadline') and b'\n' not in output else b''
-    return outer(inner, reason, role, counts, teardown(state, config, plan, role, lease_dir))
+        reason, predicate = 'containment', 'unattested'
+    inner = output if (attested or reason == 'containment') and reason != 'deadline' and b'\n' not in output else b''
+    return outer(inner, reason, role, counts, teardown(state, config, plan, role, lease_dir), predicate)
 
 
 def main(args):

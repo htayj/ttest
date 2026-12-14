@@ -68,7 +68,7 @@
               (:parameters (setf parameters (rest event)))
               (:send (chaos-write conn (second event)))))
           (cond (parameters
-                 (chaos-write conn (frame-encode framer '(:greeting "TTEST")))
+                 (chaos-write conn (frame-encode framer '(:greeting "")))
                  (return parameters))
                 ((and (eq codec :telnet)
                       (every (lambda (offer) (member (apply #'telnet-option-state-at framer offer) '(:on :off))) offers))

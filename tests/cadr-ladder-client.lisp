@@ -51,7 +51,7 @@
         (assert (= 24 (getf (first handshake) :tcmxv)))
         (assert (equal (first handshake) '((:local 1 :on) (:remote 3 :on)))))
     (let ((actual (sb-thread:join-thread client :timeout 2 :default nil))
-          (expected (append (when (eq codec :supdup) '(84 84 69 83 84 136))
+          (expected (append (when (eq codec :supdup) '(#o210))
                             (loop for row in (append (list *cadr-ladder-register* *cadr-ladder-register*) grid)
                                   append (map 'list #'char-code row) collect (if (eq codec :supdup) #o207 10)))))
       (assert (and (= 4 (length grid)) (every (lambda (row) (and (= 16 (length row)) (every (lambda (c) (find c "# ")) row))) grid)

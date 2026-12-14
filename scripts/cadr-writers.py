@@ -9,11 +9,12 @@ G_U, L_U = 21104, 21105
 CHAOS_KEYS = {'subnet', 'bridge_address', 'usim_address', 'ttest_address', 'reserved_addresses', 'names'}
 KEYS = ('fs_root_directory', 'state_filename', 'screenshot_filename', 'kbd', 'monitor', 'grab_keyboard', 'geometry',
         'scale', 'scale_filter', 'allow_resize', 'beep_amplitude', 'special_key', 'prommcr_filename', 'promsym_filename',
-        'mcrsym_filename', 'track_mouse', 'hosts', 'backend', 'myname', 'bridgeip', 'bridgeport', 'bridgeport_local',
+        'mcrsym_filename', 'hosts', 'backend', 'myname', 'bridgeip', 'bridgeport', 'bridgeport_local',
         'bridgechaos', 'disk0')
 UCODE = ('promh.mcr', 'promh.sym', 'ucadr.sym', 'ucadr.mcr.323')
 NAMES = {'cadr': 'TTEST-CADR', 'ttest': 'TTEST-HOST', 'bridge': 'TTEST-BRIDGE'}
 PLACEHOLDER = re.compile(r'\{([A-Z_]+)\}')
+LEAVE = [['key', 'F2'], ['key', 'q']]
 SYMBOLS = {' ': 'space', '!': 'exclam', '"': 'quotedbl', '#': 'numbersign', '$': 'dollar', '%': 'percent',
            '&': 'ampersand', "'": 'apostrophe', '(': 'parenleft', ')': 'parenright', '*': 'asterisk', '+': 'plus',
            ',': 'comma', '-': 'minus', '.': 'period', '/': 'slash', ':': 'colon', ';': 'semicolon', '<': 'less',
@@ -57,18 +58,17 @@ def chaos(data):
 
 def template(data=None):
     raw = json.loads(TEMPLATE.read_bytes() if data is None else data, object_pairs_hook=unique)
-    require(type(raw) is dict and raw.keys() == {'supdup', 'telnet'})
-    for forms in raw.values():
+    require(type(raw) is dict and raw.keys() == {'boot', 'leave', 'supdup', 'telnet'} and
+            raw['boot'] == [['type', '6 Dec 1985 14:20:00'], ['key', 'Return'], ['key', 'y']] and
+            raw['leave'] == LEAVE)
+    for forms in (raw['supdup'], raw['telnet']):
         require(type(forms) is list and len(forms) == 3)
         for form in forms:
             require(type(form) is list and 1 <= len(form) <= 8)
             for step in form:
-                require(type(step) is list and len(step) == 2 and step[0] in ('type', 'key') and type(step[1]) is str)
-                if step[0] == 'key':
-                    require(re.fullmatch('[A-Za-z0-9_]{1,32}', step[1]))
-                else:
-                    require(re.fullmatch('[ -~]{1,160}', step[1]) and not re.search('[0-9]', PLACEHOLDER.sub('', step[1]))
-                            and set(PLACEHOLDER.findall(step[1])) <= {'TTEST_NAME', 'TTEST_ADDRESS_OCTAL'})
+                require(type(step) is list and len(step) == 2 and step[0] == 'type' and type(step[1]) is str)
+                require(re.fullmatch(r'\([ -~]{1,158}\)', step[1]) and not re.search('[0-9]', PLACEHOLDER.sub('', step[1]))
+                        and set(PLACEHOLDER.findall(step[1])) <= {'TTEST_NAME', 'TTEST_ADDRESS_OCTAL'})
     return raw
 
 
@@ -79,7 +79,8 @@ def render(forms, values):
             return [text]
         text = PLACEHOLDER.sub(lambda m: fills[m.group(1)], text)
         return [c if c.isascii() and c.isalnum() else SYMBOLS[c] for c in text]
-    return {protocol: [[step(*s) for s in form] for form in group] for protocol, group in forms.items()}
+    return dict(boot=[step(*s) for s in forms['boot']], leave=[step(*s) for s in forms['leave']],
+                **{p: [[step(*s) for s in form] for form in forms[p]] for p in ('supdup', 'telnet')})
 
 
 def configuration(work, values):
@@ -87,7 +88,7 @@ def configuration(work, values):
     return f"""[usim]
 fs_root_directory = {fs}
 state_filename = {work / 'usim.state'}
-screenshot_filename = {work / 'usim.pbm'}
+screenshot_filename = {work / 'final-framebuffer.pbm'}
 kbd = cadet
 monitor = other
 grab_keyboard = false
@@ -102,7 +103,6 @@ special_key = F12
 prommcr_filename = {fs / 'sys/ubin/promh.mcr'}
 promsym_filename = {fs / 'sys/ubin/promh.sym'}
 mcrsym_filename = {fs / 'sys/ubin/ucadr.sym'}
-track_mouse = false
 
 [chaos]
 hosts = {work / 'hosts'}
@@ -122,7 +122,7 @@ def hosts(values):
     rows = [(NAMES['cadr'], values['usim'], 'USER', 'LISPM', 'LISPM'),
             (NAMES['ttest'], values['ttest'], 'SERVER', 'UNIX', 'VAX'),
             (NAMES['bridge'], values['bridge'], 'SERVER', 'UNIX', 'VAX')]
-    return ''.join(f'HOST {name}, CHAOS {address:o}, {kind}, {system}, {machine}, [{name}]\n'
+    return 'NET CHAOS, 7\n' + ''.join(f'HOST {name}, CHAOS {address:o}, {kind}, {system}, {machine}, [{name}]\n'
                    for name, address, kind, system, machine in rows)
 
 
