@@ -169,8 +169,7 @@ def descriptors(pid):
     return found
 
 
-def socket_inodes(pid):
-    return {int(target[8:-1]) for target, _ in descriptors(pid).values() if target.startswith('socket:[')}
+socket_inodes = runpy.run_path(str(HERE.with_name('e2e-cadr.py')))['held_sockets']
 
 
 def unix_table():
@@ -762,6 +761,8 @@ def enter_wrapper(scratch):
             raise OSError(code, os.strerror(code), target)
     mount(None, b'/', None, MS_REC | MS_PRIVATE, None)
     mount(os.fsencode(scratch / 'passwd'), b'/etc/passwd', None, MS_BIND, None)
+    ms_remount, ms_rdonly, ms_noexec = 32, 1, 8
+    mount(None, b'/etc/passwd', None, MS_BIND | ms_remount | ms_rdonly | MS_NOSUID | MS_NODEV | ms_noexec, None)
     if os.path.isdir('/run/nscd'):
         mount(b'ttest-cadr-nscd', b'/run/nscd', b'tmpfs', MS_NOSUID | MS_NODEV, b'mode=0755')
 

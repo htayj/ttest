@@ -13,6 +13,10 @@ OPCODES = {1: 'rfc', 2: 'opn', 3: 'cls', 4: 'fwd', 5: 'ans', 6: 'sns', 7: 'sts',
            9: 'los', 10: 'lsn', 11: 'mnt', 12: 'eof', 13: 'unc', 14: 'brd'}
 
 
+def opcode_class(opcode):
+    return OPCODES.get(opcode, 'data' if 128 <= opcode < 192 else 'other')
+
+
 def header(data):
     if not 26 <= len(data) <= 514 or len(data) % 2 or data[:4] != b'\x01\x01\x00\x00':
         return None
@@ -64,8 +68,14 @@ class Gate:
         if endpoint != (LOCAL, L_U if direction == 'out' else R_U):
             counts['wrong-inner-peer' if direction == 'out' else 'wrong-relay-peer'] += 1
             return False
+        fields = header(data)
         if self.hold:
+            kind = 'unparsable'
+            if fields is not None:
+                opcode, _, _, contact = fields
+                kind = 'rfc-' + contact if contact is not None else 'op-' + opcode_class(opcode)
             counts[direction + '-held'] += 1
+            counts[f'{direction}-held-{kind}'] += 1
             return False
         allowed = True
         if direction == 'out':
@@ -79,13 +89,12 @@ class Gate:
             if self.window_count > self.rate:
                 counts['out-rate-cap'] += 1
                 allowed = False
-        fields = header(data)
         if fields is None:
             counts[direction + '-unparsable'] += 1
             allowed = direction == 'in'
         else:
             opcode, dest, src, contact = fields
-            opclass = OPCODES.get(opcode, 'data' if 128 <= opcode < 192 else 'other')
+            opclass = opcode_class(opcode)
             counts[f'{direction}-op-{opclass}'] += 1
             source = 'own' if src == self.own else self.address_class(src)
             if direction == 'out':

@@ -49,6 +49,7 @@
 
 (defun cadr-main-acceptance (config python dispatcher)
   (uiop:run-program (list python "-I" dispatcher "--check-netns") :error-output nil)
+  (unless (string= (cadr-main-ask "verified") "proceed") (error "Missing acceptance release"))
   (multiple-value-bind (source options names) (cadr-ladder-config config)
     (declare (ignore source))
     (let ((host (apply #'open-chaos-host :keepalive-interval nil :retransmit-interval 1 options)))

@@ -46,13 +46,23 @@ class L3(unittest.TestCase):
         for source in [OWN, PEER, BRIDGE, THIRD, FOREIGN]:
             self.assertTrue(gate.forward('in', packet(source, OWN, payload=b'STATUS' if source == THIRD else b'UNKNOWN'), RELAY))
         self.assertEqual(gate.longest_gap, 2.75)
-        expected = Counter({'in-held': 1, 'out-held': 1, 'wrong-inner-peer': 1, 'out-rfc-ttest': 1,
+        expected = Counter({'in-held': 1, 'out-held': 1, 'in-held-rfc-SUPDUP': 1, 'out-held-rfc-SUPDUP': 1, 'wrong-inner-peer': 1, 'out-rfc-ttest': 1,
                             'out-op-rfc': 5, 'out-src-own': 1, 'out-src-other': 4, 'out-rate-cap': 2,
                             'out-unparsable': 1, 'out-forwarded': 6, 'in-forwarded': 5, 'in-op-rfc': 5,
                             'in-third-contact-STATUS': 1, 'in-third-contact-other': 1})
         expected.update('out-dst-' + dest for dest in ('ttest', 'bridge', 'broadcast', 'on-subnet', 'off-subnet'))
         expected.update('in-src-' + src for src in ('own', 'ttest', 'bridge', 'on-subnet', 'off-subnet'))
         self.assertEqual(expected, gate.counts)
+
+    def test_hold_classes(self):
+        gate = self.gate()
+        for direction, endpoint in [('in', RELAY), ('out', GUEST)]:
+            for data, kind in [(packet(payload=b'TIME'), 'rfc-TIME'), (packet(payload=b'UNLISTED'), 'rfc-other'),
+                               (packet(opcode=5), 'op-ans'), (b'invalid', 'unparsable')]:
+                self.assertFalse(gate.forward(direction, data, endpoint))
+                self.assertEqual(gate.counts[f'{direction}-held-{kind}'], 1)
+            self.assertEqual(gate.counts[direction + '-held'], 4)
+            self.assertNotIn(direction + '-forwarded', gate.counts)
 
     def test_opcodes_and_relay_endpoint(self):
         gate = self.gate()
