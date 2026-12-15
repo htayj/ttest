@@ -1,4 +1,5 @@
 from collections import Counter
+import ctypes
 import errno
 import fcntl
 import hashlib
@@ -152,6 +153,7 @@ def usim_surrogate(scratch, peer, main=None):
                     (main if main is not None else HERE.with_name('cadr-usim-main.lisp').read_bytes())}
 
 
+INHERITED = ('inherited', 'inherited-plant')
 POST_DOWN = ('post-ready-down', 'post-ready-kill')
 DOWN = ('pre-ready-down', 'down-kill', 'down-foreign', *POST_DOWN)
 
@@ -171,6 +173,7 @@ def layout(scratch, peer, cell, mode, make_inputs):
     shutil.copytree(ROOT / 'scripts', candidate / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
     plants = {'fault-early-release': ('e2e-cadr.py', "if fresh and boot['ready'] and not boot['released']:",
                                       "if fresh and not boot['released']:"),
+              'inherited-plant': ('e2e-cadr-driver.py', '    drop_driver_capabilities()\n', ''),
               'down-kill': ('e2e-cadr-driver.py', 'lease.process.wait(timeout=1)', 'lease.kill()'),
               'down-foreign': ('e2e-cadr-driver.py', '    record = drive(plan,',
                                "    (lease_dir / 'foreign').touch(exist_ok=False)\n    record = drive(plan,"),
@@ -236,7 +239,10 @@ def prepare(scratch, peer, cell, mode='legs'):
                                              f'expires {int(time.time()) + 900}\n')
     host = runpy.run_path(str(ROOT / 'scripts/cadr-host-acceptance.py'))
     host['enter_wrapper'](scratch)
-    if mode in DOWN:
+    if mode in INHERITED:
+        generation, = generations
+        report = inherited_leg(mode, candidate, booking, private, generation, host['DISPATCH'])
+    elif mode in DOWN:
         generation, = generations
         report = down_leg(mode, candidate, booking, private, generation, host['DISPATCH'])
     elif mode == 'legs':
@@ -388,6 +394,33 @@ def remove_address(candidate, private):
     assert (check.returncode, json.loads(check.stdout), check.stderr) == (1, dict(carrier=True, address=False), b'')
 
 
+def inherited_leg(mode, candidate, booking, private, generation, dispatch):
+    assert socket.if_nameindex() == [(1, 'lo')]
+    fields = runpy.run_path(str(ROOT / 'scripts/e2e-cadr-driver.py'))['fields']
+    assert int(fields(os.getpid())['CapInh'], 16) == 0
+    linux_capability_version_3 = 0x20080522
+    header = (ctypes.c_uint32 * 2)(linux_capability_version_3, 0)
+    data = (ctypes.c_uint32 * 3 * 2)()
+    data[1][2] = 1 << (35 - 32)
+    if ctypes.CDLL(None).capset(header, data):
+        raise RuntimeError('cannot seed inheritable capability')
+    info = fields(os.getpid())
+    assert [int(info[k], 16) for k in ('CapInh', 'CapPrm', 'CapEff', 'CapAmb')] == [1 << 35, 0, 0, 0]
+    code, lines = drive(dispatch, candidate, booking, sha(booking), generation)
+    assert len(lines) == 1, (code, lines, drive.errors)
+    record = json.loads(lines[0])
+    assert record['status'] == 'failed' and record['role'] == 'canary' and record['relay_down'] is None, record
+    assert record['relay'] == {flow: dict(forwarded=0, drained=0, empty=0, error=0) for flow in FLOWS}, record
+    if mode == 'inherited-plant':
+        assert (code, record['reason'], record['predicate']) == (1, 'containment', 'pump-privilege'), record
+        assert record['teardown'] == dict(TEARDOWN, lease=False) and record['lease_leftover'] == 'helper-verifier-socket', record
+    else:
+        assert (code, record['reason'], record['predicate']) == (0, 'input', 'none'), record
+        assert record['teardown'] == TEARDOWN and 'lease_leftover' not in record, record
+    assert armed(private, generation) == (False, True)
+    return {mode: record}
+
+
 def down_leg(mode, candidate, booking, private, generation, dispatch):
     assert socket.if_nameindex() == [(1, 'lo')]
     if mode in POST_DOWN:
@@ -400,6 +433,8 @@ def down_leg(mode, candidate, booking, private, generation, dispatch):
     clean = mode in ('pre-ready-down', 'post-ready-down')
     expected = dict(status='failed', reason='state', exception='none', predicate='none', role='canary',
                     relay=relay, relay_down=reason, teardown=dict(TEARDOWN, lease=clean))
+    if not clean:
+        expected['lease_leftover'] = 'other' if mode == 'down-foreign' else 'helper-verifier-socket'
     expected.update(runpy.run_path(str(ROOT / 'scripts/cadr-export.py'))['boot_evidence']())
     assert (code, [json.loads(line) for line in lines]) == (0 if clean else 1, [expected]), (code, lines, drive.errors)
     assert armed(private, generation) == (False, True)
@@ -621,7 +656,7 @@ def keyboard(scratch, peer):
 if __name__ == '__main__':
     if len(sys.argv) == 4 and sys.argv[1] == 'keyboard':
         keyboard(Path(sys.argv[2]).resolve(), sys.argv[3])
-    elif len(sys.argv) == 5 and sys.argv[1] in ('prepare', *GRIDS, *DOWN):
+    elif len(sys.argv) == 5 and sys.argv[1] in ('prepare', *GRIDS, *DOWN, *INHERITED):
         prepare(Path(sys.argv[2]).resolve(), sys.argv[3], sys.argv[4], 'legs' if sys.argv[1] == 'prepare' else sys.argv[1])
     elif len(sys.argv) == 5 and sys.argv[1] in FAULTS:
         prepare(Path(sys.argv[2]).resolve(), sys.argv[3],

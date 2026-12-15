@@ -48,7 +48,8 @@ STOPS = ('complete', 'not-reached', 'no-accept', 'negotiation', 'reader', 'deadl
 PREDICATES = ('none', 'children', 'verifier', 'sockets', 'udp-owner', 'unix-owner', 'netlink', 'stand-in', 'fresh-socket',
               'fresh-forwarded', 'attest', 'final-attest', 'ladder-sockets', 'view-negatives', 'teardown',
               'lease-children', 'lease-pumps',
-              'inet-descriptor', 'pump-status', 'pump-descriptors', 'relay-descriptors', 'relay-sockets', 'route',
+              'inet-descriptor', 'pump-filter-count', 'pump-filter-pending', 'pump-privilege',
+              'pump-descriptors', 'relay-descriptors', 'relay-sockets', 'route',
               'driver-check', 'unattested', 'probe')
 
 READER = fields(window=BOOL, registered=BOOL, match=BOOL, cells=lambda x: type(x) is int and x in (0, 64))
@@ -109,13 +110,14 @@ INVENTORY = fields(copied_bytes=bounded(range((512 << 20) + 1)), runtime=BOOL, k
 PROBE = fields(route=BOOL, tcp=BOOL, raw=BOOL, ipv6=BOOL, rebind=BOOL)
 RELAY = fields(**{k: fields(forwarded=bounded(COUNT), drained=bounded(COUNT), empty=bounded(COUNT), error=bounded(COUNT))
                   for k in ('u-out', 'u-in', 't-out', 't-in')})
-TEARDOWN = fields(processes=BOOL, namespace=BOOL, ports=BOOL, vault=BOOL, disk=BOOL, lease=BOOL)
+TEARDOWN = dict(processes=BOOL, namespace=BOOL, ports=BOOL, vault=BOOL, disk=BOOL)
+LEASE_LEFTOVER = enum('none', 'helper-verifier-socket', 'other')
 MESSAGES = counters({'permission', 'display', 'disk', 'unknown'})
 BOOT_FAILURE = dict(inventory=INVENTORY, boot=BOOT, gate=counters(GATE), messages=MESSAGES,
                     socket_class=enum('none', 'expected', 'wrong-source', 'other'))
 RELAY_DOWN = ('relay-setup', 'host-socket', 'host-drain', 'inner-socket', 'inner-drain', 'pump-start', 'other')
 ENVELOPE = dict(role=enum('probe', 'canary', 'acceptance', 'ladder'), relay=optional(RELAY),
-                relay_down=optional(enum(*RELAY_DOWN)), teardown=TEARDOWN)
+                relay_down=optional(enum(*RELAY_DOWN)))
 INNER = {
     'failed': dict(failed=failing),
     'failed_boot': dict(failed=failing, **BOOT_FAILURE),
@@ -124,7 +126,9 @@ INNER = {
     'ladder': dict(status=enum('ladder'), inventory=INVENTORY, boot=BOOT, ladders=LADDERS, gate=counters(GATE),
                    messages=MESSAGES),
 }
-OUTER = {k: dict(v, **ENVELOPE) for k, v in INNER.items()}
+OUTER = {k: dict(v, **ENVELOPE, teardown=fields(**TEARDOWN, lease=lambda x: x is True)) for k, v in INNER.items()}
+OUTER.update({k + '_leftover': dict(v, **ENVELOPE, teardown=fields(**TEARDOWN, lease=lambda x: x is False),
+                                  lease_leftover=LEASE_LEFTOVER) for k, v in INNER.items()})
 
 
 def record_test(schema):
