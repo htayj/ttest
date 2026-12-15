@@ -142,7 +142,7 @@
               groups))))
 
 (defun prune-runs (catalog root &key delete (stream *standard-output*))
-  (multiple-value-bind (kept removed groups) (run-prune-plan catalog root)
+  (multiple-value-bind (kept removed groups) (with-read-memo (run-prune-plan catalog root))
     (dolist (base kept) (format stream "keep: ~A~%" base))
     (dolist (base removed)
       (format stream "~A: ~A~%" (if delete "delete" "would delete") base)

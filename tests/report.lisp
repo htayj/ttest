@@ -1218,6 +1218,52 @@
           (is = 3 (length kept))
           (false removed))))))
 
+(defun prune-layout-fixture (root)
+  (let ((catalog (report-catalog)))
+    (report-save-run root (report-run catalog "xterm-102" "1") "older")
+    (report-save-run root (report-run catalog "xterm-102" "2") "newer")
+    (t::write-text-file (merge-pathnames "results/acquisitions.lisp" root) "")
+    catalog))
+
+(defun bundle-prune-fixture (root)
+  (let ((results (merge-pathnames "results/" root)))
+    (evidence-tool results "pack" "--all" "--no-dict")
+    (evidence-tool results "materialize")
+    (is eq :bundled (t::results-layout results))))
+
+(define-test bundled-prune-matches-plain-plan
+  :parent "report"
+  (with-results-directory (root)
+    (let ((catalog (prune-layout-fixture root)))
+      (flet ((plan ()
+               (let ((stream (make-string-output-stream)))
+                 (append (multiple-value-list (t::prune-runs catalog root :stream stream))
+                         (list (get-output-stream-string stream))))))
+        (let ((plain (plan)))
+          (is equal '(("results/xterm-102/newer.lisp") ("results/xterm-102/older.lisp"))
+              (subseq plain 0 2))
+          (bundle-prune-fixture root)
+          (is equal plain (plan)))))))
+
+(define-test bundled-prune-checks-materialization-once-per-command
+  :parent "report"
+  (with-results-directory (root)
+    (let ((catalog (prune-layout-fixture root))
+          (verify (symbol-function 't::verify-materialized-results))
+          (checks 0)
+          (t::*read-memo* nil))
+      (bundle-prune-fixture root)
+      (unwind-protect
+           (progn
+             (setf (symbol-function 't::verify-materialized-results)
+                   (lambda (results)
+                     (incf checks)
+                     (funcall verify results)))
+             (loop for total from 1 to 2 do
+               (t::prune-runs catalog root :stream (make-broadcast-stream))
+               (is = total checks)))
+        (setf (symbol-function 't::verify-materialized-results) verify)))))
+
 (define-test animated-import-preserves-metadata-and-old-files
   :parent "report"
   (with-results-directory (root)
