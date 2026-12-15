@@ -252,6 +252,9 @@ export TTEST_TERMINAL_SIMULATOR="$work/custom-crt"
 mkdir "$work/legacy-mocks"
 cat >"$work/legacy-mocks/python3" <<'SH'
 #!/usr/bin/env bash
+if [[ ${1-} = -IB && ${2-} = "$LEGACY_EVIDENCE_SCRIPT" ]]; then
+  exec "$LEGACY_REAL_PYTHON" "$@"
+fi
 [ "$1" = -I ] && [ "$2" = scripts/e2e-legacy.py ] && [ "$3" = verify ] || exit 64
 printf '%s\n' "${*:4}" >>"$LEGACY_VERIFY_LOG"
 SH
@@ -259,7 +262,9 @@ chmod +x "$work/legacy-mocks/python3"
 if [ ! -x /usr/bin/env ]; then
   sed -i "1s|^#!/usr/bin/env bash|#!$(command -v bash)|" "$work/legacy-mocks/python3"
 fi
+legacy_real_python=$(command -v python3)
 (cd "$root" && PATH="$work/legacy-mocks:$PATH" LEGACY_VERIFY_LOG="$work/legacy-verify.log" \
+  LEGACY_EVIDENCE_SCRIPT="$root/scripts/evidence.py" LEGACY_REAL_PYTHON="$legacy_real_python" \
   LEGACY_ROSTER_SCRATCH="$work/legacy-roster/" sbcl --script tests/legacy-roster.lisp)
 
 dev_root="$work/dev env root"
