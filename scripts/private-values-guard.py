@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import stat
 import subprocess
 import sys
@@ -327,8 +328,9 @@ class Guard:
         if self.key(path, oid, message) not in self.clean and not self.admitted(memo, oid, path, inherited):
             self.check(read(oid, b'blob'), path, oid, message, inherited, memo)
 
-    def workfile(self, path, parent, name):
+    def workfile(self, path, parent, name, inputs=None):
         info = os.stat(name, dir_fd=parent, follow_symlinks=False)
+        require(inputs is None or stat.S_ISREG(info.st_mode))
         if stat.S_ISLNK(info.st_mode):
             data = os.readlink(name, dir_fd=parent)
         else:
@@ -338,6 +340,10 @@ class Guard:
                 require(os.path.samestat(info, os.fstat(fd)))
                 data = stream.read()
                 require(len(data) == info.st_size and os.fstat(fd).st_mtime_ns == info.st_mtime_ns)
+        if inputs is not None:
+            self.check(path, path)
+            inputs.check(inputs.directory / os.fsdecode(path), data, self.scanner.hits(data, path))
+            return
         oid = hashlib.new(self.algorithm, b'blob %d\0' % len(data) + data).hexdigest().encode()
         inherited = self.baseline.get(path) == oid
         self.check(path, path, inherited=inherited, memo=b'path')
@@ -381,15 +387,19 @@ class Guard:
                     os.close(parent)
         self.admit_tree(self.tree_id([(path, mode, oid) for path, mode, oid, _ in index]))
 
-    def tree(self, root):
+    def tree(self, root, inputs=None):
         def fail(error):
             raise error
         require(not os.path.islink(root) and os.path.isdir(root))
+        if inputs is not None:
+            require(self.scope == 'tree' and Path(root) == inputs.directory == Path(root).resolve(strict=True))
         for directory, dirs, files, parent in os.fwalk(os.fsencode(root), onerror=fail):
+            if inputs is not None:
+                require(not dirs and set(map(os.fsdecode, files)) == inputs.rows.keys())
             for name in [*dirs, *files]:
                 path = os.path.relpath(os.path.join(directory, name), os.fsencode(root))
                 if name in files or stat.S_ISLNK(os.stat(name, dir_fd=parent, follow_symlinks=False).st_mode):
-                    self.workfile(path, parent, name)
+                    self.workfile(path, parent, name, inputs)
                 else:
                     self.check(path, path, inherited=path in self.base_dirs, memo=b'path')
 
@@ -470,7 +480,9 @@ def main():
     subs.add_parser('staged')
     subs.add_parser('merge')
     subs.add_parser('message').add_argument('file')
-    subs.add_parser('tree').add_argument('directory')
+    tree = subs.add_parser('tree')
+    tree.add_argument('directory')
+    tree.add_argument('--inputs-booking', nargs=2, metavar=('BOOKING', 'SHA256'))
     pages = subs.add_parser('pages')
     pages.add_argument('directory')
     pages.add_argument('repo')
@@ -486,7 +498,7 @@ def main():
     try:
         source = private_bytes(CONFIG, 4096)
     except FileNotFoundError:
-        require(setting.stdout.strip() != b'required')
+        require(setting.stdout.strip() != b'required' and not (args.scope == 'tree' and args.inputs_booking))
         print('private guard: no values held', file=sys.stderr)
         return 0
     config = parse_config(source)
@@ -505,7 +517,13 @@ def main():
     elif args.scope in ('tree', 'pages'):
         if args.scope == 'pages' and args.base != '-':
             guard.base_tree(args.base, args.repo)
-        guard.tree(args.directory)
+        inputs = None
+        if args.scope == 'tree' and args.inputs_booking:
+            booking, digest = args.inputs_booking
+            policy = runpy.run_path(str(Path(__file__).with_name('cadr-policy.py')))
+            booked = policy['sessions_inputs'](Path(booking), digest)
+            inputs = policy['InputReceipts'](CONFIG.parent, booked)
+        guard.tree(args.directory, inputs)
     elif args.scope == 'message':
         guard.check(Path(args.file).read_bytes(), b'<message>', message=True)
     elif args.scope == 'refs':
