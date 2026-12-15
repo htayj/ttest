@@ -448,7 +448,7 @@ class Offline(unittest.TestCase):
         tree = DRIVER['lease_tree']
         relay, pump = DRIVER['RELAY'], DRIVER['PUMP']
         for case, predicate in [('starting', None), ('late', 'lease-pumps'), ('foreign', 'lease-pumps'),
-                                ('stuck', 'lease-pumps'), ('unfiltered', 'pump-status'), ('changed', 'lease-pumps')]:
+                                ('stuck', 'lease-pumps'), ('unfiltered', 'pump-filter-pending'), ('changed', 'lease-pumps')]:
             pauses = []
             def children(pid):
                 if pid == 0:
@@ -472,6 +472,58 @@ class Offline(unittest.TestCase):
                     result = error.predicate
                 self.assertEqual(result, predicate or (2, 1, [3, 4, 5, 6], []))
                 self.assertEqual(len(pauses), {'starting': 1, 'changed': 1, 'stuck': 2, 'unfiltered': 2}.get(case, 0))
+
+    def test_driver_capability_refusal(self):
+        main = DRIVER['main']
+        empty = dict.fromkeys(('CapInh', 'CapPrm', 'CapEff', 'CapAmb'), '0')
+        for failure in ('capset', *empty):
+            info = empty if failure == 'capset' else dict(empty, **{failure: '800000000'})
+            libc = Mock()
+            libc.capset.return_value = -1 if failure == 'capset' else 0
+            with self.subTest(failure=failure), patch('ctypes.CDLL', return_value=libc), \
+                    patch.dict(main.__globals__, fields=Mock(return_value=info), preflight=Mock(side_effect=AssertionError)), \
+                    patch.object(subprocess, 'run', side_effect=AssertionError), self.assertRaises(DRIVER['Refused']):
+                main(['booking', 'digest', 'generation', 'canary'])
+            libc.capset.assert_called_once()
+
+    def test_pump_predicates(self):
+        pumps = [3, 4, 5, 6]
+        wait = DRIVER['await_filters']
+        inspect = DRIVER['confinement']
+        valid = dict(Seccomp='2', NoNewPrivs='1', CapInh='0', CapPrm='0', CapEff='0', CapAmb='0')
+        for target in (1, *pumps):
+            for count, predicate in [(0, 'pump-filter-count'), (1, 'pump-filter-pending'), (2, None), (3, 'pump-filter-count')]:
+                def fields(pid):
+                    return {'Seccomp_filters': str(1 if pid == 0 else count if pid == target else 2)}
+                clock = Mock()
+                clock.monotonic.side_effect = [0, .5]
+                with self.subTest(target=target, count=count), patch.dict(wait.__globals__, fields=fields, time=clock,
+                                                                         comm=lambda _: DRIVER['PUMP']):
+                    if predicate is None:
+                        wait(0, 1, pumps)
+                        continue
+                    with self.assertRaises(DRIVER['Refused']) as caught:
+                        wait(0, 1, pumps)
+                    self.assertEqual(caught.exception.predicate, predicate)
+                    clock.sleep.assert_not_called()
+                    self.assertEqual(clock.monotonic.call_count, 2 if count == 1 else 1)
+            for field, value in [(None, None), ('Seccomp', '0'), ('Seccomp', '1'), ('NoNewPrivs', '0'),
+                                 ('CapInh', '1'), ('CapPrm', '1'), ('CapEff', '1'), ('CapAmb', '1')]:
+                def fields(pid):
+                    if pid != target or not field:
+                        return valid
+                    return dict(valid, **{field: value})
+                with self.subTest(target=target, field=field, value=value), patch.dict(inspect.__globals__, fields=fields,
+                        lease_tree=lambda *_: (2, 1, pumps, []), no_inet=lambda _: None, table=lambda _: {},
+                        descriptors=lambda _: {}):
+                    with self.assertRaises(DRIVER['Refused']) as caught:
+                        inspect(0, 0, None, None)
+                    self.assertEqual(caught.exception.predicate, 'pump-privilege' if field else 'pump-descriptors')
+        for predicate in ('pump-filter-count', 'pump-filter-pending', 'pump-privilege'):
+            data = DRIVER['outer'](b'', 'containment', 'probe', RELAY, TEARDOWN, predicate)
+            self.assertEqual(json.loads(data)['predicate'], predicate)
+        with self.assertRaises(ValueError):
+            DRIVER['outer'](b'', 'containment', 'probe', RELAY, TEARDOWN, 'pump-status')
 
     def test_boot_display_exit(self):
         for case in ('exit', 'live', 'foreign'):
@@ -2768,6 +2820,48 @@ ctypes.CDLL(None).pthread_exit(None)
             link.symlink_to(outside)
             with self.assertRaises(ValueError):
                 DRIVER['keep_scan']([keep], CONFIG)
+
+    def test_lease_leftover(self):
+        failed = dict(TEARDOWN, lease=False)
+        with tempfile.TemporaryDirectory() as d, socket.socket(socket.AF_UNIX) as verifier:
+            lease = Path(d, 'lease')
+            path = lease / 'netns-123.sock'
+            def check(expected, helper=123):
+                leftover = DRIVER['lease_leftover'](lease, helper)
+                self.assertEqual(leftover, expected)
+                data = DRIVER['outer'](b'', 'containment', 'probe', RELAY, failed, 'pump-privilege', leftover=leftover)
+                record = json.loads(data)
+                self.assertEqual(record['teardown'], failed)
+                self.assertEqual(record['lease_leftover'], expected)
+                return record
+            check('none')
+            lease.mkdir()
+            record = check('none')
+            with self.assertRaises(ValueError):
+                CODEC['export'](CODEC['encode'](dict(record, lease_leftover=None)))
+            path.touch()
+            check('other')
+            path.unlink()
+            verifier.bind(str(path))
+            check('helper-verifier-socket')
+            if os.geteuid() != 0:
+                mode = lease.stat().st_mode
+                lease.chmod(0o600)
+                try:
+                    check('other')
+                finally:
+                    lease.chmod(mode)
+            check('other', 124)
+            extra = lease / 'extra'
+            extra.touch()
+            check('other')
+            extra.unlink()
+            target = path.rename(Path(d, 'socket'))
+            path.symlink_to(target)
+            check('other')
+        for cleanup, leftover in [(TEARDOWN, 'none'), (failed, None), (failed, 'netns-123.sock'), (failed, True)]:
+            with self.subTest(leftover=leftover), self.assertRaises(ValueError):
+                DRIVER['outer'](b'', 'admission', 'probe', None, cleanup, leftover=leftover)
 
     def test_relay_down(self):
         drive = DRIVER['drive']

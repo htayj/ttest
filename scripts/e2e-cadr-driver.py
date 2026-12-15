@@ -1,3 +1,4 @@
+import ctypes
 import hashlib
 import json
 import os
@@ -132,6 +133,18 @@ def fields(pid):
     return dict(line.split(':', 1) for line in Path(f'/proc/{pid}/status').read_text().splitlines())
 
 
+def no_capabilities(info):
+    return all(int(info[k], 16) == 0 for k in ('CapInh', 'CapPrm', 'CapEff', 'CapAmb'))
+
+
+def drop_driver_capabilities():
+    linux_capability_version_3 = 0x20080522
+    header = (ctypes.c_uint32 * 2)(linux_capability_version_3, 0)
+    empty = (ctypes.c_uint32 * 3 * 2)()
+    require(ctypes.CDLL(None).capset(header, empty) == 0)
+    require(no_capabilities(fields(os.getpid())))
+
+
 def descriptors(pid):
     found = {}
     for fd in Path(f'/proc/{pid}/fd').iterdir():
@@ -183,13 +196,13 @@ def await_filters(helper, relay, pumps):
             if pid != relay:
                 name = comm(pid)
                 require(name == PUMP or (name == RELAY and count == inherited), 'lease-pumps')
-            require(count in (inherited, inherited + 1), 'pump-status')
+            require(count in (inherited, inherited + 1), 'pump-filter-count')
             pending |= count == inherited
         if not pending:
             return
         if time.monotonic() >= deadline:
             require(all(comm(pid) == PUMP for pid in pumps), 'lease-pumps')
-            raise Refused('pump-status')
+            raise Refused('pump-filter-pending')
         time.sleep(.005)
 
 
@@ -214,8 +227,8 @@ def confinement(helper, status_inode, lease, lock, startup=False):
     inet = set(table('udp'))
     for pid in (relay, *pumps):
         info = fields(pid)
-        require(info['Seccomp'].strip() == '2' and info['NoNewPrivs'].strip() == '1', 'pump-status')
-        require(all(int(info[k], 16) == 0 for k in ('CapInh', 'CapPrm', 'CapEff', 'CapAmb')), 'pump-status')
+        require(info['Seccomp'].strip() == '2' and info['NoNewPrivs'].strip() == '1', 'pump-privilege')
+        require(no_capabilities(info), 'pump-privilege')
     pump_pipes = set()
     for pid in pumps:
         held = descriptors(pid)
@@ -348,7 +361,23 @@ def teardown(state, config, plan, role, lease_dir, deadline=10):
             'lease': empty}
 
 
-def outer(inner_data, reason, role, relay, teardown_record, predicate='none', relay_down=None):
+def lease_leftover(lease_dir, helper):
+    try:
+        with os.scandir(lease_dir) as entries:
+            first = next(entries, None)
+            if first is None:
+                return 'none'
+            if (first.name == f'netns-{helper}.sock' and next(entries, None) is None and
+                    stat.S_ISSOCK(first.stat(follow_symlinks=False).st_mode)):
+                return 'helper-verifier-socket'
+    except FileNotFoundError:
+        return 'none'
+    except OSError:
+        pass
+    return 'other'
+
+
+def outer(inner_data, reason, role, relay, teardown_record, predicate='none', relay_down=None, leftover=None):
     try:
         record = CODEC['inner'](inner_data)
     except ValueError:
@@ -373,6 +402,8 @@ def outer(inner_data, reason, role, relay, teardown_record, predicate='none', re
                                         any(any(counts.values()) for counts in relay.values())):
         record = {'status': 'failed', 'reason': 'containment', 'predicate': 'probe'}
     record.update(role=role, relay=relay, relay_down=relay_down, teardown=teardown_record)
+    if leftover is not None:
+        record['lease_leftover'] = leftover
     return CODEC['export'](CODEC['encode'](record))
 
 
@@ -430,12 +461,15 @@ def drive(plan, config, role, generation, lease_dir, lock, clock=time.monotonic)
     if seen and not attested and reason == 'admission':
         reason, predicate = 'containment', 'unattested'
     inner = output if (attested or reason == 'containment') and reason != 'deadline' and b'\n' not in output else b''
-    return outer(inner, reason, role, counts, teardown(state, config, plan, role, lease_dir), predicate, down)
+    cleanup = teardown(state, config, plan, role, lease_dir)
+    leftover = None if cleanup['lease'] else lease_leftover(lease_dir, lease.process.pid)
+    return outer(inner, reason, role, counts, cleanup, predicate, down, leftover)
 
 
 def main(args):
     if len(args) != 4:
         return 69
+    drop_driver_capabilities()
     subprocess.run([sys.executable, '-IB', HERE / 'e2e-dispatch.py', '--check'], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
     private = Path(pwd.getpwuid(os.getuid()).pw_dir) / '.local/state/ttest-mc'
