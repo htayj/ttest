@@ -30,7 +30,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on xterm acting as a VT320 (test demo)](pairs/2026-11-18T150303Z-9543/run.lisp.evidence/2026-11-18T150303Z-9543/1/1/captures/xterm-modified-keys-encoding-modify-other-keys-level-one--demo.png)
+![Spelling out Control-1 on xterm acting as a VT320 (test demo)](../media/23/23293a284b91b66667590708a037619a5f9e132d197236aa76c576d11d637a5c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -57,7 +57,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on xterm acting as a VT320 (test demo)](pairs/2026-11-18T150355Z-d364/run.lisp.evidence/2026-11-18T150355Z-d364/1/1/captures/xterm-modified-keys-encoding-modify-other-keys-level-two--demo.png)
+![Telling Control-Space apart from a zero byte on xterm acting as a VT320 (test demo)](../media/65/6563af356da01fdf07ccaa8595ff4a3490dab6c47cec54a4b85ce190b4bf3b1c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -84,7 +84,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on xterm acting as a VT320 (test demo)](pairs/2026-11-18T150448Z-35e4/run.lisp.evidence/2026-11-18T150448Z-35e4/1/1/captures/xterm-modified-keys-encoding-format-other-keys-selects-csi-u--demo.png)
+![Changing the spelling of Control-1 on xterm acting as a VT320 (test demo)](../media/cd/cd41e5dab75b6fce0fa40a8453ff423279cfbd2b9df9bc77abf0060d7c23bd8a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -111,7 +111,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on xterm acting as a VT320 (test demo)](pairs/2026-11-18T150603Z-b1e8/run.lisp.evidence/2026-11-18T150603Z-b1e8/1/1/captures/xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys--demo.png)
+![Asking the keyboard to report Ctrl and Alt combinations in full on xterm acting as a VT320 (test demo)](../media/5b/5b570201fed7da8173e1d13294c5dbc4c0d6a9f6b5a309eea6b93595b3cd0403.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -138,7 +138,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-![Asking for the keyboard setting through the general settings report on xterm acting as a VT320 (test demo)](pairs/2026-11-18T150653Z-42f3/run.lisp.evidence/2026-11-18T150653Z-42f3/1/1/captures/xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss--demo.png)
+![Asking for the keyboard setting through the general settings report on xterm acting as a VT320 (test demo)](../media/79/798021eaa9a38831212f58c61643b8a6876f3e6a3941143b1508ee9e98ff1294.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

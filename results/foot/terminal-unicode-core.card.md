@@ -42,7 +42,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Adding accents does not advance the cursor on foot on an isolated Wayland display (test demo)](pairs/2026-11-16T200355Z-68cb/run.lisp.evidence/2026-11-16T200355Z-68cb/1/2/captures/terminal-unicode-core-width-clusters--demo.png)
+![Adding accents does not advance the cursor on foot on an isolated Wayland display (test demo)](../media/c0/c0497186e8b27cf211dd0367ac8d7c8a069670de1a2296f76f1b5c95d1bf4bc4.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -69,7 +69,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on foot on an isolated Wayland display (test demo)](pairs/2026-11-16T200355Z-68cb/run.lisp.evidence/2026-11-16T200355Z-68cb/1/4/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on foot on an isolated Wayland display (test demo)](../media/af/af9df4c4d76a3580ad058fcd6a9b37affbb74f5cd2f8c5d76f4a210d0e7b515c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -96,7 +96,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on foot on an isolated Wayland display (test demo)](pairs/2026-11-16T200355Z-68cb/run.lisp.evidence/2026-11-16T200355Z-68cb/1/6/captures/terminal-unicode-core-width-enable--demo.png)
+![The cluster switch reports on after enabling on foot on an isolated Wayland display (test demo)](../media/b4/b449b393df7f62b69cc5eaf59e6877e870b76ccd82c211072eb5199e5119a11a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -123,7 +123,7 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 **What you should see:** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
 
-![Moving back replaces a cluster instead of extending it on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T135746Z-f085/run.lisp.evidence/2026-12-01T135746Z-f085/1/2/captures/terminal-unicode-core-width-overwrite--demo.png)
+![Moving back replaces a cluster instead of extending it on foot on an isolated Wayland display (test demo)](../media/be/bef3d57191cdcfe8005130f293e2bf1480d2d132fd102c7691aca22030b5d346.png)
 
 **Why this could not be scored**
 
@@ -157,7 +157,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The watch starts under 0 on the ruler. Expected and observed advance should both be 2 cells, and mode 2027 should be on (1 or 3). Missing emoji artwork is not an advance failure.
 
-![Text presentation does not narrow a wide watch on foot on an isolated Wayland display (test demo)](pairs/2026-11-16T200355Z-68cb/run.lisp.evidence/2026-11-16T200355Z-68cb/1/10/captures/terminal-unicode-core-width-vs15--demo.png)
+![Text presentation does not narrow a wide watch on foot on an isolated Wayland display (test demo)](../media/ec/ec97ff8de8fde30086a3ef981ea62e83fc327a19deab67e1a52cb27d121d831e.png)
 
 **What went wrong**
 
@@ -187,7 +187,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Emoji presentation expands a heart to two cells on foot on an isolated Wayland display (test demo)](pairs/2026-11-16T200355Z-68cb/run.lisp.evidence/2026-11-16T200355Z-68cb/1/12/captures/terminal-unicode-core-width-vs16--demo.png)
+![Emoji presentation expands a heart to two cells on foot on an isolated Wayland display (test demo)](../media/8e/8e05c59e57ce92be0b070038ce4d74c5df7aca8ee2bf43c7c4f11c7ad521b60c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -214,7 +214,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![A joined emoji stays two cells wide on foot on an isolated Wayland display (test demo)](pairs/2026-11-16T200355Z-68cb/run.lisp.evidence/2026-11-16T200355Z-68cb/1/14/captures/terminal-unicode-core-width-zwj--demo.png)
+![A joined emoji stays two cells wide on foot on an isolated Wayland display (test demo)](../media/b1/b14d2695c6742967827ae6cc29d9dbca1d8253d03a76e5d25a19917ea435fed0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

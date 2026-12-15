@@ -8,5 +8,5 @@ Outcomes show both cold runs (×2 if equal). A protocol pass does not establish 
 
 | Case | Outcomes | Observation | Evidence | Source generation |
 |---|---|---|---|---|
-| [Asking to have pasted text marked as pasted](../../library/bracketed-paste/modes/bracketed-paste-mode-is-stored/README.md) · demo <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  | <img src="../xterm-520/pairs/2026-11-18T170652Z-4ba3/run.lisp.evidence/2026-11-18T170652Z-4ba3/1/1/captures/bracketed-paste-modes-bracketed-paste-mode-is-stored--demo.png" alt="Captured terminal output" width="240"> | [2026-11-18T170652Z-4ba3](../xterm-520/pairs/2026-11-18T170652Z-4ba3/run.lisp) |
-| stored <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-11-18T170629Z-d2da](../xterm-520/pairs/2026-11-18T170629Z-d2da/run.lisp) |
+| [Asking to have pasted text marked as pasted](../../library/bracketed-paste/modes/bracketed-paste-mode-is-stored/README.md) · demo <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  | <img src="../media/78/7822a109906c8d535797db730e8722b53f31f647d9c3f32671d61450ec8b3797.png" alt="Captured terminal output" width="240"> | [2026-11-18T170652Z-4ba3](../xterm-520/pairs/2026-11-18T170652Z-4ba3.tar.zst) |
+| stored <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-11-18T170629Z-d2da](../xterm-520/pairs/2026-11-18T170629Z-d2da.tar.zst) |

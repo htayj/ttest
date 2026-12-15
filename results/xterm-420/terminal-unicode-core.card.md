@@ -69,7 +69,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on xterm acting as a VT420 (test demo)](pairs/2026-11-18T000800Z-6a12/run.lisp.evidence/2026-11-18T000800Z-6a12/1/1/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on xterm acting as a VT420 (test demo)](../media/7e/7e75db85ff2ecbee22e38ffd7d8b4a76e2d103dcba59756b648b47d8aaba5ac0.png)
 
 **What went wrong**
 
@@ -99,7 +99,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on xterm acting as a VT420 (test demo)](pairs/2026-11-18T000953Z-b839/run.lisp.evidence/2026-11-18T000953Z-b839/1/1/captures/terminal-unicode-core-width-enable--demo.png)
+![The cluster switch reports on after enabling on xterm acting as a VT420 (test demo)](../media/b3/b305ae5d1ace6bbb5e2cfa46fc3eb9007679b45ad961ed9f7831eafde58f9d80.png)
 
 **What went wrong**
 

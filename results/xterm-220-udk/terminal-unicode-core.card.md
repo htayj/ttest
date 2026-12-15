@@ -42,7 +42,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Adding accents does not advance the cursor on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-17T191001Z-23ad/run.lisp.evidence/2026-11-17T191001Z-23ad/1/1/captures/terminal-unicode-core-width-clusters--demo.png)
+![Adding accents does not advance the cursor on xterm with a VT220 programmable keyboard (test demo)](../media/d8/d807f0a78bae03e30d69f635ba8d9713ea2b996bdb8546ae02bc4da571394dd8.png)
 
 **Why this could not be scored**
 
@@ -74,7 +74,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-17T191119Z-8e9b/run.lisp.evidence/2026-11-17T191119Z-8e9b/1/1/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on xterm with a VT220 programmable keyboard (test demo)](../media/7e/7e75db85ff2ecbee22e38ffd7d8b4a76e2d103dcba59756b648b47d8aaba5ac0.png)
 
 **Why this could not be scored**
 
@@ -106,7 +106,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-17T191207Z-d983/run.lisp.evidence/2026-11-17T191207Z-d983/1/1/captures/terminal-unicode-core-width-enable--demo.png)
+![The cluster switch reports on after enabling on xterm with a VT220 programmable keyboard (test demo)](../media/33/33cfb92a04830f840d01bdfef3226a6c3e4d9ce894f6ff913e5bc4f6cb69a54d.png)
 
 **Why this could not be scored**
 
@@ -138,7 +138,7 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 **What you should see:** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
 
-![Moving back replaces a cluster instead of extending it on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-17T191256Z-e2e0/run.lisp.evidence/2026-11-17T191256Z-e2e0/1/1/captures/terminal-unicode-core-width-overwrite--demo.png)
+![Moving back replaces a cluster instead of extending it on xterm with a VT220 programmable keyboard (test demo)](../media/1c/1cf258171ae687e8896f19ad81dc5e6bd7bbee00c5820673ed686cc488b4e6cf.png)
 
 **Why this could not be scored**
 
@@ -170,7 +170,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The watch starts under 0 on the ruler. Expected and observed advance should both be 2 cells, and mode 2027 should be on (1 or 3). Missing emoji artwork is not an advance failure.
 
-![Text presentation does not narrow a wide watch on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-17T191344Z-edcd/run.lisp.evidence/2026-11-17T191344Z-edcd/1/1/captures/terminal-unicode-core-width-vs15--demo.png)
+![Text presentation does not narrow a wide watch on xterm with a VT220 programmable keyboard (test demo)](../media/78/78733faace63d9cfae0bed366d2bd4293f5efe3485c5a83ee3008d211a589f45.png)
 
 **Why this could not be scored**
 
@@ -202,7 +202,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Emoji presentation expands a heart to two cells on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-17T191432Z-bf2f/run.lisp.evidence/2026-11-17T191432Z-bf2f/1/1/captures/terminal-unicode-core-width-vs16--demo.png)
+![Emoji presentation expands a heart to two cells on xterm with a VT220 programmable keyboard (test demo)](../media/d0/d0466350850bfcf48e1b042b8a02a61c1a02832bd3ff3050a4e5137c09a635ff.png)
 
 **Why this could not be scored**
 
@@ -234,7 +234,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![A joined emoji stays two cells wide on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-17T191521Z-9d16/run.lisp.evidence/2026-11-17T191521Z-9d16/1/1/captures/terminal-unicode-core-width-zwj--demo.png)
+![A joined emoji stays two cells wide on xterm with a VT220 programmable keyboard (test demo)](../media/c1/c1cc81adb6c9b8f043f85fe2dfcc5a73bbcae0902a3b2a930af68787f15c014c.png)
 
 **Why this could not be scored**
 

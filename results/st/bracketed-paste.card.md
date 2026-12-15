@@ -28,7 +28,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on st in an isolated X11 window (test demo)](pairs/2026-11-16T220027Z-7894/run.lisp.evidence/2026-11-16T220027Z-7894/1/1/captures/bracketed-paste-events-paste-wraps-when-enabled--demo.png)
+![Marking pasted text on st in an isolated X11 window (test demo)](../media/aa/aa9a46d7618c9c76a90a2d4bbbe0f97d2538b987d087d6fdfb47021eff4156a8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on st in an isolated X11 window (test demo)](pairs/2026-11-16T220129Z-c5e6/run.lisp.evidence/2026-11-16T220129Z-c5e6/1/1/captures/bracketed-paste-events-paste-unwrapped-when-disabled--demo.png)
+![Leaving pasted text unmarked on st in an isolated X11 window (test demo)](../media/cc/cc9d0847cecff4bcdcc3ab75416e12399646a3feda4e923692b17698c55d481e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,7 +82,7 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on st in an isolated X11 window (test demo)](pairs/2026-11-16T220056Z-9113/run.lisp.evidence/2026-11-16T220056Z-9113/1/1/captures/bracketed-paste-modes-bracketed-paste-mode-is-stored--demo.png)
+![Asking to have pasted text marked as pasted on st in an isolated X11 window (test demo)](../media/5c/5ca44d819599fb1978547e070d332e6d5353854d32a48fd1f41c6d09c11e3e78.png)
 
 **Why this could not be scored**
 

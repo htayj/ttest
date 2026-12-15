@@ -30,7 +30,7 @@ The four arrow keys send cursor movements in normal mode and application reports
 
 **What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
 
-![Arrow keys switch their reports on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-16T201436Z-da0d/run.lisp.evidence/2026-11-16T201436Z-da0d/1/1/captures/dec-vt100-keyboard-decckm-selects-cursor-encoding--demo.png)
+![Arrow keys switch their reports on xterm with a VT220 programmable keyboard (test demo)](../media/e8/e8d57597e1ddbf88f918e4a086e2005b618cd8e11b53cf94368cc33db9c2dfcb.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -57,13 +57,13 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
 
-![A line of wider letters on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T074656Z-2f76/run.lisp.evidence/2026-11-24T074656Z-2f76/1/1/captures/dec-vt100-rendering-decdwl-doubles-glyph-width--glyph-glyph-s0.png)
+![A line of wider letters on xterm with a VT220 programmable keyboard (test glyph)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![A line of wider letters on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T074656Z-2f76/run.lisp.evidence/2026-11-24T074656Z-2f76/1/1/captures/dec-vt100-rendering-decdwl-doubles-glyph-width--glyph-glyph-s1.png)
+![A line of wider letters on xterm with a VT220 programmable keyboard (test glyph)](../media/96/96db1d1b34e69687c15f1b58264e75be31480b621aa7f7f93c4849cb09181d1e.png)
 
-![A line of wider letters on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T074656Z-2f76/run.lisp.evidence/2026-11-24T074656Z-2f76/1/1/captures/dec-vt100-rendering-decdwl-doubles-glyph-width--glyph-glyph-s2.png)
+![A line of wider letters on xterm with a VT220 programmable keyboard (test glyph)](../media/8a/8a238a823f7b8d6912014d81cc7fd50807a8ff762be4280ae6f560381d7d8bfb.png)
 
-![A line of wider letters on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T074656Z-2f76/run.lisp.evidence/2026-11-24T074656Z-2f76/1/1/captures/dec-vt100-rendering-decdwl-doubles-glyph-width--glyph-glyph.png)
+![A line of wider letters on xterm with a VT220 programmable keyboard (test glyph)](../media/8d/8d8f85c91599a7a74e3669bcd2e8a7774532f55a7f933d7077d038da7eb3dc7c.png)
 
 - Test *glyph*: Counted in the scaled glyph class. The wide letters match the pinned DejaVu Sans Mono drawn twice as wide at unchanged height, pixel for pixel. This compares visible letters, not DEC hardware or how many columns the row accepts.
 
@@ -88,13 +88,13 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
 
-![Two rows make one tall line on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T074656Z-2f76/run.lisp.evidence/2026-11-24T074656Z-2f76/1/2/captures/dec-vt100-rendering-decdhl-draws-two-halves--glyph-glyph-s0.png)
+![Two rows make one tall line on xterm with a VT220 programmable keyboard (test glyph)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Two rows make one tall line on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T074656Z-2f76/run.lisp.evidence/2026-11-24T074656Z-2f76/1/2/captures/dec-vt100-rendering-decdhl-draws-two-halves--glyph-glyph-s1.png)
+![Two rows make one tall line on xterm with a VT220 programmable keyboard (test glyph)](../media/93/93857e90d66621099401baf93f3e047b4c954930ed5d03b36b19d3e8b5a846c4.png)
 
-![Two rows make one tall line on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T074656Z-2f76/run.lisp.evidence/2026-11-24T074656Z-2f76/1/2/captures/dec-vt100-rendering-decdhl-draws-two-halves--glyph-glyph-s2.png)
+![Two rows make one tall line on xterm with a VT220 programmable keyboard (test glyph)](../media/62/62bb9abdb8b468661ad5ebc0d40cdacaa0ff2a643d16a0f04034b46c84ea79a0.png)
 
-![Two rows make one tall line on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T074656Z-2f76/run.lisp.evidence/2026-11-24T074656Z-2f76/1/2/captures/dec-vt100-rendering-decdhl-draws-two-halves--glyph-glyph.png)
+![Two rows make one tall line on xterm with a VT220 programmable keyboard (test glyph)](../media/f7/f7f055b1b062986cff585242894fde8a01affda26abe7fa896a204af4625c350.png)
 
 - Test *glyph*: Counted in the scaled glyph class. The rows together look exactly like xterm's own font (the pinned DejaVu Sans Mono) drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This shows the picture matches xterm's font enlarged; it does not show how a DEC terminal draws double-size letters, which row drew which half, or how many columns the rows accept.
 
@@ -119,15 +119,15 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. A Z twice as wide, about halfway across the screen, means the row stayed wide.
 
-![A wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/1/captures/dec-vt100-rendering-decswl-draws-single-width-again--glyph-glyph-s0.png)
+![A wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test glyph)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![A wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/1/captures/dec-vt100-rendering-decswl-draws-single-width-again--glyph-glyph-k1.png)
+![A wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test glyph)](../media/44/448e371178be5cbc1a5f621711a44a96f3f730084ecb1253bb55c8917f132c80.png)
 
-![A wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/1/captures/dec-vt100-rendering-decswl-draws-single-width-again--glyph-glyph-s1.png)
+![A wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test glyph)](../media/fe/fe1055434dc59a690a8c4e4971957b979947649bf2634479a79448436b27b28a.png)
 
-![A wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/1/captures/dec-vt100-rendering-decswl-draws-single-width-again--glyph-glyph-s2.png)
+![A wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test glyph)](../media/d8/d89fae39f1c7c896962eafee0c5830805f0badf9266fc7d4107bc6887da29749.png)
 
-![A wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test glyph)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/1/captures/dec-vt100-rendering-decswl-draws-single-width-again--glyph-glyph.png)
+![A wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test glyph)](../media/37/378c9e512ae6b294d8cf47b0f88f3f0f5b21359b67070956bb0985f971bfc74b.png)
 
 - Test *glyph*: Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row.
 
@@ -152,25 +152,25 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. Wide letters on row 5 mean the erase did not return the line to single width.
 
-![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-two)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/2/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-two-glyph-s0.png)
+![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-two)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-two)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/2/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-two-glyph-k1.png)
+![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-two)](../media/20/207370b50f6df2d5ec8ebe3fc0f985066b46602c92c8e6d62324d3f6bfbfdc90.png)
 
-![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-two)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/2/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-two-glyph-s1.png)
+![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-two)](../media/fe/fe1055434dc59a690a8c4e4971957b979947649bf2634479a79448436b27b28a.png)
 
-![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-two)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/2/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-two-glyph-s2.png)
+![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-two)](../media/d8/d89fae39f1c7c896962eafee0c5830805f0badf9266fc7d4107bc6887da29749.png)
 
-![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-two)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/2/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-two-glyph.png)
+![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-two)](../media/c7/c7944103b064176a1df5937267ca2ddcd2d37022aca766878d34cc4fd509f3ef.png)
 
-![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-zero-from-above)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/3/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-zero-from-above-glyph-s0.png)
+![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-zero-from-above)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-zero-from-above)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/3/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-zero-from-above-glyph-k1.png)
+![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-zero-from-above)](../media/20/207370b50f6df2d5ec8ebe3fc0f985066b46602c92c8e6d62324d3f6bfbfdc90.png)
 
-![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-zero-from-above)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/3/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-zero-from-above-glyph-s1.png)
+![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-zero-from-above)](../media/fe/fe1055434dc59a690a8c4e4971957b979947649bf2634479a79448436b27b28a.png)
 
-![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-zero-from-above)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/3/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-zero-from-above-glyph-s2.png)
+![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-zero-from-above)](../media/d8/d89fae39f1c7c896962eafee0c5830805f0badf9266fc7d4107bc6887da29749.png)
 
-![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-zero-from-above)](pairs/2026-11-24T075037Z-278f/run.lisp.evidence/2026-11-24T075037Z-278f/1/3/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-zero-from-above-glyph.png)
+![An erased wide line drawn at normal width again on xterm with a VT220 programmable keyboard (test ed-zero-from-above)](../media/c7/c7944103b064176a1df5937267ca2ddcd2d37022aca766878d34cc4fd509f3ef.png)
 
 - Test *ed-two*: Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row.
 - Test *ed-zero-from-above*: Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row.

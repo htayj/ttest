@@ -28,7 +28,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on foot on an isolated Wayland display (test demo)](pairs/2026-11-20T185753Z-5c52/run.lisp.evidence/2026-11-20T185753Z-5c52/1/2/captures/bracketed-paste-events-paste-wraps-when-enabled--demo.png)
+![Marking pasted text on foot on an isolated Wayland display (test demo)](../media/6a/6ab7cd6fda4955dc665e23a11eb87ff4ceed367b7aa5abe0996838125ba5bad9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on foot on an isolated Wayland display (test demo)](pairs/2026-11-20T185753Z-5c52/run.lisp.evidence/2026-11-20T185753Z-5c52/1/4/captures/bracketed-paste-events-paste-unwrapped-when-disabled--demo.png)
+![Leaving pasted text unmarked on foot on an isolated Wayland display (test demo)](../media/b8/b8255087eb361a599190bfd010b3d826ed332139a780b7714c685694efbbfc6e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,7 +82,7 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on foot on an isolated Wayland display (test demo)](pairs/2026-11-20T185753Z-5c52/run.lisp.evidence/2026-11-20T185753Z-5c52/1/6/captures/bracketed-paste-modes-bracketed-paste-mode-is-stored--demo.png)
+![Asking to have pasted text marked as pasted on foot on an isolated Wayland display (test demo)](../media/e4/e438fb576069e97ec6021452e70ff4a4e16a6b7690c0f06550a5b94acf5ea656.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

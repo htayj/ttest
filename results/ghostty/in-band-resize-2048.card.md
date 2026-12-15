@@ -30,7 +30,7 @@ Programs can ask for automatic messages whenever the window size changes. This e
 
 **What you should see:** Terminal answered should say reset (2), matching Correct answer. The initial size message is collected separately before the switch is queried.
 
-![Remembering the resize-report switch on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/2/captures/in-band-resize-2048-modes-resize-mode-is-stored--demo.png)
+![Remembering the resize-report switch on Ghostty GUI in an isolated X11 window (test demo)](../media/f9/f9d213103c4db8a342d997c2d49e98f5794d3ef3ddad7d5da805dbd8385970dd.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -57,7 +57,7 @@ A program should learn the current window size as soon as it requests automatic 
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on sends the current size on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/4/captures/in-band-resize-2048-reports-resize-enable-notifies--demo.png)
+![Turning size messages on sends the current size on Ghostty GUI in an isolated X11 window (test demo)](../media/2f/2f3991e4d5213931816058e5efc0b1b5b823d8344bb11e72ae669a621906b367.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -84,7 +84,7 @@ Asking again for size messages should send the current size again, even though t
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on again sends another message on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/6/captures/in-band-resize-2048-reports-resize-reenable-notifies--demo.png)
+![Turning size messages on again sends another message on Ghostty GUI in an isolated X11 window (test demo)](../media/f7/f7c6451abdc79780c05adfee48bc4efb73c445aad807972b5197e580bd34709d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -111,9 +111,9 @@ When a window is resized from outside, the program should receive its new usable
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Resizing the window sends its completed new size on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-resized.png)
+![Resizing the window sends its completed new size on Ghostty GUI in an isolated X11 window (test demo)](../media/9f/9f1101a733451b1954836267986509b11d482c5b99f8f666f7d94614167e6d96.png)
 
-![Resizing the window sends its completed new size on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-restored.png)
+![Resizing the window sends its completed new size on Ghostty GUI in an isolated X11 window (test demo)](../media/6c/6c7791887e58f31c1da910660d164be626e208038bc4585f3de3ad078bacf52c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -141,9 +141,9 @@ Turning automatic messages off should stop size-change messages, not stop the te
 
 **What you should see:** Expected escaped bytes says empty; Observed escaped bytes should show an empty capture, not a size message. The separately labelled channel-health answer should report row 12, column 7.
 
-![Turning size messages off stops automatic updates on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-resized.png)
+![Turning size messages off stops automatic updates on Ghostty GUI in an isolated X11 window (test demo)](../media/29/29e99831750fbce2f4d6def130bf8d95fa311460435dfa049111d46da1e30f2c.png)
 
-![Turning size messages off stops automatic updates on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-restored.png)
+![Turning size messages off stops automatic updates on Ghostty GUI in an isolated X11 window (test demo)](../media/37/37ebc89b84ea72b2d61b506bc1a46bbc5bb1950c19868d6eaa535a9a364d1a2a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

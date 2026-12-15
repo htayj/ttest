@@ -153,7 +153,7 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving back one character on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/232/captures/ecma-48-controls-bs-moves-back-one-position--demo.png)
+![Moving back one character on xterm acting as a VT102 (test demo)](../media/de/de74a1c32d09299a2a4311aa5ee78cba9817bf9819129e013edd05281dd45fb7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -180,7 +180,7 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 **What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
 
-![Returning to the start of a line on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/234/captures/ecma-48-controls-cr-moves-to-line-home--demo.png)
+![Returning to the start of a line on xterm acting as a VT102 (test demo)](../media/5c/5c369a5a02acb16ef58c0738663e3fee6fbc1854cf11b9dda64446a026a8757d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -207,7 +207,7 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 **What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving down without returning left on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/236/captures/ecma-48-controls-lf-moves-to-following-line--demo.png)
+![Moving down without returning left on xterm acting as a VT102 (test demo)](../media/34/34c6df52cc2cd801e2f8395f1974c5fa38bfb30a9796a3788fa289b4a27ab718.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -234,7 +234,7 @@ This old printer control asks for the next line tabulation stop. The character p
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a vertical tab on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/238/captures/ecma-48-controls-vt-preserves-character-position--demo.png)
+![Keeping the column during a vertical tab on xterm acting as a VT102 (test demo)](../media/3d/3d25445d7fc91bb2e3685a121603711a1524f2930c7676eb42f24465af7872ca.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -261,7 +261,7 @@ This old printer control asks for the page home line of the next form or page. T
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a form feed on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/240/captures/ecma-48-controls-ff-preserves-character-position--demo.png)
+![Keeping the column during a form feed on xterm acting as a VT102 (test demo)](../media/2c/2c668239b9dcb4b5768d8bffcf45ea222bbbc5438e9c70cef337119f19d8371f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -288,7 +288,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/6/captures/ecma-48-cursor-cup--demo.png)
+![Jumping the cursor to a row and column on xterm acting as a VT102 (test demo)](../media/ec/ec09d10d0b4dd28b27773408698d38e6578c24b2037ad9ee832bfb3ff7d95dce.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -315,7 +315,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/245/captures/ecma-48-cursor-cup-default-parameters--demo.png)
+![Leaving out the row or column of a cursor jump on xterm acting as a VT102 (test demo)](../media/d2/d27f571384af6c3eee86d48e2dd76f7b0980ae34ccff73c59b9feccdc3e6b053.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -342,7 +342,7 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 **What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor up on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/248/captures/ecma-48-cursor-cuu-moves-cursor-up--demo.png)
+![Moving the cursor up on xterm acting as a VT102 (test demo)](../media/be/be3627ac6562c2f57c44feac3946de44f869fa517cc76d14eb605bacfb83c67f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -369,7 +369,7 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 **What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor down on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/251/captures/ecma-48-cursor-cud-moves-cursor-down--demo.png)
+![Moving the cursor down on xterm acting as a VT102 (test demo)](../media/55/5589b1533fe5c66e7d4fdc82240ff25dfa85c67e060ac84a4b0c2e4e3e98e07d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -396,7 +396,7 @@ A program can move the cursor a given number of columns to the right on the same
 
 **What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/254/captures/ecma-48-cursor-cuf-moves-cursor-right--demo.png)
+![Moving the cursor right on xterm acting as a VT102 (test demo)](../media/e9/e9c9b86e8b32046743d55912283d183b5db1d3bb8cb6b062f3a34252c4f0d09d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -423,7 +423,7 @@ A program can move the cursor a given number of columns to the left on the same 
 
 **What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor left on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/257/captures/ecma-48-cursor-cub-moves-cursor-left--demo.png)
+![Moving the cursor left on xterm acting as a VT102 (test demo)](../media/45/4596c323998b1f22c4570669df6a9d69dd09ba16a0b7d8c1c51a200e721d14c8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -450,7 +450,7 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 **What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
 
-![Jumping the cursor to a row and column (second form) on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/262/captures/ecma-48-cursor-hvp-moves-cursor-to-line-and-column--demo.png)
+![Jumping the cursor to a row and column (second form) on xterm acting as a VT102 (test demo)](../media/37/377b8cc547c78e7921b9d550f58b0cc63bdf887e80bf464c5ba1301e8c358e3a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -477,7 +477,7 @@ A program can delete a given number of characters at the cursor, pulling the res
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
-![Deleting characters from a row on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/83/captures/ecma-48-edit-dch-deletes-characters--demo.png)
+![Deleting characters from a row on xterm acting as a VT102 (test demo)](../media/71/711a2dec84a4385a82b16bd18dc9f9689aa13d6eb91218ff21b4cd33d972e455.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -507,7 +507,7 @@ A program can open up a given number of empty rows at the cursor's row, pushing 
 
 **What you should see:** Five numbered lines were written on rows 8 to 12 and two blank rows were inserted at row 10. Line 1 and line 2 stay on rows 8 and 9, rows 10 and 11 are empty, and lines 3, 4 and 5 now sit on rows 12, 13 and 14, each still saying the row it was written on. When insertion fails the five lines are still together on rows 8 to 12; when the wrong number of rows opens, the gap has a different height.
 
-![Inserting blank rows on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/86/captures/ecma-48-edit-il-inserts-blank-lines--demo.png)
+![Inserting blank rows on xterm acting as a VT102 (test demo)](../media/0f/0fa6a65aedc090c7afba5895623388477df44898cdd66e3e5c5e998abe039756.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -537,7 +537,7 @@ A program can delete a given number of rows starting at the cursor's row, pullin
 
 **What you should see:** Seven numbered lines were written on rows 8 to 14 and two rows were deleted at row 10. Lines 1 and 2 stay on rows 8 and 9, lines 3 and 4 are gone, and lines 5, 6 and 7 now sit on rows 10, 11 and 12, each still saying the row it was written on; rows 13 and 14 are empty. When deletion fails, lines 3 and 4 are still there; when the wrong number of rows goes, a different line follows line 2.
 
-![Deleting rows on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/89/captures/ecma-48-edit-dl-deletes-lines--demo.png)
+![Deleting rows on xterm acting as a VT102 (test demo)](../media/82/824c09b5eae988fba4cbf1c7200fa0e6bb0a343994cdeae6af5ab2b74dbaa098.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -567,7 +567,7 @@ A terminal can be switched between overwriting text, like a typewriter, and inse
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
-![Typing in insert mode on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/92/captures/ecma-48-edit-irm-inserts-written-characters--demo.png)
+![Typing in insert mode on xterm acting as a VT102 (test demo)](../media/5d/5d9797fc4df916be3784d9b3c59991f35e59a25bc81018b8939e12f9b754f9ec.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -597,7 +597,7 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/95/captures/ecma-48-erase-ed-zero-erases-to-end-of-screen--demo.png)
+![Erasing from the cursor to the end of the screen on xterm acting as a VT102 (test demo)](../media/bf/bf7853bc384ee2210ab034f64ea4b98861ac441b7e35d380ced2abf1182aab47.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -627,7 +627,7 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/97/captures/ecma-48-erase-ed-one-erases-from-start-of-screen--demo.png)
+![Erasing from the top of the screen to the cursor on xterm acting as a VT102 (test demo)](../media/04/04df1e753ac59756fc415e817d1b3597d2f460902d16fd24f8ba66de059a2151.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -656,7 +656,7 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/99/captures/ecma-48-erase-ed-two-erases-whole-screen--demo.png)
+![Clearing the whole screen on xterm acting as a VT102 (test demo)](../media/1c/1c010490c1352d4b69600df07972f56380e3e51cbed155f7b6e62174fb1bd89d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -685,7 +685,7 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/102/captures/ecma-48-erase-el-zero-erases-to-end-of-line--demo.png)
+![Erasing from the cursor to the end of the row on xterm acting as a VT102 (test demo)](../media/4f/4f1385fa3ae7d1caa410dfb489e6b36d89313f592bdda335335e5a8c21ed1833.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -715,7 +715,7 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/104/captures/ecma-48-erase-el-one-erases-from-start-of-line--demo.png)
+![Erasing from the start of the row to the cursor on xterm acting as a VT102 (test demo)](../media/a1/a1a9584bee49913759ce5a709e6984a584ed0cc216a58525dc5cf98d779a490f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -744,7 +744,7 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/106/captures/ecma-48-erase-el-two-erases-whole-line--demo.png)
+![Erasing the whole row on xterm acting as a VT102 (test demo)](../media/94/94ca72ee25d10cb8f545d910ce7cbaa74c21aa950c23aa6c3bdc36278d8746b5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -773,7 +773,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on xterm acting as a VT102 (test demo)](../media/06/06f8c97ea17a2112e4b520536dce84b3310c7ea7877e9fab6822c1b2460c32b3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -800,7 +800,7 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 **What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
 
-![Asking the terminal what kind of device it is on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/291/captures/ecma-48-reports-da-request-answered--demo.png)
+![Asking the terminal what kind of device it is on xterm acting as a VT102 (test demo)](../media/3c/3cf5bf1d2360204b9018aa319a630004efea32ace72391fa6b062b8a7d3fd401.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -827,7 +827,7 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 **What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
 
-![Asking the terminal whether it is working on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/293/captures/ecma-48-reports-dsr-five-answered-with-status--demo.png)
+![Asking the terminal whether it is working on xterm acting as a VT102 (test demo)](../media/01/01335776cee1b5ecd70cffeb726af17e616e337d00f85b103208b23cff1b4884.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -854,7 +854,7 @@ A program can move the cursor to the start of the next row with a single code, d
 
 **What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
 
-![Going to the start of the next row in one step on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/296/captures/ecma-48-scroll-nel-moves-to-start-of-next-line--demo.png)
+![Going to the start of the next row in one step on xterm acting as a VT102 (test demo)](../media/61/6186d7496abd29f5d0f462877bbb9533160bad653c3c168ed0c016c8e17fabc1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -881,7 +881,7 @@ A program can step the cursor up one row in the same column with a single code, 
 
 **What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
 
-![Stepping the cursor up one row on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/299/captures/ecma-48-scroll-ri-moves-cursor-up-one-line--demo.png)
+![Stepping the cursor up one row on xterm acting as a VT102 (test demo)](../media/ac/ac447e77c46e2bcdd6ee576f382cdfef04b721e5a619eab7e816f1ee301d1bfb.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -908,7 +908,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/108/captures/ecma-48-sgr-sgr-one-selects-bold--demo.png)
+![Bold text on xterm acting as a VT102 (test demo)](../media/ce/ce172d2e41ea7ee57caaa76ca14cab8e4425054abc7ba76ab198a88e4cec9d60.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -937,7 +937,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/110/captures/ecma-48-sgr-sgr-four-selects-underline--demo.png)
+![Underlined text on xterm acting as a VT102 (test demo)](../media/7f/7fa9597cf0c9850510328b82a7aa4c828624c7e5581d491220898112da68b8b6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -966,7 +966,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/112/captures/ecma-48-sgr-sgr-five-selects-blink--demo.gif)
+![Blinking text on xterm acting as a VT102 (test demo)](../media/3b/3b4dc016423d406d606a86f90dab1627ef392f8bda05a29e410b382d74aa79d3.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
@@ -997,7 +997,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/114/captures/ecma-48-sgr-sgr-seven-selects-negative-image--demo.png)
+![Reverse-video text on xterm acting as a VT102 (test demo)](../media/33/33965b2d758f8afd9714435411be407acbd676046eb8ca2d10f2582c6eca3baf.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1026,7 +1026,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/117/captures/ecma-48-sgr-sgr-zero-cancels-all-renditions--demo.gif)
+![Switching all text styles off at once on xterm acting as a VT102 (test demo)](../media/66/664cc09893b8044fc37665133ddcd460f6676881cb92483fafecac7a6c731e18.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -1058,7 +1058,7 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on xterm acting as a VT102 (test demo)](run-2026-11-15T221101Z.lisp.evidence/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition--demo.png)
+![Switching one text style off on xterm acting as a VT102 (test demo)](../media/2e/2e335b4a04a6395754a1ababd2f06aacfbcbdbea0d5c17d91e063e4b7e3140cc.png)
 
 **Why this could not be scored**
 
@@ -1095,7 +1095,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/313/captures/ecma-48-tabs-hts-sets-tab-stop--demo.png)
+![Setting a tab stop on xterm acting as a VT102 (test demo)](../media/ea/ea38b44adf96fea39eb3feb9db26dceea4f78367f40e1c91bd6ee9a6e388564f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1122,7 +1122,7 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/315/captures/ecma-48-tabs-tbc-zero-clears-stop-at-cursor--demo.png)
+![Removing one tab stop on xterm acting as a VT102 (test demo)](../media/15/158692a66b86ba033c081a0646a1a81f4b567d5055400b2ee6ec53bb9e894ee1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1149,7 +1149,7 @@ When a program sends the code for removing tab stops without a number, the termi
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop with the short form on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/317/captures/ecma-48-tabs-tbc-no-parameter-means-zero--demo.png)
+![Removing one tab stop with the short form on xterm acting as a VT102 (test demo)](../media/6e/6ec9fa7b4e0b8bd00c88cd615d3457fe4fb46aee3d36e54ccb0c6020419e5edf.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1176,7 +1176,7 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 **What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
 
-![Removing all tab stops on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/319/captures/ecma-48-tabs-tbc-three-clears-all-stops--demo.png)
+![Removing all tab stops on xterm acting as a VT102 (test demo)](../media/54/54d84f56e3475dcb19c99ab083355acab714cd10c36f7374248ad9a865e92872.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1203,17 +1203,17 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on xterm acting as a VT102, enlarged (test designate-special-graphics)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/10/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph.png)
+![Switching the main character set on xterm acting as a VT102, enlarged (test designate-special-graphics)](../media/16/16a4c1fdc93b92c2711fad5dac95ea8f5f1f2dac59a7c79b619cc0183904249b.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Switching the main character set on xterm acting as a VT102, enlarged (test designate-ascii-again)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/11/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph.png)
+![Switching the main character set on xterm acting as a VT102, enlarged (test designate-ascii-again)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test designate-special-graphics: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/10/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/10/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/10/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test designate-special-graphics: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e9/e9ff7532ab44cf26a6bf9e06e8d25898471d2fb3c7a63db47caa125942b36e3a.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test designate-ascii-again: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/11/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/11/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/11/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test designate-ascii-again: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bb/bb2f76b20be1333eca4c25093e26b5ca3510ac8dd317748bd451a798177e1149.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d6/d67629989438f7b52e0095f56b331cbab8251adf8367b22e076a60819b484461.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *designate-special-graphics*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
 - Test *designate-ascii-again*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
@@ -1242,17 +1242,17 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on xterm acting as a VT102, enlarged (test no-effect-before-so)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/12/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph.png)
+![Loading the second character set does not switch to it on xterm acting as a VT102, enlarged (test no-effect-before-so)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Loading the second character set does not switch to it on xterm acting as a VT102, enlarged (test effect-after-so)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/13/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph.png)
+![Loading the second character set does not switch to it on xterm acting as a VT102, enlarged (test effect-after-so)](../media/16/16a4c1fdc93b92c2711fad5dac95ea8f5f1f2dac59a7c79b619cc0183904249b.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test no-effect-before-so: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/12/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/12/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/12/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test no-effect-before-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bb/bb2f76b20be1333eca4c25093e26b5ca3510ac8dd317748bd451a798177e1149.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d6/d67629989438f7b52e0095f56b331cbab8251adf8367b22e076a60819b484461.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test effect-after-so: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/13/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/13/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/13/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test effect-after-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e9/e9ff7532ab44cf26a6bf9e06e8d25898471d2fb3c7a63db47caa125942b36e3a.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *no-effect-before-so*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
 - Test *effect-after-so*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
@@ -1281,17 +1281,17 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on xterm acting as a VT102, enlarged (test so-then-si)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/14/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph.png)
+![Flipping between the two character sets on xterm acting as a VT102, enlarged (test so-then-si)](../media/25/25e4b84b4981868bad8abaa0960236c8349144a78e96713ffcc4adf22da7f2a0.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Flipping between the two character sets on xterm acting as a VT102, enlarged (test shift-lasts)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/15/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph.png)
+![Flipping between the two character sets on xterm acting as a VT102, enlarged (test shift-lasts)](../media/0f/0fcc05be0e724fb02cd1d82cd85cf9dcb2a19863b736e806ef29ae64b25aeefd.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test so-then-si: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/14/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/14/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/14/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test so-then-si: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/85/859911c4ef39da8895ff495b60cf1f71e0526b9646b29de21aab8e5af5d756f2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/9d/9d78ae091ba224fff30c371a6d6cd4923f43efb1a0b1fa1e1ed2639610cb9227.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test shift-lasts: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/15/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/15/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/15/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test shift-lasts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/05/05b7d02a66f77f3aef2771d14c8901a495a58deb1a396a0b2d2370048d26081e.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/0c/0c59e4aae8c03d75157c6bee7d45792666df0a56d49683fca64239ae82d5bf07.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *so-then-si*: The cells the test wrote look exactly like this terminal's own ─q, pixel for pixel, and not like its qq or its ──. The ─q was also checked against the pinned font.
 - Test *shift-lasts*: The rows the test wrote look exactly like this terminal's own ─── / │, pixel for pixel, and not like its qqq / x. The ─── / │ was also checked against the pinned font.
@@ -1320,17 +1320,17 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on xterm acting as a VT102, enlarged (test after-several-shifts)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/16/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph.png)
+![Switching sets does not forget what was loaded on xterm acting as a VT102, enlarged (test after-several-shifts)](../media/11/11e730bc102df79d8b3c47f3cc866d52c4595cd5cb6371e27927137d70ead427.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Switching sets does not forget what was loaded on xterm acting as a VT102, enlarged (test until-redesignated)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/17/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph.png)
+![Switching sets does not forget what was loaded on xterm acting as a VT102, enlarged (test until-redesignated)](../media/b6/b6025e5663874e5dc18f3b640ea2ca104ef9ea19312435d158f2ae44e4334bb5.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test after-several-shifts: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/16/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/16/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/16/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test after-several-shifts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/8d/8d6dc61bab38d4be6d594aeace9fd7da160121d96442bbb6f645da866215c602.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e6/e62a3a56c1f052847a12655f89703b305eb6fc5c3d33d978bc2e493b6f8c81af.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test until-redesignated: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/17/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/17/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/17/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test until-redesignated: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/90/9026193a597de18861768044eab6c48951e123861347603329c56833d3d3fd92.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/2d/2df437a689390816b79e7cf3ad33da8a8c1a54ea64f5c5c236e1987c65e37488.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *after-several-shifts*: The cell the test wrote looks exactly like this terminal's own ─, pixel for pixel, and not like its q. The ─ was also checked against the pinned font.
 - Test *until-redesignated*: The cell the test wrote looks exactly like this terminal's own q, pixel for pixel, and not like its ─. The q was also checked against the pinned font.
@@ -1359,21 +1359,21 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 until switching back on xterm acting as a VT102, enlarged (test scored)](pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph.png)
+![Using character slot G2 until switching back on xterm acting as a VT102, enlarged (test scored)](../media/5b/5be0a6af6c547b39bdba67a2597cd6f28f9cef83b3f08a4f94a81464dfd7bac1.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
 
-![Using character slot G2 until switching back on xterm acting as a VT102 (test demo)](pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s1.png)
+![Using character slot G2 until switching back on xterm acting as a VT102 (test demo)](../media/fc/fc4b86dc6b322ba88a7b6b66a89940de322a1bf23534df9d8d7f2ce075346b81.png)
 
 *The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
 
-![Using character slot G2 until switching back on xterm acting as a VT102, enlarged (test demo)](pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph.png)
+![Using character slot G2 until switching back on xterm acting as a VT102, enlarged (test demo)](../media/5b/5be0a6af6c547b39bdba67a2597cd6f28f9cef83b3f08a4f94a81464dfd7bac1.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/5b/5beab0d574e57eb166197cd9ba8a33b46d95cb87e475b904971adc2b45f3b802.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/9e/9e4eaebd6d0364e3ebf5afd33aaa469ca9f318cd677db99162f8cac4da1ee5a6.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test demo: before the test <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/fc/fc4b86dc6b322ba88a7b6b66a89940de322a1bf23534df9d8d7f2ce075346b81.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/f3/f375d92b92b32b77d03526f6f5862985f7d904de41ea9b1d49a0c26bb3299fba.png" alt="Whole screen with the reference characters added" width="240">.
 
 **What went wrong**
 
@@ -1404,21 +1404,21 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 for just one character on xterm acting as a VT102, enlarged (test scored)](pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph.png)
+![Using character slot G2 for just one character on xterm acting as a VT102, enlarged (test scored)](../media/55/5583baf632d261bfd09871f7264f268f9e51c25326fd2e2d4bd2f84b2442c91d.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
 
-![Using character slot G2 for just one character on xterm acting as a VT102 (test demo)](pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s1.png)
+![Using character slot G2 for just one character on xterm acting as a VT102 (test demo)](../media/a3/a32118ef0f32f83e133f3d440ee17c491e7b51e796d621e08971dbee209c35c3.png)
 
 *The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
 
-![Using character slot G2 for just one character on xterm acting as a VT102, enlarged (test demo)](pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph.png)
+![Using character slot G2 for just one character on xterm acting as a VT102, enlarged (test demo)](../media/55/5583baf632d261bfd09871f7264f268f9e51c25326fd2e2d4bd2f84b2442c91d.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/5b/5beab0d574e57eb166197cd9ba8a33b46d95cb87e475b904971adc2b45f3b802.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/56/5665dfa5d98c15902a8c3ebeb60e338cb1c593f87f091850ddbe3b0e49dd7b30.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test demo: before the test <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T020142Z-b970/run.lisp.evidence/2026-12-03T020142Z-b970/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/a3/a32118ef0f32f83e133f3d440ee17c491e7b51e796d621e08971dbee209c35c3.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/31/31ea537cd7a337380fe7c4aa976e5f7a8467b52a2a5e03766b0bd0dfd30a9233.png" alt="Whole screen with the reference characters added" width="240">.
 
 **What went wrong**
 
@@ -1449,11 +1449,11 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 until switching back on xterm acting as a VT102, enlarged (test scored)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/20/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph.png)
+![Using character slot G3 until switching back on xterm acting as a VT102, enlarged (test scored)](../media/5b/5be0a6af6c547b39bdba67a2597cd6f28f9cef83b3f08a4f94a81464dfd7bac1.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/20/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/20/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/20/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/5b/5beab0d574e57eb166197cd9ba8a33b46d95cb87e475b904971adc2b45f3b802.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/9e/9e4eaebd6d0364e3ebf5afd33aaa469ca9f318cd677db99162f8cac4da1ee5a6.png" alt="Whole screen with the reference characters added" width="240">.
 
 **What went wrong**
 
@@ -1482,11 +1482,11 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 for just one character on xterm acting as a VT102, enlarged (test scored)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/21/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph.png)
+![Using character slot G3 for just one character on xterm acting as a VT102, enlarged (test scored)](../media/55/5583baf632d261bfd09871f7264f268f9e51c25326fd2e2d4bd2f84b2442c91d.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/21/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/21/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/21/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/5b/5beab0d574e57eb166197cd9ba8a33b46d95cb87e475b904971adc2b45f3b802.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/56/5665dfa5d98c15902a8c3ebeb60e338cb1c593f87f091850ddbe3b0e49dd7b30.png" alt="Whole screen with the reference characters added" width="240">.
 
 **What went wrong**
 
@@ -1515,7 +1515,7 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 **What you should see:** A plus sign marks the middle of a small cross; the letters U, D, R and L cover the dots directly above, below, right and left of it, each written after one VT52 move from the plus sign. The letter E covers the dot in the top-right corner of the screen: it was moved up and right three times each from row 2, column 78, more than there was room for. When the moves do nothing, the letters pile up on the plus sign; when they do not stop at the edge, E is missing from its corner.
 
-![VT52 arrow commands move one step and stop at the edge on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/346/captures/dec-vt52-cursor-cursor-moves-stop-at-edges--demo.png)
+![VT52 arrow commands move one step and stop at the edge on xterm acting as a VT102 (test demo)](../media/32/326be96f6693dd84d5e1ccd575d18aacf80b411b8860b0eafcd56d6c6fd9a49d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1549,7 +1549,7 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 **What you should see:** The letter H covers the dot in the top-left corner: it was written after the VT52 home command, sent with the cursor near the bottom of the screen. When the command is ignored, H appears near the bottom instead and the dot stays visible.
 
-![The VT52 home command on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/348/captures/dec-vt52-cursor-esc-h-homes-cursor--demo.png)
+![The VT52 home command on xterm acting as a VT102 (test demo)](../media/6e/6e36c2d9c5ba0c346d4e2b656fd3f126ead8949d6be27fb9d704df3a606a8fa7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1578,7 +1578,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/352/captures/dec-vt52-cursor-esc-y-addresses-line-and-column--demo.png)
+![The VT52 jump to a row and column on xterm acting as a VT102 (test demo)](../media/79/79c83004e449fedf7a5d065c84350d971cf5f6499daf9d0d21f11a7d6b8eedb9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1609,7 +1609,7 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 **What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
 
-![A VT52 jump past the edge keeps that coordinate on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/355/captures/dec-vt52-cursor-esc-y-ignores-out-of-range-values--demo.png)
+![A VT52 jump past the edge keeps that coordinate on xterm acting as a VT102 (test demo)](../media/d6/d64f8b130e87f0df35240c8a0cb345e4ea8827d1afeccf423200cf57d7f4cd6d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1639,7 +1639,7 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 **What you should see:** The letter A covers the dot on row 9, column 20: it was written after one VT52 reverse line feed from row 10. When the command is ignored, A sits on row 10 under the dot.
 
-![The VT52 reverse line feed moves up a row on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/357/captures/dec-vt52-cursor-esc-i-moves-cursor-up--demo.png)
+![The VT52 reverse line feed moves up a row on xterm acting as a VT102 (test demo)](../media/67/6777f8ea49eef4c2770b809748b9b11f2b798ec6aa2490d9b7c725a75f31e7b0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1668,7 +1668,7 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
 
-![The VT52 erase to the end of the screen on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/120/captures/dec-vt52-erase-esc-j-erases-to-end-of-screen--demo.png)
+![The VT52 erase to the end of the screen on xterm acting as a VT102 (test demo)](../media/ec/ec99859f64bb3d2d40eca72410086ea841bac90e00cad2529bc7c829efde2983.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1698,7 +1698,7 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
 
-![The VT52 erase to the end of the line on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/123/captures/dec-vt52-erase-esc-k-erases-to-end-of-line--demo.png)
+![The VT52 erase to the end of the line on xterm acting as a VT102 (test demo)](../media/e7/e71110624f50d741efe6d1d54432a269355fb3a319808b0cf4468e0601d3b0af.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1728,7 +1728,7 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 **What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
 
-![Leaving VT52 mode on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/365/captures/dec-vt52-modes-esc-less-than-returns-to-ansi-mode--demo.png)
+![Leaving VT52 mode on xterm acting as a VT102 (test demo)](../media/24/24a0e39e814e7dd2e9cb3ea555a195a64a02116cdd6147bde5471d9b74dbbd16.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1757,7 +1757,7 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What you should see:** The terminal was switched to VT52 commands and asked to identify itself. The line "Terminal answered:" shows ESC / Z, matching the correct compatibility-mode answer printed above it. "(no answer)" or a different code does not match the VT100's VT52-mode reply.
 
-![Identifying VT52 compatibility mode on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/367/captures/dec-vt52-reports-esc-z-identifies-as-vt52--demo.png)
+![Identifying VT52 compatibility mode on xterm acting as a VT102 (test demo)](../media/53/5394ce606ab0cb2cbfe61eda77f593865a6e0308e127edc04ab875c84e7b9332.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1786,7 +1786,7 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 **What you should see:** The top row is empty except for an S written there after the scroll, and the line "was on row 1" now sits on row 2, "was on row 2" on row 3. When the command does not scroll, the title and those lines stay where they were and S overwrites the title's first letter.
 
-![The VT52 reverse line feed scrolls back at the top on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/369/captures/dec-vt52-scroll-esc-i-at-top-scrolls-down--demo.png)
+![The VT52 reverse line feed scrolls back at the top on xterm acting as a VT102 (test demo)](../media/cc/cc72f3639b637dca56e7935ffc2f63381a7b2f9bac96cc205f66d0bc5fa4f114.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1815,17 +1815,17 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on xterm acting as a VT102, enlarged (test line-pieces)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph.png)
+![Drawing boxes with the line-drawing characters on xterm acting as a VT102, enlarged (test line-pieces)](../media/0c/0cbcd75bc447803596235a54322347303243ea87473b0f273a336c4ab708f357.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Drawing boxes with the line-drawing characters on xterm acting as a VT102, enlarged (test ascii-unaffected)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph.png)
+![Drawing boxes with the line-drawing characters on xterm acting as a VT102, enlarged (test ascii-unaffected)](../media/d8/d88a6a3e712530f76768388deab2ebd74e01117a0daa4fe806a7e626fa252339.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test line-pieces: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test line-pieces: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/46/460e2758bfb8d5daeb25a0df0e2734befafb03ce8a181bf2240997d4624b45d3.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/91/9114017fbbdd2d72f6927e5357203839cc0819f32ad98846c3d860265d06b4ff.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test ascii-unaffected: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test ascii-unaffected: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/55/55bda877e123d6f392222ae3d80965cb3064055566137cfd7cc32da14125b4f5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/b8/b8af76e3df6111c3540f9453ff42f44707378ac4bcfa4d4554482a56186f19bb.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *line-pieces*: The cells the test wrote look exactly like this terminal's own ┘┐┌└┼─├┤┴┬│, pixel for pixel, and not like its jklmnqtuvwx. The ┘┐┌└┼─├┤┴┬│ was also checked against the pinned font.
 - Test *ascii-unaffected*: The cells the test wrote look exactly like this terminal's own ABC, pixel for pixel. The ABC was also checked against the pinned font.
@@ -1854,21 +1854,21 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on xterm acting as a VT102, enlarged (test pound)](pairs/2026-11-28T175340Z-59ad/run.lisp.evidence/2026-11-28T175340Z-59ad/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph.png)
+![The British character set shows a pound sign for # on xterm acting as a VT102, enlarged (test pound)](../media/f9/f9e51383814b2c4826f563005620fc719a70859607e7a23faaed502be7e6da72.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
 
-![The British character set shows a pound sign for # on xterm acting as a VT102 (test demo)](pairs/2026-11-28T175340Z-59ad/run.lisp.evidence/2026-11-28T175340Z-59ad/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1.png)
+![The British character set shows a pound sign for # on xterm acting as a VT102 (test demo)](../media/85/851ada130b438ffc2d6c782119c593392b611a6c9b86e42042e88d99a6545f83.png)
 
 *The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
 
-![The British character set shows a pound sign for # on xterm acting as a VT102, enlarged (test demo)](pairs/2026-11-28T175340Z-59ad/run.lisp.evidence/2026-11-28T175340Z-59ad/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph.png)
+![The British character set shows a pound sign for # on xterm acting as a VT102, enlarged (test demo)](../media/e4/e4c09f4a33cd3df064ac0fce24366b2c2d29e95643910f92e0bf5e134f1a63bd.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
 
-Whole-screen captures for test pound: before the test <img src="pairs/2026-11-28T175340Z-59ad/run.lisp.evidence/2026-11-28T175340Z-59ad/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T175340Z-59ad/run.lisp.evidence/2026-11-28T175340Z-59ad/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T175340Z-59ad/run.lisp.evidence/2026-11-28T175340Z-59ad/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test pound: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/f0/f0d1e3f3cdeb6c0bb73e185b71b06fec7189d8eea67142e3a02aba3cec35b6d3.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/7c/7c1ac9095023f55ef3104e4205d35f7039852fc130976f08f6cb22e0ed9b0b59.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test demo: before the test <img src="pairs/2026-11-28T175340Z-59ad/run.lisp.evidence/2026-11-28T175340Z-59ad/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T175340Z-59ad/run.lisp.evidence/2026-11-28T175340Z-59ad/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T175340Z-59ad/run.lisp.evidence/2026-11-28T175340Z-59ad/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/85/851ada130b438ffc2d6c782119c593392b611a6c9b86e42042e88d99a6545f83.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/82/82c1e6d608a4262b65f28602ca91ccd7dd52d8681a1980a50f9d095a1ae178a1.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 
@@ -1899,7 +1899,7 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 **What you should see:** The title stays on the top row, the letter R sits in the top-right corner, B in the bottom-left corner and C in the bottom-right corner, with the cursor on C; a legend below the title says where each letter belongs. When a jump past the edge is ignored or wraps around, its letter appears somewhere else; when the screen scrolls, the title and the legend move up or disappear.
 
-![Jumping past the edge of the screen stops at the edge on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/10/captures/dec-vt100-cursor-cup-clamps-to-screen--demo.png)
+![Jumping past the edge of the screen stops at the edge on xterm acting as a VT102 (test demo)](../media/3e/3e087427515719fb6f148ab68eb88d01842ecb368a90ca0db10b00146415a561.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1929,7 +1929,7 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 6, each covering the dot that marked its place, and the letter C sits at the start of row 10, covering its dot. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When 0 is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![A zero row or column in a cursor jump means 1 on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/70/captures/dec-vt100-cursor-cup-zero-parameter-means-one--demo.png)
+![A zero row or column in a cursor jump means 1 on xterm acting as a VT102 (test demo)](../media/d4/d47b1082bb8d217d5ad7a3796a3b238e6fd4c8682d71b4a3da10d574ade467e3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1956,7 +1956,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. Inside it the letter A covers the dot on row 7, column 4 (row 3 of the region), and B covers the dot at the start of row 10, the region's last row, although B was sent to row 99. When origin mode is ignored, A appears on row 3 of the screen and B on the bottom row of the screen, and both dots stay visible.
 
-![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/77/captures/dec-vt100-cursor-cup-honours-origin-mode--demo.png)
+![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](../media/94/949667f84d6415ea8c9758a28641be9fa89345f40b34bf5c3a915d0cf2f51ed1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1986,7 +1986,7 @@ When a program moves the cursor up by more rows than there are, the terminal sto
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 8, the region's first row, although it was moved up 20 rows from row 12. The letter B covers the dot at the end of the top row: it started on row 5, above the region, and stopped on row 1. When the region is ignored, A lands on row 1 and overwrites part of the title; when the cursor wraps around, a letter turns up near the bottom of the screen and its dot stays visible.
 
-![Moving the cursor up stops at the top of the scrolling region on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/81/captures/dec-vt100-cursor-cuu-stops-at-top-margin--demo.png)
+![Moving the cursor up stops at the top of the scrolling region on xterm acting as a VT102 (test demo)](../media/12/121da0898f217138a27d3076bf231a807f91751f2f52d73c9e8d33b845c09612.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2014,7 +2014,7 @@ When a program moves the cursor down by more rows than there are, the terminal s
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 14, the region's last row, although it was moved down 20 rows from row 9. The letter B covers the dot on the bottom row of the screen: it started on row 18, below the region. When the region is ignored, A lands on the bottom row next to B; when the screen scrolls, the bars and the title move up.
 
-![Moving the cursor down stops at the bottom of the scrolling region on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/85/captures/dec-vt100-cursor-cud-stops-at-bottom-margin--demo.png)
+![Moving the cursor down stops at the bottom of the scrolling region on xterm acting as a VT102 (test demo)](../media/0f/0f8b87472e3b85260848803a80b54e09c2c8126d50296e7a8ae61dc766af4146.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2042,7 +2042,7 @@ When a program moves the cursor right by more columns than are left on the line,
 
 **What you should see:** The letters A and B sit in the last column of rows 5 and 7, at the far right, each at the end of the arrow that points to its place. A was moved right 200 columns from the start of its row, B 40 columns from column 60. When the cursor wraps instead of stopping, the letters land at the start of rows 6 and 8, under the arrows.
 
-![Moving the cursor right stops at the right edge on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/88/captures/dec-vt100-cursor-cuf-stops-at-right-margin--demo.png)
+![Moving the cursor right stops at the right edge on xterm acting as a VT102 (test demo)](../media/52/52bcf7658e34e848e6446b1c1f07209a6dbc255f18cf56f463c531a853cc4478.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2070,7 +2070,7 @@ When a program moves the cursor left by more columns than there are, the termina
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was moved left 99 columns from column 40, B 3 columns from column 2. When the cursor wraps back instead of stopping, a letter lands at the end of the row above and its dot stays visible.
 
-![Moving the cursor left stops at the left edge on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/91/captures/dec-vt100-cursor-cub-stops-at-left-margin--demo.png)
+![Moving the cursor left stops at the left edge on xterm acting as a VT102 (test demo)](../media/d6/d60e9e3d97dfb345b22bf57c475dda4eb47e3292a357f3ec5bf75f6914993802.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2098,7 +2098,7 @@ DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" mo
 
 **What you should see:** A plus sign marks the middle of a small cross on row 10. The letters U, D, R and L cover the dots directly above, below, right and left of it: each was written after moving the cursor 0 steps from the plus sign. When 0 means no movement, the letters all land on the plus sign itself (only the last, L, stays visible there) and the four dots remain.
 
-![A cursor move of zero steps moves one step on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/96/captures/dec-vt100-cursor-cursor-moves-treat-zero-as-one--demo.png)
+![A cursor move of zero steps moves one step on xterm acting as a VT102 (test demo)](../media/b6/b616df4563b4e8a0a360a42dd23cd27bc16646bdfe151deccdd96371548ec9bc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2126,7 +2126,7 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 **What you should see:** The title stays on the top row and the line "bottom row: this text must stay on row 24" stays on the bottom row, with the letters T and B covering the dots that mark where the cursor ended after moving 5 rows up from the top and 5 rows down from the bottom. When cursor movement scrolls, the title or the bottom line moves off its row and a blank row appears.
 
-![Moving the cursor never scrolls the screen on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/43/captures/dec-vt100-cursor-cursor-moves-never-scroll--demo.png)
+![Moving the cursor never scrolls the screen on xterm acting as a VT102 (test demo)](../media/8a/8a965b1dda709ccf733bfddfe970467f5f46ef9bb288d4e7135478d36f9c4a57.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2156,7 +2156,7 @@ Backspace moves the cursor one place to the left. In the first column there is n
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was written after five backspaces from column 3, B after three backspaces from column 1. When backspace wraps to the line above, a letter turns up at the end of the row above its dot and the dot stays visible.
 
-![Backspace in the first column stays put on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/102/captures/dec-vt100-cursor-bs-stops-at-left-margin--demo.png)
+![Backspace in the first column stays put on xterm acting as a VT102 (test demo)](../media/04/04a5891088a4599a7f00fba28b27bc37590328d1b8daa3ca4fbf9585b163d980.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2184,7 +2184,7 @@ Two old printer controls, vertical tab and form feed, mean "skip to the next mar
 
 **What you should see:** The letters V and F cover the dots on rows 6 and 9, column 20: each was written after one vertical tab or form feed sent from the row above, column 20. The legend stays on screen. When form feed clears the screen, everything above F disappears; when either control jumps elsewhere, its letter lands on another row and its dot stays visible.
 
-![Vertical tab and form feed act as a line feed on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/105/captures/dec-vt100-cursor-vt-and-ff-act-as-line-feed--demo.png)
+![Vertical tab and form feed act as a line feed on xterm acting as a VT102 (test demo)](../media/e3/e32f9b0ddf925af0dbd973be76676d5af203cf74a65f3ab8455c04f93b7968ab.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2213,7 +2213,7 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 **What you should see:** The letter A covers the dot on row 8, column 30, where the cursor was saved before it moved to the bottom-right corner to write "far away". When restoring fails, A appears right after "far away" in the bottom-right corner, or at the top-left corner, and the dot stays visible.
 
-![Saving and restoring the cursor position on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/108/captures/dec-vt100-cursor-decsc-saves-cursor-position--demo.png)
+![Saving and restoring the cursor position on xterm acting as a VT102 (test demo)](../media/30/3005cf1800b054868a2e7c1c6add397c6af9107e8dc63ad768495f9aa06fc35c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2241,7 +2241,7 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
 
-![Saving and restoring the text style on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/47/captures/dec-vt100-cursor-decsc-saves-graphic-rendition--demo.gif)
+![Saving and restoring the text style on xterm acting as a VT102 (test demo)](../media/74/74040ef41b0dc6583674e9b576bed90b98ab26ca3bbad559c83688b4ff23c160.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
@@ -2274,17 +2274,17 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on xterm acting as a VT102, enlarged (test restores-line-drawing)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph.png)
+![Saving and restoring the character set on xterm acting as a VT102, enlarged (test restores-line-drawing)](../media/1e/1ef724fe27718f63df74a2465fc5ecf7bf74b1dfbdb394196927a66184a35194.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Saving and restoring the character set on xterm acting as a VT102, enlarged (test restores-ascii)](pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph.png)
+![Saving and restoring the character set on xterm acting as a VT102, enlarged (test restores-ascii)](../media/c2/c24a9e52843edf97342c93fcd742a9d31b7a2f2bab2bd361682404d5aa8e7f99.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test restores-line-drawing: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test restores-line-drawing: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/8d/8d6dc61bab38d4be6d594aeace9fd7da160121d96442bbb6f645da866215c602.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e6/e62a3a56c1f052847a12655f89703b305eb6fc5c3d33d978bc2e493b6f8c81af.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test restores-ascii: before the test <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T153359Z-28e3/run.lisp.evidence/2026-11-23T153359Z-28e3/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test restores-ascii: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/90/9026193a597de18861768044eab6c48951e123861347603329c56833d3d3fd92.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/2d/2df437a689390816b79e7cf3ad33da8a8c1a54ea64f5c5c236e1987c65e37488.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *restores-line-drawing*: The cell the test wrote looks exactly like this terminal's own ─, pixel for pixel, and not like its q. The ─ was also checked against the pinned font.
 - Test *restores-ascii*: The cell the test wrote looks exactly like this terminal's own q, pixel for pixel, and not like its ─. The q was also checked against the pinned font.
@@ -2313,7 +2313,7 @@ When origin mode is on, cursor jumps count from the top of the scrolling region.
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. The letter A covers the dot on row 10, the region's last row: it was written after restoring a cursor saved with origin mode on (origin mode was switched off in between) and jumping to row 99, which stops at the region's bottom only while origin mode is on. When origin mode is not restored, A lands on the bottom row of the screen and the dot stays visible.
 
-![Saving and restoring origin mode on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/118/captures/dec-vt100-cursor-decsc-saves-origin-mode--demo.png)
+![Saving and restoring origin mode on xterm acting as a VT102 (test demo)](../media/0f/0f0396e03ec701d9e291ef286d6bbe6ae40cdfc5341cea5b714b828c93d97a69.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2342,7 +2342,7 @@ A program can erase everything after the cursor, or everything before it, to cle
 
 **What you should see:** The rows above row 8 and the start of row 8 were erased, then the letter B was written: it sits right after the arrow on row 8. Rows 9 to 15 still show their x's. Everything after row 16, column 40 was erased, then A was written: it sits right after the arrow on row 16. When an erase moves the cursor, B or A appears somewhere else, often in a corner.
 
-![Erasing part of the screen leaves the cursor where it is on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/122/captures/dec-vt100-erase-ed-leaves-cursor-in-place--demo.png)
+![Erasing part of the screen leaves the cursor where it is on xterm acting as a VT102 (test demo)](../media/9e/9e74dee19140931ce5dda75da6ba06949eacd4e5e75ceee73711ce17019fe774.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2370,7 +2370,7 @@ Clearing the whole screen on a DEC terminal does not send the cursor to the top-
 
 **What you should see:** The screen was full of x's and was cleared while the cursor was on row 12, column 40; then the letter A was written. A sits right after the arrow on row 12. When clearing moves the cursor home, A appears in the top-left corner (overwriting the title's first letter) and nothing follows the arrow.
 
-![Clearing the whole screen does not move the cursor on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/125/captures/dec-vt100-erase-ed-two-leaves-cursor-in-place--demo.png)
+![Clearing the whole screen does not move the cursor on xterm acting as a VT102 (test demo)](../media/76/76b93999d238e20fb870da3f9d7b3dfac984e705f022bd2f82f17fe8c1b112d9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2398,7 +2398,7 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 
 **What you should see:** Rows 6, 8 and 10 were full of x's. On row 6 everything from column 40 on was erased, on row 8 everything up to column 40, and row 10 completely, each time with the cursor on column 40; then A, B and C were written. A follows the remaining x's on row 6; B and C sit right after their arrows on rows 8 and 10. When an erase moves the cursor, the letter appears at the start or end of its row instead.
 
-![Erasing part of a line leaves the cursor where it is on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/129/captures/dec-vt100-erase-el-leaves-cursor-in-place--demo.png)
+![Erasing part of a line leaves the cursor where it is on xterm acting as a VT102 (test demo)](../media/e6/e6ed18e938c5069ac639fed1307084766f714f6f53eed5e60d6cde0ad2870434.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2426,7 +2426,7 @@ The four arrow keys send cursor movements in normal mode and application reports
 
 **What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
 
-![Arrow keys switch their reports on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/131/captures/dec-vt100-keyboard-decckm-selects-cursor-encoding--demo.png)
+![Arrow keys switch their reports on xterm acting as a VT102 (test demo)](../media/25/25962afd2e22510436506930154ef175f9a135b7239dc72d9d83acc28b0d66cc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2453,7 +2453,7 @@ The demo presses the physical-keypad identities KP\_1 and KP\_Enter after select
 
 **What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
 
-![The keypad can send application reports on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/133/captures/dec-vt100-keyboard-deckpam-selects-application-keypad--demo.png)
+![The keypad can send application reports on xterm acting as a VT102 (test demo)](../media/96/967ec9ef90aea5e5963f9cc5a5221f73541af908b3ffe86299faefae82d47bce.png)
 
 **What went wrong**
 
@@ -2485,7 +2485,7 @@ The demo presses the physical-keypad identities KP\_1 and KP\_Enter after select
 
 **What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
 
-![The keypad returns to numbers on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/135/captures/dec-vt100-keyboard-deckpnm-restores-numeric-keypad--demo.png)
+![The keypad returns to numbers on xterm acting as a VT102 (test demo)](../media/e5/e5fe1cdc327ca595e62b3dc3bc4ab1b3eca029826906c2c728f957b27b6d4d9a.png)
 
 **What went wrong**
 
@@ -2517,7 +2517,7 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 
 **What you should see:** Row 5 shows "WIDE LETTERS" in double-width characters, ending in a Z that sits in the line's last position, at the right edge of the screen. Row 7 is an ordinary line whose Z, written in its last column, is also at the right edge. When double width is not supported, row 5 has ordinary letters and its Z sits in the middle of the screen, in column 40.
 
-![Double-width lines hold half as many characters on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/139/captures/dec-vt100-lines-decdwl-halves-line-width--demo.png)
+![Double-width lines hold half as many characters on xterm acting as a VT102 (test demo)](../media/3e/3e22d5eb283090080af5fe4254b6743d82a3f81b514cceb165b9b13919d4364c.png)
 
 **What went wrong**
 
@@ -2550,7 +2550,7 @@ A DEC terminal can show a heading in characters twice as tall and twice as wide,
 
 **What you should see:** Rows 5 and 6 together show "BIG" in double-height letters (the top halves on row 5, the bottom halves on row 6), each row ending in half of a big Z at the right edge of the screen. When double height is not supported, "BIG" appears twice in ordinary letters and each Z sits in column 40, the middle of the screen.
 
-![Double-height lines hold half as many characters on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/142/captures/dec-vt100-lines-decdhl-halves-line-width--demo.png)
+![Double-height lines hold half as many characters on xterm acting as a VT102 (test demo)](../media/b8/b8766c0469520cc0d56cf723e39eade1b09ba94aff8b17ada2ca91f9d71e40ed.png)
 
 **What went wrong**
 
@@ -2607,7 +2607,7 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 
 **What you should see:** The screen is in 132-column mode, so the characters are narrower and the ruler of digits along row 5 reaches the right edge. The letter Z sits at the far right of row 7, in column 132, where a jump to column 999 stopped. When the terminal stays at 80 columns, the ruler wraps onto row 6 and Z sits in column 80, in the middle of the line of dots.
 
-![Switching between 80 and 132 columns on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/50/captures/dec-vt100-modes-deccolm-selects-column-count--demo.png)
+![Switching between 80 and 132 columns on xterm acting as a VT102 (test demo)](../media/39/39a437327144490131495a2cc410621463898ed2b0242ceb8082f645d26d16ae.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2634,7 +2634,7 @@ Switching between 80 and 132 columns wipes the screen, cancels any scrolling reg
 
 **What you should see:** The screen is in 132-column mode and shows only this explanation: the rows of x's drawn before the switch are gone. The letter H is in the top-left corner (written right after the switch, so the cursor was at home), and the letter B is four places to its right on the same top row: it was written after moving up 99 rows from row 7, which shows that the scrolling region set before the switch (rows 5 to 10) is gone. When the screen is not cleared, x's remain; when the cursor stays put, H appears in the middle of the screen; when the scrolling region survives, B stops on row 5.
 
-![Switching the line width clears the screen on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/54/captures/dec-vt100-modes-deccolm-clears-screen-and-homes--demo.png)
+![Switching the line width clears the screen on xterm acting as a VT102 (test demo)](../media/34/34efc74e99a96acecb8bf4c4c3a013bde687ecc83fd4172cf296927a08086f87.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2662,7 +2662,7 @@ On a DEC terminal in new-line mode, a line feed also returns the cursor to the s
 
 **What you should see:** The letters V and F cover the dots at the start of rows 6 and 9: each was written after one vertical tab or form feed sent from column 30 of the row above, with new-line mode on. When new-line mode does not apply to them, the letters land in column 30 of those rows and the dots stay visible.
 
-![New-line mode also applies to vertical tab and form feed on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/155/captures/dec-vt100-modes-lnm-applies-to-vt-and-ff--demo.png)
+![New-line mode also applies to vertical tab and form feed on xterm acting as a VT102 (test demo)](../media/d8/d81f4f931a701097c6e6707fabb99a3db3675b707dbcefc78831982ce6fe6d3f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2690,7 +2690,7 @@ A DEC terminal can turn its whole screen to dark letters on a light background a
 
 **What you should see:** The whole screen is light with dark letters, and the text says so. When the screen stays dark with light letters, the setting was ignored.
 
-![Switching the whole screen to dark-on-light on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/158/captures/dec-vt100-modes-decscnm-is-a-mode--demo.png)
+![Switching the whole screen to dark-on-light on xterm acting as a VT102 (test demo)](../media/c7/c736aa1747a35675eb3c68cf3ab158f40ae02ac43d76b436886864c7a9565ba6.png)
 
 **Why this could not be scored**
 
@@ -2722,7 +2722,7 @@ A VT100 can pretend to be its predecessor, the VT52, which used a different and 
 
 **What you should see:** The letter A covers the dot on row 8, column 20. It was written after the switch to VT52 commands, two VT52 "cursor up" commands from row 10, and the switch back. When the switch is ignored, the VT52 commands do nothing and A lands on row 10, under the dot; stray characters may also appear there.
 
-![Switching to the older VT52 command set on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/160/captures/dec-vt100-modes-decanm-reset-enters-vt52-mode--demo.png)
+![Switching to the older VT52 command set on xterm acting as a VT102 (test demo)](../media/33/33eab4ace50f012895172a568463be2eb363c03c25ba92c39989873925e9cab5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2751,9 +2751,9 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 **What you should see:** The page has a light background and dark letters, including NORMAL COLOURS on row 6. The dark default background should have become light across the entire page.
 
-![Reversing the screen colours on xterm acting as a VT102 (test scored)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/161/captures/dec-vt100-rendering-decscnm-reverses-screen--scored-appearance.png)
+![Reversing the screen colours on xterm acting as a VT102 (test scored)](../media/0b/0b6e7f298293922a7d7078129bb4dbe5ab37d4eeb7bf34436f04556e81633b26.png)
 
-![Reversing the screen colours on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/162/captures/dec-vt100-rendering-decscnm-reverses-screen--demo-appearance.png)
+![Reversing the screen colours on xterm acting as a VT102 (test demo)](../media/0b/0b6e7f298293922a7d7078129bb4dbe5ab37d4eeb7bf34436f04556e81633b26.png)
 
 **Why this could not be scored**
 
@@ -2786,13 +2786,13 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
 
-![A line of wider letters on xterm acting as a VT102 (test glyph)](pairs/2026-11-28T054351Z-cf12/run.lisp.evidence/2026-11-28T054351Z-cf12/1/2/captures/dec-vt100-rendering-decdwl-doubles-glyph-width--glyph-glyph-s0.png)
+![A line of wider letters on xterm acting as a VT102 (test glyph)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![A line of wider letters on xterm acting as a VT102 (test glyph)](pairs/2026-11-28T054351Z-cf12/run.lisp.evidence/2026-11-28T054351Z-cf12/1/2/captures/dec-vt100-rendering-decdwl-doubles-glyph-width--glyph-glyph-s1.png)
+![A line of wider letters on xterm acting as a VT102 (test glyph)](../media/96/96db1d1b34e69687c15f1b58264e75be31480b621aa7f7f93c4849cb09181d1e.png)
 
-![A line of wider letters on xterm acting as a VT102 (test glyph)](pairs/2026-11-28T054351Z-cf12/run.lisp.evidence/2026-11-28T054351Z-cf12/1/2/captures/dec-vt100-rendering-decdwl-doubles-glyph-width--glyph-glyph-s2.png)
+![A line of wider letters on xterm acting as a VT102 (test glyph)](../media/8a/8a238a823f7b8d6912014d81cc7fd50807a8ff762be4280ae6f560381d7d8bfb.png)
 
-![A line of wider letters on xterm acting as a VT102 (test glyph)](pairs/2026-11-28T054351Z-cf12/run.lisp.evidence/2026-11-28T054351Z-cf12/1/2/captures/dec-vt100-rendering-decdwl-doubles-glyph-width--glyph-glyph.png)
+![A line of wider letters on xterm acting as a VT102 (test glyph)](../media/8d/8d8f85c91599a7a74e3669bcd2e8a7774532f55a7f933d7077d038da7eb3dc7c.png)
 
 - Test *glyph*: Counted in the scaled glyph class. The wide letters match the pinned DejaVu Sans Mono drawn twice as wide at unchanged height, pixel for pixel. This compares visible letters, not DEC hardware or how many columns the row accepts.
 
@@ -2817,13 +2817,13 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
 
-![Two rows make one tall line on xterm acting as a VT102 (test glyph)](pairs/2026-11-28T054351Z-cf12/run.lisp.evidence/2026-11-28T054351Z-cf12/1/1/captures/dec-vt100-rendering-decdhl-draws-two-halves--glyph-glyph-s0.png)
+![Two rows make one tall line on xterm acting as a VT102 (test glyph)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Two rows make one tall line on xterm acting as a VT102 (test glyph)](pairs/2026-11-28T054351Z-cf12/run.lisp.evidence/2026-11-28T054351Z-cf12/1/1/captures/dec-vt100-rendering-decdhl-draws-two-halves--glyph-glyph-s1.png)
+![Two rows make one tall line on xterm acting as a VT102 (test glyph)](../media/93/93857e90d66621099401baf93f3e047b4c954930ed5d03b36b19d3e8b5a846c4.png)
 
-![Two rows make one tall line on xterm acting as a VT102 (test glyph)](pairs/2026-11-28T054351Z-cf12/run.lisp.evidence/2026-11-28T054351Z-cf12/1/1/captures/dec-vt100-rendering-decdhl-draws-two-halves--glyph-glyph-s2.png)
+![Two rows make one tall line on xterm acting as a VT102 (test glyph)](../media/62/62bb9abdb8b468661ad5ebc0d40cdacaa0ff2a643d16a0f04034b46c84ea79a0.png)
 
-![Two rows make one tall line on xterm acting as a VT102 (test glyph)](pairs/2026-11-28T054351Z-cf12/run.lisp.evidence/2026-11-28T054351Z-cf12/1/1/captures/dec-vt100-rendering-decdhl-draws-two-halves--glyph-glyph.png)
+![Two rows make one tall line on xterm acting as a VT102 (test glyph)](../media/f7/f7f055b1b062986cff585242894fde8a01affda26abe7fa896a204af4625c350.png)
 
 - Test *glyph*: Counted in the scaled glyph class. The rows together look exactly like xterm's own font (the pinned DejaVu Sans Mono) drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This shows the picture matches xterm's font enlarged; it does not show how a DEC terminal draws double-size letters, which row drew which half, or how many columns the rows accept.
 
@@ -2848,7 +2848,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/61/captures/dec-vt100-reports-cpr-honours-origin-mode--demo.png)
+![Cursor reports inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](../media/6e/6eca16a6c9fb3f2fdeb6878ec804754879238a8c114975c01099768d1be1d074.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2879,7 +2879,7 @@ Asked what kind of device it is, a VT102 answers with the code for a VT102. Prog
 
 **What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" shows ESC \[ ? 6 c, matching the correct answer printed below it. A VT100-style answer such as ESC \[ ? 1 ; 2 c, or any other code, means the terminal is not identifying as a VT102.
 
-![Identifying as a VT102 on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/168/captures/dec-vt100-reports-da1-vt100-parameters--demo.png)
+![Identifying as a VT102 on xterm acting as a VT102 (test demo)](../media/6f/6f00f0d5756428ba67d559fbe9facb48f927e8da3c7c13a0227893820740691b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2906,7 +2906,7 @@ A program can ask a VT100 for its serial-line settings, such as parity, bits per
 
 **What you should see:** The terminal was asked for its line settings twice. Each "Terminal answered:" line shows ESC \[ followed by seven numbers separated by ; and a final x: the first answer starts with 2 and the second with 3, and both have 1 in the sixth place. "(no answer)" or a different shape means the request is not supported.
 
-![Asking the terminal for its line settings on xterm acting as a VT102 (test demo)](run-2026-11-15T221101Z.lisp.evidence/dec-vt100/reports/decreqtparm-reply-shape--demo.png)
+![Asking the terminal for its line settings on xterm acting as a VT102 (test demo)](../media/f6/f6df52ddc26c866294933132248ebe4a41bd66a3ad69e07acd565f5e2c97ccb8.png)
 
 [Compare with the original](../../library/dec-vt100/reports/decreqtparm-reply-shape/README.md)
 
@@ -2928,7 +2928,7 @@ The full-reset command puts the terminal back as it was at power-on: the screen 
 
 **What you should see:** The screen was reset with a scrolling region (rows 5 to 10) and origin mode on; afterwards this explanation was drawn and the letter A written after a jump to row 99. A covers the dot at the start of the bottom row. When the region or origin mode survives the reset, A lands on row 10 or is mixed into the explanation, and the dot stays visible.
 
-![A full reset removes the scrolling region on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/171/captures/dec-vt100-reset-ris-resets-margins-and-origin-mode--demo.png)
+![A full reset removes the scrolling region on xterm acting as a VT102 (test demo)](../media/95/95c7c848c218e7a8f07a5471c6a43635582015770ee4c714243d435637c247c8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2957,7 +2957,7 @@ DEC service engineers used a test pattern that fills the whole screen with the l
 
 **What you should see:** The whole screen is filled with the letter E, except for a box in the middle holding this explanation. A star sits in the top-left corner: it was written right after the pattern was drawn, so the cursor was at home. When the pattern is not supported, the screen is empty around the box; when the cursor stays where it was, the star is elsewhere.
 
-![The screen-alignment test pattern on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/57/captures/dec-vt100-reset-decaln-fills-screen-with-e--demo.png)
+![The screen-alignment test pattern on xterm acting as a VT102 (test demo)](../media/4d/4db96ce48a83ae5345f48f2059ea7678373c18b10bda447dd5da1f5e8fb5f907.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2986,7 +2986,7 @@ Drawing the screen-alignment pattern puts the terminal back into whole-screen ad
 
 **What you should see:** The screen is full of E's except a box in the middle holding this explanation. The bottom-left corner shows the letter A instead of an E: before the pattern, rows 5 to 10 were a scrolling region with origin mode on, and A was written after a jump to row 99 once the pattern had been drawn. When the region or origin mode survives, A replaces an E at the start of row 10 instead and the bottom-left corner shows E.
 
-![The test pattern also removes the scrolling region on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/177/captures/dec-vt100-reset-decaln-resets-margins-and-origin-mode--demo.png)
+![The test pattern also removes the scrolling region on xterm acting as a VT102 (test demo)](../media/67/677f9feb270f54b56838cef65263a390ca07dcbf1b68f7dfc3f416269b29db20.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3014,7 +3014,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
-![Setting a scrolling region sends the cursor home on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/19/captures/dec-vt100-scroll-decstbm-homes-cursor--demo.png)
+![Setting a scrolling region sends the cursor home on xterm acting as a VT102 (test demo)](../media/88/880628f0e7c5c9eba31bc35917b92d01957c0d321a674d4a65dd39fd4617d7ae.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3043,7 +3043,7 @@ Origin mode makes the screen act as if it started at the top of the scrolling re
 
 **What you should see:** Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the start of row 5, the first row of the region: it was written right after the region was set with origin mode on while the cursor was near the bottom-right corner. When setting a region leaves the cursor where it was, or homes it to the top of the screen, O appears elsewhere and the dot stays visible.
 
-![Setting a scrolling region with origin mode on sends the cursor to the top of the region on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/63/captures/dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode--demo.png)
+![Setting a scrolling region with origin mode on sends the cursor to the top of the region on xterm acting as a VT102 (test demo)](../media/af/afb2eef2ea38d21c0aff6e9eef6dcc687d77cafde07b81ceadbd27c7f23f5a9f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3072,7 +3072,7 @@ The smallest scrolling region a DEC terminal accepts is two rows. A request for 
 
 **What you should see:** Two bars of = mark a region, rows 5 to 10. The letter A covers the dot on row 7, where the cursor was when a one-row region (row 8 only) was requested: the request did nothing. B covers the dot on row 10: it was written after moving the cursor down 20 rows from A, which stops at the old region's last row. When the bad request is obeyed, A lands in the top-left corner, and B lands below the bars.
 
-![A scrolling region must be at least two rows on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/180/captures/dec-vt100-scroll-decstbm-rejects-single-line-region--demo.png)
+![A scrolling region must be at least two rows on xterm acting as a VT102 (test demo)](../media/7f/7f75b7f2b8b010f45b27037f14332beff68a588c54122409e618d217ce0858d0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3100,7 +3100,7 @@ When a program sets a scrolling region but leaves out its top or bottom row, the
 
 **What you should see:** The letters A and B cover the dots on the bottom row and C covers the dot on row 10. Each was written after moving the cursor down 99 rows: after a region was cleared with no limits (A), after a region with only a top row, 5 (B), and after a region with only a bottom row, 10 (C). When a missing limit is not taken as the edge of the screen, a letter stops on an earlier row and its dot stays visible.
 
-![Leaving out the region's limits means the whole screen on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/184/captures/dec-vt100-scroll-decstbm-defaults-to-full-screen--demo.png)
+![Leaving out the region's limits means the whole screen on xterm acting as a VT102 (test demo)](../media/53/53b475e646f52282decc02e2c466d7ee9bf376a41b81735c0566c3d8a45edaa9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3128,7 +3128,7 @@ With the terminal's new-line setting off, index moves the cursor straight down o
 
 **What you should see:** The letters A and B cover the dots on rows 6 and 10, column 20: A was written after one index from row 5, B after two from row 8. When index does not move the cursor, the letters land on rows 5 and 8; when it also returns to the first column, they land at the start of the row.
 
-![Index: moving down one row on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/187/captures/dec-vt100-scroll-ind-moves-down-one-line--demo.png)
+![Index: moving down one row on xterm acting as a VT102 (test demo)](../media/09/09f4c36c70cd1f071066aba78e3500fb502ee32b322fd97b6bc2aa3fc251e70d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3156,7 +3156,7 @@ When the cursor is on the last row of the scrolling region and the program moves
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region, ending with 3 on row 10, the region's last row: each digit was written after an index at the bottom row, so the earlier ones moved up with the scroll. Nothing is below the lower bar. When the cursor leaves the region, the digits land below the lower bar.
 
-![Moving down at the bottom of the region keeps the cursor there on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/192/captures/dec-vt100-scroll-ind-stays-on-bottom-margin--demo.png)
+![Moving down at the bottom of the region keeps the cursor there on xterm acting as a VT102 (test demo)](../media/fc/fc2053ad72bef1bb7592d8a140f914bdeda6c3744a744fd930850522c72437de.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3184,7 +3184,7 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
-![Scrolling up moves only the rows of the scrolling region on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/68/captures/dec-vt100-scroll-ind-scrolls-only-the-region--demo.png)
+![Scrolling up moves only the rows of the scrolling region on xterm acting as a VT102 (test demo)](../media/9a/9a352844ab9cbbdd56c76ac0655b50111f1c3729bfe603efdbc88c49f3cccc9a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3216,7 +3216,7 @@ Reverse index moves the cursor up one row. When the cursor is already on the fir
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region going up to 3 on row 5, the region's first row: each was written after a reverse index on that row, so the earlier ones moved down with the scroll. Nothing is above the upper bar. When the cursor leaves the region, the digits land above the upper bar.
 
-![Moving up at the top of the region keeps the cursor there on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/200/captures/dec-vt100-scroll-ri-stays-on-top-margin--demo.png)
+![Moving up at the top of the region keeps the cursor there on xterm acting as a VT102 (test demo)](../media/ff/ff75b5d64d3492710ea2e74a96756fd2d17e62c22594d1b1b376654f426409c0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3244,7 +3244,7 @@ Reverse index at the top of a scrolling region pushes the region's rows down by 
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them rows 5 and 6 are empty and "region row 5" to "region row 8" now sit on rows 7 to 10, because the region scrolled down twice. When the whole screen scrolls instead, the outside lines move down too; when nothing scrolls, the region still starts with "region row 5" on row 5.
 
-![Scrolling down moves only the rows of the scrolling region on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/71/captures/dec-vt100-scroll-ri-scrolls-only-the-region--demo.png)
+![Scrolling down moves only the rows of the scrolling region on xterm acting as a VT102 (test demo)](../media/20/2089041a92bb0a4c9b6140655733a06babc0c9393930f46a44f03fa31c5f2194.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3274,7 +3274,7 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 **What you should see:** The title stays on the top row and the line "bottom row: must stay on row 24" stays on the bottom row. The letter L covers the dot at the end of the bottom row (written after a line feed there) and R covers the dot at the end of the top row (written after a reverse index there). Two bars of = mark the region, rows 5 to 10, which must be unchanged. When the screen scrolls, the title or the bottom line moves and a letter lands one row away from its dot.
 
-![Outside the scrolling region nothing scrolls on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/207/captures/dec-vt100-scroll-index-outside-region-never-scrolls--demo.png)
+![Outside the scrolling region nothing scrolls on xterm acting as a VT102 (test demo)](../media/4d/4d17369a78b1ae52eac3e23f46892067d82e7c4431af4cc8bf32515f8902acb7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3304,7 +3304,7 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
-![Text styles add up on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/74/captures/dec-vt100-sgr-sgr-attributes-combine--demo.gif)
+![Text styles add up on xterm acting as a VT102 (test demo)](../media/aa/aa3061b7c94fa2461daa211082436a63e6d146dd62bde42853498e9514c7cef3.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -3336,7 +3336,7 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
-![A text style stays on when the cursor moves on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/77/captures/dec-vt100-sgr-sgr-persists-across-cursor-moves--demo.png)
+![A text style stays on when the cursor moves on xterm acting as a VT102 (test demo)](../media/1e/1e5006c8016d5af4bf2b3fd279377cf5e8ed1172cb41b561ebc44d72aa23defd.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3366,7 +3366,7 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/80/captures/dec-vt100-sgr-erase-leaves-cells-unattributed--demo.png)
+![Erasing leaves plain blanks, whatever the style on xterm acting as a VT102 (test demo)](../media/16/166ccaa1850d9af17c1fb6cab13cbc786f1ab77279afa42768277aaba680581c.png)
 
 **Why this could not be scored**
 
@@ -3399,7 +3399,7 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 **What you should see:** On row 6, with tab stops only at columns 20 and 40, the digits 1, 2 and 3 cover the dots at columns 20, 40 and 80 (the far right): each was written after one tab. On row 8 the digit 4 covers the dot at the far right: it was written after three tabs from column 75. Row 9 stays empty. When a tab past the last stop wraps, 3 or 4 turns up at the start of the next row.
 
-![A tab past the last tab stop stops at the right edge on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/220/captures/dec-vt100-tabs-ht-stops-at-last-column--demo.png)
+![A tab past the last tab stop stops at the right edge on xterm acting as a VT102 (test demo)](../media/ae/aea4f1ea94039f8ae1013778f8c475baba186b0528d326f2b62782d511290d5a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3428,7 +3428,7 @@ With automatic wrapping on, a character written in the last column of a line sta
 
 **What you should see:** X sits in the last column of row 5, and Y covers the dot at the start of row 6: the wrap happened only when Y arrived. Right after X was written, the terminal was asked where the cursor is; the line "Terminal answered:" must match the line above it, "Correct answer: row 5, column 80", the column X is in. Z sits in the bottom-right corner with the cursor on it, and the title is still on the top row, because writing Z did not scroll the screen. A terminal that moves the cursor off the edge answers column 81 or row 6, column 1, even when the letters land in the right places; a terminal that wraps as soon as it writes in the last column also scrolls everything up one row when Z is written: the title disappears and Z ends up on the second-to-last row.
 
-![Writing in the last column waits before wrapping on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/46/captures/dec-vt100-wrap-decawm-pending-wrap--demo.png)
+![Writing in the last column waits before wrapping on xterm acting as a VT102 (test demo)](../media/94/94046b7d5d4a10f508d0524740e921bbf2434229e3d4c770bca25f299164479d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3458,7 +3458,7 @@ After a character lands in the last column, the terminal waits to wrap until the
 
 **What you should see:** Row 5 starts with Y and ends with X: X was written in the last column, the cursor went back to the start of the line, and Y was written there. Row 8 ends with "YX": after X the cursor stepped one place left and Y was written there. The dots at the start of rows 6 and 9 stay uncovered. When the wrap is not cancelled, Y appears on row 6 or row 9 instead.
 
-![Moving the cursor away cancels a waiting wrap on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/224/captures/dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion--demo.png)
+![Moving the cursor away cancels a waiting wrap on xterm acting as a VT102 (test demo)](../media/3d/3ddc30607da38ae48fbe11b9b4f82537ee635b808def27731ecd4206ebecf0a0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3489,7 +3489,7 @@ Changing the text style, for example switching reverse video off, does not move 
 
 **What you should see:** Row 5 ends with X in the last column and row 6 starts with Y, covering the dot there: the style was switched between X and Y. When changing the style cancels the wrap, Y replaces X at the end of row 5 and the dot on row 6 stays visible.
 
-![Changing the text style keeps a waiting wrap on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/227/captures/dec-vt100-wrap-pending-wrap-survives-sgr--demo.png)
+![Changing the text style keeps a waiting wrap on xterm acting as a VT102 (test demo)](../media/b1/b1e061a78f68cad7c18c8ec3dada9c72f30176e1e2e39c7c4efe14c7355cd12e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3518,7 +3518,7 @@ With automatic wrapping switched off, text that runs past the right edge does no
 
 **What you should see:** Row 5 ends with the letter Z in the last column: "XYZ" was written starting in that column with wrapping off, so Y replaced X and Z replaced Y. Row 6 starts with a dot that nothing covers. When the terminal wraps anyway, Y and Z appear at the start of row 6.
 
-![With wrapping off, the last column is overwritten on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/230/captures/dec-vt100-wrap-decawm-reset-overwrites-last-column--demo.png)
+![With wrapping off, the last column is overwritten on xterm acting as a VT102 (test demo)](../media/a4/a4e363d981a0fa4861f20b2968edb7e0c21f09b16415df7a9453c82ecef90b93.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3547,7 +3547,7 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 **What you should see:** Row 6 first held ABCD followed by a long run of x's reaching the right edge. The cursor went to the first x and the terminal was told to delete 99 characters, more than the row had left. Row 6 now reads only ABCD, every x is gone, and row 7 underneath is unchanged. A terminal that ignores an oversized count leaves the x's in place; one that carries the deletion onto the next row eats the start of row 7.
 
-![Deleting more characters than the line has left on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/13/captures/dec-vt102-edit-dch-clamps-at-line-end--demo.png)
+![Deleting more characters than the line has left on xterm acting as a VT102 (test demo)](../media/91/916ae45d37de6a4bb8c9c1a6a13c95e64c0ad15b6a6b85fcf95944c0d21ca40b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3577,7 +3577,7 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 
 **What you should see:** Row 8 first read "Hello, XXXXworld". The cursor went to the first X, the terminal deleted four characters, and a capital W was then written wherever the cursor had stopped. Row 8 now reads "Hello, World", and the line "Terminal answered:" matches "Correct answer: row 8, column 8" above it. A terminal that moves the cursor while deleting puts the W somewhere else on the row and answers a different position.
 
-![Deleting characters leaves the cursor where it was on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/17/captures/dec-vt102-edit-dch-leaves-cursor-in-place--demo.png)
+![Deleting characters leaves the cursor where it was on xterm acting as a VT102 (test demo)](../media/b6/b67a13686a5d40437d15577e0b78a41e2d7976a4382ced3e3157defd694976e8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3605,7 +3605,7 @@ Commands that delete characters, insert lines or delete lines take a count. DEC 
 
 **What you should see:** Each edit below was sent with a count of 0. On row 5 the X has been deleted, so the digits read 1234 without a gap. Under "Insert one blank line above B" a blank row now separates A from B, and C follows B. Under "Delete the X line" the X line is gone, so E sits directly under D. A terminal that treats 0 as "nothing" still shows 12X34, no blank row between A and B, and the X line between D and E.
 
-![A count of zero deletes or inserts one on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/17/captures/dec-vt102-edit-dch-il-dl-zero-means-one--demo.png)
+![A count of zero deletes or inserts one on xterm acting as a VT102 (test demo)](../media/aa/aa71e50b76c7ad27df6d7443d114869108c26b8fa39a5789bfe1ac4335fbc12e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3636,7 +3636,7 @@ When a program inserts a blank line or deletes a line at the cursor, the cursor 
 
 **What you should see:** The cursor was placed in column 40 of row 18 and a blank line was inserted there; the letter I and its label were then written wherever the cursor stood, so they start in column 1 of row 18. Then a line was deleted from column 40 of row 21, and the letter D with its label starts in column 1 of row 21. Both "Terminal answered:" lines match the "Correct answer:" lines above them. A terminal that leaves the cursor in column 40 answers column 40 and writes the I and D lines halfway across the screen.
 
-![Inserting or deleting a line sends the cursor to the start of the line on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/26/captures/dec-vt102-edit-il-dl-move-cursor-to-column-one--demo.png)
+![Inserting or deleting a line sends the cursor to the start of the line on xterm acting as a VT102 (test demo)](../media/53/538d8d7e737db8cdea516b7187a5d6b920704c65ea38eb21b6208018ce1b8bad.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3664,7 +3664,7 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
 
-![Inserting lines inside a scrolling region on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/22/captures/dec-vt102-edit-il-stays-inside-scrolling-region--demo.png)
+![Inserting lines inside a scrolling region on xterm acting as a VT102 (test demo)](../media/ff/ffbace0efa7c37b33119f8fa8b1917164c07a28b1d692675487bc117cd96f140.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3694,7 +3694,7 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
 
-![Deleting lines inside a scrolling region on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/25/captures/dec-vt102-edit-dl-stays-inside-scrolling-region--demo.png)
+![Deleting lines inside a scrolling region on xterm acting as a VT102 (test demo)](../media/b4/b4aa499cec8308594633e33a1e9a45066655444de1ba0a662f1dc590343e12a2.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3724,7 +3724,7 @@ When a program has fenced off a band of rows as its scrolling region, the rows o
 
 **What you should see:** Rows 6 to 9 formed a scrolling region and the cursor was on row 12, below it, in column 30. The terminal was told to insert one line and then to delete two. Rows 12, 13 and 14 still say they are on rows 12, 13 and 14, and the line "Terminal answered:" matches "Correct answer: row 12, column 30". A terminal that carries out the commands anyway moves or removes those lines and usually answers column 1.
 
-![Inserting or deleting lines outside the scrolling region does nothing on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/40/captures/dec-vt102-edit-il-dl-ignored-outside-scrolling-region--demo.png)
+![Inserting or deleting lines outside the scrolling region does nothing on xterm acting as a VT102 (test demo)](../media/17/171ff46533377c99032137fe03acd144737eafb5b07c198c53e8f8b20d65fec8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3756,7 +3756,7 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 **What you should see:** Row 7 ended in ABCDEFGH at the right edge of the screen. In insert mode, 1234 was written just before the A: the letters slid right, so row 7 now ends in 1234ABCD at the right edge, and EFGH were dropped. Row 8 is unchanged. A terminal without insert mode writes over the letters and shows 1234EFGH; one that wraps the pushed letters shows EFGH at the start of row 8.
 
-![Insert mode drops what is pushed off the right edge on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/28/captures/dec-vt102-edit-irm-drops-characters-past-right-edge--demo.png)
+![Insert mode drops what is pushed off the right edge on xterm acting as a VT102 (test demo)](../media/60/6070192f91b720452728e9906a7660a06bc6e1cbb557d6bc428aa2107cc058a9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3786,7 +3786,7 @@ In insert mode the terminal makes room for each new character, but the cursor st
 
 **What you should see:** Row 8 read "In insert mode: \[\] &lt;- ..." and the cursor went to the \] before the word "inserted" was written in insert mode. The word now sits between the brackets, the \] and the rest of the sentence moved right, and the line "Terminal answered:" matches "Correct answer: row 8, column 26", the column of the \]. A terminal that does not move the cursor while inserting answers column 18; one without insert mode writes over the \] and the text after it.
 
-![Insert mode moves the cursor along as it writes on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/49/captures/dec-vt102-edit-irm-cursor-advances-as-in-replace--demo.png)
+![Insert mode moves the cursor along as it writes on xterm acting as a VT102 (test demo)](../media/59/5984bf22ce703c2d93c008dccf4d8abfd0b270327225c56d0589962bd09fd315.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3815,7 +3815,7 @@ The program writes SCREEN at the top of an otherwise blank 24-row page and reque
 
 **What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows what the xterm sink received: a single-width line marker and an attribute reset, SCREEN, another attribute reset and a carriage return with line feed, then a bare carriage return and line feed for each of the 23 empty rows. On a terminal whose print carries plain text only, the expected bytes are SCREEN, a carriage return and a line feed, then a carriage return and line feed for each empty row; a terminal that ends its lines with a line feed alone shows only line feeds there.
 
-![Printing the displayed page on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/30/captures/dec-vt102-printer-mc-zero-prints-screen--demo.png)
+![Printing the displayed page on xterm acting as a VT102 (test demo)](../media/4c/4cf6cb118c318183907d8c4218992d6dbec04135bd1a2508652724832ae09c99.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3844,7 +3844,7 @@ Printer-controller mode routes RAW and a carriage-return/line-feed pair to the p
 
 **What you should see:** The printer sink line shows RAW then 0x0D 0x0A, not just a line feed. The explanatory text is drawn only after printer-controller mode is turned off.
 
-![Sending raw text to the printer on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/32/captures/dec-vt102-printer-mc-five-routes-to-printer--demo.png)
+![Sending raw text to the printer on xterm acting as a VT102 (test demo)](../media/84/8462053c0fa911e8eb4196564ec7bb5836fa7b613cbe5acf5e51a33ab3c75f51.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3871,7 +3871,7 @@ The screen starts with EARLIER. Printer-controller mode sends RAW to the printer
 
 **What you should see:** DISPLAY replaces EARLIER at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
 
-![Returning from the printer to the screen on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/34/captures/dec-vt102-printer-mc-four-resumes-display--demo.png)
+![Returning from the printer to the screen on xterm acting as a VT102 (test demo)](../media/3b/3bf94d7cf997def6522688269810d885028e77fdca59b1d99cbdfea7183536af.png)
 
 **Why this could not be scored**
 
@@ -3905,7 +3905,7 @@ OUT is outside a two-row margin region and IN is inside. One print selects only 
 
 **What you should see:** OUT and IN remain on rows 1 and 2. The final sink observation contains both words for the full-page print; the separately scored first print contains only IN.
 
-![Printing the margin region or the whole page on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/36/captures/dec-vt102-printer-decpex-selects-print-extent--demo.png)
+![Printing the margin region or the whole page on xterm acting as a VT102 (test demo)](../media/1f/1faee3069c67ddc3002a37e2ad557b978055f6c8bfa7bea9804fbab66832b755.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3934,7 +3934,7 @@ The same page is printed twice. Form-feed mode is off for the first print and on
 
 **What you should see:** FORM remains at the top of the screen. The final printer observation ends in 0x0C after the carriage-return and line-feed pairs; the earlier scored print has no 0x0C.
 
-![Ending a printed page with form feed on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/38/captures/dec-vt102-printer-decpff-controls-form-feed--demo.png)
+![Ending a printed page with form feed on xterm acting as a VT102 (test demo)](../media/3b/3b3bfb201cd3896a78f682a33905ae08286191304cfddf019a57c5597b1f8524.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3963,7 +3963,7 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 **What you should see:** Insert mode was switched on, the terminal was fully reset (which also clears the screen), and then this explanation was drawn. Row 8 first read "XXXXX &lt;- HELLO must replace these five X's"; then HELLO was written at the start of row 8. Row 8 now reads "HELLO &lt;- HELLO must replace these five X's" with no X left. If insert mode survived the reset, the X's are pushed right and row 8 reads "HELLOXXXXX &lt;- ...".
 
-![A full reset turns insert mode off on xterm acting as a VT102 (test demo)](pairs/2026-12-01T154517Z-a5a2/run.lisp.evidence/2026-12-01T154517Z-a5a2/1/40/captures/dec-vt102-reset-ris-resets-insert-mode--demo.png)
+![A full reset turns insert mode off on xterm acting as a VT102 (test demo)](../media/33/333ae7b6fc72bdd87687674c8b448b393b072edda760ceb6ff6f36b2044d254b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -73,7 +73,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Soft hyphen keeps a printable cell on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/2/captures/wcwidth-spec-width-exceptions--demo.png)
+![Soft hyphen keeps a printable cell on rxvt-unicode in an isolated X11 window (test demo)](../media/51/512e9df6646e8232836e9bc58d43c70a6ef22462ba6017cb00dd772166a66bae.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -100,7 +100,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Hangul joining pieces share their base cells on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/8/captures/wcwidth-spec-width-hangul--demo.png)
+![Hangul joining pieces share their base cells on rxvt-unicode in an isolated X11 window (test demo)](../media/92/92f0b1777c72dd5a7b9e0537b14cfa39e5ef3df4503331215eaa71281ac84459.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -127,7 +127,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Indic conjuncts have a two-cell measurement cap on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/17/captures/wcwidth-spec-width-indic--demo.png)
+![Indic conjuncts have a two-cell measurement cap on rxvt-unicode in an isolated X11 window (test demo)](../media/ff/ffe564e52263cd24dd5a3acd0a7a0fba4bc617ca5dc28719f33d2dfeab119782.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -154,7 +154,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Combining marks add no cells on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/57/captures/wcwidth-spec-width-marks--demo.png)
+![Combining marks add no cells on rxvt-unicode in an isolated X11 window (test demo)](../media/62/62528d48ad4ff71080733969e5a27a7c5252ba160249bbf6e4399d5ede06ac03.png)
 
 **What went wrong**
 
@@ -185,7 +185,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Skin-tone modifiers attach only to eligible bases on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/62/captures/wcwidth-spec-width-modifiers--demo.png)
+![Skin-tone modifiers attach only to eligible bases on rxvt-unicode in an isolated X11 window (test demo)](../media/3f/3fec3826699b735c0ce5dbef9e38d36ec7f4185cf903ff20c855d94b9165fe3b.png)
 
 **What went wrong**
 
@@ -215,7 +215,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Narrow printable samples take one cell on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/219/captures/wcwidth-spec-width-narrow--demo.png)
+![Narrow printable samples take one cell on rxvt-unicode in an isolated X11 window (test demo)](../media/c9/c9aed09693df8935207e1795e4fb401bf310723d47669a734127f43c5611d3f0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -242,7 +242,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Regional indicators pair into two-cell flags on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/225/captures/wcwidth-spec-width-regional--demo.png)
+![Regional indicators pair into two-cell flags on rxvt-unicode in an isolated X11 window (test demo)](../media/df/df528c5edb53a81409b174331b6f54446c2b41b6779b715aa3e23655a465083e.png)
 
 **What went wrong**
 
@@ -273,7 +273,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Isolated spacing marks have zero measured advance on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/239/captures/wcwidth-spec-width-spacing-marks--demo.png)
+![Isolated spacing marks have zero measured advance on rxvt-unicode in an isolated X11 window (test demo)](../media/f9/f9eb5ca98b47d3f0d4d1840d970918559e774ab81db0928ecfeeb2bcc44f6a77.png)
 
 **What went wrong**
 
@@ -315,7 +315,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Text-style selectors can narrow eligible symbols on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/245/captures/wcwidth-spec-width-vs15--demo.png)
+![Text-style selectors can narrow eligible symbols on rxvt-unicode in an isolated X11 window (test demo)](../media/35/35d65c1f2ff91fe39bc3cae7a81eb8bdbee739c2b725df78e22bdf388330236b.png)
 
 **What went wrong**
 
@@ -345,7 +345,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Emoji-style selectors widen eligible narrow symbols on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/251/captures/wcwidth-spec-width-vs16--demo.png)
+![Emoji-style selectors widen eligible narrow symbols on rxvt-unicode in an isolated X11 window (test demo)](../media/04/043a25b3b0b3b483f502f84c8caa444459cbb094966f3ca06b649fe5c88e2cd8.png)
 
 **What went wrong**
 
@@ -376,7 +376,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Wide printable samples take two cells on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/296/captures/wcwidth-spec-width-wide--demo.png)
+![Wide printable samples take two cells on rxvt-unicode in an isolated X11 window (test demo)](../media/81/81356b81e857b07c4571698ce04db8a3d841b29ac7f30d5c6312887504c718a3.png)
 
 **What went wrong**
 
@@ -413,7 +413,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Joined emoji occupy one two-cell cluster on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T062627Z-84e7/urxvt-lowmem-wcwidth-spec.lisp.evidence/2026-11-17T062627Z-84e7/1/298/captures/wcwidth-spec-width-zwj--demo.png)
+![Joined emoji occupy one two-cell cluster on rxvt-unicode in an isolated X11 window (test demo)](../media/eb/ebd573a3bc04ccff5b7283bf90760be23d96d9fce70b16673b34c63fc7d96224.png)
 
 **What went wrong**
 

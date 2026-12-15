@@ -33,21 +33,21 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](pairs/2026-12-01T022630Z-f601/run.lisp.evidence/2026-12-01T022630Z-f601/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](../media/06/069444fc2dbf4f24abc146d3b919f9b14fb76fd89e80cac1340640941e7597a2.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](pairs/2026-12-01T022630Z-f601/run.lisp.evidence/2026-12-01T022630Z-f601/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](../media/ad/ad968921f16c30bc61824b2f58bf00e2f9fae6aeb3157459e729cba621f82fc8.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](pairs/2026-12-01T022630Z-f601/run.lisp.evidence/2026-12-01T022630Z-f601/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](../media/ac/acaa700bdc9e716c855a636393dc3cd7dbcbaf7da24ece3f570f83aeb3fc2215.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](pairs/2026-12-01T022630Z-f601/run.lisp.evidence/2026-12-01T022630Z-f601/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](../media/06/069444fc2dbf4f24abc146d3b919f9b14fb76fd89e80cac1340640941e7597a2.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-12-01T022630Z-f601/run.lisp.evidence/2026-12-01T022630Z-f601/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](../media/06/069444fc2dbf4f24abc146d3b919f9b14fb76fd89e80cac1340640941e7597a2.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-12-01T022630Z-f601/run.lisp.evidence/2026-12-01T022630Z-f601/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](../media/94/94efe9a909a5875a0468cd7ffc38872fd374bd47ad2928b66996ac94d7e7ed7b.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-12-01T022630Z-f601/run.lisp.evidence/2026-12-01T022630Z-f601/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](../media/d7/d7998057a4b26077961a46a3c1459fdbd5bec71da9340d2bf26b931920ae0e2a.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-12-01T022630Z-f601/run.lisp.evidence/2026-12-01T022630Z-f601/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](../media/06/069444fc2dbf4f24abc146d3b919f9b14fb76fd89e80cac1340640941e7597a2.png)
 
 ttest took one picture just before the squares were drawn and one after, each with a fresh light-and-dark strip so that an old picture cannot pass for a new one. In the later picture every pixel of the three squares has exactly the colour that was sent, and no other pixel changed. No stored reference picture is used.
 
@@ -77,7 +77,7 @@ A program can send one red dot as a trial picture. The terminal should report th
 
 **What you should see:** The picture trial is invisible. Expected reply and Observed reply should both identify the trial image and end in OK. The terminal is also asked to identify itself after the trial so a missing graphics reply cannot leave the program waiting indefinitely.
 
-![Trying a tiny picture without keeping it on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/4/captures/kitty-graphics-protocol-graphics-query-rgb-replies--demo.png)
+![Trying a tiny picture without keeping it on Ghostty GUI in an isolated X11 window (test demo)](../media/d1/d1ac0f20e4188b462e52ba2f754e44e8d9e2a77e947d9987390af7580a1e99f5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -104,7 +104,7 @@ A picture request cannot name both an exact image and an image number. This tria
 
 **What you should see:** No picture should be drawn. Expected reply names EINVAL, and Observed reply should begin with the same identifier fields and EINVAL error name. Any explanation after the error name can differ or be absent.
 
-![Rejecting two conflicting picture identifiers on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/6/captures/kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix--demo.png)
+![Rejecting two conflicting picture identifiers on Ghostty GUI in an isolated X11 window (test demo)](../media/14/144bd441bf03644dd6704b351c1ba8b33a25578c32db10c551a33ab72ea5d5cb.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -131,7 +131,7 @@ Trying a picture is different from saving it. After a successful trial, this pro
 
 **What you should see:** No picture should be drawn. The trial first receives OK. Expected reply then names ENOENT for the attempted display, and Observed reply should start with that same image, placement and error name.
 
-![A trial picture is not saved for later display on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/8/captures/kitty-graphics-protocol-graphics-query-does-not-store--demo.png)
+![A trial picture is not saved for later display on Ghostty GUI in an isolated X11 window (test demo)](../media/eb/eb9f7fb622ad59318f3c4541063525c07c6704b8f07eaef6129167cabae18dfc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -158,7 +158,7 @@ Programs can upload a small picture now and display it later. This trial sends a
 
 **What you should see:** Only the text labels should be visible; this is a save-only request, not a display request. Expected reply and Observed reply should identify the saved image and end in OK. This reply check does not prove that a picture can be drawn.
 
-![Saving a picture without asking to show it on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/10/captures/kitty-graphics-protocol-graphics-transmission-acknowledged--demo.png)
+![Saving a picture without asking to show it on Ghostty GUI in an isolated X11 window (test demo)](../media/0e/0e23970e95b4fea1c84c29f81c8ac6521aa44af04abdbbae6303acd14a8ad2b9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -185,7 +185,7 @@ After saving a two-by-two red picture, the program asks to put it at a labelled 
 
 **What you should see:** A tiny red square should sit at row 12, column 10, immediately below the location label. Expected reply and Observed reply should end in OK and name the same image and placement. The scored claim here is the reply, not the square appearance.
 
-![Acknowledging a request to show a saved red square on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/12/captures/kitty-graphics-protocol-graphics-placement-acknowledged--demo.png)
+![Acknowledging a request to show a saved red square on Ghostty GUI in an isolated X11 window (test demo)](../media/06/06293b07d375f9fc90f7dcc1e05f261a938d11cd8332d4c785eb8a7b733f01e2.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -212,7 +212,7 @@ An application may accidentally request an image the terminal does not have. The
 
 **What you should see:** No picture should be drawn. Expected reply names ENOENT for the requested picture and placement, and Observed reply should begin with those same identifiers and error name. The explanation after the colon is not prescribed.
 
-![Asking for a picture that was never saved on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/14/captures/kitty-graphics-protocol-graphics-missing-image-enoent--demo.png)
+![Asking for a picture that was never saved on Ghostty GUI in an isolated X11 window (test demo)](../media/2c/2c69c89f2b67bbc0fd217a427acfc615eba057dd1da1c58a5d9430a1d86a869d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -239,7 +239,7 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 
 **What you should see:** No picture should remain or appear. The upload first receives OK. After deletion, Expected reply names ENOENT for the display attempt, and Observed reply should begin with the same identifiers and error name.
 
-![Removing a saved picture so it cannot be shown again on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/16/captures/kitty-graphics-protocol-graphics-delete-frees-image--demo.png)
+![Removing a saved picture so it cannot be shown again on Ghostty GUI in an isolated X11 window (test demo)](../media/af/af6f96ac0d38d841496362bec56a0288e5df3e467172015da5a8295301931e45.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

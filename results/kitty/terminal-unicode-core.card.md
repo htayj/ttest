@@ -71,7 +71,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T221214Z-3a7b/run.lisp.evidence/2026-11-20T221214Z-3a7b/1/4/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on kitty in an isolated X11 window (test demo)](../media/0a/0af1637bc98fb59d5572c98e9dc1a55185e9eec11c733a68844024db671601e3.png)
 
 **What went wrong**
 
@@ -103,7 +103,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T221214Z-3a7b/run.lisp.evidence/2026-11-20T221214Z-3a7b/1/6/captures/terminal-unicode-core-width-enable--demo.png)
+![The cluster switch reports on after enabling on kitty in an isolated X11 window (test demo)](../media/22/2219be17f5271e4382de24baa67358f23d882ed7ae3097e8d8b644c86ec5d35f.png)
 
 **What went wrong**
 

@@ -28,7 +28,7 @@ The original colour codes offer only eight colours. Most terminals also have a p
 
 **What you should see:** Three blocks are coloured from the 256-colour palette: bright red (colour 196) on row 5, deep blue (21) on row 6 and green (46) on row 7, each after a label saying which colour to expect. A missing, grey or wrongly coloured block means the colour number was not understood. Below, the terminal was asked for its current text colour after choosing colour 196; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Picking text and background colours from a 256-colour palette on xterm acting as a VT420 (test demo)](pairs/2026-11-21T134645Z-51a2/run.lisp.evidence/2026-11-21T134645Z-51a2/1/3/captures/xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour--demo.png)
+![Picking text and background colours from a 256-colour palette on xterm acting as a VT420 (test demo)](../media/4c/4cfe557fd43f12475ff9345f28224c727d8767a67fc0d328d8ca2765b4198d4f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ Beyond a palette of fixed colours, a program can ask for any of about sixteen mi
 
 **What you should see:** Three blocks are painted with colours given as red, green and blue amounts: orange on row 5, teal on row 6 and purple on row 7, each after a label naming the colour. A missing or grey block, or one in a clearly different colour, means the amounts were not understood. Below, the terminal was asked for its current text colour after choosing orange; the line "Terminal answered:" must match the line "Correct answer:" above it (the colons in the answer are another spelling of the same colour).
 
-![Picking any colour by its red, green and blue amounts on xterm acting as a VT420 (test demo)](pairs/2026-11-21T134645Z-51a2/run.lisp.evidence/2026-11-21T134645Z-51a2/1/6/captures/xterm-extended-sgr-color-colour-sgr-38-2-semicolon-direct-colour--demo.png)
+![Picking any colour by its red, green and blue amounts on xterm acting as a VT420 (test demo)](../media/38/38bea5ae7b1e7b8a98fae51fdf4c21c4a2919bb000ac8a315b4dba7234a91ad6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,7 +82,7 @@ The international standard that defines the extended colour codes separates thei
 
 **What you should see:** Three blocks are painted with colours given in the colon spelling: orange from the palette (colour 208) on row 5, sky blue by red, green and blue amounts on row 6, and the same sky blue with the optional colour-space number on row 7. A missing, grey or wrongly coloured block means that spelling was not understood. Below, the terminal was asked for its current text colour after choosing palette colour 100 in the colon spelling; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Picking colours with the standard colon spelling on xterm acting as a VT420 (test demo)](pairs/2026-11-21T134645Z-51a2/run.lisp.evidence/2026-11-21T134645Z-51a2/1/10/captures/xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours--demo.png)
+![Picking colours with the standard colon spelling on xterm acting as a VT420 (test demo)](../media/32/32fb4e91d21014db413d8b6b182134e03221a293fcfa79339125c3fb355b89a6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

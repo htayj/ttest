@@ -40,7 +40,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Adding accents does not advance the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/clusters--demo.svg)
+![Adding accents does not advance the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/43/431245b429086030f77d30fb78bbbd839340ad87f7f25fe7077bcad2acf076ee.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -103,7 +103,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/disable--demo.svg)
+![The cluster switch reports off after disabling on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/5f/5f3353ca926b6046d43d67edf088c159761ca3904b6f85f03e32c5d99e20543e.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -166,7 +166,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/enable--demo.svg)
+![The cluster switch reports on after enabling on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/3a/3a62170ecad6343ef20d68909638551147090e4277e07b2c59ba11961fb1d9c4.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -229,7 +229,7 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 **What you should see:** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
 
-![Moving back replaces a cluster instead of extending it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/overwrite--demo.svg)
+![Moving back replaces a cluster instead of extending it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/32/3217a2ff52429312042b1b6df02db5c91789f6d110468aee3b56449df0f56d8b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -294,7 +294,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The watch starts under 0 on the ruler. Expected and observed advance should both be 2 cells, and mode 2027 should be on (1 or 3). Missing emoji artwork is not an advance failure.
 
-![Text presentation does not narrow a wide watch on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/vs15--demo.svg)
+![Text presentation does not narrow a wide watch on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/dd/ddbc4d9a75c325a7e5048575252c80ea9b5d249c82d2d7944ff45007d23b1790.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -360,7 +360,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Emoji presentation expands a heart to two cells on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/vs16--demo.svg)
+![Emoji presentation expands a heart to two cells on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/0d/0d5d2ebc97e22c13fca842d9c50297f72e8f8256cf0922e2870a4cf699febfc2.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -423,7 +423,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![A joined emoji stays two cells wide on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/zwj--demo.svg)
+![A joined emoji stays two cells wide on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/29/2966822cf4d0d4dcf12269cd42c4f9fa8bd89ce3bfa09b7a224fd4737fb6a652.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 

@@ -56,7 +56,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Soft hyphen keeps a printable cell on xterm acting as a VT420 (test demo)](pairs/2026-11-18T001444Z-8cd0/run.lisp.evidence/2026-11-18T001444Z-8cd0/1/1/captures/wcwidth-spec-width-exceptions--demo.png)
+![Soft hyphen keeps a printable cell on xterm acting as a VT420 (test demo)](../media/51/512e9df6646e8232836e9bc58d43c70a6ef22462ba6017cb00dd772166a66bae.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -83,7 +83,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Hangul joining pieces share their base cells on xterm acting as a VT420 (test demo)](pairs/2026-11-18T001751Z-a03b/run.lisp.evidence/2026-11-18T001751Z-a03b/1/1/captures/wcwidth-spec-width-hangul--demo.png)
+![Hangul joining pieces share their base cells on xterm acting as a VT420 (test demo)](../media/76/760d25196dfee64d8b1767974ab19145b33867f92bd7c25f6d2112b809709cf0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -110,7 +110,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Indic conjuncts have a two-cell measurement cap on xterm acting as a VT420 (test demo)](pairs/2026-11-18T002243Z-2a63/run.lisp.evidence/2026-11-18T002243Z-2a63/1/1/captures/wcwidth-spec-width-indic--demo.png)
+![Indic conjuncts have a two-cell measurement cap on xterm acting as a VT420 (test demo)](../media/c2/c214460a154ab85e8d8de1295003f4be5131a46033cab25d9e028478b42c4b24.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -137,7 +137,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Combining marks add no cells on xterm acting as a VT420 (test demo)](pairs/2026-11-18T004940Z-1169/run.lisp.evidence/2026-11-18T004940Z-1169/1/1/captures/wcwidth-spec-width-marks--demo.png)
+![Combining marks add no cells on xterm acting as a VT420 (test demo)](../media/62/62528d48ad4ff71080733969e5a27a7c5252ba160249bbf6e4399d5ede06ac03.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -164,7 +164,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Skin-tone modifiers attach only to eligible bases on xterm acting as a VT420 (test demo)](pairs/2026-11-18T005220Z-bc50/run.lisp.evidence/2026-11-18T005220Z-bc50/1/1/captures/wcwidth-spec-width-modifiers--demo.png)
+![Skin-tone modifiers attach only to eligible bases on xterm acting as a VT420 (test demo)](../media/4b/4be05d7fb4ca82dbdf32dbcac44ebc7fd0d293129be5bdab7388dc99ede3fd6f.png)
 
 **What went wrong**
 
@@ -193,7 +193,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Narrow printable samples take one cell on xterm acting as a VT420 (test demo)](pairs/2026-11-18T021404Z-e3a8/run.lisp.evidence/2026-11-18T021404Z-e3a8/1/1/captures/wcwidth-spec-width-narrow--demo.png)
+![Narrow printable samples take one cell on xterm acting as a VT420 (test demo)](../media/c9/c9aed09693df8935207e1795e4fb401bf310723d47669a734127f43c5611d3f0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -220,7 +220,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Regional indicators pair into two-cell flags on xterm acting as a VT420 (test demo)](pairs/2026-11-18T021708Z-14ae/run.lisp.evidence/2026-11-18T021708Z-14ae/1/1/captures/wcwidth-spec-width-regional--demo.png)
+![Regional indicators pair into two-cell flags on xterm acting as a VT420 (test demo)](../media/1e/1eabd71bd7e35009ea168bd91c3b1fa8137837db76a801f9840302b0aebe4be4.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -247,7 +247,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Isolated spacing marks have zero measured advance on xterm acting as a VT420 (test demo)](pairs/2026-11-18T022940Z-184a/run.lisp.evidence/2026-11-18T022940Z-184a/1/1/captures/wcwidth-spec-width-spacing-marks--demo.png)
+![Isolated spacing marks have zero measured advance on xterm acting as a VT420 (test demo)](../media/c5/c555bbef236958d936efaf7516d7874370e50d939e7e804a8ee074eb999581ba.png)
 
 **What went wrong**
 
@@ -298,7 +298,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Emoji-style selectors widen eligible narrow symbols on xterm acting as a VT420 (test demo)](pairs/2026-11-18T023557Z-0d9c/run.lisp.evidence/2026-11-18T023557Z-0d9c/1/1/captures/wcwidth-spec-width-vs16--demo.png)
+![Emoji-style selectors widen eligible narrow symbols on xterm acting as a VT420 (test demo)](../media/04/043a25b3b0b3b483f502f84c8caa444459cbb094966f3ca06b649fe5c88e2cd8.png)
 
 **What went wrong**
 
@@ -327,7 +327,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Wide printable samples take two cells on xterm acting as a VT420 (test demo)](pairs/2026-11-18T030128Z-ef2b/run.lisp.evidence/2026-11-18T030128Z-ef2b/1/1/captures/wcwidth-spec-width-wide--demo.png)
+![Wide printable samples take two cells on xterm acting as a VT420 (test demo)](../media/a7/a7d6bb830534396a182630bdbd13bc72ab0052eb5d658746eecbb6c516cb2fad.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -354,7 +354,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Joined emoji occupy one two-cell cluster on xterm acting as a VT420 (test demo)](pairs/2026-11-18T030320Z-401a/run.lisp.evidence/2026-11-18T030320Z-401a/1/1/captures/wcwidth-spec-width-zwj--demo.png)
+![Joined emoji occupy one two-cell cluster on xterm acting as a VT420 (test demo)](../media/d5/d51dac6931a676864bc76f2f594adbec49fd193b1541d7b624e439a4def66951.png)
 
 **What went wrong**
 

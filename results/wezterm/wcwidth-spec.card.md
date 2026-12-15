@@ -56,7 +56,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Soft hyphen keeps a printable cell on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T112601Z-4cb7/run.lisp.evidence/2026-11-17T112601Z-4cb7/1/1/captures/wcwidth-spec-width-exceptions--demo.png)
+![Soft hyphen keeps a printable cell on WezTerm in an isolated X11 window (test demo)](../media/31/315ce16f35763428401a67c925e0c166456756c38e935844362594e1f481fac0.png)
 
 **What went wrong**
 
@@ -85,7 +85,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Hangul joining pieces share their base cells on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T112832Z-d53b/run.lisp.evidence/2026-11-17T112832Z-d53b/1/1/captures/wcwidth-spec-width-hangul--demo.png)
+![Hangul joining pieces share their base cells on WezTerm in an isolated X11 window (test demo)](../media/ba/ba6b91e2dd79676b21df78824b6a577e2e409162e30da04e9d2da4847d49510e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -112,7 +112,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Indic conjuncts have a two-cell measurement cap on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T113221Z-b23b/run.lisp.evidence/2026-11-17T113221Z-b23b/1/1/captures/wcwidth-spec-width-indic--demo.png)
+![Indic conjuncts have a two-cell measurement cap on WezTerm in an isolated X11 window (test demo)](../media/1b/1bc5c515f3393fa70de4ce41de10a0e19568ce13ca75855b0018cbed74f37669.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -139,7 +139,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Combining marks add no cells on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T114930Z-d4c1/run.lisp.evidence/2026-11-17T114930Z-d4c1/1/1/captures/wcwidth-spec-width-marks--demo.png)
+![Combining marks add no cells on WezTerm in an isolated X11 window (test demo)](../media/20/20a8c88e8a929f1a74a72d631f592cd5a6685a48f2d26f6a0b02eed7d49ee238.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -166,7 +166,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Skin-tone modifiers attach only to eligible bases on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T115134Z-80e8/run.lisp.evidence/2026-11-17T115134Z-80e8/1/1/captures/wcwidth-spec-width-modifiers--demo.png)
+![Skin-tone modifiers attach only to eligible bases on WezTerm in an isolated X11 window (test demo)](../media/66/66d03a63862a13505ffb0309431b738618b473f0c810769fdf78c6cefdb3746e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -193,7 +193,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Narrow printable samples take one cell on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T130204Z-858a/run.lisp.evidence/2026-11-17T130204Z-858a/1/1/captures/wcwidth-spec-width-narrow--demo.png)
+![Narrow printable samples take one cell on WezTerm in an isolated X11 window (test demo)](../media/53/536e63c69884569bcb9d8b2b17e0925cf65b5367e38327dc35ce3831640b9c22.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -220,7 +220,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Regional indicators pair into two-cell flags on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T130432Z-143d/run.lisp.evidence/2026-11-17T130432Z-143d/1/1/captures/wcwidth-spec-width-regional--demo.png)
+![Regional indicators pair into two-cell flags on WezTerm in an isolated X11 window (test demo)](../media/85/85a62ac9bb3060627af1fe1baf19000d23cbfd85a9c62f959336045d43eb94fa.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -247,7 +247,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Isolated spacing marks have zero measured advance on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T131014Z-7dc2/run.lisp.evidence/2026-11-17T131014Z-7dc2/1/1/captures/wcwidth-spec-width-spacing-marks--demo.png)
+![Isolated spacing marks have zero measured advance on WezTerm in an isolated X11 window (test demo)](../media/e5/e58c10e5e138f2350f9f79744d3351cdcc1dfdbf58574905010fa97bf9ab55ff.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -296,7 +296,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Emoji-style selectors widen eligible narrow symbols on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T131648Z-d62b/run.lisp.evidence/2026-11-17T131648Z-d62b/1/1/captures/wcwidth-spec-width-vs16--demo.png)
+![Emoji-style selectors widen eligible narrow symbols on WezTerm in an isolated X11 window (test demo)](../media/ed/edf6284ae8b2c42357b574144554cf1c9584fa6b49bb7cd18165d1894a0c0f29.png)
 
 **What went wrong**
 
@@ -325,7 +325,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Wide printable samples take two cells on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T133736Z-ef2a/run.lisp.evidence/2026-11-17T133736Z-ef2a/1/1/captures/wcwidth-spec-width-wide--demo.png)
+![Wide printable samples take two cells on WezTerm in an isolated X11 window (test demo)](../media/fa/fa8159350eca12e83af2e6b4b13bce57e307d1060af3451707fefce8021c73fa.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -352,7 +352,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Joined emoji occupy one two-cell cluster on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T133829Z-cb45/run.lisp.evidence/2026-11-17T133829Z-cb45/1/1/captures/wcwidth-spec-width-zwj--demo.png)
+![Joined emoji occupy one two-cell cluster on WezTerm in an isolated X11 window (test demo)](../media/9a/9a496e3e7620643da285910f0b43267430cf515f1bbf526153d5d446bf12fe8c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

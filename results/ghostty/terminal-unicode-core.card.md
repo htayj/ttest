@@ -42,7 +42,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Adding accents does not advance the cursor on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191011Z-358f/run.lisp.evidence/2026-11-20T191011Z-358f/1/2/captures/terminal-unicode-core-width-clusters--demo.png)
+![Adding accents does not advance the cursor on Ghostty GUI in an isolated X11 window (test demo)](../media/67/676da7533ce78c97dea6b6c3215b2f614c9a57435ce1ca880ed748a9b958c662.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -69,7 +69,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191011Z-358f/run.lisp.evidence/2026-11-20T191011Z-358f/1/4/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on Ghostty GUI in an isolated X11 window (test demo)](../media/da/da0bca87f9403ec4f25fc031785c28a730f665fa7257a60c90ddf36cf1cb2c31.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -96,7 +96,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191011Z-358f/run.lisp.evidence/2026-11-20T191011Z-358f/1/6/captures/terminal-unicode-core-width-enable--demo.png)
+![The cluster switch reports on after enabling on Ghostty GUI in an isolated X11 window (test demo)](../media/ce/ce0f7588f6e83d746b2cd5194a472ef412cb9a6ff8a869b5fcc37a016f215a42.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -123,7 +123,7 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 **What you should see:** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
 
-![Moving back replaces a cluster instead of extending it on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-12-01T140551Z-1425/run.lisp.evidence/2026-12-01T140551Z-1425/1/2/captures/terminal-unicode-core-width-overwrite--demo.png)
+![Moving back replaces a cluster instead of extending it on Ghostty GUI in an isolated X11 window (test demo)](../media/bc/bc50d23da0725e54a30eb3d9aebc3650d6f4f8348cdc44d1b0dcb67242ad7d62.png)
 
 **Why this could not be scored**
 
@@ -157,7 +157,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The watch starts under 0 on the ruler. Expected and observed advance should both be 2 cells, and mode 2027 should be on (1 or 3). Missing emoji artwork is not an advance failure.
 
-![Text presentation does not narrow a wide watch on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191011Z-358f/run.lisp.evidence/2026-11-20T191011Z-358f/1/10/captures/terminal-unicode-core-width-vs15--demo.png)
+![Text presentation does not narrow a wide watch on Ghostty GUI in an isolated X11 window (test demo)](../media/09/09348d0de06ef69cf5c2a1e67612425a37c704ef8a75840fda2884ee9f26fd4e.png)
 
 **What went wrong**
 
@@ -187,7 +187,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Emoji presentation expands a heart to two cells on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191011Z-358f/run.lisp.evidence/2026-11-20T191011Z-358f/1/12/captures/terminal-unicode-core-width-vs16--demo.png)
+![Emoji presentation expands a heart to two cells on Ghostty GUI in an isolated X11 window (test demo)](../media/8b/8b29ec0e438047582aaa9d97a076fb73d938908e04d6c3a157403d8467314935.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -214,7 +214,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![A joined emoji stays two cells wide on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191011Z-358f/run.lisp.evidence/2026-11-20T191011Z-358f/1/14/captures/terminal-unicode-core-width-zwj--demo.png)
+![A joined emoji stays two cells wide on Ghostty GUI in an isolated X11 window (test demo)](../media/9f/9f9200077ba2279285bdc287cf16f54eaf906faf8e38bbcf26bba8b1c3946aae.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

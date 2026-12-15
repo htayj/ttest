@@ -30,7 +30,7 @@ The demo closes the link setting twice, then prints X. X should be ordinary text
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-![Closing a link twice leaves ordinary text on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T140852Z-ddd0/run.lisp.evidence/2026-12-01T140852Z-ddd0/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
+![Closing a link twice leaves ordinary text on kitty in an isolated X11 window (test demo)](../media/02/02622f529166d941cc75796e152c82ba3bcb165902add745d9fe8147f8495341.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -57,7 +57,7 @@ The demo prints A with one destination, changes directly to a second destination
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T140852Z-ddd0/run.lisp.evidence/2026-12-01T140852Z-ddd0/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
+![Switching directly to a different link on kitty in an isolated X11 window (test demo)](../media/54/54f3709b1fe689c0c25d1c3df417fb426e368685d5f3ff35a8ad1eb78979f82d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -84,7 +84,7 @@ The demo prints a linked A, closes the link setting, and prints B immediately ne
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T140852Z-ddd0/run.lisp.evidence/2026-12-01T140852Z-ddd0/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
+![A link stops before the next letter on kitty in an isolated X11 window (test demo)](../media/87/87fbf3e4a042c20e2b9b1bdc3b541c62574a67345369ab7d3a7d5d53d44290a1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -111,7 +111,7 @@ The demo paints linked AB, closes the link setting, moves back over A and replac
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T140852Z-ddd0/run.lisp.evidence/2026-12-01T140852Z-ddd0/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
+![Replacing a letter removes its old link on kitty in an isolated X11 window (test demo)](../media/9f/9fa9f0451756598a58f8625988646578a30ec26e5fb0e11aa83bb39c9b34de37.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -138,7 +138,7 @@ The demo writes A, asks for a link on B, then closes the link setting and writes
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-![Link instructions stay invisible on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T140852Z-ddd0/run.lisp.evidence/2026-12-01T140852Z-ddd0/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
+![Link instructions stay invisible on kitty in an isolated X11 window (test demo)](../media/bc/bcb8079df468968461b1f38b3d604103b2c9b19b8c91cf1bae615b67a1e78f6b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -28,7 +28,7 @@ A terminal can add up the character codes in a rectangle of the screen and repor
 
 **What you should see:** An A was written on row 15 and the terminal was asked three times for the checksum of that one cell. First the default, which must read ESC P 1 ! ~ F F B F ESC \\ (the negative total); then, after switching to the plain total, ESC P 2 ! ~ 0 0 4 1 ESC \\ (41 is the code of A); then, after switching back, ESC P 3 ! ~ F F B F ESC \\ again. Each "Terminal answered:" line must match the "Correct answer:" line above it. The same number in all three answers means the switch did nothing; "(no answer)" means the terminal does not report checksums at all.
 
-![Switching how the screen checksum is worked out on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T212707Z-ad6c/run.lisp.evidence/xterm-queries/checksum/xtchecksum-bit-one-stops-negation--demo.svg)
+![Switching how the screen checksum is worked out on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/2d/2dd341fa78be5156cf021fc5c08bea02843d686acec257753ff362449dc01af7.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -96,7 +96,7 @@ A program can ask the terminal which program it is and which version it runs, an
 
 **What you should see:** The terminal was asked for its name and version. The line "Terminal answered:" shows the reply character by character: it starts with ESC P &gt; |, then comes the terminal's name and version, and it ends with ESC \\. xterm 412 answers ESC P &gt; | X T e r m ( 4 1 2 ) ESC \\, the same as the line "Correct answer:" above it. Another terminal names itself instead, but the reply must still start with ESC P &gt; | and end with ESC \\. "(no answer)" means the terminal does not support the question.
 
-![Asking the terminal for its name and version on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T212707Z-ad6c/run.lisp.evidence/xterm-queries/queries/xtversion-reports-name-and-version--demo.svg)
+![Asking the terminal for its name and version on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/df/dfcee60153683fd4c9ddae63579f08a0735c33970d8ac073e86f03ee42a276c5.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -159,7 +159,7 @@ Instead of trusting a database of terminal descriptions that may be out of date,
 
 **What you should see:** The terminal was asked how many colours it has (the capability Co, sent as the hexadecimal digits 4 3 6 f). The line "Terminal answered:" must start like the line "Correct answer:" above it: ESC P 1 + r, the name 4 3 6 f again, then =. After the = comes the number of colours in hexadecimal digits; xterm with 256 colours sends 3 2 3 5 3 6, the digits of "256", and the reply ends with ESC \\. A reply starting ESC P 0 + r means the terminal claims not to know the name; "(no answer)" means it does not support the question.
 
-![Asking the terminal for one of its capabilities by name on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T212707Z-ad6c/run.lisp.evidence/xterm-queries/queries/xtgettcap-answers-known-capability--demo.svg)
+![Asking the terminal for one of its capabilities by name on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/a3/a3ac9448930d3736b47472a745759641c5b92b163f9c2e3fbb82e2265e52e75b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -229,7 +229,7 @@ When a program asks the terminal about a capability it does not know, the termin
 
 **What you should see:** The terminal was asked about a capability called zz, which no terminal has (sent as the hexadecimal digits 7 a 7 a). The line "Terminal answered:" must read ESC P 0 + r ESC \\, like the line "Correct answer:" above it; the 0 after ESC P means "not known". A reply with 1 instead of 0 claims a capability that does not exist, and "(no answer)" means the terminal left the question unanswered.
 
-![Being told plainly that a capability is unknown on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T212707Z-ad6c/run.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.svg)
+![Being told plainly that a capability is unknown on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/10/10f6dcf3bb16250112a27adc0ea8b361c83268c9beba6cbaef6746bbde99a9dc.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -297,7 +297,7 @@ A program can ask the terminal which styles, such as bold or underline, are used
 
 **What you should see:** Row 5 holds AB in bold underlined letters followed by a plain C. The terminal was asked twice which styles the characters share. For A and B together the line "Terminal answered:" must read ESC \[ 0 ; 1 ; 4 m (bold is 1, underline is 4). For A, B and C together it must read ESC \[ 0 m, because the plain C shares no style with them. Each answer sits under its "Correct answer:" line; a different reply means the terminal reports styles the letters do not share, or misses ones they do.
 
-![Asking which text styles a stretch of the screen has on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T212707Z-ad6c/run.lisp.evidence/xterm-queries/queries/xtreportsgr-reports-common-attributes--demo.svg)
+![Asking which text styles a stretch of the screen has on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/40/40e6bdbb327fc92da3af9cdb2858483f05d6ead9275bc9c11108d49e6e7e698b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 

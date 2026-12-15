@@ -28,7 +28,7 @@ Programs can briefly hold visible updates while drawing. This example turns that
 
 **What you should see:** The terminal answer should say the switch is reset (2), matching Correct answer. The scored check also asks while the switch is set.
 
-![Remembering the screen-update switch on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-17T034444Z-8302/xterm-lowmem-synchronized-output-2026.lisp.evidence/2026-11-17T034444Z-8302/1/2/captures/synchronized-output-2026-modes-sync-mode-is-stored--demo.png)
+![Remembering the screen-update switch on Native xterm in an isolated X11 window (test demo)](../media/b1/b111b3c8c73f5b7fb9faf14a0d3613f07a56cc5acaad3b4f19c5c342b6b18856.png)
 
 **What went wrong**
 
@@ -60,7 +60,7 @@ Holding the visible picture must not stop the terminal reading drawing instructi
 
 **What you should see:** ABC appears on row 5 after release. Terminal answered should report row 5, column 13; that answer was collected before the hold was released.
 
-![Drawing commands still run while updates are held on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-17T034444Z-8302/xterm-lowmem-synchronized-output-2026.lisp.evidence/2026-11-17T034444Z-8302/1/4/captures/synchronized-output-2026-reports-sync-keeps-parser-running--demo.png)
+![Drawing commands still run while updates are held on Native xterm in an isolated X11 window (test demo)](../media/0b/0be5a496c2b39ce9ff4c4ce2bf264ecb3030348b324bcd799055257fdc7e3e6c.png)
 
 **What went wrong**
 
@@ -92,25 +92,25 @@ A program can finish drawing a replacement picture before showing it. This demo 
 
 **What you should see:** The before image and held animation should show red WAIT. After explicit release, green DONE should appear in the released animation. Read actual capture timestamps; early change is an observation, not a claim about a universal timeout.
 
-![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test held-frame)](pairs/2026-11-17T034444Z-8302/xterm-lowmem-synchronized-output-2026.lisp.evidence/2026-11-17T034444Z-8302/1/5/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--held-frame-held.gif)
+![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test held-frame)](../media/a9/a9c8d06385cd499c41e95dbefa631e95398da760c36a2456a7fddb5499932882.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test held-frame)](pairs/2026-11-17T034444Z-8302/xterm-lowmem-synchronized-output-2026.lisp.evidence/2026-11-17T034444Z-8302/1/5/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--held-frame-released.gif)
+![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test held-frame)](../media/d7/d778a9ba6a3b512935c2dec58263f2e3c435022159857f4d7681c04832596dcf.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test held-frame)](pairs/2026-11-17T034444Z-8302/xterm-lowmem-synchronized-output-2026.lisp.evidence/2026-11-17T034444Z-8302/1/5/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--held-frame-before.png)
+![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test held-frame)](../media/c0/c0a1752b13cb8c2ec5a6fae18deef3d8d5f761080225df9b54056c7cbad4d016.png)
 
-![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-17T034444Z-8302/xterm-lowmem-synchronized-output-2026.lisp.evidence/2026-11-17T034444Z-8302/1/6/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-held.gif)
-
-*No change seen during 0.1 seconds (target region).*
-
-![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-17T034444Z-8302/xterm-lowmem-synchronized-output-2026.lisp.evidence/2026-11-17T034444Z-8302/1/6/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-released.gif)
+![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test demo)](../media/be/be0c836b53514973c36bccca6a19b448f4af40aed83bc984e7ae2d75c0c98302.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-17T034444Z-8302/xterm-lowmem-synchronized-output-2026.lisp.evidence/2026-11-17T034444Z-8302/1/6/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-before.png)
+![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test demo)](../media/a9/a9c8d06385cd499c41e95dbefa631e95398da760c36a2456a7fddb5499932882.gif)
+
+*No change seen during 0.1 seconds (target region).*
+
+![Hold keeps WAIT; explicit release shows DONE on Native xterm in an isolated X11 window (test demo)](../media/c0/c0a1752b13cb8c2ec5a6fae18deef3d8d5f761080225df9b54056c7cbad4d016.png)
 
 **What went wrong**
 

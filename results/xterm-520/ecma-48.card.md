@@ -76,7 +76,7 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving back one character on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/controls/bs-moves-back-one-position--demo.png)
+![Moving back one character on xterm acting as a VT520 (test demo)](../media/2f/2fc055707f04244bb6c9a3d3f9091f49c85c289bca5680aafb837667019f1319.png)
 
 [Compare with the original](../../library/ecma-48/controls/bs-moves-back-one-position/README.md)
 
@@ -98,7 +98,7 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 **What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
 
-![Returning to the start of a line on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/controls/cr-moves-to-line-home--demo.png)
+![Returning to the start of a line on xterm acting as a VT520 (test demo)](../media/e1/e1e3b20246bfd7df6492ed62dd16be2a1412b59afa74c97b902a3cae6bd10564.png)
 
 [Compare with the original](../../library/ecma-48/controls/cr-moves-to-line-home/README.md)
 
@@ -120,7 +120,7 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 **What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving down without returning left on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/controls/lf-moves-to-following-line--demo.png)
+![Moving down without returning left on xterm acting as a VT520 (test demo)](../media/57/5757a32ff2e54e691c2d961f724efd68fdd3401fb672544ed4696699187b3132.png)
 
 [Compare with the original](../../library/ecma-48/controls/lf-moves-to-following-line/README.md)
 
@@ -142,7 +142,7 @@ This old printer control asks for the next line tabulation stop. The character p
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a vertical tab on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/controls/vt-preserves-character-position--demo.png)
+![Keeping the column during a vertical tab on xterm acting as a VT520 (test demo)](../media/6e/6e8c56a6b3977fc17bfd28621b81a31e55277d1e35bc39d36cb0f29a889fec5e.png)
 
 [Compare with the original](../../library/ecma-48/controls/vt-preserves-character-position/README.md)
 
@@ -164,7 +164,7 @@ This old printer control asks for the page home line of the next form or page. T
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a form feed on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/controls/ff-preserves-character-position--demo.png)
+![Keeping the column during a form feed on xterm acting as a VT520 (test demo)](../media/ce/ceed8ed9a18fcb4bf2ea3ff198e1467689e0525e005280c106c1aafe3e6c733a.png)
 
 [Compare with the original](../../library/ecma-48/controls/ff-preserves-character-position/README.md)
 
@@ -186,7 +186,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/cup--demo.png)
+![Jumping the cursor to a row and column on xterm acting as a VT520 (test demo)](../media/b5/b5bab6b8e349e6fe36197b73a4f53558b4943d632390fa73a777f774e0dcd10f.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cup/README.md)
 
@@ -208,7 +208,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/cup-default-parameters--demo.png)
+![Leaving out the row or column of a cursor jump on xterm acting as a VT520 (test demo)](../media/9a/9a011d8149337552091e7d5a2f0918f935dbc836c21078305bc9f31300102e78.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
 
@@ -230,7 +230,7 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 **What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor up on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/cuu-moves-cursor-up--demo.png)
+![Moving the cursor up on xterm acting as a VT520 (test demo)](../media/c6/c689b2266189ed172bbc4668991d16a70c31dab910695ce18400f8ccf1891a90.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cuu-moves-cursor-up/README.md)
 
@@ -252,7 +252,7 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 **What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor down on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/cud-moves-cursor-down--demo.png)
+![Moving the cursor down on xterm acting as a VT520 (test demo)](../media/a2/a221d56e0ec9fec83a0d13a345699c3a930f475935a84d83a961fbb6873e74e3.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cud-moves-cursor-down/README.md)
 
@@ -274,7 +274,7 @@ A program can move the cursor a given number of columns to the right on the same
 
 **What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/cuf-moves-cursor-right--demo.png)
+![Moving the cursor right on xterm acting as a VT520 (test demo)](../media/00/0056b5599bcea26d0be30af93b274a02352562eeb9f82966211bf7c99e52288e.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cuf-moves-cursor-right/README.md)
 
@@ -296,7 +296,7 @@ A program can move the cursor a given number of columns to the left on the same 
 
 **What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor left on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/cub-moves-cursor-left--demo.png)
+![Moving the cursor left on xterm acting as a VT520 (test demo)](../media/3e/3e5fa2a3b6a657a87e992d847d5e3ec9eb0219acd9e4477e1746e04ac5125806.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cub-moves-cursor-left/README.md)
 
@@ -318,7 +318,7 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 **What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
 
-![Jumping the cursor to a row and column (second form) on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/hvp-moves-cursor-to-line-and-column--demo.png)
+![Jumping the cursor to a row and column (second form) on xterm acting as a VT520 (test demo)](../media/1b/1bb9c5c2f36d0fe896a939d517e2573f2bf99e6d7cc4a42648881478140dd2a7.png)
 
 [Compare with the original](../../library/ecma-48/cursor/hvp-moves-cursor-to-line-and-column/README.md)
 
@@ -340,7 +340,7 @@ A program can move the cursor to a given column while it stays on the same row. 
 
 **What you should see:** On row 8, A was written after jumping from column 60 to column 30 and covers the dot there. On row 12, B was written after a jump with no number given (meaning column 1) and covers the dot at the start of that row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 60.
 
-![Jumping the cursor to a column on the same row on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/cha-moves-cursor-to-column--demo.png)
+![Jumping the cursor to a column on the same row on xterm acting as a VT520 (test demo)](../media/0c/0c7667df1485f5d925cc91f40d314cd6c4831641a3c07dd133aa72d7b7dd5c99.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cha-moves-cursor-to-column/README.md)
 
@@ -362,7 +362,7 @@ The standard has a second code that also moves the cursor to a given column on t
 
 **What you should see:** On row 8, A was written after jumping from column 60 to column 30 with the second form and covers the dot there. On row 12, B was written after a jump with no number given (meaning column 1) and covers the dot at the start of that row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 60.
 
-![Jumping the cursor to a column on the same row (second form) on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/hpa-moves-cursor-to-column--demo.png)
+![Jumping the cursor to a column on the same row (second form) on xterm acting as a VT520 (test demo)](../media/ce/cef762e077adf573bcfff2ce633433522cd9a08f4382d3a4f855e2bf08d31009.png)
 
 [Compare with the original](../../library/ecma-48/cursor/hpa-moves-cursor-to-column/README.md)
 
@@ -384,7 +384,7 @@ A program can move the cursor to a given row while it stays in the same column. 
 
 **What you should see:** A was written after jumping from row 20 to row 15 in column 10 and covers the dot there. B was written after a jump with no number given (meaning row 1) from row 20, column 70, and covers the dot at the right of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still on row 20.
 
-![Jumping the cursor to a row in the same column on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/vpa-moves-cursor-to-line--demo.png)
+![Jumping the cursor to a row in the same column on xterm acting as a VT520 (test demo)](../media/3e/3eb4cc14305321f80588b81c890fd441737ca06da7ef18798e201d95ad23dee0.png)
 
 [Compare with the original](../../library/ecma-48/cursor/vpa-moves-cursor-to-line/README.md)
 
@@ -406,7 +406,7 @@ A program can move the cursor down a given number of rows and back to the left e
 
 **What you should see:** A was written after moving 3 rows down from row 5, column 40 and covers the dot at the start of row 8. B was written after the same move with no number given (meaning 1 row) from row 12, column 40, and covers the dot at the start of row 13. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 1". When the move goes wrong, a dot stays visible and its letter lands elsewhere, often in column 40.
 
-![Moving the cursor to the start of a later row on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/cnl-moves-to-start-of-later-line--demo.png)
+![Moving the cursor to the start of a later row on xterm acting as a VT520 (test demo)](../media/1f/1f2111faf341148abb2183dcedcd65c7215884f333fb5ed840deac924ad518fe.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cnl-moves-to-start-of-later-line/README.md)
 
@@ -428,7 +428,7 @@ A program can move the cursor up a given number of rows and back to the left edg
 
 **What you should see:** A was written after moving 3 rows up from row 11, column 40 and covers the dot at the start of row 8. B was written after the same move with no number given (meaning 1 row) from row 14, column 40, and covers the dot at the start of row 13. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 1". When the move goes wrong, a dot stays visible and its letter lands elsewhere, often in column 40.
 
-![Moving the cursor to the start of an earlier row on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/cpl-moves-to-start-of-earlier-line--demo.png)
+![Moving the cursor to the start of an earlier row on xterm acting as a VT520 (test demo)](../media/82/82a25101dabbb1f9911c018de38a8a7a9e359d41d9e1a25672adf0c38e4151e6.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cpl-moves-to-start-of-earlier-line/README.md)
 
@@ -450,7 +450,7 @@ The standard has a second code for moving the cursor a given number of columns t
 
 **What you should see:** On row 8, A was written after moving 20 columns right with the second form from the bar in column 10 and covers the dot in column 30. On row 12, B was written after the same move with no number given (meaning 1 column) and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right (second form) on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/hpr-moves-cursor-right--demo.png)
+![Moving the cursor right (second form) on xterm acting as a VT520 (test demo)](../media/3e/3ed008f4c4e01490e7d6467d5e3623352bb44ea9fc7a6271ff47ab673c95beeb.png)
 
 [Compare with the original](../../library/ecma-48/cursor/hpr-moves-cursor-right/README.md)
 
@@ -472,7 +472,7 @@ The standard has a second code for moving the cursor down a given number of rows
 
 **What you should see:** Two letters were written after moving down from row 8 with the second form: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row.
 
-![Moving the cursor down (second form) on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/vpr-moves-cursor-down--demo.png)
+![Moving the cursor down (second form) on xterm acting as a VT520 (test demo)](../media/64/640655ca5a3a81fe4e4b23fb71369583f11c321fc45a18914b7abbf5d3b64bba.png)
 
 [Compare with the original](../../library/ecma-48/cursor/vpr-moves-cursor-down/README.md)
 
@@ -494,7 +494,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 **What you should see:** Tab stops were set at columns 10, 20, 30, 40 and 50, marked with | on row 6. On row 8, A was written after jumping 3 stops forward from column 1 and covers the dot under the stop at column 30. On row 12, B was written after a jump with no number given (meaning 1 stop) from column 1 and covers the dot under the stop at column 10. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands under another stop or at the left edge.
 
-![Jumping forward several tab stops at once on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/cht-moves-to-later-tab-stop--demo.png)
+![Jumping forward several tab stops at once on xterm acting as a VT520 (test demo)](../media/f5/f5d5e23d645cb03d2ab1eee5a643b1ddd083d386fb25bd11380a030332747701.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cht-moves-to-later-tab-stop/README.md)
 
@@ -516,7 +516,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 **What you should see:** Tab stops were set at columns 10, 20, 30, 40 and 50, marked with | on row 6. On row 8, A was written after jumping 2 stops back from column 55 and covers the dot under the stop at column 40. On row 12, B was written after a jump with no number given (meaning 1 stop) from column 35 and covers the dot under the stop at column 30. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jump goes wrong, a dot stays visible and its letter lands under another stop or stays where the jump started.
 
-![Jumping back to an earlier tab stop on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/cursor/cbt-moves-to-earlier-tab-stop--demo.png)
+![Jumping back to an earlier tab stop on xterm acting as a VT520 (test demo)](../media/8c/8cfc13eafe0ef1e1b617e35ab09ba4d6761a1f47ffc3047f1104a1071bcd60f5.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cbt-moves-to-earlier-tab-stop/README.md)
 
@@ -538,7 +538,7 @@ A program can open a gap of blank characters at the cursor, pushing the rest of 
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five blanks were inserted in front of the letter J. That row now reads ABCDEFGHI, a five-character gap, then JKLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. When insertion fails the alphabet is unbroken; when the gap opens in the wrong place or has the wrong width, the two rows no longer line up.
 
-![Opening a gap in a row on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/edit/ich-inserts-blank-characters--demo.png)
+![Opening a gap in a row on xterm acting as a VT520 (test demo)](../media/1e/1e2d07dab745340ea6bcd870f394fcf00309719b8405031d338d4b7d4ab34851.png)
 
 [Compare with the original](../../library/ecma-48/edit/ich-inserts-blank-characters/README.md)
 
@@ -563,7 +563,7 @@ A program can delete a given number of characters at the cursor, pulling the res
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
-![Deleting characters from a row on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/edit/dch-deletes-characters--demo.png)
+![Deleting characters from a row on xterm acting as a VT520 (test demo)](../media/f7/f7c893b8c77a61ad4920dbd753d232dc06f1a8237bbb1ccf8f3515bbd16a929a.png)
 
 [Compare with the original](../../library/ecma-48/edit/dch-deletes-characters/README.md)
 
@@ -588,7 +588,7 @@ A program can open up a given number of empty rows at the cursor's row, pushing 
 
 **What you should see:** Five numbered lines were written on rows 8 to 12 and two blank rows were inserted at row 10. Line 1 and line 2 stay on rows 8 and 9, rows 10 and 11 are empty, and lines 3, 4 and 5 now sit on rows 12, 13 and 14, each still saying the row it was written on. When insertion fails the five lines are still together on rows 8 to 12; when the wrong number of rows opens, the gap has a different height.
 
-![Inserting blank rows on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/edit/il-inserts-blank-lines--demo.png)
+![Inserting blank rows on xterm acting as a VT520 (test demo)](../media/77/772928fe63cb38c4abca580591911d425c8dbaa9e1794da91b6b10418bb8e897.png)
 
 [Compare with the original](../../library/ecma-48/edit/il-inserts-blank-lines/README.md)
 
@@ -613,7 +613,7 @@ A program can delete a given number of rows starting at the cursor's row, pullin
 
 **What you should see:** Seven numbered lines were written on rows 8 to 14 and two rows were deleted at row 10. Lines 1 and 2 stay on rows 8 and 9, lines 3 and 4 are gone, and lines 5, 6 and 7 now sit on rows 10, 11 and 12, each still saying the row it was written on; rows 13 and 14 are empty. When deletion fails, lines 3 and 4 are still there; when the wrong number of rows goes, a different line follows line 2.
 
-![Deleting rows on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/edit/dl-deletes-lines--demo.png)
+![Deleting rows on xterm acting as a VT520 (test demo)](../media/20/205916181ad21fbdda24ed2f0ab106a2dd7a6063abcd63759a8f119e290b09b4.png)
 
 [Compare with the original](../../library/ecma-48/edit/dl-deletes-lines/README.md)
 
@@ -638,7 +638,7 @@ A terminal can be switched between overwriting text, like a typewriter, and inse
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
-![Typing in insert mode on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/edit/irm-inserts-written-characters--demo.png)
+![Typing in insert mode on xterm acting as a VT520 (test demo)](../media/30/30baaa5eefdb2595b73296bcd1fc290e62cef153d6194a2dd0629e7ef4a46057.png)
 
 [Compare with the original](../../library/ecma-48/edit/irm-inserts-written-characters/README.md)
 
@@ -663,7 +663,7 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/erase/ed-zero-erases-to-end-of-screen--demo.png)
+![Erasing from the cursor to the end of the screen on xterm acting as a VT520 (test demo)](../media/a6/a6de65c1a5980010225c7825899461a0eeda1f5bfe6ad21a40a7e83a6d567ca2.png)
 
 [Compare with the original](../../library/ecma-48/erase/ed-zero-erases-to-end-of-screen/README.md)
 
@@ -688,7 +688,7 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/erase/ed-one-erases-from-start-of-screen--demo.png)
+![Erasing from the top of the screen to the cursor on xterm acting as a VT520 (test demo)](../media/23/2387acc90298b437d9a7893aa4426daea72ecc987239ab6872a9f486a9703745.png)
 
 [Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
 
@@ -712,7 +712,7 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/erase/ed-two-erases-whole-screen--demo.png)
+![Clearing the whole screen on xterm acting as a VT520 (test demo)](../media/80/804c182857a0e04c731d265a038a526797f6c26e15f9b83a881c5b6c7e07354d.png)
 
 [Compare with the original](../../library/ecma-48/erase/ed-two-erases-whole-screen/README.md)
 
@@ -736,7 +736,7 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/erase/el-zero-erases-to-end-of-line--demo.png)
+![Erasing from the cursor to the end of the row on xterm acting as a VT520 (test demo)](../media/1b/1b47e8f823ebe54dfc225c788a8b21ad5a0c1af2ab6eb1e6edc4909ada358981.png)
 
 [Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
 
@@ -761,7 +761,7 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/erase/el-one-erases-from-start-of-line--demo.png)
+![Erasing from the start of the row to the cursor on xterm acting as a VT520 (test demo)](../media/a5/a5590105365ad644e71b6ceb583119bcd68c411f370b76023a5ece99fa27f521.png)
 
 [Compare with the original](../../library/ecma-48/erase/el-one-erases-from-start-of-line/README.md)
 
@@ -785,7 +785,7 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/erase/el-two-erases-whole-line--demo.png)
+![Erasing the whole row on xterm acting as a VT520 (test demo)](../media/f3/f323a7adad0996cb5c9a0d426b016ad4076fa7b34bd657560a59a787391d4fad.png)
 
 [Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
 
@@ -809,7 +809,7 @@ A program can blank out a given number of characters from the cursor onwards, wi
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, and on row 7 ten characters were erased starting at column 20. Row 7 shows 19 E, a gap of 10 blanks, then the remaining 31 E, which have not moved; the other rows are complete. When erasing fails, row 7 has no gap; when the gap has the wrong width, the E after it start in the wrong place or the letters after the gap have moved left.
 
-![Blanking out a few characters on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/erase/ech-erases-characters-at-cursor--demo.png)
+![Blanking out a few characters on xterm acting as a VT520 (test demo)](../media/1d/1d168d752d4f8bcb0dccfd223932af7ead429834b10a8cbc0001f84575fd2e4a.png)
 
 [Compare with the original](../../library/ecma-48/erase/ech-erases-characters-at-cursor/README.md)
 
@@ -834,7 +834,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on xterm acting as a VT520 (test demo)](pairs/2026-11-16T201902Z-c255/run.lisp.evidence/2026-11-16T201902Z-c255/1/1/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on xterm acting as a VT520 (test demo)](../media/17/17ca98483e69213d40874c5a465e0d73f330708dac451b3867965bc448498603.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -861,7 +861,7 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 **What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
 
-![Asking the terminal what kind of device it is on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/reports/da-request-answered--demo.png)
+![Asking the terminal what kind of device it is on xterm acting as a VT520 (test demo)](../media/16/16f8c928cba0d7d7360807304a2295e83db03e59b4b2cafe992a1523b42a4d6b.png)
 
 [Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
 
@@ -883,7 +883,7 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 **What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
 
-![Asking the terminal whether it is working on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/reports/dsr-five-answered-with-status--demo.png)
+![Asking the terminal whether it is working on xterm acting as a VT520 (test demo)](../media/ab/aba0e8f28b6e2d2976b1a252e634c8926112042c174c931d1158d559b22068b0.png)
 
 [Compare with the original](../../library/ecma-48/reports/dsr-five-answered-with-status/README.md)
 
@@ -905,7 +905,7 @@ A program can make everything on the screen move up by a given number of rows, a
 
 **What you should see:** Four lines, each saying which row it was written on (rows 10, 12, 14 and 24), were written and the screen content was then moved up 3 rows. Each line now sits 3 rows higher, next to a marker on its right that names the row it is on: row 7, 9, 11 and 21. Rows 22 to 24 are new and empty. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll in the wrong direction or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content up on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/scroll/su-moves-content-up--demo.png)
+![Scrolling the screen content up on xterm acting as a VT520 (test demo)](../media/7f/7f8d687ba78d183b326321f29343155aad5097816c67d765ac6915e4a0090210.png)
 
 [Compare with the original](../../library/ecma-48/scroll/su-moves-content-up/README.md)
 
@@ -930,7 +930,7 @@ A program can make everything on the screen move down by a given number of rows:
 
 **What you should see:** Four lines, each saying which row it was written on (rows 5, 7, 9 and 23), were written and the screen content was then moved down 3 rows. The first three lines now sit 3 rows lower, next to markers on their right naming rows 8, 10 and 12; the line written on row 23 was pushed off the bottom and is gone. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll the wrong way or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content down on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/scroll/sd-moves-content-down--demo.png)
+![Scrolling the screen content down on xterm acting as a VT520 (test demo)](../media/15/15c9bdd2c3080e976284a0f8ee5b5a66157b8133416e4aa2088c977bdb3c59c6.png)
 
 [Compare with the original](../../library/ecma-48/scroll/sd-moves-content-down/README.md)
 
@@ -955,7 +955,7 @@ When a program moves the screen content up or down, the cursor stays at the same
 
 **What you should see:** The cursor was put on row 12, column 40, the content was moved up 5 rows, and the terminal was asked where the cursor is: the line "Terminal answered:" matches "Correct answer: row 12, column 40". Then the content was moved up 3 and down 3 rows and an X was written at the cursor; the X sits between the brackets, which were drawn afterwards around row 12, column 40. When the scroll drags the cursor along, the answer names another row and the X lands above or below the brackets.
 
-![Scrolling the content leaves the cursor where it was on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/scroll/su-sd-leave-cursor-in-place--demo.png)
+![Scrolling the content leaves the cursor where it was on xterm acting as a VT520 (test demo)](../media/69/69155bc19ada1809c275491b38715989ca9371d05fe04393cf0f793540047820.png)
 
 [Compare with the original](../../library/ecma-48/scroll/su-sd-leave-cursor-in-place/README.md)
 
@@ -977,7 +977,7 @@ A program can move the cursor to the start of the next row with a single code, d
 
 **What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
 
-![Going to the start of the next row in one step on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/scroll/nel-moves-to-start-of-next-line--demo.png)
+![Going to the start of the next row in one step on xterm acting as a VT520 (test demo)](../media/8d/8d20e518b585b765f13dc38c80ff5015ba0fd4a6753808bf454df13216d84192.png)
 
 [Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
 
@@ -999,7 +999,7 @@ A program can step the cursor up one row in the same column with a single code, 
 
 **What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
 
-![Stepping the cursor up one row on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/scroll/ri-moves-cursor-up-one-line--demo.png)
+![Stepping the cursor up one row on xterm acting as a VT520 (test demo)](../media/3a/3a3cfd9afdfaff543a8234d6467fdece90fe2c60166aab529b08ec45cedfe043.png)
 
 [Compare with the original](../../library/ecma-48/scroll/ri-moves-cursor-up-one-line/README.md)
 
@@ -1021,7 +1021,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/sgr/sgr-one-selects-bold--demo.png)
+![Bold text on xterm acting as a VT520 (test demo)](../media/58/58009e361a747c62df3529b021d9a6009410d344bfcb719aba6e2321b8c90e5a.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
@@ -1045,7 +1045,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/sgr/sgr-four-selects-underline--demo.png)
+![Underlined text on xterm acting as a VT520 (test demo)](../media/7a/7a03aecd83bf9af96333af273821b77db59f6ebdec7ab05a5f6862902c15d85c.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
@@ -1069,7 +1069,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/sgr/sgr-five-selects-blink--demo.gif)
+![Blinking text on xterm acting as a VT520 (test demo)](../media/9f/9f5f9b8ba932cea9a4fc832254327b00b0fbcdf5caa60b9605c6eb59e1ec78e7.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
@@ -1095,7 +1095,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/sgr/sgr-seven-selects-negative-image--demo.png)
+![Reverse-video text on xterm acting as a VT520 (test demo)](../media/fc/fc1910df10068c1e6ba0104cf3d3c2d20b9e8d69e6105772d6bc9d187ab72e23.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
@@ -1119,7 +1119,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/sgr/sgr-zero-cancels-all-renditions--demo.gif)
+![Switching all text styles off at once on xterm acting as a VT520 (test demo)](../media/4b/4be90981fd9b0bac9a614b6621f7519bc01021a7a35c8479092f308f8ba0726d.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
@@ -1146,7 +1146,7 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition--demo.gif)
+![Switching one text style off on xterm acting as a VT520 (test demo)](../media/0f/0fb01027d8c925e9625d98e8e19acb2ac570af9877e9b4271852c1ebaf415815.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
@@ -1175,7 +1175,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/tabs/hts-sets-tab-stop--demo.png)
+![Setting a tab stop on xterm acting as a VT520 (test demo)](../media/18/18ec82c1ac5f4f6c35f6fa8cb11200fcee3f8abf616063ac619f268d01b7f619.png)
 
 [Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
 
@@ -1197,7 +1197,7 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/tabs/tbc-zero-clears-stop-at-cursor--demo.png)
+![Removing one tab stop on xterm acting as a VT520 (test demo)](../media/e8/e86bad6e6169623d991a34b4345bc93e2445c0fa8354581754f8f2baff8bb208.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-zero-clears-stop-at-cursor/README.md)
 
@@ -1219,7 +1219,7 @@ When a program sends the code for removing tab stops without a number, the termi
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop with the short form on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/tabs/tbc-no-parameter-means-zero--demo.png)
+![Removing one tab stop with the short form on xterm acting as a VT520 (test demo)](../media/cd/cd966546dc7f34294432f335fdeef77e1097d6bba3ee4b2fba950a59a84448d0.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-no-parameter-means-zero/README.md)
 
@@ -1241,7 +1241,7 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 **What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
 
-![Removing all tab stops on xterm acting as a VT520 (test demo)](run-2026-11-16T011656Z.lisp.evidence/ecma-48/tabs/tbc-three-clears-all-stops--demo.png)
+![Removing all tab stops on xterm acting as a VT520 (test demo)](../media/82/82a0028616865eede2806855dd68d4c65626cffab5a033cc0e478042c2bfbb56.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-three-clears-all-stops/README.md)
 

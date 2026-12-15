@@ -38,7 +38,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135720Z-4fff/run.lisp.evidence/2026-11-17T135720Z-4fff/1/1/captures/xterm-mouse-events-normal-reports-press-release--demo.png)
+![Reporting a mouse press and release on foot on an isolated Wayland display (test demo)](../media/f2/f25c882807f7b2c07059e30c7c48868774e8691002854ede53bbf4b43eed5360.png)
 
 **Why this could not be scored**
 
@@ -70,7 +70,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135742Z-4381/run.lisp.evidence/2026-11-17T135742Z-4381/1/1/captures/xterm-mouse-events-highlight-handshake-completes--demo.png)
+![Finishing a mouse selection handshake on foot on an isolated Wayland display (test demo)](../media/57/57606bbbf6eae6332d00a8209e4a44625c86740d66619a0a45c9940dbd736d21.png)
 
 **Why this could not be scored**
 
@@ -102,7 +102,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135803Z-45a2/run.lisp.evidence/2026-11-17T135803Z-45a2/1/1/captures/xterm-mouse-events-button-motion-requires-button--demo.png)
+![Reporting motion only while a button is held on foot on an isolated Wayland display (test demo)](../media/6f/6f9443ae5f42c81d91784314025f8e641277e37c20818cd0c51c314d8aa4b678.png)
 
 **Why this could not be scored**
 
@@ -134,7 +134,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135825Z-d62f/run.lisp.evidence/2026-11-17T135825Z-d62f/1/1/captures/xterm-mouse-events-any-motion-reports-movement--demo.png)
+![Reporting motion without a held button on foot on an isolated Wayland display (test demo)](../media/fa/fa45a844e5630e4eeb6070182be04162a5728704f1a1d9818da27dc3f8bfb94f.png)
 
 **Why this could not be scored**
 
@@ -166,7 +166,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135847Z-1bea/run.lisp.evidence/2026-11-17T135847Z-1bea/1/1/captures/xterm-mouse-events-utf8-encodes-coordinates--demo.png)
+![Encoding a distant mouse column as UTF-8 on foot on an isolated Wayland display (test demo)](../media/33/331b9b4303d15125d6f02945fb5a8ccc671c15d0b5719d4b142e91d3951c141a.png)
 
 **Why this could not be scored**
 
@@ -198,7 +198,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135910Z-0d47/run.lisp.evidence/2026-11-17T135910Z-0d47/1/1/captures/xterm-mouse-events-sgr-encodes-press-release--demo.png)
+![Distinguishing mouse press from release on foot on an isolated Wayland display (test demo)](../media/51/5172be4fcff7bcbefb9076cc5f4def0b812ac0c2925a3b3e53239081dc6933db.png)
 
 **Why this could not be scored**
 
@@ -230,7 +230,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135932Z-d06f/run.lisp.evidence/2026-11-17T135932Z-d06f/1/1/captures/xterm-mouse-events-urxvt-encodes-coordinates--demo.png)
+![Writing mouse coordinates as decimal numbers on foot on an isolated Wayland display (test demo)](../media/0d/0d145076274c471a76c13b23352c7b9d78c96a03fdbfa49d27ec6df6769d9f8d.png)
 
 **Why this could not be scored**
 
@@ -262,7 +262,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135953Z-c4c1/run.lisp.evidence/2026-11-17T135953Z-c4c1/1/1/captures/xterm-mouse-events-sgr-pixel-uses-text-pixels--demo.png)
+![Reporting mouse position in pixels on foot on an isolated Wayland display (test demo)](../media/a1/a15b75138cc9d6f810109de997a6f68635d674b0d0a84a5b1aac69e2e09a7e49.png)
 
 **Why this could not be scored**
 
@@ -294,7 +294,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on foot on an isolated Wayland display (test demo)](pairs/2026-11-18T223410Z-c733/run.lisp.evidence/2026-11-18T223410Z-c733/1/1/captures/xterm-mouse-events-focus-reports-transitions--demo.png)
+![Reporting when the window loses and regains focus on foot on an isolated Wayland display (test demo)](../media/b7/b7c52651e0665627cc3ed992494291587576c43b470295d90b6ab030a42aa15f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -321,7 +321,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T140048Z-8854/run.lisp.evidence/2026-11-17T140048Z-8854/1/1/captures/xterm-mouse-modes-mouse-tracking-modes-are-stored--demo.png)
+![Turning mouse reporting on and off on foot on an isolated Wayland display (test demo)](../media/28/28509a28eb190a062f59f2bd240f8ed0f0b72361ef379ef3b9a1bfe6acba3f13.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -348,7 +348,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T140120Z-0319/run.lisp.evidence/2026-11-17T140120Z-0319/1/1/captures/xterm-mouse-modes-mouse-protocols-are-mutually-exclusive--demo.png)
+![Only one kind of mouse reporting at a time on foot on an isolated Wayland display (test demo)](../media/79/7958367c5abca25741a8ee4b40bc5b58b7f90f73a8e88a5f7c8b9bf38a666132.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -375,7 +375,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T140153Z-30db/run.lisp.evidence/2026-11-17T140153Z-30db/1/1/captures/xterm-mouse-modes-mouse-encodings-are-mutually-exclusive--demo.png)
+![Choosing how mouse reports are spelled on foot on an isolated Wayland display (test demo)](../media/f2/f27e6476214a78fc0552a1192be4052d7a07c52543bde019fec05a4e38169756.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -402,7 +402,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T140214Z-8c94/run.lisp.evidence/2026-11-17T140214Z-8c94/1/1/captures/xterm-mouse-modes-focus-event-mode-is-stored--demo.png)
+![Asking to be told when the window gains or loses focus on foot on an isolated Wayland display (test demo)](../media/9d/9d7a1895d10e497396ccd8fcb0a56d0c0b5256f6a12598d38dc4e4b0854271f2.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

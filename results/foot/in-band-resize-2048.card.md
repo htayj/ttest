@@ -30,7 +30,7 @@ Programs can ask for automatic messages whenever the window size changes. This e
 
 **What you should see:** Terminal answered should say reset (2), matching Correct answer. The initial size message is collected separately before the switch is queried.
 
-![Remembering the resize-report switch on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135353Z-d8df/run.lisp.evidence/2026-11-17T135353Z-d8df/1/2/captures/in-band-resize-2048-modes-resize-mode-is-stored--demo.png)
+![Remembering the resize-report switch on foot on an isolated Wayland display (test demo)](../media/3c/3c225680b4382581aacf939164f43a1a2a0aa3210c05cbb3c672fae92aae3bfb.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -57,7 +57,7 @@ A program should learn the current window size as soon as it requests automatic 
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on sends the current size on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135353Z-d8df/run.lisp.evidence/2026-11-17T135353Z-d8df/1/4/captures/in-band-resize-2048-reports-resize-enable-notifies--demo.png)
+![Turning size messages on sends the current size on foot on an isolated Wayland display (test demo)](../media/04/0494a903e9cd7359d532cf8ea7f73e4c5d24368d18e257208b2fa7bbeb0920a2.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -84,7 +84,7 @@ Asking again for size messages should send the current size again, even though t
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on again sends another message on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135353Z-d8df/run.lisp.evidence/2026-11-17T135353Z-d8df/1/6/captures/in-band-resize-2048-reports-resize-reenable-notifies--demo.png)
+![Turning size messages on again sends another message on foot on an isolated Wayland display (test demo)](../media/99/9960f42c5deef01d5fd3eba629231bf84734a09beac54c4279897a0c54685a28.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -111,9 +111,9 @@ When a window is resized from outside, the program should receive its new usable
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Resizing the window sends its completed new size on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135353Z-d8df/run.lisp.evidence/2026-11-17T135353Z-d8df/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-resized.png)
+![Resizing the window sends its completed new size on foot on an isolated Wayland display (test demo)](../media/25/25432f47b2f5f57a74f87065bb77bd1d9f4b9253e569f3f825245cb60245d69b.png)
 
-![Resizing the window sends its completed new size on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135353Z-d8df/run.lisp.evidence/2026-11-17T135353Z-d8df/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-restored.png)
+![Resizing the window sends its completed new size on foot on an isolated Wayland display (test demo)](../media/d6/d65a9168e2cda21441c0de489bc462d2c843d232cdf6161def38235f981aedd6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -141,9 +141,9 @@ Turning automatic messages off should stop size-change messages, not stop the te
 
 **What you should see:** Expected escaped bytes says empty; Observed escaped bytes should show an empty capture, not a size message. The separately labelled channel-health answer should report row 12, column 7.
 
-![Turning size messages off stops automatic updates on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135353Z-d8df/run.lisp.evidence/2026-11-17T135353Z-d8df/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-resized.png)
+![Turning size messages off stops automatic updates on foot on an isolated Wayland display (test demo)](../media/5e/5ef83b38bab97b8c8fb98b8b3588bb4f4eb3e2e266b9956c57893cad99af99b1.png)
 
-![Turning size messages off stops automatic updates on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135353Z-d8df/run.lisp.evidence/2026-11-17T135353Z-d8df/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-restored.png)
+![Turning size messages off stops automatic updates on foot on an isolated Wayland display (test demo)](../media/5d/5d4fe98ba44dcb911e7a5db948d1cd64f06a97770f79a639a9865aec1eb17c8b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

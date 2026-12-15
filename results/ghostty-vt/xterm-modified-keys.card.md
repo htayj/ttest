@@ -28,7 +28,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211230Z-57e5/run.lisp.evidence/xterm-modified-keys/encoding/modify-other-keys-level-one--demo.svg)
+![Spelling out Control-1 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/12/12412e224de2c46cbf177cd6b8443359fdc660c21f5005e715a969c5ca3b7d72.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -96,7 +96,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211230Z-57e5/run.lisp.evidence/xterm-modified-keys/encoding/modify-other-keys-level-two--demo.svg)
+![Telling Control-Space apart from a zero byte on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/87/875163696b5a6b4d103ce02947fbb40817c0393085c4f1451ac2fd521c2a53c7.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -164,7 +164,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211230Z-57e5/run.lisp.evidence/xterm-modified-keys/encoding/format-other-keys-selects-csi-u--demo.svg)
+![Changing the spelling of Control-1 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/79/79ee1fdb4c5aa6d255b4dec1ca54957fee82592bd24639a5b7e85a450727e647.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -232,7 +232,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211230Z-57e5/run.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.svg)
+![Asking the keyboard to report Ctrl and Alt combinations in full on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ba/baf9f094d2387f996fe09f8dfd542108d3a096ec3c7953fb706b96fbfbc26c50.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -302,7 +302,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-![Asking for the keyboard setting through the general settings report on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211230Z-57e5/run.lisp.evidence/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss--demo.svg)
+![Asking for the keyboard setting through the general settings report on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/37/378a4de74723824ed1fed8fc4f77f5968c08390c043f5a686beb28a13782c92b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 

@@ -68,7 +68,9 @@
 
 (defun publish (work name)
   (let ((output (scratch (format nil "~A/run.lisp" name))))
-    (let ((*standard-output* (make-broadcast-stream))) (legacy-roster-publish (namestring work) (namestring output)))
+    (let ((*standard-output* (make-broadcast-stream)))
+      (with-read-memo
+        (legacy-roster-publish (namestring work) (namestring output))))
     output))
 
 (defun at (replay ordinal &rest options)

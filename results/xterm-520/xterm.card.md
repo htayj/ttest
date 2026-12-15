@@ -91,7 +91,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on xterm acting as a VT520 (test demo)](pairs/2026-11-18T184558Z-70da/run.lisp.evidence/2026-11-18T184558Z-70da/1/5/captures/ecma-48-cursor-cup--demo.png)
+![Jumping the cursor to a row and column on xterm acting as a VT520 (test demo)](../media/52/523849fbd22f2951a242dc28672c69219d0c5a3fe4ab953064c3c165802e4bc2.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -118,7 +118,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on xterm acting as a VT520 (test demo)](pairs/2026-11-18T185433Z-7587/run.lisp.evidence/2026-11-18T185433Z-7587/1/5/captures/ecma-48-cursor-cup-default-parameters--demo.png)
+![Leaving out the row or column of a cursor jump on xterm acting as a VT520 (test demo)](../media/c3/c3f20008331f2244ff09b8a51809f476c8bffb9db3ee948dc0539c621a495d5d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -167,7 +167,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/ecma-48/sgr/sgr-one-selects-bold--demo.png)
+![Bold text on xterm acting as a VT520 (test demo)](../media/ae/aea70092c56ff475975ecff702c806fdb69d8dc94ea81a95773d12ff7f3b42be.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
@@ -191,7 +191,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/ecma-48/sgr/sgr-four-selects-underline--demo.png)
+![Underlined text on xterm acting as a VT520 (test demo)](../media/4c/4c5bc57993460ca7b9ea02b1876b5624195885f10b3950c1ff954c0b45ad7370.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
@@ -215,7 +215,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/ecma-48/sgr/sgr-five-selects-blink--demo.gif)
+![Blinking text on xterm acting as a VT520 (test demo)](../media/41/411024b6156a6c737a3fe69d594ffa56313bd83be6036ec482d560525bfcb3f1.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
@@ -241,7 +241,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/ecma-48/sgr/sgr-seven-selects-negative-image--demo.png)
+![Reverse-video text on xterm acting as a VT520 (test demo)](../media/26/261971493bf60170d678ee75341fc9571939cd63c270bffb831b27e0670bb026.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
@@ -265,7 +265,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/ecma-48/sgr/sgr-zero-cancels-all-renditions--demo.gif)
+![Switching all text styles off at once on xterm acting as a VT520 (test demo)](../media/b7/b7e279b48092e83f2c47f4cc10472bad5d356e97e1965f889d31a3f7141c8cd9.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
@@ -292,7 +292,7 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition--demo.gif)
+![Switching one text style off on xterm acting as a VT520 (test demo)](../media/3c/3c0753a6063dc01ec170af7fcfb118d44e8a8215d3903e6b11350fa9bde18301.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
@@ -321,19 +321,19 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on xterm acting as a VT520, enlarged (test designate-special-graphics)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/1/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph.png)
+![Switching the main character set on xterm acting as a VT520, enlarged (test designate-special-graphics)](../media/16/16a4c1fdc93b92c2711fad5dac95ea8f5f1f2dac59a7c79b619cc0183904249b.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Switching the main character set on xterm acting as a VT520, enlarged (test designate-ascii-again)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/2/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph.png)
+![Switching the main character set on xterm acting as a VT520, enlarged (test designate-ascii-again)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Switching the main character set on xterm acting as a VT520 (test demo)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/3/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--demo.png)
+![Switching the main character set on xterm acting as a VT520 (test demo)](../media/c2/c23577b68b50a9cde169a283cf790216d41fc9e1286aa143d2b94119b31d150c.png)
 
-Whole-screen captures for test designate-special-graphics: before the test <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/1/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/1/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/1/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test designate-special-graphics: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e9/e9ff7532ab44cf26a6bf9e06e8d25898471d2fb3c7a63db47caa125942b36e3a.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test designate-ascii-again: before the test <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/2/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/2/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/2/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test designate-ascii-again: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bb/bb2f76b20be1333eca4c25093e26b5ca3510ac8dd317748bd451a798177e1149.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d6/d67629989438f7b52e0095f56b331cbab8251adf8367b22e076a60819b484461.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *designate-special-graphics*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
 - Test *designate-ascii-again*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
@@ -366,19 +366,19 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on xterm acting as a VT520, enlarged (test no-effect-before-so)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/4/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph.png)
+![Loading the second character set does not switch to it on xterm acting as a VT520, enlarged (test no-effect-before-so)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Loading the second character set does not switch to it on xterm acting as a VT520, enlarged (test effect-after-so)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/5/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph.png)
+![Loading the second character set does not switch to it on xterm acting as a VT520, enlarged (test effect-after-so)](../media/16/16a4c1fdc93b92c2711fad5dac95ea8f5f1f2dac59a7c79b619cc0183904249b.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Loading the second character set does not switch to it on xterm acting as a VT520 (test demo)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/6/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--demo.png)
+![Loading the second character set does not switch to it on xterm acting as a VT520 (test demo)](../media/09/098b62af19170e8f80ddfc17baee01322dbb1a34fd98313d7d28350804c80a1e.png)
 
-Whole-screen captures for test no-effect-before-so: before the test <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/4/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/4/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/4/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test no-effect-before-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bb/bb2f76b20be1333eca4c25093e26b5ca3510ac8dd317748bd451a798177e1149.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d6/d67629989438f7b52e0095f56b331cbab8251adf8367b22e076a60819b484461.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test effect-after-so: before the test <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/5/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/5/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/5/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test effect-after-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e9/e9ff7532ab44cf26a6bf9e06e8d25898471d2fb3c7a63db47caa125942b36e3a.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *no-effect-before-so*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
 - Test *effect-after-so*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
@@ -411,19 +411,19 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on xterm acting as a VT520, enlarged (test so-then-si)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/7/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph.png)
+![Flipping between the two character sets on xterm acting as a VT520, enlarged (test so-then-si)](../media/25/25e4b84b4981868bad8abaa0960236c8349144a78e96713ffcc4adf22da7f2a0.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Flipping between the two character sets on xterm acting as a VT520, enlarged (test shift-lasts)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/8/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph.png)
+![Flipping between the two character sets on xterm acting as a VT520, enlarged (test shift-lasts)](../media/0f/0fcc05be0e724fb02cd1d82cd85cf9dcb2a19863b736e806ef29ae64b25aeefd.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Flipping between the two character sets on xterm acting as a VT520 (test demo)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/9/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--demo.png)
+![Flipping between the two character sets on xterm acting as a VT520 (test demo)](../media/85/85ba0318a7a9b85d7a3b32436a7d79f4a3daec64ea439fd1ac7c10385118b7cc.png)
 
-Whole-screen captures for test so-then-si: before the test <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/7/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/7/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/7/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test so-then-si: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/85/859911c4ef39da8895ff495b60cf1f71e0526b9646b29de21aab8e5af5d756f2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/9d/9d78ae091ba224fff30c371a6d6cd4923f43efb1a0b1fa1e1ed2639610cb9227.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test shift-lasts: before the test <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/8/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/8/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/8/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test shift-lasts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/05/05b7d02a66f77f3aef2771d14c8901a495a58deb1a396a0b2d2370048d26081e.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/0c/0c59e4aae8c03d75157c6bee7d45792666df0a56d49683fca64239ae82d5bf07.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *so-then-si*: The cells the test wrote look exactly like this terminal's own ─q, pixel for pixel, and not like its qq or its ──. The ─q was also checked against the pinned font.
 - Test *shift-lasts*: The rows the test wrote look exactly like this terminal's own ─── / │, pixel for pixel, and not like its qqq / x. The ─── / │ was also checked against the pinned font.
@@ -456,19 +456,19 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on xterm acting as a VT520, enlarged (test after-several-shifts)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/10/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph.png)
+![Switching sets does not forget what was loaded on xterm acting as a VT520, enlarged (test after-several-shifts)](../media/11/11e730bc102df79d8b3c47f3cc866d52c4595cd5cb6371e27927137d70ead427.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Switching sets does not forget what was loaded on xterm acting as a VT520, enlarged (test until-redesignated)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/11/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph.png)
+![Switching sets does not forget what was loaded on xterm acting as a VT520, enlarged (test until-redesignated)](../media/b6/b6025e5663874e5dc18f3b640ea2ca104ef9ea19312435d158f2ae44e4334bb5.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Switching sets does not forget what was loaded on xterm acting as a VT520 (test demo)](pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/12/captures/ecma-35-designation-designation-survives-locking-shifts--demo.png)
+![Switching sets does not forget what was loaded on xterm acting as a VT520 (test demo)](../media/2b/2bb289c3d09023e362543f82e9dc296db174bc84e4d7dfaa2730fd69d4f9fa5b.png)
 
-Whole-screen captures for test after-several-shifts: before the test <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/10/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/10/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/10/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test after-several-shifts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/8d/8d6dc61bab38d4be6d594aeace9fd7da160121d96442bbb6f645da866215c602.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e6/e62a3a56c1f052847a12655f89703b305eb6fc5c3d33d978bc2e493b6f8c81af.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test until-redesignated: before the test <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/11/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/11/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T195626Z-e5d1/run.lisp.evidence/2026-11-28T195626Z-e5d1/1/11/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test until-redesignated: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/90/9026193a597de18861768044eab6c48951e123861347603329c56833d3d3fd92.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/2d/2df437a689390816b79e7cf3ad33da8a8c1a54ea64f5c5c236e1987c65e37488.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *after-several-shifts*: The cell the test wrote looks exactly like this terminal's own ─, pixel for pixel, and not like its q. The ─ was also checked against the pinned font.
 - Test *until-redesignated*: The cell the test wrote looks exactly like this terminal's own q, pixel for pixel, and not like its ─. The q was also checked against the pinned font.
@@ -501,7 +501,7 @@ A program can ask xterm which model it is imitating and which version it runs. x
 
 **What you should see:** The page asks for model and version information. Expected shows ESC \[ &gt; followed by three numbers separated by semicolons and a final c. Observed shows the actual coded reply on row 7. The numbers may differ from the labels, but there must be exactly three.
 
-![Three numbers in xterm's model and version answer on xterm acting as a VT520 (test demo)](pairs/2026-11-18T182801Z-ec0a/run.lisp.evidence/2026-11-18T182801Z-ec0a/1/1/captures/xterm-queries-da2-has-three-parameters--demo.png)
+![Three numbers in xterm's model and version answer on xterm acting as a VT520 (test demo)](../media/0b/0b2a91920966fb7612f0136bb677e2bb71389af77f7b43746797eb681e2c379c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -528,7 +528,7 @@ A physical terminal can have a factory identification number. xterm does not inv
 
 **What you should see:** Expected shows ESC P ! | followed by eight zeros and ESC backslash. Observed on row 7 should show the same coded answer. A different unit number or no answer does not match xterm's documented policy.
 
-![xterm's unit number is eight zeros on xterm acting as a VT520 (test demo)](pairs/2026-11-18T182922Z-9562/run.lisp.evidence/2026-11-18T182922Z-9562/1/1/captures/xterm-queries-da3-uses-zero-unit-id--demo.png)
+![xterm's unit number is eight zeros on xterm acting as a VT520 (test demo)](../media/45/45128e15301c52fbf6e477715f2394c0f8ab094d89027868f773782b3f87ab64.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -555,7 +555,7 @@ A program can save the current value of particular terminal settings, change the
 
 **What you should see:** Wrapping at the right edge (setting 7) was on; it was saved, switched off and then restored. Asked afterwards, the terminal must answer "DECRQM says ?7 is set (1)" on the line "Terminal answered:", like the line "Correct answer:" above it. "reset (2)" means the saved value was not put back.
 
-![Saving terminal settings and putting them back later on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm/modes/xtsave-xtrestore-private-modes--demo.png)
+![Saving terminal settings and putting them back later on xterm acting as a VT520 (test demo)](../media/ed/ed01fb9fd48a0dd9e6c8f369eb40a93cda3829afea3ec159babf496ebff11216.png)
 
 [Compare with the original](../../library/xterm/modes/xtsave-xtrestore-private-modes/README.md)
 
@@ -577,7 +577,7 @@ Terminals that can show pictures inside the text keep a set of colour slots for 
 
 **What you should see:** The terminal was asked how many colour slots it has for pictures. The line "Terminal answered:" must have the form of the line "Correct answer:" above it: ESC \[ ? 1 ;, a status number, and possibly ; and the number of slots, then S. Status 0 means success; xterm set up as a VT420, which has no picture support, answers ESC \[ ? 1 ; 3 S, status 3 meaning "not available". "(no answer)" means the terminal ignored the question.
 
-![Asking how many colours are available for pictures on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm/queries/xtsmgraphics-answers-in-same-form--demo.png)
+![Asking how many colours are available for pictures on xterm acting as a VT520 (test demo)](../media/ee/eef53070a5582a4e5e00af7963fe798e33e2da8d5a6059a98140319f1a7a49d6.png)
 
 [Compare with the original](../../library/xterm/queries/xtsmgraphics-answers-in-same-form/README.md)
 
@@ -599,7 +599,7 @@ Some terminal features, such as reading the clipboard or the window title, can b
 
 **What you should see:** The terminal was asked which feature groups are allowed. The line "Terminal answered:" (it may run over several lines) must start ESC \] 6 0 ; and continue with names separated by commas, such as a l l o w W i n d o w O p s, ending with ESC \\. xterm set up for ttest allows six groups. "(no answer)" means the terminal does not support the question.
 
-![Asking which risky features the user has allowed on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm/queries/xtqallowed-lists-allowed-features--demo.png)
+![Asking which risky features the user has allowed on xterm acting as a VT520 (test demo)](../media/ec/ece1c88db2e9f888d5c1e36400a95ed96d19327319e7b7c784be4b45d8026531.png)
 
 [Compare with the original](../../library/xterm/queries/xtqallowed-lists-allowed-features/README.md)
 
@@ -621,7 +621,7 @@ A program can save the current text style, such as bold or underlined, change it
 
 **What you should see:** Row 6 shows three words written one after another: "bold" in bold letters, then "underlined-reverse" still bold but also underlined and in reverse colours, then "bold-again" in bold only, because the style was saved before the middle word and restored after it. If "bold-again" is underlined or reversed, the saved style was not restored. Below, the terminal was asked for its current style after the restore; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Saving the text style and getting it back later on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes--demo.png)
+![Saving the text style and getting it back later on xterm acting as a VT520 (test demo)](../media/29/29dd661768178cb70e22cf6f51774bbbedacbbcabe50a7b4a726762a2603ada0.png)
 
 [Compare with the original](../../library/xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes/README.md)
 
@@ -643,7 +643,7 @@ When a long command wraps onto a second line, deleting characters with backspace
 
 **What you should see:** Row 6 was filled with dots ending in a | in the last column, and an x after it wrapped to the start of row 7. Two backspaces were then sent and a # written. The # must have replaced the | at the end of row 6, with the cursor waiting there, and the x must still be at the start of row 7. If the # sits at the start of row 7 instead of the x, the backspace stopped at the edge.
 
-![Backspacing from the start of a line into the line above on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line--demo.png)
+![Backspacing from the start of a line into the line above on xterm acting as a VT520 (test demo)](../media/d2/d27efd28261f6c343c97e185d1e36505999093b52b3b0ab5dbbacc642317e4ff.png)
 
 [Compare with the original](../../library/xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line/README.md)
 
@@ -666,7 +666,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on xterm acting as a VT520 (test demo)](pairs/2026-11-18T183017Z-68ab/run.lisp.evidence/2026-11-18T183017Z-68ab/1/1/captures/xterm-mouse-events-normal-reports-press-release--demo.png)
+![Reporting a mouse press and release on xterm acting as a VT520 (test demo)](../media/15/15e571e7d1a65627d3ea117b70975a2a908285f49ca3cab283367aefa879ed34.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -693,7 +693,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on xterm acting as a VT520 (test demo)](pairs/2026-11-18T183118Z-d74a/run.lisp.evidence/2026-11-18T183118Z-d74a/1/1/captures/xterm-mouse-events-highlight-handshake-completes--demo.png)
+![Finishing a mouse selection handshake on xterm acting as a VT520 (test demo)](../media/33/33126141499c055163cb58f466ec233dd7d4b5c0b7fb7801a527c13ac92db35b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -720,7 +720,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on xterm acting as a VT520 (test demo)](pairs/2026-11-18T183223Z-a050/run.lisp.evidence/2026-11-18T183223Z-a050/1/1/captures/xterm-mouse-events-button-motion-requires-button--demo.png)
+![Reporting motion only while a button is held on xterm acting as a VT520 (test demo)](../media/34/34f51ed7366dd39d889636b20402d329124b2bcafd7cef1c064b09f257579586.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -747,7 +747,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on xterm acting as a VT520 (test demo)](pairs/2026-11-18T183426Z-14f4/run.lisp.evidence/2026-11-18T183426Z-14f4/1/1/captures/xterm-mouse-events-any-motion-reports-movement--demo.png)
+![Reporting motion without a held button on xterm acting as a VT520 (test demo)](../media/82/82e388bedbf83339d8e90bf7c6b15e1df5009738e47d5d87796b3d9e2a088108.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -774,7 +774,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on xterm acting as a VT520 (test demo)](pairs/2026-11-18T183528Z-e045/run.lisp.evidence/2026-11-18T183528Z-e045/1/1/captures/xterm-mouse-events-utf8-encodes-coordinates--demo.png)
+![Encoding a distant mouse column as UTF-8 on xterm acting as a VT520 (test demo)](../media/36/36297b5b8c6bf56b11c99886b355b37c0248a6a6d6b4781b69c5403c68eb51d5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -801,7 +801,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on xterm acting as a VT520 (test demo)](pairs/2026-11-18T183631Z-eab8/run.lisp.evidence/2026-11-18T183631Z-eab8/1/1/captures/xterm-mouse-events-sgr-encodes-press-release--demo.png)
+![Distinguishing mouse press from release on xterm acting as a VT520 (test demo)](../media/64/64fce4673219ba1249a5b094a627f615a80bdee08fdd5ca0c95ecfc56aa65cb9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -828,7 +828,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on xterm acting as a VT520 (test demo)](pairs/2026-11-18T183729Z-edc2/run.lisp.evidence/2026-11-18T183729Z-edc2/1/1/captures/xterm-mouse-events-urxvt-encodes-coordinates--demo.png)
+![Writing mouse coordinates as decimal numbers on xterm acting as a VT520 (test demo)](../media/0c/0ca490bd858d9c4f0364f0397dc30b1271a4372639daf83384f88a831fe12132.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -855,7 +855,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on xterm acting as a VT520 (test demo)](pairs/2026-11-18T183826Z-c63b/run.lisp.evidence/2026-11-18T183826Z-c63b/1/1/captures/xterm-mouse-events-sgr-pixel-uses-text-pixels--demo.png)
+![Reporting mouse position in pixels on xterm acting as a VT520 (test demo)](../media/69/69a2dc23ec7be2b2b6081b921534db3aded2e87e2da35d5fb2057fc9de4bc41e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -882,7 +882,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on xterm acting as a VT520 (test demo)](pairs/2026-11-18T183923Z-27bc/run.lisp.evidence/2026-11-18T183923Z-27bc/1/1/captures/xterm-mouse-events-focus-reports-transitions--demo.png)
+![Reporting when the window loses and regains focus on xterm acting as a VT520 (test demo)](../media/c4/c4439bb5c4db7d47ccbe289106452a907f4015d28e1017baa250c9cb28069cfc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -909,7 +909,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-mouse/modes/mouse-tracking-modes-are-stored--demo.png)
+![Turning mouse reporting on and off on xterm acting as a VT520 (test demo)](../media/a5/a5c445864a105ba32f473b1ceebedd1101941f56e449edb43a405433acfc0d67.png)
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-tracking-modes-are-stored/README.md)
 
@@ -931,7 +931,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive--demo.png)
+![Only one kind of mouse reporting at a time on xterm acting as a VT520 (test demo)](../media/3f/3fa1c8fef98e589d3e3e36bdf3651496a3d27395c93b0fd71c8769e7cf4e0a3b.png)
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive/README.md)
 
@@ -953,7 +953,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive--demo.png)
+![Choosing how mouse reports are spelled on xterm acting as a VT520 (test demo)](../media/e6/e645496aa5ca29410237b93a3c8e0e2aa4449e20e020325f949ac3e615e899f1.png)
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive/README.md)
 
@@ -975,7 +975,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-mouse/modes/focus-event-mode-is-stored--demo.png)
+![Asking to be told when the window gains or loses focus on xterm acting as a VT520 (test demo)](../media/9a/9afce880829b8f984727d16ace769eb2290fb56edd8e8ceee09a9c011687579a.png)
 
 [Compare with the original](../../library/xterm-mouse/modes/focus-event-mode-is-stored/README.md)
 
@@ -997,7 +997,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on xterm acting as a VT520 (test demo)](pairs/2026-11-18T184018Z-c7e3/run.lisp.evidence/2026-11-18T184018Z-c7e3/1/1/captures/xterm-modified-keys-encoding-modify-other-keys-level-one--demo.png)
+![Spelling out Control-1 on xterm acting as a VT520 (test demo)](../media/23/23293a284b91b66667590708a037619a5f9e132d197236aa76c576d11d637a5c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1024,7 +1024,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on xterm acting as a VT520 (test demo)](pairs/2026-11-18T184113Z-648a/run.lisp.evidence/2026-11-18T184113Z-648a/1/1/captures/xterm-modified-keys-encoding-modify-other-keys-level-two--demo.png)
+![Telling Control-Space apart from a zero byte on xterm acting as a VT520 (test demo)](../media/65/6563af356da01fdf07ccaa8595ff4a3490dab6c47cec54a4b85ce190b4bf3b1c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1051,7 +1051,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on xterm acting as a VT520 (test demo)](pairs/2026-11-18T184206Z-ece6/run.lisp.evidence/2026-11-18T184206Z-ece6/1/1/captures/xterm-modified-keys-encoding-format-other-keys-selects-csi-u--demo.png)
+![Changing the spelling of Control-1 on xterm acting as a VT520 (test demo)](../media/cd/cd41e5dab75b6fce0fa40a8453ff423279cfbd2b9df9bc77abf0060d7c23bd8a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1078,7 +1078,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.png)
+![Asking the keyboard to report Ctrl and Alt combinations in full on xterm acting as a VT520 (test demo)](../media/6a/6a3c58e0bcfd83b2d709dc8d9e9ebb0e4e50c983df228b2e32870846f7616c1f.png)
 
 [Compare with the original](../../library/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys/README.md)
 
@@ -1100,7 +1100,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-![Asking for the keyboard setting through the general settings report on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss--demo.png)
+![Asking for the keyboard setting through the general settings report on xterm acting as a VT520 (test demo)](../media/4e/4e64eada44bdabbd007cd0db8f2e2499c2705c03ead4423428bbc4d5274a5a55.png)
 
 [Compare with the original](../../library/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss/README.md)
 
@@ -1122,7 +1122,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on xterm acting as a VT520 (test demo)](pairs/2026-11-18T184258Z-cac1/run.lisp.evidence/2026-11-18T184258Z-cac1/1/1/captures/bracketed-paste-events-paste-wraps-when-enabled--demo.png)
+![Marking pasted text on xterm acting as a VT520 (test demo)](../media/a4/a44504310579a8e2e2ab4c60c2aa1ac0a247f8152acdade3936616d13074f925.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1149,7 +1149,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on xterm acting as a VT520 (test demo)](pairs/2026-11-18T184350Z-3154/run.lisp.evidence/2026-11-18T184350Z-3154/1/1/captures/bracketed-paste-events-paste-unwrapped-when-disabled--demo.png)
+![Leaving pasted text unmarked on xterm acting as a VT520 (test demo)](../media/fc/fcf8cabd6318ab5ff6746bfdaa0dfe3627bf5a742a78b6d1900047473e96aae9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1176,7 +1176,7 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/bracketed-paste/modes/bracketed-paste-mode-is-stored--demo.png)
+![Asking to have pasted text marked as pasted on xterm acting as a VT520 (test demo)](../media/6e/6e8ee96108004c99fc010d3ce656c53456265b7beb4df194ce3c4bedb0fe2b51.png)
 
 [Compare with the original](../../library/bracketed-paste/modes/bracketed-paste-mode-is-stored/README.md)
 
@@ -1198,7 +1198,7 @@ A program running in the terminal, even on another computer over ssh, can put te
 
 **What you should see:** The word ttest was put on the clipboard (sent as dHRlc3Q=, its base64 spelling), then the terminal was asked what the clipboard holds. The line "Terminal answered:" must read ESC \] 5 2 ; c ; d H R l c 3 Q = ESC \\, like the line "Correct answer:" above it. Other letters after c ; mean the clipboard holds something else; "(no answer)" means the terminal does not let programs read the clipboard, so the copy could not be checked.
 
-![Copying to the clipboard from a program, and reading it back on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.png)
+![Copying to the clipboard from a program, and reading it back on xterm acting as a VT520 (test demo)](../media/ad/ad1e9d6e9f0e33d55dd00d8dd826cdac439d1cda0a97897edecb068b7bc01f71.png)
 
 [Compare with the original](../../library/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md)
 
@@ -1220,7 +1220,7 @@ The basic colours that programs ask for by number, such as "red", look different
 
 **What you should see:** The terminal was asked what colour entry 1 of its palette is (the colour programs get when they ask for red). The line "Terminal answered:" must start like the line "Correct answer:" above it, ESC \] 4 ; 1 ; r g b :, followed by three groups of hexadecimal digits for red, green and blue, and end with ESC \\. xterm's default red is c d c d / 0 0 0 0 / 0 0 0 0; other terminals have other reds. "(no answer)" means the terminal does not tell.
 
-![Asking what colour a palette entry really is on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-color-control/colour/osc-four-reports-palette-colour--demo.png)
+![Asking what colour a palette entry really is on xterm acting as a VT520 (test demo)](../media/42/42c343d38a8d95e06556653a1155e1ebfa75256f53ef5775b1a27045e9faa05b.png)
 
 [Compare with the original](../../library/xterm-color-control/colour/osc-four-reports-palette-colour/README.md)
 
@@ -1242,7 +1242,7 @@ A program can redefine a colour of the terminal's palette, for example so that "
 
 **What you should see:** The sentence on row 6 was written in palette colour 1, normally red, and colour 1 was then changed to a medium blue. The sentence must now be blue, not red. Below, the terminal was asked for colour 1; the line "Terminal answered:" must read ESC \] 4 ; 1 ; r g b : 0 0 0 0 / 8 0 8 0 / f f f f ESC \\, like the line "Correct answer:" above it. Red text, or an answer with other digits, means the colour was not changed.
 
-![Changing a colour of the terminal's palette on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.png)
+![Changing a colour of the terminal's palette on xterm acting as a VT520 (test demo)](../media/bd/bd1226d204a5d97c80162b6a947f9a552acdb427a2291ea834d4d39238cc6f48.png)
 
 [Compare with the original](../../library/xterm-color-control/colour/osc-four-sets-palette-colour/README.md)
 
@@ -1264,7 +1264,7 @@ Apart from the numbered palette, a terminal has a default text colour and a defa
 
 **What you should see:** The default text colour was changed to yellow and the default background to dark navy blue, so the whole window must show yellow text on navy. Below, the terminal was asked for both; the two "Terminal answered:" lines must read ESC \] 1 0 ; r g b : f f f f / f f f f / 0 0 0 0 ESC \\ and ESC \] 1 1 ; r g b : 0 0 0 0 / 0 0 0 0 / 8 0 8 0 ESC \\, each like the "Correct answer:" line above it. The terminal's usual colours, or other digits, mean the change was ignored.
 
-![Changing the terminal's own text and background colours on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-color-control/colour/osc-ten-eleven-set-default-colours--demo.png)
+![Changing the terminal's own text and background colours on xterm acting as a VT520 (test demo)](../media/8f/8f119913d707d97e67a3f3cbe1ed5374d06ae855c76a2df7314985f026d5edce.png)
 
 [Compare with the original](../../library/xterm-color-control/colour/osc-ten-eleven-set-default-colours/README.md)
 
@@ -1286,7 +1286,7 @@ The original colour codes offer only eight colours. Most terminals also have a p
 
 **What you should see:** Three blocks are coloured from the 256-colour palette: bright red (colour 196) on row 5, deep blue (21) on row 6 and green (46) on row 7, each after a label saying which colour to expect. A missing, grey or wrongly coloured block means the colour number was not understood. Below, the terminal was asked for its current text colour after choosing colour 196; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Picking text and background colours from a 256-colour palette on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour--demo.png)
+![Picking text and background colours from a 256-colour palette on xterm acting as a VT520 (test demo)](../media/4c/4cf8acdd230b3d4c0fea23ea25463a2a4b4d981f6cf364d5b95ef272818d5020.png)
 
 [Compare with the original](../../library/xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour/README.md)
 
@@ -1308,7 +1308,7 @@ Beyond a palette of fixed colours, a program can ask for any of about sixteen mi
 
 **What you should see:** Three blocks are painted with colours given as red, green and blue amounts: orange on row 5, teal on row 6 and purple on row 7, each after a label naming the colour. A missing or grey block, or one in a clearly different colour, means the amounts were not understood. Below, the terminal was asked for its current text colour after choosing orange; the line "Terminal answered:" must match the line "Correct answer:" above it (the colons in the answer are another spelling of the same colour).
 
-![Picking any colour by its red, green and blue amounts on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour--demo.png)
+![Picking any colour by its red, green and blue amounts on xterm acting as a VT520 (test demo)](../media/28/28e90c32d905a665c80c62eca63003b85c7a78c5496974c0dabe0006ec28ad44.png)
 
 [Compare with the original](../../library/xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour/README.md)
 
@@ -1330,7 +1330,7 @@ The international standard that defines the extended colour codes separates thei
 
 **What you should see:** Three blocks are painted with colours given in the colon spelling: orange from the palette (colour 208) on row 5, sky blue by red, green and blue amounts on row 6, and the same sky blue with the optional colour-space number on row 7. A missing, grey or wrongly coloured block means that spelling was not understood. Below, the terminal was asked for its current text colour after choosing palette colour 100 in the colon spelling; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Picking colours with the standard colon spelling on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.png)
+![Picking colours with the standard colon spelling on xterm acting as a VT520 (test demo)](../media/2b/2be7a787ec2305ff73c760df77151ef6162f317def08e026333700daa895667d.png)
 
 [Compare with the original](../../library/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours/README.md)
 
@@ -1352,7 +1352,7 @@ Full-screen programs such as editors and pagers switch to a separate, second scr
 
 **What you should see:** The cursor was put between the brackets on row 8, then the terminal switched to the second screen, moved the cursor elsewhere and switched back. The cursor must be resting between the brackets again, and all the text must be on screen as it was drawn. A cursor somewhere else means the position was not remembered.
 
-![Coming back from a full-screen program with the cursor where it was on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor--demo.png)
+![Coming back from a full-screen program with the cursor where it was on xterm acting as a VT520 (test demo)](../media/32/3202e55ce10f5658ad8838569df3380ccdcc694463b9949e82647de62f45428a.png)
 
 [Compare with the original](../../library/xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor/README.md)
 
@@ -1374,7 +1374,7 @@ When a full-screen program switches to the second screen, that screen is wiped f
 
 **What you should see:** The picture shows the second screen. Only the title and the explanation are on it; rows 6 and 8 are empty. Text there was written earlier on the second screen (row 6) and on the first screen (row 8) and says what went wrong if it is visible: row 6 means the second screen was not wiped, row 8 means the terminal did not switch screens at all.
 
-![A full-screen program starts on an empty second screen on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.png)
+![A full-screen program starts on an empty second screen on xterm acting as a VT520 (test demo)](../media/75/757057805651b655cb8251ef74b5427127b276d091c6af35ea718bdf88377dce.png)
 
 [Compare with the original](../../library/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry/README.md)
 
@@ -1398,7 +1398,7 @@ While a full-screen program such as an editor runs on the second screen, the she
 
 **What you should see:** Row 6 reads "Normal screen text: this line must be back after the switch." The terminal switched to the second screen, filled rows 6 to 10 with a warning there, and switched back, so no warning about the second screen is visible. A visible warning means the terminal did not switch back, or never had a second screen and wrote over the first.
 
-![The shell's text comes back after a full-screen program exits on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit--demo.png)
+![The shell's text comes back after a full-screen program exits on xterm acting as a VT520 (test demo)](../media/4e/4e73a0dc1457204801d5094ee3b377153cf0e0eaa320964a1e6b2b30ee94fb3f.png)
 
 [Compare with the original](../../library/xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit/README.md)
 
@@ -1422,7 +1422,7 @@ One of the ways to switch to the second screen wipes it on the way out. Whatever
 
 **What you should see:** The picture shows the second screen. A line was written on row 8 of the second screen and the terminal then left it with the wiping switch; now the second screen is shown again without wiping. Only the title and explanation should be visible: if row 8 says "If you can read this line, leaving the second screen did not wipe it", the wipe did not happen.
 
-![Leaving the second screen wipes it behind you on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit--demo.png)
+![Leaving the second screen wipes it behind you on xterm acting as a VT520 (test demo)](../media/cb/cb6b63cf2d132d0b6545bc393a3319c9cf96fdf97209f13b145fe41e9f90e469.png)
 
 [Compare with the original](../../library/xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit/README.md)
 
@@ -1446,7 +1446,7 @@ Some terminal descriptions save and restore the cursor with the same family of c
 
 **What you should see:** The cursor was put between the brackets on row 8 and its position remembered; it was then moved elsewhere and told to return. The cursor must be resting between the brackets. A cursor somewhere else means the position was not remembered or not restored.
 
-![Remembering the cursor position with the screen-switching codes on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor--demo.png)
+![Remembering the cursor position with the screen-switching codes on xterm acting as a VT520 (test demo)](../media/63/63d45f18e4a13b5c03a957968fe24117c132576afcca08853c18b124f56a76bc.png)
 
 [Compare with the original](../../library/xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor/README.md)
 
@@ -1468,7 +1468,7 @@ A program can give the terminal window a title, the text the desktop shows in th
 
 **What you should see:** The window title was set to ttest-title and the terminal was then asked what its title is. The line "Terminal answered:" must read ESC \] l t t e s t - t i t l e ESC \\, like the line "Correct answer:" above it: the small letter l marks a window title. Another title means it was not set; "(no answer)" means the terminal does not report its title, so the setting could not be checked.
 
-![Setting the window title on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/osc-two-sets-window-title--demo.png)
+![Setting the window title on xterm acting as a VT520 (test demo)](../media/e0/e07b9bfbfec2cfaf7bef9cf382d50d206d12ecc6e724ec43092eca18b8486ac8.png)
 
 [Compare with the original](../../library/xterm-title/title/osc-two-sets-window-title/README.md)
 
@@ -1490,7 +1490,7 @@ Besides the window title, a terminal keeps a second, shorter name for when the w
 
 **What you should see:** Both names were set to ttest-both in one go, then the terminal was asked for each. For the icon name the line "Terminal answered:" must read ESC \] L t t e s t - b o t h ESC \\ (capital L), and for the window title ESC \] l t t e s t - b o t h ESC \\ (small l), each matching the "Correct answer:" line above it. A different name on either line means only one of the two was set; "(no answer)" means the terminal does not report the name.
 
-![Setting the window title and the icon name together on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/osc-zero-sets-title-and-icon-label--demo.png)
+![Setting the window title and the icon name together on xterm acting as a VT520 (test demo)](../media/5c/5ca38a26e0290c011dc40ec58cdcad4fd0dfc25846d519908a7454180729b30b.png)
 
 [Compare with the original](../../library/xterm-title/title/osc-zero-sets-title-and-icon-label/README.md)
 
@@ -1512,7 +1512,7 @@ A program that changes the window title, such as an editor showing the file name
 
 **What you should see:** The title was set to ttest-first and saved, then changed to ttest-second, then the saved one was put back. Asked in between, the terminal must answer ESC \] l t t e s t - s e c o n d ESC \\; asked at the end, ESC \] l t t e s t - f i r s t ESC \\. Each "Terminal answered:" line must match the "Correct answer:" line above it. If the last answer still says ttest-second, the saved title was not put back; "(no answer)" means the terminal does not report its title.
 
-![Saving the window title and putting it back later on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.png)
+![Saving the window title and putting it back later on xterm acting as a VT520 (test demo)](../media/74/74c6fa57612c46cd914a1c3a1d309966e68417a0cfbf4f6cecb7ca0816d8a454.png)
 
 [Compare with the original](../../library/xterm-title/title/title-stack-push-and-pop/README.md)
 
@@ -1534,7 +1534,7 @@ A window title can contain characters that would confuse a program reading the t
 
 **What you should see:** The title was set to abc. With the hexadecimal setting on, asking for the title must give ESC \] l 6 1 6 2 6 3 ESC \\ (61, 62 and 63 are the codes of a, b and c); with it off again, ESC \] l a b c ESC \\. Each "Terminal answered:" line must match the "Correct answer:" line above it. Plain abc in the first answer means the setting was ignored; "(no answer)" means the terminal does not report its title.
 
-![Getting the window title back as hexadecimal digits on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.png)
+![Getting the window title back as hexadecimal digits on xterm acting as a VT520 (test demo)](../media/70/704ea1887fb7a45f83e49ecd6d5277544574e61379bc78d96ee127dd517b54a7.png)
 
 [Compare with the original](../../library/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal/README.md)
 
@@ -1556,7 +1556,7 @@ A terminal can add up the character codes in a rectangle of the screen and repor
 
 **What you should see:** An A was written on row 15 and the terminal was asked three times for the checksum of that one cell. First the default, which must read ESC P 1 ! ~ F F B F ESC \\ (the negative total); then, after switching to the plain total, ESC P 2 ! ~ 0 0 4 1 ESC \\ (41 is the code of A); then, after switching back, ESC P 3 ! ~ F F B F ESC \\ again. Each "Terminal answered:" line must match the "Correct answer:" line above it. The same number in all three answers means the switch did nothing; "(no answer)" means the terminal does not report checksums at all.
 
-![Switching how the screen checksum is worked out on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-queries/checksum/xtchecksum-bit-one-stops-negation--demo.png)
+![Switching how the screen checksum is worked out on xterm acting as a VT520 (test demo)](../media/97/973d313756e435574da43fd680f71e51a3cecf938ef3f764f028933e86b7e29d.png)
 
 [Compare with the original](../../library/xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md)
 
@@ -1578,7 +1578,7 @@ A program can ask the terminal which program it is and which version it runs, an
 
 **What you should see:** The terminal was asked for its name and version. The line "Terminal answered:" shows the reply character by character: it starts with ESC P &gt; |, then comes the terminal's name and version, and it ends with ESC \\. xterm 412 answers ESC P &gt; | X T e r m ( 4 1 2 ) ESC \\, the same as the line "Correct answer:" above it. Another terminal names itself instead, but the reply must still start with ESC P &gt; | and end with ESC \\. "(no answer)" means the terminal does not support the question.
 
-![Asking the terminal for its name and version on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-queries/queries/xtversion-reports-name-and-version--demo.png)
+![Asking the terminal for its name and version on xterm acting as a VT520 (test demo)](../media/64/64fee7630ae70b54e91e8d93d7c60d7a9289564e655bf81f03a073c7cae49533.png)
 
 [Compare with the original](../../library/xterm-queries/queries/xtversion-reports-name-and-version/README.md)
 
@@ -1600,7 +1600,7 @@ Instead of trusting a database of terminal descriptions that may be out of date,
 
 **What you should see:** The terminal was asked how many colours it has (the capability Co, sent as the hexadecimal digits 4 3 6 f). The line "Terminal answered:" must start like the line "Correct answer:" above it: ESC P 1 + r, the name 4 3 6 f again, then =. After the = comes the number of colours in hexadecimal digits; xterm with 256 colours sends 3 2 3 5 3 6, the digits of "256", and the reply ends with ESC \\. A reply starting ESC P 0 + r means the terminal claims not to know the name; "(no answer)" means it does not support the question.
 
-![Asking the terminal for one of its capabilities by name on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-queries/queries/xtgettcap-answers-known-capability--demo.png)
+![Asking the terminal for one of its capabilities by name on xterm acting as a VT520 (test demo)](../media/70/70729fcca45b3ba53fd47400e14551996852bba75ddd0afaa23893b8c6a2dde3.png)
 
 [Compare with the original](../../library/xterm-queries/queries/xtgettcap-answers-known-capability/README.md)
 
@@ -1622,7 +1622,7 @@ When a program asks the terminal about a capability it does not know, the termin
 
 **What you should see:** The terminal was asked about a capability called zz, which no terminal has (sent as the hexadecimal digits 7 a 7 a). The line "Terminal answered:" must read ESC P 0 + r ESC \\, like the line "Correct answer:" above it; the 0 after ESC P means "not known". A reply with 1 instead of 0 claims a capability that does not exist, and "(no answer)" means the terminal left the question unanswered.
 
-![Being told plainly that a capability is unknown on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.png)
+![Being told plainly that a capability is unknown on xterm acting as a VT520 (test demo)](../media/f8/f80ba55e41ccaf3bbca548557cce78943554368b6e424a7a9f6d3ad4ad3df7c7.png)
 
 [Compare with the original](../../library/xterm-queries/queries/xtgettcap-rejects-unknown-capability/README.md)
 
@@ -1644,7 +1644,7 @@ A program can ask the terminal which styles, such as bold or underline, are used
 
 **What you should see:** Row 5 holds AB in bold underlined letters followed by a plain C. The terminal was asked twice which styles the characters share. For A and B together the line "Terminal answered:" must read ESC \[ 0 ; 1 ; 4 m (bold is 1, underline is 4). For A, B and C together it must read ESC \[ 0 m, because the plain C shares no style with them. Each answer sits under its "Correct answer:" line; a different reply means the terminal reports styles the letters do not share, or misses ones they do.
 
-![Asking which text styles a stretch of the screen has on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-queries/queries/xtreportsgr-reports-common-attributes--demo.png)
+![Asking which text styles a stretch of the screen has on xterm acting as a VT520 (test demo)](../media/5a/5a88bd73f1bf4951d115c2dee0bf3517af3427649a78894d2aff3d3bddc34dce.png)
 
 [Compare with the original](../../library/xterm-queries/queries/xtreportsgr-reports-common-attributes/README.md)
 
@@ -1666,7 +1666,7 @@ A program can ask the terminal how many rows and columns of text fit on the scre
 
 **What you should see:** The terminal, whose screen is 24 rows by 80 columns, was asked for its size. The line "Terminal answered:" must read ESC \[ 8 ; 2 4 ; 8 0 t, like the line "Correct answer:" above it: 8 marks the kind of answer, then 24 rows and 80 columns. Other numbers mean the terminal reported the wrong size; "(no answer)" means it does not answer the question.
 
-![Asking how many rows and columns the screen has on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-winops/winops/xtwinops-18-reports-text-area-in-characters--demo.png)
+![Asking how many rows and columns the screen has on xterm acting as a VT520 (test demo)](../media/56/561ae0ae9f7f55a51d294070000ce3693a091e54905fc227ac7ff17e1c8b6873.png)
 
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-18-reports-text-area-in-characters/README.md)
 
@@ -1688,7 +1688,7 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 
 **What you should see:** The terminal was asked how much text would fit on its whole display. The line "Terminal answered:" must have the shape of the line "Correct answer:" above it: ESC \[ 9 ;, a number of rows, ;, a number of columns, and t. The numbers depend on the display and font (for example, xterm on a 1280 by 1024 display answers 78 rows and 213 columns) and describe the display, not the window; a window can extend beyond the display. A reply that does not start with 9, or "(no answer)", is a failure.
 
-![Asking how much text would fit on the whole display on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-winops/winops/xtwinops-19-reports-screen-in-characters--demo.png)
+![Asking how much text would fit on the whole display on xterm acting as a VT520 (test demo)](../media/86/86b3146c3360f6e44cf5995382302c2978f61c97f9618967744c4e9fa91943d6.png)
 
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-19-reports-screen-in-characters/README.md)
 
@@ -1710,7 +1710,7 @@ A program can ask how many pixels high and wide the text area is, and how big on
 
 **What you should see:** The terminal was asked two questions. For the size of the text area the line "Terminal answered:" must have the shape ESC \[ 4 ; height ; width t, and for the size of one character ESC \[ 6 ; height ; width t, as on the "Correct answer:" lines. The numbers depend on the font; for a 6 by 13 pixel font, such as xterm's fixed font, they are 312 by 480 and 13 by 6, and the text area is 24 rows times the character height and 80 columns times its width. A reply starting with another number, or "(no answer)", is a failure.
 
-![Asking how big the text area and one character are in pixels on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.png)
+![Asking how big the text area and one character are in pixels on xterm acting as a VT520 (test demo)](../media/94/9484364789bf8c6c73b7988a838002fae795446a33e493a1dbcc146f8c9d43b7.png)
 
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes/README.md)
 
@@ -1732,7 +1732,7 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 **What you should see:** The terminal, whose window is open on the screen, was asked whether it is open or minimised. The line "Terminal answered:" must read ESC \[ 1 t, like the line "Correct answer:" above it; 1 means open. ESC \[ 2 t would claim the window is minimised, and "(no answer)" means the terminal does not answer the question.
 
-![Asking whether the terminal window is open or minimised on xterm acting as a VT520 (test demo)](run-2026-11-16T011758Z.lisp.evidence/xterm-winops/winops/xtwinops-11-reports-window-state--demo.png)
+![Asking whether the terminal window is open or minimised on xterm acting as a VT520 (test demo)](../media/0f/0f0adf92e8a86a5b546a13fac43356dfa367362f122cede1875a1ace34e74c0e.png)
 
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-11-reports-window-state/README.md)
 

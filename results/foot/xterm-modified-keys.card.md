@@ -30,7 +30,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T140226Z-fa68/run.lisp.evidence/2026-11-17T140226Z-fa68/1/2/captures/xterm-modified-keys-encoding-modify-other-keys-level-one--demo.png)
+![Spelling out Control-1 on foot on an isolated Wayland display (test demo)](../media/45/4590542273423a99e3c0dd08b46978f5699822bd3662b7c835e362f057c784ca.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -57,7 +57,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T140226Z-fa68/run.lisp.evidence/2026-11-17T140226Z-fa68/1/4/captures/xterm-modified-keys-encoding-modify-other-keys-level-two--demo.png)
+![Telling Control-Space apart from a zero byte on foot on an isolated Wayland display (test demo)](../media/b8/b8a9c8d4bf09a63cb5c0ab5f18e7c23567610d7ee81bda9ad154d0a236745ff6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -84,7 +84,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T140226Z-fa68/run.lisp.evidence/2026-11-17T140226Z-fa68/1/6/captures/xterm-modified-keys-encoding-format-other-keys-selects-csi-u--demo.png)
+![Changing the spelling of Control-1 on foot on an isolated Wayland display (test demo)](../media/a7/a76c68763691c9cbcda47707fd38bd80c9a59e85aee175b5aaf6208bf06a6827.png)
 
 **What went wrong**
 
@@ -116,7 +116,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T140226Z-fa68/run.lisp.evidence/2026-11-17T140226Z-fa68/1/9/captures/xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys--demo.png)
+![Asking the keyboard to report Ctrl and Alt combinations in full on foot on an isolated Wayland display (test demo)](../media/9b/9b9ebf0200098f273b25d910c2771bcea4ac10b6be987e89147079d004d0d09d.png)
 
 **What went wrong**
 
@@ -146,7 +146,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-![Asking for the keyboard setting through the general settings report on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T140226Z-fa68/run.lisp.evidence/2026-11-17T140226Z-fa68/1/11/captures/xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss--demo.png)
+![Asking for the keyboard setting through the general settings report on foot on an isolated Wayland display (test demo)](../media/60/605ca99412311b5d942634ebe4f3f4d6f98c0f1ffdc641d5ec072524a8006e8c.png)
 
 **What went wrong**
 

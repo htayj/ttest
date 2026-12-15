@@ -160,7 +160,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/cursor/cup--demo.png)
+![Jumping the cursor to a row and column on xterm acting as a VT220 (test demo)](../media/b5/b5bab6b8e349e6fe36197b73a4f53558b4943d632390fa73a777f774e0dcd10f.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cup/README.md)
 
@@ -182,7 +182,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/cursor/cup-default-parameters--demo.png)
+![Leaving out the row or column of a cursor jump on xterm acting as a VT220 (test demo)](../media/9a/9a011d8149337552091e7d5a2f0918f935dbc836c21078305bc9f31300102e78.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
 
@@ -204,7 +204,7 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 **What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor up on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/cursor/cuu-moves-cursor-up--demo.png)
+![Moving the cursor up on xterm acting as a VT220 (test demo)](../media/c6/c689b2266189ed172bbc4668991d16a70c31dab910695ce18400f8ccf1891a90.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cuu-moves-cursor-up/README.md)
 
@@ -226,7 +226,7 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 **What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor down on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/cursor/cud-moves-cursor-down--demo.png)
+![Moving the cursor down on xterm acting as a VT220 (test demo)](../media/a2/a221d56e0ec9fec83a0d13a345699c3a930f475935a84d83a961fbb6873e74e3.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cud-moves-cursor-down/README.md)
 
@@ -248,7 +248,7 @@ A program can move the cursor a given number of columns to the right on the same
 
 **What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/cursor/cuf-moves-cursor-right--demo.png)
+![Moving the cursor right on xterm acting as a VT220 (test demo)](../media/00/0056b5599bcea26d0be30af93b274a02352562eeb9f82966211bf7c99e52288e.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cuf-moves-cursor-right/README.md)
 
@@ -270,7 +270,7 @@ A program can move the cursor a given number of columns to the left on the same 
 
 **What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor left on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/cursor/cub-moves-cursor-left--demo.png)
+![Moving the cursor left on xterm acting as a VT220 (test demo)](../media/3e/3e5fa2a3b6a657a87e992d847d5e3ec9eb0219acd9e4477e1746e04ac5125806.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cub-moves-cursor-left/README.md)
 
@@ -292,7 +292,7 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 **What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
 
-![Jumping the cursor to a row and column (second form) on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/cursor/hvp-moves-cursor-to-line-and-column--demo.png)
+![Jumping the cursor to a row and column (second form) on xterm acting as a VT220 (test demo)](../media/1b/1bb9c5c2f36d0fe896a939d517e2573f2bf99e6d7cc4a42648881478140dd2a7.png)
 
 [Compare with the original](../../library/ecma-48/cursor/hvp-moves-cursor-to-line-and-column/README.md)
 
@@ -314,7 +314,7 @@ A program can open a gap of blank characters at the cursor, pushing the rest of 
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five blanks were inserted in front of the letter J. That row now reads ABCDEFGHI, a five-character gap, then JKLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. When insertion fails the alphabet is unbroken; when the gap opens in the wrong place or has the wrong width, the two rows no longer line up.
 
-![Opening a gap in a row on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/edit/ich-inserts-blank-characters--demo.png)
+![Opening a gap in a row on xterm acting as a VT220 (test demo)](../media/1e/1e2d07dab745340ea6bcd870f394fcf00309719b8405031d338d4b7d4ab34851.png)
 
 **Why this could not be scored**
 
@@ -344,7 +344,7 @@ A program can delete a given number of characters at the cursor, pulling the res
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
-![Deleting characters from a row on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/edit/dch-deletes-characters--demo.png)
+![Deleting characters from a row on xterm acting as a VT220 (test demo)](../media/f7/f7c893b8c77a61ad4920dbd753d232dc06f1a8237bbb1ccf8f3515bbd16a929a.png)
 
 **Why this could not be scored**
 
@@ -374,7 +374,7 @@ A program can open up a given number of empty rows at the cursor's row, pushing 
 
 **What you should see:** Five numbered lines were written on rows 8 to 12 and two blank rows were inserted at row 10. Line 1 and line 2 stay on rows 8 and 9, rows 10 and 11 are empty, and lines 3, 4 and 5 now sit on rows 12, 13 and 14, each still saying the row it was written on. When insertion fails the five lines are still together on rows 8 to 12; when the wrong number of rows opens, the gap has a different height.
 
-![Inserting blank rows on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/edit/il-inserts-blank-lines--demo.png)
+![Inserting blank rows on xterm acting as a VT220 (test demo)](../media/77/772928fe63cb38c4abca580591911d425c8dbaa9e1794da91b6b10418bb8e897.png)
 
 **Why this could not be scored**
 
@@ -407,7 +407,7 @@ A program can delete a given number of rows starting at the cursor's row, pullin
 
 **What you should see:** Seven numbered lines were written on rows 8 to 14 and two rows were deleted at row 10. Lines 1 and 2 stay on rows 8 and 9, lines 3 and 4 are gone, and lines 5, 6 and 7 now sit on rows 10, 11 and 12, each still saying the row it was written on; rows 13 and 14 are empty. When deletion fails, lines 3 and 4 are still there; when the wrong number of rows goes, a different line follows line 2.
 
-![Deleting rows on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/edit/dl-deletes-lines--demo.png)
+![Deleting rows on xterm acting as a VT220 (test demo)](../media/20/205916181ad21fbdda24ed2f0ab106a2dd7a6063abcd63759a8f119e290b09b4.png)
 
 **Why this could not be scored**
 
@@ -440,7 +440,7 @@ A terminal can be switched between overwriting text, like a typewriter, and inse
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
-![Typing in insert mode on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/edit/irm-inserts-written-characters--demo.png)
+![Typing in insert mode on xterm acting as a VT220 (test demo)](../media/30/30baaa5eefdb2595b73296bcd1fc290e62cef153d6194a2dd0629e7ef4a46057.png)
 
 **Why this could not be scored**
 
@@ -470,7 +470,7 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/erase/ed-zero-erases-to-end-of-screen--demo.png)
+![Erasing from the cursor to the end of the screen on xterm acting as a VT220 (test demo)](../media/a6/a6de65c1a5980010225c7825899461a0eeda1f5bfe6ad21a40a7e83a6d567ca2.png)
 
 **Why this could not be scored**
 
@@ -500,7 +500,7 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/erase/ed-one-erases-from-start-of-screen--demo.png)
+![Erasing from the top of the screen to the cursor on xterm acting as a VT220 (test demo)](../media/23/2387acc90298b437d9a7893aa4426daea72ecc987239ab6872a9f486a9703745.png)
 
 **Why this could not be scored**
 
@@ -528,7 +528,7 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/erase/ed-two-erases-whole-screen--demo.png)
+![Clearing the whole screen on xterm acting as a VT220 (test demo)](../media/80/804c182857a0e04c731d265a038a526797f6c26e15f9b83a881c5b6c7e07354d.png)
 
 **Why this could not be scored**
 
@@ -556,7 +556,7 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/erase/el-zero-erases-to-end-of-line--demo.png)
+![Erasing from the cursor to the end of the row on xterm acting as a VT220 (test demo)](../media/1b/1b47e8f823ebe54dfc225c788a8b21ad5a0c1af2ab6eb1e6edc4909ada358981.png)
 
 **Why this could not be scored**
 
@@ -586,7 +586,7 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/erase/el-one-erases-from-start-of-line--demo.png)
+![Erasing from the start of the row to the cursor on xterm acting as a VT220 (test demo)](../media/a5/a5590105365ad644e71b6ceb583119bcd68c411f370b76023a5ece99fa27f521.png)
 
 **Why this could not be scored**
 
@@ -614,7 +614,7 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/erase/el-two-erases-whole-line--demo.png)
+![Erasing the whole row on xterm acting as a VT220 (test demo)](../media/f3/f323a7adad0996cb5c9a0d426b016ad4076fa7b34bd657560a59a787391d4fad.png)
 
 **Why this could not be scored**
 
@@ -642,7 +642,7 @@ A program can blank out a given number of characters from the cursor onwards, wi
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, and on row 7 ten characters were erased starting at column 20. Row 7 shows 19 E, a gap of 10 blanks, then the remaining 31 E, which have not moved; the other rows are complete. When erasing fails, row 7 has no gap; when the gap has the wrong width, the E after it start in the wrong place or the letters after the gap have moved left.
 
-![Blanking out a few characters on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/erase/ech-erases-characters-at-cursor--demo.png)
+![Blanking out a few characters on xterm acting as a VT220 (test demo)](../media/1d/1d168d752d4f8bcb0dccfd223932af7ead429834b10a8cbc0001f84575fd2e4a.png)
 
 **Why this could not be scored**
 
@@ -672,7 +672,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/reports/cpr-reply--demo.png)
+![Asking the terminal where the cursor is on xterm acting as a VT220 (test demo)](../media/f5/f57373462eeb43dac997a6b77500662b52c72a41a17c49fb77abfa6c6b701bab.png)
 
 [Compare with the original](../../library/ecma-48/reports/cpr-reply/README.md)
 
@@ -694,7 +694,7 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 **What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
 
-![Asking the terminal what kind of device it is on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/reports/da-request-answered--demo.png)
+![Asking the terminal what kind of device it is on xterm acting as a VT220 (test demo)](../media/dd/dd7c5cfda8a40ea069be5cbdf8388eeae493ec5327dabf8057d9ce7c778cdecd.png)
 
 [Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
 
@@ -716,7 +716,7 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 **What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
 
-![Asking the terminal whether it is working on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/reports/dsr-five-answered-with-status--demo.png)
+![Asking the terminal whether it is working on xterm acting as a VT220 (test demo)](../media/ab/aba0e8f28b6e2d2976b1a252e634c8926112042c174c931d1158d559b22068b0.png)
 
 [Compare with the original](../../library/ecma-48/reports/dsr-five-answered-with-status/README.md)
 
@@ -738,7 +738,7 @@ A program can move the cursor to the start of the next row with a single code, d
 
 **What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
 
-![Going to the start of the next row in one step on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/scroll/nel-moves-to-start-of-next-line--demo.png)
+![Going to the start of the next row in one step on xterm acting as a VT220 (test demo)](../media/8d/8d20e518b585b765f13dc38c80ff5015ba0fd4a6753808bf454df13216d84192.png)
 
 [Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
 
@@ -760,7 +760,7 @@ A program can step the cursor up one row in the same column with a single code, 
 
 **What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
 
-![Stepping the cursor up one row on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/scroll/ri-moves-cursor-up-one-line--demo.png)
+![Stepping the cursor up one row on xterm acting as a VT220 (test demo)](../media/3a/3a3cfd9afdfaff543a8234d6467fdece90fe2c60166aab529b08ec45cedfe043.png)
 
 [Compare with the original](../../library/ecma-48/scroll/ri-moves-cursor-up-one-line/README.md)
 
@@ -782,7 +782,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/sgr/sgr-one-selects-bold--demo.png)
+![Bold text on xterm acting as a VT220 (test demo)](../media/58/58009e361a747c62df3529b021d9a6009410d344bfcb719aba6e2321b8c90e5a.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
@@ -806,7 +806,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/sgr/sgr-four-selects-underline--demo.png)
+![Underlined text on xterm acting as a VT220 (test demo)](../media/7a/7a03aecd83bf9af96333af273821b77db59f6ebdec7ab05a5f6862902c15d85c.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
@@ -830,7 +830,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/sgr/sgr-five-selects-blink--demo.png)
+![Blinking text on xterm acting as a VT220 (test demo)](../media/8a/8a7ae2763b97a8e814bc3573a3cc4df4886d030678b39e5603f2da159f0a5d58.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
 
@@ -854,7 +854,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/sgr/sgr-seven-selects-negative-image--demo.png)
+![Reverse-video text on xterm acting as a VT220 (test demo)](../media/fc/fc1910df10068c1e6ba0104cf3d3c2d20b9e8d69e6105772d6bc9d187ab72e23.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
@@ -878,7 +878,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/sgr/sgr-zero-cancels-all-renditions--demo.png)
+![Switching all text styles off at once on xterm acting as a VT220 (test demo)](../media/8a/8aada33645ee513a43a73ef0a9ed99e1b5bb5995cdf88a06b9769b8224499c4c.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
@@ -903,7 +903,7 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition--demo.png)
+![Switching one text style off on xterm acting as a VT220 (test demo)](../media/c7/c7dae926f6bbd4b63a604ca87e16a0402c29fccb3bb0c67a5f7faa2f537ed242.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)
 
@@ -930,7 +930,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/tabs/hts-sets-tab-stop--demo.png)
+![Setting a tab stop on xterm acting as a VT220 (test demo)](../media/18/18ec82c1ac5f4f6c35f6fa8cb11200fcee3f8abf616063ac619f268d01b7f619.png)
 
 [Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
 
@@ -952,7 +952,7 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/tabs/tbc-zero-clears-stop-at-cursor--demo.png)
+![Removing one tab stop on xterm acting as a VT220 (test demo)](../media/e8/e86bad6e6169623d991a34b4345bc93e2445c0fa8354581754f8f2baff8bb208.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-zero-clears-stop-at-cursor/README.md)
 
@@ -974,7 +974,7 @@ When a program sends the code for removing tab stops without a number, the termi
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop with the short form on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/tabs/tbc-no-parameter-means-zero--demo.png)
+![Removing one tab stop with the short form on xterm acting as a VT220 (test demo)](../media/cd/cd966546dc7f34294432f335fdeef77e1097d6bba3ee4b2fba950a59a84448d0.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-no-parameter-means-zero/README.md)
 
@@ -996,7 +996,7 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 **What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
 
-![Removing all tab stops on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/tabs/tbc-three-clears-all-stops--demo.png)
+![Removing all tab stops on xterm acting as a VT220 (test demo)](../media/82/82a0028616865eede2806855dd68d4c65626cffab5a033cc0e478042c2bfbb56.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-three-clears-all-stops/README.md)
 
@@ -1018,7 +1018,7 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.png)
+![Switching the main character set on xterm acting as a VT220 (test demo)](../media/bd/bd2de69c2628cfd4f5cfbae5e7d007d84ca0c87b52e522495710fef3c77f657f.png)
 
 **Why this could not be scored**
 
@@ -1048,7 +1048,7 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-35/designation/scs-into-g1-waits-for-shift-out--demo.png)
+![Loading the second character set does not switch to it on xterm acting as a VT220 (test demo)](../media/5e/5e4ea7b208942d5f5753151cb24d7eb3f04401b39d9692f15434354217729e2b.png)
 
 **Why this could not be scored**
 
@@ -1078,7 +1078,7 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.png)
+![Flipping between the two character sets on xterm acting as a VT220 (test demo)](../media/56/567e4c9f85327925dd9baf774cbe0f8876a48af7a3ebdffb5252a60db307d5f8.png)
 
 **Why this could not be scored**
 
@@ -1108,7 +1108,7 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-35/designation/designation-survives-locking-shifts--demo.png)
+![Switching sets does not forget what was loaded on xterm acting as a VT220 (test demo)](../media/e3/e3e9216e43ec3b18f57474e78559d02189d9474b3afa8c0e8da6e130b2629adb.png)
 
 **Why this could not be scored**
 
@@ -1138,7 +1138,7 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 **What you should see:** A plus sign marks the middle of a small cross; the letters U, D, R and L cover the dots directly above, below, right and left of it, each written after one VT52 move from the plus sign. The letter E covers the dot in the top-right corner of the screen: it was moved up and right three times each from row 2, column 78, more than there was room for. When the moves do nothing, the letters pile up on the plus sign; when they do not stop at the edge, E is missing from its corner.
 
-![VT52 arrow commands move one step and stop at the edge on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt52/cursor/cursor-moves-stop-at-edges--demo.png)
+![VT52 arrow commands move one step and stop at the edge on xterm acting as a VT220 (test demo)](../media/ff/ffb853b47ce52a9405119dc2a50db874ae34902a146e24cc412d6c5055dcae76.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/cursor-moves-stop-at-edges/README.md)
 
@@ -1167,7 +1167,7 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 **What you should see:** The letter H covers the dot in the top-left corner: it was written after the VT52 home command, sent with the cursor near the bottom of the screen. When the command is ignored, H appears near the bottom instead and the dot stays visible.
 
-![The VT52 home command on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt52/cursor/esc-h-homes-cursor--demo.png)
+![The VT52 home command on xterm acting as a VT220 (test demo)](../media/75/759303b9c77144232884e10a3b365005ae5b2647c7d68959179d174e9559b870.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-h-homes-cursor/README.md)
 
@@ -1191,7 +1191,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.png)
+![The VT52 jump to a row and column on xterm acting as a VT220 (test demo)](../media/e0/e0360719f2acf5d0d51451d473b4b33c40d76525e5ef5fbd8641b1d4587bfbea.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-addresses-line-and-column/README.md)
 
@@ -1217,7 +1217,7 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 **What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
 
-![A VT52 jump past the edge keeps that coordinate on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.png)
+![A VT52 jump past the edge keeps that coordinate on xterm acting as a VT220 (test demo)](../media/cd/cd5700c21cd28080a17dd82ddb1814e651c7a12549be129cedb9c644752144b3.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
 
@@ -1242,7 +1242,7 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 **What you should see:** The letter A covers the dot on row 9, column 20: it was written after one VT52 reverse line feed from row 10. When the command is ignored, A sits on row 10 under the dot.
 
-![The VT52 reverse line feed moves up a row on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt52/cursor/esc-i-moves-cursor-up--demo.png)
+![The VT52 reverse line feed moves up a row on xterm acting as a VT220 (test demo)](../media/42/42c6eac2b29edeecf8c44f731366a0353a3a23d71e09a3c60274c96fa6a65545.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-i-moves-cursor-up/README.md)
 
@@ -1266,7 +1266,7 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
 
-![The VT52 erase to the end of the screen on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt52/erase/esc-j-erases-to-end-of-screen--demo.png)
+![The VT52 erase to the end of the screen on xterm acting as a VT220 (test demo)](../media/1b/1b3c860dc43a17a845c2dd68093fbe5e55b937d5b2d9477e50bd2e6d7128682a.png)
 
 **Why this could not be scored**
 
@@ -1295,7 +1295,7 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
 
-![The VT52 erase to the end of the line on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt52/erase/esc-k-erases-to-end-of-line--demo.png)
+![The VT52 erase to the end of the line on xterm acting as a VT220 (test demo)](../media/81/810e99755ec90e2a9e9a9a53b5f9dc8e6edc8ea7be71bad13b4b0390ec49d845.png)
 
 **Why this could not be scored**
 
@@ -1324,7 +1324,7 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 **What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
 
-![Leaving VT52 mode on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt52/modes/esc-less-than-returns-to-ansi-mode--demo.png)
+![Leaving VT52 mode on xterm acting as a VT220 (test demo)](../media/75/757f0ea245ee2201ccce1ba38c383491d49ee137d75af0c76edca49aa491841b.png)
 
 [Compare with the original](../../library/dec-vt52/modes/esc-less-than-returns-to-ansi-mode/README.md)
 
@@ -1348,7 +1348,7 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What you should see:** The terminal was switched to VT52 commands and asked to identify itself. The line "Terminal answered:" shows ESC / Z, matching the correct compatibility-mode answer printed above it. "(no answer)" or a different code does not match the VT100's VT52-mode reply.
 
-![Identifying VT52 compatibility mode on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt52/reports/esc-z-identifies-as-vt52--demo.png)
+![Identifying VT52 compatibility mode on xterm acting as a VT220 (test demo)](../media/ea/ead9089d08e447f685db471c442711ff2f3947bc7075c4c4ff864926c769f320.png)
 
 [Compare with the original](../../library/dec-vt52/reports/esc-z-identifies-as-vt52/README.md)
 
@@ -1372,7 +1372,7 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 **What you should see:** The top row is empty except for an S written there after the scroll, and the line "was on row 1" now sits on row 2, "was on row 2" on row 3. When the command does not scroll, the title and those lines stay where they were and S overwrites the title's first letter.
 
-![The VT52 reverse line feed scrolls back at the top on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.png)
+![The VT52 reverse line feed scrolls back at the top on xterm acting as a VT220 (test demo)](../media/34/342191427ba8a5b76a116923bf19a0359227539cffd9b05c8e2e6610e51932d4.png)
 
 [Compare with the original](../../library/dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md)
 
@@ -1396,7 +1396,7 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/charset/special-graphics-draws-lines--demo.png)
+![Drawing boxes with the line-drawing characters on xterm acting as a VT220 (test demo)](../media/cb/cb5b548e95026dd227413ddc6593b9149d49ea0d5474671469357ca6b5ebcc6a.png)
 
 **Why this could not be scored**
 
@@ -1426,7 +1426,7 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.png)
+![The British character set shows a pound sign for # on xterm acting as a VT220 (test demo)](../media/44/447dc2472b9d4cc2911f1a481543efe7da00fc7ca67fa17f80c1bbf272f31f82.png)
 
 **Why this could not be scored**
 
@@ -1454,7 +1454,7 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 **What you should see:** The title stays on the top row, the letter R sits in the top-right corner, B in the bottom-left corner and C in the bottom-right corner, with the cursor on C; a legend below the title says where each letter belongs. When a jump past the edge is ignored or wraps around, its letter appears somewhere else; when the screen scrolls, the title and the legend move up or disappear.
 
-![Jumping past the edge of the screen stops at the edge on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/cup-clamps-to-screen--demo.png)
+![Jumping past the edge of the screen stops at the edge on xterm acting as a VT220 (test demo)](../media/93/9372d92ed7e6aa05a51e84174f3fc73364bb54c982c2300435ca231e8c74ffbc.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-clamps-to-screen/README.md)
 
@@ -1479,7 +1479,7 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 6, each covering the dot that marked its place, and the letter C sits at the start of row 10, covering its dot. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When 0 is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![A zero row or column in a cursor jump means 1 on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/cup-zero-parameter-means-one--demo.png)
+![A zero row or column in a cursor jump means 1 on xterm acting as a VT220 (test demo)](../media/8b/8b03ca2b5b26517d57168ea58a06aec7cbd2212ebec077c3d3c769980b12484f.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-zero-parameter-means-one/README.md)
 
@@ -1501,7 +1501,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. Inside it the letter A covers the dot on row 7, column 4 (row 3 of the region), and B covers the dot at the start of row 10, the region's last row, although B was sent to row 99. When origin mode is ignored, A appears on row 3 of the screen and B on the bottom row of the screen, and both dots stay visible.
 
-![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/cup-honours-origin-mode--demo.png)
+![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a VT220 (test demo)](../media/4e/4e89740c711729d45155af96b0e6f0de5b8c871f06e81fc2454c84059ce47fb8.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-honours-origin-mode/README.md)
 
@@ -1526,7 +1526,7 @@ When a program moves the cursor up by more rows than there are, the terminal sto
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 8, the region's first row, although it was moved up 20 rows from row 12. The letter B covers the dot at the end of the top row: it started on row 5, above the region, and stopped on row 1. When the region is ignored, A lands on row 1 and overwrites part of the title; when the cursor wraps around, a letter turns up near the bottom of the screen and its dot stays visible.
 
-![Moving the cursor up stops at the top of the scrolling region on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/cuu-stops-at-top-margin--demo.png)
+![Moving the cursor up stops at the top of the scrolling region on xterm acting as a VT220 (test demo)](../media/48/48826cc24abdbff5d7758c56b32f2433270a00550ee63b665d6bb67bf31ea631.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cuu-stops-at-top-margin/README.md)
 
@@ -1549,7 +1549,7 @@ When a program moves the cursor down by more rows than there are, the terminal s
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 14, the region's last row, although it was moved down 20 rows from row 9. The letter B covers the dot on the bottom row of the screen: it started on row 18, below the region. When the region is ignored, A lands on the bottom row next to B; when the screen scrolls, the bars and the title move up.
 
-![Moving the cursor down stops at the bottom of the scrolling region on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/cud-stops-at-bottom-margin--demo.png)
+![Moving the cursor down stops at the bottom of the scrolling region on xterm acting as a VT220 (test demo)](../media/09/094a14b9d9fe06ea9343fb96b71f7ababebc5ed61859eea9d9f18147be2cb335.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cud-stops-at-bottom-margin/README.md)
 
@@ -1572,7 +1572,7 @@ When a program moves the cursor right by more columns than are left on the line,
 
 **What you should see:** The letters A and B sit in the last column of rows 5 and 7, at the far right, each at the end of the arrow that points to its place. A was moved right 200 columns from the start of its row, B 40 columns from column 60. When the cursor wraps instead of stopping, the letters land at the start of rows 6 and 8, under the arrows.
 
-![Moving the cursor right stops at the right edge on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/cuf-stops-at-right-margin--demo.png)
+![Moving the cursor right stops at the right edge on xterm acting as a VT220 (test demo)](../media/71/71a77b9d17ab6ca972a38c63418cd2bc58432fcdbea52256cc1d1ab87841304e.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cuf-stops-at-right-margin/README.md)
 
@@ -1595,7 +1595,7 @@ When a program moves the cursor left by more columns than there are, the termina
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was moved left 99 columns from column 40, B 3 columns from column 2. When the cursor wraps back instead of stopping, a letter lands at the end of the row above and its dot stays visible.
 
-![Moving the cursor left stops at the left edge on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/cub-stops-at-left-margin--demo.png)
+![Moving the cursor left stops at the left edge on xterm acting as a VT220 (test demo)](../media/cb/cbe4e2f1f143d2881a6ca19d1794ca652feebdefb4487d545cfc131a5bedcdc7.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cub-stops-at-left-margin/README.md)
 
@@ -1618,7 +1618,7 @@ DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" mo
 
 **What you should see:** A plus sign marks the middle of a small cross on row 10. The letters U, D, R and L cover the dots directly above, below, right and left of it: each was written after moving the cursor 0 steps from the plus sign. When 0 means no movement, the letters all land on the plus sign itself (only the last, L, stays visible there) and the four dots remain.
 
-![A cursor move of zero steps moves one step on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/cursor-moves-treat-zero-as-one--demo.png)
+![A cursor move of zero steps moves one step on xterm acting as a VT220 (test demo)](../media/b3/b35f080941304f89f8872988c10e19d70ac7a8860ded2d86c0cd774c8fac0b8c.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-treat-zero-as-one/README.md)
 
@@ -1641,7 +1641,7 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 **What you should see:** The title stays on the top row and the line "bottom row: this text must stay on row 24" stays on the bottom row, with the letters T and B covering the dots that mark where the cursor ended after moving 5 rows up from the top and 5 rows down from the bottom. When cursor movement scrolls, the title or the bottom line moves off its row and a blank row appears.
 
-![Moving the cursor never scrolls the screen on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/cursor-moves-never-scroll--demo.png)
+![Moving the cursor never scrolls the screen on xterm acting as a VT220 (test demo)](../media/58/58aa224d9e092f3e071c9eb3192d38015a344bae76d74d3b45d08ce976721c1f.png)
 
 **Why this could not be scored**
 
@@ -1671,7 +1671,7 @@ Backspace moves the cursor one place to the left. In the first column there is n
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was written after five backspaces from column 3, B after three backspaces from column 1. When backspace wraps to the line above, a letter turns up at the end of the row above its dot and the dot stays visible.
 
-![Backspace in the first column stays put on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/bs-stops-at-left-margin--demo.png)
+![Backspace in the first column stays put on xterm acting as a VT220 (test demo)](../media/a7/a7a0053067bb1c0c43f97e15afa604d8cf8b65cca81314e1faed6186610d39dd.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/bs-stops-at-left-margin/README.md)
 
@@ -1694,7 +1694,7 @@ Two old printer controls, vertical tab and form feed, mean "skip to the next mar
 
 **What you should see:** The letters V and F cover the dots on rows 6 and 9, column 20: each was written after one vertical tab or form feed sent from the row above, column 20. The legend stays on screen. When form feed clears the screen, everything above F disappears; when either control jumps elsewhere, its letter lands on another row and its dot stays visible.
 
-![Vertical tab and form feed act as a line feed on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/vt-and-ff-act-as-line-feed--demo.png)
+![Vertical tab and form feed act as a line feed on xterm acting as a VT220 (test demo)](../media/fc/fc4292fbe17a08842a0ef1ad2a7a45b664a2a266c8c4a3d58bd8a0a3f659fd3e.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/vt-and-ff-act-as-line-feed/README.md)
 
@@ -1718,7 +1718,7 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 **What you should see:** The letter A covers the dot on row 8, column 30, where the cursor was saved before it moved to the bottom-right corner to write "far away". When restoring fails, A appears right after "far away" in the bottom-right corner, or at the top-left corner, and the dot stays visible.
 
-![Saving and restoring the cursor position on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/decsc-saves-cursor-position--demo.png)
+![Saving and restoring the cursor position on xterm acting as a VT220 (test demo)](../media/f3/f3e87f1114646a499b9423638ea0bcee06c31f6c623e35b0d723f67a6fc02dc9.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-cursor-position/README.md)
 
@@ -1741,7 +1741,7 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
 
-![Saving and restoring the text style on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.png)
+![Saving and restoring the text style on xterm acting as a VT220 (test demo)](../media/e3/e35457a17dcfced32b04fe47acfd5f9e0c816d20acc10b740b3d95c616a23626.png)
 
 **Why this could not be scored**
 
@@ -1771,7 +1771,7 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/decsc-saves-character-set--demo.png)
+![Saving and restoring the character set on xterm acting as a VT220 (test demo)](../media/e8/e80136313ec06910813670dfb0671928453ddf1c4e2fb6dada927ae75c98ae4a.png)
 
 **Why this could not be scored**
 
@@ -1801,7 +1801,7 @@ When origin mode is on, cursor jumps count from the top of the scrolling region.
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. The letter A covers the dot on row 10, the region's last row: it was written after restoring a cursor saved with origin mode on (origin mode was switched off in between) and jumping to row 99, which stops at the region's bottom only while origin mode is on. When origin mode is not restored, A lands on the bottom row of the screen and the dot stays visible.
 
-![Saving and restoring origin mode on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/decsc-saves-origin-mode--demo.png)
+![Saving and restoring origin mode on xterm acting as a VT220 (test demo)](../media/d0/d04c4ed3d30ffbc1293e1bf6b5f07d0591dab47eba22c6e3d434bd1c9bf7e213.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-origin-mode/README.md)
 
@@ -1825,7 +1825,7 @@ A program can erase everything after the cursor, or everything before it, to cle
 
 **What you should see:** The rows above row 8 and the start of row 8 were erased, then the letter B was written: it sits right after the arrow on row 8. Rows 9 to 15 still show their x's. Everything after row 16, column 40 was erased, then A was written: it sits right after the arrow on row 16. When an erase moves the cursor, B or A appears somewhere else, often in a corner.
 
-![Erasing part of the screen leaves the cursor where it is on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/erase/ed-leaves-cursor-in-place--demo.png)
+![Erasing part of the screen leaves the cursor where it is on xterm acting as a VT220 (test demo)](../media/14/14a917ae0c2d36d46f30ed863959843bc22ab5794d7572cb2d39d743f747cdf3.png)
 
 [Compare with the original](../../library/dec-vt100/erase/ed-leaves-cursor-in-place/README.md)
 
@@ -1848,7 +1848,7 @@ Clearing the whole screen on a DEC terminal does not send the cursor to the top-
 
 **What you should see:** The screen was full of x's and was cleared while the cursor was on row 12, column 40; then the letter A was written. A sits right after the arrow on row 12. When clearing moves the cursor home, A appears in the top-left corner (overwriting the title's first letter) and nothing follows the arrow.
 
-![Clearing the whole screen does not move the cursor on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/erase/ed-two-leaves-cursor-in-place--demo.png)
+![Clearing the whole screen does not move the cursor on xterm acting as a VT220 (test demo)](../media/e5/e504846cba3c36457cda5197155efe8d2f43be496e2123a333aecc4d0129ece4.png)
 
 [Compare with the original](../../library/dec-vt100/erase/ed-two-leaves-cursor-in-place/README.md)
 
@@ -1871,7 +1871,7 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 
 **What you should see:** Rows 6, 8 and 10 were full of x's. On row 6 everything from column 40 on was erased, on row 8 everything up to column 40, and row 10 completely, each time with the cursor on column 40; then A, B and C were written. A follows the remaining x's on row 6; B and C sit right after their arrows on rows 8 and 10. When an erase moves the cursor, the letter appears at the start or end of its row instead.
 
-![Erasing part of a line leaves the cursor where it is on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/erase/el-leaves-cursor-in-place--demo.png)
+![Erasing part of a line leaves the cursor where it is on xterm acting as a VT220 (test demo)](../media/ff/ffc6889d0466651d72aa70faf225cd828a6a8ca2aac21c2f0d9feb5e6e1aa316.png)
 
 [Compare with the original](../../library/dec-vt100/erase/el-leaves-cursor-in-place/README.md)
 
@@ -1894,7 +1894,7 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 
 **What you should see:** Row 5 shows "WIDE LETTERS" in double-width characters, ending in a Z that sits in the line's last position, at the right edge of the screen. Row 7 is an ordinary line whose Z, written in its last column, is also at the right edge. When double width is not supported, row 5 has ordinary letters and its Z sits in the middle of the screen, in column 40.
 
-![Double-width lines hold half as many characters on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/lines/decdwl-halves-line-width--demo.png)
+![Double-width lines hold half as many characters on xterm acting as a VT220 (test demo)](../media/ee/ee0e60ca572edc1283c12bce8f4d5ef47c03f2c82b5449c5a24422c85d16f3a9.png)
 
 **What went wrong**
 
@@ -1924,7 +1924,7 @@ A DEC terminal can show a heading in characters twice as tall and twice as wide,
 
 **What you should see:** Rows 5 and 6 together show "BIG" in double-height letters (the top halves on row 5, the bottom halves on row 6), each row ending in half of a big Z at the right edge of the screen. When double height is not supported, "BIG" appears twice in ordinary letters and each Z sits in column 40, the middle of the screen.
 
-![Double-height lines hold half as many characters on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/lines/decdhl-halves-line-width--demo.png)
+![Double-height lines hold half as many characters on xterm acting as a VT220 (test demo)](../media/e7/e720e84e6810e151de4e947805ff5a0ae0bf85cb3bf45a474924d98624503560.png)
 
 **What went wrong**
 
@@ -1952,7 +1952,7 @@ When the screen, or the part holding a double-width line, is erased, the line go
 
 **What you should see:** Row 5 was a double-width line before the screen was cleared. After the clear, "ordinary again" on row 5 is in normal-width letters and a Z, written after a jump to column 999 on that row, is at the far right of the screen. When the line stays double-width, the text is wide and Z sits where column 40 ends.
 
-![Clearing the screen makes wide lines normal again on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/lines/erase-restores-single-width--demo.png)
+![Clearing the screen makes wide lines normal again on xterm acting as a VT220 (test demo)](../media/d6/d61017b54ec41b1c2eb261fcb23ae1ae6e79ffc7c3ad7e5ba65d4b49a7653680.png)
 
 **Why this could not be scored**
 
@@ -1980,7 +1980,7 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 
 **What you should see:** The screen is in 132-column mode, so the characters are narrower and the ruler of digits along row 5 reaches the right edge. The letter Z sits at the far right of row 7, in column 132, where a jump to column 999 stopped. When the terminal stays at 80 columns, the ruler wraps onto row 6 and Z sits in column 80, in the middle of the line of dots.
 
-![Switching between 80 and 132 columns on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/modes/deccolm-selects-column-count--demo.png)
+![Switching between 80 and 132 columns on xterm acting as a VT220 (test demo)](../media/13/13bb24f054ed0e93f03d3557860b58278a75cabc947150feecbd0052f3877df8.png)
 
 **What went wrong**
 
@@ -2009,7 +2009,7 @@ Switching between 80 and 132 columns wipes the screen, cancels any scrolling reg
 
 **What you should see:** The screen is in 132-column mode and shows only this explanation: the rows of x's drawn before the switch are gone. The letter H is in the top-left corner (written right after the switch, so the cursor was at home), and the letter B is four places to its right on the same top row: it was written after moving up 99 rows from row 7, which shows that the scrolling region set before the switch (rows 5 to 10) is gone. When the screen is not cleared, x's remain; when the cursor stays put, H appears in the middle of the screen; when the scrolling region survives, B stops on row 5.
 
-![Switching the line width clears the screen on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/modes/deccolm-clears-screen-and-homes--demo.png)
+![Switching the line width clears the screen on xterm acting as a VT220 (test demo)](../media/52/52cfe7316cbc3b67c42771e711204411a988edbaa3a103c2af7eba9d090a2d57.png)
 
 **Why this could not be scored**
 
@@ -2037,7 +2037,7 @@ On a DEC terminal in new-line mode, a line feed also returns the cursor to the s
 
 **What you should see:** The letters V and F cover the dots at the start of rows 6 and 9: each was written after one vertical tab or form feed sent from column 30 of the row above, with new-line mode on. When new-line mode does not apply to them, the letters land in column 30 of those rows and the dots stay visible.
 
-![New-line mode also applies to vertical tab and form feed on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/modes/lnm-applies-to-vt-and-ff--demo.png)
+![New-line mode also applies to vertical tab and form feed on xterm acting as a VT220 (test demo)](../media/de/de1821fb7d56e55b01415d5eebd68603accbc01703fbb5a1eafbf1b2c42d8d76.png)
 
 [Compare with the original](../../library/dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md)
 
@@ -2060,7 +2060,7 @@ A DEC terminal can turn its whole screen to dark letters on a light background a
 
 **What you should see:** The whole screen is light with dark letters, and the text says so. When the screen stays dark with light letters, the setting was ignored.
 
-![Switching the whole screen to dark-on-light on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/modes/decscnm-is-a-mode--demo.png)
+![Switching the whole screen to dark-on-light on xterm acting as a VT220 (test demo)](../media/bb/bbecabc2bb9fc85af6b2f54a3e8343092fabc2cada89ea2f51491f926e75c691.png)
 
 [Compare with the original](../../library/dec-vt100/modes/decscnm-is-a-mode/README.md)
 
@@ -2082,7 +2082,7 @@ A VT100 can pretend to be its predecessor, the VT52, which used a different and 
 
 **What you should see:** The letter A covers the dot on row 8, column 20. It was written after the switch to VT52 commands, two VT52 "cursor up" commands from row 10, and the switch back. When the switch is ignored, the VT52 commands do nothing and A lands on row 10, under the dot; stray characters may also appear there.
 
-![Switching to the older VT52 command set on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/modes/decanm-reset-enters-vt52-mode--demo.png)
+![Switching to the older VT52 command set on xterm acting as a VT220 (test demo)](../media/e4/e418559166ff34917499fb0935401b98ad2259d0820761985562394996ee5be9.png)
 
 [Compare with the original](../../library/dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md)
 
@@ -2106,7 +2106,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.png)
+![Cursor reports inside a scrolling region (origin mode) on xterm acting as a VT220 (test demo)](../media/ac/ac56c73f619c7b203b2f94860639ceb40c0d6d0b494a6ada6f54069d1ffdefa6.png)
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
@@ -2132,7 +2132,7 @@ A VT220 answers a device-identification question with 62, followed by numbers fo
 
 **What you should see:** The terminal's answer starts with ESC \[ ? 6 2, like the correct answer above it. Numbers after 62 describe optional features and may differ.
 
-![Identifying as a VT220 on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png)
+![Identifying as a VT220 on xterm acting as a VT220 (test demo)](../media/21/21ad66866af4d7ceece7882b7e5b840772ec3344e1b65ae96f4abc8e3755d8f8.png)
 
 **What went wrong**
 
@@ -2159,7 +2159,7 @@ A program can ask a VT100 for its serial-line settings, such as parity, bits per
 
 **What you should see:** The terminal was asked for its line settings twice. Each "Terminal answered:" line shows ESC \[ followed by seven numbers separated by ; and a final x: the first answer starts with 2 and the second with 3, and both have 1 in the sixth place. "(no answer)" or a different shape means the request is not supported.
 
-![Asking the terminal for its line settings on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/reports/decreqtparm-reply-shape--demo.png)
+![Asking the terminal for its line settings on xterm acting as a VT220 (test demo)](../media/53/53c1ebeffe6f334131a9bdf27f94d1270b35f3750a6f281f5326601ba34258ca.png)
 
 **What went wrong**
 
@@ -2192,7 +2192,7 @@ The full-reset command puts the terminal back as it was at power-on: the screen 
 
 **What you should see:** The screen was reset with a scrolling region (rows 5 to 10) and origin mode on; afterwards this explanation was drawn and the letter A written after a jump to row 99. A covers the dot at the start of the bottom row. When the region or origin mode survives the reset, A lands on row 10 or is mixed into the explanation, and the dot stays visible.
 
-![A full reset removes the scrolling region on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/reset/ris-resets-margins-and-origin-mode--demo.png)
+![A full reset removes the scrolling region on xterm acting as a VT220 (test demo)](../media/d1/d1705ba7723912573ad66d2144882a0950e884f14cc45587564a0e7680f7826b.png)
 
 [Compare with the original](../../library/dec-vt100/reset/ris-resets-margins-and-origin-mode/README.md)
 
@@ -2216,7 +2216,7 @@ DEC service engineers used a test pattern that fills the whole screen with the l
 
 **What you should see:** The whole screen is filled with the letter E, except for a box in the middle holding this explanation. A star sits in the top-left corner: it was written right after the pattern was drawn, so the cursor was at home. When the pattern is not supported, the screen is empty around the box; when the cursor stays where it was, the star is elsewhere.
 
-![The screen-alignment test pattern on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/reset/decaln-fills-screen-with-e--demo.png)
+![The screen-alignment test pattern on xterm acting as a VT220 (test demo)](../media/74/74071faa46cdc1030d7e1582e1e2e76b2e60871ea626d86d8378c132c9405c3b.png)
 
 **Why this could not be scored**
 
@@ -2244,7 +2244,7 @@ Drawing the screen-alignment pattern puts the terminal back into whole-screen ad
 
 **What you should see:** The screen is full of E's except a box in the middle holding this explanation. The bottom-left corner shows the letter A instead of an E: before the pattern, rows 5 to 10 were a scrolling region with origin mode on, and A was written after a jump to row 99 once the pattern had been drawn. When the region or origin mode survives, A replaces an E at the start of row 10 instead and the bottom-left corner shows E.
 
-![The test pattern also removes the scrolling region on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/reset/decaln-resets-margins-and-origin-mode--demo.png)
+![The test pattern also removes the scrolling region on xterm acting as a VT220 (test demo)](../media/3b/3b60642c989ff174a006d5347393401e5709ae325f82c60be21018e0fc163566.png)
 
 [Compare with the original](../../library/dec-vt100/reset/decaln-resets-margins-and-origin-mode/README.md)
 
@@ -2267,7 +2267,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
-![Setting a scrolling region sends the cursor home on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor--demo.png)
+![Setting a scrolling region sends the cursor home on xterm acting as a VT220 (test demo)](../media/b9/b9b1435b00f9b497c7f5c2e63e67ec6e5f34eba4a34607ad32a8f8dec023b42a.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor/README.md)
 
@@ -2292,7 +2292,7 @@ The smallest scrolling region a DEC terminal accepts is two rows. A request for 
 
 **What you should see:** Two bars of = mark a region, rows 5 to 10. The letter A covers the dot on row 7, where the cursor was when a one-row region (row 8 only) was requested: the request did nothing. B covers the dot on row 10: it was written after moving the cursor down 20 rows from A, which stops at the old region's last row. When the bad request is obeyed, A lands in the top-left corner, and B lands below the bars.
 
-![A scrolling region must be at least two rows on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/scroll/decstbm-rejects-single-line-region--demo.png)
+![A scrolling region must be at least two rows on xterm acting as a VT220 (test demo)](../media/0f/0f724e0621fd43069feae3247d980ce5940a8a6aa8dfe31c6e577ab3a5c706d5.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-rejects-single-line-region/README.md)
 
@@ -2315,7 +2315,7 @@ When a program sets a scrolling region but leaves out its top or bottom row, the
 
 **What you should see:** The letters A and B cover the dots on the bottom row and C covers the dot on row 10. Each was written after moving the cursor down 99 rows: after a region was cleared with no limits (A), after a region with only a top row, 5 (B), and after a region with only a bottom row, 10 (C). When a missing limit is not taken as the edge of the screen, a letter stops on an earlier row and its dot stays visible.
 
-![Leaving out the region's limits means the whole screen on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/scroll/decstbm-defaults-to-full-screen--demo.png)
+![Leaving out the region's limits means the whole screen on xterm acting as a VT220 (test demo)](../media/a6/a65734c66da5a7dbec4b7ed167f84ce4e0b50c71a4024abd59cad6b26111fec9.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md)
 
@@ -2338,7 +2338,7 @@ With the terminal's new-line setting off, index moves the cursor straight down o
 
 **What you should see:** The letters A and B cover the dots on rows 6 and 10, column 20: A was written after one index from row 5, B after two from row 8. When index does not move the cursor, the letters land on rows 5 and 8; when it also returns to the first column, they land at the start of the row.
 
-![Index: moving down one row on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/scroll/ind-moves-down-one-line--demo.png)
+![Index: moving down one row on xterm acting as a VT220 (test demo)](../media/3c/3c7b7b0a488bf6b4033813a92d3f63360d19e5decbe35f0af342e689af3600e6.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-moves-down-one-line/README.md)
 
@@ -2361,7 +2361,7 @@ When the cursor is on the last row of the scrolling region and the program moves
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region, ending with 3 on row 10, the region's last row: each digit was written after an index at the bottom row, so the earlier ones moved up with the scroll. Nothing is below the lower bar. When the cursor leaves the region, the digits land below the lower bar.
 
-![Moving down at the bottom of the region keeps the cursor there on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/scroll/ind-stays-on-bottom-margin--demo.png)
+![Moving down at the bottom of the region keeps the cursor there on xterm acting as a VT220 (test demo)](../media/40/405e51399f545e7cf0ca32a6c96e6001b19469a51997f6549311698c9624f3fe.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-stays-on-bottom-margin/README.md)
 
@@ -2384,7 +2384,7 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
-![Scrolling up moves only the rows of the scrolling region on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/scroll/ind-scrolls-only-the-region--demo.png)
+![Scrolling up moves only the rows of the scrolling region on xterm acting as a VT220 (test demo)](../media/f5/f53e23334b5c13f964b3c09563a981b59b6cfc7e9b62169d3bacf3ee104758aa.png)
 
 **Why this could not be scored**
 
@@ -2418,7 +2418,7 @@ Reverse index moves the cursor up one row. When the cursor is already on the fir
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region going up to 3 on row 5, the region's first row: each was written after a reverse index on that row, so the earlier ones moved down with the scroll. Nothing is above the upper bar. When the cursor leaves the region, the digits land above the upper bar.
 
-![Moving up at the top of the region keeps the cursor there on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/scroll/ri-stays-on-top-margin--demo.png)
+![Moving up at the top of the region keeps the cursor there on xterm acting as a VT220 (test demo)](../media/e3/e34ce5545657c6d5c0525c3f99292a4bb81aa41ac0ac8d9eef19e0add9377366.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-stays-on-top-margin/README.md)
 
@@ -2441,7 +2441,7 @@ Reverse index at the top of a scrolling region pushes the region's rows down by 
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them rows 5 and 6 are empty and "region row 5" to "region row 8" now sit on rows 7 to 10, because the region scrolled down twice. When the whole screen scrolls instead, the outside lines move down too; when nothing scrolls, the region still starts with "region row 5" on row 5.
 
-![Scrolling down moves only the rows of the scrolling region on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/scroll/ri-scrolls-only-the-region--demo.png)
+![Scrolling down moves only the rows of the scrolling region on xterm acting as a VT220 (test demo)](../media/b1/b17b517cda749d15768c4cd7d239a27cf167acb23090c4d1cae8129baf7dd66d.png)
 
 **Why this could not be scored**
 
@@ -2471,7 +2471,7 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 **What you should see:** The title stays on the top row and the line "bottom row: must stay on row 24" stays on the bottom row. The letter L covers the dot at the end of the bottom row (written after a line feed there) and R covers the dot at the end of the top row (written after a reverse index there). Two bars of = mark the region, rows 5 to 10, which must be unchanged. When the screen scrolls, the title or the bottom line moves and a letter lands one row away from its dot.
 
-![Outside the scrolling region nothing scrolls on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/scroll/index-outside-region-never-scrolls--demo.png)
+![Outside the scrolling region nothing scrolls on xterm acting as a VT220 (test demo)](../media/ca/caf2f193047990d553d09cddd7acafec2520f0a2d376b403d837525d52cbcdc3.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/index-outside-region-never-scrolls/README.md)
 
@@ -2496,7 +2496,7 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
-![Text styles add up on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/sgr/sgr-attributes-combine--demo.png)
+![Text styles add up on xterm acting as a VT220 (test demo)](../media/8c/8c0eb331f72109b6bb5d30492a29448efc2ee6d85f5cab41d9feb9a21dac7bd4.png)
 
 **Why this could not be scored**
 
@@ -2526,7 +2526,7 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
-![A text style stays on when the cursor moves on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/sgr/sgr-persists-across-cursor-moves--demo.png)
+![A text style stays on when the cursor moves on xterm acting as a VT220 (test demo)](../media/bd/bd37db8d4363ed670cc398b696a053cbb9e5f7f6b9d13356928e5a2a2cd406f9.png)
 
 **Why this could not be scored**
 
@@ -2556,7 +2556,7 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/sgr/erase-leaves-cells-unattributed--demo.png)
+![Erasing leaves plain blanks, whatever the style on xterm acting as a VT220 (test demo)](../media/0f/0fbdbe5d1c791c59da19be25fc4713d6014ca325cdd9523ad09ff82c12093c87.png)
 
 **Why this could not be scored**
 
@@ -2586,7 +2586,7 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 **What you should see:** On row 6, with tab stops only at columns 20 and 40, the digits 1, 2 and 3 cover the dots at columns 20, 40 and 80 (the far right): each was written after one tab. On row 8 the digit 4 covers the dot at the far right: it was written after three tabs from column 75. Row 9 stays empty. When a tab past the last stop wraps, 3 or 4 turns up at the start of the next row.
 
-![A tab past the last tab stop stops at the right edge on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/tabs/ht-stops-at-last-column--demo.png)
+![A tab past the last tab stop stops at the right edge on xterm acting as a VT220 (test demo)](../media/bb/bbca6cbc19d17e7212866c26daf8c27b6e57db30a195de07d4eb723f9a58a9ee.png)
 
 [Compare with the original](../../library/dec-vt100/tabs/ht-stops-at-last-column/README.md)
 
@@ -2610,7 +2610,7 @@ With automatic wrapping on, a character written in the last column of a line sta
 
 **What you should see:** X sits in the last column of row 5, and Y covers the dot at the start of row 6: the wrap happened only when Y arrived. Right after X was written, the terminal was asked where the cursor is; the line "Terminal answered:" must match the line above it, "Correct answer: row 5, column 80", the column X is in. Z sits in the bottom-right corner with the cursor on it, and the title is still on the top row, because writing Z did not scroll the screen. A terminal that moves the cursor off the edge answers column 81 or row 6, column 1, even when the letters land in the right places; a terminal that wraps as soon as it writes in the last column also scrolls everything up one row when Z is written: the title disappears and Z ends up on the second-to-last row.
 
-![Writing in the last column waits before wrapping on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/wrap/decawm-pending-wrap--demo.png)
+![Writing in the last column waits before wrapping on xterm acting as a VT220 (test demo)](../media/83/83070ad80e4fe1f374b18f8cfe923a6ee1f6100b0abdd41e14395909b1e6564d.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
 
@@ -2635,7 +2635,7 @@ After a character lands in the last column, the terminal waits to wrap until the
 
 **What you should see:** Row 5 starts with Y and ends with X: X was written in the last column, the cursor went back to the start of the line, and Y was written there. Row 8 ends with "YX": after X the cursor stepped one place left and Y was written there. The dots at the start of rows 6 and 9 stay uncovered. When the wrap is not cancelled, Y appears on row 6 or row 9 instead.
 
-![Moving the cursor away cancels a waiting wrap on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion--demo.png)
+![Moving the cursor away cancels a waiting wrap on xterm acting as a VT220 (test demo)](../media/f9/f9d786cda481c69132333c146d73150e389cd446217978926c4a73099b097d7a.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md)
 
@@ -2661,7 +2661,7 @@ Changing the text style, for example switching reverse video off, does not move 
 
 **What you should see:** Row 5 ends with X in the last column and row 6 starts with Y, covering the dot there: the style was switched between X and Y. When changing the style cancels the wrap, Y replaces X at the end of row 5 and the dot on row 6 stays visible.
 
-![Changing the text style keeps a waiting wrap on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/wrap/pending-wrap-survives-sgr--demo.png)
+![Changing the text style keeps a waiting wrap on xterm acting as a VT220 (test demo)](../media/68/68de8acbff4f3359fc161d5b39f9b004259c65f8f668316d7c0b4c3b97e0ac09.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-survives-sgr/README.md)
 
@@ -2685,7 +2685,7 @@ With automatic wrapping switched off, text that runs past the right edge does no
 
 **What you should see:** Row 5 ends with the letter Z in the last column: "XYZ" was written starting in that column with wrapping off, so Y replaced X and Z replaced Y. Row 6 starts with a dot that nothing covers. When the terminal wraps anyway, Y and Z appear at the start of row 6.
 
-![With wrapping off, the last column is overwritten on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/wrap/decawm-reset-overwrites-last-column--demo.png)
+![With wrapping off, the last column is overwritten on xterm acting as a VT220 (test demo)](../media/d7/d7e6e81693ca79d206331859cf1613bc8ae95586a1d8514b687487a6bb671051.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-reset-overwrites-last-column/README.md)
 
@@ -2709,7 +2709,7 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 **What you should see:** Row 6 first held ABCD followed by a long run of x's reaching the right edge. The cursor went to the first x and the terminal was told to delete 99 characters, more than the row had left. Row 6 now reads only ABCD, every x is gone, and row 7 underneath is unchanged. A terminal that ignores an oversized count leaves the x's in place; one that carries the deletion onto the next row eats the start of row 7.
 
-![Deleting more characters than the line has left on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt102/edit/dch-clamps-at-line-end--demo.png)
+![Deleting more characters than the line has left on xterm acting as a VT220 (test demo)](../media/0c/0cc3b970712d84719b26f27b57b4ecf06aeb5606505aecf6f7d1eb7a2fdb83ab.png)
 
 **Why this could not be scored**
 
@@ -2739,7 +2739,7 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 
 **What you should see:** Row 8 first read "Hello, XXXXworld". The cursor went to the first X, the terminal deleted four characters, and a capital W was then written wherever the cursor had stopped. Row 8 now reads "Hello, World", and the line "Terminal answered:" matches "Correct answer: row 8, column 8" above it. A terminal that moves the cursor while deleting puts the W somewhere else on the row and answers a different position.
 
-![Deleting characters leaves the cursor where it was on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt102/edit/dch-leaves-cursor-in-place--demo.png)
+![Deleting characters leaves the cursor where it was on xterm acting as a VT220 (test demo)](../media/e4/e44db7516b1f68ef2274d212e38814f0e4263269d326adb0db1aa72ad2590cc0.png)
 
 [Compare with the original](../../library/dec-vt102/edit/dch-leaves-cursor-in-place/README.md)
 
@@ -2762,7 +2762,7 @@ Commands that delete characters, insert lines or delete lines take a count. DEC 
 
 **What you should see:** Each edit below was sent with a count of 0. On row 5 the X has been deleted, so the digits read 1234 without a gap. Under "Insert one blank line above B" a blank row now separates A from B, and C follows B. Under "Delete the X line" the X line is gone, so E sits directly under D. A terminal that treats 0 as "nothing" still shows 12X34, no blank row between A and B, and the X line between D and E.
 
-![A count of zero deletes or inserts one on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt102/edit/dch-il-dl-zero-means-one--demo.png)
+![A count of zero deletes or inserts one on xterm acting as a VT220 (test demo)](../media/a0/a0d6e3411f4d4586e9ef3e98c600c56c27de62f52a42d3cd06e7a5e38252168e.png)
 
 **Why this could not be scored**
 
@@ -2794,7 +2794,7 @@ When a program inserts a blank line or deletes a line at the cursor, the cursor 
 
 **What you should see:** The cursor was placed in column 40 of row 18 and a blank line was inserted there; the letter I and its label were then written wherever the cursor stood, so they start in column 1 of row 18. Then a line was deleted from column 40 of row 21, and the letter D with its label starts in column 1 of row 21. Both "Terminal answered:" lines match the "Correct answer:" lines above them. A terminal that leaves the cursor in column 40 answers column 40 and writes the I and D lines halfway across the screen.
 
-![Inserting or deleting a line sends the cursor to the start of the line on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt102/edit/il-dl-move-cursor-to-column-one--demo.png)
+![Inserting or deleting a line sends the cursor to the start of the line on xterm acting as a VT220 (test demo)](../media/80/80ee0a9534038304b67057550de91c6fafb24da61979ce413be20dc63eb8d86b.png)
 
 [Compare with the original](../../library/dec-vt102/edit/il-dl-move-cursor-to-column-one/README.md)
 
@@ -2817,7 +2817,7 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
 
-![Inserting lines inside a scrolling region on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt102/edit/il-stays-inside-scrolling-region--demo.png)
+![Inserting lines inside a scrolling region on xterm acting as a VT220 (test demo)](../media/05/052b9754ae98d2837a2bb880d79272d0167a8c87d7e8e9f7d471434073a19e23.png)
 
 **Why this could not be scored**
 
@@ -2847,7 +2847,7 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
 
-![Deleting lines inside a scrolling region on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt102/edit/dl-stays-inside-scrolling-region--demo.png)
+![Deleting lines inside a scrolling region on xterm acting as a VT220 (test demo)](../media/68/68b1944467b627796a423fb13f8801822d09fc0d82c3d90d9c076619d4671466.png)
 
 **Why this could not be scored**
 
@@ -2877,7 +2877,7 @@ When a program has fenced off a band of rows as its scrolling region, the rows o
 
 **What you should see:** Rows 6 to 9 formed a scrolling region and the cursor was on row 12, below it, in column 30. The terminal was told to insert one line and then to delete two. Rows 12, 13 and 14 still say they are on rows 12, 13 and 14, and the line "Terminal answered:" matches "Correct answer: row 12, column 30". A terminal that carries out the commands anyway moves or removes those lines and usually answers column 1.
 
-![Inserting or deleting lines outside the scrolling region does nothing on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt102/edit/il-dl-ignored-outside-scrolling-region--demo.png)
+![Inserting or deleting lines outside the scrolling region does nothing on xterm acting as a VT220 (test demo)](../media/7b/7b57652f665c3053d30ccb283b7d206f98e469fe75a634f8f214006c0964c645.png)
 
 [Compare with the original](../../library/dec-vt102/edit/il-dl-ignored-outside-scrolling-region/README.md)
 
@@ -2904,7 +2904,7 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 **What you should see:** Row 7 ended in ABCDEFGH at the right edge of the screen. In insert mode, 1234 was written just before the A: the letters slid right, so row 7 now ends in 1234ABCD at the right edge, and EFGH were dropped. Row 8 is unchanged. A terminal without insert mode writes over the letters and shows 1234EFGH; one that wraps the pushed letters shows EFGH at the start of row 8.
 
-![Insert mode drops what is pushed off the right edge on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt102/edit/irm-drops-characters-past-right-edge--demo.png)
+![Insert mode drops what is pushed off the right edge on xterm acting as a VT220 (test demo)](../media/3a/3aaa46ada82b11749368d85d8c2312e86f886f428139f416c23e4c78965f3ed8.png)
 
 **Why this could not be scored**
 
@@ -2934,7 +2934,7 @@ In insert mode the terminal makes room for each new character, but the cursor st
 
 **What you should see:** Row 8 read "In insert mode: \[\] &lt;- ..." and the cursor went to the \] before the word "inserted" was written in insert mode. The word now sits between the brackets, the \] and the rest of the sentence moved right, and the line "Terminal answered:" matches "Correct answer: row 8, column 26", the column of the \]. A terminal that does not move the cursor while inserting answers column 18; one without insert mode writes over the \] and the text after it.
 
-![Insert mode moves the cursor along as it writes on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt102/edit/irm-cursor-advances-as-in-replace--demo.png)
+![Insert mode moves the cursor along as it writes on xterm acting as a VT220 (test demo)](../media/67/6757cfee85406acde2f581f0473b16407efb8cd350c8f1bbc85a65ea3943a520.png)
 
 [Compare with the original](../../library/dec-vt102/edit/irm-cursor-advances-as-in-replace/README.md)
 
@@ -2958,7 +2958,7 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 **What you should see:** Insert mode was switched on, the terminal was fully reset (which also clears the screen), and then this explanation was drawn. Row 8 first read "XXXXX &lt;- HELLO must replace these five X's"; then HELLO was written at the start of row 8. Row 8 now reads "HELLO &lt;- HELLO must replace these five X's" with no X left. If insert mode survived the reset, the X's are pushed right and row 8 reads "HELLOXXXXX &lt;- ...".
 
-![A full reset turns insert mode off on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt102/reset/ris-resets-insert-mode--demo.png)
+![A full reset turns insert mode off on xterm acting as a VT220 (test demo)](../media/be/beb1300837b0fe7ff359bcd5aabf2619d10e514fb95fd3a0763eea71e06ed3c2.png)
 
 **Why this could not be scored**
 
@@ -2986,7 +2986,7 @@ A program can open a gap of blank spaces at the cursor, pushing the rest of the 
 
 **What you should see:** Row 6 held 0123456789. With the cursor on the 3, a gap of three blanks was opened and then abc was typed. Row 6 must read 012abc3456789: the letters fill the gap exactly. After typing, the terminal was asked where the cursor is; the line "Terminal answered:" must match "Correct answer: row 6, column 7", just after the c. A terminal that sends the cursor to the start of the line shows abc at the beginning of row 6, followed by the gap and 3456789, and answers column 4.
 
-![Making room for characters leaves the cursor where it is on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/edit/ich-leaves-cursor-in-place--demo.png)
+![Making room for characters leaves the cursor where it is on xterm acting as a VT220 (test demo)](../media/03/035db31e09a52d12902233e959ad26034cb61c561b2358a2e73f0ef8431ae6e3.png)
 
 [Compare with the original](../../library/dec-vt220/edit/ich-leaves-cursor-in-place/README.md)
 
@@ -3008,7 +3008,7 @@ When a program asks the terminal to open a gap of zero characters, DEC terminals
 
 **What you should see:** Row 6 held 0123456789. With the cursor on the 4, a gap of "0" characters was opened. Row 6 must read 0123 456789: one blank before the 4, and the line one character longer. A terminal that takes zero literally leaves 0123456789 unchanged.
 
-![Making room for "zero" characters makes room for one on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/edit/ich-zero-parameter-inserts-one--demo.png)
+![Making room for "zero" characters makes room for one on xterm acting as a VT220 (test demo)](../media/95/95cec8625e89f58cf275d81ab5e14a985e44279a925ba8599ed87322f635fac7.png)
 
 **Why this could not be scored**
 
@@ -3037,7 +3037,7 @@ A program can mark text as protected as it writes it, for example the labels of 
 
 **What you should see:** The title, the explanation and the form labels "Name:" and "City:" were written as protected text; the answers after them were written unprotected. Then the whole screen was selectively erased. Everything protected is still there and the answers are gone, so the two labels stand alone with nothing after the colons. If the answers "Ada Lovelace" and "London" are still visible, the terminal ignored the selective erase; if the screen is blank, it erased the protected text too.
 
-![Selective erase of the screen spares protected text on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/erase/decsed-skips-protected-cells--demo.png)
+![Selective erase of the screen spares protected text on xterm acting as a VT220 (test demo)](../media/e9/e94ef81715e3e227bdfbfae01f0cb1c147f40cfc54f6682c88a46133265bbe76.png)
 
 **Why this could not be scored**
 
@@ -3072,7 +3072,7 @@ Like selective erase of the screen, but limited to the line the cursor is on: un
 
 **What you should see:** Rows 6 and 7 each hold a protected label and an unprotected answer. Only row 6 was selectively erased. Row 6 must show just "Name:" and the protected "(required)" after the gap where the answer was; row 7 must still read "City: London", because erasing a line must not touch other lines. If "Ada Lovelace" is still on row 6, the erase did nothing; if "Name:" or "(required)" is gone, it erased protected text; if "London" is gone, it erased more than one line.
 
-![Selective erase of a line spares protected text on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/erase/decsel-skips-protected-cells--demo.png)
+![Selective erase of a line spares protected text on xterm acting as a VT220 (test demo)](../media/c7/c7c5b8287189dc7b8b4f33b0830b702d011aa450329f8d0704716023f191567f.png)
 
 **Why this could not be scored**
 
@@ -3107,7 +3107,7 @@ Protecting text only shields it from the special "selective" erase. The ordinary
 
 **What you should see:** Rows 6 and 8 held protected text. Row 6 was erased with an ordinary erase-line and everything from row 8 down with an ordinary erase-screen; both must be empty now, and only the title and the explanation remain. If you can read "PROTECTED TEXT" on row 6 or row 8, the terminal let the protection block an ordinary erase.
 
-![Ordinary erasing removes protected text too on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/erase/ed-and-el-ignore-protection--demo.png)
+![Ordinary erasing removes protected text too on xterm acting as a VT220 (test demo)](../media/92/925780ea44bdc78224eccfdf92fe5920af67c6f2ca92dd493192a133b68e0848.png)
 
 **Why this could not be scored**
 
@@ -3140,7 +3140,7 @@ When a program saves the cursor, the terminal also remembers whether text writte
 
 **What you should see:** Two words were written after restoring a saved cursor: KEPT on row 6, where protection was on when the cursor was saved, and "gone" on row 8, where it was off. After a selective erase of both rows, row 6 must still read KEPT and row 8 must be empty. If KEPT vanished, restoring the cursor did not bring protection back; if "gone" is still there, restoring the cursor left protection switched on.
 
-![Saving the cursor also saves whether new text is protected on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/erase/decsc-saves-protection-state--demo.png)
+![Saving the cursor also saves whether new text is protected on xterm acting as a VT220 (test demo)](../media/ea/eab74032784918b51293d7f3ff332ea0dc86c2b91bff5af52169bf1a27dd1aa1.png)
 
 **Why this could not be scored**
 
@@ -3169,7 +3169,7 @@ Erasing parts of the screen must not move the cursor: a program that clears the 
 
 **What you should see:** The cursor was put on the dot after "cursor here -&gt;" in row 6, and the rest of the line and then the rest of the screen were selectively erased. A \* was written afterwards and should cover the dot. The line "Terminal answered:" must match the line above it, "Correct answer: row 6, column 40". A terminal whose erase moved the cursor puts the \* somewhere else and answers a different position.
 
-![Selective erasing leaves the cursor where it is on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/erase/selective-erase-leaves-cursor-in-place--demo.png)
+![Selective erasing leaves the cursor where it is on xterm acting as a VT220 (test demo)](../media/e4/e464d668c3997bf1d0d5bb03ee0c6cf608e6e549ef67b3c9d247c74028fb1309.png)
 
 [Compare with the original](../../library/dec-vt220/erase/selective-erase-leaves-cursor-in-place/README.md)
 
@@ -3191,7 +3191,7 @@ A program can blank out a few characters starting at the cursor, for example to 
 
 **What you should see:** Row 6 held 0123456789ABCDEF. The cursor was put on the 4, four characters were erased, and then a \* was written. Row 6 must read 0123\*   89ABCDEF: the \* sits where the 4 was, followed by three blanks. After the \* was written the terminal was asked where the cursor is; the line "Terminal answered:" must match "Correct answer: row 6, column 6", just after the \*. A terminal that moved the cursor past the erased characters shows 0123    \*9ABCDEF and answers column 10.
 
-![Erasing a few characters leaves the cursor where it is on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/erase/ech-leaves-cursor-in-place--demo.png)
+![Erasing a few characters leaves the cursor where it is on xterm acting as a VT220 (test demo)](../media/21/21cbca83fc3c172c48aa7f7ba7d6d82a8db5117da2b480aceb21d27040907565.png)
 
 [Compare with the original](../../library/dec-vt220/erase/ech-leaves-cursor-in-place/README.md)
 
@@ -3214,7 +3214,7 @@ When a program asks to erase zero characters, DEC terminals treat the zero as on
 
 **What you should see:** Row 6 held 0123456789. The cursor was put on the 4 and an erase of "0" characters was sent. Row 6 must read 0123 56789: exactly one blank where the 4 was. A terminal that takes zero literally leaves 0123456789 unchanged; one that misreads it may erase more.
 
-![Erasing "zero" characters erases one on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/erase/ech-zero-parameter-erases-one--demo.png)
+![Erasing "zero" characters erases one on xterm acting as a VT220 (test demo)](../media/d7/d7628358e5df73ac6907d8eaec4c0485cf5cb63a71b0514c50d3cc273bd2a900.png)
 
 **Why this could not be scored**
 
@@ -3243,7 +3243,7 @@ A DEC terminal can be told to behave like an older model, or like its full self,
 
 **What you should see:** Rows 5 to 10 were made a scrolling region with positions counted from its top, then the terminal was told to switch to its own compatibility level. The A covers the dot at the start of row 12 and the B the dot at the start of row 11, because the level switch undid the scrolling region and the relative counting. If the A sits on row 10 instead, or the sentence on row 6 moved up to row 5, the level switch did not reset the terminal.
 
-![Choosing a compatibility level also tidies up the terminal on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/level/decscl-performs-soft-reset--demo.png)
+![Choosing a compatibility level also tidies up the terminal on xterm acting as a VT220 (test demo)](../media/10/1018827c3e5823681195c6b9735bee03db3ad64cc1487eb134a15045732bbc83.png)
 
 [Compare with the original](../../library/dec-vt220/level/decscl-performs-soft-reset/README.md)
 
@@ -3268,7 +3268,7 @@ If a program asks a terminal for a compatibility level it does not have, the req
 
 **What you should see:** Rows 5 to 10 were made a scrolling region with positions counted from its top, and the terminal was then asked for compatibility level 69, which no terminal has. Nothing should change: the cursor was then sent to "row 24", which inside the region means its last row, row 10, so the A covers the dot on row 10. The line "Terminal answered:" must match "Correct answer: row 6, column 2", the position after A counted from the top of the region. A terminal that reset itself puts the A on row 24 instead and answers row 24.
 
-![Asking for a compatibility level that does not exist changes nothing on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/level/decscl-ignores-unsupported-level--demo.png)
+![Asking for a compatibility level that does not exist changes nothing on xterm acting as a VT220 (test demo)](../media/0f/0f616349ab081f75ba87deafb61e8b25667d68c7cd998556a6469cc1388e2b55.png)
 
 [Compare with the original](../../library/dec-vt220/level/decscl-ignores-unsupported-level/README.md)
 
@@ -3292,7 +3292,7 @@ When a VT220 is told to behave like a VT100, it must also ignore the VT220's own
 
 **What you should see:** The terminal was switched to VT100 mode, rows 5 to 10 were made a scrolling region with positions counted from its top, and then a soft reset was sent, which a VT100 does not know. The cursor was then sent to "row 24", which inside the region means row 10, so the A covers the dot on row 10. The line "Terminal answered:" must match "Correct answer: row 6, column 2". A terminal that obeyed the soft reset puts the A on row 24 and answers row 24.
 
-![In VT100 mode the soft reset is ignored on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/level/decstr-ignored-at-level-one--demo.png)
+![In VT100 mode the soft reset is ignored on xterm acting as a VT220 (test demo)](../media/d8/d8028e0da230a3e510ee597c8186ecbbbc31e04b87f8517de6ad702af0724274.png)
 
 **What went wrong**
 
@@ -3321,7 +3321,7 @@ Most terminal commands start with the two characters ESC and \[. VT220-class ter
 
 **What you should see:** The cursor was moved with the one-byte form of the command prefix to row 6, column 40, and a \* was written there, so it covers the dot after "one-byte jump here -&gt;". The line "Terminal answered:" must match "Correct answer: row 6, column 41", the place after the \*. A terminal that does not accept the one-byte form prints the rest of the command as text, "6;40H", near the top-left, and the \* lands next to it.
 
-![The one-byte form of the command prefix works on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/level/c1-csi-byte-starts-control-sequence--demo.png)
+![The one-byte form of the command prefix works on xterm acting as a VT220 (test demo)](../media/d8/d8128139b43a2e59c69f61792a26dab888e45f00cf23dcd12ba52c20f03612cf.png)
 
 **What went wrong**
 
@@ -3349,7 +3349,7 @@ Programs that draw animations, progress bars or full-screen pictures often hide 
 
 **What you should see:** There should be no cursor block at the end of the arrow on row 6. On a terminal that can report the switch, "Terminal answered:" must say ?25 is reset, matching "Correct answer". A real VT220 cannot send that report, so an unavailable report does not mean hiding failed. The picture shows whether the cursor is hidden; the scored check only reads the switch.
 
-![Hiding and showing the cursor on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/modes/dectcem-is-a-mode--demo.png)
+![Hiding and showing the cursor on xterm acting as a VT220 (test demo)](../media/db/db0191308db6c6af3e4e2db6fa1f5b45a67f8a52ad1823011bfc5d3bee7d133b.png)
 
 [Compare with the original](../../library/dec-vt220/modes/dectcem-is-a-mode/README.md)
 
@@ -3371,7 +3371,7 @@ VT220s can work with one of several national 7-bit alphabets, in which a few sym
 
 **What you should see:** The terminal was asked to switch to national alphabets. On a terminal that can report this switch, "Terminal answered:" should say ?42 is set, matching "Correct answer". A real VT220 cannot send this report. No alphabet sample is drawn here, so this picture does not demonstrate that any letters changed.
 
-![Switching between national and international alphabets on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/modes/decnrcm-is-a-mode--demo.png)
+![Switching between national and international alphabets on xterm acting as a VT220 (test demo)](../media/32/32c996b085d1868544c2f39ee21513595bdee2e4e5c968f7fe17f6b2d984cf1e.png)
 
 [Compare with the original](../../library/dec-vt220/modes/decnrcm-is-a-mode/README.md)
 
@@ -3393,7 +3393,7 @@ Besides asking what kind of device the terminal is, a program can ask a second q
 
 **What you should see:** The terminal was asked for its model number and version. The line "Terminal answered:" shows its reply character by character: ESC \[ &gt;, at least two numbers separated by ; and a final c, like the example on the line "Correct answer:" (a VT220 sends 1 as its first number and three numbers in all; the version and options vary). "(no answer)", a reply without the &gt;, or one with fewer than two numbers, is a failure.
 
-![Asking the terminal for its model number and version on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reports/da2-reply-shape--demo.png)
+![Asking the terminal for its model number and version on xterm acting as a VT220 (test demo)](../media/c0/c09f7087477d885dc13b4f8b97ead362a1bf3b0f95ec2c517476f52af208e3a9.png)
 
 [Compare with the original](../../library/dec-vt220/reports/da2-reply-shape/README.md)
 
@@ -3415,7 +3415,7 @@ A VT220 has a socket for a local printer, and a program can ask the terminal whe
 
 **What you should see:** The terminal was asked about its printer. The line "Terminal answered:" must show one of the answers listed under it: ESC \[ ? 1 0 n (ready), ESC \[ ? 1 1 n (not ready) or ESC \[ ? 1 3 n (no printer), or the two-session answers ESC \[ ? 1 8 n and ESC \[ ? 1 9 n; a terminal with no printer port at all would normally say ESC \[ ? 1 3 n. "(no answer)" or anything else is a failure.
 
-![Asking whether a printer is attached on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reports/dsr-printer-status-answered--demo.png)
+![Asking whether a printer is attached on xterm acting as a VT220 (test demo)](../media/3e/3efa3f44ea7b16f43ad2544bf927f4970afc9c7340683cf0956b2847b02e8681.png)
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-printer-status-answered/README.md)
 
@@ -3437,7 +3437,7 @@ On a VT220 a program can load its own text into the function keys, unless the us
 
 **What you should see:** The terminal was asked whether its programmable keys are locked. The line "Terminal answered:" must show ESC \[ ? 2 0 n (unlocked) or ESC \[ ? 2 1 n (locked), as listed under it. "(no answer)" or anything else is a failure.
 
-![Asking whether the programmable keys are locked on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reports/dsr-udk-status-answered--demo.png)
+![Asking whether the programmable keys are locked on xterm acting as a VT220 (test demo)](../media/dd/dde6c29fda600dedc22371e9ad6596a279414245147065c6fbf4e19893f31ce3.png)
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-udk-status-answered/README.md)
 
@@ -3459,7 +3459,7 @@ DEC keyboards came in many national layouts, and a program can ask the terminal 
 
 **What you should see:** The terminal was asked for its keyboard language. The line "Terminal answered:" must start with ESC \[ ? 2 7 ; followed by a language number and end in n, like the example under it (1 is North American); later terminals add more numbers before the n. "(no answer)" or a reply that does not start ESC \[ ? 2 7 is a failure.
 
-![Asking which keyboard language is set on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reports/dsr-keyboard-language-answered--demo.png)
+![Asking which keyboard language is set on xterm acting as a VT220 (test demo)](../media/5d/5d73b772d875a22ed0f32c7584d83a564b2fb310c4a589c151587a38c007c8e0.png)
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-keyboard-language-answered/README.md)
 
@@ -3481,7 +3481,7 @@ A program can ask the terminal for a "soft reset", which puts its settings back 
 
 **What you should see:** The cursor was put on the dot after "Soft reset here -&gt;" in row 8, and then the terminal got a soft reset. A \* was written straight after the reset, so it should cover that dot. The line "Terminal answered:" must match the line above it, "Correct answer: row 8, column 41", the place just after the \*. A terminal that sends the cursor home on a soft reset puts the \* in the top-left corner over the first letter of the title, and answers row 1, column 2.
 
-![A soft reset does not move the cursor on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reset/decstr-keeps-cursor-position--demo.png)
+![A soft reset does not move the cursor on xterm acting as a VT220 (test demo)](../media/cf/cf5d0514441ee93c0e43ac6f8e8296cb016574085718fad61b2ad7595f4886fa.png)
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-keeps-cursor-position/README.md)
 
@@ -3504,7 +3504,7 @@ Programs can fence off a band of rows as a scrolling region and tell the termina
 
 **What you should see:** Rows 5 to 10 were made a scrolling region with positions counted from its top, then the terminal got a soft reset. The A covers the dot at the start of row 12 (counted from the top of the screen), and the B covers the dot at the start of row 11, because a line feed from row 10 simply moved down. The sentence on row 6 has not moved. If origin mode survived, the A lands on row 10 instead; if the scrolling region survived, the line feed scrolls rows 5 to 10 up, the sentence moves to row 5 and the B ends up on row 10.
 
-![A soft reset undoes a scrolling region and relative addressing on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reset/decstr-resets-origin-mode-and-margins--demo.png)
+![A soft reset undoes a scrolling region and relative addressing on xterm acting as a VT220 (test demo)](../media/e4/e4154ded0ca6887c2872af330c5f382fac5b0c3c2c43ee8cff4b2521dc8dcfa4.png)
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-origin-mode-and-margins/README.md)
 
@@ -3527,7 +3527,7 @@ With automatic wrapping off, text that reaches the right edge of the screen does
 
 **What you should see:** After the soft reset, the letters ABCDE were written starting in column 77 of row 5. With wrapping off, the row ends in ABCE: D and then E both land in the last column, E on top of D, and the dot at the start of row 6 stays visible. A terminal that leaves wrapping on shows ABCD at the end of row 5 and puts the E over the dot on row 6.
 
-![A soft reset turns automatic wrapping off on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reset/decstr-turns-autowrap-off--demo.png)
+![A soft reset turns automatic wrapping off on xterm acting as a VT220 (test demo)](../media/fb/fbb059c77961d2d46248e6cab64463579b0663732523074c2c3a2f6153a848c4.png)
 
 **What went wrong**
 
@@ -3554,7 +3554,7 @@ In insert mode, each new character pushes the rest of the line to the right; in 
 
 **What you should see:** Row 7 first held 0123456789. Insert mode was turned on, the terminal got a soft reset, and ABC was written at the start of row 7. Row 7 must read ABC3456789: the letters replaced 0, 1 and 2. If insert mode survived the reset, the row reads ABC0123456789 instead.
 
-![A soft reset switches typing over back on on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reset/decstr-resets-insert-mode--demo.png)
+![A soft reset switches typing over back on on xterm acting as a VT220 (test demo)](../media/3e/3e85b7f70e2597a37bb506f2ed37de723cc1b8009faecfe68f5fccbd8e6a29a8.png)
 
 **Why this could not be scored**
 
@@ -3583,7 +3583,7 @@ Text styles such as reverse video, and the "protected" mark that keeps text safe
 
 **What you should see:** The word BLINKING on row 14 was written before the soft reset and flashes on and off. Row 6, written after the reset, reads "This line must be plain, not in reverse video." in ordinary, steady characters. Row 8 has been selectively erased and is empty. The reset must clear styles for new text, not change the blinking text already drawn.
 
-![A soft reset makes new text plain and erasable again on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reset/decstr-resets-character-attributes--demo.png)
+![A soft reset makes new text plain and erasable again on xterm acting as a VT220 (test demo)](../media/95/95e6c46aad34f22b1433d18be8809f27a8e3f888aa842a6f20dfc535ec21cb44.png)
 
 **Why this could not be scored**
 
@@ -3612,7 +3612,7 @@ A program can save the cursor position and later jump back to it. A soft reset m
 
 **What you should see:** The cursor position was saved on the dot after "saved here -&gt;" in row 5, the terminal got a soft reset, and then the cursor was told to go back to the saved position. It should go to the top-left corner. The line "Terminal answered:" must match the line above it, "Correct answer: row 1, column 1". A terminal that kept the saved position answers row 5, column 30.
 
-![A soft reset forgets a saved cursor position on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reset/decstr-resets-saved-cursor--demo.png)
+![A soft reset forgets a saved cursor position on xterm acting as a VT220 (test demo)](../media/25/250710e058e3126a017fd1f03078dd99b7f684453a7e156a02646137db57ffc3.png)
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-saved-cursor/README.md)
 
@@ -3634,7 +3634,7 @@ Terminals can switch to a line-drawing alphabet, in which letters such as q and 
 
 **What you should see:** Row 2 contains a small box top: the letters lqqk as they look while the line-drawing alphabet is on, before any reset. Rows 4 and 5 must both show the plain letters lqqk. Row 4 was typed after a soft reset that followed redefining the normal alphabet; row 5 after another soft reset that followed switching to a second alphabet. A terminal that keeps the line-drawing alphabet draws box pieces on row 4 or row 5 instead.
 
-![A soft reset brings back ordinary letters on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reset/decstr-resets-character-sets--demo.png)
+![A soft reset brings back ordinary letters on xterm acting as a VT220 (test demo)](../media/23/234be4777eeb4a37ce6877fcd02586b5d057f30002e158ea08b357b0bd188faf.png)
 
 **Why this could not be scored**
 
@@ -3659,7 +3659,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 ## ❔ dec-vt100/sgr/sgr-zero-clears-all-attributes
 
-![dec-vt100/sgr/sgr-zero-clears-all-attributes on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/sgr/sgr-zero-clears-all-attributes--demo.png)
+![dec-vt100/sgr/sgr-zero-clears-all-attributes on xterm acting as a VT220 (test demo)](../media/bd/bd8dc08880a639cd19c9b24b5a914e114a35aa5e18b6c37bf431132ba762c503.png)
 
 **Why this could not be scored**
 
@@ -3683,7 +3683,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 ## ✅ ecma-48/reset/ris-moves-cursor-home
 
-![ecma-48/reset/ris-moves-cursor-home on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/reset/ris-moves-cursor-home--demo.png)
+![ecma-48/reset/ris-moves-cursor-home on xterm acting as a VT220 (test demo)](../media/19/1961375cd6c6ac95928874748b0a0d80a15936b22774593621bfbb9e0705acee.png)
 
 <sub>`ecma-48/reset/ris-moves-cursor-home` · status unknown · tests `ecma-48/reset/ris-moves-cursor-home#homes` ✅, `ecma-48/reset/ris-moves-cursor-home#demo` ✅</sub>
 
@@ -3699,7 +3699,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 ## ❔ ecma-48/reset/ris-erases-screen
 
-![ecma-48/reset/ris-erases-screen on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/reset/ris-erases-screen--demo.png)
+![ecma-48/reset/ris-erases-screen on xterm acting as a VT220 (test demo)](../media/37/3788936628ba362ecd107fb2fa0cbf7921e37aba520d817e9702a407d5847325.png)
 
 **Why this could not be scored**
 
@@ -3721,7 +3721,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 ## ✅ ecma-48/reset/ris-cancels-graphic-rendition
 
-![ecma-48/reset/ris-cancels-graphic-rendition on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/reset/ris-cancels-graphic-rendition--demo.png)
+![ecma-48/reset/ris-cancels-graphic-rendition on xterm acting as a VT220 (test demo)](../media/24/24cbe7ac819b39472bcfc61a2a4bab729ddc1656c7a50a5b7d05abb18a3f17f8.png)
 
 <sub>`ecma-48/reset/ris-cancels-graphic-rendition` · status unknown · tests `ecma-48/reset/ris-cancels-graphic-rendition#plain-after-reset` ✅, `ecma-48/reset/ris-cancels-graphic-rendition#demo` ✅</sub>
 

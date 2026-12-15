@@ -33,21 +33,21 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test scored)](pairs/2026-12-01T023110Z-44ac/run.lisp.evidence/2026-12-01T023110Z-44ac/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test scored)](../media/ff/ffa9b375aa0003067ba9b67f1d0dce6c418db7be11083949102e3b3d8533a750.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test scored)](pairs/2026-12-01T023110Z-44ac/run.lisp.evidence/2026-12-01T023110Z-44ac/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test scored)](../media/ad/ad639a45531a492e080c403274f50e4a3c70e0458daef27623b2d409165fbbd2.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test scored)](pairs/2026-12-01T023110Z-44ac/run.lisp.evidence/2026-12-01T023110Z-44ac/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test scored)](../media/ae/aebbd64a243663d642dd3006947b17e8f66c58b5ac106f0bb9667ac6a6f468e8.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test scored)](pairs/2026-12-01T023110Z-44ac/run.lisp.evidence/2026-12-01T023110Z-44ac/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test scored)](../media/ff/ffa9b375aa0003067ba9b67f1d0dce6c418db7be11083949102e3b3d8533a750.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test demo)](pairs/2026-12-01T023110Z-44ac/run.lisp.evidence/2026-12-01T023110Z-44ac/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test demo)](../media/ff/ffa9b375aa0003067ba9b67f1d0dce6c418db7be11083949102e3b3d8533a750.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test demo)](pairs/2026-12-01T023110Z-44ac/run.lisp.evidence/2026-12-01T023110Z-44ac/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test demo)](../media/7a/7aacbca7dd6db7e09b560926efe7ddbc1ddf347f19e1fcdca1a654d2cb304155.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test demo)](pairs/2026-12-01T023110Z-44ac/run.lisp.evidence/2026-12-01T023110Z-44ac/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test demo)](../media/68/681f7967a37d3ff590cc882a185c8c3d3cc9316908aff8a26f044facca7cc788.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test demo)](pairs/2026-12-01T023110Z-44ac/run.lisp.evidence/2026-12-01T023110Z-44ac/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on xterm acting as a VT220 (test demo)](../media/ff/ffa9b375aa0003067ba9b67f1d0dce6c418db7be11083949102e3b3d8533a750.png)
 
 **What went wrong**
 
@@ -82,7 +82,7 @@ A program can send one red dot as a trial picture. The terminal should report th
 
 **What you should see:** The picture trial is invisible. Expected reply and Observed reply should both identify the trial image and end in OK. The terminal is also asked to identify itself after the trial so a missing graphics reply cannot leave the program waiting indefinitely.
 
-![Trying a tiny picture without keeping it on xterm acting as a VT220 (test demo)](pairs/2026-11-18T103633Z-d8a2/run.lisp.evidence/2026-11-18T103633Z-d8a2/1/1/captures/kitty-graphics-protocol-graphics-query-rgb-replies--demo.png)
+![Trying a tiny picture without keeping it on xterm acting as a VT220 (test demo)](../media/7b/7b32203de976b4e47a155f736e34822d4281a4ab4978703c3c8da1115d97eca2.png)
 
 **What went wrong**
 
@@ -112,7 +112,7 @@ A picture request cannot name both an exact image and an image number. This tria
 
 **What you should see:** No picture should be drawn. Expected reply names EINVAL, and Observed reply should begin with the same identifier fields and EINVAL error name. Any explanation after the error name can differ or be absent.
 
-![Rejecting two conflicting picture identifiers on xterm acting as a VT220 (test demo)](pairs/2026-11-18T103725Z-2188/run.lisp.evidence/2026-11-18T103725Z-2188/1/1/captures/kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix--demo.png)
+![Rejecting two conflicting picture identifiers on xterm acting as a VT220 (test demo)](../media/8b/8bbe61718399df54b162024df72371e06e65215b86a5b602f724d2e13944bf65.png)
 
 **What went wrong**
 
@@ -142,7 +142,7 @@ Trying a picture is different from saving it. After a successful trial, this pro
 
 **What you should see:** No picture should be drawn. The trial first receives OK. Expected reply then names ENOENT for the attempted display, and Observed reply should start with that same image, placement and error name.
 
-![A trial picture is not saved for later display on xterm acting as a VT220 (test demo)](pairs/2026-11-18T103817Z-4fee/run.lisp.evidence/2026-11-18T103817Z-4fee/1/1/captures/kitty-graphics-protocol-graphics-query-does-not-store--demo.png)
+![A trial picture is not saved for later display on xterm acting as a VT220 (test demo)](../media/d2/d2fce8e72d1f9eb19d3feacfd1e6f9dde2703ac20b9238ce716895fc2a5bc56c.png)
 
 **What went wrong**
 
@@ -172,7 +172,7 @@ Programs can upload a small picture now and display it later. This trial sends a
 
 **What you should see:** Only the text labels should be visible; this is a save-only request, not a display request. Expected reply and Observed reply should identify the saved image and end in OK. This reply check does not prove that a picture can be drawn.
 
-![Saving a picture without asking to show it on xterm acting as a VT220 (test demo)](pairs/2026-11-18T103907Z-3296/run.lisp.evidence/2026-11-18T103907Z-3296/1/1/captures/kitty-graphics-protocol-graphics-transmission-acknowledged--demo.png)
+![Saving a picture without asking to show it on xterm acting as a VT220 (test demo)](../media/c6/c62866e9939f13faa499a0bff1e4f9696fa264ed58b2d4592a83a28d18e3a807.png)
 
 **What went wrong**
 
@@ -202,7 +202,7 @@ After saving a two-by-two red picture, the program asks to put it at a labelled 
 
 **What you should see:** A tiny red square should sit at row 12, column 10, immediately below the location label. Expected reply and Observed reply should end in OK and name the same image and placement. The scored claim here is the reply, not the square appearance.
 
-![Acknowledging a request to show a saved red square on xterm acting as a VT220 (test demo)](pairs/2026-11-18T103958Z-0615/run.lisp.evidence/2026-11-18T103958Z-0615/1/1/captures/kitty-graphics-protocol-graphics-placement-acknowledged--demo.png)
+![Acknowledging a request to show a saved red square on xterm acting as a VT220 (test demo)](../media/63/63cc676ea8676a4d6179b9f1c7579d0a3ea570edc27914902cc5293ce1a1f3a1.png)
 
 **What went wrong**
 
@@ -232,7 +232,7 @@ An application may accidentally request an image the terminal does not have. The
 
 **What you should see:** No picture should be drawn. Expected reply names ENOENT for the requested picture and placement, and Observed reply should begin with those same identifiers and error name. The explanation after the colon is not prescribed.
 
-![Asking for a picture that was never saved on xterm acting as a VT220 (test demo)](pairs/2026-11-18T104048Z-252d/run.lisp.evidence/2026-11-18T104048Z-252d/1/1/captures/kitty-graphics-protocol-graphics-missing-image-enoent--demo.png)
+![Asking for a picture that was never saved on xterm acting as a VT220 (test demo)](../media/56/56e4e6db4131e6199b9f1c9864840ec4c63ab867f15c93b3b2f4b1a59dab2566.png)
 
 **What went wrong**
 
@@ -262,7 +262,7 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 
 **What you should see:** No picture should remain or appear. The upload first receives OK. After deletion, Expected reply names ENOENT for the display attempt, and Observed reply should begin with the same identifiers and error name.
 
-![Removing a saved picture so it cannot be shown again on xterm acting as a VT220 (test demo)](pairs/2026-11-18T104136Z-636a/run.lisp.evidence/2026-11-18T104136Z-636a/1/1/captures/kitty-graphics-protocol-graphics-delete-frees-image--demo.png)
+![Removing a saved picture so it cannot be shown again on xterm acting as a VT220 (test demo)](../media/a2/a2b29eb1f7b3a99f3792626946f3de92ae9c8e8495039226841fdd9925036451.png)
 
 **What went wrong**
 

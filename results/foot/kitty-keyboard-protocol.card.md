@@ -62,7 +62,7 @@ Instead of receiving a typed letter, a program can ask to receive the identity o
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting a letter as a key rather than text on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/2/captures/kitty-keyboard-protocol-keyboard-all-keys-as-escape--demo.png)
+![Reporting a letter as a key rather than text on foot on an isolated Wayland display (test demo)](../media/61/61d0cfab6f0049dd6640f13dfe445be54848e7f3fd7250b32aee6cb91b02693a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -89,7 +89,7 @@ A shortcut can have both an ordinary and a shifted identity. The demo taps Contr
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The shifted identity may be absent; a redundant US base identity is also accepted.
 
-![Including a shifted shortcut identity on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/4/captures/kitty-keyboard-protocol-keyboard-alternate-key-identity--demo.png)
+![Including a shifted shortcut identity on foot on an isolated Wayland display (test demo)](../media/a9/a9f37023b996ce9c87b79aa9af6e3f6181ac574aa6bcb1e4af757e5d474a0038.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -116,7 +116,7 @@ A program can ask for both the key identity and the letter it would type in one 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
 
-![Including the typed letter inside a key report on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/6/captures/kitty-keyboard-protocol-keyboard-associated-text--demo.png)
+![Including the typed letter inside a key report on foot on an isolated Wayland display (test demo)](../media/0c/0c0d3e9fec642a33f62ecde3d8c1b328dcb32184134cfa7f316bc901b4c26214.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -143,7 +143,7 @@ Changing the active layout changes which letter the key produces. The demo holds
 
 **What you should see:** The first byte line shows Kitty's expected report: 122 names lowercase Z and 121 names lowercase Y. The empty slot between the two colons means there is no shifted letter. The second line shows what the terminal actually sent. ESC names the escape byte.
 
-![A shortcut can report its US key position on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T141531Z-0e68/run.lisp.evidence/2026-11-27T141531Z-0e68/1/2/captures/kitty-keyboard-protocol-keyboard-base-layout-alternate-key--demo.png)
+![A shortcut can report its US key position on foot on an isolated Wayland display (test demo)](../media/8e/8e868881b1b5fe1c94db7896530e03b6f7bc692bf57af78950d33c93d31f240e.png)
 
 - Test *y*: Foot has no tested way to switch to a second keyboard layout, so this case could not be observed.
 - Test *demo*: Foot has no tested way to switch to a second keyboard layout, so this case could not be observed.
@@ -184,7 +184,7 @@ A program can turn off selected keyboard features without disturbing the others.
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 2 8 u.
 
-![Turning off selected keyboard settings on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/8/captures/kitty-keyboard-protocol-keyboard-clear-selected-flags--demo.png)
+![Turning off selected keyboard settings on foot on an isolated Wayland display (test demo)](../media/cc/cc35fdf6a210fce89997037b5909b580f97a6bd02a57a463b83b942d5ad6894d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -211,7 +211,7 @@ Disambiguation gives shortcuts and Escape explicit reports, so programs can dist
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Distinguishing shortcuts from typed text on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T102723Z-6b4d/run.lisp.evidence/2026-11-27T102723Z-6b4d/1/8/captures/kitty-keyboard-protocol-keyboard-disambiguated-ascii-chords--demo.png)
+![Distinguishing shortcuts from typed text on foot on an isolated Wayland display (test demo)](../media/c5/c50edf9eaa242ab200ec857666246e1a528fcdaa1cb22d608206057089024470.png)
 
 - Test *i*: Neither cold run matched the expected response.
 
@@ -247,7 +247,7 @@ Control-I and Tab usually send the same character. The demo asks to tell them ap
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Control-I apart from Tab on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/10/captures/kitty-keyboard-protocol-keyboard-disambiguated-control-i--demo.png)
+![Telling Control-I apart from Tab on foot on an isolated Wayland display (test demo)](../media/97/974fe68c36789c6167507377004d2877230f95b09459496b248a6bf292addff1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -274,7 +274,7 @@ An Escape key can otherwise look like the beginning of a terminal command. The d
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Escape apart from the start of a command on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/12/captures/kitty-keyboard-protocol-keyboard-disambiguated-escape--demo.png)
+![Telling Escape apart from the start of a command on foot on an isolated Wayland display (test demo)](../media/50/50c1c07a5e650f78132626adf30a520c2f36efd82cb061340fc6c517c81553da.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -301,7 +301,7 @@ Turning on event reporting alone does not make the editing keys report releases.
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![When Enter, Tab and Backspace report releases on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T102723Z-6b4d/run.lisp.evidence/2026-11-27T102723Z-6b4d/1/12/captures/kitty-keyboard-protocol-keyboard-editing-key-release-gated--demo.png)
+![When Enter, Tab and Backspace report releases on foot on an isolated Wayland display (test demo)](../media/76/76efc9c4ca7bcc3846cbcb4a3d7c02ca3d428224b4dc0f729ef3db83da3fceef.png)
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -330,7 +330,7 @@ With ambiguous key encodings turned off, the terminal sends the defined code for
 
 **What you should see:** The gesture is shown above two byte lines. The reference line lists the bytes expected from Kitty, and the captured line lists the bytes the terminal sent. ESC names the escape byte.
 
-![Codes for keys that do not type text on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T142408Z-5c6b/run.lisp.evidence/2026-11-27T142408Z-5c6b/1/5/captures/kitty-keyboard-protocol-keyboard-functional-key-codes--demo.png)
+![Codes for keys that do not type text on foot on an isolated Wayland display (test demo)](../media/b8/b8aeb2df0d047a83d457fe6ea3a3e52748b3663d1dd066ebbdecd8a6bad99e6c.png)
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -359,7 +359,7 @@ Not every key report ends in the letter u. The demo taps F3 with unambiguous rep
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping function-key endings distinct on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/14/captures/kitty-keyboard-protocol-keyboard-functional-key-table--demo.png)
+![Keeping function-key endings distinct on foot on an isolated Wayland display (test demo)](../media/56/567c5ffb2f3665d97676db9b330af8a3bbb62f4758d414dd4c68f2f08971eaf1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -386,7 +386,7 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Keeping main and alternate screen settings separate on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/16/captures/kitty-keyboard-protocol-keyboard-independent-screen-stacks--demo.png)
+![Keeping main and alternate screen settings separate on foot on an isolated Wayland display (test demo)](../media/96/96fc366540542646ab1aed33458720f447d395c27f27f60743a8ac858d895db7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -413,7 +413,7 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-![The number pad can report its own keys on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T142701Z-135a/run.lisp.evidence/2026-11-27T142701Z-135a/1/10/captures/kitty-keyboard-protocol-keyboard-keypad-distinct-identity--demo.png)
+![The number pad can report its own keys on foot on an isolated Wayland display (test demo)](../media/8e/8e7163550ea36db0bb9f97426031b1c0536bf66a1443ccbd59b1d345072dc075.png)
 
 - Test *kp-7*: Neither cold run matched the expected response.
 - Test *kp-8*: Neither cold run matched the expected response.
@@ -479,7 +479,7 @@ Enter, Escape, Backspace, Tab and Space can send a single byte rather than a nam
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional Enter, Escape and Tab bytes on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T103133Z-e93d/run.lisp.evidence/2026-11-27T103133Z-e93d/1/6/captures/kitty-keyboard-protocol-keyboard-legacy-c0-keys--demo.png)
+![Traditional Enter, Escape and Tab bytes on foot on an isolated Wayland display (test demo)](../media/75/75c5a6daa5adb90cc7bb394d07cdb1c533a7acdd7db48b526a7be23493ea1d5e.png)
 
 - Test *enter*: Neither cold run matched the expected response.
 - Test *escape*: Neither cold run matched the expected response.
@@ -521,7 +521,7 @@ Control changes selected letters, punctuation and digits into control bytes. Som
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Which bytes Control shortcuts send on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T104016Z-fdb1/run.lisp.evidence/2026-11-27T104016Z-fdb1/1/10/captures/kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map--demo.png)
+![Which bytes Control shortcuts send on foot on an isolated Wayland display (test demo)](../media/ba/ba25ded972fa05d6df5076495ca8f63c36ed4dbf70b9db8b6eb1794d7522460d.png)
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -550,7 +550,7 @@ Application cursor mode changes the bytes of plain arrow, Home and End keys, but
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Arrow keys in application mode on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T104317Z-bf9a/run.lisp.evidence/2026-11-27T104317Z-bf9a/1/5/captures/kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode--demo.png)
+![Arrow keys in application mode on foot on an isolated Wayland display (test demo)](../media/5f/5f81bd695f6089abc819afc95c37a54b009c78edf00f7524a8e21c13c333651c.png)
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -579,7 +579,7 @@ Making ambiguous shortcuts distinct should still let Enter submit a command. The
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping Enter usable with disambiguation on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/18/captures/kitty-keyboard-protocol-keyboard-legacy-enter-exception--demo.png)
+![Keeping Enter usable with disambiguation on foot on an isolated Wayland display (test demo)](../media/93/9309cc97de83c90d4d7b1cd06c6339f4abd1fc57dc3823e8caf3ad0fff66fc50.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -606,7 +606,7 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Arrow keys in normal mode on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T104317Z-bf9a/run.lisp.evidence/2026-11-27T104317Z-bf9a/1/12/captures/kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys--demo.png)
+![Arrow keys in normal mode on foot on an isolated Wayland display (test demo)](../media/74/7462211d95741c208ef073560f22cbfb6fe05e978dcbad81e7955f53b715a106.png)
 
 - Test *down*: Neither cold run matched the expected response.
 - Test *left*: Neither cold run matched the expected response.
@@ -651,7 +651,7 @@ Insert, Delete, Page Up, Page Down and Menu identify themselves with a number an
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional editing-key reports on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T104652Z-f7e4/run.lisp.evidence/2026-11-27T104652Z-f7e4/1/5/captures/kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys--demo.png)
+![Traditional editing-key reports on foot on an isolated Wayland display (test demo)](../media/1e/1ec17cf29e80e0706816d2c6348c7dbf79fce3e87f26eaca0f795fc2ddc23525.png)
 
 - Test *insert*: Neither cold run matched the expected response.
 - Test *page-up*: Neither cold run matched the expected response.
@@ -693,7 +693,7 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional function-key reports on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T105032Z-4194/run.lisp.evidence/2026-11-27T105032Z-4194/1/6/captures/kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12--demo.png)
+![Traditional function-key reports on foot on an isolated Wayland display (test demo)](../media/bb/bb1b6b24e36d776cf20feba9b44f16dfa27279e7f14e7d799e15242226c32cc8.png)
 
 - Test *f8*: This terminal's own key description (terminfo) has no entry for this chord, so there were no expected bytes to compare.
 - Test *f9*: This terminal's own key description (terminfo) has no entry for this chord, so there were no expected bytes to compare.
@@ -741,7 +741,7 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 **What you should see:** The demo names the Num Lock-on gesture, shows 4 on the reference line, then shows what the terminal actually sent on the captured line.
 
-![Typing with the keypad in legacy mode on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T142959Z-59d7/run.lisp.evidence/2026-11-27T142959Z-59d7/1/11/captures/kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence--demo.png)
+![Typing with the keypad in legacy mode on foot on an isolated Wayland display (test demo)](../media/73/73689db96dd01216be0143ff3af06f6a91b7f26888513ea704312d92974d774c.png)
 
 - Test *kp-2*: Neither cold run matched the expected response.
 - Test *kp-3*: Neither cold run matched the expected response.
@@ -812,7 +812,7 @@ A modifier can turn a letter, digit or punctuation key into its shifted characte
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional shortcuts on printable keys on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T110105Z-f2b5/run.lisp.evidence/2026-11-27T110105Z-f2b5/1/7/captures/kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix--demo.png)
+![Traditional shortcuts on printable keys on foot on an isolated Wayland display (test demo)](../media/b6/b692e9fcda84677117b0d8bfddee51fb9b01808b9e2a1d97e0cef71da56c67b1.png)
 
 - Test *digit-4*: Neither cold run matched the expected response.
 - Test *digit-5*: Neither cold run matched the expected response.
@@ -866,7 +866,7 @@ An escape-code report can name the active locks. A regular text key can still ty
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-![Caps Lock and Num Lock in key reports on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T143256Z-fe56/run.lisp.evidence/2026-11-27T143256Z-fe56/1/3/captures/kitty-keyboard-protocol-keyboard-lock-modifier-bits--demo.png)
+![Caps Lock and Num Lock in key reports on foot on an isolated Wayland display (test demo)](../media/bd/bd3eaccbde48f0237b768bb37d828946016b89a59e7ecbe2cc95be4af0f21150.png)
 
 - Test *num-lock*: Foot has no tested way to turn a lock key on and off around another key, so this case could not be observed.
 - Test *caps-lock-and-num-lock*: Foot has no tested way to turn a lock key on and off around another key, so this case could not be observed.
@@ -905,7 +905,7 @@ Tapping a modifier is normally silent. Asking for every key as an escape code ca
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-![When a modifier reports itself on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T143256Z-fe56/run.lisp.evidence/2026-11-27T143256Z-fe56/1/8/captures/kitty-keyboard-protocol-keyboard-modifier-as-key--demo.png)
+![When a modifier reports itself on foot on an isolated Wayland display (test demo)](../media/a6/a68e47ff9d7272d9e1aae815567167417579d365329036150f90c54f3333235a.png)
 
 - Test *control-left*: Neither cold run matched the expected response.
 - Test *alt-left*: Neither cold run matched the expected response.
@@ -947,7 +947,7 @@ A key report can identify several held modifier keys together. The demo taps Con
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Combining Shift and Control in a key report on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/20/captures/kitty-keyboard-protocol-keyboard-modifier-mask--demo.png)
+![Combining Shift and Control in a key report on foot on an isolated Wayland display (test demo)](../media/9c/9c4ed7df256fc9eb74c91b46821ff1f283e4f20b60f180d3d017e1d47a3b9d8a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -974,7 +974,7 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring several saved settings at once on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/22/captures/kitty-keyboard-protocol-keyboard-multi-pop--demo.png)
+![Restoring several saved settings at once on foot on an isolated Wayland display (test demo)](../media/e4/e4420e5e97dc77baac27a8ca949051b3894900172adc31012f4477619e5ba5d4.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1001,7 +1001,7 @@ Programs can save settings inside other temporary settings, like putting one boo
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring nested keyboard settings in order on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/24/captures/kitty-keyboard-protocol-keyboard-nested-stack--demo.png)
+![Restoring nested keyboard settings in order on foot on an isolated Wayland display (test demo)](../media/0e/0e3eb5dae011ffaedb0531867421e8c6b3dd35778e7ebbdf547c95f4665dee0b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1028,7 +1028,7 @@ A program can enable additional keyboard features without losing those already e
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 1 u.
 
-![Adding keyboard settings without clearing others on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/26/captures/kitty-keyboard-protocol-keyboard-or-flags--demo.png)
+![Adding keyboard settings without clearing others on foot on an isolated Wayland display (test demo)](../media/57/5739221468bc6ad85f646c4520427fa8a91528d666bfb5a5c95112f1b4c0aeef.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1055,7 +1055,7 @@ A program can restore its last saved keyboard settings. The demo saves setting 1
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring one saved keyboard setting on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/28/captures/kitty-keyboard-protocol-keyboard-pop-default-one--demo.png)
+![Restoring one saved keyboard setting on foot on an isolated Wayland display (test demo)](../media/9f/9f0a6c52e2894542ae5ed5763c6b242c2015c511189b1a3b1f3ab2e670ea2ceb.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1082,7 +1082,7 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Saving settings with a temporary empty mask on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/30/captures/kitty-keyboard-protocol-keyboard-push-default-zero--demo.png)
+![Saving settings with a temporary empty mask on foot on an isolated Wayland display (test demo)](../media/01/0181c12dda8878b50cae18f490b544222f1a89f0e297db95fa9d1af6f996a218.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1109,7 +1109,7 @@ Programs can ask which keyboard features are enabled without changing them. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Reading the current keyboard settings on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/32/captures/kitty-keyboard-protocol-keyboard-query-current-flags--demo.png)
+![Reading the current keyboard settings on foot on an isolated Wayland display (test demo)](../media/04/043e273ff57d1848e626a3655791603c22a9cbd5eb0c2b5e5e69fe5d6019116d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1136,7 +1136,7 @@ A program can ask when a key is released, not just when it is pressed. The demo 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting when Escape is released on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/34/captures/kitty-keyboard-protocol-keyboard-release-event--demo.png)
+![Reporting when Escape is released on foot on an isolated Wayland display (test demo)](../media/6e/6e4392837d2fecfe50633c775416c24945408bacaf7269463064ee6b28befb57.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1163,7 +1163,7 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 **What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
 
-![Distinguishing a repeated key from its first press on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/36/captures/kitty-keyboard-protocol-keyboard-repeat-event--demo.png)
+![Distinguishing a repeated key from its first press on foot on an isolated Wayland display (test demo)](../media/ca/ca5eba46bd5d36224591aac8acc4074161d62cfbc05935ab9b74ecbde9160143.png)
 
 **Why this could not be scored**
 
@@ -1197,7 +1197,7 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 8 u.
 
-![Replacing keyboard settings on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/38/captures/kitty-keyboard-protocol-keyboard-replace-flags--demo.png)
+![Replacing keyboard settings on foot on an isolated Wayland display (test demo)](../media/b2/b2bda7dec8d308773da3482bcf73345f562f565dbd2dc32fa044b3f1d7620436.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1224,7 +1224,7 @@ Kitty reports both lowercase i and uppercase I for Ctrl+Shift+I, but only lowerc
 
 **What you should see:** The gesture is shown above two byte lines. The reference line lists the bytes expected from Kitty, and the captured line lists the bytes the terminal sent. ESC names the escape byte.
 
-![How Shift changes a shortcut report on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T143256Z-fe56/run.lisp.evidence/2026-11-27T143256Z-fe56/1/10/captures/kitty-keyboard-protocol-keyboard-shifted-alternate-key--demo.png)
+![How Shift changes a shortcut report on foot on an isolated Wayland display (test demo)](../media/29/29c1186f31b9650b4213ff0dc941cf04dc8efa14aa250b32c11591f985b6d047.png)
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -1253,7 +1253,7 @@ Restoring more saved keyboard settings than exist should turn all extra features
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 0 u.
 
-![Resetting settings after popping past saved levels on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T133856Z-4dfe/run.lisp.evidence/2026-11-17T133856Z-4dfe/1/40/captures/kitty-keyboard-protocol-keyboard-stack-underflow--demo.png)
+![Resetting settings after popping past saved levels on foot on an isolated Wayland display (test demo)](../media/18/1844f17e36a881ca157179e1d49202ff9cc97912b718c25f3a840fcd0386ab99.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1280,7 +1280,7 @@ Super, Hyper and Meta each have their own modifier bit. Pressing them together c
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-![Separate bits for Super, Hyper and Meta on foot on an isolated Wayland display (test demo)](pairs/2026-11-27T143256Z-fe56/run.lisp.evidence/2026-11-27T143256Z-fe56/1/12/captures/kitty-keyboard-protocol-keyboard-super-hyper-meta-mask--demo.png)
+![Separate bits for Super, Hyper and Meta on foot on an isolated Wayland display (test demo)](../media/0f/0f5ce72c75bfc8d0f267ca7cc555ad657cd62edbd776d5fa1df4089ee41f9d35.png)
 
 - Test *super*: Neither cold run matched the expected response.
 - Test *demo*: Neither cold run matched the expected response.

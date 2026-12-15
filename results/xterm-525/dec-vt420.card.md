@@ -30,7 +30,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T190624Z-36ad/run.lisp.evidence/2026-11-18T190624Z-36ad/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on xterm acting as a colour VT525 (test demo)](../media/17/17ca98483e69213d40874c5a465e0d73f330708dac451b3867965bc448498603.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -57,7 +57,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. Inside it the letter A covers the dot on row 7, column 4 (row 3 of the region), and B covers the dot at the start of row 10, the region's last row, although B was sent to row 99. When origin mode is ignored, A appears on row 3 of the screen and B on the bottom row of the screen, and both dots stay visible.
 
-![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T190624Z-36ad/run.lisp.evidence/2026-11-18T190624Z-36ad/1/11/captures/dec-vt100-cursor-cup-honours-origin-mode--demo.png)
+![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a colour VT525 (test demo)](../media/ae/ae3acdccd1fd3b3a77224aad1fd525e4c049728d414d0c7777f6cba1c9cbb400.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -87,7 +87,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T190624Z-36ad/run.lisp.evidence/2026-11-18T190624Z-36ad/1/8/captures/dec-vt100-reports-cpr-honours-origin-mode--demo.png)
+![Cursor reports inside a scrolling region (origin mode) on xterm acting as a colour VT525 (test demo)](../media/f7/f7510b7d27143684d30ea1206be8b6a438a4460f9a2afa5421775918ece34512.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -118,7 +118,7 @@ A DEC terminal can be told to behave like an older model, or like its full self,
 
 **What you should see:** Rows 5 to 10 were made a scrolling region with positions counted from its top, then the terminal was told to switch to its own compatibility level. The A covers the dot at the start of row 12 and the B the dot at the start of row 11, because the level switch undid the scrolling region and the relative counting. If the A sits on row 10 instead, or the sentence on row 6 moved up to row 5, the level switch did not reset the terminal.
 
-![Choosing a compatibility level also tidies up the terminal on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T190624Z-36ad/run.lisp.evidence/2026-11-18T190624Z-36ad/1/14/captures/dec-vt220-level-decscl-performs-soft-reset--demo.png)
+![Choosing a compatibility level also tidies up the terminal on xterm acting as a colour VT525 (test demo)](../media/6e/6e693090653ecfcbf9ccceb5558d25fdbe3e427e0f5e3b14deefac11b980e46d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

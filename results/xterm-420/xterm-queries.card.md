@@ -30,7 +30,7 @@ A terminal can add up the character codes in a rectangle of the screen and repor
 
 **What you should see:** An A was written on row 15 and the terminal was asked three times for the checksum of that one cell. First the default, which must read ESC P 1 ! ~ F F B F ESC \\ (the negative total); then, after switching to the plain total, ESC P 2 ! ~ 0 0 4 1 ESC \\ (41 is the code of A); then, after switching back, ESC P 3 ! ~ F F B F ESC \\ again. Each "Terminal answered:" line must match the "Correct answer:" line above it. The same number in all three answers means the switch did nothing; "(no answer)" means the terminal does not report checksums at all.
 
-![Switching how the screen checksum is worked out on xterm acting as a VT420 (test demo)](pairs/2026-11-21T135653Z-63eb/run.lisp.evidence/2026-11-21T135653Z-63eb/1/2/captures/xterm-queries-checksum-xtchecksum-bit-one-stops-negation--demo.png)
+![Switching how the screen checksum is worked out on xterm acting as a VT420 (test demo)](../media/ef/efad523fec3941d79e32762e39e129327682315cbb0de87fd7134c324ec4b47a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -57,7 +57,7 @@ A program can ask the terminal which program it is and which version it runs, an
 
 **What you should see:** The terminal was asked for its name and version. The line "Terminal answered:" shows the reply character by character: it starts with ESC P &gt; |, then comes the terminal's name and version, and it ends with ESC \\. xterm 412 answers ESC P &gt; | X T e r m ( 4 1 2 ) ESC \\, the same as the line "Correct answer:" above it. Another terminal names itself instead, but the reply must still start with ESC P &gt; | and end with ESC \\. "(no answer)" means the terminal does not support the question.
 
-![Asking the terminal for its name and version on xterm acting as a VT420 (test demo)](pairs/2026-11-21T135653Z-63eb/run.lisp.evidence/2026-11-21T135653Z-63eb/1/5/captures/xterm-queries-queries-xtversion-reports-name-and-version--demo.png)
+![Asking the terminal for its name and version on xterm acting as a VT420 (test demo)](../media/5d/5dcca2dfdfb769c828df050752c81a8b7898cead091178ab86e7147ae30db76d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -84,7 +84,7 @@ Instead of trusting a database of terminal descriptions that may be out of date,
 
 **What you should see:** The terminal was asked how many colours it has (the capability Co, sent as the hexadecimal digits 4 3 6 f). The line "Terminal answered:" must start like the line "Correct answer:" above it: ESC P 1 + r, the name 4 3 6 f again, then =. After the = comes the number of colours in hexadecimal digits; xterm with 256 colours sends 3 2 3 5 3 6, the digits of "256", and the reply ends with ESC \\. A reply starting ESC P 0 + r means the terminal claims not to know the name; "(no answer)" means it does not support the question.
 
-![Asking the terminal for one of its capabilities by name on xterm acting as a VT420 (test demo)](pairs/2026-11-21T135653Z-63eb/run.lisp.evidence/2026-11-21T135653Z-63eb/1/8/captures/xterm-queries-queries-xtgettcap-answers-known-capability--demo.png)
+![Asking the terminal for one of its capabilities by name on xterm acting as a VT420 (test demo)](../media/f9/f995486095d70d54a75400b2043cc60ff942488d925696182e23d0b12e2a2d9e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -111,7 +111,7 @@ When a program asks the terminal about a capability it does not know, the termin
 
 **What you should see:** The terminal was asked about a capability called zz, which no terminal has (sent as the hexadecimal digits 7 a 7 a). The line "Terminal answered:" must read ESC P 0 + r ESC \\, like the line "Correct answer:" above it; the 0 after ESC P means "not known". A reply with 1 instead of 0 claims a capability that does not exist, and "(no answer)" means the terminal left the question unanswered.
 
-![Being told plainly that a capability is unknown on xterm acting as a VT420 (test demo)](pairs/2026-11-21T135653Z-63eb/run.lisp.evidence/2026-11-21T135653Z-63eb/1/10/captures/xterm-queries-queries-xtgettcap-rejects-unknown-capability--demo.png)
+![Being told plainly that a capability is unknown on xterm acting as a VT420 (test demo)](../media/27/27bfb3c356dc8333b34d27c17e1264d5e55663140ff4d67712bd09088e0e25d1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -138,7 +138,7 @@ A program can ask the terminal which styles, such as bold or underline, are used
 
 **What you should see:** Row 5 holds AB in bold underlined letters followed by a plain C. The terminal was asked twice which styles the characters share. For A and B together the line "Terminal answered:" must read ESC \[ 0 ; 1 ; 4 m (bold is 1, underline is 4). For A, B and C together it must read ESC \[ 0 m, because the plain C shares no style with them. Each answer sits under its "Correct answer:" line; a different reply means the terminal reports styles the letters do not share, or misses ones they do.
 
-![Asking which text styles a stretch of the screen has on xterm acting as a VT420 (test demo)](pairs/2026-11-21T135653Z-63eb/run.lisp.evidence/2026-11-21T135653Z-63eb/1/13/captures/xterm-queries-queries-xtreportsgr-reports-common-attributes--demo.png)
+![Asking which text styles a stretch of the screen has on xterm acting as a VT420 (test demo)](../media/8a/8adf30a34fae0485b0158edc23a820201cff193b72b36bfedd2d81e708bb528e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

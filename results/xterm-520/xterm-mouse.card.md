@@ -29,7 +29,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on xterm acting as a VT520 (test demo)](pairs/2026-11-18T190147Z-b3fd/run.lisp.evidence/2026-11-18T190147Z-b3fd/1/1/captures/xterm-mouse-modes-mouse-tracking-modes-are-stored--demo.png)
+![Turning mouse reporting on and off on xterm acting as a VT520 (test demo)](../media/33/33524db814a8dd57ee0efbcb20b8e32a3015719e3070ba67b3da0d5a22e7c0cb.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -56,7 +56,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on xterm acting as a VT520 (test demo)](pairs/2026-11-18T190302Z-e27e/run.lisp.evidence/2026-11-18T190302Z-e27e/1/1/captures/xterm-mouse-modes-mouse-protocols-are-mutually-exclusive--demo.png)
+![Only one kind of mouse reporting at a time on xterm acting as a VT520 (test demo)](../media/65/65e208e56856497644c5a2c11c50d5b50bf5264e5ea5e034dade6e4d95109610.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -83,7 +83,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on xterm acting as a VT520 (test demo)](pairs/2026-11-18T190417Z-1f26/run.lisp.evidence/2026-11-18T190417Z-1f26/1/1/captures/xterm-mouse-modes-mouse-encodings-are-mutually-exclusive--demo.png)
+![Choosing how mouse reports are spelled on xterm acting as a VT520 (test demo)](../media/0a/0a62d1455bce241beb3661d0179f839d4d3a995aab0e44716e2dc6a926bc80a5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -110,7 +110,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on xterm acting as a VT520 (test demo)](pairs/2026-11-18T190507Z-9a31/run.lisp.evidence/2026-11-18T190507Z-9a31/1/1/captures/xterm-mouse-modes-focus-event-mode-is-stored--demo.png)
+![Asking to be told when the window gains or loses focus on xterm acting as a VT520 (test demo)](../media/a2/a242f3f0baefa1512cbf2ee8c044d3350caf6dc53aee64b61130ee5a150a54b3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

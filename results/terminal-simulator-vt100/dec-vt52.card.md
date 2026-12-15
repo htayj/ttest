@@ -33,7 +33,7 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 **What you should see:** A plus sign marks the middle of a small cross; the letters U, D, R and L cover the dots directly above, below, right and left of it, each written after one VT52 move from the plus sign. The letter E covers the dot in the top-right corner of the screen: it was moved up and right three times each from row 2, column 78, more than there was room for. When the moves do nothing, the letters pile up on the plus sign; when they do not stop at the edge, E is missing from its corner.
 
-![VT52 arrow commands move one step and stop at the edge on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T220337Z.lisp.evidence/dec-vt52/cursor/cursor-moves-stop-at-edges--demo.png)
+![VT52 arrow commands move one step and stop at the edge on Genuine VT100 firmware (emulated) (test demo)](../media/e2/e2c5896d0d4b5f9f88104903f5c8cf7cec906064492f5ebdca571a4e1d8b117e.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/cursor-moves-stop-at-edges/README.md)
 
@@ -62,7 +62,7 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 **What you should see:** The letter H covers the dot in the top-left corner: it was written after the VT52 home command, sent with the cursor near the bottom of the screen. When the command is ignored, H appears near the bottom instead and the dot stays visible.
 
-![The VT52 home command on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T220337Z.lisp.evidence/dec-vt52/cursor/esc-h-homes-cursor--demo.png)
+![The VT52 home command on Genuine VT100 firmware (emulated) (test demo)](../media/59/59c6cae718ae3e218a7a2486d67337a10cd43de7f14ba751667905ab711d24be.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-h-homes-cursor/README.md)
 
@@ -86,7 +86,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T220337Z.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.png)
+![The VT52 jump to a row and column on Genuine VT100 firmware (emulated) (test demo)](../media/9c/9c98f5bb5981c3728f958cd6d7a8d4e40970759f40a3fe8557e679901e40c422.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-addresses-line-and-column/README.md)
 
@@ -112,7 +112,7 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 **What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
 
-![A VT52 jump past the edge keeps that coordinate on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T220337Z.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.png)
+![A VT52 jump past the edge keeps that coordinate on Genuine VT100 firmware (emulated) (test demo)](../media/80/803c68c3d8c7cd52a4bb3b1d18c86023a2a7f86d4c4bb41fbab138fa4cd45884.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
 
@@ -137,7 +137,7 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 **What you should see:** The letter A covers the dot on row 9, column 20: it was written after one VT52 reverse line feed from row 10. When the command is ignored, A sits on row 10 under the dot.
 
-![The VT52 reverse line feed moves up a row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T220337Z.lisp.evidence/dec-vt52/cursor/esc-i-moves-cursor-up--demo.png)
+![The VT52 reverse line feed moves up a row on Genuine VT100 firmware (emulated) (test demo)](../media/6e/6e24ee15291c532206d9bd1490283508fba6b7df4934264223f219e022c7f529.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-i-moves-cursor-up/README.md)
 
@@ -161,7 +161,7 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
 
-![The VT52 erase to the end of the screen on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T220337Z.lisp.evidence/dec-vt52/erase/esc-j-erases-to-end-of-screen--demo.png)
+![The VT52 erase to the end of the screen on Genuine VT100 firmware (emulated) (test demo)](../media/0e/0e8df157a71678e016951b07d2d53a8395a3353e3477cbbb3208842931b68be3.png)
 
 **Why this could not be scored**
 
@@ -190,7 +190,7 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
 
-![The VT52 erase to the end of the line on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T220337Z.lisp.evidence/dec-vt52/erase/esc-k-erases-to-end-of-line--demo.png)
+![The VT52 erase to the end of the line on Genuine VT100 firmware (emulated) (test demo)](../media/77/77a9c196bbc78346030d85b9d8c7ec7757727bc6ba6251853662155b1820a61e.png)
 
 **Why this could not be scored**
 
@@ -219,7 +219,7 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 **What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
 
-![Leaving VT52 mode on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T220337Z.lisp.evidence/dec-vt52/modes/esc-less-than-returns-to-ansi-mode--demo.png)
+![Leaving VT52 mode on Genuine VT100 firmware (emulated) (test demo)](../media/85/855f969c6342ae45223c257b7401ca6f531e87fd610276355b0aa0e325e1dc88.png)
 
 [Compare with the original](../../library/dec-vt52/modes/esc-less-than-returns-to-ansi-mode/README.md)
 
@@ -243,7 +243,7 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What you should see:** The terminal was switched to VT52 commands and asked to identify itself. The line "Terminal answered:" shows ESC / Z, matching the correct compatibility-mode answer printed above it. "(no answer)" or a different code does not match the VT100's VT52-mode reply.
 
-![Identifying VT52 compatibility mode on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T220337Z.lisp.evidence/dec-vt52/reports/esc-z-identifies-as-vt52--demo.png)
+![Identifying VT52 compatibility mode on Genuine VT100 firmware (emulated) (test demo)](../media/38/38fa208092d8fd8ba52453980935e94922ad1a61986235812df1ae342e6870f5.png)
 
 [Compare with the original](../../library/dec-vt52/reports/esc-z-identifies-as-vt52/README.md)
 
@@ -267,7 +267,7 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 **What you should see:** The top row is empty except for an S written there after the scroll, and the line "was on row 1" now sits on row 2, "was on row 2" on row 3. When the command does not scroll, the title and those lines stay where they were and S overwrites the title's first letter.
 
-![The VT52 reverse line feed scrolls back at the top on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T220337Z.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.png)
+![The VT52 reverse line feed scrolls back at the top on Genuine VT100 firmware (emulated) (test demo)](../media/15/15030b1abb3677f960c2d9ba473febf752fbfeb8c985963403239b614d2c13fb.png)
 
 [Compare with the original](../../library/dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md)
 

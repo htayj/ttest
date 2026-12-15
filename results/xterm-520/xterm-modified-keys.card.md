@@ -27,7 +27,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on xterm acting as a VT520 (test demo)](pairs/2026-11-18T185920Z-f2dd/run.lisp.evidence/2026-11-18T185920Z-f2dd/1/1/captures/xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys--demo.png)
+![Asking the keyboard to report Ctrl and Alt combinations in full on xterm acting as a VT520 (test demo)](../media/5b/5b570201fed7da8173e1d13294c5dbc4c0d6a9f6b5a309eea6b93595b3cd0403.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -54,7 +54,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-![Asking for the keyboard setting through the general settings report on xterm acting as a VT520 (test demo)](pairs/2026-11-18T190009Z-246e/run.lisp.evidence/2026-11-18T190009Z-246e/1/1/captures/xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss--demo.png)
+![Asking for the keyboard setting through the general settings report on xterm acting as a VT520 (test demo)](../media/79/798021eaa9a38831212f58c61643b8a6876f3e6a3941143b1508ee9e98ff1294.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

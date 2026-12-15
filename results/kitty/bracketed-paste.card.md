@@ -28,7 +28,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T202809Z-eaff/run.lisp.evidence/2026-11-16T202809Z-eaff/1/2/captures/bracketed-paste-events-paste-wraps-when-enabled--demo.png)
+![Marking pasted text on kitty in an isolated X11 window (test demo)](../media/ab/aba90d1c533309eeca3982b8f7d5b5ba0d77adafa17a7e2fce64e08f3d91e8c6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T202809Z-eaff/run.lisp.evidence/2026-11-16T202809Z-eaff/1/4/captures/bracketed-paste-events-paste-unwrapped-when-disabled--demo.png)
+![Leaving pasted text unmarked on kitty in an isolated X11 window (test demo)](../media/5b/5b75892cacd1319c9337dd5967f1b4d77c36fcfee03b93472b24a0de3ac9de65.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,7 +82,7 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T202809Z-eaff/run.lisp.evidence/2026-11-16T202809Z-eaff/1/6/captures/bracketed-paste-modes-bracketed-paste-mode-is-stored--demo.png)
+![Asking to have pasted text marked as pasted on kitty in an isolated X11 window (test demo)](../media/ac/ac06c97fa3acc30d5a207f5924a6780fed7fa5055115b372f6611b33f11856fc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

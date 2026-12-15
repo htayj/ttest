@@ -42,7 +42,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Adding accents does not advance the cursor on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110247Z-79bf/run.lisp.evidence/2026-11-17T110247Z-79bf/1/2/captures/terminal-unicode-core-width-clusters--demo.png)
+![Adding accents does not advance the cursor on WezTerm in an isolated X11 window (test demo)](../media/01/0125103e0354675fdc4f412bb2e9ab2e40e6022975d43b4a4afb94c11e54354f.png)
 
 **What went wrong**
 
@@ -74,7 +74,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110247Z-79bf/run.lisp.evidence/2026-11-17T110247Z-79bf/1/4/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on WezTerm in an isolated X11 window (test demo)](../media/35/35ccbc10d49d25e9cd0d5d758251584aef21c131976cc3f34a4f271db8ebd0a0.png)
 
 **What went wrong**
 
@@ -106,7 +106,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110247Z-79bf/run.lisp.evidence/2026-11-17T110247Z-79bf/1/6/captures/terminal-unicode-core-width-enable--demo.png)
+![The cluster switch reports on after enabling on WezTerm in an isolated X11 window (test demo)](../media/04/0498d382db50de66bcef26ee89e28823b5391d03ec1b4d4c9f97f4f5b825101f.png)
 
 **What went wrong**
 
@@ -138,7 +138,7 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 **What you should see:** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
 
-![Moving back replaces a cluster instead of extending it on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110247Z-79bf/run.lisp.evidence/2026-11-17T110247Z-79bf/1/8/captures/terminal-unicode-core-width-overwrite--demo.png)
+![Moving back replaces a cluster instead of extending it on WezTerm in an isolated X11 window (test demo)](../media/38/385d36a23b18e8d81544eac96c64cc46d757203121171eef7b92b3273a654012.png)
 
 **What went wrong**
 
@@ -170,7 +170,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The watch starts under 0 on the ruler. Expected and observed advance should both be 2 cells, and mode 2027 should be on (1 or 3). Missing emoji artwork is not an advance failure.
 
-![Text presentation does not narrow a wide watch on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110247Z-79bf/run.lisp.evidence/2026-11-17T110247Z-79bf/1/10/captures/terminal-unicode-core-width-vs15--demo.png)
+![Text presentation does not narrow a wide watch on WezTerm in an isolated X11 window (test demo)](../media/ee/ee0bf290bb81f169c1120e101f5e3967a47c3a6e29940e7012018ee22fa070df.png)
 
 **What went wrong**
 
@@ -202,7 +202,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Emoji presentation expands a heart to two cells on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110247Z-79bf/run.lisp.evidence/2026-11-17T110247Z-79bf/1/12/captures/terminal-unicode-core-width-vs16--demo.png)
+![Emoji presentation expands a heart to two cells on WezTerm in an isolated X11 window (test demo)](../media/74/741146d12c2d5c4384d1f10b741e0f845ebdc7b95321bf90c1656218881ab0f3.png)
 
 **What went wrong**
 
@@ -234,7 +234,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![A joined emoji stays two cells wide on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110247Z-79bf/run.lisp.evidence/2026-11-17T110247Z-79bf/1/14/captures/terminal-unicode-core-width-zwj--demo.png)
+![A joined emoji stays two cells wide on WezTerm in an isolated X11 window (test demo)](../media/00/0048e91808adb62c611dea82c54816fccb84ebafa7e6827dded42b7a7fd28fdd.png)
 
 **What went wrong**
 

@@ -16,9 +16,9 @@ Unicode 18.0.0; terminal Unicode version unknown. Of 330 candidates (budget 512)
 
 | Case | Outcomes | Observation | Evidence | Source generation |
 |---|---|---|---|---|
-| [Text-style selectors can narrow eligible symbols](../../library/wcwidth-spec/width/vs15/README.md) · u000041-00fe0e <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714/run.lisp) |
-| u00231a-00fe0e <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714/run.lisp) |
-| u00263a-00fe0e <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714/run.lisp) |
-| u002764-00fe0e <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714/run.lisp) |
-| u01f600-00fe0e <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714/run.lisp) |
-| demo <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714/run.lisp) |
+| [Text-style selectors can narrow eligible symbols](../../library/wcwidth-spec/width/vs15/README.md) · u000041-00fe0e <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714.tar.zst) |
+| u00231a-00fe0e <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714.tar.zst) |
+| u00263a-00fe0e <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714.tar.zst) |
+| u002764-00fe0e <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714.tar.zst) |
+| u01f600-00fe0e <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714.tar.zst) |
+| demo <sub>draft</sub> | not-applicable ×2 | requires UTF-8 input; subject is configured for eight-bit input |  | [2026-11-28T075939Z-f714](../xterm-220-8bit/pairs/2026-11-28T075939Z-f714.tar.zst) |

@@ -73,7 +73,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Soft hyphen keeps a printable cell on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/2/captures/wcwidth-spec-width-exceptions--demo.png)
+![Soft hyphen keeps a printable cell on kitty in an isolated X11 window (test demo)](../media/45/4558dda4ff54b317b4e7958e73c9c9539cf9da80564d137dbf19bfc2720ef193.png)
 
 **What went wrong**
 
@@ -103,7 +103,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Hangul joining pieces share their base cells on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/8/captures/wcwidth-spec-width-hangul--demo.png)
+![Hangul joining pieces share their base cells on kitty in an isolated X11 window (test demo)](../media/01/01a0198d2f97d74ec3211c55df666ca4110d6cd2448199d294e5d86d8698ebe8.png)
 
 **What went wrong**
 
@@ -133,7 +133,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Indic conjuncts have a two-cell measurement cap on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/17/captures/wcwidth-spec-width-indic--demo.png)
+![Indic conjuncts have a two-cell measurement cap on kitty in an isolated X11 window (test demo)](../media/10/10965c0f69910522b88cbcf9367fa6e21eb1689ff5f0431744772154ce51c529.png)
 
 **What went wrong**
 
@@ -166,7 +166,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Combining marks add no cells on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/57/captures/wcwidth-spec-width-marks--demo.png)
+![Combining marks add no cells on kitty in an isolated X11 window (test demo)](../media/07/078b7f1e7f2b23ee86d3c0d88c8248f910363765bcb54b14738205b29fcbe6fa.png)
 
 **What went wrong**
 
@@ -197,7 +197,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Skin-tone modifiers attach only to eligible bases on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/62/captures/wcwidth-spec-width-modifiers--demo.png)
+![Skin-tone modifiers attach only to eligible bases on kitty in an isolated X11 window (test demo)](../media/f7/f72d85e8063e4a81c63604a37ee55a82c045123f0ff4660caa2e48076f21fa24.png)
 
 **What went wrong**
 
@@ -226,7 +226,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Narrow printable samples take one cell on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/219/captures/wcwidth-spec-width-narrow--demo.png)
+![Narrow printable samples take one cell on kitty in an isolated X11 window (test demo)](../media/96/96a1189608663ef13b3ff5350abd50fe0dad493265ff0cf5970ed46b0caba91c.png)
 
 **What went wrong**
 
@@ -256,7 +256,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Regional indicators pair into two-cell flags on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/225/captures/wcwidth-spec-width-regional--demo.png)
+![Regional indicators pair into two-cell flags on kitty in an isolated X11 window (test demo)](../media/31/3116d119d5075452bf00d26f93141de5f3ba135515567f918fe8ce32132a6467.png)
 
 **What went wrong**
 
@@ -287,7 +287,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Isolated spacing marks have zero measured advance on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/239/captures/wcwidth-spec-width-spacing-marks--demo.png)
+![Isolated spacing marks have zero measured advance on kitty in an isolated X11 window (test demo)](../media/6f/6f70a99c2d8bbfdb3877b787c3af409bfe9f1ab4e0e6b8ff09ce86cf824ffd17.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -314,7 +314,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Text-style selectors can narrow eligible symbols on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/245/captures/wcwidth-spec-width-vs15--demo.png)
+![Text-style selectors can narrow eligible symbols on kitty in an isolated X11 window (test demo)](../media/87/87ae96467d8a6da73285df70aa0312fba80ef3e15bc538068b3df01cccaaa180.png)
 
 **What went wrong**
 
@@ -343,7 +343,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Emoji-style selectors widen eligible narrow symbols on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/251/captures/wcwidth-spec-width-vs16--demo.png)
+![Emoji-style selectors widen eligible narrow symbols on kitty in an isolated X11 window (test demo)](../media/78/78f72301b069517217c136387e78d4a1ff2c63447c138aa81a6f4508848c1ef5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -370,7 +370,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Wide printable samples take two cells on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/296/captures/wcwidth-spec-width-wide--demo.png)
+![Wide printable samples take two cells on kitty in an isolated X11 window (test demo)](../media/96/96f62f845bc41be7babe3ea2371de3de48c77e6a00902c3472a4f119ca2093dd.png)
 
 **What went wrong**
 
@@ -407,7 +407,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Joined emoji occupy one two-cell cluster on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T123817Z-f97b/run.lisp.evidence/2026-11-17T123817Z-f97b/1/298/captures/wcwidth-spec-width-zwj--demo.png)
+![Joined emoji occupy one two-cell cluster on kitty in an isolated X11 window (test demo)](../media/4b/4bf1fc687b86cf0eb4000ab595da44f1aba6d6e023c2c0d087891134de3961ae.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

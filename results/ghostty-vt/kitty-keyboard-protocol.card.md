@@ -43,7 +43,7 @@ Instead of receiving a typed letter, a program can ask to receive the identity o
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting a letter as a key rather than text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/all-keys-as-escape--demo.svg)
+![Reporting a letter as a key rather than text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/64/64358b03f6d45d79e8aefb9d9f36be95c79bc38178b5e65033ed88213f2e3d37.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -106,7 +106,7 @@ A shortcut can have both an ordinary and a shifted identity. The demo taps Contr
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The shifted identity may be absent; a redundant US base identity is also accepted.
 
-![Including a shifted shortcut identity on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/alternate-key-identity--demo.svg)
+![Including a shifted shortcut identity on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/f7/f75477a7be6f2dc1daeb4b135ae547ffa92b03f9951e9206b1f8028350513633.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -169,7 +169,7 @@ A program can ask for both the key identity and the letter it would type in one 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
 
-![Including the typed letter inside a key report on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/associated-text--demo.svg)
+![Including the typed letter inside a key report on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/d8/d8ff70d4121b742adf92b22cc4c7e048e36bde504b3087efb7854e834cf6e1c2.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -232,7 +232,7 @@ A program can turn off selected keyboard features without disturbing the others.
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 2 8 u.
 
-![Turning off selected keyboard settings on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/clear-selected-flags--demo.svg)
+![Turning off selected keyboard settings on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/84/843416ec08e7d7f258078f35aa055273e80e5d9280aa94e57840170382174f82.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -295,7 +295,7 @@ Control-I and Tab usually send the same character. The demo asks to tell them ap
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Control-I apart from Tab on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/disambiguated-control-i--demo.svg)
+![Telling Control-I apart from Tab on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/39/396f20acd9c555aeabecb6b62e8c0603e10aa3cc99b15d3db8c24854727f8f7d.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -358,7 +358,7 @@ An Escape key can otherwise look like the beginning of a terminal command. The d
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Escape apart from the start of a command on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/disambiguated-escape--demo.svg)
+![Telling Escape apart from the start of a command on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/14/145e6fa509819d61ee44be6a0a98876f31c201f66faf697b48c092815d4bb2ca.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -421,7 +421,7 @@ Not every key report ends in the letter u. The demo taps F3 with unambiguous rep
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping function-key endings distinct on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/functional-key-table--demo.svg)
+![Keeping function-key endings distinct on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/d5/d5f658767a97f58de7fa43fad2bce222b4396424a1bda75d45cde5f3703f9a02.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -484,7 +484,7 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Keeping main and alternate screen settings separate on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/independent-screen-stacks--demo.svg)
+![Keeping main and alternate screen settings separate on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/25/25bbf0d5b9e0c6f090fde05f40a7d7f114dc11cba3de0ac513f91d66f84fe073.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -547,7 +547,7 @@ Making ambiguous shortcuts distinct should still let Enter submit a command. The
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping Enter usable with disambiguation on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/legacy-enter-exception--demo.svg)
+![Keeping Enter usable with disambiguation on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/54/54173bd280e188672c618b5ecca618149168f4824218a034290ae35e74f02421.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -610,7 +610,7 @@ A key report can identify several held modifier keys together. The demo taps Con
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Combining Shift and Control in a key report on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/modifier-mask--demo.svg)
+![Combining Shift and Control in a key report on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/f1/f1252f73b7f77c1653d4590a6f61c859876123b531f98e1c924e8308a341098d.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -673,7 +673,7 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring several saved settings at once on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/multi-pop--demo.svg)
+![Restoring several saved settings at once on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/d7/d790ca40728a8d3acdb0a3094dbc5b10db97d6852a72dcc84e3ff3ff86fb236a.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -736,7 +736,7 @@ Programs can save settings inside other temporary settings, like putting one boo
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring nested keyboard settings in order on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/nested-stack--demo.svg)
+![Restoring nested keyboard settings in order on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/5b/5b7334fe76a93068af890533d0e2e2c8818fc44c7a360500c761662173f1448f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -799,7 +799,7 @@ A program can enable additional keyboard features without losing those already e
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 1 u.
 
-![Adding keyboard settings without clearing others on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/or-flags--demo.svg)
+![Adding keyboard settings without clearing others on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/0e/0eabc165cf0e170ba184d12832e8291b26eed810db87a9659ca5fec2cec961a3.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -862,7 +862,7 @@ A program can restore its last saved keyboard settings. The demo saves setting 1
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring one saved keyboard setting on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/pop-default-one--demo.svg)
+![Restoring one saved keyboard setting on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/42/423243d9f14d5a25916e5b4e9a76b06b934a70f4b3c643ecc9466dda477b3c11.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -925,7 +925,7 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Saving settings with a temporary empty mask on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/push-default-zero--demo.svg)
+![Saving settings with a temporary empty mask on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/e9/e9472aa67c75e8bf9d63ffbd95ae3f94e81ac87010827935e7a4fec6319a28f6.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -988,7 +988,7 @@ Programs can ask which keyboard features are enabled without changing them. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Reading the current keyboard settings on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/query-current-flags--demo.svg)
+![Reading the current keyboard settings on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ec/ec8ee7c6f0ae6eaaeae3be58ee42fd8eeb6065f881644b57410b8485d06843e9.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1051,7 +1051,7 @@ A program can ask when a key is released, not just when it is pressed. The demo 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting when Escape is released on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/release-event--demo.svg)
+![Reporting when Escape is released on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/3e/3e31b6266e16e46a40e8885b495c12c239577675c5742428724bffdf157fefad.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1114,7 +1114,7 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 **What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
 
-![Distinguishing a repeated key from its first press on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/repeat-event--demo.svg)
+![Distinguishing a repeated key from its first press on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/94/942654fad52b1bb79cbfe3639de3c0ebec825ab8c65ebed70d2383ff451377a2.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1177,7 +1177,7 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 8 u.
 
-![Replacing keyboard settings on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/replace-flags--demo.svg)
+![Replacing keyboard settings on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/b4/b4c70087504c86237d20b75492a2816ddf7bff461e77a9260dfb37cc575e66bb.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1240,7 +1240,7 @@ Restoring more saved keyboard settings than exist should turn all extra features
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 0 u.
 
-![Resetting settings after popping past saved levels on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol.lisp.evidence/kitty-keyboard-protocol/keyboard/stack-underflow--demo.svg)
+![Resetting settings after popping past saved levels on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/0f/0f96972669a22a6d5c3f2c60ac11133677f8a4a95a143b4ef12ef1d1bb4186fb.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 

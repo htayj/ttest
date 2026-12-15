@@ -26,7 +26,7 @@ The four arrow keys send cursor movements in normal mode and application reports
 
 **What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
 
-![Arrow keys switch their reports on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-16T201310Z-e06c/run.lisp.evidence/2026-11-16T201310Z-e06c/1/1/captures/dec-vt100-keyboard-decckm-selects-cursor-encoding--demo.png)
+![Arrow keys switch their reports on xterm acting as an eight-bit VT220 (test demo)](../media/e8/e8d57597e1ddbf88f918e4a086e2005b618cd8e11b53cf94368cc33db9c2dfcb.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

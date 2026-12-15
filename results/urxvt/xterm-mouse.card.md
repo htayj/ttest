@@ -38,7 +38,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/2/captures/xterm-mouse-events-normal-reports-press-release--demo.png)
+![Reporting a mouse press and release on rxvt-unicode in an isolated X11 window (test demo)](../media/e6/e69c6ca9cb72afd657666951ba3f05bd430b7daf41015acdd8b04788e62ea024.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -65,7 +65,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/4/captures/xterm-mouse-events-highlight-handshake-completes--demo.png)
+![Finishing a mouse selection handshake on rxvt-unicode in an isolated X11 window (test demo)](../media/4a/4a7d75f85e8c0476633516464f07dac21664f700f595c9b456afa7dda2d88798.png)
 
 **What went wrong**
 
@@ -97,7 +97,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/6/captures/xterm-mouse-events-button-motion-requires-button--demo.png)
+![Reporting motion only while a button is held on rxvt-unicode in an isolated X11 window (test demo)](../media/39/39dd8b77d15c3b29c7257fa3ced9f9d6f473850a32b4e80cc021f97dc328fe8a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -124,7 +124,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/8/captures/xterm-mouse-events-any-motion-reports-movement--demo.png)
+![Reporting motion without a held button on rxvt-unicode in an isolated X11 window (test demo)](../media/45/45b31ac9e31a6944a40e07eff8c1a2265a8b47938ca5ff3c470f06d47f073e4f.png)
 
 **What went wrong**
 
@@ -156,7 +156,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/10/captures/xterm-mouse-events-utf8-encodes-coordinates--demo.png)
+![Encoding a distant mouse column as UTF-8 on rxvt-unicode in an isolated X11 window (test demo)](../media/89/89d2dff7119b732afb7904947c0496a26b9df01cb121246c7175e5e226264bbb.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -183,7 +183,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/12/captures/xterm-mouse-events-sgr-encodes-press-release--demo.png)
+![Distinguishing mouse press from release on rxvt-unicode in an isolated X11 window (test demo)](../media/7b/7bf1e3d192c100842b98ac20259d5f77a9830e2ebf20fb15fa7018704ee8a193.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -210,7 +210,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/14/captures/xterm-mouse-events-urxvt-encodes-coordinates--demo.png)
+![Writing mouse coordinates as decimal numbers on rxvt-unicode in an isolated X11 window (test demo)](../media/8c/8cd6ef0b1308e2e72045a626d83f658f2e3773cfa0009fa8e00b1eda7e39a824.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -237,7 +237,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/16/captures/xterm-mouse-events-sgr-pixel-uses-text-pixels--demo.png)
+![Reporting mouse position in pixels on rxvt-unicode in an isolated X11 window (test demo)](../media/ad/ad5e8d5d012e42504571acddc7d0d5230dabf8316a7f48fadbb347bf2e3706fc.png)
 
 **What went wrong**
 
@@ -269,7 +269,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/18/captures/xterm-mouse-events-focus-reports-transitions--demo.png)
+![Reporting when the window loses and regains focus on rxvt-unicode in an isolated X11 window (test demo)](../media/fc/fc4cd6d45462828062d933fa3ec5b6f71e66a3d2b04a2ab4055161165f313c52.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -296,7 +296,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/22/captures/xterm-mouse-modes-mouse-tracking-modes-are-stored--demo.png)
+![Turning mouse reporting on and off on rxvt-unicode in an isolated X11 window (test demo)](../media/94/94b5b06f7e0f95b3b89e711ff554f94c7929f93b3e6f793c24e200cc080bbc81.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -323,7 +323,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/25/captures/xterm-mouse-modes-mouse-protocols-are-mutually-exclusive--demo.png)
+![Only one kind of mouse reporting at a time on rxvt-unicode in an isolated X11 window (test demo)](../media/c2/c23b41262b0acff747bf460cd311ef45378d799c4f21299ba525e9c5a3c66d89.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -350,7 +350,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/28/captures/xterm-mouse-modes-mouse-encodings-are-mutually-exclusive--demo.png)
+![Choosing how mouse reports are spelled on rxvt-unicode in an isolated X11 window (test demo)](../media/7c/7c0080643267346a07c551d577ec54229452b6bf3df568031ed76f9bd3d337b2.png)
 
 **What went wrong**
 
@@ -382,7 +382,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-20T222900Z-2d95/run.lisp.evidence/2026-11-20T222900Z-2d95/1/30/captures/xterm-mouse-modes-focus-event-mode-is-stored--demo.png)
+![Asking to be told when the window gains or loses focus on rxvt-unicode in an isolated X11 window (test demo)](../media/f7/f7fd071e0f0b1321515b44abb90251e2bfe68d5917e3d83b5f37d53fc23c4221.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

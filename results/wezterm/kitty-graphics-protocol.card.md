@@ -33,21 +33,21 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](pairs/2026-12-01T023003Z-a085/run.lisp.evidence/2026-12-01T023003Z-a085/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](../media/09/09e1cb55d17eabec62145c41ad38fa405d8d26bfe1ad5fd21a33f5c9266c25be.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](pairs/2026-12-01T023003Z-a085/run.lisp.evidence/2026-12-01T023003Z-a085/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](../media/f6/f6a8458f0430d8f7ed90e7fc505642dd0cc69bb50bd93c51901b545b6f34c17c.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](pairs/2026-12-01T023003Z-a085/run.lisp.evidence/2026-12-01T023003Z-a085/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](../media/8b/8b78c98c0a51d7d56860bd075f869e0eeb9cadf2c0105b45887b589a5a3f28b7.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](pairs/2026-12-01T023003Z-a085/run.lisp.evidence/2026-12-01T023003Z-a085/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](../media/09/09e1cb55d17eabec62145c41ad38fa405d8d26bfe1ad5fd21a33f5c9266c25be.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](pairs/2026-12-01T023003Z-a085/run.lisp.evidence/2026-12-01T023003Z-a085/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](../media/09/09e1cb55d17eabec62145c41ad38fa405d8d26bfe1ad5fd21a33f5c9266c25be.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](pairs/2026-12-01T023003Z-a085/run.lisp.evidence/2026-12-01T023003Z-a085/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](../media/26/26d9b567d2e4371ca9ef2c2e745590e51384cfc2b0f299fdf0dc9595d4fea072.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](pairs/2026-12-01T023003Z-a085/run.lisp.evidence/2026-12-01T023003Z-a085/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](../media/37/3701be6d6903053a643a1f08f35bff5187a28f605820d2093539ef2a3084e6c8.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](pairs/2026-12-01T023003Z-a085/run.lisp.evidence/2026-12-01T023003Z-a085/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](../media/09/09e1cb55d17eabec62145c41ad38fa405d8d26bfe1ad5fd21a33f5c9266c25be.png)
 
 ttest took one picture just before the squares were drawn and one after, each with a fresh light-and-dark strip so that an old picture cannot pass for a new one. In the later picture every pixel of the three squares has exactly the colour that was sent, and no other pixel changed. No stored reference picture is used.
 
@@ -77,7 +77,7 @@ A program can send one red dot as a trial picture. The terminal should report th
 
 **What you should see:** The picture trial is invisible. Expected reply and Observed reply should both identify the trial image and end in OK. The terminal is also asked to identify itself after the trial so a missing graphics reply cannot leave the program waiting indefinitely.
 
-![Trying a tiny picture without keeping it on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T104630Z-cc30/run.lisp.evidence/2026-11-17T104630Z-cc30/1/4/captures/kitty-graphics-protocol-graphics-query-rgb-replies--demo.png)
+![Trying a tiny picture without keeping it on WezTerm in an isolated X11 window (test demo)](../media/d1/d1b66381495674ce614f56daa167ba8ad46c56fa68f8fa0ec89172b48674a68d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -104,7 +104,7 @@ A picture request cannot name both an exact image and an image number. This tria
 
 **What you should see:** No picture should be drawn. Expected reply names EINVAL, and Observed reply should begin with the same identifier fields and EINVAL error name. Any explanation after the error name can differ or be absent.
 
-![Rejecting two conflicting picture identifiers on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T104630Z-cc30/run.lisp.evidence/2026-11-17T104630Z-cc30/1/6/captures/kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix--demo.png)
+![Rejecting two conflicting picture identifiers on WezTerm in an isolated X11 window (test demo)](../media/ea/ea0e53aa07a7978f9edb4320bb89aa40b5dd77715447b41c68fd6bd2448f58a0.png)
 
 **What went wrong**
 
@@ -136,7 +136,7 @@ Trying a picture is different from saving it. After a successful trial, this pro
 
 **What you should see:** No picture should be drawn. The trial first receives OK. Expected reply then names ENOENT for the attempted display, and Observed reply should start with that same image, placement and error name.
 
-![A trial picture is not saved for later display on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T104630Z-cc30/run.lisp.evidence/2026-11-17T104630Z-cc30/1/8/captures/kitty-graphics-protocol-graphics-query-does-not-store--demo.png)
+![A trial picture is not saved for later display on WezTerm in an isolated X11 window (test demo)](../media/43/43bfbd8d76fc70f5d405838cdb73e50ac8eea2d036826368841a08d7cec60913.png)
 
 **What went wrong**
 
@@ -168,7 +168,7 @@ Programs can upload a small picture now and display it later. This trial sends a
 
 **What you should see:** Only the text labels should be visible; this is a save-only request, not a display request. Expected reply and Observed reply should identify the saved image and end in OK. This reply check does not prove that a picture can be drawn.
 
-![Saving a picture without asking to show it on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T104630Z-cc30/run.lisp.evidence/2026-11-17T104630Z-cc30/1/10/captures/kitty-graphics-protocol-graphics-transmission-acknowledged--demo.png)
+![Saving a picture without asking to show it on WezTerm in an isolated X11 window (test demo)](../media/93/93302e1e82a9d5f60fc51ce77f6e07e353877b6d2bfdeb0cbeeb6c9b83e3f0b2.png)
 
 **What went wrong**
 
@@ -200,7 +200,7 @@ After saving a two-by-two red picture, the program asks to put it at a labelled 
 
 **What you should see:** A tiny red square should sit at row 12, column 10, immediately below the location label. Expected reply and Observed reply should end in OK and name the same image and placement. The scored claim here is the reply, not the square appearance.
 
-![Acknowledging a request to show a saved red square on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T104630Z-cc30/run.lisp.evidence/2026-11-17T104630Z-cc30/1/12/captures/kitty-graphics-protocol-graphics-placement-acknowledged--demo.png)
+![Acknowledging a request to show a saved red square on WezTerm in an isolated X11 window (test demo)](../media/37/37b16fe05ad4662bd36d61a072e8a4d6d9593cc50307072a3efa4792d7394516.png)
 
 **What went wrong**
 
@@ -232,7 +232,7 @@ An application may accidentally request an image the terminal does not have. The
 
 **What you should see:** No picture should be drawn. Expected reply names ENOENT for the requested picture and placement, and Observed reply should begin with those same identifiers and error name. The explanation after the colon is not prescribed.
 
-![Asking for a picture that was never saved on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T104630Z-cc30/run.lisp.evidence/2026-11-17T104630Z-cc30/1/14/captures/kitty-graphics-protocol-graphics-missing-image-enoent--demo.png)
+![Asking for a picture that was never saved on WezTerm in an isolated X11 window (test demo)](../media/92/920faeb0562f2bf183a6ea57ad0515dd5b110b83ed54c26b955dc6846f233b51.png)
 
 **What went wrong**
 
@@ -264,7 +264,7 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 
 **What you should see:** No picture should remain or appear. The upload first receives OK. After deletion, Expected reply names ENOENT for the display attempt, and Observed reply should begin with the same identifiers and error name.
 
-![Removing a saved picture so it cannot be shown again on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T104630Z-cc30/run.lisp.evidence/2026-11-17T104630Z-cc30/1/16/captures/kitty-graphics-protocol-graphics-delete-frees-image--demo.png)
+![Removing a saved picture so it cannot be shown again on WezTerm in an isolated X11 window (test demo)](../media/31/314344241793572cdbec0d20c99ae18d8b9ee9893076c492a5c0d8c865b6646c.png)
 
 **What went wrong**
 

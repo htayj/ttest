@@ -26,7 +26,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T235841Z-b100/run.lisp.evidence/2026-11-24T235841Z-b100/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on common-term in an isolated X11 window (test demo)](../media/62/62af7740e5c4891a82e48b8b4acaa941b790e881b2b3d48e72e1f7668ccbf793.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

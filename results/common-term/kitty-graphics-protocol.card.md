@@ -33,21 +33,21 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](pairs/2026-12-01T022510Z-33d9/run.lisp.evidence/2026-12-01T022510Z-33d9/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](../media/73/73a6ce09e7490061e8d9b92c2baa157a9375e404092f086c169259e85f142fb7.png)
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](pairs/2026-12-01T022510Z-33d9/run.lisp.evidence/2026-12-01T022510Z-33d9/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](../media/31/31883cf37dc53aa6e456632a70df78f165ea0884de50b46b8447c36bf4bc8d27.png)
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](pairs/2026-12-01T022510Z-33d9/run.lisp.evidence/2026-12-01T022510Z-33d9/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](../media/39/392bbae36039297b54954b66d674e505991cd4e0d13b046073ceb05401e47bdf.png)
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](pairs/2026-12-01T022510Z-33d9/run.lisp.evidence/2026-12-01T022510Z-33d9/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](../media/b8/b843e5a1af45bf2fb6d2f0c7a103b0a5868c302652561572b9bc6a2ded808bae.png)
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](pairs/2026-12-01T022510Z-33d9/run.lisp.evidence/2026-12-01T022510Z-33d9/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](../media/75/754229454b37cc6d9b12a5fc48de2beee702221b1e42dc379e4729c690172e2d.png)
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](pairs/2026-12-01T022510Z-33d9/run.lisp.evidence/2026-12-01T022510Z-33d9/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](../media/cf/cf99046a32fdf051540068eb9d41d49f666de49092547b1376ddb88a4a3a19fb.png)
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](pairs/2026-12-01T022510Z-33d9/run.lisp.evidence/2026-12-01T022510Z-33d9/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](../media/88/8824451bbfb7a2aafbf47f53c21fe62e71eaac6fd509428f3fe03913ed474928.png)
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](pairs/2026-12-01T022510Z-33d9/run.lisp.evidence/2026-12-01T022510Z-33d9/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](../media/2e/2e5390ef52d31694572d261c6311d8d158fdf2bd501f263e9b404582c15bb407.png)
 
 **Why this could not be scored**
 
@@ -82,7 +82,7 @@ A program can send one red dot as a trial picture. The terminal should report th
 
 **What you should see:** The picture trial is invisible. Expected reply and Observed reply should both identify the trial image and end in OK. The terminal is also asked to identify itself after the trial so a missing graphics reply cannot leave the program waiting indefinitely.
 
-![Trying a tiny picture without keeping it on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/4/captures/kitty-graphics-protocol-graphics-query-rgb-replies--demo.png)
+![Trying a tiny picture without keeping it on common-term in an isolated X11 window (test demo)](../media/d5/d5abb8e8793c8d41bd0d173935738c01727134d8e58a631a350542caa8d8e3ba.png)
 
 **What went wrong**
 
@@ -114,7 +114,7 @@ A picture request cannot name both an exact image and an image number. This tria
 
 **What you should see:** No picture should be drawn. Expected reply names EINVAL, and Observed reply should begin with the same identifier fields and EINVAL error name. Any explanation after the error name can differ or be absent.
 
-![Rejecting two conflicting picture identifiers on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/6/captures/kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix--demo.png)
+![Rejecting two conflicting picture identifiers on common-term in an isolated X11 window (test demo)](../media/5c/5c33f0861f943682fbbb29289b07dc4e85f4eb47897297b1a3cff7919444fd3c.png)
 
 **What went wrong**
 
@@ -146,7 +146,7 @@ Trying a picture is different from saving it. After a successful trial, this pro
 
 **What you should see:** No picture should be drawn. The trial first receives OK. Expected reply then names ENOENT for the attempted display, and Observed reply should start with that same image, placement and error name.
 
-![A trial picture is not saved for later display on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/8/captures/kitty-graphics-protocol-graphics-query-does-not-store--demo.png)
+![A trial picture is not saved for later display on common-term in an isolated X11 window (test demo)](../media/4a/4a102eb052531c3e8b680e62422a8acc77406bdcdad5ea0e8e434f8f898c00e4.png)
 
 **What went wrong**
 
@@ -178,7 +178,7 @@ Programs can upload a small picture now and display it later. This trial sends a
 
 **What you should see:** Only the text labels should be visible; this is a save-only request, not a display request. Expected reply and Observed reply should identify the saved image and end in OK. This reply check does not prove that a picture can be drawn.
 
-![Saving a picture without asking to show it on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/10/captures/kitty-graphics-protocol-graphics-transmission-acknowledged--demo.png)
+![Saving a picture without asking to show it on common-term in an isolated X11 window (test demo)](../media/05/05cdfce250d52bbc4f791f2a1661c27c56e1c652b354fdd235d2f8b016b4ba22.png)
 
 **What went wrong**
 
@@ -210,7 +210,7 @@ After saving a two-by-two red picture, the program asks to put it at a labelled 
 
 **What you should see:** A tiny red square should sit at row 12, column 10, immediately below the location label. Expected reply and Observed reply should end in OK and name the same image and placement. The scored claim here is the reply, not the square appearance.
 
-![Acknowledging a request to show a saved red square on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/12/captures/kitty-graphics-protocol-graphics-placement-acknowledged--demo.png)
+![Acknowledging a request to show a saved red square on common-term in an isolated X11 window (test demo)](../media/09/099882923770a4074767dc2a8eda997aad1632d424215280f672edd64df2c3de.png)
 
 **What went wrong**
 
@@ -242,7 +242,7 @@ An application may accidentally request an image the terminal does not have. The
 
 **What you should see:** No picture should be drawn. Expected reply names ENOENT for the requested picture and placement, and Observed reply should begin with those same identifiers and error name. The explanation after the colon is not prescribed.
 
-![Asking for a picture that was never saved on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/14/captures/kitty-graphics-protocol-graphics-missing-image-enoent--demo.png)
+![Asking for a picture that was never saved on common-term in an isolated X11 window (test demo)](../media/14/14a2c8dc13fce7fc143310c060c788f73d46a576360a7688db1821a16565ed96.png)
 
 **What went wrong**
 
@@ -274,7 +274,7 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 
 **What you should see:** No picture should remain or appear. The upload first receives OK. After deletion, Expected reply names ENOENT for the display attempt, and Observed reply should begin with the same identifiers and error name.
 
-![Removing a saved picture so it cannot be shown again on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/16/captures/kitty-graphics-protocol-graphics-delete-frees-image--demo.png)
+![Removing a saved picture so it cannot be shown again on common-term in an isolated X11 window (test demo)](../media/5d/5d0d7c98afee8337802d2eb509ee58470925c1334e2c8d6d7bd75c51e67539a3.png)
 
 **What went wrong**
 

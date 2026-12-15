@@ -38,7 +38,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/2/captures/xterm-mouse-events-normal-reports-press-release--demo.png)
+![Reporting a mouse press and release on kitty in an isolated X11 window (test demo)](../media/06/0604a34ab29f76a8817111432359537f5b9802ca2141afa27f5ebeefb8491808.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -65,7 +65,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/4/captures/xterm-mouse-events-highlight-handshake-completes--demo.png)
+![Finishing a mouse selection handshake on kitty in an isolated X11 window (test demo)](../media/1d/1d20456e52c2670b471526fac5bd1d66731554d55ab3870410dc504f96c9cfa5.png)
 
 **What went wrong**
 
@@ -97,7 +97,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/6/captures/xterm-mouse-events-button-motion-requires-button--demo.png)
+![Reporting motion only while a button is held on kitty in an isolated X11 window (test demo)](../media/f7/f792a3873c3c433bc223cdcecb229ce20b67d9f903fa0c8bcce5909007a4811a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -124,7 +124,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/8/captures/xterm-mouse-events-any-motion-reports-movement--demo.png)
+![Reporting motion without a held button on kitty in an isolated X11 window (test demo)](../media/20/20217b056cbc2cb7494a774e63cc688bb35aac82485080c0ec911ddd4e5c290e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -151,7 +151,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/10/captures/xterm-mouse-events-utf8-encodes-coordinates--demo.png)
+![Encoding a distant mouse column as UTF-8 on kitty in an isolated X11 window (test demo)](../media/e5/e527ad2453fecf7b4c652b47f529a49bbb264a7edc71a2c1a0a45f1058e8e458.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -178,7 +178,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/12/captures/xterm-mouse-events-sgr-encodes-press-release--demo.png)
+![Distinguishing mouse press from release on kitty in an isolated X11 window (test demo)](../media/d9/d962396d21d17dd73e3e926dae1b967fc9b94035eb526e07a0954e1daa0b9117.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -205,7 +205,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/14/captures/xterm-mouse-events-urxvt-encodes-coordinates--demo.png)
+![Writing mouse coordinates as decimal numbers on kitty in an isolated X11 window (test demo)](../media/0f/0ff4fa4fe14678cbd7b179e48840a50e95c23e9df2f108417d2c3d264681645c.png)
 
 **What went wrong**
 
@@ -237,7 +237,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/16/captures/xterm-mouse-events-sgr-pixel-uses-text-pixels--demo.png)
+![Reporting mouse position in pixels on kitty in an isolated X11 window (test demo)](../media/b4/b45a1a090c87db2ee05566003915f6d1368a418452764379dd3287aef82e8b37.png)
 
 **What went wrong**
 
@@ -269,7 +269,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/18/captures/xterm-mouse-events-focus-reports-transitions--demo.png)
+![Reporting when the window loses and regains focus on kitty in an isolated X11 window (test demo)](../media/51/51efdb11489dcc0e5babf0fc3b17243493229cfb36a8fa4afcd40c201f20c6c6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -296,7 +296,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/22/captures/xterm-mouse-modes-mouse-tracking-modes-are-stored--demo.png)
+![Turning mouse reporting on and off on kitty in an isolated X11 window (test demo)](../media/b5/b5ec8be6d33c3188fb353740f0cd0ae6a74101832cdb4e269249336d4703f5dc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -323,7 +323,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/25/captures/xterm-mouse-modes-mouse-protocols-are-mutually-exclusive--demo.png)
+![Only one kind of mouse reporting at a time on kitty in an isolated X11 window (test demo)](../media/38/38d353a07d3abf224c85d36d6de1e047689cdb2b6544a732d3f4629506ddc3e1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -350,7 +350,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/28/captures/xterm-mouse-modes-mouse-encodings-are-mutually-exclusive--demo.png)
+![Choosing how mouse reports are spelled on kitty in an isolated X11 window (test demo)](../media/c5/c55acd3faa089049afed1233040fb3063fb0cd030cb8a0167229c3d553a9ab9a.png)
 
 **What went wrong**
 
@@ -380,7 +380,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on kitty in an isolated X11 window (test demo)](pairs/2026-11-16T201517Z-d835/run.lisp.evidence/2026-11-16T201517Z-d835/1/30/captures/xterm-mouse-modes-focus-event-mode-is-stored--demo.png)
+![Asking to be told when the window gains or loses focus on kitty in an isolated X11 window (test demo)](../media/69/692aeeeb53fa2d81fb5259afb78c8b7932297c16a07121d21f8a465add5ce444.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -28,7 +28,7 @@ Programs can briefly hold visible updates while drawing. This example turns that
 
 **What you should see:** The terminal answer should say the switch is reset (2), matching Correct answer. The scored check also asks while the switch is set.
 
-![Remembering the screen-update switch on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T122231Z-0dee/run.lisp.evidence/2026-11-18T122231Z-0dee/1/1/captures/synchronized-output-2026-modes-sync-mode-is-stored--demo.png)
+![Remembering the screen-update switch on xterm acting as an eight-bit VT220 (test demo)](../media/b1/b111b3c8c73f5b7fb9faf14a0d3613f07a56cc5acaad3b4f19c5c342b6b18856.png)
 
 **Why this could not be scored**
 
@@ -60,7 +60,7 @@ Holding the visible picture must not stop the terminal reading drawing instructi
 
 **What you should see:** ABC appears on row 5 after release. Terminal answered should report row 5, column 13; that answer was collected before the hold was released.
 
-![Drawing commands still run while updates are held on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T122320Z-1338/run.lisp.evidence/2026-11-18T122320Z-1338/1/1/captures/synchronized-output-2026-reports-sync-keeps-parser-running--demo.png)
+![Drawing commands still run while updates are held on xterm acting as an eight-bit VT220 (test demo)](../media/0b/0be5a496c2b39ce9ff4c4ce2bf264ecb3030348b324bcd799055257fdc7e3e6c.png)
 
 **Why this could not be scored**
 
@@ -92,15 +92,15 @@ A program can finish drawing a replacement picture before showing it. This demo 
 
 **What you should see:** The before image and held animation should show red WAIT. After explicit release, green DONE should appear in the released animation. Read actual capture timestamps; early change is an observation, not a claim about a universal timeout.
 
-![Hold keeps WAIT; explicit release shows DONE on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T122414Z-df47/run.lisp.evidence/2026-11-18T122414Z-df47/1/1/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-held.gif)
+![Hold keeps WAIT; explicit release shows DONE on xterm acting as an eight-bit VT220 (test demo)](../media/a9/a9c8d06385cd499c41e95dbefa631e95398da760c36a2456a7fddb5499932882.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T122414Z-df47/run.lisp.evidence/2026-11-18T122414Z-df47/1/1/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-released.gif)
+![Hold keeps WAIT; explicit release shows DONE on xterm acting as an eight-bit VT220 (test demo)](../media/a9/a9c8d06385cd499c41e95dbefa631e95398da760c36a2456a7fddb5499932882.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T122414Z-df47/run.lisp.evidence/2026-11-18T122414Z-df47/1/1/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-before.png)
+![Hold keeps WAIT; explicit release shows DONE on xterm acting as an eight-bit VT220 (test demo)](../media/c0/c0a1752b13cb8c2ec5a6fae18deef3d8d5f761080225df9b54056c7cbad4d016.png)
 
 **Why this could not be scored**
 

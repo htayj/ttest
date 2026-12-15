@@ -45,7 +45,7 @@ Instead of receiving a typed letter, a program can ask to receive the identity o
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting a letter as a key rather than text on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T131951Z-838e/run.lisp.evidence/2026-11-18T131951Z-838e/1/1/captures/kitty-keyboard-protocol-keyboard-all-keys-as-escape--demo.png)
+![Reporting a letter as a key rather than text on xterm with a VT220 programmable keyboard (test demo)](../media/0f/0f4b26a535561271a67a6950f0080a63c25a474c31dc6fdd9cc51835c32d47a9.png)
 
 **What went wrong**
 
@@ -75,7 +75,7 @@ A shortcut can have both an ordinary and a shifted identity. The demo taps Contr
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The shifted identity may be absent; a redundant US base identity is also accepted.
 
-![Including a shifted shortcut identity on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T132144Z-8d3c/run.lisp.evidence/2026-11-18T132144Z-8d3c/1/1/captures/kitty-keyboard-protocol-keyboard-alternate-key-identity--demo.png)
+![Including a shifted shortcut identity on xterm with a VT220 programmable keyboard (test demo)](../media/6c/6c0a5b639959f43ff44653dab1baaa997b4841d234f7771464f7f072ffdbfd25.png)
 
 **What went wrong**
 
@@ -105,7 +105,7 @@ A program can ask for both the key identity and the letter it would type in one 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
 
-![Including the typed letter inside a key report on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T132234Z-23b4/run.lisp.evidence/2026-11-18T132234Z-23b4/1/1/captures/kitty-keyboard-protocol-keyboard-associated-text--demo.png)
+![Including the typed letter inside a key report on xterm with a VT220 programmable keyboard (test demo)](../media/15/15b7dae8d9a229e97653ec289600609c1fc12b8a776c713b1dcc6c8f61c050c4.png)
 
 **What went wrong**
 
@@ -135,7 +135,7 @@ A program can turn off selected keyboard features without disturbing the others.
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 2 8 u.
 
-![Turning off selected keyboard settings on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T132323Z-1b38/run.lisp.evidence/2026-11-18T132323Z-1b38/1/1/captures/kitty-keyboard-protocol-keyboard-clear-selected-flags--demo.png)
+![Turning off selected keyboard settings on xterm with a VT220 programmable keyboard (test demo)](../media/5c/5c2d79dff7c6b32dabb11ba826b42fdbe2566ae2f789f9029707ffd367adcc1e.png)
 
 **What went wrong**
 
@@ -165,7 +165,7 @@ Control-I and Tab usually send the same character. The demo asks to tell them ap
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Control-I apart from Tab on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T132412Z-ef9e/run.lisp.evidence/2026-11-18T132412Z-ef9e/1/1/captures/kitty-keyboard-protocol-keyboard-disambiguated-control-i--demo.png)
+![Telling Control-I apart from Tab on xterm with a VT220 programmable keyboard (test demo)](../media/8a/8aed440f0f14c4b89110c86bcc5a5489674bad9c01217091dace495024017797.png)
 
 **What went wrong**
 
@@ -195,7 +195,7 @@ An Escape key can otherwise look like the beginning of a terminal command. The d
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Escape apart from the start of a command on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T132502Z-545a/run.lisp.evidence/2026-11-18T132502Z-545a/1/1/captures/kitty-keyboard-protocol-keyboard-disambiguated-escape--demo.png)
+![Telling Escape apart from the start of a command on xterm with a VT220 programmable keyboard (test demo)](../media/12/12d908d74d712b077b2466bebc58443e953835d9d73400945ea95ef489d4f173.png)
 
 **What went wrong**
 
@@ -225,7 +225,7 @@ Not every key report ends in the letter u. The demo taps F3 with unambiguous rep
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping function-key endings distinct on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T132554Z-5e96/run.lisp.evidence/2026-11-18T132554Z-5e96/1/1/captures/kitty-keyboard-protocol-keyboard-functional-key-table--demo.png)
+![Keeping function-key endings distinct on xterm with a VT220 programmable keyboard (test demo)](../media/d9/d925e79828f2f70fa6b328988c84fd34f9eeb3386ce00139bab8d1674cc42b5d.png)
 
 **What went wrong**
 
@@ -255,7 +255,7 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Keeping main and alternate screen settings separate on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T132645Z-89d9/run.lisp.evidence/2026-11-18T132645Z-89d9/1/1/captures/kitty-keyboard-protocol-keyboard-independent-screen-stacks--demo.png)
+![Keeping main and alternate screen settings separate on xterm with a VT220 programmable keyboard (test demo)](../media/74/7403f70222a30f3819c7727cb48c3809f7141dc01265f498d8034a5eee2257a2.png)
 
 **What went wrong**
 
@@ -285,7 +285,7 @@ Making ambiguous shortcuts distinct should still let Enter submit a command. The
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping Enter usable with disambiguation on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T132738Z-56fb/run.lisp.evidence/2026-11-18T132738Z-56fb/1/1/captures/kitty-keyboard-protocol-keyboard-legacy-enter-exception--demo.png)
+![Keeping Enter usable with disambiguation on xterm with a VT220 programmable keyboard (test demo)](../media/ad/ad2701996d280dcd443588f1bce727f04e367a48a6374c384dc683a09d144911.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -312,7 +312,7 @@ A key report can identify several held modifier keys together. The demo taps Con
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Combining Shift and Control in a key report on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T132934Z-d2bc/run.lisp.evidence/2026-11-18T132934Z-d2bc/1/1/captures/kitty-keyboard-protocol-keyboard-modifier-mask--demo.png)
+![Combining Shift and Control in a key report on xterm with a VT220 programmable keyboard (test demo)](../media/87/878e9422989baf8b8d7a896d23d5afdc4d0b1871e39c647f5d78a96564b22889.png)
 
 **What went wrong**
 
@@ -342,7 +342,7 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring several saved settings at once on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133028Z-e235/run.lisp.evidence/2026-11-18T133028Z-e235/1/1/captures/kitty-keyboard-protocol-keyboard-multi-pop--demo.png)
+![Restoring several saved settings at once on xterm with a VT220 programmable keyboard (test demo)](../media/9d/9d134742f2c216ff9e58af88bbddab46c2e6f7211b40c4e1261fc0bda7f905e7.png)
 
 **What went wrong**
 
@@ -372,7 +372,7 @@ Programs can save settings inside other temporary settings, like putting one boo
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring nested keyboard settings in order on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133121Z-0509/run.lisp.evidence/2026-11-18T133121Z-0509/1/1/captures/kitty-keyboard-protocol-keyboard-nested-stack--demo.png)
+![Restoring nested keyboard settings in order on xterm with a VT220 programmable keyboard (test demo)](../media/e3/e31f2cb139a75083680b732d8022b7c01d9b342f07cf2d8016b9ceeab0b8729d.png)
 
 **What went wrong**
 
@@ -402,7 +402,7 @@ A program can enable additional keyboard features without losing those already e
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 1 u.
 
-![Adding keyboard settings without clearing others on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133213Z-51e9/run.lisp.evidence/2026-11-18T133213Z-51e9/1/1/captures/kitty-keyboard-protocol-keyboard-or-flags--demo.png)
+![Adding keyboard settings without clearing others on xterm with a VT220 programmable keyboard (test demo)](../media/b0/b090f9db07e50294b07eca08dd4802f9f5a5f5e147eb8a78e005d1e8e8071001.png)
 
 **What went wrong**
 
@@ -432,7 +432,7 @@ A program can restore its last saved keyboard settings. The demo saves setting 1
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring one saved keyboard setting on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133302Z-5527/run.lisp.evidence/2026-11-18T133302Z-5527/1/1/captures/kitty-keyboard-protocol-keyboard-pop-default-one--demo.png)
+![Restoring one saved keyboard setting on xterm with a VT220 programmable keyboard (test demo)](../media/55/5573a780bcc9775d6d261f421dc5b0f5bba1ede86facffbacd74a0b4aa4b1f96.png)
 
 **What went wrong**
 
@@ -462,7 +462,7 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Saving settings with a temporary empty mask on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133351Z-2980/run.lisp.evidence/2026-11-18T133351Z-2980/1/1/captures/kitty-keyboard-protocol-keyboard-push-default-zero--demo.png)
+![Saving settings with a temporary empty mask on xterm with a VT220 programmable keyboard (test demo)](../media/f5/f554ab630b12561cd4e8e868af298c27c696c49616771362e87cf89c811bea1f.png)
 
 **What went wrong**
 
@@ -492,7 +492,7 @@ Programs can ask which keyboard features are enabled without changing them. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Reading the current keyboard settings on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133439Z-c238/run.lisp.evidence/2026-11-18T133439Z-c238/1/1/captures/kitty-keyboard-protocol-keyboard-query-current-flags--demo.png)
+![Reading the current keyboard settings on xterm with a VT220 programmable keyboard (test demo)](../media/79/792d87918d092c213824b33b095f226596d6aaa2122dc3580789e5e1554dcf2e.png)
 
 **What went wrong**
 
@@ -522,7 +522,7 @@ A program can ask when a key is released, not just when it is pressed. The demo 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting when Escape is released on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133529Z-3e34/run.lisp.evidence/2026-11-18T133529Z-3e34/1/1/captures/kitty-keyboard-protocol-keyboard-release-event--demo.png)
+![Reporting when Escape is released on xterm with a VT220 programmable keyboard (test demo)](../media/3e/3e1ec00d343c325e5e3588912588fa2ec232f9765ee0551bf065ad53bc8553b5.png)
 
 **What went wrong**
 
@@ -552,7 +552,7 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 **What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
 
-![Distinguishing a repeated key from its first press on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133619Z-c004/run.lisp.evidence/2026-11-18T133619Z-c004/1/1/captures/kitty-keyboard-protocol-keyboard-repeat-event--demo.png)
+![Distinguishing a repeated key from its first press on xterm with a VT220 programmable keyboard (test demo)](../media/fb/fba4fbb1aa241696d89896d8bbb60eae28f40d644ffee9c4b66e3c9d7153ba67.png)
 
 **Why this could not be scored**
 
@@ -584,7 +584,7 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 8 u.
 
-![Replacing keyboard settings on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133708Z-c784/run.lisp.evidence/2026-11-18T133708Z-c784/1/1/captures/kitty-keyboard-protocol-keyboard-replace-flags--demo.png)
+![Replacing keyboard settings on xterm with a VT220 programmable keyboard (test demo)](../media/f4/f43bcf09f22869aa05d6b1c3374ff99531f2b08b78ecdfc194cb158eb9922495.png)
 
 **What went wrong**
 
@@ -614,7 +614,7 @@ Restoring more saved keyboard settings than exist should turn all extra features
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 0 u.
 
-![Resetting settings after popping past saved levels on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133758Z-1079/run.lisp.evidence/2026-11-18T133758Z-1079/1/1/captures/kitty-keyboard-protocol-keyboard-stack-underflow--demo.png)
+![Resetting settings after popping past saved levels on xterm with a VT220 programmable keyboard (test demo)](../media/d8/d8b98a85f10011d94794cce95dff84abcd06fda4853f4bdb7737cfdd25a2bcff.png)
 
 **What went wrong**
 

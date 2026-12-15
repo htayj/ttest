@@ -33,21 +33,21 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test scored)](pairs/2026-12-01T022605Z-240d/run.lisp.evidence/2026-12-01T022605Z-240d/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test scored)](../media/15/15034be6799035a6c43783bc2a112701275942ac9ab9f7a94cd33116bcfa9e95.png)
 
-![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test scored)](pairs/2026-12-01T022605Z-240d/run.lisp.evidence/2026-12-01T022605Z-240d/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test scored)](../media/ad/ad3daf34f7ee01615a15246c0e2c10490053109ae1eeefea6096882e97df1fd1.png)
 
-![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test scored)](pairs/2026-12-01T022605Z-240d/run.lisp.evidence/2026-12-01T022605Z-240d/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test scored)](../media/90/906c0d7f1a0802754b0cd1d21cc72bd663d2a4730f84cb769a18a5e144793b0c.png)
 
-![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test scored)](pairs/2026-12-01T022605Z-240d/run.lisp.evidence/2026-12-01T022605Z-240d/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test scored)](../media/15/15034be6799035a6c43783bc2a112701275942ac9ab9f7a94cd33116bcfa9e95.png)
 
-![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T022605Z-240d/run.lisp.evidence/2026-12-01T022605Z-240d/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test demo)](../media/15/15034be6799035a6c43783bc2a112701275942ac9ab9f7a94cd33116bcfa9e95.png)
 
-![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T022605Z-240d/run.lisp.evidence/2026-12-01T022605Z-240d/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test demo)](../media/c4/c42bbb4f6b2c77acbea757885c1c6e9d24f481ea7f6d0560da09709e4deb836f.png)
 
-![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T022605Z-240d/run.lisp.evidence/2026-12-01T022605Z-240d/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test demo)](../media/c0/c0982ba71f13dbdbffb07696743fff97e5cf32e3897315aa3a40acdfc42d27eb.png)
 
-![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T022605Z-240d/run.lisp.evidence/2026-12-01T022605Z-240d/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on foot on an isolated Wayland display (test demo)](../media/15/15034be6799035a6c43783bc2a112701275942ac9ab9f7a94cd33116bcfa9e95.png)
 
 **What went wrong**
 
@@ -82,7 +82,7 @@ A program can send one red dot as a trial picture. The terminal should report th
 
 **What you should see:** The picture trial is invisible. Expected reply and Observed reply should both identify the trial image and end in OK. The terminal is also asked to identify itself after the trial so a missing graphics reply cannot leave the program waiting indefinitely.
 
-![Trying a tiny picture without keeping it on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134547Z-996c/run.lisp.evidence/2026-11-17T134547Z-996c/1/4/captures/kitty-graphics-protocol-graphics-query-rgb-replies--demo.png)
+![Trying a tiny picture without keeping it on foot on an isolated Wayland display (test demo)](../media/6f/6f62cca3491547126ab1c2ec8be3ce661311e97ca09be3c98780932a50f3eb4d.png)
 
 **What went wrong**
 
@@ -114,7 +114,7 @@ A picture request cannot name both an exact image and an image number. This tria
 
 **What you should see:** No picture should be drawn. Expected reply names EINVAL, and Observed reply should begin with the same identifier fields and EINVAL error name. Any explanation after the error name can differ or be absent.
 
-![Rejecting two conflicting picture identifiers on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134547Z-996c/run.lisp.evidence/2026-11-17T134547Z-996c/1/6/captures/kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix--demo.png)
+![Rejecting two conflicting picture identifiers on foot on an isolated Wayland display (test demo)](../media/12/12f2ef6a2d5b95d49d0c826ec4aade4c79ff1ef5b283d3c5d4fba645961ab153.png)
 
 **What went wrong**
 
@@ -146,7 +146,7 @@ Trying a picture is different from saving it. After a successful trial, this pro
 
 **What you should see:** No picture should be drawn. The trial first receives OK. Expected reply then names ENOENT for the attempted display, and Observed reply should start with that same image, placement and error name.
 
-![A trial picture is not saved for later display on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134547Z-996c/run.lisp.evidence/2026-11-17T134547Z-996c/1/8/captures/kitty-graphics-protocol-graphics-query-does-not-store--demo.png)
+![A trial picture is not saved for later display on foot on an isolated Wayland display (test demo)](../media/91/9149f55d7e8f981f43c9f901a730620c4bded0ace44a8d046d211bdd236526ce.png)
 
 **What went wrong**
 
@@ -178,7 +178,7 @@ Programs can upload a small picture now and display it later. This trial sends a
 
 **What you should see:** Only the text labels should be visible; this is a save-only request, not a display request. Expected reply and Observed reply should identify the saved image and end in OK. This reply check does not prove that a picture can be drawn.
 
-![Saving a picture without asking to show it on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134547Z-996c/run.lisp.evidence/2026-11-17T134547Z-996c/1/10/captures/kitty-graphics-protocol-graphics-transmission-acknowledged--demo.png)
+![Saving a picture without asking to show it on foot on an isolated Wayland display (test demo)](../media/ee/ee06ac65a634ca74c4eea2090e33fc0b74267f7b125f008038bb5abb3fe7e41e.png)
 
 **What went wrong**
 
@@ -210,7 +210,7 @@ After saving a two-by-two red picture, the program asks to put it at a labelled 
 
 **What you should see:** A tiny red square should sit at row 12, column 10, immediately below the location label. Expected reply and Observed reply should end in OK and name the same image and placement. The scored claim here is the reply, not the square appearance.
 
-![Acknowledging a request to show a saved red square on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134547Z-996c/run.lisp.evidence/2026-11-17T134547Z-996c/1/12/captures/kitty-graphics-protocol-graphics-placement-acknowledged--demo.png)
+![Acknowledging a request to show a saved red square on foot on an isolated Wayland display (test demo)](../media/98/9864125b7ab6a91dc4cb55952fd92065e5a3db799f777a0baaaf2762f0bbb1a8.png)
 
 **What went wrong**
 
@@ -242,7 +242,7 @@ An application may accidentally request an image the terminal does not have. The
 
 **What you should see:** No picture should be drawn. Expected reply names ENOENT for the requested picture and placement, and Observed reply should begin with those same identifiers and error name. The explanation after the colon is not prescribed.
 
-![Asking for a picture that was never saved on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134547Z-996c/run.lisp.evidence/2026-11-17T134547Z-996c/1/14/captures/kitty-graphics-protocol-graphics-missing-image-enoent--demo.png)
+![Asking for a picture that was never saved on foot on an isolated Wayland display (test demo)](../media/61/61630bf74d9f093cb84cb96c8b02ff7809b16864eb7577e376238187e6d7264a.png)
 
 **What went wrong**
 
@@ -274,7 +274,7 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 
 **What you should see:** No picture should remain or appear. The upload first receives OK. After deletion, Expected reply names ENOENT for the display attempt, and Observed reply should begin with the same identifiers and error name.
 
-![Removing a saved picture so it cannot be shown again on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134547Z-996c/run.lisp.evidence/2026-11-17T134547Z-996c/1/16/captures/kitty-graphics-protocol-graphics-delete-frees-image--demo.png)
+![Removing a saved picture so it cannot be shown again on foot on an isolated Wayland display (test demo)](../media/3a/3a030388476ce658dcabcf23eae157da96aa264ac81fc456e10f3cdd425ab326.png)
 
 **What went wrong**
 

@@ -36,7 +36,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/events/normal-reports-press-release--demo.svg)
+![Reporting a mouse press and release on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/7b/7bbbde0eaba244c2cd8c47a609ef285bf78eed36bf5b6ecd396ab9c646947850.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -99,7 +99,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/events/highlight-handshake-completes--demo.svg)
+![Finishing a mouse selection handshake on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/a6/a6d14ffb57670f095f88c09a0d00fdb75db292111aee6684ebbecc88e3fdd4cf.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -167,7 +167,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/events/button-motion-requires-button--demo.svg)
+![Reporting motion only while a button is held on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/1a/1a4226659ac2a842c88d249a5f557c6e05c4ac6f5c93136843f3e56896d3632b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -230,7 +230,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/events/any-motion-reports-movement--demo.svg)
+![Reporting motion without a held button on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/65/651072222dcd8403fbf0632a60a8aac3947b2f9acf21f3200867eaf3bb3865bb.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -293,7 +293,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/events/utf8-encodes-coordinates--demo.svg)
+![Encoding a distant mouse column as UTF-8 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/6b/6b08eceb6e5d608e03c9d36ebdc9e3021ed5f30e37d58c7d0c3232ba8b20798b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -356,7 +356,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/events/sgr-encodes-press-release--demo.svg)
+![Distinguishing mouse press from release on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/a3/a3bf5d4e7ab0de06e08b006f2b18e487727b0a4c22d1b051062a3fe9c51bd253.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -419,7 +419,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/events/urxvt-encodes-coordinates--demo.svg)
+![Writing mouse coordinates as decimal numbers on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ca/ca59b43f62249610ba44da9a999321a0aadd40803d23c9b2baeec9489dc52ddc.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -482,7 +482,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/events/sgr-pixel-uses-text-pixels--demo.svg)
+![Reporting mouse position in pixels on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ff/ffa288879d138d7f09d21fb50de974902d415497d10d8c922c88b8e8a9b663f7.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -550,7 +550,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/events/focus-reports-transitions--demo.svg)
+![Reporting when the window loses and regains focus on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/c5/c543ea6b53baddb878c11b78ea37ae121210455fac71fd1bc6488fcf8ab2a998.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -613,7 +613,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/modes/mouse-tracking-modes-are-stored--demo.svg)
+![Turning mouse reporting on and off on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/c2/c28e2f27f49edc3972c4809a279f1f7863b4cdb37a1c27f41acc579c95443b2f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -676,7 +676,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive--demo.svg)
+![Only one kind of mouse reporting at a time on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ae/aed3ebf520e3694152a4095d6b37ca8b1f77321f2e68e9b8fd69faa6e683af4d.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -746,7 +746,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive--demo.svg)
+![Choosing how mouse reports are spelled on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/de/de64c6bb1c1dec2f980e2988366dd943e439267f530f0b4350a0848ce1e3b859.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -814,7 +814,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T211747Z-0824/run.lisp.evidence/xterm-mouse/modes/focus-event-mode-is-stored--demo.svg)
+![Asking to be told when the window gains or loses focus on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/5c/5cceec3d4ea839a97c9a1632d3c7ae621b8284f24d0aa9ba90cf4a62238cf9ab.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
