@@ -1,0 +1,12 @@
+/.materialized
+/.materialize-owned
+/.materialize.lock
+/.materialize-tmp/
+/*/pairs/*/
+/*/references/*/
+/*/aborts/
+/*/width/
+/*/*.lisp.evidence/
+/*/*.lisp
+!/*/known.lisp
+!/*/known-*.lisp
