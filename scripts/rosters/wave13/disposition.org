@@ -1,0 +1,59 @@
+#+title: Wave 13 disposition
+
+* What closed
+
+Wave 13 closes on the evidence at =331e562b4=. This is not the M5b
+exit: eligible work remains open. A blocked or deferred item is not a
+pass, and a route or ladder admission does not establish a terminal
+conformance result.
+
+- MC phase B completed: CADR SUPDUP and TELNET were ladder-admitted.
+  By the user's decision, MC2, museum admission, the CF-L catalogue
+  freeze and the museum run were deferred to the end of the roadmap, to
+  run in that sequence before the post-roadmap audit. No production
+  evidence is credited for those stages.
+- MG closed as Blocked: route. F5 and F6 closed with blocked route
+  dispositions; they supply no result for the blocked scopes.
+- Medley DMCHAT and VTCHAT closed with nothing imported.
+  DMCHAT still needs scorable cell readback; VTCHAT still needs a
+  reliable caret-aware stability check and a decision on the report
+  prerequisite.
+- FV closed with no import. FV-2 merged (=b2e21ab89=): 86 old keys
+  became historical without changing the 441 verification labels or
+  the 7,300 scorecard rows. The reviewed census after FV-2 counted
+  1,860 stale entries, including 1,811 open keys.
+- The approved stage 1 storage migration merged (=331e562b4=). Bundles
+  and shared media change storage and Markdown link destinations, not
+  the evidence or scores.
+- V8 was deferred by the user's decision after preview. Unmeasured
+  cells stay blank until a direct measurement fills them.
+
+* What stays open
+
+- Q8 was unanswered. The physical VT320, VT420 and VT520/525 serial
+  gaps remain open and are not transferred to other subjects.
+- Of the 1,811 open reference keys, 227 need fresh evidence in the
+  exact original scope to close, 15 have only a diagnostic candidate,
+  and 1,569 cannot close under the current rules. Plan new evidence by
+  missing behaviour and subject, not by stale key. Active entries
+  rejected by the incoming-link check do not fill a support gap.
+- The census follow-up includes level applicability, GPU and per-subject
+  glyph admission, simulator readback, protected and blank-cell
+  attributes, same-frame and animated controls, mode reports, keyboard
+  delivery, and native link readback. Owned-key firmware input and a
+  separately ruled native VT52 retry also remain open. None is booked
+  here; unsupported routes do not borrow another subject's pass. Keep
+  level-pinned applicability separate from observed effects, keep
+  non-anchored glyph decisions non-voting, and retain confirmed failures
+  and by-design dispositions as such. Historical-only rows stay off the
+  current-results site.
+- Job-scoped sway, PRIMARY handling, core heap tuning, and storage D5
+  remain proposals, not approved work to rerun.
+- E2 is a follow-up plan, not an approved epoch. Candidates include
+  dispatcher lock identity, closed-mode device isolation, an MG route
+  decision, and shared observer or report-prerequisite changes. A change
+  to an admitted fingerprint needs a current-pin footprint check and
+  approval before editing. No second epoch is automatic.
+- The deferred CADR chain retains CF-L as a prerequisite for the museum
+  run; qualifying ladder evidence does not waive the freeze or the new
+  subject admissions.
