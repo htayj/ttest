@@ -30,7 +30,7 @@ The demo closes the link setting twice, then prints X. X should be ordinary text
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-![Closing a link twice leaves ordinary text on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T135622Z-646e/run.lisp.evidence/2026-12-01T135622Z-646e/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
+![Closing a link twice leaves ordinary text on foot on an isolated Wayland display (test demo)](../media/25/254714ead1172d2cea76079d3dfc193d5761ae019adeb9e75be4293e196147af.png)
 
 **Why this could not be scored**
 
@@ -64,7 +64,7 @@ The demo prints A with one destination, changes directly to a second destination
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T135622Z-646e/run.lisp.evidence/2026-12-01T135622Z-646e/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
+![Switching directly to a different link on foot on an isolated Wayland display (test demo)](../media/ed/ed2f55037b807126a35cdf6893923b13c3a8f64b79badee7cb2f3ec5dbe7a400.png)
 
 **Why this could not be scored**
 
@@ -98,7 +98,7 @@ The demo prints a linked A, closes the link setting, and prints B immediately ne
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T135622Z-646e/run.lisp.evidence/2026-12-01T135622Z-646e/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
+![A link stops before the next letter on foot on an isolated Wayland display (test demo)](../media/38/38f643847dcc34c224ac85cb86b421c6a307e93a189e8b0dca87a050969b7fc6.png)
 
 **Why this could not be scored**
 
@@ -132,7 +132,7 @@ The demo paints linked AB, closes the link setting, moves back over A and replac
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T135622Z-646e/run.lisp.evidence/2026-12-01T135622Z-646e/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
+![Replacing a letter removes its old link on foot on an isolated Wayland display (test demo)](../media/91/9114cdd1d0ad241896db1593c042f5e378d029607ac59a211404a49d275d23a0.png)
 
 **Why this could not be scored**
 
@@ -166,7 +166,7 @@ The demo writes A, asks for a link on B, then closes the link setting and writes
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-![Link instructions stay invisible on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T135622Z-646e/run.lisp.evidence/2026-12-01T135622Z-646e/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
+![Link instructions stay invisible on foot on an isolated Wayland display (test demo)](../media/f3/f3eda1ca7a39fb0b5d07a875ee18b80650c3670a65a7969aec79fff779347e61.png)
 
 **Why this could not be scored**
 

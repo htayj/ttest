@@ -69,7 +69,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on st in an isolated X11 window (test demo)](pairs/2026-11-16T214629Z-8ea1/run.lisp.evidence/2026-11-16T214629Z-8ea1/1/1/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on st in an isolated X11 window (test demo)](../media/50/503b9ee141641c2a5ca6198bccc363b7b654f33efcf71e4eda5325695bbce3fe.png)
 
 **Why this could not be scored**
 
@@ -128,7 +128,7 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 **What you should see:** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
 
-![Moving back replaces a cluster instead of extending it on st in an isolated X11 window (test demo)](pairs/2026-11-16T214658Z-d80e/run.lisp.evidence/2026-11-16T214658Z-d80e/1/1/captures/terminal-unicode-core-width-overwrite--demo.png)
+![Moving back replaces a cluster instead of extending it on st in an isolated X11 window (test demo)](../media/b1/b1413499f207634734d465455c67dad08e60a7025f3dac278a8d28e9466e7c33.png)
 
 **Why this could not be scored**
 
@@ -187,7 +187,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Emoji presentation expands a heart to two cells on st in an isolated X11 window (test demo)](pairs/2026-11-16T214727Z-97c6/run.lisp.evidence/2026-11-16T214727Z-97c6/1/1/captures/terminal-unicode-core-width-vs16--demo.png)
+![Emoji presentation expands a heart to two cells on st in an isolated X11 window (test demo)](../media/1b/1bcae93293fd4b7a80e1d4990a90699a2b4fbb944bb061257ee9f984b7175e91.png)
 
 **Why this could not be scored**
 

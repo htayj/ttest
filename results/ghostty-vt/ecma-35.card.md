@@ -31,7 +31,7 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.svg)
+![Switching the main character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/41/415d11c014e3e9f4bd4f9a261bd64a5e0131f318b32802fbe7796aeec1bf7a2f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -96,7 +96,7 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/designation/scs-into-g1-waits-for-shift-out--demo.svg)
+![Loading the second character set does not switch to it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/40/403ac25c624e50bbaf094c4387ef79076c58e54e2bc683fda6ac9d74d7148323.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -161,7 +161,7 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.svg)
+![Flipping between the two character sets on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/98/98a32bc493e82a46ca95f637e3997ff8b5a75653392dfe1609a0b1ef12c62d25.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -226,7 +226,7 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/designation/designation-survives-locking-shifts--demo.svg)
+![Switching sets does not forget what was loaded on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/05/05828f26e32e61c62b02b32e949bb32ccb627ad24fa69906ad6bc7594849dfeb.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -291,7 +291,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/invocation/ls2-invokes-g2-until-shift-in--demo.svg)
+![Using character slot G2 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/98/98b828d875f3c5e26d3952517eaacd6ce8d1bbd2734a364e24e55fe7f520536e.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -356,7 +356,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/invocation/ss2-invokes-g2-for-one-character--demo.svg)
+![Using character slot G2 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/56/5618e17c46d851ef41b70ef7a20fd83f3ca620f3063addf91878c5cde012ba16.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -421,7 +421,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/invocation/ls3-invokes-g3-until-shift-in--demo.svg)
+![Using character slot G3 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/c9/c942c8bc21cdd525c74b2ad891dc9705a4eb738b8d7e64fdb3a912fe168e1d6b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -486,7 +486,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/invocation/ss3-invokes-g3-for-one-character--demo.svg)
+![Using character slot G3 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/94/9432c4f52f6b6e3fea0377d1bbd635b3da35ad85594625437b905ffe3819a539.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 

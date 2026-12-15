@@ -45,7 +45,7 @@ Instead of receiving a typed letter, a program can ask to receive the identity o
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting a letter as a key rather than text on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/2/captures/kitty-keyboard-protocol-keyboard-all-keys-as-escape--demo.png)
+![Reporting a letter as a key rather than text on WezTerm in an isolated X11 window (test demo)](../media/77/77eb8e62b3e354ff60aa3787504b49773b8c1f1c3a8d6888608e4fcbe4cb31a6.png)
 
 **What went wrong**
 
@@ -77,7 +77,7 @@ A shortcut can have both an ordinary and a shifted identity. The demo taps Contr
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The shifted identity may be absent; a redundant US base identity is also accepted.
 
-![Including a shifted shortcut identity on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/4/captures/kitty-keyboard-protocol-keyboard-alternate-key-identity--demo.png)
+![Including a shifted shortcut identity on WezTerm in an isolated X11 window (test demo)](../media/cc/ccf77efd2b23470d9f93dbe8119fefdc981d5de311779888b780c0fb6ceaa92c.png)
 
 **What went wrong**
 
@@ -109,7 +109,7 @@ A program can ask for both the key identity and the letter it would type in one 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
 
-![Including the typed letter inside a key report on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/6/captures/kitty-keyboard-protocol-keyboard-associated-text--demo.png)
+![Including the typed letter inside a key report on WezTerm in an isolated X11 window (test demo)](../media/7c/7c9c9c1889f16614738ed9cfc33f75ba5e9eda972e90e5ab7d13bbb6e2d62d50.png)
 
 **What went wrong**
 
@@ -141,7 +141,7 @@ A program can turn off selected keyboard features without disturbing the others.
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 2 8 u.
 
-![Turning off selected keyboard settings on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/8/captures/kitty-keyboard-protocol-keyboard-clear-selected-flags--demo.png)
+![Turning off selected keyboard settings on WezTerm in an isolated X11 window (test demo)](../media/79/79917d1bc77bc2469ad1d30d679f49dd324b9a9a4d2dda59c92414b828c46935.png)
 
 **What went wrong**
 
@@ -173,7 +173,7 @@ Control-I and Tab usually send the same character. The demo asks to tell them ap
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Control-I apart from Tab on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/10/captures/kitty-keyboard-protocol-keyboard-disambiguated-control-i--demo.png)
+![Telling Control-I apart from Tab on WezTerm in an isolated X11 window (test demo)](../media/a9/a91af10298a89a5fe017f74044771ab389e954095feaacb36cf147d04b00959c.png)
 
 **What went wrong**
 
@@ -205,7 +205,7 @@ An Escape key can otherwise look like the beginning of a terminal command. The d
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Escape apart from the start of a command on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/12/captures/kitty-keyboard-protocol-keyboard-disambiguated-escape--demo.png)
+![Telling Escape apart from the start of a command on WezTerm in an isolated X11 window (test demo)](../media/7d/7d0b9752ca1e455bdf067a552652ff140c5c5244251f3666b73f01f5675079ee.png)
 
 **What went wrong**
 
@@ -237,7 +237,7 @@ Not every key report ends in the letter u. The demo taps F3 with unambiguous rep
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping function-key endings distinct on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/14/captures/kitty-keyboard-protocol-keyboard-functional-key-table--demo.png)
+![Keeping function-key endings distinct on WezTerm in an isolated X11 window (test demo)](../media/18/187a69572d6be718363bec17e6d4e320e762e9c1e30b28d870216dc6243703c7.png)
 
 **What went wrong**
 
@@ -269,7 +269,7 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Keeping main and alternate screen settings separate on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/16/captures/kitty-keyboard-protocol-keyboard-independent-screen-stacks--demo.png)
+![Keeping main and alternate screen settings separate on WezTerm in an isolated X11 window (test demo)](../media/59/59e296912445143e3ace4ede1aa9e4bb16fad144c5fdde1eea3cb3ef47ace198.png)
 
 **What went wrong**
 
@@ -301,7 +301,7 @@ Making ambiguous shortcuts distinct should still let Enter submit a command. The
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping Enter usable with disambiguation on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/18/captures/kitty-keyboard-protocol-keyboard-legacy-enter-exception--demo.png)
+![Keeping Enter usable with disambiguation on WezTerm in an isolated X11 window (test demo)](../media/aa/aa70652e726692031ea192bfeef68325dd3a397fe36583900947d64935690986.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -328,7 +328,7 @@ A key report can identify several held modifier keys together. The demo taps Con
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Combining Shift and Control in a key report on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/20/captures/kitty-keyboard-protocol-keyboard-modifier-mask--demo.png)
+![Combining Shift and Control in a key report on WezTerm in an isolated X11 window (test demo)](../media/07/079816bd182f4bd2ba960b42b4e49371233e2683ffb359188465e16d24f7f790.png)
 
 **What went wrong**
 
@@ -360,7 +360,7 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring several saved settings at once on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/22/captures/kitty-keyboard-protocol-keyboard-multi-pop--demo.png)
+![Restoring several saved settings at once on WezTerm in an isolated X11 window (test demo)](../media/1d/1dde51578e85d8431760133bc1da597be8fc797cb35f53b1c2bc5a175313cb83.png)
 
 **What went wrong**
 
@@ -392,7 +392,7 @@ Programs can save settings inside other temporary settings, like putting one boo
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring nested keyboard settings in order on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/24/captures/kitty-keyboard-protocol-keyboard-nested-stack--demo.png)
+![Restoring nested keyboard settings in order on WezTerm in an isolated X11 window (test demo)](../media/02/0228fee2e0eacfe076e2656ef1e928a8b03aa0c1456d17142c3169e17bae060f.png)
 
 **What went wrong**
 
@@ -424,7 +424,7 @@ A program can enable additional keyboard features without losing those already e
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 1 u.
 
-![Adding keyboard settings without clearing others on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/26/captures/kitty-keyboard-protocol-keyboard-or-flags--demo.png)
+![Adding keyboard settings without clearing others on WezTerm in an isolated X11 window (test demo)](../media/62/629b9258c56aebf49914071199e8a84627081069b0b942ec3ee482126319bb27.png)
 
 **What went wrong**
 
@@ -456,7 +456,7 @@ A program can restore its last saved keyboard settings. The demo saves setting 1
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring one saved keyboard setting on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/28/captures/kitty-keyboard-protocol-keyboard-pop-default-one--demo.png)
+![Restoring one saved keyboard setting on WezTerm in an isolated X11 window (test demo)](../media/df/dfb311303807c1849ea5093e04e69a6b476ca890884ae6f8e0af5fdaaee8792d.png)
 
 **What went wrong**
 
@@ -488,7 +488,7 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Saving settings with a temporary empty mask on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/30/captures/kitty-keyboard-protocol-keyboard-push-default-zero--demo.png)
+![Saving settings with a temporary empty mask on WezTerm in an isolated X11 window (test demo)](../media/91/919750c38a5f095cb0d49c160531c7b9350d414a08bb2d49e553316ed9cfb562.png)
 
 **What went wrong**
 
@@ -520,7 +520,7 @@ Programs can ask which keyboard features are enabled without changing them. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Reading the current keyboard settings on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/32/captures/kitty-keyboard-protocol-keyboard-query-current-flags--demo.png)
+![Reading the current keyboard settings on WezTerm in an isolated X11 window (test demo)](../media/83/838b85107b4b189fc7ee509b50141597fc60023599be4e7c558922b365aa48c9.png)
 
 **What went wrong**
 
@@ -552,7 +552,7 @@ A program can ask when a key is released, not just when it is pressed. The demo 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting when Escape is released on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/34/captures/kitty-keyboard-protocol-keyboard-release-event--demo.png)
+![Reporting when Escape is released on WezTerm in an isolated X11 window (test demo)](../media/ea/ea7112f0277b58786e6a129d854fc1219c6a3f24fa520a0ec467cf5e75b5dd2d.png)
 
 **What went wrong**
 
@@ -584,7 +584,7 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 **What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
 
-![Distinguishing a repeated key from its first press on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/36/captures/kitty-keyboard-protocol-keyboard-repeat-event--demo.png)
+![Distinguishing a repeated key from its first press on WezTerm in an isolated X11 window (test demo)](../media/89/892a23feeea59fea5d55c6e01ffd29cc7b541bf521fd7dbe072c80e80535fd7c.png)
 
 **Why this could not be scored**
 
@@ -618,7 +618,7 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 8 u.
 
-![Replacing keyboard settings on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/38/captures/kitty-keyboard-protocol-keyboard-replace-flags--demo.png)
+![Replacing keyboard settings on WezTerm in an isolated X11 window (test demo)](../media/c4/c420ebfc4a0c757a68f8cea127db352a70fb5dca6a5b61d93100d3ff97aca0f7.png)
 
 **What went wrong**
 
@@ -650,7 +650,7 @@ Restoring more saved keyboard settings than exist should turn all extra features
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 0 u.
 
-![Resetting settings after popping past saved levels on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T103219Z-b8ba/run.lisp.evidence/2026-11-17T103219Z-b8ba/1/40/captures/kitty-keyboard-protocol-keyboard-stack-underflow--demo.png)
+![Resetting settings after popping past saved levels on WezTerm in an isolated X11 window (test demo)](../media/de/de188093aadd575062c137d9c33e0bd48acf056d7c118fa5029edbf2a2773b47.png)
 
 **What went wrong**
 

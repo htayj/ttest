@@ -56,7 +56,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Soft hyphen keeps a printable cell on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/1/captures/wcwidth-spec-width-exceptions--demo.png)
+![Soft hyphen keeps a printable cell on Ghostty GUI in an isolated X11 window (test demo)](../media/d8/d8ae2d4c1cc242f7e393ea2888dd907e2aa0969a1af7f08253d2db819c18e95e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -83,7 +83,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Hangul joining pieces share their base cells on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/2/captures/wcwidth-spec-width-hangul--demo.png)
+![Hangul joining pieces share their base cells on Ghostty GUI in an isolated X11 window (test demo)](../media/d3/d333d0a7c2f12fd445571f6caded43dc18650e946143b1c7348166cef4075df0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -110,7 +110,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Indic conjuncts have a two-cell measurement cap on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/3/captures/wcwidth-spec-width-indic--demo.png)
+![Indic conjuncts have a two-cell measurement cap on Ghostty GUI in an isolated X11 window (test demo)](../media/f3/f3d0eddf310dcf9e4ac19c304f661260920b6010db336bce69730d0557fc351e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -137,7 +137,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Combining marks add no cells on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/4/captures/wcwidth-spec-width-marks--demo.png)
+![Combining marks add no cells on Ghostty GUI in an isolated X11 window (test demo)](../media/6d/6dcc3659f1627309c0aebdff469c110ae6ea8ddbeb6845c58c23e7875d18685f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -164,7 +164,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Skin-tone modifiers attach only to eligible bases on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/5/captures/wcwidth-spec-width-modifiers--demo.png)
+![Skin-tone modifiers attach only to eligible bases on Ghostty GUI in an isolated X11 window (test demo)](../media/65/659dbf7e588d0c1ce68d5f07764a1cd0c1a7567f02cc86c30640146f6e7670a7.png)
 
 **What went wrong**
 
@@ -193,7 +193,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Narrow printable samples take one cell on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/6/captures/wcwidth-spec-width-narrow--demo.png)
+![Narrow printable samples take one cell on Ghostty GUI in an isolated X11 window (test demo)](../media/57/57322c8a3aebc79601a0da3a4897050ab5830dd91bc66e544d7dcc865bae9be7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -220,7 +220,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Regional indicators pair into two-cell flags on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/7/captures/wcwidth-spec-width-regional--demo.png)
+![Regional indicators pair into two-cell flags on Ghostty GUI in an isolated X11 window (test demo)](../media/f7/f72a4494ae12d6c375960d18bc2ee93c9e7cc407ab49b5598b0cfd67b07971f0.png)
 
 **What went wrong**
 
@@ -249,7 +249,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Isolated spacing marks have zero measured advance on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/8/captures/wcwidth-spec-width-spacing-marks--demo.png)
+![Isolated spacing marks have zero measured advance on Ghostty GUI in an isolated X11 window (test demo)](../media/15/150192aefd4981ac88e38f3f093e31a986924cfd32a4521a927ed3b5375db8f4.png)
 
 **What went wrong**
 
@@ -278,7 +278,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Text-style selectors can narrow eligible symbols on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/9/captures/wcwidth-spec-width-vs15--demo.png)
+![Text-style selectors can narrow eligible symbols on Ghostty GUI in an isolated X11 window (test demo)](../media/b3/b3d7866d6c8207d262ea835ef91aa267be3eeac5dc88c45ce5b82d92878be1d3.png)
 
 **What went wrong**
 
@@ -307,7 +307,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Emoji-style selectors widen eligible narrow symbols on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/10/captures/wcwidth-spec-width-vs16--demo.png)
+![Emoji-style selectors widen eligible narrow symbols on Ghostty GUI in an isolated X11 window (test demo)](../media/9d/9dc8a80fbf66040a65ceaba0a32f9adb5b59f85ebf1c9524ab7d026959472c71.png)
 
 **What went wrong**
 
@@ -336,7 +336,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Wide printable samples take two cells on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/11/captures/wcwidth-spec-width-wide--demo.png)
+![Wide printable samples take two cells on Ghostty GUI in an isolated X11 window (test demo)](../media/2a/2ae89e2853322e5501a63ee0a56e7cd6ea2d2cd34471db335fcb180fbe4ed2b3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -363,7 +363,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Joined emoji occupy one two-cell cluster on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/12/captures/wcwidth-spec-width-zwj--demo.png)
+![Joined emoji occupy one two-cell cluster on Ghostty GUI in an isolated X11 window (test demo)](../media/d2/d21453b3e4f509dfc2517f6893515323a5fbc410a4d4fd93ed2974baafd7ff90.png)
 
 **What went wrong**
 

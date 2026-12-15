@@ -44,301 +44,301 @@ Unicode 18.0.0; terminal Unicode version unknown. Of 330 candidates (budget 512)
 
 | Case | Outcomes | Observation | Evidence | Source generation |
 |---|---|---|---|---|
-| [Soft hyphen keeps a printable cell](../../library/wcwidth-spec/width/exceptions/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/1/captures/wcwidth-spec-width-exceptions--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| u0000ad <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| [Hangul joining pieces share their base cells](../../library/wcwidth-spec/width/hangul/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/2/captures/wcwidth-spec-width-hangul--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| u001100-001161-0011a8 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00115f <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001160 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0011ff <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00d7b0 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| [Indic conjuncts have a two-cell measurement cap](../../library/wcwidth-spec/width/indic/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/3/captures/wcwidth-spec-width-indic--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| u000915-00093c-00093e <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000915-00093c-00094d-00200d-000937 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000915-00093e <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000915-00094d-000937 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000915-00094d-00200c-000937 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000b95-000bcd-000b95 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000c95-000ccd-000c95 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000d9a-000dca-000d9a <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| [Combining marks add no cells](../../library/wcwidth-spec/width/marks/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/4/captures/wcwidth-spec-width-marks--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| latin-combining-acute <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000061-000301-000308 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000301 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000488 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000489 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000670 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0009cd <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000acd <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000b63 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000bcd <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000c4d <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000d41 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000d4d <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001074 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001086 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001752 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001abe <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001ade <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001aec <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001b73 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001dff <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0020dd <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0020e0 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0020e2 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0020e4 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00a670 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00a672 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00a8c4 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u010a06 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u011046 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0110b9 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u011301 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u011442 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0114c2 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u011839 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u011cb2 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u011df0 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01da3b <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01e08f <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| [Skin-tone modifiers attach only to eligible bases](../../library/wcwidth-spec/width/modifiers/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/5/captures/wcwidth-spec-width-modifiers--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| u000041-01f3fb <sub>draft</sub> | pass ×2 | Observed advance: 3 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f3fb <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f3ff <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f44d-01f3fb <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| [Narrow printable samples take one cell](../../library/wcwidth-spec/width/narrow/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/6/captures/wcwidth-spec-width-narrow--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| u000020 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000021 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000022 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000023 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000024 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000025 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000026 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000027 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000028 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000029 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00002a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00002b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00002c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00002d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00002e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00002f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000030 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000031 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000032 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000033 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000034 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000035 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000036 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000037 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000038 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000039 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00003a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00003b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00003c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00003d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00003e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00003f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000040 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000041 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000042 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000043 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000044 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000045 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000046 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000047 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000048 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000049 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00004a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00004b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00004c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00004d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00004e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00004f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000050 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000051 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000052 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000053 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000054 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000055 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000056 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000057 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000058 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000059 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00005a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00005b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00005c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00005d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00005e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00005f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000060 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000061 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000062 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000063 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000064 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000065 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000066 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000067 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000068 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000069 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00006a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00006b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00006c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00006d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00006e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00006f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000070 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000071 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000072 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000073 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000074 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000075 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000076 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000077 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000078 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000079 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00007a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00007b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00007c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00007d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00007e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0000a0 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0000aa <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0000b0 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0000b8 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000142 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0001cd <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0003b1 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00058c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0009dd <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000a2a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000a33 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000a36 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000db3 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000e45 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00108e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001a4c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001b33 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00201d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u002033 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0020c4 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u002135 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u002206 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00249c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u002596 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0025c1 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0025cb <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u002642 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00270d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0027e8 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0027ed <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u002986 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00a7dd <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ab6c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00abd0 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff64 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff66 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff6f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff71 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff9f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ffd2 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ffd7 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ffda <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ffe8 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ffed <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ffee <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u010ec9 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u011172 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u011a83 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01247f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u012550 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u016100 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u016800 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01cec0 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01d74e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01e12c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f093 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f18d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f3cb <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f67f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f7f1 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f7ff <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| [Regional indicators pair into two-cell flags](../../library/wcwidth-spec/width/regional/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/7/captures/wcwidth-spec-width-regional--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| u01f1e6 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f1e6-01f1e7 <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f1e6-01f1e7-01f1e8 <sub>draft</sub> | fail ×2 | expected Expected advance: 4 cells; Observed advance: 6 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f1e6-01f1e7-01f1e8-01f1e9 <sub>draft</sub> | fail ×2 | expected Expected advance: 4 cells; Observed advance: 8 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f1ff <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| [Isolated spacing marks have zero measured advance](../../library/wcwidth-spec/width/spacing-marks/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/8/captures/wcwidth-spec-width-spacing-marks--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| u00093b <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000c44 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u000d02 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00102c <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u001ba7 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00a952 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00aaee <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00abe9 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u011002 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u011082 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0110b7 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0116b6 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0119d1 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| [Text-style selectors can narrow eligible symbols](../../library/wcwidth-spec/width/vs15/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 1 cells; Observed advance: 2 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/9/captures/wcwidth-spec-width-vs15--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| u000041-00fe0e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00231a-00fe0e <sub>draft</sub> | fail ×2 | expected Expected advance: 1 cells; Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00263a-00fe0e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u002764-00fe0e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f600-00fe0e <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| [Emoji-style selectors widen eligible narrow symbols](../../library/wcwidth-spec/width/vs16/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 1 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/10/captures/wcwidth-spec-width-vs16--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| u000041-00fe0f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00231a-00fe0f <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00263a-00fe0f <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u002764-00fe0f <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f600-00fe0f <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| [Wide printable samples take two cells](../../library/wcwidth-spec/width/wide/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/11/captures/wcwidth-spec-width-wide--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| u00274e <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u003015 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u0031ef <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00a016 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff05 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff0d <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff1f <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff21 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff3d <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff41 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff5a <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff5c <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ff5d <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ffe2 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ffe3 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u00ffe6 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u018d80 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01aff0 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01aff5 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01d300 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f248 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f3c4 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f3c7 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f48f <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f54b <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f595 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f645 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f6a3 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f6b4 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f6d8 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f6d9 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f919 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f939 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f945 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01f9b9 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01fa8b <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01fa8c <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01fa8d <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01facc <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01fadd <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01fae8 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01faeb <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01faf9 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| u01fafa <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
-| [Joined emoji occupy one two-cell cluster](../../library/wcwidth-spec/width/zwj/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 | <img src="../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp.evidence/2026-11-20T191542Z-0119/1/12/captures/wcwidth-spec-width-zwj--demo.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119/run.lisp) |
-| u01f469-00200d-01f4bb <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e/run.lisp) |
+| [Soft hyphen keeps a printable cell](../../library/wcwidth-spec/width/exceptions/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 | <img src="../media/d8/d8ae2d4c1cc242f7e393ea2888dd907e2aa0969a1af7f08253d2db819c18e95e.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| u0000ad <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| [Hangul joining pieces share their base cells](../../library/wcwidth-spec/width/hangul/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 | <img src="../media/d3/d333d0a7c2f12fd445571f6caded43dc18650e946143b1c7348166cef4075df0.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| u001100-001161-0011a8 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00115f <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001160 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0011ff <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00d7b0 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| [Indic conjuncts have a two-cell measurement cap](../../library/wcwidth-spec/width/indic/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 | <img src="../media/f3/f3d0eddf310dcf9e4ac19c304f661260920b6010db336bce69730d0557fc351e.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| u000915-00093c-00093e <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000915-00093c-00094d-00200d-000937 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000915-00093e <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000915-00094d-000937 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000915-00094d-00200c-000937 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000b95-000bcd-000b95 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000c95-000ccd-000c95 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000d9a-000dca-000d9a <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| [Combining marks add no cells](../../library/wcwidth-spec/width/marks/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 | <img src="../media/6d/6dcc3659f1627309c0aebdff469c110ae6ea8ddbeb6845c58c23e7875d18685f.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| latin-combining-acute <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000061-000301-000308 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000301 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000488 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000489 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000670 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0009cd <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000acd <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000b63 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000bcd <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000c4d <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000d41 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000d4d <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001074 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001086 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001752 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001abe <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001ade <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001aec <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001b73 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001dff <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0020dd <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0020e0 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0020e2 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0020e4 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00a670 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00a672 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00a8c4 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u010a06 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u011046 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0110b9 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u011301 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u011442 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0114c2 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u011839 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u011cb2 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u011df0 <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01da3b <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01e08f <sub>draft</sub> | pass ×2 | Observed advance: 0 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| [Skin-tone modifiers attach only to eligible bases](../../library/wcwidth-spec/width/modifiers/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 | <img src="../media/65/659dbf7e588d0c1ce68d5f07764a1cd0c1a7567f02cc86c30640146f6e7670a7.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| u000041-01f3fb <sub>draft</sub> | pass ×2 | Observed advance: 3 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f3fb <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f3ff <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f44d-01f3fb <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| [Narrow printable samples take one cell](../../library/wcwidth-spec/width/narrow/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 | <img src="../media/57/57322c8a3aebc79601a0da3a4897050ab5830dd91bc66e544d7dcc865bae9be7.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| u000020 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000021 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000022 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000023 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000024 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000025 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000026 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000027 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000028 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000029 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00002a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00002b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00002c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00002d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00002e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00002f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000030 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000031 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000032 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000033 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000034 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000035 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000036 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000037 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000038 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000039 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00003a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00003b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00003c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00003d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00003e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00003f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000040 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000041 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000042 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000043 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000044 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000045 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000046 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000047 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000048 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000049 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00004a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00004b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00004c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00004d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00004e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00004f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000050 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000051 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000052 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000053 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000054 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000055 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000056 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000057 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000058 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000059 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00005a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00005b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00005c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00005d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00005e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00005f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000060 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000061 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000062 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000063 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000064 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000065 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000066 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000067 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000068 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000069 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00006a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00006b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00006c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00006d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00006e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00006f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000070 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000071 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000072 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000073 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000074 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000075 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000076 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000077 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000078 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000079 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00007a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00007b <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00007c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00007d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00007e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0000a0 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0000aa <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0000b0 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0000b8 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000142 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0001cd <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0003b1 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00058c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0009dd <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000a2a <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000a33 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000a36 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000db3 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000e45 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00108e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001a4c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001b33 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00201d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u002033 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0020c4 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u002135 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u002206 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00249c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u002596 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0025c1 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0025cb <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u002642 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00270d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0027e8 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0027ed <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u002986 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00a7dd <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ab6c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00abd0 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff64 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff66 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff6f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff71 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff9f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ffd2 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ffd7 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ffda <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ffe8 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ffed <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ffee <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u010ec9 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u011172 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u011a83 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01247f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u012550 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u016100 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u016800 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01cec0 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01d74e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01e12c <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f093 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f18d <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f3cb <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f67f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f7f1 <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f7ff <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| [Regional indicators pair into two-cell flags](../../library/wcwidth-spec/width/regional/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 | <img src="../media/f7/f72a4494ae12d6c375960d18bc2ee93c9e7cc407ab49b5598b0cfd67b07971f0.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| u01f1e6 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f1e6-01f1e7 <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f1e6-01f1e7-01f1e8 <sub>draft</sub> | fail ×2 | expected Expected advance: 4 cells; Observed advance: 6 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f1e6-01f1e7-01f1e8-01f1e9 <sub>draft</sub> | fail ×2 | expected Expected advance: 4 cells; Observed advance: 8 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f1ff <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| [Isolated spacing marks have zero measured advance](../../library/wcwidth-spec/width/spacing-marks/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 | <img src="../media/15/150192aefd4981ac88e38f3f093e31a986924cfd32a4521a927ed3b5375db8f4.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| u00093b <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000c44 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u000d02 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00102c <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u001ba7 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00a952 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00aaee <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00abe9 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u011002 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u011082 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0110b7 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0116b6 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0119d1 <sub>draft</sub> | fail ×2 | expected Expected advance: 0 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| [Text-style selectors can narrow eligible symbols](../../library/wcwidth-spec/width/vs15/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 1 cells; Observed advance: 2 cells; mode 2027: 2 | <img src="../media/b3/b3d7866d6c8207d262ea835ef91aa267be3eeac5dc88c45ce5b82d92878be1d3.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| u000041-00fe0e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00231a-00fe0e <sub>draft</sub> | fail ×2 | expected Expected advance: 1 cells; Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00263a-00fe0e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u002764-00fe0e <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f600-00fe0e <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| [Emoji-style selectors widen eligible narrow symbols](../../library/wcwidth-spec/width/vs16/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 1 cells; mode 2027: 2 | <img src="../media/9d/9dc8a80fbf66040a65ceaba0a32f9adb5b59f85ebf1c9524ab7d026959472c71.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| u000041-00fe0f <sub>draft</sub> | pass ×2 | Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00231a-00fe0f <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00263a-00fe0f <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u002764-00fe0f <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 1 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f600-00fe0f <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| [Wide printable samples take two cells](../../library/wcwidth-spec/width/wide/README.md) · demo <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 | <img src="../media/2a/2ae89e2853322e5501a63ee0a56e7cd6ea2d2cd34471db335fcb180fbe4ed2b3.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| u00274e <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u003015 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u0031ef <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00a016 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff05 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff0d <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff1f <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff21 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff3d <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff41 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff5a <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff5c <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ff5d <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ffe2 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ffe3 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u00ffe6 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u018d80 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01aff0 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01aff5 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01d300 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f248 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f3c4 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f3c7 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f48f <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f54b <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f595 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f645 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f6a3 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f6b4 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f6d8 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f6d9 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f919 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f939 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f945 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01f9b9 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01fa8b <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01fa8c <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01fa8d <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01facc <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01fadd <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01fae8 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01faeb <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01faf9 <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| u01fafa <sub>draft</sub> | pass ×2 | Observed advance: 2 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |
+| [Joined emoji occupy one two-cell cluster](../../library/wcwidth-spec/width/zwj/README.md) · demo <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 | <img src="../media/d2/d21453b3e4f509dfc2517f6893515323a5fbc410a4d4fd93ed2974baafd7ff90.png" alt="Captured terminal output" width="240"> | [2026-11-20T191542Z-0119](../ghostty/pairs/2026-11-20T191542Z-0119.tar.zst) |
+| u01f469-00200d-01f4bb <sub>draft</sub> | fail ×2 | expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 2 |  | [2026-11-17T142240Z-137e](../ghostty/pairs/2026-11-17T142240Z-137e.tar.zst) |

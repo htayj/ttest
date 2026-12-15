@@ -28,7 +28,7 @@ Programs can briefly hold visible updates while drawing. This example turns that
 
 **What you should see:** The terminal answer should say the switch is reset (2), matching Correct answer. The scored check also asks while the switch is set.
 
-![Remembering the screen-update switch on st in an isolated X11 window (test demo)](pairs/2026-11-16T215554Z-e840/run.lisp.evidence/2026-11-16T215554Z-e840/1/1/captures/synchronized-output-2026-modes-sync-mode-is-stored--demo.png)
+![Remembering the screen-update switch on st in an isolated X11 window (test demo)](../media/5d/5d45c4a553fd539c277b4bf4d08b469db86d197e47277fa778c69e1fd0674e87.png)
 
 **Why this could not be scored**
 
@@ -60,7 +60,7 @@ Holding the visible picture must not stop the terminal reading drawing instructi
 
 **What you should see:** ABC appears on row 5 after release. Terminal answered should report row 5, column 13; that answer was collected before the hold was released.
 
-![Drawing commands still run while updates are held on st in an isolated X11 window (test demo)](pairs/2026-11-16T215530Z-ac15/run.lisp.evidence/2026-11-16T215530Z-ac15/1/1/captures/synchronized-output-2026-reports-sync-keeps-parser-running--demo.png)
+![Drawing commands still run while updates are held on st in an isolated X11 window (test demo)](../media/e8/e8f6784e1f97ceb12ae18e5d0772d5443d914d2d4a3f51624ea567cfff42d015.png)
 
 **Why this could not be scored**
 
@@ -92,15 +92,15 @@ A program can finish drawing a replacement picture before showing it. This demo 
 
 **What you should see:** The before image and held animation should show red WAIT. After explicit release, green DONE should appear in the released animation. Read actual capture timestamps; early change is an observation, not a claim about a universal timeout.
 
-![Hold keeps WAIT; explicit release shows DONE on st in an isolated X11 window (test demo)](pairs/2026-11-16T215620Z-1434/run.lisp.evidence/2026-11-16T215620Z-1434/1/1/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-held.gif)
+![Hold keeps WAIT; explicit release shows DONE on st in an isolated X11 window (test demo)](../media/94/94c52466697fd7e4a806b40fe757c180d3a79356e5f7808fad2e09eb19de6e85.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on st in an isolated X11 window (test demo)](pairs/2026-11-16T215620Z-1434/run.lisp.evidence/2026-11-16T215620Z-1434/1/1/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-released.gif)
+![Hold keeps WAIT; explicit release shows DONE on st in an isolated X11 window (test demo)](../media/94/94c52466697fd7e4a806b40fe757c180d3a79356e5f7808fad2e09eb19de6e85.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on st in an isolated X11 window (test demo)](pairs/2026-11-16T215620Z-1434/run.lisp.evidence/2026-11-16T215620Z-1434/1/1/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-before.png)
+![Hold keeps WAIT; explicit release shows DONE on st in an isolated X11 window (test demo)](../media/76/7652bd0b35d34a44fab96ba46ab9844110d5e89c2b30d661d547f8de673f2065.png)
 
 **Why this could not be scored**
 

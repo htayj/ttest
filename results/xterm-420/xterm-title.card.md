@@ -29,7 +29,7 @@ A program can give the terminal window a title, the text the desktop shows in th
 
 **What you should see:** The window title was set to ttest-title and the terminal was then asked what its title is. The line "Terminal answered:" must read ESC \] l t t e s t - t i t l e ESC \\, like the line "Correct answer:" above it: the small letter l marks a window title. Another title means it was not set; "(no answer)" means the terminal does not report its title, so the setting could not be checked.
 
-![Setting the window title on xterm acting as a VT420 (test demo)](pairs/2026-11-21T140054Z-13ea/run.lisp.evidence/2026-11-21T140054Z-13ea/1/2/captures/xterm-title-title-osc-two-sets-window-title--demo.png)
+![Setting the window title on xterm acting as a VT420 (test demo)](../media/c4/c49051ef642b5341db5c47e61ff00f739893ea33a245b6bae7f5ecc5f5621e1b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -56,7 +56,7 @@ Besides the window title, a terminal keeps a second, shorter name for when the w
 
 **What you should see:** Both names were set to ttest-both in one go, then the terminal was asked for each. For the icon name the line "Terminal answered:" must read ESC \] L t t e s t - b o t h ESC \\ (capital L), and for the window title ESC \] l t t e s t - b o t h ESC \\ (small l), each matching the "Correct answer:" line above it. A different name on either line means only one of the two was set; "(no answer)" means the terminal does not report the name.
 
-![Setting the window title and the icon name together on xterm acting as a VT420 (test demo)](pairs/2026-11-21T140054Z-13ea/run.lisp.evidence/2026-11-21T140054Z-13ea/1/5/captures/xterm-title-title-osc-zero-sets-title-and-icon-label--demo.png)
+![Setting the window title and the icon name together on xterm acting as a VT420 (test demo)](../media/a3/a31dc9b88c548f6f9b0b0d7ea7636c810989d947ee85ef7b44a765b087cac38a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -83,7 +83,7 @@ A program that changes the window title, such as an editor showing the file name
 
 **What you should see:** The title was set to ttest-first and saved, then changed to ttest-second, then the saved one was put back. Asked in between, the terminal must answer ESC \] l t t e s t - s e c o n d ESC \\; asked at the end, ESC \] l t t e s t - f i r s t ESC \\. Each "Terminal answered:" line must match the "Correct answer:" line above it. If the last answer still says ttest-second, the saved title was not put back; "(no answer)" means the terminal does not report its title.
 
-![Saving the window title and putting it back later on xterm acting as a VT420 (test demo)](pairs/2026-11-21T140054Z-13ea/run.lisp.evidence/2026-11-21T140054Z-13ea/1/7/captures/xterm-title-title-title-stack-push-and-pop--demo.png)
+![Saving the window title and putting it back later on xterm acting as a VT420 (test demo)](../media/99/996cbb9fe6e7cbcbf50ec7404f32082464148d681069b07d1539dbfc83a1b5c6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -110,7 +110,7 @@ A window title can contain characters that would confuse a program reading the t
 
 **What you should see:** The title was set to abc. With the hexadecimal setting on, asking for the title must give ESC \] l 6 1 6 2 6 3 ESC \\ (61, 62 and 63 are the codes of a, b and c); with it off again, ESC \] l a b c ESC \\. Each "Terminal answered:" line must match the "Correct answer:" line above it. Plain abc in the first answer means the setting was ignored; "(no answer)" means the terminal does not report its title.
 
-![Getting the window title back as hexadecimal digits on xterm acting as a VT420 (test demo)](pairs/2026-11-21T140054Z-13ea/run.lisp.evidence/2026-11-21T140054Z-13ea/1/10/captures/xterm-title-title-xtsmtitle-reports-title-in-hexadecimal--demo.png)
+![Getting the window title back as hexadecimal digits on xterm acting as a VT420 (test demo)](../media/9b/9bb1ed8cb21faf4b797a45f9e55cec7bcec39cbe83fdc1f5c45eb40fd000f734.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

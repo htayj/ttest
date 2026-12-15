@@ -55,7 +55,7 @@ Bold makes text heavier and faint makes it dimmer. A program can combine the two
 
 **What you should see:** Row 5 shows a directly selected FAINT sample. Row 7 shows the same word after both styles were selected and only bold was removed. Both samples should look alike: dim but not heavy. Row 9 is a plain sample for comparison. The small coded reply near the bottom reports style state; it is not proof of the pixels.
 
-![Turning off bold without turning off faint on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/2/captures/kitty-sgr-sgr-221-resets-only-bold--demo.png)
+![Turning off bold without turning off faint on kitty in an isolated X11 window (test demo)](../media/3c/3cc312bcc62a7b863bf116bab781cfedcd8fdb137e945dea8064b002792061d9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -84,7 +84,7 @@ Bold makes text heavier and faint makes it dimmer. A program can combine the two
 
 **What you should see:** Row 5 shows a directly selected BOLD sample. Row 7 shows the same word after both styles were selected and only faint was removed. Both samples should look alike: heavy but not dim. Row 9 is a plain sample for comparison. The small coded reply near the bottom reports style state; it is not proof of the pixels.
 
-![Turning off faint without turning off bold on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/4/captures/kitty-sgr-sgr-222-resets-only-faint--demo.png)
+![Turning off faint without turning off bold on kitty in an isolated X11 window (test demo)](../media/20/201ccd514b52cf5dd1ee079ce516eab08593f56e2ace879ddb133f6c20af5d2f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -113,7 +113,7 @@ Instead of receiving a typed letter, a program can ask to receive the identity o
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting a letter as a key rather than text on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/6/captures/kitty-keyboard-protocol-keyboard-all-keys-as-escape--demo.png)
+![Reporting a letter as a key rather than text on kitty in an isolated X11 window (test demo)](../media/d8/d82bc0fe83e560d1188513fafde511b30e2eede373138a6c7d72450a532d3d7c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -140,7 +140,7 @@ A shortcut can have both an ordinary and a shifted identity. The demo taps Contr
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The shifted identity may be absent; a redundant US base identity is also accepted.
 
-![Including a shifted shortcut identity on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/8/captures/kitty-keyboard-protocol-keyboard-alternate-key-identity--demo.png)
+![Including a shifted shortcut identity on kitty in an isolated X11 window (test demo)](../media/ac/ac7acaffe6f6630ca6bdcecbdb3a4e0aba2fa14c4b6597b47a47b59db0ea4aa5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -167,7 +167,7 @@ A program can ask for both the key identity and the letter it would type in one 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
 
-![Including the typed letter inside a key report on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/10/captures/kitty-keyboard-protocol-keyboard-associated-text--demo.png)
+![Including the typed letter inside a key report on kitty in an isolated X11 window (test demo)](../media/fd/fd4b2f676d2194f689a6d51bc69328ddd1f5529a34b9ad01dd49dc65e7c22981.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -194,7 +194,7 @@ A program can turn off selected keyboard features without disturbing the others.
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 2 8 u.
 
-![Turning off selected keyboard settings on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/12/captures/kitty-keyboard-protocol-keyboard-clear-selected-flags--demo.png)
+![Turning off selected keyboard settings on kitty in an isolated X11 window (test demo)](../media/04/04a095f445ee530b37e52f90a5df25db56975a78c67e42f686707bcee0865f03.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -221,7 +221,7 @@ Control-I and Tab usually send the same character. The demo asks to tell them ap
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Control-I apart from Tab on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/14/captures/kitty-keyboard-protocol-keyboard-disambiguated-control-i--demo.png)
+![Telling Control-I apart from Tab on kitty in an isolated X11 window (test demo)](../media/7a/7aa80f6cfee6deeead91b36cb389cbcb22f272dfbc79b4d177a5ecfc6a67ef53.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -248,7 +248,7 @@ An Escape key can otherwise look like the beginning of a terminal command. The d
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Escape apart from the start of a command on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/16/captures/kitty-keyboard-protocol-keyboard-disambiguated-escape--demo.png)
+![Telling Escape apart from the start of a command on kitty in an isolated X11 window (test demo)](../media/3f/3ff5daefcb0d58efbb1a3fb579b2c7b5f76e74ef1449dd0d3f8931d3bccbd666.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -275,7 +275,7 @@ Not every key report ends in the letter u. The demo taps F3 with unambiguous rep
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping function-key endings distinct on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/18/captures/kitty-keyboard-protocol-keyboard-functional-key-table--demo.png)
+![Keeping function-key endings distinct on kitty in an isolated X11 window (test demo)](../media/14/14328c2830e0f32eeb8577e2d72539abb9d5947c603a45f5cb8f55a49b0025fe.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -302,7 +302,7 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Keeping main and alternate screen settings separate on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/20/captures/kitty-keyboard-protocol-keyboard-independent-screen-stacks--demo.png)
+![Keeping main and alternate screen settings separate on kitty in an isolated X11 window (test demo)](../media/32/3274f0b29cd38961fcc9f07be66e10c2e36a3b992c2a80535bb201397d223d88.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -329,7 +329,7 @@ Making ambiguous shortcuts distinct should still let Enter submit a command. The
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping Enter usable with disambiguation on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/22/captures/kitty-keyboard-protocol-keyboard-legacy-enter-exception--demo.png)
+![Keeping Enter usable with disambiguation on kitty in an isolated X11 window (test demo)](../media/58/58a920c505c0605c04e5dabc35a1bb962b9a1b7c2e414aff51fd8e0a03641533.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -356,7 +356,7 @@ A key report can identify several held modifier keys together. The demo taps Con
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Combining Shift and Control in a key report on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/24/captures/kitty-keyboard-protocol-keyboard-modifier-mask--demo.png)
+![Combining Shift and Control in a key report on kitty in an isolated X11 window (test demo)](../media/2c/2ce8fdf111503d9a9b273a00d122f351217be6429ed7e95ddc99988def1a374f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -383,7 +383,7 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring several saved settings at once on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/26/captures/kitty-keyboard-protocol-keyboard-multi-pop--demo.png)
+![Restoring several saved settings at once on kitty in an isolated X11 window (test demo)](../media/00/0048dc34b85880a4a5ac262fd080ee6260578ff2134058230872a66941699520.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -410,7 +410,7 @@ Programs can save settings inside other temporary settings, like putting one boo
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring nested keyboard settings in order on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/28/captures/kitty-keyboard-protocol-keyboard-nested-stack--demo.png)
+![Restoring nested keyboard settings in order on kitty in an isolated X11 window (test demo)](../media/a2/a223b44b774578089d1f1c3b0351ab2441c317f324695707b134790f3cf9f95c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -437,7 +437,7 @@ A program can enable additional keyboard features without losing those already e
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 1 u.
 
-![Adding keyboard settings without clearing others on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/30/captures/kitty-keyboard-protocol-keyboard-or-flags--demo.png)
+![Adding keyboard settings without clearing others on kitty in an isolated X11 window (test demo)](../media/57/5790e18af5cf04ab65f3323db2f27c7eae787fb91c9c503bdb0563ecea414331.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -464,7 +464,7 @@ A program can restore its last saved keyboard settings. The demo saves setting 1
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring one saved keyboard setting on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/32/captures/kitty-keyboard-protocol-keyboard-pop-default-one--demo.png)
+![Restoring one saved keyboard setting on kitty in an isolated X11 window (test demo)](../media/b7/b7e96b60082221289ff7678e47e6ac9946bfb3a76b84fee98c14d2b47711351b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -491,7 +491,7 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Saving settings with a temporary empty mask on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/34/captures/kitty-keyboard-protocol-keyboard-push-default-zero--demo.png)
+![Saving settings with a temporary empty mask on kitty in an isolated X11 window (test demo)](../media/f3/f30de16fee362bca1348faaa8a09af2c865a277bef31eb930800ee8c4f516ca4.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -518,7 +518,7 @@ Programs can ask which keyboard features are enabled without changing them. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Reading the current keyboard settings on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/36/captures/kitty-keyboard-protocol-keyboard-query-current-flags--demo.png)
+![Reading the current keyboard settings on kitty in an isolated X11 window (test demo)](../media/44/4459d2ba4360e73bb2194453e631ba3c4b727a12479ec46a149b9d52f1373ca3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -545,7 +545,7 @@ A program can ask when a key is released, not just when it is pressed. The demo 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting when Escape is released on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/38/captures/kitty-keyboard-protocol-keyboard-release-event--demo.png)
+![Reporting when Escape is released on kitty in an isolated X11 window (test demo)](../media/b8/b8b7d0013ef240163ba13200f2a34ec70b42ca5f9b0e73f3f324e4fcb851dd59.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -572,7 +572,7 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 **What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
 
-![Distinguishing a repeated key from its first press on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/40/captures/kitty-keyboard-protocol-keyboard-repeat-event--demo.png)
+![Distinguishing a repeated key from its first press on kitty in an isolated X11 window (test demo)](../media/5c/5c7eae6f0b4c892300dc8fc81db4058e83b5580d00efd98e27fdb88d0f9e6f27.png)
 
 **Why this could not be scored**
 
@@ -606,7 +606,7 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 8 u.
 
-![Replacing keyboard settings on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/42/captures/kitty-keyboard-protocol-keyboard-replace-flags--demo.png)
+![Replacing keyboard settings on kitty in an isolated X11 window (test demo)](../media/18/186afeb0f975e7835eb9c5210fb17acf1a23fe009feb5687ca0402990b2582a8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -633,7 +633,7 @@ Restoring more saved keyboard settings than exist should turn all extra features
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 0 u.
 
-![Resetting settings after popping past saved levels on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/44/captures/kitty-keyboard-protocol-keyboard-stack-underflow--demo.png)
+![Resetting settings after popping past saved levels on kitty in an isolated X11 window (test demo)](../media/75/7549b64c52c4314f07c66c1e34cd714ad207e0afffb1ae216bf9fe2a48aabaf1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -660,21 +660,21 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](pairs/2026-12-01T022809Z-c51e/run.lisp.evidence/2026-12-01T022809Z-c51e/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](../media/ff/ff3a762f30edba614c3b482ab04f8b6e95bd245f885ee0325f405c95785784d5.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](pairs/2026-12-01T022809Z-c51e/run.lisp.evidence/2026-12-01T022809Z-c51e/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](../media/98/98f8f02481b370f70a1f5452e7e72dc21031836a749950cd896fc9754c24f9ef.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](pairs/2026-12-01T022809Z-c51e/run.lisp.evidence/2026-12-01T022809Z-c51e/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](../media/dc/dcb65061ac5ff92fc364653bfa1d822eb061d63b1dcd705ca30d4d6c51503738.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](pairs/2026-12-01T022809Z-c51e/run.lisp.evidence/2026-12-01T022809Z-c51e/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](../media/70/70650756d6e8773a73dc9bbc722eada4b01c7129fcec337fbb44a15d78c0ec0a.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T022809Z-c51e/run.lisp.evidence/2026-12-01T022809Z-c51e/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](../media/ff/ff3a762f30edba614c3b482ab04f8b6e95bd245f885ee0325f405c95785784d5.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T022809Z-c51e/run.lisp.evidence/2026-12-01T022809Z-c51e/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](../media/94/94021ce96e39503869c6659f6a428c18a1e05599502af41deac0f47519c3cbb8.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T022809Z-c51e/run.lisp.evidence/2026-12-01T022809Z-c51e/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](../media/37/375c4095cb4353cc370799cabbad82d2cf5841427f8e418aa9d61db2faae3076.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T022809Z-c51e/run.lisp.evidence/2026-12-01T022809Z-c51e/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](../media/70/70650756d6e8773a73dc9bbc722eada4b01c7129fcec337fbb44a15d78c0ec0a.png)
 
 **What went wrong**
 
@@ -711,7 +711,7 @@ A program can send one red dot as a trial picture. The terminal should report th
 
 **What you should see:** The picture trial is invisible. Expected reply and Observed reply should both identify the trial image and end in OK. The terminal is also asked to identify itself after the trial so a missing graphics reply cannot leave the program waiting indefinitely.
 
-![Trying a tiny picture without keeping it on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/48/captures/kitty-graphics-protocol-graphics-query-rgb-replies--demo.png)
+![Trying a tiny picture without keeping it on kitty in an isolated X11 window (test demo)](../media/df/dfac640e75994df6c3a57a39ed880f74360a4de67f02d739ba2386652cdf37cf.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -738,7 +738,7 @@ A picture request cannot name both an exact image and an image number. This tria
 
 **What you should see:** No picture should be drawn. Expected reply names EINVAL, and Observed reply should begin with the same identifier fields and EINVAL error name. Any explanation after the error name can differ or be absent.
 
-![Rejecting two conflicting picture identifiers on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/50/captures/kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix--demo.png)
+![Rejecting two conflicting picture identifiers on kitty in an isolated X11 window (test demo)](../media/f0/f08d758a9cbcf7994125af08cc50639359f8fa62d28129f37caae5ce8f40dc19.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -765,7 +765,7 @@ Trying a picture is different from saving it. After a successful trial, this pro
 
 **What you should see:** No picture should be drawn. The trial first receives OK. Expected reply then names ENOENT for the attempted display, and Observed reply should start with that same image, placement and error name.
 
-![A trial picture is not saved for later display on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/52/captures/kitty-graphics-protocol-graphics-query-does-not-store--demo.png)
+![A trial picture is not saved for later display on kitty in an isolated X11 window (test demo)](../media/a0/a0fe6675d711ba5bb15fd2c76691fb590adaa5b0597394f4487cb383bc794102.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -792,7 +792,7 @@ Programs can upload a small picture now and display it later. This trial sends a
 
 **What you should see:** Only the text labels should be visible; this is a save-only request, not a display request. Expected reply and Observed reply should identify the saved image and end in OK. This reply check does not prove that a picture can be drawn.
 
-![Saving a picture without asking to show it on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/54/captures/kitty-graphics-protocol-graphics-transmission-acknowledged--demo.png)
+![Saving a picture without asking to show it on kitty in an isolated X11 window (test demo)](../media/2c/2c594cb88484cc8bd98db654340b61eff44dcf4079607012c511bf2afc781b49.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -819,7 +819,7 @@ After saving a two-by-two red picture, the program asks to put it at a labelled 
 
 **What you should see:** A tiny red square should sit at row 12, column 10, immediately below the location label. Expected reply and Observed reply should end in OK and name the same image and placement. The scored claim here is the reply, not the square appearance.
 
-![Acknowledging a request to show a saved red square on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/56/captures/kitty-graphics-protocol-graphics-placement-acknowledged--demo.png)
+![Acknowledging a request to show a saved red square on kitty in an isolated X11 window (test demo)](../media/d5/d5dc883f91e9cb36df89ac25bf1d608e90bcb36716d7caaae3e4042db2df9130.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -846,7 +846,7 @@ An application may accidentally request an image the terminal does not have. The
 
 **What you should see:** No picture should be drawn. Expected reply names ENOENT for the requested picture and placement, and Observed reply should begin with those same identifiers and error name. The explanation after the colon is not prescribed.
 
-![Asking for a picture that was never saved on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/58/captures/kitty-graphics-protocol-graphics-missing-image-enoent--demo.png)
+![Asking for a picture that was never saved on kitty in an isolated X11 window (test demo)](../media/4f/4ffe9a32fe32d552bd5ca3cc301cb3eb6ceb90de6874eeacef04222d4dd9ed4a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -873,7 +873,7 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 
 **What you should see:** No picture should remain or appear. The upload first receives OK. After deletion, Expected reply names ENOENT for the display attempt, and Observed reply should begin with the same identifiers and error name.
 
-![Removing a saved picture so it cannot be shown again on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T214055Z-a7e5/run.lisp.evidence/2026-11-20T214055Z-a7e5/1/60/captures/kitty-graphics-protocol-graphics-delete-frees-image--demo.png)
+![Removing a saved picture so it cannot be shown again on kitty in an isolated X11 window (test demo)](../media/bf/bfd443acab6b3a075380c9cf86711690dd2382a58a4a94db75813e72616eb982.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

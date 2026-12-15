@@ -38,7 +38,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T161029Z-1a7e/run.lisp.evidence/2026-11-17T161029Z-1a7e/1/1/captures/xterm-mouse-events-normal-reports-press-release--demo.png)
+![Reporting a mouse press and release on Ghostty GUI in an isolated X11 window (test demo)](../media/0a/0a685ba25c883a48898cdf9d7e28afb5f76fd2259e5d9ab53772523e56a0f150.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -65,7 +65,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T161121Z-23e4/run.lisp.evidence/2026-11-17T161121Z-23e4/1/1/captures/xterm-mouse-events-highlight-handshake-completes--demo.png)
+![Finishing a mouse selection handshake on Ghostty GUI in an isolated X11 window (test demo)](../media/73/73bf6b9b126d59ca7deb855efddeaa5030ff53d726a1d7b021d18ec5d918c0f6.png)
 
 **What went wrong**
 
@@ -95,7 +95,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T161217Z-ee72/run.lisp.evidence/2026-11-17T161217Z-ee72/1/1/captures/xterm-mouse-events-button-motion-requires-button--demo.png)
+![Reporting motion only while a button is held on Ghostty GUI in an isolated X11 window (test demo)](../media/80/8003a406abd7749267ae7b8c11beb7eacaae25965e60ec7bac1e4fd89d65436f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -122,7 +122,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T161315Z-5181/run.lisp.evidence/2026-11-17T161315Z-5181/1/1/captures/xterm-mouse-events-any-motion-reports-movement--demo.png)
+![Reporting motion without a held button on Ghostty GUI in an isolated X11 window (test demo)](../media/50/50a09431c8d5e10dbf7e87aeafb77827bdd426f4ac564c969a6c5da1e0d60cf3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -149,7 +149,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T161410Z-b182/run.lisp.evidence/2026-11-17T161410Z-b182/1/1/captures/xterm-mouse-events-utf8-encodes-coordinates--demo.png)
+![Encoding a distant mouse column as UTF-8 on Ghostty GUI in an isolated X11 window (test demo)](../media/f0/f0787df2e6292004a656aeaf4d58de25dc9c50f1b5e8bd30388baf511b0cb6f4.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -176,7 +176,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T161505Z-d992/run.lisp.evidence/2026-11-17T161505Z-d992/1/1/captures/xterm-mouse-events-sgr-encodes-press-release--demo.png)
+![Distinguishing mouse press from release on Ghostty GUI in an isolated X11 window (test demo)](../media/2f/2f6d104337f41d345284b670a7535d58a0394da96476daf2101c0df8f9ab1e3f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -203,7 +203,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T161559Z-5c89/run.lisp.evidence/2026-11-17T161559Z-5c89/1/1/captures/xterm-mouse-events-urxvt-encodes-coordinates--demo.png)
+![Writing mouse coordinates as decimal numbers on Ghostty GUI in an isolated X11 window (test demo)](../media/55/554af476572ad276ce90d5db4995277d71ec52955ca718da6e12cfd69c7e0617.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -230,7 +230,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T161653Z-3aa6/run.lisp.evidence/2026-11-17T161653Z-3aa6/1/1/captures/xterm-mouse-events-sgr-pixel-uses-text-pixels--demo.png)
+![Reporting mouse position in pixels on Ghostty GUI in an isolated X11 window (test demo)](../media/43/43b9af700d971c41ee6f3ef5fd3963ec62b53245e4eefe39186c875b37c81d8b.png)
 
 **What went wrong**
 
@@ -260,7 +260,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-18T223450Z-1efa/run.lisp.evidence/2026-11-18T223450Z-1efa/1/1/captures/xterm-mouse-events-focus-reports-transitions--demo.png)
+![Reporting when the window loses and regains focus on Ghostty GUI in an isolated X11 window (test demo)](../media/07/076bbc9ec996d893ea35ae3f6b0f8f2773d172c04d9793b272fbd8a6b07d564c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -287,7 +287,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T161833Z-6a0a/run.lisp.evidence/2026-11-17T161833Z-6a0a/1/1/captures/xterm-mouse-modes-mouse-tracking-modes-are-stored--demo.png)
+![Turning mouse reporting on and off on Ghostty GUI in an isolated X11 window (test demo)](../media/b9/b941a9758ab84446c92f31c7f2013d1a0cec74dd4ee359e0e7bed097e23fdb48.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -314,7 +314,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T161948Z-7a8f/run.lisp.evidence/2026-11-17T161948Z-7a8f/1/1/captures/xterm-mouse-modes-mouse-protocols-are-mutually-exclusive--demo.png)
+![Only one kind of mouse reporting at a time on Ghostty GUI in an isolated X11 window (test demo)](../media/4a/4a0b837c859979e8c2cca5b58086ede36d286ac6b1ee204b5d982b686563b20d.png)
 
 **What went wrong**
 
@@ -344,7 +344,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T162103Z-d9fa/run.lisp.evidence/2026-11-17T162103Z-d9fa/1/1/captures/xterm-mouse-modes-mouse-encodings-are-mutually-exclusive--demo.png)
+![Choosing how mouse reports are spelled on Ghostty GUI in an isolated X11 window (test demo)](../media/e4/e4f6640a12fa8b37dc6e51dd180a407806fd72b5e2c04073556f3fb4d6f38699.png)
 
 **What went wrong**
 
@@ -374,7 +374,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T162153Z-792c/run.lisp.evidence/2026-11-17T162153Z-792c/1/1/captures/xterm-mouse-modes-focus-event-mode-is-stored--demo.png)
+![Asking to be told when the window gains or loses focus on Ghostty GUI in an isolated X11 window (test demo)](../media/e2/e2b9aec1b284605c232aaa9606dbc267887c72bfb21012515c3f9f569db303c7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

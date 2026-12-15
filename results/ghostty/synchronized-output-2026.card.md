@@ -28,7 +28,7 @@ Programs can briefly hold visible updates while drawing. This example turns that
 
 **What you should see:** The terminal answer should say the switch is reset (2), matching Correct answer. The scored check also asks while the switch is set.
 
-![Remembering the screen-update switch on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T190447Z-a198/run.lisp.evidence/2026-11-20T190447Z-a198/1/2/captures/synchronized-output-2026-modes-sync-mode-is-stored--demo.png)
+![Remembering the screen-update switch on Ghostty GUI in an isolated X11 window (test demo)](../media/86/86a5c6854551284f267c762e910abdb0a2851017da1963ec2fe5883d7753a74a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ Holding the visible picture must not stop the terminal reading drawing instructi
 
 **What you should see:** ABC appears on row 5 after release. Terminal answered should report row 5, column 13; that answer was collected before the hold was released.
 
-![Drawing commands still run while updates are held on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T190447Z-a198/run.lisp.evidence/2026-11-20T190447Z-a198/1/4/captures/synchronized-output-2026-reports-sync-keeps-parser-running--demo.png)
+![Drawing commands still run while updates are held on Ghostty GUI in an isolated X11 window (test demo)](../media/1d/1dcf84056e3a38952cffdaab3ae6855269792c2b3b640d711c6799120a195106.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,25 +82,25 @@ A program can finish drawing a replacement picture before showing it. This demo 
 
 **What you should see:** The before image and held animation should show red WAIT. After explicit release, green DONE should appear in the released animation. Read actual capture timestamps; early change is an observation, not a claim about a universal timeout.
 
-![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test held-frame)](pairs/2026-11-20T190447Z-a198/run.lisp.evidence/2026-11-20T190447Z-a198/1/5/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--held-frame-held.gif)
+![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test held-frame)](../media/17/172744e3bfe4800980c000bdf73cd96e74afe88b8b631e4dc5516fa74fe44416.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test held-frame)](pairs/2026-11-20T190447Z-a198/run.lisp.evidence/2026-11-20T190447Z-a198/1/5/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--held-frame-released.gif)
+![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test held-frame)](../media/39/39afb08804a765aa799c8debd7cd01b9d1e86fbf143ca65c0185da14b616d3b1.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test held-frame)](pairs/2026-11-20T190447Z-a198/run.lisp.evidence/2026-11-20T190447Z-a198/1/5/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--held-frame-before.png)
+![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test held-frame)](../media/e6/e6522ca91ded313ff5f3a2b84d151458366c6b2674ba08b4a94b86479af90592.png)
 
-![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T190447Z-a198/run.lisp.evidence/2026-11-20T190447Z-a198/1/6/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-held.gif)
-
-*No change seen during 0.1 seconds (target region).*
-
-![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T190447Z-a198/run.lisp.evidence/2026-11-20T190447Z-a198/1/6/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-released.gif)
+![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test demo)](../media/b3/b355196f06dbda3688ff410e0dc2f1b33b512fa3f3cddea524d8f6e836594d42.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T190447Z-a198/run.lisp.evidence/2026-11-20T190447Z-a198/1/6/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-before.png)
+![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test demo)](../media/d8/d8bf428077c7d6e52ed705e54d7c0122940c64d4e96273e301b6785b79dc640e.gif)
+
+*No change seen during 0.1 seconds (target region).*
+
+![Hold keeps WAIT; explicit release shows DONE on Ghostty GUI in an isolated X11 window (test demo)](../media/e6/e6522ca91ded313ff5f3a2b84d151458366c6b2674ba08b4a94b86479af90592.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

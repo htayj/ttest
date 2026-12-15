@@ -99,7 +99,7 @@ A program can ask for both the key identity and the letter it would type in one 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
 
-![Including the typed letter inside a key report on st in an isolated X11 window (test demo)](pairs/2026-11-16T214822Z-ace8/run.lisp.evidence/2026-11-16T214822Z-ace8/1/1/captures/kitty-keyboard-protocol-keyboard-associated-text--demo.png)
+![Including the typed letter inside a key report on st in an isolated X11 window (test demo)](../media/e1/e16fd40b34b4070c411dc6efee0cbfb91eebf583cec8c05b6b78d292d4f7825f.png)
 
 **What went wrong**
 
@@ -156,7 +156,7 @@ Control-I and Tab usually send the same character. The demo asks to tell them ap
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Control-I apart from Tab on st in an isolated X11 window (test demo)](pairs/2026-11-16T214849Z-458f/run.lisp.evidence/2026-11-16T214849Z-458f/1/1/captures/kitty-keyboard-protocol-keyboard-disambiguated-control-i--demo.png)
+![Telling Control-I apart from Tab on st in an isolated X11 window (test demo)](../media/6f/6f0fc60b462d6452d0843e0a1eb76f4954ab9923513feb68aca3b0fd34eccb2e.png)
 
 **What went wrong**
 
@@ -267,7 +267,7 @@ Making ambiguous shortcuts distinct should still let Enter submit a command. The
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping Enter usable with disambiguation on st in an isolated X11 window (test demo)](pairs/2026-11-16T214946Z-afe5/run.lisp.evidence/2026-11-16T214946Z-afe5/1/1/captures/kitty-keyboard-protocol-keyboard-legacy-enter-exception--demo.png)
+![Keeping Enter usable with disambiguation on st in an isolated X11 window (test demo)](../media/da/daf49ce1b366c49b6a161719841faaadae6774f21f4c986cd581352084607fb9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -321,7 +321,7 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring several saved settings at once on st in an isolated X11 window (test demo)](pairs/2026-11-16T215013Z-b839/run.lisp.evidence/2026-11-16T215013Z-b839/1/1/captures/kitty-keyboard-protocol-keyboard-multi-pop--demo.png)
+![Restoring several saved settings at once on st in an isolated X11 window (test demo)](../media/01/0102774d3683ee1d0da94b332427fb0ed1400cd6acf95fcad028e9a0bb9c64d5.png)
 
 **What went wrong**
 
@@ -378,7 +378,7 @@ A program can enable additional keyboard features without losing those already e
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 1 u.
 
-![Adding keyboard settings without clearing others on st in an isolated X11 window (test demo)](pairs/2026-11-16T215039Z-c228/run.lisp.evidence/2026-11-16T215039Z-c228/1/1/captures/kitty-keyboard-protocol-keyboard-or-flags--demo.png)
+![Adding keyboard settings without clearing others on st in an isolated X11 window (test demo)](../media/0c/0c3468bc7ebfe237f1faa28a31c2e00767de0e469bfc6fd2ebba199a0bcfc2c8.png)
 
 **What went wrong**
 
@@ -435,7 +435,7 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Saving settings with a temporary empty mask on st in an isolated X11 window (test demo)](pairs/2026-11-16T215106Z-6c47/run.lisp.evidence/2026-11-16T215106Z-6c47/1/1/captures/kitty-keyboard-protocol-keyboard-push-default-zero--demo.png)
+![Saving settings with a temporary empty mask on st in an isolated X11 window (test demo)](../media/a7/a761354b8d5dc2103c2a9a5487d51a559131010949f8ebe9d63d05e969c5683d.png)
 
 **What went wrong**
 
@@ -492,7 +492,7 @@ A program can ask when a key is released, not just when it is pressed. The demo 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting when Escape is released on st in an isolated X11 window (test demo)](pairs/2026-11-16T215132Z-0b57/run.lisp.evidence/2026-11-16T215132Z-0b57/1/1/captures/kitty-keyboard-protocol-keyboard-release-event--demo.png)
+![Reporting when Escape is released on st in an isolated X11 window (test demo)](../media/47/47ae3baa729bea8fd229dda9dd18ab45a44a1f9867249b1c110214e0d00fbac7.png)
 
 **What went wrong**
 
@@ -549,7 +549,7 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 8 u.
 
-![Replacing keyboard settings on st in an isolated X11 window (test demo)](pairs/2026-11-16T215200Z-6dbb/run.lisp.evidence/2026-11-16T215200Z-6dbb/1/1/captures/kitty-keyboard-protocol-keyboard-replace-flags--demo.png)
+![Replacing keyboard settings on st in an isolated X11 window (test demo)](../media/65/654304d6aa369fb89c2394b2cca40ebd258bfa41f0a26534f156978cce4f7933.png)
 
 **What went wrong**
 

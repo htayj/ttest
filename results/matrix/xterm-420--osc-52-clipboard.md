@@ -8,6 +8,6 @@ Outcomes show both cold runs (×2 if equal). A protocol pass does not establish 
 
 | Case | Outcomes | Observation | Evidence | Source generation |
 |---|---|---|---|---|
-| [Copying to the clipboard from a program, and reading it back](../../library/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) · clipboard <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-11-21T125815Z-860b](../xterm-420/pairs/2026-11-21T125815Z-860b/run.lisp) |
-| primary <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-11-21T125815Z-860b](../xterm-420/pairs/2026-11-21T125815Z-860b/run.lisp) |
-| demo <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  | <img src="../xterm-420/pairs/2026-11-21T125815Z-860b/run.lisp.evidence/2026-11-21T125815Z-860b/1/3/captures/osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection--demo.png" alt="Captured terminal output" width="240"> | [2026-11-21T125815Z-860b](../xterm-420/pairs/2026-11-21T125815Z-860b/run.lisp) |
+| [Copying to the clipboard from a program, and reading it back](../../library/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) · clipboard <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-11-21T125815Z-860b](../xterm-420/pairs/2026-11-21T125815Z-860b.tar.zst) |
+| primary <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-11-21T125815Z-860b](../xterm-420/pairs/2026-11-21T125815Z-860b.tar.zst) |
+| demo <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  | <img src="../media/d7/d7942e2786b680b071220fd445342ba5a4d5b06fbdf9fd8a2c3263cfd450d8a3.png" alt="Captured terminal output" width="240"> | [2026-11-21T125815Z-860b](../xterm-420/pairs/2026-11-21T125815Z-860b.tar.zst) |

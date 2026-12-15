@@ -30,7 +30,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T112136Z-e747/run.lisp.evidence/2026-11-17T112136Z-e747/1/2/captures/xterm-modified-keys-encoding-modify-other-keys-level-one--demo.png)
+![Spelling out Control-1 on WezTerm in an isolated X11 window (test demo)](../media/16/16660ef29ab316516ec827db95191446679a99bdf98728849a22a8513ae0ac05.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -57,7 +57,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T112136Z-e747/run.lisp.evidence/2026-11-17T112136Z-e747/1/4/captures/xterm-modified-keys-encoding-modify-other-keys-level-two--demo.png)
+![Telling Control-Space apart from a zero byte on WezTerm in an isolated X11 window (test demo)](../media/04/040d01d17e906d5b8a3de2a31bcdbdc977f9da374ef1c280e65701c7d0fae06a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -84,7 +84,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T112136Z-e747/run.lisp.evidence/2026-11-17T112136Z-e747/1/6/captures/xterm-modified-keys-encoding-format-other-keys-selects-csi-u--demo.png)
+![Changing the spelling of Control-1 on WezTerm in an isolated X11 window (test demo)](../media/3c/3c0bae8daa91fe661ce800dc4a4ea4564be78ea7e27655555a3913bab2671643.png)
 
 **What went wrong**
 
@@ -116,7 +116,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T112136Z-e747/run.lisp.evidence/2026-11-17T112136Z-e747/1/9/captures/xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys--demo.png)
+![Asking the keyboard to report Ctrl and Alt combinations in full on WezTerm in an isolated X11 window (test demo)](../media/3c/3c67f80a94a9f20b17bd35d2793f9531184b3f4d63930a0fa19922bd34edf51c.png)
 
 **What went wrong**
 
@@ -150,7 +150,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-![Asking for the keyboard setting through the general settings report on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T112136Z-e747/run.lisp.evidence/2026-11-17T112136Z-e747/1/11/captures/xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss--demo.png)
+![Asking for the keyboard setting through the general settings report on WezTerm in an isolated X11 window (test demo)](../media/65/65c5e895c13963011f7732c12bddb842c55bfa21da1b91063238f6eb8cd6b2ee.png)
 
 **What went wrong**
 

@@ -30,7 +30,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044852Z-76e1/run.lisp.evidence/2026-11-25T044852Z-76e1/1/2/captures/xterm-modified-keys-encoding-modify-other-keys-level-one--demo.png)
+![Spelling out Control-1 on common-term in an isolated X11 window (test demo)](../media/d1/d1d77ae7987e1e771b41d2f0af1cee41c1f1269a4a570731d9a6a517a0a68f49.png)
 
 **What went wrong**
 
@@ -62,7 +62,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044852Z-76e1/run.lisp.evidence/2026-11-25T044852Z-76e1/1/4/captures/xterm-modified-keys-encoding-modify-other-keys-level-two--demo.png)
+![Telling Control-Space apart from a zero byte on common-term in an isolated X11 window (test demo)](../media/39/3994ae2e4cc1c5314a814bd21865f1abd32fc3f11e1674d84a5ac83b662c9ab2.png)
 
 **What went wrong**
 
@@ -94,7 +94,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044852Z-76e1/run.lisp.evidence/2026-11-25T044852Z-76e1/1/6/captures/xterm-modified-keys-encoding-format-other-keys-selects-csi-u--demo.png)
+![Changing the spelling of Control-1 on common-term in an isolated X11 window (test demo)](../media/0f/0f8ee0cf213d2f9d0ff00fe558f1b37a00c93fb6967e65b2f84508df4993cbaa.png)
 
 **What went wrong**
 
@@ -126,7 +126,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044852Z-76e1/run.lisp.evidence/2026-11-25T044852Z-76e1/1/9/captures/xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys--demo.png)
+![Asking the keyboard to report Ctrl and Alt combinations in full on common-term in an isolated X11 window (test demo)](../media/f5/f5d11da1cb58ef7077dd12a3ac0a54d486aa85bb79d2598259b9bac0f0d9bf58.png)
 
 **What went wrong**
 
@@ -160,7 +160,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-![Asking for the keyboard setting through the general settings report on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044852Z-76e1/run.lisp.evidence/2026-11-25T044852Z-76e1/1/11/captures/xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss--demo.png)
+![Asking for the keyboard setting through the general settings report on common-term in an isolated X11 window (test demo)](../media/ae/aee5089536b1f24ae713fdda1e77c662f3fba386f0ec5a2334dcd38126213898.png)
 
 **What went wrong**
 

@@ -38,7 +38,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on xterm acting as a VT220 (test demo)](pairs/2026-11-18T111200Z-8e77/run.lisp.evidence/2026-11-18T111200Z-8e77/1/1/captures/xterm-mouse-events-normal-reports-press-release--demo.png)
+![Reporting a mouse press and release on xterm acting as a VT220 (test demo)](../media/15/15e571e7d1a65627d3ea117b70975a2a908285f49ca3cab283367aefa879ed34.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -65,7 +65,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on xterm acting as a VT220 (test demo)](pairs/2026-11-18T111254Z-46dd/run.lisp.evidence/2026-11-18T111254Z-46dd/1/1/captures/xterm-mouse-events-highlight-handshake-completes--demo.png)
+![Finishing a mouse selection handshake on xterm acting as a VT220 (test demo)](../media/33/33126141499c055163cb58f466ec233dd7d4b5c0b7fb7801a527c13ac92db35b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -92,7 +92,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on xterm acting as a VT220 (test demo)](pairs/2026-11-18T111352Z-2e54/run.lisp.evidence/2026-11-18T111352Z-2e54/1/1/captures/xterm-mouse-events-button-motion-requires-button--demo.png)
+![Reporting motion only while a button is held on xterm acting as a VT220 (test demo)](../media/34/34f51ed7366dd39d889636b20402d329124b2bcafd7cef1c064b09f257579586.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -119,7 +119,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on xterm acting as a VT220 (test demo)](pairs/2026-11-18T111448Z-ef5c/run.lisp.evidence/2026-11-18T111448Z-ef5c/1/1/captures/xterm-mouse-events-any-motion-reports-movement--demo.png)
+![Reporting motion without a held button on xterm acting as a VT220 (test demo)](../media/82/82e388bedbf83339d8e90bf7c6b15e1df5009738e47d5d87796b3d9e2a088108.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -146,7 +146,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on xterm acting as a VT220 (test demo)](pairs/2026-11-18T111544Z-6fd4/run.lisp.evidence/2026-11-18T111544Z-6fd4/1/1/captures/xterm-mouse-events-utf8-encodes-coordinates--demo.png)
+![Encoding a distant mouse column as UTF-8 on xterm acting as a VT220 (test demo)](../media/36/36297b5b8c6bf56b11c99886b355b37c0248a6a6d6b4781b69c5403c68eb51d5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -173,7 +173,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on xterm acting as a VT220 (test demo)](pairs/2026-11-18T111638Z-0d11/run.lisp.evidence/2026-11-18T111638Z-0d11/1/1/captures/xterm-mouse-events-sgr-encodes-press-release--demo.png)
+![Distinguishing mouse press from release on xterm acting as a VT220 (test demo)](../media/64/64fce4673219ba1249a5b094a627f615a80bdee08fdd5ca0c95ecfc56aa65cb9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -200,7 +200,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on xterm acting as a VT220 (test demo)](pairs/2026-11-18T111731Z-2054/run.lisp.evidence/2026-11-18T111731Z-2054/1/1/captures/xterm-mouse-events-urxvt-encodes-coordinates--demo.png)
+![Writing mouse coordinates as decimal numbers on xterm acting as a VT220 (test demo)](../media/0c/0ca490bd858d9c4f0364f0397dc30b1271a4372639daf83384f88a831fe12132.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -227,7 +227,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on xterm acting as a VT220 (test demo)](pairs/2026-11-18T111825Z-3595/run.lisp.evidence/2026-11-18T111825Z-3595/1/1/captures/xterm-mouse-events-sgr-pixel-uses-text-pixels--demo.png)
+![Reporting mouse position in pixels on xterm acting as a VT220 (test demo)](../media/69/69a2dc23ec7be2b2b6081b921534db3aded2e87e2da35d5fb2057fc9de4bc41e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -254,7 +254,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on xterm acting as a VT220 (test demo)](pairs/2026-11-18T111918Z-8e9c/run.lisp.evidence/2026-11-18T111918Z-8e9c/1/1/captures/xterm-mouse-events-focus-reports-transitions--demo.png)
+![Reporting when the window loses and regains focus on xterm acting as a VT220 (test demo)](../media/c4/c4439bb5c4db7d47ccbe289106452a907f4015d28e1017baa250c9cb28069cfc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -281,7 +281,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on xterm acting as a VT220 (test demo)](pairs/2026-11-18T112058Z-be7b/run.lisp.evidence/2026-11-18T112058Z-be7b/1/1/captures/xterm-mouse-modes-mouse-tracking-modes-are-stored--demo.png)
+![Turning mouse reporting on and off on xterm acting as a VT220 (test demo)](../media/5d/5d9d34c6b16706fe0be0cbe14569c00bd8b87a1526eca8e0eaf4e28fff3a05a7.png)
 
 **Why this could not be scored**
 
@@ -313,7 +313,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on xterm acting as a VT220 (test demo)](pairs/2026-11-18T112212Z-562d/run.lisp.evidence/2026-11-18T112212Z-562d/1/1/captures/xterm-mouse-modes-mouse-protocols-are-mutually-exclusive--demo.png)
+![Only one kind of mouse reporting at a time on xterm acting as a VT220 (test demo)](../media/f6/f65a26a09048a9998056a53b5f41fe7499a1f5345631fb5695716c289858f877.png)
 
 **Why this could not be scored**
 
@@ -345,7 +345,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on xterm acting as a VT220 (test demo)](pairs/2026-11-18T112331Z-e458/run.lisp.evidence/2026-11-18T112331Z-e458/1/1/captures/xterm-mouse-modes-mouse-encodings-are-mutually-exclusive--demo.png)
+![Choosing how mouse reports are spelled on xterm acting as a VT220 (test demo)](../media/c8/c8a723ef73e4ebc8f69ccecde9d85db7035dc370bd348ca10dfa81b32aa8d994.png)
 
 **Why this could not be scored**
 
@@ -377,7 +377,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on xterm acting as a VT220 (test demo)](pairs/2026-11-18T112523Z-9a75/run.lisp.evidence/2026-11-18T112523Z-9a75/1/1/captures/xterm-mouse-modes-focus-event-mode-is-stored--demo.png)
+![Asking to be told when the window gains or loses focus on xterm acting as a VT220 (test demo)](../media/64/641bfdb2860f019c217f95b1ea1ecb9f780267e148527df972383ea673d27908.png)
 
 **Why this could not be scored**
 

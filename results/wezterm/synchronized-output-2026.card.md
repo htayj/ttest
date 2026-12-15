@@ -27,7 +27,7 @@ Programs can briefly hold visible updates while drawing. This example turns that
 
 **What you should see:** The terminal answer should say the switch is reset (2), matching Correct answer. The scored check also asks while the switch is set.
 
-![Remembering the screen-update switch on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-28T081608Z-26f3/run.lisp.evidence/2026-11-28T081608Z-26f3/1/2/captures/synchronized-output-2026-modes-sync-mode-is-stored--demo.png)
+![Remembering the screen-update switch on WezTerm in an isolated X11 window (test demo)](../media/b7/b7db1392c7c96a5f45c6535dc73b3fc38fd94bc031af65065e2eb8d90e57f39f.png)
 
 **Why this could not be scored**
 
@@ -61,7 +61,7 @@ Holding the visible picture must not stop the terminal reading drawing instructi
 
 **What you should see:** ABC appears on row 5 after release. Terminal answered should report row 5, column 13; that answer was collected before the hold was released.
 
-![Drawing commands still run while updates are held on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-28T081608Z-26f3/run.lisp.evidence/2026-11-28T081608Z-26f3/1/4/captures/synchronized-output-2026-reports-sync-keeps-parser-running--demo.png)
+![Drawing commands still run while updates are held on WezTerm in an isolated X11 window (test demo)](../media/7a/7aede690a729b570bf951553cfc195f3d527312211d993c96d34dccecdb4920e.png)
 
 **Why this could not be scored**
 

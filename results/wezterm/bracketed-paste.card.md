@@ -28,7 +28,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T111927Z-9d78/run.lisp.evidence/2026-11-17T111927Z-9d78/1/2/captures/bracketed-paste-events-paste-wraps-when-enabled--demo.png)
+![Marking pasted text on WezTerm in an isolated X11 window (test demo)](../media/a3/a39ddbc53d01fea87e3360b731247080a04df8a878415f6582f0777614081ae8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T111927Z-9d78/run.lisp.evidence/2026-11-17T111927Z-9d78/1/4/captures/bracketed-paste-events-paste-unwrapped-when-disabled--demo.png)
+![Leaving pasted text unmarked on WezTerm in an isolated X11 window (test demo)](../media/f8/f8e2cf3c15a5c3920842bc66f3b2f04de41f6f904fcb06cf331d5628c7bb9edb.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,7 +82,7 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T111927Z-9d78/run.lisp.evidence/2026-11-17T111927Z-9d78/1/6/captures/bracketed-paste-modes-bracketed-paste-mode-is-stored--demo.png)
+![Asking to have pasted text marked as pasted on WezTerm in an isolated X11 window (test demo)](../media/62/626aaa3a57b9bed7091716df168b173f098ecae08829e4635afd5d30a9c9ecff.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

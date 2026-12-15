@@ -69,7 +69,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204434Z-0166/run.lisp.evidence/2026-11-16T204434Z-0166/1/1/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on Alacritty in an isolated X11 window (test demo)](../media/7e/7e75db85ff2ecbee22e38ffd7d8b4a76e2d103dcba59756b648b47d8aaba5ac0.png)
 
 **What went wrong**
 

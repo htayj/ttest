@@ -71,7 +71,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Soft hyphen keeps a printable cell on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/exceptions--demo.svg)
+![Soft hyphen keeps a printable cell on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/c5/c54ffe75789ae97ec062eb56d7b424d5e69d72fb62a49670720fee16462d8942.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -134,7 +134,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Hangul joining pieces share their base cells on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/hangul--demo.svg)
+![Hangul joining pieces share their base cells on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/9a/9a8c68ff5b7843360a6bf4d3d7dafb575642bf9ffb7474fa6255f979efac8deb.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -199,7 +199,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Indic conjuncts have a two-cell measurement cap on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/indic--demo.svg)
+![Indic conjuncts have a two-cell measurement cap on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/73/737c85e5aa8dc464d24da20cc58d5e44896392e90e829b8657e38a8f3b696a97.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -262,7 +262,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Combining marks add no cells on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/marks--demo.svg)
+![Combining marks add no cells on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/85/8522112d90aa0dd18da1f0a555b7a3846b0ea25d320509a46fca25cb6938c41e.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -329,7 +329,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Skin-tone modifiers attach only to eligible bases on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/modifiers--demo.svg)
+![Skin-tone modifiers attach only to eligible bases on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/bb/bb475463d351a451303fb2bcbd09309161c5b6bd6df697a6986a86031d6c9b90.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -395,7 +395,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Narrow printable samples take one cell on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/narrow--demo.svg)
+![Narrow printable samples take one cell on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/84/84e4df48a3ed19755ae9429d414cbc4c486657a7894e37f573d4ee339430d790.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -458,7 +458,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Regional indicators pair into two-cell flags on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/regional--demo.svg)
+![Regional indicators pair into two-cell flags on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/d7/d7d8b4b5a1771d85cf8b53fba9bf70a5f152929ce5705fda0497207204a0f504.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -526,7 +526,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Isolated spacing marks have zero measured advance on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/spacing-marks--demo.svg)
+![Isolated spacing marks have zero measured advance on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/63/63f4deb0f69e2bb4fbbe99712ce81a9e54ddc0546c998ea23c53a9fdaca42c37.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -604,7 +604,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Text-style selectors can narrow eligible symbols on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/vs15--demo.svg)
+![Text-style selectors can narrow eligible symbols on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/15/153efb2c968506ac166994f27822d7a9f74c137c0efcd7ffedea04d302718b97.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -670,7 +670,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Emoji-style selectors widen eligible narrow symbols on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/vs16--demo.svg)
+![Emoji-style selectors widen eligible narrow symbols on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/9d/9d51042e532640c145da4425b23395d84bf5ab6bbadb85707df90b97d4db1eff.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -737,7 +737,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Wide printable samples take two cells on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/wide--demo.svg)
+![Wide printable samples take two cells on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ae/ae9c6309f6b448863fe675fe32e1b61d65542aedbb3e3005cc74d62bfa230ddc.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -810,7 +810,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Joined emoji occupy one two-cell cluster on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004349Z-0c11/wcwidth-spec.lisp.evidence/wcwidth-spec/width/zwj--demo.svg)
+![Joined emoji occupy one two-cell cluster on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/8b/8b241ccbf5a12fb912010bc0382f87c0be2daa5d23db693914a840204f26a81a.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 

@@ -28,7 +28,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on Native xterm in an isolated X11 window (test demo)](references/2026-11-16T173508Z-6fcf/blink-after-native.lisp.evidence/2026-11-16T173508Z-6fcf/1/6/captures/ecma-48-cursor-cup--demo.png)
+![Jumping the cursor to a row and column on Native xterm in an isolated X11 window (test demo)](../media/52/523849fbd22f2951a242dc28672c69219d0c5a3fe4ab953064c3c165802e4bc2.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on Native xterm in an isolated X11 window (test demo)](references/2026-11-16T173508Z-6fcf/blink-after-native.lisp.evidence/2026-11-16T173508Z-6fcf/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on Native xterm in an isolated X11 window (test demo)](../media/17/17ca98483e69213d40874c5a465e0d73f330708dac451b3867965bc448498603.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,7 +82,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on Native xterm in an isolated X11 window (test demo)](references/2026-11-16T173508Z-6fcf/blink-after-native.lisp.evidence/2026-11-16T173508Z-6fcf/1/7/captures/ecma-48-sgr-sgr-five-selects-blink--demo.gif)
+![Blinking text on Native xterm in an isolated X11 window (test demo)](../media/48/485a9d2721e5165960d602ddfc3ec4c848e4fb4d850d097724f0a714a166d479.gif)
 
 *Change seen during 4.0 seconds (target region).*
 

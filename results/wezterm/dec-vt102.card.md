@@ -37,7 +37,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on WezTerm in an isolated X11 window (test demo)](pairs/2026-12-01T141008Z-ef2f/run.lisp.evidence/2026-12-01T141008Z-ef2f/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on WezTerm in an isolated X11 window (test demo)](../media/88/8856d2d578ca32329c3fc441ed4a75160ce8817c2694f87811921e6047c9ff4c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -64,17 +64,17 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on WezTerm in an isolated X11 window, enlarged (test designate-special-graphics)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/10/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph.png)
+![Switching the main character set on WezTerm in an isolated X11 window, enlarged (test designate-special-graphics)](../media/e8/e8328e5358c00409224f341d8f66cbfa0cc8d8d152fcf2e5d6c2e94224ef9fd3.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-![Switching the main character set on WezTerm in an isolated X11 window, enlarged (test designate-ascii-again)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/11/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph.png)
+![Switching the main character set on WezTerm in an isolated X11 window, enlarged (test designate-ascii-again)](../media/c7/c70b20e7dcfc7510d5ac5bfe1849c9fcdb22aacf4ef39422cb23bfcd644b9a06.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-Whole-screen captures for test designate-special-graphics: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/10/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/10/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/10/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test designate-special-graphics: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/aa/aab034e8ef83f5d44b76e46d16af0e5847d9baebcc659f5db272f0c32921f8ff.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/ec/ec983da670ce68123c8bb79a35d9e45a4f833e073da1c480d9937d8b77745cca.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test designate-ascii-again: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/11/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/11/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/11/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test designate-ascii-again: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/a9/a92aadfdb07d1d45c49741a872103056b75e8e509cfc96b44ac8ffe3a3d01e1c.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/c4/c410576a391b03a55c4f1b943c7de4215aec1b87abcf471a712dc8c3f726a842.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 
@@ -105,17 +105,17 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on WezTerm in an isolated X11 window, enlarged (test no-effect-before-so)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/12/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph.png)
+![Loading the second character set does not switch to it on WezTerm in an isolated X11 window, enlarged (test no-effect-before-so)](../media/c7/c70b20e7dcfc7510d5ac5bfe1849c9fcdb22aacf4ef39422cb23bfcd644b9a06.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-![Loading the second character set does not switch to it on WezTerm in an isolated X11 window, enlarged (test effect-after-so)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/13/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph.png)
+![Loading the second character set does not switch to it on WezTerm in an isolated X11 window, enlarged (test effect-after-so)](../media/e8/e8328e5358c00409224f341d8f66cbfa0cc8d8d152fcf2e5d6c2e94224ef9fd3.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-Whole-screen captures for test no-effect-before-so: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/12/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/12/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/12/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test no-effect-before-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/a9/a92aadfdb07d1d45c49741a872103056b75e8e509cfc96b44ac8ffe3a3d01e1c.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/c4/c410576a391b03a55c4f1b943c7de4215aec1b87abcf471a712dc8c3f726a842.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test effect-after-so: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/13/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/13/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/13/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test effect-after-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/aa/aab034e8ef83f5d44b76e46d16af0e5847d9baebcc659f5db272f0c32921f8ff.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/ec/ec983da670ce68123c8bb79a35d9e45a4f833e073da1c480d9937d8b77745cca.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 
@@ -146,17 +146,17 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on WezTerm in an isolated X11 window, enlarged (test so-then-si)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/14/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph.png)
+![Flipping between the two character sets on WezTerm in an isolated X11 window, enlarged (test so-then-si)](../media/30/309b9f948d717b612811846c68200f028d4eb00f4d65dce4ed8a8e84b9c3e9d5.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-![Flipping between the two character sets on WezTerm in an isolated X11 window, enlarged (test shift-lasts)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/15/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph.png)
+![Flipping between the two character sets on WezTerm in an isolated X11 window, enlarged (test shift-lasts)](../media/19/19d5baadc66e0fa447ba4cc217f1c75e735ee40f8c8b13d5bfa6ce0f245bb44e.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-Whole-screen captures for test so-then-si: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/14/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/14/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/14/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test so-then-si: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c8/c839ed369322be53769f394b02810694349c10dd427e9c062755baad2ec921db.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/29/295f8058750182a968bd572258bba8247c222c144b57c778534aaed193db1921.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test shift-lasts: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/15/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/15/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/15/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test shift-lasts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/a9/a9a5c6f1db09b4c8c0299956e18562138546ee8acb55d038cedc819b5d098c28.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/fb/fb692935e230719a5c4c2b97b9b20fd2c64a6eddb360ab08371011a94fa1e4da.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 
@@ -187,17 +187,17 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on WezTerm in an isolated X11 window, enlarged (test after-several-shifts)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/16/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph.png)
+![Switching sets does not forget what was loaded on WezTerm in an isolated X11 window, enlarged (test after-several-shifts)](../media/fb/fb80341dfca6167668c6a852e0c67e2de95ce5bc384d272e67dbb053e6d099ef.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-![Switching sets does not forget what was loaded on WezTerm in an isolated X11 window, enlarged (test until-redesignated)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/17/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph.png)
+![Switching sets does not forget what was loaded on WezTerm in an isolated X11 window, enlarged (test until-redesignated)](../media/23/230f1d10c13037098f1c49cadbf78d400636688dc6e893602eddf6b75b1bf04a.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-Whole-screen captures for test after-several-shifts: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/16/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/16/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/16/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test after-several-shifts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/de/de5353efcb0ce83e8a91c7ca1c0ea0353a214ab1bda5343917dc1dd26ac3af2a.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d1/d139ae9b2d89b4047503faa4f9cc8272bf536813f79e1b5f951509bea32e4ed1.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test until-redesignated: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/17/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/17/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/17/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test until-redesignated: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/8f/8f9e31e8a1d38cab450c95d6c70dadce194047925fa3cdf57027c1afa7276812.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e1/e112573daa9c8d3641966a4d2861678c151daae4f57b2b8634294b823dd57d16.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 
@@ -228,11 +228,11 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 until switching back on WezTerm in an isolated X11 window, enlarged (test scored)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/18/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph.png)
+![Using character slot G2 until switching back on WezTerm in an isolated X11 window, enlarged (test scored)](../media/f6/f60fd411a3d424c73a1efdbb46a46670f606016a122f861e776bdb209465770a.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot. Red outlines mark pixels that differ from the cells the test wrote.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/18/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/18/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/18/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/2c/2cf6ccc0ba0eb15a16909f0c5c976c91d04a093d1623ba823052b5142e2290c2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/66/661fc272fdfe2b66eccb73b6f1b6e59608b1e42334f01d617d81b77c52818fc2.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 
@@ -261,11 +261,11 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 for just one character on WezTerm in an isolated X11 window, enlarged (test scored)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/19/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph.png)
+![Using character slot G2 for just one character on WezTerm in an isolated X11 window, enlarged (test scored)](../media/6b/6b8fad8aaaa99fb69d566f50cdb1761ff225669915bd79e44ca5ae40c0861637.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot. Red outlines mark pixels that differ from the cells the test wrote.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/19/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/19/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/19/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/2c/2cf6ccc0ba0eb15a16909f0c5c976c91d04a093d1623ba823052b5142e2290c2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/a1/a15cc8a929f63fbf3b962a8327241e300919d4c06cb31cc2c5548603eac75bf9.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 
@@ -294,11 +294,11 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 until switching back on WezTerm in an isolated X11 window, enlarged (test scored)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/20/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph.png)
+![Using character slot G3 until switching back on WezTerm in an isolated X11 window, enlarged (test scored)](../media/f6/f60fd411a3d424c73a1efdbb46a46670f606016a122f861e776bdb209465770a.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot. Red outlines mark pixels that differ from the cells the test wrote.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/20/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/20/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/20/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/2c/2cf6ccc0ba0eb15a16909f0c5c976c91d04a093d1623ba823052b5142e2290c2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/66/661fc272fdfe2b66eccb73b6f1b6e59608b1e42334f01d617d81b77c52818fc2.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 
@@ -327,11 +327,11 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 for just one character on WezTerm in an isolated X11 window, enlarged (test scored)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/21/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph.png)
+![Using character slot G3 for just one character on WezTerm in an isolated X11 window, enlarged (test scored)](../media/6b/6b8fad8aaaa99fb69d566f50cdb1761ff225669915bd79e44ca5ae40c0861637.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot. Red outlines mark pixels that differ from the cells the test wrote.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/21/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/21/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/21/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/2c/2cf6ccc0ba0eb15a16909f0c5c976c91d04a093d1623ba823052b5142e2290c2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/a1/a15cc8a929f63fbf3b962a8327241e300919d4c06cb31cc2c5548603eac75bf9.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 
@@ -360,17 +360,17 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on WezTerm in an isolated X11 window, enlarged (test line-pieces)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph.png)
+![Drawing boxes with the line-drawing characters on WezTerm in an isolated X11 window, enlarged (test line-pieces)](../media/30/30ce6ca79c4aa49bf563f7d5d603644c930bdeeeb849d85f4ce5988dadc8c558.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-![Drawing boxes with the line-drawing characters on WezTerm in an isolated X11 window, enlarged (test ascii-unaffected)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph.png)
+![Drawing boxes with the line-drawing characters on WezTerm in an isolated X11 window, enlarged (test ascii-unaffected)](../media/17/174252367f81d767501140d5bd15eb92d96c9c293af08fc4117174064c30d44a.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-Whole-screen captures for test line-pieces: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test line-pieces: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/b7/b73fe2cddf25fb9756e36062b190f6b5f3ed0f14e2e947c5fe0b983bc012e5c5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/7a/7aecfa6219a7f36e44ebe6662e219999ed8e6da8ea09bb2770bb467552bc9964.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test ascii-unaffected: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test ascii-unaffected: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/e6/e6d021e9da45d3a84020c1edbd5c7793b29d4f86f7c789ee2a0963b3b7bbe594.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/2b/2bcc669c25e7e5a201ec9c6c439ee559581c9cf0cdcb7156056ee4cbb9da07cf.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 
@@ -401,21 +401,21 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on WezTerm in an isolated X11 window, enlarged (test pound)](pairs/2026-12-01T141008Z-ef2f/run.lisp.evidence/2026-12-01T141008Z-ef2f/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph.png)
+![The British character set shows a pound sign for # on WezTerm in an isolated X11 window, enlarged (test pound)](../media/4e/4e52d00b10adbf0685dc3175fd26778fcd5565d4ef77310ca12dbf8a8adc9e09.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-![The British character set shows a pound sign for # on WezTerm in an isolated X11 window (test demo)](pairs/2026-12-01T141008Z-ef2f/run.lisp.evidence/2026-12-01T141008Z-ef2f/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1.png)
+![The British character set shows a pound sign for # on WezTerm in an isolated X11 window (test demo)](../media/23/2304e0d9b1dee6e0ae76029cd18a77066318ab4a44d39b1866f03688d2dece98.png)
 
 *The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
 
-![The British character set shows a pound sign for # on WezTerm in an isolated X11 window, enlarged (test demo)](pairs/2026-12-01T141008Z-ef2f/run.lisp.evidence/2026-12-01T141008Z-ef2f/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph.png)
+![The British character set shows a pound sign for # on WezTerm in an isolated X11 window, enlarged (test demo)](../media/35/35c6e3fe5644a40b373c651351082c6fed31f34c2c21bda69f6e1bca7d8898a9.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-Whole-screen captures for test pound: before the test <img src="pairs/2026-12-01T141008Z-ef2f/run.lisp.evidence/2026-12-01T141008Z-ef2f/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-01T141008Z-ef2f/run.lisp.evidence/2026-12-01T141008Z-ef2f/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-01T141008Z-ef2f/run.lisp.evidence/2026-12-01T141008Z-ef2f/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test pound: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/3a/3a24f5a0cc1860a90422b8de0dde02bc2b042d4bff263554060a05a8a493d175.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/2f/2f7277ce24fd78b6f68e731b6a5463f2009bc29271643bc1f55e1a6bc57b9de3.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test demo: before the test <img src="pairs/2026-12-01T141008Z-ef2f/run.lisp.evidence/2026-12-01T141008Z-ef2f/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-01T141008Z-ef2f/run.lisp.evidence/2026-12-01T141008Z-ef2f/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-01T141008Z-ef2f/run.lisp.evidence/2026-12-01T141008Z-ef2f/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/23/2304e0d9b1dee6e0ae76029cd18a77066318ab4a44d39b1866f03688d2dece98.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/07/078d6bb6ed9af795197b0a30f89712e288841fddb2dc608866dd630c7d49754f.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 
@@ -446,17 +446,17 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on WezTerm in an isolated X11 window, enlarged (test restores-line-drawing)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph.png)
+![Saving and restoring the character set on WezTerm in an isolated X11 window, enlarged (test restores-line-drawing)](../media/de/de890236b3a227786348c65433620d82400cb08f7c78cdd196b3025572be82e1.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-![Saving and restoring the character set on WezTerm in an isolated X11 window, enlarged (test restores-ascii)](pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph.png)
+![Saving and restoring the character set on WezTerm in an isolated X11 window, enlarged (test restores-ascii)](../media/0d/0d376853691529db98b7b7835b020fa05336c2fdeabf065e9a01979bb9f0b07e.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
-Whole-screen captures for test restores-line-drawing: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test restores-line-drawing: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/de/de5353efcb0ce83e8a91c7ca1c0ea0353a214ab1bda5343917dc1dd26ac3af2a.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d1/d139ae9b2d89b4047503faa4f9cc8272bf536813f79e1b5f951509bea32e4ed1.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test restores-ascii: before the test <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T165056Z-1880/run.lisp.evidence/2026-11-23T165056Z-1880/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test restores-ascii: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/8f/8f9e31e8a1d38cab450c95d6c70dadce194047925fa3cdf57027c1afa7276812.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e1/e112573daa9c8d3641966a4d2861678c151daae4f57b2b8634294b823dd57d16.png" alt="Whole screen with the reference characters added" width="240">.
 
 **Why this could not be scored**
 

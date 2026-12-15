@@ -30,7 +30,7 @@ Full-screen programs such as editors and pagers switch to a separate, second scr
 
 **What you should see:** The cursor was put between the brackets on row 8, then the terminal switched to the second screen, moved the cursor elsewhere and switched back. The cursor must be resting between the brackets again, and all the text must be on screen as it was drawn. A cursor somewhere else means the position was not remembered.
 
-![Coming back from a full-screen program with the cursor where it was on xterm acting as a VT420 (test demo)](pairs/2026-11-21T133650Z-0604/run.lisp.evidence/2026-11-21T133650Z-0604/1/2/captures/xterm-alt-screen-alt-screen-1049-saves-and-restores-cursor--demo.png)
+![Coming back from a full-screen program with the cursor where it was on xterm acting as a VT420 (test demo)](../media/fb/fbd801c829be32c08e8e62f8bfd960c34d2b8c7086597e0c7d0514e08ec5d4af.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -57,7 +57,7 @@ When a full-screen program switches to the second screen, that screen is wiped f
 
 **What you should see:** The picture shows the second screen. Only the title and the explanation are on it; rows 6 and 8 are empty. Text there was written earlier on the second screen (row 6) and on the first screen (row 8) and says what went wrong if it is visible: row 6 means the second screen was not wiped, row 8 means the terminal did not switch screens at all.
 
-![A full-screen program starts on an empty second screen on xterm acting as a VT420 (test demo)](pairs/2026-11-21T133650Z-0604/run.lisp.evidence/2026-11-21T133650Z-0604/1/4/captures/xterm-alt-screen-alt-screen-1049-clears-alternate-screen-on-entry--demo.png)
+![A full-screen program starts on an empty second screen on xterm acting as a VT420 (test demo)](../media/bc/bc95c8e0e4b03d904d528ba30c7d2010351a229db6fd9ec27c4186727b5c0f2a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -86,7 +86,7 @@ While a full-screen program such as an editor runs on the second screen, the she
 
 **What you should see:** Row 6 reads "Normal screen text: this line must be back after the switch." The terminal switched to the second screen, filled rows 6 to 10 with a warning there, and switched back, so no warning about the second screen is visible. A visible warning means the terminal did not switch back, or never had a second screen and wrote over the first.
 
-![The shell's text comes back after a full-screen program exits on xterm acting as a VT420 (test demo)](pairs/2026-11-21T133650Z-0604/run.lisp.evidence/2026-11-21T133650Z-0604/1/7/captures/xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit--demo.png)
+![The shell's text comes back after a full-screen program exits on xterm acting as a VT420 (test demo)](../media/4d/4d4df5d69a74b73dc9020af014341faaba05063f69ed6db316e1a29cde359658.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -115,7 +115,7 @@ One of the ways to switch to the second screen wipes it on the way out. Whatever
 
 **What you should see:** The picture shows the second screen. A line was written on row 8 of the second screen and the terminal then left it with the wiping switch; now the second screen is shown again without wiping. Only the title and explanation should be visible: if row 8 says "If you can read this line, leaving the second screen did not wipe it", the wipe did not happen.
 
-![Leaving the second screen wipes it behind you on xterm acting as a VT420 (test demo)](pairs/2026-11-21T133650Z-0604/run.lisp.evidence/2026-11-21T133650Z-0604/1/9/captures/xterm-alt-screen-alt-screen-1047-clears-alternate-screen-on-exit--demo.png)
+![Leaving the second screen wipes it behind you on xterm acting as a VT420 (test demo)](../media/7c/7cf30c9a8d07451de7a45ba60ef68b2ffcd3aac9519f5fdad0e34c719e10df64.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -144,7 +144,7 @@ Some terminal descriptions save and restore the cursor with the same family of c
 
 **What you should see:** The cursor was put between the brackets on row 8 and its position remembered; it was then moved elsewhere and told to return. The cursor must be resting between the brackets. A cursor somewhere else means the position was not remembered or not restored.
 
-![Remembering the cursor position with the screen-switching codes on xterm acting as a VT420 (test demo)](pairs/2026-11-21T133650Z-0604/run.lisp.evidence/2026-11-21T133650Z-0604/1/11/captures/xterm-alt-screen-alt-screen-1048-saves-and-restores-cursor--demo.png)
+![Remembering the cursor position with the screen-switching codes on xterm acting as a VT420 (test demo)](../media/09/09e5342b13002c29fde582605e3444265a83083e9b5f6a136a7d72a8188eb67f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

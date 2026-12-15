@@ -30,7 +30,7 @@ Programs can ask for automatic messages whenever the window size changes. This e
 
 **What you should see:** Terminal answered should say reset (2), matching Correct answer. The initial size message is collected separately before the switch is queried.
 
-![Remembering the resize-report switch on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T114909Z-7ae5/run.lisp.evidence/2026-11-18T114909Z-7ae5/1/1/captures/in-band-resize-2048-modes-resize-mode-is-stored--demo.png)
+![Remembering the resize-report switch on xterm acting as an eight-bit VT220 (test demo)](../media/d8/d8abe14e5b3b7ae2e159b90b6807aed3797107e40aefcc74d28b6e7a9f160c98.png)
 
 **Why this could not be scored**
 
@@ -62,7 +62,7 @@ A program should learn the current window size as soon as it requests automatic 
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on sends the current size on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T114958Z-5216/run.lisp.evidence/2026-11-18T114958Z-5216/1/1/captures/in-band-resize-2048-reports-resize-enable-notifies--demo.png)
+![Turning size messages on sends the current size on xterm acting as an eight-bit VT220 (test demo)](../media/47/4743eb6e411bb1b767c6f1fd3aaf54a29e75be8d70074d4e0f4de541e198d744.png)
 
 **What went wrong**
 
@@ -92,7 +92,7 @@ Asking again for size messages should send the current size again, even though t
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on again sends another message on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T115049Z-f41e/run.lisp.evidence/2026-11-18T115049Z-f41e/1/1/captures/in-band-resize-2048-reports-resize-reenable-notifies--demo.png)
+![Turning size messages on again sends another message on xterm acting as an eight-bit VT220 (test demo)](../media/3a/3aeb7fc3ef0abc784a544108a0cadb7039ea86256f37587fc56f75e236e67f1c.png)
 
 **What went wrong**
 
@@ -122,9 +122,9 @@ When a window is resized from outside, the program should receive its new usable
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Resizing the window sends its completed new size on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T115140Z-58d5/run.lisp.evidence/2026-11-18T115140Z-58d5/1/1/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-resized.png)
+![Resizing the window sends its completed new size on xterm acting as an eight-bit VT220 (test demo)](../media/a4/a41313b52ef4076f11717f213bfd2ac00a747660b9b790b86ceca82e87968b6c.png)
 
-![Resizing the window sends its completed new size on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T115140Z-58d5/run.lisp.evidence/2026-11-18T115140Z-58d5/1/1/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-restored.png)
+![Resizing the window sends its completed new size on xterm acting as an eight-bit VT220 (test demo)](../media/a4/a41313b52ef4076f11717f213bfd2ac00a747660b9b790b86ceca82e87968b6c.png)
 
 **Why this could not be scored**
 
@@ -157,9 +157,9 @@ Turning automatic messages off should stop size-change messages, not stop the te
 
 **What you should see:** Expected escaped bytes says empty; Observed escaped bytes should show an empty capture, not a size message. The separately labelled channel-health answer should report row 12, column 7.
 
-![Turning size messages off stops automatic updates on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T115232Z-9ebc/run.lisp.evidence/2026-11-18T115232Z-9ebc/1/1/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-resized.png)
+![Turning size messages off stops automatic updates on xterm acting as an eight-bit VT220 (test demo)](../media/09/0942936471fca53af5b1a333666983bf182df021bddaed72afc39c65ad330ba0.png)
 
-![Turning size messages off stops automatic updates on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T115232Z-9ebc/run.lisp.evidence/2026-11-18T115232Z-9ebc/1/1/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-restored.png)
+![Turning size messages off stops automatic updates on xterm acting as an eight-bit VT220 (test demo)](../media/09/0942936471fca53af5b1a333666983bf182df021bddaed72afc39c65ad330ba0.png)
 
 **Why this could not be scored**
 

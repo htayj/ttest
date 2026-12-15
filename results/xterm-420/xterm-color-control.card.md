@@ -28,7 +28,7 @@ The basic colours that programs ask for by number, such as "red", look different
 
 **What you should see:** The terminal was asked what colour entry 1 of its palette is (the colour programs get when they ask for red). The line "Terminal answered:" must start like the line "Correct answer:" above it, ESC \] 4 ; 1 ; r g b :, followed by three groups of hexadecimal digits for red, green and blue, and end with ESC \\. xterm's default red is c d c d / 0 0 0 0 / 0 0 0 0; other terminals have other reds. "(no answer)" means the terminal does not tell.
 
-![Asking what colour a palette entry really is on xterm acting as a VT420 (test demo)](pairs/2026-11-21T134134Z-bfbf/run.lisp.evidence/2026-11-21T134134Z-bfbf/1/4/captures/xterm-color-control-colour-osc-four-reports-palette-colour--demo.png)
+![Asking what colour a palette entry really is on xterm acting as a VT420 (test demo)](../media/c4/c49ad412fa8ec0f6520a5e497fdb5f112f9879971f88f646187b8165490b26ba.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ A program can redefine a colour of the terminal's palette, for example so that "
 
 **What you should see:** The sentence on row 6 was written in palette colour 1, normally red, and colour 1 was then changed to a medium blue. The sentence must now be blue, not red. Below, the terminal was asked for colour 1; the line "Terminal answered:" must read ESC \] 4 ; 1 ; r g b : 0 0 0 0 / 8 0 8 0 / f f f f ESC \\, like the line "Correct answer:" above it. Red text, or an answer with other digits, means the colour was not changed.
 
-![Changing a colour of the terminal's palette on xterm acting as a VT420 (test demo)](pairs/2026-11-21T134134Z-bfbf/run.lisp.evidence/2026-11-21T134134Z-bfbf/1/7/captures/xterm-color-control-colour-osc-four-sets-palette-colour--demo.png)
+![Changing a colour of the terminal's palette on xterm acting as a VT420 (test demo)](../media/fd/fd6eb93ab4b70a0a7c3d7cd2baea6111dcd6af1ed2c6cc24755e6dc3afbbafb8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,7 +82,7 @@ Apart from the numbered palette, a terminal has a default text colour and a defa
 
 **What you should see:** The default text colour was changed to yellow and the default background to dark navy blue, so the whole window must show yellow text on navy. Below, the terminal was asked for both; the two "Terminal answered:" lines must read ESC \] 1 0 ; r g b : f f f f / f f f f / 0 0 0 0 ESC \\ and ESC \] 1 1 ; r g b : 0 0 0 0 / 0 0 0 0 / 8 0 8 0 ESC \\, each like the "Correct answer:" line above it. The terminal's usual colours, or other digits, mean the change was ignored.
 
-![Changing the terminal's own text and background colours on xterm acting as a VT420 (test demo)](pairs/2026-11-21T134134Z-bfbf/run.lisp.evidence/2026-11-21T134134Z-bfbf/1/10/captures/xterm-color-control-colour-osc-ten-eleven-set-default-colours--demo.png)
+![Changing the terminal's own text and background colours on xterm acting as a VT420 (test demo)](../media/3e/3e165d9dff2f6a9d014887befee3c1c38bd4b6e6bf598ab09834ce496147a1e5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

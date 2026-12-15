@@ -28,7 +28,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on xterm acting as a VT420 (test demo)](references/2026-11-16T183237Z-224d/xterm-modified-keys_encoding_modify-other-keys-level-one_demo.lisp.evidence/2026-11-16T183237Z-224d/1/1/captures/xterm-modified-keys-encoding-modify-other-keys-level-one--demo.png)
+![Spelling out Control-1 on xterm acting as a VT420 (test demo)](../media/23/23293a284b91b66667590708a037619a5f9e132d197236aa76c576d11d637a5c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on xterm acting as a VT420 (test demo)](pairs/2026-11-18T170030Z-6930/run.lisp.evidence/2026-11-18T170030Z-6930/1/1/captures/xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys--demo.png)
+![Asking the keyboard to report Ctrl and Alt combinations in full on xterm acting as a VT420 (test demo)](../media/5b/5b570201fed7da8173e1d13294c5dbc4c0d6a9f6b5a309eea6b93595b3cd0403.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,7 +82,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-![Asking for the keyboard setting through the general settings report on xterm acting as a VT420 (test demo)](pairs/2026-11-18T170118Z-ec59/run.lisp.evidence/2026-11-18T170118Z-ec59/1/1/captures/xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss--demo.png)
+![Asking for the keyboard setting through the general settings report on xterm acting as a VT420 (test demo)](../media/79/798021eaa9a38831212f58c61643b8a6876f3e6a3941143b1508ee9e98ff1294.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

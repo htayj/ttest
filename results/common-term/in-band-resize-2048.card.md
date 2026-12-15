@@ -30,7 +30,7 @@ Programs can ask for automatic messages whenever the window size changes. This e
 
 **What you should see:** Terminal answered should say reset (2), matching Correct answer. The initial size message is collected separately before the switch is queried.
 
-![Remembering the resize-report switch on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T032058Z-9d90/run.lisp.evidence/2026-11-25T032058Z-9d90/1/2/captures/in-band-resize-2048-modes-resize-mode-is-stored--demo.png)
+![Remembering the resize-report switch on common-term in an isolated X11 window (test demo)](../media/ac/ac22f1d9f3687d89ff227ccd17a4acb94b910f0c89d02f50b95cad65a12dfdd7.png)
 
 **What went wrong**
 
@@ -62,7 +62,7 @@ A program should learn the current window size as soon as it requests automatic 
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on sends the current size on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T032058Z-9d90/run.lisp.evidence/2026-11-25T032058Z-9d90/1/4/captures/in-band-resize-2048-reports-resize-enable-notifies--demo.png)
+![Turning size messages on sends the current size on common-term in an isolated X11 window (test demo)](../media/c5/c52e30720eba724a69aaebc2e83c86c0a536862c2568b6dad57aba6bfc7b1e74.png)
 
 **What went wrong**
 
@@ -94,7 +94,7 @@ Asking again for size messages should send the current size again, even though t
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on again sends another message on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T032058Z-9d90/run.lisp.evidence/2026-11-25T032058Z-9d90/1/6/captures/in-band-resize-2048-reports-resize-reenable-notifies--demo.png)
+![Turning size messages on again sends another message on common-term in an isolated X11 window (test demo)](../media/c2/c27a2789d9931c7094ad3db1ae0c156df4238439657b98401694ad071e430fec.png)
 
 **What went wrong**
 
@@ -126,9 +126,9 @@ When a window is resized from outside, the program should receive its new usable
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Resizing the window sends its completed new size on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T032058Z-9d90/run.lisp.evidence/2026-11-25T032058Z-9d90/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-resized.png)
+![Resizing the window sends its completed new size on common-term in an isolated X11 window (test demo)](../media/b4/b445ab476fe8a9be48d28f90a8fd7e66e45054f8350a85c7e84d692e450b0e23.png)
 
-![Resizing the window sends its completed new size on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T032058Z-9d90/run.lisp.evidence/2026-11-25T032058Z-9d90/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-restored.png)
+![Resizing the window sends its completed new size on common-term in an isolated X11 window (test demo)](../media/b4/b445ab476fe8a9be48d28f90a8fd7e66e45054f8350a85c7e84d692e450b0e23.png)
 
 **What went wrong**
 
@@ -161,9 +161,9 @@ Turning automatic messages off should stop size-change messages, not stop the te
 
 **What you should see:** Expected escaped bytes says empty; Observed escaped bytes should show an empty capture, not a size message. The separately labelled channel-health answer should report row 12, column 7.
 
-![Turning size messages off stops automatic updates on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T032058Z-9d90/run.lisp.evidence/2026-11-25T032058Z-9d90/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-resized.png)
+![Turning size messages off stops automatic updates on common-term in an isolated X11 window (test demo)](../media/8d/8d48da6a8e47351c60cb2165976e4295d8ba305fcec22677db4511ffe0ada3b7.png)
 
-![Turning size messages off stops automatic updates on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T032058Z-9d90/run.lisp.evidence/2026-11-25T032058Z-9d90/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-restored.png)
+![Turning size messages off stops automatic updates on common-term in an isolated X11 window (test demo)](../media/8d/8d48da6a8e47351c60cb2165976e4295d8ba305fcec22677db4511ffe0ada3b7.png)
 
 **What went wrong**
 

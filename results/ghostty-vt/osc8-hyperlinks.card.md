@@ -30,7 +30,7 @@ The demo closes the link setting twice, then prints X. X should be ordinary text
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-![Closing a link twice leaves ordinary text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T061806Z-641b/run.lisp.evidence/instances/1/2/run.lisp.evidence/osc8-hyperlinks/cells/close-already-closed--demo.svg)
+![Closing a link twice leaves ordinary text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/1d/1db906178f532358c1d48b95c05c798f000a5829304dc521465c8465c1bf00c7.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -93,7 +93,7 @@ The demo prints A with one destination, changes directly to a second destination
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T061806Z-641b/run.lisp.evidence/instances/1/4/run.lisp.evidence/osc8-hyperlinks/cells/direct-switch-changes-target--demo.svg)
+![Switching directly to a different link on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/e6/e65625b845d09da83b047c29d4d932cd6ba52b53b15dd2abd2b20b56bb9436ae.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -156,7 +156,7 @@ The demo prints a linked A, closes the link setting, and prints B immediately ne
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T061806Z-641b/run.lisp.evidence/instances/1/6/run.lisp.evidence/osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor--demo.svg)
+![A link stops before the next letter on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/d2/d2f3082a7d142658464adf3a37395ed6f74c68e9d4cf4d3a6867dae83d946295.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -219,7 +219,7 @@ The demo paints linked AB, closes the link setting, moves back over A and replac
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T061806Z-641b/run.lisp.evidence/instances/1/8/run.lisp.evidence/osc8-hyperlinks/cells/overwrite-clears-link--demo.svg)
+![Replacing a letter removes its old link on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/6c/6c45ad8cdca6f94682a7d9343babf1da1e9b9baad85a8d1e41fc1045f50be9ec.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -282,7 +282,7 @@ The demo writes A, asks for a link on B, then closes the link setting and writes
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-![Link instructions stay invisible on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T061806Z-641b/run.lisp.evidence/instances/1/10/run.lisp.evidence/osc8-hyperlinks/parser/st-keeps-control-text-invisible--demo.svg)
+![Link instructions stay invisible on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/61/61e016f0658631c1273be703c1ea17c5ad27540501c5e61860c8c03b8621cebb.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 

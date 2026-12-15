@@ -71,7 +71,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T035248Z-65c8/run.lisp.evidence/2026-11-25T035248Z-65c8/1/4/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on common-term in an isolated X11 window (test demo)](../media/f4/f4d991590b4f8d2d1ff8a9569821a98727e9b2039c58d2dca73ebe94a65d60d5.png)
 
 **What went wrong**
 
@@ -103,7 +103,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T035248Z-65c8/run.lisp.evidence/2026-11-25T035248Z-65c8/1/6/captures/terminal-unicode-core-width-enable--demo.png)
+![The cluster switch reports on after enabling on common-term in an isolated X11 window (test demo)](../media/46/46dcb8e5855531fea64185a95bf0ef997bbc246bfe2d3cbcf6cfbe1f1f88b33b.png)
 
 **What went wrong**
 

@@ -28,7 +28,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-16T203822Z-8a6a/run.lisp.evidence/2026-11-16T203822Z-8a6a/1/2/captures/bracketed-paste-events-paste-wraps-when-enabled--demo.png)
+![Marking pasted text on Ghostty GUI in an isolated X11 window (test demo)](../media/e2/e2c672ec7914b73c4f14506fed5a96853ff531429bed2b341b6891c8c68c576c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-16T203822Z-8a6a/run.lisp.evidence/2026-11-16T203822Z-8a6a/1/4/captures/bracketed-paste-events-paste-unwrapped-when-disabled--demo.png)
+![Leaving pasted text unmarked on Ghostty GUI in an isolated X11 window (test demo)](../media/7b/7bdf768be51ab0a2e1df8d5c367ec99022ac861d3976ae4cd6cfa8e62d30cda1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,7 +82,7 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-16T203822Z-8a6a/run.lisp.evidence/2026-11-16T203822Z-8a6a/1/6/captures/bracketed-paste-modes-bracketed-paste-mode-is-stored--demo.png)
+![Asking to have pasted text marked as pasted on Ghostty GUI in an isolated X11 window (test demo)](../media/3e/3eb10cc7fe977bcf38b65489a2e0ee8e08308c10096634696b6dd55eec13ebbe.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

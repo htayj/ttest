@@ -26,7 +26,7 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on xterm acting as a VT520 (test demo)](pairs/2026-11-18T170652Z-4ba3/run.lisp.evidence/2026-11-18T170652Z-4ba3/1/1/captures/bracketed-paste-modes-bracketed-paste-mode-is-stored--demo.png)
+![Asking to have pasted text marked as pasted on xterm acting as a VT520 (test demo)](../media/78/7822a109906c8d535797db730e8722b53f31f647d9c3f32671d61450ec8b3797.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

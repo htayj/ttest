@@ -30,7 +30,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on st in an isolated X11 window (test demo)](pairs/2026-11-16T220159Z-95ad/run.lisp.evidence/2026-11-16T220159Z-95ad/1/1/captures/xterm-modified-keys-encoding-modify-other-keys-level-one--demo.png)
+![Spelling out Control-1 on st in an isolated X11 window (test demo)](../media/22/22e6e95581caff034f7790ed6ab314dac923ff659e3a6765abd1ef5213374ca7.png)
 
 **What went wrong**
 
@@ -60,7 +60,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on st in an isolated X11 window (test demo)](pairs/2026-11-16T220123Z-77cd/run.lisp.evidence/2026-11-16T220123Z-77cd/1/1/captures/xterm-modified-keys-encoding-modify-other-keys-level-two--demo.png)
+![Telling Control-Space apart from a zero byte on st in an isolated X11 window (test demo)](../media/fc/fc183d0113e54a7d60436e097357d33b0214bdedc7d59d19ae25973d012c34b7.png)
 
 **What went wrong**
 
@@ -90,7 +90,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on st in an isolated X11 window (test demo)](pairs/2026-11-16T220227Z-c4cb/run.lisp.evidence/2026-11-16T220227Z-c4cb/1/1/captures/xterm-modified-keys-encoding-format-other-keys-selects-csi-u--demo.png)
+![Changing the spelling of Control-1 on st in an isolated X11 window (test demo)](../media/14/14ccca6f9805a4ee8c685fbb20619c3dc6e2773e036e472928db7667bd0c245f.png)
 
 **What went wrong**
 
@@ -120,7 +120,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on st in an isolated X11 window (test demo)](pairs/2026-11-16T220226Z-b4f6/run.lisp.evidence/2026-11-16T220226Z-b4f6/1/1/captures/xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys--demo.png)
+![Asking the keyboard to report Ctrl and Alt combinations in full on st in an isolated X11 window (test demo)](../media/c3/c363b690368f7d1a56bd83ce7ba8d7e95fcc09f8e6cc5500076a254821c9d640.png)
 
 **What went wrong**
 

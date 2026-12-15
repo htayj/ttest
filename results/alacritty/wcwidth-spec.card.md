@@ -55,7 +55,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Soft hyphen keeps a printable cell on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-17T101732Z-131f/run.lisp.evidence/2026-11-17T101732Z-131f/1/1/captures/wcwidth-spec-width-exceptions--demo.png)
+![Soft hyphen keeps a printable cell on Alacritty in an isolated X11 window (test demo)](../media/1b/1b58c5f68535b11b56512bc9e8b0bcd8b2cf72b0325de25435ac26e62596d426.png)
 
 **What went wrong**
 
@@ -106,7 +106,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Indic conjuncts have a two-cell measurement cap on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-17T101619Z-4152/run.lisp.evidence/2026-11-17T101619Z-4152/1/1/captures/wcwidth-spec-width-indic--demo.png)
+![Indic conjuncts have a two-cell measurement cap on Alacritty in an isolated X11 window (test demo)](../media/83/837b57d8be9fbcc7032bb2b8e7fdbf537990d5b1095d539d3d6fee77b158d1fc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -203,7 +203,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Regional indicators pair into two-cell flags on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T203618Z-3320/run.lisp.evidence/2026-11-16T203618Z-3320/1/1/captures/wcwidth-spec-width-regional--demo.png)
+![Regional indicators pair into two-cell flags on Alacritty in an isolated X11 window (test demo)](../media/e4/e43fa29f788c44c65ff3cc1ec82175e7ab264cbd8185fdf56b050080ef221598.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -252,7 +252,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Text-style selectors can narrow eligible symbols on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-17T102043Z-db82/run.lisp.evidence/2026-11-17T102043Z-db82/1/1/captures/wcwidth-spec-width-vs15--demo.png)
+![Text-style selectors can narrow eligible symbols on Alacritty in an isolated X11 window (test demo)](../media/9b/9bac11ba6169ae69730ea9cdcc07bd5f42dc8442271366c0a5fce904a597debc.png)
 
 **What went wrong**
 

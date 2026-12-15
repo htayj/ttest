@@ -34,7 +34,7 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 **What you should see:** A plus sign marks the middle of a small cross; the letters U, D, R and L cover the dots directly above, below, right and left of it, each written after one VT52 move from the plus sign. The letter E covers the dot in the top-right corner of the screen: it was moved up and right three times each from row 2, column 78, more than there was room for. When the moves do nothing, the letters pile up on the plus sign; when they do not stop at the edge, E is missing from its corner.
 
-![VT52 arrow commands move one step and stop at the edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T195756Z-f32b/run.lisp.evidence/dec-vt52/cursor/cursor-moves-stop-at-edges--demo.svg)
+![VT52 arrow commands move one step and stop at the edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/8e/8edf0c9d8055aa14a07dd2b0ad40d42896fb6797a256e552b771d0b8790a7b16.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -112,7 +112,7 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 **What you should see:** The letter H covers the dot in the top-left corner: it was written after the VT52 home command, sent with the cursor near the bottom of the screen. When the command is ignored, H appears near the bottom instead and the dot stays visible.
 
-![The VT52 home command on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T195756Z-f32b/run.lisp.evidence/dec-vt52/cursor/esc-h-homes-cursor--demo.svg)
+![The VT52 home command on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/1e/1ee17514205c3c2ab148f3399b8bca3a137c2cf468d84e9d4a6c8666d9da85a2.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -180,7 +180,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T061116Z-e9e2/run.lisp.evidence/instances/1/4/run.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.svg)
+![The VT52 jump to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/38/382270226bcb3524e8f7d44f35f0882dfd9263837fbd5695eb70d78f57c02e2b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -254,7 +254,7 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 **What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
 
-![A VT52 jump past the edge keeps that coordinate on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T195756Z-f32b/run.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.svg)
+![A VT52 jump past the edge keeps that coordinate on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/fb/fb401406796d729916975d79aec0b2e297f00e492312c5b0e010b0e1c7cc151a.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -322,7 +322,7 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 **What you should see:** The letter A covers the dot on row 9, column 20: it was written after one VT52 reverse line feed from row 10. When the command is ignored, A sits on row 10 under the dot.
 
-![The VT52 reverse line feed moves up a row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T195756Z-f32b/run.lisp.evidence/dec-vt52/cursor/esc-i-moves-cursor-up--demo.svg)
+![The VT52 reverse line feed moves up a row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/79/79df93476f56544758e590efc907a4a4946a4695941b6a80cbab155cd87827b0.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -390,7 +390,7 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
 
-![The VT52 erase to the end of the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T195756Z-f32b/run.lisp.evidence/dec-vt52/erase/esc-j-erases-to-end-of-screen--demo.svg)
+![The VT52 erase to the end of the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/03/0359ba20fed513478ec0fb123bde8470f6f49cfc99aa94dcbbda3b86fc02b0bd.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -460,7 +460,7 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
 
-![The VT52 erase to the end of the line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T195756Z-f32b/run.lisp.evidence/dec-vt52/erase/esc-k-erases-to-end-of-line--demo.svg)
+![The VT52 erase to the end of the line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/dc/dc6af050ceec37517e343a2d594706b74600e339e88e1cb6c8351ffe6ed3f038.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -530,7 +530,7 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 **What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
 
-![Leaving VT52 mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T195756Z-f32b/run.lisp.evidence/dec-vt52/modes/esc-less-than-returns-to-ansi-mode--demo.svg)
+![Leaving VT52 mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/55/55e6dc232089006907ea6338bd8a2f27af5eefa48e0229dd2208106befcfdc2b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -598,7 +598,7 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What you should see:** The terminal was switched to VT52 commands and asked to identify itself. The line "Terminal answered:" shows ESC / Z, matching the correct compatibility-mode answer printed above it. "(no answer)" or a different code does not match the VT100's VT52-mode reply.
 
-![Identifying VT52 compatibility mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T195756Z-f32b/run.lisp.evidence/dec-vt52/reports/esc-z-identifies-as-vt52--demo.svg)
+![Identifying VT52 compatibility mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/11/11b97d669fa4f975054adda4b4163ac19aff7a89f5ac140d00788bd3a631758e.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -666,7 +666,7 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 **What you should see:** The top row is empty except for an S written there after the scroll, and the line "was on row 1" now sits on row 2, "was on row 2" on row 3. When the command does not scroll, the title and those lines stay where they were and S overwrites the title's first letter.
 
-![The VT52 reverse line feed scrolls back at the top on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T195756Z-f32b/run.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.svg)
+![The VT52 reverse line feed scrolls back at the top on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ee/ee27696c3caed5fddd14163a3acc7ddc5d1dde944d6a910d97d381358be9f7af.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 

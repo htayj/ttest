@@ -27,7 +27,7 @@ A program can ask the terminal how many rows and columns of text fit on the scre
 
 **What you should see:** The terminal, whose screen is 24 rows by 80 columns, was asked for its size. The line "Terminal answered:" must read ESC \[ 8 ; 2 4 ; 8 0 t, like the line "Correct answer:" above it: 8 marks the kind of answer, then 24 rows and 80 columns. Other numbers mean the terminal reported the wrong size; "(no answer)" means it does not answer the question.
 
-![Asking how many rows and columns the screen has on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-2026-11-15T194420Z.lisp.evidence/xterm-winops/winops/xtwinops-18-reports-text-area-in-characters--demo.svg)
+![Asking how many rows and columns the screen has on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/1a/1af1a881f0f78f217b7f328c27147b95e6696673d21a0662ff92bdd8fb219afe.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -92,7 +92,7 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 
 **What you should see:** The terminal was asked how much text would fit on its whole display. The line "Terminal answered:" must have the shape of the line "Correct answer:" above it: ESC \[ 9 ;, a number of rows, ;, a number of columns, and t. The numbers depend on the display and font (for example, xterm on a 1280 by 1024 display answers 78 rows and 213 columns) and describe the display, not the window; a window can extend beyond the display. A reply that does not start with 9, or "(no answer)", is a failure.
 
-![Asking how much text would fit on the whole display on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-2026-11-15T194420Z.lisp.evidence/xterm-winops/winops/xtwinops-19-reports-screen-in-characters--demo.svg)
+![Asking how much text would fit on the whole display on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/09/093203bd1e36975fc090fa1f37c56708177b686acd35801b2ae76ebc53ea1d1f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -157,7 +157,7 @@ A program can ask how many pixels high and wide the text area is, and how big on
 
 **What you should see:** The terminal was asked two questions. For the size of the text area the line "Terminal answered:" must have the shape ESC \[ 4 ; height ; width t, and for the size of one character ESC \[ 6 ; height ; width t, as on the "Correct answer:" lines. The numbers depend on the font; for a 6 by 13 pixel font, such as xterm's fixed font, they are 312 by 480 and 13 by 6, and the text area is 24 rows times the character height and 80 columns times its width. A reply starting with another number, or "(no answer)", is a failure.
 
-![Asking how big the text area and one character are in pixels on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-2026-11-15T194420Z.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.svg)
+![Asking how big the text area and one character are in pixels on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ee/eef853b022797cd14e81e45bcea21ff9dbc3c6550271fe8288300a6bc0e82ef0.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -224,7 +224,7 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 **What you should see:** The terminal, whose window is open on the screen, was asked whether it is open or minimised. The line "Terminal answered:" must read ESC \[ 1 t, like the line "Correct answer:" above it; 1 means open. ESC \[ 2 t would claim the window is minimised, and "(no answer)" means the terminal does not answer the question.
 
-![Asking whether the terminal window is open or minimised on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-2026-11-15T194420Z.lisp.evidence/xterm-winops/winops/xtwinops-11-reports-window-state--demo.svg)
+![Asking whether the terminal window is open or minimised on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/d2/d255de73857a0f7c9d7c2894b17534db34d301446341755a53ad918fb2c6b1bf.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 

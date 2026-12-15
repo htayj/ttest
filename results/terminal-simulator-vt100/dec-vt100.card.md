@@ -124,7 +124,7 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving back one character on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/controls/bs-moves-back-one-position--demo.png)
+![Moving back one character on Genuine VT100 firmware (emulated) (test demo)](../media/46/46a7f5f1fe1f2d1f3cb839214c57131171d9b3d22e83a8fd49fa34c33a9cf6d6.png)
 
 [Compare with the original](../../library/ecma-48/controls/bs-moves-back-one-position/README.md)
 
@@ -146,7 +146,7 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 **What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
 
-![Returning to the start of a line on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/controls/cr-moves-to-line-home--demo.png)
+![Returning to the start of a line on Genuine VT100 firmware (emulated) (test demo)](../media/39/39f270e464ff40856293bf9ad472592e22b1ebf0d082ba207f273e28657e5ddc.png)
 
 [Compare with the original](../../library/ecma-48/controls/cr-moves-to-line-home/README.md)
 
@@ -168,7 +168,7 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 **What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving down without returning left on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/controls/lf-moves-to-following-line--demo.png)
+![Moving down without returning left on Genuine VT100 firmware (emulated) (test demo)](../media/c3/c36db1e987c66b0cd0f9503a11563ff915454956760ddedc7d9c1b7338fc1104.png)
 
 [Compare with the original](../../library/ecma-48/controls/lf-moves-to-following-line/README.md)
 
@@ -190,7 +190,7 @@ This old printer control asks for the next line tabulation stop. The character p
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a vertical tab on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/controls/vt-preserves-character-position--demo.png)
+![Keeping the column during a vertical tab on Genuine VT100 firmware (emulated) (test demo)](../media/0c/0c0a73ebc7a9710708cdd411ecbec3f42521c112ae815c4594bda44d48a5dd98.png)
 
 [Compare with the original](../../library/ecma-48/controls/vt-preserves-character-position/README.md)
 
@@ -212,7 +212,7 @@ This old printer control asks for the page home line of the next form or page. T
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a form feed on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/controls/ff-preserves-character-position--demo.png)
+![Keeping the column during a form feed on Genuine VT100 firmware (emulated) (test demo)](../media/15/153c6a7012254c81ad66db6bf479d70c0b725547611df561c1a72addb7d74102.png)
 
 [Compare with the original](../../library/ecma-48/controls/ff-preserves-character-position/README.md)
 
@@ -234,7 +234,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/cursor/cup--demo.png)
+![Jumping the cursor to a row and column on Genuine VT100 firmware (emulated) (test demo)](../media/02/02948f5b24750d87287c2910794fd599fa788d6420b5caa4009cd2e2bc65e613.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cup/README.md)
 
@@ -256,7 +256,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/cursor/cup-default-parameters--demo.png)
+![Leaving out the row or column of a cursor jump on Genuine VT100 firmware (emulated) (test demo)](../media/41/41a9b577892b1c72fcbe409558e34bde70fb5fa1233b68ca3ee860d3c6b5b51b.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
 
@@ -278,7 +278,7 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 **What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor up on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/cursor/cuu-moves-cursor-up--demo.png)
+![Moving the cursor up on Genuine VT100 firmware (emulated) (test demo)](../media/89/89c6908bb5645bfb3cd0287bcd186dc96371670819b4712047a83557741d3e90.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cuu-moves-cursor-up/README.md)
 
@@ -300,7 +300,7 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 **What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor down on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/cursor/cud-moves-cursor-down--demo.png)
+![Moving the cursor down on Genuine VT100 firmware (emulated) (test demo)](../media/e7/e7590b53168eb6c2bff5d272de5c1cf6997ef93c7fb04384748e1398d68c5233.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cud-moves-cursor-down/README.md)
 
@@ -322,7 +322,7 @@ A program can move the cursor a given number of columns to the right on the same
 
 **What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/cursor/cuf-moves-cursor-right--demo.png)
+![Moving the cursor right on Genuine VT100 firmware (emulated) (test demo)](../media/ce/ce57debd5484a5520fd01d4be8dec960f75699873c0ced04237f7aaa22c4b76f.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cuf-moves-cursor-right/README.md)
 
@@ -344,7 +344,7 @@ A program can move the cursor a given number of columns to the left on the same 
 
 **What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor left on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/cursor/cub-moves-cursor-left--demo.png)
+![Moving the cursor left on Genuine VT100 firmware (emulated) (test demo)](../media/1a/1a5cec48bc05287aff992770ff0ebc97dee88f933f55bfa1b13c3634942af242.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cub-moves-cursor-left/README.md)
 
@@ -366,7 +366,7 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 **What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
 
-![Jumping the cursor to a row and column (second form) on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/cursor/hvp-moves-cursor-to-line-and-column--demo.png)
+![Jumping the cursor to a row and column (second form) on Genuine VT100 firmware (emulated) (test demo)](../media/ef/efff66231463d270bf39db096076f6021d5748b1c6bd18cf12cd54c839df735e.png)
 
 [Compare with the original](../../library/ecma-48/cursor/hvp-moves-cursor-to-line-and-column/README.md)
 
@@ -388,7 +388,7 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/erase/ed-zero-erases-to-end-of-screen--demo.png)
+![Erasing from the cursor to the end of the screen on Genuine VT100 firmware (emulated) (test demo)](../media/8b/8b91c33532c9d3caaf5da3c65314e6950e6198fb35614452e4738fe042d019d4.png)
 
 **Why this could not be scored**
 
@@ -418,7 +418,7 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/erase/ed-one-erases-from-start-of-screen--demo.png)
+![Erasing from the top of the screen to the cursor on Genuine VT100 firmware (emulated) (test demo)](../media/e0/e07169bc002afdf187ac10295977585642442b41f2c48700d8b96084c4bfa7e1.png)
 
 **Why this could not be scored**
 
@@ -446,7 +446,7 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/erase/ed-two-erases-whole-screen--demo.png)
+![Clearing the whole screen on Genuine VT100 firmware (emulated) (test demo)](../media/03/03a89b5775cd6ae7380ad31d39af35033a6dbb1d6110e4bc9db947b04563a673.png)
 
 **Why this could not be scored**
 
@@ -474,7 +474,7 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/erase/el-zero-erases-to-end-of-line--demo.png)
+![Erasing from the cursor to the end of the row on Genuine VT100 firmware (emulated) (test demo)](../media/db/db8e92656523f99d74ea94f72d004acfb22788064aa5dd77c49ee75dbab04d9a.png)
 
 **Why this could not be scored**
 
@@ -504,7 +504,7 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/erase/el-one-erases-from-start-of-line--demo.png)
+![Erasing from the start of the row to the cursor on Genuine VT100 firmware (emulated) (test demo)](../media/87/870ce23420307bddd6313555229df0e96a0897a14f35c5a0385fbfa73d65aad1.png)
 
 **Why this could not be scored**
 
@@ -532,7 +532,7 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/erase/el-two-erases-whole-line--demo.png)
+![Erasing the whole row on Genuine VT100 firmware (emulated) (test demo)](../media/b4/b47b253046ad3f32ac8fe4079bd04cd4f5a781bad1f1155d9129596e3975eec3.png)
 
 **Why this could not be scored**
 
@@ -560,7 +560,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on Genuine VT100 firmware (emulated) (test demo)](../media/56/5635de2ad33024bf005af2fa84ff5c6f715513f6dd5542e5525a348b24e1b590.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -587,7 +587,7 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 **What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
 
-![Asking the terminal what kind of device it is on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/reports/da-request-answered--demo.png)
+![Asking the terminal what kind of device it is on Genuine VT100 firmware (emulated) (test demo)](../media/19/199303a07c3b964e14efd961124f1ac9be512c2c93c9d745c476088ff984f014.png)
 
 [Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
 
@@ -609,7 +609,7 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 **What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
 
-![Asking the terminal whether it is working on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/reports/dsr-five-answered-with-status--demo.png)
+![Asking the terminal whether it is working on Genuine VT100 firmware (emulated) (test demo)](../media/0c/0c47032d5cfe4d6ff08264eb5d85bafd25a163b152d0b8daa0a828ac5cc67dd2.png)
 
 [Compare with the original](../../library/ecma-48/reports/dsr-five-answered-with-status/README.md)
 
@@ -631,7 +631,7 @@ A program can move the cursor to the start of the next row with a single code, d
 
 **What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
 
-![Going to the start of the next row in one step on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/scroll/nel-moves-to-start-of-next-line--demo.png)
+![Going to the start of the next row in one step on Genuine VT100 firmware (emulated) (test demo)](../media/e5/e52b4c58ea59c8875a361cda9d82c239ea9d56596ee404a08f2121c0ae066378.png)
 
 [Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
 
@@ -653,7 +653,7 @@ A program can step the cursor up one row in the same column with a single code, 
 
 **What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
 
-![Stepping the cursor up one row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/scroll/ri-moves-cursor-up-one-line--demo.png)
+![Stepping the cursor up one row on Genuine VT100 firmware (emulated) (test demo)](../media/36/369e8b4d1af6095bc79b3a8c533a02f89d388c679c2d8875612e4b779a2269e5.png)
 
 [Compare with the original](../../library/ecma-48/scroll/ri-moves-cursor-up-one-line/README.md)
 
@@ -675,7 +675,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/sgr/sgr-one-selects-bold--demo.png)
+![Bold text on Genuine VT100 firmware (emulated) (test demo)](../media/fd/fd39d35f881b1a7a07b5058b0de4d4fc8e000bac0201ff4046d4bedf1719fc02.png)
 
 **Why this could not be scored**
 
@@ -706,7 +706,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/sgr/sgr-four-selects-underline--demo.png)
+![Underlined text on Genuine VT100 firmware (emulated) (test demo)](../media/88/8859adc3d4ba3ace796fffe69275148332687f41ba73527dfd40de861ec50f02.png)
 
 **Why this could not be scored**
 
@@ -766,7 +766,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/sgr/sgr-seven-selects-negative-image--demo.png)
+![Reverse-video text on Genuine VT100 firmware (emulated) (test demo)](../media/2b/2ba975d9430b8097defa652471a6ab51226222f500584d2e3c97914b36a7f98d.png)
 
 **Why this could not be scored**
 
@@ -828,7 +828,7 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on Genuine VT100 firmware (emulated) (test demo)](run-m2c1-lnm-final-2026-11-15T222100Z.lisp.evidence/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition--demo.png)
+![Switching one text style off on Genuine VT100 firmware (emulated) (test demo)](../media/63/63ad536d6e6af5804bee310fc67bc777a61693c6d2cac9943f540d33af9d9834.png)
 
 **Why this could not be scored**
 
@@ -865,7 +865,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/tabs/hts-sets-tab-stop--demo.png)
+![Setting a tab stop on Genuine VT100 firmware (emulated) (test demo)](../media/ab/aba596d09ec4e4453431e5e43b284beac7e784609469f22ec8c6f9e9f3a28b79.png)
 
 [Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
 
@@ -887,7 +887,7 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/tabs/tbc-zero-clears-stop-at-cursor--demo.png)
+![Removing one tab stop on Genuine VT100 firmware (emulated) (test demo)](../media/90/904f20c82cbba55c2c2ac0a09e58ee958fa3a53c19852de3793c3c644ad93736.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-zero-clears-stop-at-cursor/README.md)
 
@@ -909,7 +909,7 @@ When a program sends the code for removing tab stops without a number, the termi
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop with the short form on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/tabs/tbc-no-parameter-means-zero--demo.png)
+![Removing one tab stop with the short form on Genuine VT100 firmware (emulated) (test demo)](../media/e7/e70e1fac8d6299fec84f46c370298c8232212b5445204f00dc1abcce5dce81c6.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-no-parameter-means-zero/README.md)
 
@@ -931,7 +931,7 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 **What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
 
-![Removing all tab stops on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-48/tabs/tbc-three-clears-all-stops--demo.png)
+![Removing all tab stops on Genuine VT100 firmware (emulated) (test demo)](../media/0e/0e26bf4c9d21b8b23b9645bdee10fa84956a4a33f1539ae65fa13f1f3cbdb9a6.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-three-clears-all-stops/README.md)
 
@@ -953,7 +953,7 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.png)
+![Switching the main character set on Genuine VT100 firmware (emulated) (test demo)](../media/61/619d90c21049843072874f7c283856973c578f72035fb9ab50d6f54bd31391d9.png)
 
 **Why this could not be scored**
 
@@ -983,7 +983,7 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-35/designation/scs-into-g1-waits-for-shift-out--demo.png)
+![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated) (test demo)](../media/dd/dd0e97c2236c17fe02b0b5c0fe5390846b06ef3d59b1318bfff9fea1f1753e83.png)
 
 **Why this could not be scored**
 
@@ -1013,7 +1013,7 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.png)
+![Flipping between the two character sets on Genuine VT100 firmware (emulated) (test demo)](../media/04/04d954d9f7b6e1185d8529357bcdbdb5e6895cc4f2696b6fd82f9fa122644a05.png)
 
 **Why this could not be scored**
 
@@ -1043,7 +1043,7 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/ecma-35/designation/designation-survives-locking-shifts--demo.png)
+![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated) (test demo)](../media/75/753287d306b31a50ecbd0cf4b01278ee43da12b401544609028386102fdb5b25.png)
 
 **Why this could not be scored**
 
@@ -1073,7 +1073,7 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 **What you should see:** A plus sign marks the middle of a small cross; the letters U, D, R and L cover the dots directly above, below, right and left of it, each written after one VT52 move from the plus sign. The letter E covers the dot in the top-right corner of the screen: it was moved up and right three times each from row 2, column 78, more than there was room for. When the moves do nothing, the letters pile up on the plus sign; when they do not stop at the edge, E is missing from its corner.
 
-![VT52 arrow commands move one step and stop at the edge on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt52/cursor/cursor-moves-stop-at-edges--demo.png)
+![VT52 arrow commands move one step and stop at the edge on Genuine VT100 firmware (emulated) (test demo)](../media/e2/e2c5896d0d4b5f9f88104903f5c8cf7cec906064492f5ebdca571a4e1d8b117e.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/cursor-moves-stop-at-edges/README.md)
 
@@ -1102,7 +1102,7 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 **What you should see:** The letter H covers the dot in the top-left corner: it was written after the VT52 home command, sent with the cursor near the bottom of the screen. When the command is ignored, H appears near the bottom instead and the dot stays visible.
 
-![The VT52 home command on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt52/cursor/esc-h-homes-cursor--demo.png)
+![The VT52 home command on Genuine VT100 firmware (emulated) (test demo)](../media/59/59c6cae718ae3e218a7a2486d67337a10cd43de7f14ba751667905ab711d24be.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-h-homes-cursor/README.md)
 
@@ -1126,7 +1126,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.png)
+![The VT52 jump to a row and column on Genuine VT100 firmware (emulated) (test demo)](../media/9c/9c98f5bb5981c3728f958cd6d7a8d4e40970759f40a3fe8557e679901e40c422.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-addresses-line-and-column/README.md)
 
@@ -1152,7 +1152,7 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 **What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
 
-![A VT52 jump past the edge keeps that coordinate on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.png)
+![A VT52 jump past the edge keeps that coordinate on Genuine VT100 firmware (emulated) (test demo)](../media/80/803c68c3d8c7cd52a4bb3b1d18c86023a2a7f86d4c4bb41fbab138fa4cd45884.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
 
@@ -1177,7 +1177,7 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 **What you should see:** The letter A covers the dot on row 9, column 20: it was written after one VT52 reverse line feed from row 10. When the command is ignored, A sits on row 10 under the dot.
 
-![The VT52 reverse line feed moves up a row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt52/cursor/esc-i-moves-cursor-up--demo.png)
+![The VT52 reverse line feed moves up a row on Genuine VT100 firmware (emulated) (test demo)](../media/6e/6e24ee15291c532206d9bd1490283508fba6b7df4934264223f219e022c7f529.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-i-moves-cursor-up/README.md)
 
@@ -1201,7 +1201,7 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
 
-![The VT52 erase to the end of the screen on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt52/erase/esc-j-erases-to-end-of-screen--demo.png)
+![The VT52 erase to the end of the screen on Genuine VT100 firmware (emulated) (test demo)](../media/0e/0e8df157a71678e016951b07d2d53a8395a3353e3477cbbb3208842931b68be3.png)
 
 **Why this could not be scored**
 
@@ -1230,7 +1230,7 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
 
-![The VT52 erase to the end of the line on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt52/erase/esc-k-erases-to-end-of-line--demo.png)
+![The VT52 erase to the end of the line on Genuine VT100 firmware (emulated) (test demo)](../media/77/77a9c196bbc78346030d85b9d8c7ec7757727bc6ba6251853662155b1820a61e.png)
 
 **Why this could not be scored**
 
@@ -1259,7 +1259,7 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 **What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
 
-![Leaving VT52 mode on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt52/modes/esc-less-than-returns-to-ansi-mode--demo.png)
+![Leaving VT52 mode on Genuine VT100 firmware (emulated) (test demo)](../media/85/855f969c6342ae45223c257b7401ca6f531e87fd610276355b0aa0e325e1dc88.png)
 
 [Compare with the original](../../library/dec-vt52/modes/esc-less-than-returns-to-ansi-mode/README.md)
 
@@ -1283,7 +1283,7 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What you should see:** The terminal was switched to VT52 commands and asked to identify itself. The line "Terminal answered:" shows ESC / Z, matching the correct compatibility-mode answer printed above it. "(no answer)" or a different code does not match the VT100's VT52-mode reply.
 
-![Identifying VT52 compatibility mode on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt52/reports/esc-z-identifies-as-vt52--demo.png)
+![Identifying VT52 compatibility mode on Genuine VT100 firmware (emulated) (test demo)](../media/38/38fa208092d8fd8ba52453980935e94922ad1a61986235812df1ae342e6870f5.png)
 
 [Compare with the original](../../library/dec-vt52/reports/esc-z-identifies-as-vt52/README.md)
 
@@ -1307,7 +1307,7 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 **What you should see:** The top row is empty except for an S written there after the scroll, and the line "was on row 1" now sits on row 2, "was on row 2" on row 3. When the command does not scroll, the title and those lines stay where they were and S overwrites the title's first letter.
 
-![The VT52 reverse line feed scrolls back at the top on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.png)
+![The VT52 reverse line feed scrolls back at the top on Genuine VT100 firmware (emulated) (test demo)](../media/15/15030b1abb3677f960c2d9ba473febf752fbfeb8c985963403239b614d2c13fb.png)
 
 [Compare with the original](../../library/dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md)
 
@@ -1331,43 +1331,43 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s0-1.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s0-2.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s1-1.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](../media/e2/e24f0009459acf7962084f7f66fd0213664a2c1c3c8185eed72b4122e160c3cb.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s1-3.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](../media/dc/dc69fa6d7394fe870238ff99ce13a034cce16948acb839acb5750de968cca148.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s2-1.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](../media/a6/a6f637b1b526db216c46cd000417ce1a7217e39dd6373e3753fe83ed7538120c.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s2-3.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](../media/fc/fc6575ca52b48ba7f3c352f60176ed02f2d872c206e295167f0e4a45e9129f18.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated), enlarged (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s0-1.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s0-2.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s1-1.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s1-3.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s2-1.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s2-3.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated), enlarged (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated), enlarged (test line-pieces)](../media/e9/e90518d13079eff33534de8d3ca9dc8e3220f24a5e6005c551e8b2a83c2013cf.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/7/captures/dec-vt100-charset-special-graphics-draws-lines--demo.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
-Whole-screen captures for test line-pieces: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
-Whole-screen captures for test ascii-unaffected: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](../media/78/7829c3b31b243fd24028efb46c8f6edc98d47f10f7e0f32da97f6179f4cb1356.png)
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](../media/59/595eafe047ff00460c6db584ea2df002c555943cb1a4ae5a8ae8792e49cb97ab.png)
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](../media/44/4461fe50ebac822c93f570724270b14b106476506d1656b9618fa7036cf58d81.png)
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](../media/18/184e649fb47e0e458913ce58f3a7602911e03e51420b4224d87152f6aeb6e3d4.png)
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated), enlarged (test ascii-unaffected)](../media/50/506616e3627690b01846b5625910be827652d52ddcbdf0ea046fa39419c9f73c.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test demo)](../media/70/70117fedde61c583b698e746970ad673f0e16501835d2b6d7d21ec42ce3bbdf5.png)
+
+Whole-screen captures for test line-pieces: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/e2/e24f0009459acf7962084f7f66fd0213664a2c1c3c8185eed72b4122e160c3cb.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/a6/a6f637b1b526db216c46cd000417ce1a7217e39dd6373e3753fe83ed7538120c.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test ascii-unaffected: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/78/7829c3b31b243fd24028efb46c8f6edc98d47f10f7e0f32da97f6179f4cb1356.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/44/4461fe50ebac822c93f570724270b14b106476506d1656b9618fa7036cf58d81.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *line-pieces*: The cells the test wrote look exactly like this terminal's own ┘┐┌└┼─├┤┴┬│, pixel for pixel, and not like its jklmnqtuvwx. The ┘┐┌└┼─├┤┴┬│ was also checked against the pinned font.
 - Test *ascii-unaffected*: The cells the test wrote look exactly like this terminal's own ABC, pixel for pixel. The ABC was also checked against the pinned font.
@@ -1400,45 +1400,45 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0-1.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0-2.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1-1.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](../media/30/3007eb25a2d4a8020869a76b33970354752c20991e9e04b0269564c99d94e724.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1-3.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](../media/2e/2e8cd5cb28c6513cc273a0ca41eb8a10d028cbe89a6ff72a13da1ee5b4a161c0.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2-1.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](../media/63/6355ef7c0817013136c2b179c0de4f4d0243bf1e1cd6a85157d7cf9a72b27f6f.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2-3.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](../media/4b/4b919c8c61f0be0aedfd148d90657f132b6b499da91913124167b562ef0d1cef.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated), enlarged (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated), enlarged (test pound)](../media/54/54464bed48fdd37cb5ebe992eae41dcb2883119c018d3a75fd37ae20d39617f2.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1-2.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](../media/f3/f327fdbbe2077614da6d89e3b080dd8f9dff46045a231e20c0980e2eaff12176.png)
 
 *The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s0-1.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s0-2.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1-1.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](../media/f3/f327fdbbe2077614da6d89e3b080dd8f9dff46045a231e20c0980e2eaff12176.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1-3.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](../media/40/40b1c847e16a82d0abc79154588f8bc251791d546ae13efc26dcaad22986037d.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s2-1.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](../media/70/70604994b95986253ffc9bc5a7f7651b6300275b6afb1844420c078f389b3249.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s2-3.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](../media/04/04f74d76e2a7362ddbcedf8506d4c5f548a881f0f00f94d41f82d0d2ce87d3dd.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated), enlarged (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated), enlarged (test demo)](../media/e3/e3fac40c5284360213da7cd984c664b8d871325f7ba907766ea170747594c6bf.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test pound: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test pound: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/30/3007eb25a2d4a8020869a76b33970354752c20991e9e04b0269564c99d94e724.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/63/6355ef7c0817013136c2b179c0de4f4d0243bf1e1cd6a85157d7cf9a72b27f6f.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test demo: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test demo: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/f3/f327fdbbe2077614da6d89e3b080dd8f9dff46045a231e20c0980e2eaff12176.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/70/70604994b95986253ffc9bc5a7f7651b6300275b6afb1844420c078f389b3249.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *pound*: The cells the test wrote look exactly like this terminal's own £1£, pixel for pixel, and not like its #1#. The £1£ was also checked against the pinned font.
 - Test *demo*: The cells the test wrote look exactly like this terminal's own £1ABC, pixel for pixel, and not like its #1ABC. The £1ABC was also checked against the pinned font.
@@ -1467,7 +1467,7 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 **What you should see:** The title stays on the top row, the letter R sits in the top-right corner, B in the bottom-left corner and C in the bottom-right corner, with the cursor on C; a legend below the title says where each letter belongs. When a jump past the edge is ignored or wraps around, its letter appears somewhere else; when the screen scrolls, the title and the legend move up or disappear.
 
-![Jumping past the edge of the screen stops at the edge on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/cup-clamps-to-screen--demo.png)
+![Jumping past the edge of the screen stops at the edge on Genuine VT100 firmware (emulated) (test demo)](../media/4e/4ecb1fc30ac6e69330a64a422ab2198986f7c082053a29fc2e96c3940251488e.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-clamps-to-screen/README.md)
 
@@ -1492,7 +1492,7 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 6, each covering the dot that marked its place, and the letter C sits at the start of row 10, covering its dot. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When 0 is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![A zero row or column in a cursor jump means 1 on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/13/captures/dec-vt100-cursor-cup-zero-parameter-means-one--demo.png)
+![A zero row or column in a cursor jump means 1 on Genuine VT100 firmware (emulated) (test demo)](../media/69/69df10aee18f592f7886d9e5fe55b27e037f1230cab604ea5e1e78caaa2bb657.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1519,7 +1519,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. Inside it the letter A covers the dot on row 7, column 4 (row 3 of the region), and B covers the dot at the start of row 10, the region's last row, although B was sent to row 99. When origin mode is ignored, A appears on row 3 of the screen and B on the bottom row of the screen, and both dots stay visible.
 
-![Cursor jumps inside a scrolling region (origin mode) on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/cup-honours-origin-mode--demo.png)
+![Cursor jumps inside a scrolling region (origin mode) on Genuine VT100 firmware (emulated) (test demo)](../media/54/54128082d4373dd7793d52bc5793a69c32c2c7069dee779bbe67783f93028b91.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-honours-origin-mode/README.md)
 
@@ -1544,7 +1544,7 @@ When a program moves the cursor up by more rows than there are, the terminal sto
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 8, the region's first row, although it was moved up 20 rows from row 12. The letter B covers the dot at the end of the top row: it started on row 5, above the region, and stopped on row 1. When the region is ignored, A lands on row 1 and overwrites part of the title; when the cursor wraps around, a letter turns up near the bottom of the screen and its dot stays visible.
 
-![Moving the cursor up stops at the top of the scrolling region on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/cuu-stops-at-top-margin--demo.png)
+![Moving the cursor up stops at the top of the scrolling region on Genuine VT100 firmware (emulated) (test demo)](../media/df/df7fc7afab4d4c9c5c2616ad8d7a8b93e8f9b2a79488649af4581b8dc51e3dd4.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cuu-stops-at-top-margin/README.md)
 
@@ -1567,7 +1567,7 @@ When a program moves the cursor down by more rows than there are, the terminal s
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 14, the region's last row, although it was moved down 20 rows from row 9. The letter B covers the dot on the bottom row of the screen: it started on row 18, below the region. When the region is ignored, A lands on the bottom row next to B; when the screen scrolls, the bars and the title move up.
 
-![Moving the cursor down stops at the bottom of the scrolling region on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/cud-stops-at-bottom-margin--demo.png)
+![Moving the cursor down stops at the bottom of the scrolling region on Genuine VT100 firmware (emulated) (test demo)](../media/70/7084295d47c69f339f7074984da7a236a1414e80681fab1a65f2aa96eaefbc75.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cud-stops-at-bottom-margin/README.md)
 
@@ -1590,7 +1590,7 @@ When a program moves the cursor right by more columns than are left on the line,
 
 **What you should see:** The letters A and B sit in the last column of rows 5 and 7, at the far right, each at the end of the arrow that points to its place. A was moved right 200 columns from the start of its row, B 40 columns from column 60. When the cursor wraps instead of stopping, the letters land at the start of rows 6 and 8, under the arrows.
 
-![Moving the cursor right stops at the right edge on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/cuf-stops-at-right-margin--demo.png)
+![Moving the cursor right stops at the right edge on Genuine VT100 firmware (emulated) (test demo)](../media/9d/9de885488da50c29d57353122e2e2b077794feac6e42fe8258e23d32d10139ff.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cuf-stops-at-right-margin/README.md)
 
@@ -1613,7 +1613,7 @@ When a program moves the cursor left by more columns than there are, the termina
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was moved left 99 columns from column 40, B 3 columns from column 2. When the cursor wraps back instead of stopping, a letter lands at the end of the row above and its dot stays visible.
 
-![Moving the cursor left stops at the left edge on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/cub-stops-at-left-margin--demo.png)
+![Moving the cursor left stops at the left edge on Genuine VT100 firmware (emulated) (test demo)](../media/c9/c9cdf210183b3cc667425d9ecf3204ee7a53b0178d6468efd8b50df0dc14cd0f.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cub-stops-at-left-margin/README.md)
 
@@ -1636,7 +1636,7 @@ DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" mo
 
 **What you should see:** A plus sign marks the middle of a small cross on row 10. The letters U, D, R and L cover the dots directly above, below, right and left of it: each was written after moving the cursor 0 steps from the plus sign. When 0 means no movement, the letters all land on the plus sign itself (only the last, L, stays visible there) and the four dots remain.
 
-![A cursor move of zero steps moves one step on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/cursor-moves-treat-zero-as-one--demo.png)
+![A cursor move of zero steps moves one step on Genuine VT100 firmware (emulated) (test demo)](../media/2c/2c385cf16338af65113fdd79fb38a15b6b75acc63e8a31faabcdab9f8ab7fc89.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-treat-zero-as-one/README.md)
 
@@ -1659,7 +1659,7 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 **What you should see:** The title stays on the top row and the line "bottom row: this text must stay on row 24" stays on the bottom row, with the letters T and B covering the dots that mark where the cursor ended after moving 5 rows up from the top and 5 rows down from the bottom. When cursor movement scrolls, the title or the bottom line moves off its row and a blank row appears.
 
-![Moving the cursor never scrolls the screen on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/cursor-moves-never-scroll--demo.png)
+![Moving the cursor never scrolls the screen on Genuine VT100 firmware (emulated) (test demo)](../media/bf/bf3465c35c933f6d9731ae620aeef7ea8db7af224d9714ceb296e34b8aaff90e.png)
 
 **Why this could not be scored**
 
@@ -1689,7 +1689,7 @@ Backspace moves the cursor one place to the left. In the first column there is n
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was written after five backspaces from column 3, B after three backspaces from column 1. When backspace wraps to the line above, a letter turns up at the end of the row above its dot and the dot stays visible.
 
-![Backspace in the first column stays put on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/bs-stops-at-left-margin--demo.png)
+![Backspace in the first column stays put on Genuine VT100 firmware (emulated) (test demo)](../media/71/717998f6796b0c5c4b1087df15abff44e5b3a0ab23e62ba3055cbf1c80b266a2.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/bs-stops-at-left-margin/README.md)
 
@@ -1712,7 +1712,7 @@ Two old printer controls, vertical tab and form feed, mean "skip to the next mar
 
 **What you should see:** The letters V and F cover the dots on rows 6 and 9, column 20: each was written after one vertical tab or form feed sent from the row above, column 20. The legend stays on screen. When form feed clears the screen, everything above F disappears; when either control jumps elsewhere, its letter lands on another row and its dot stays visible.
 
-![Vertical tab and form feed act as a line feed on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/vt-and-ff-act-as-line-feed--demo.png)
+![Vertical tab and form feed act as a line feed on Genuine VT100 firmware (emulated) (test demo)](../media/2e/2edb3ca9ede7fac7694993952b0c464381de2ff1c96d246db73f4c77e141f7da.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/vt-and-ff-act-as-line-feed/README.md)
 
@@ -1736,7 +1736,7 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 **What you should see:** The letter A covers the dot on row 8, column 30, where the cursor was saved before it moved to the bottom-right corner to write "far away". When restoring fails, A appears right after "far away" in the bottom-right corner, or at the top-left corner, and the dot stays visible.
 
-![Saving and restoring the cursor position on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/decsc-saves-cursor-position--demo.png)
+![Saving and restoring the cursor position on Genuine VT100 firmware (emulated) (test demo)](../media/40/4058292894c5c922d12ec0ceb939eed69953f1c1d3149e5812ab9692be9c3c39.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-cursor-position/README.md)
 
@@ -1759,7 +1759,7 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
 
-![Saving and restoring the text style on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.gif)
+![Saving and restoring the text style on Genuine VT100 firmware (emulated) (test demo)](../media/fd/fd47d8b4a513129e3432dab8863411f119f69c7e994f19054df3c6d43ed3455b.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -1793,41 +1793,41 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s0-1.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s0-2.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s1-1.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](../media/bc/bc3b7146e12a8f0b982fb93b7e79251fc51670bdd0f928856be520809d4d7225.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s1-3.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](../media/d0/d0bdbb8706e7a3bfaa204be92756ad21c3982fb1fcddc08dc3a1ea35b17d3f58.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s2-1.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](../media/79/79b7ec368b69de97d66519f5c8c7d2acdefe96522c379c1bcea9575b48ce3713.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s2-3.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](../media/02/0255145d0569761d417946dd37d6e34f61fcb8a0078ef272aef8bd05639520ac.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated), enlarged (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s0-1.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s0-2.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s1-1.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s1-3.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s2-1.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s2-3.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated), enlarged (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated), enlarged (test restores-line-drawing)](../media/5d/5df63233be5283c32bdf3e9592c26ddc61042b9f7d54dd03a2d63e2e29ae9fd1.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test restores-line-drawing: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
-Whole-screen captures for test restores-ascii: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](../media/2e/2edf26bf4308f44b7be9f613c3a4942cd80942ada40d1c6dae4bdb0f0555ba1c.png)
+
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](../media/bb/bbbcb90d2a6ba551a6e29821f8381cfeba25864f84396482e88c56e8ea537b1d.png)
+
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](../media/6d/6df3b1d0129d2b290e083fc591959a726560fe51ebb124ea3cc559d105681992.png)
+
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](../media/43/43115520468947c9145ef0166e43467ad6cd319c28920729dbe239a0cf0a6312.png)
+
+![Saving and restoring the character set on Genuine VT100 firmware (emulated), enlarged (test restores-ascii)](../media/6c/6cf7c0a3853e9102634215bcf6aee47a45ab32df19fe5ba7d2513703560aaa57.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+Whole-screen captures for test restores-line-drawing: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bc/bc3b7146e12a8f0b982fb93b7e79251fc51670bdd0f928856be520809d4d7225.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/79/79b7ec368b69de97d66519f5c8c7d2acdefe96522c379c1bcea9575b48ce3713.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test restores-ascii: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/2e/2edf26bf4308f44b7be9f613c3a4942cd80942ada40d1c6dae4bdb0f0555ba1c.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/6d/6df3b1d0129d2b290e083fc591959a726560fe51ebb124ea3cc559d105681992.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *restores-line-drawing*: The cell the test wrote looks exactly like this terminal's own ─, pixel for pixel, and not like its q. The ─ was also checked against the pinned font.
 - Test *restores-ascii*: The cell the test wrote looks exactly like this terminal's own q, pixel for pixel, and not like its ─. The q was also checked against the pinned font.
@@ -1856,7 +1856,7 @@ When origin mode is on, cursor jumps count from the top of the scrolling region.
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. The letter A covers the dot on row 10, the region's last row: it was written after restoring a cursor saved with origin mode on (origin mode was switched off in between) and jumping to row 99, which stops at the region's bottom only while origin mode is on. When origin mode is not restored, A lands on the bottom row of the screen and the dot stays visible.
 
-![Saving and restoring origin mode on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/decsc-saves-origin-mode--demo.png)
+![Saving and restoring origin mode on Genuine VT100 firmware (emulated) (test demo)](../media/8d/8d30cda194f6e0128b7f778033cda6028053b5f64db489a8050ed06e35209de3.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-origin-mode/README.md)
 
@@ -1880,7 +1880,7 @@ A program can erase everything after the cursor, or everything before it, to cle
 
 **What you should see:** The rows above row 8 and the start of row 8 were erased, then the letter B was written: it sits right after the arrow on row 8. Rows 9 to 15 still show their x's. Everything after row 16, column 40 was erased, then A was written: it sits right after the arrow on row 16. When an erase moves the cursor, B or A appears somewhere else, often in a corner.
 
-![Erasing part of the screen leaves the cursor where it is on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/erase/ed-leaves-cursor-in-place--demo.png)
+![Erasing part of the screen leaves the cursor where it is on Genuine VT100 firmware (emulated) (test demo)](../media/55/55aa8b42c3407bda6c52d686d216898b98d72a1d69dd183b2fe62a74af695e7e.png)
 
 [Compare with the original](../../library/dec-vt100/erase/ed-leaves-cursor-in-place/README.md)
 
@@ -1903,7 +1903,7 @@ Clearing the whole screen on a DEC terminal does not send the cursor to the top-
 
 **What you should see:** The screen was full of x's and was cleared while the cursor was on row 12, column 40; then the letter A was written. A sits right after the arrow on row 12. When clearing moves the cursor home, A appears in the top-left corner (overwriting the title's first letter) and nothing follows the arrow.
 
-![Clearing the whole screen does not move the cursor on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/erase/ed-two-leaves-cursor-in-place--demo.png)
+![Clearing the whole screen does not move the cursor on Genuine VT100 firmware (emulated) (test demo)](../media/57/57091c88586c455793a6f8afe1ae99f8092206261bcd3e140501c9e37b5da97e.png)
 
 [Compare with the original](../../library/dec-vt100/erase/ed-two-leaves-cursor-in-place/README.md)
 
@@ -1926,7 +1926,7 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 
 **What you should see:** Rows 6, 8 and 10 were full of x's. On row 6 everything from column 40 on was erased, on row 8 everything up to column 40, and row 10 completely, each time with the cursor on column 40; then A, B and C were written. A follows the remaining x's on row 6; B and C sit right after their arrows on rows 8 and 10. When an erase moves the cursor, the letter appears at the start or end of its row instead.
 
-![Erasing part of a line leaves the cursor where it is on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/erase/el-leaves-cursor-in-place--demo.png)
+![Erasing part of a line leaves the cursor where it is on Genuine VT100 firmware (emulated) (test demo)](../media/5c/5cf39954244bd92113422828eff5d27b078546758ce21c6f8ea9b2529d3a282b.png)
 
 [Compare with the original](../../library/dec-vt100/erase/el-leaves-cursor-in-place/README.md)
 
@@ -1949,7 +1949,7 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 
 **What you should see:** Row 5 shows "WIDE LETTERS" in double-width characters, ending in a Z that sits in the line's last position, at the right edge of the screen. Row 7 is an ordinary line whose Z, written in its last column, is also at the right edge. When double width is not supported, row 5 has ordinary letters and its Z sits in the middle of the screen, in column 40.
 
-![Double-width lines hold half as many characters on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/lines/decdwl-halves-line-width--demo.png)
+![Double-width lines hold half as many characters on Genuine VT100 firmware (emulated) (test demo)](../media/84/849d8ab8d2f17650c47cbce08de582be1a73a750472c35820b3d8f97ead293dc.png)
 
 [Compare with the original](../../library/dec-vt100/lines/decdwl-halves-line-width/README.md)
 
@@ -1971,7 +1971,7 @@ A DEC terminal can show a heading in characters twice as tall and twice as wide,
 
 **What you should see:** Rows 5 and 6 together show "BIG" in double-height letters (the top halves on row 5, the bottom halves on row 6), each row ending in half of a big Z at the right edge of the screen. When double height is not supported, "BIG" appears twice in ordinary letters and each Z sits in column 40, the middle of the screen.
 
-![Double-height lines hold half as many characters on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/lines/decdhl-halves-line-width--demo.png)
+![Double-height lines hold half as many characters on Genuine VT100 firmware (emulated) (test demo)](../media/98/983531a2a804275ae2adbbc17777d6c20c9bf2a6051455adc0f2e27bf31cbc62.png)
 
 [Compare with the original](../../library/dec-vt100/lines/decdhl-halves-line-width/README.md)
 
@@ -1993,7 +1993,7 @@ When the screen, or the part holding a double-width line, is erased, the line go
 
 **What you should see:** Row 5 was a double-width line before the screen was cleared. After the clear, "ordinary again" on row 5 is in normal-width letters and a Z, written after a jump to column 999 on that row, is at the far right of the screen. When the line stays double-width, the text is wide and Z sits where column 40 ends.
 
-![Clearing the screen makes wide lines normal again on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/lines/erase-restores-single-width--demo.png)
+![Clearing the screen makes wide lines normal again on Genuine VT100 firmware (emulated) (test demo)](../media/27/2720c07df12f879d0292c52a7b0028f4be8f5b9601e5124e3d6731ef40eaf954.png)
 
 [Compare with the original](../../library/dec-vt100/lines/erase-restores-single-width/README.md)
 
@@ -2015,7 +2015,7 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 
 **What you should see:** The screen is in 132-column mode, so the characters are narrower and the ruler of digits along row 5 reaches the right edge. The letter Z sits at the far right of row 7, in column 132, where a jump to column 999 stopped. When the terminal stays at 80 columns, the ruler wraps onto row 6 and Z sits in column 80, in the middle of the line of dots.
 
-![Switching between 80 and 132 columns on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/modes/deccolm-selects-column-count--demo.png)
+![Switching between 80 and 132 columns on Genuine VT100 firmware (emulated) (test demo)](../media/3d/3d61780abf73d08f228548245b0c9203d1ec23b45c9bb2ae708cbc54d4e72b43.png)
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-selects-column-count/README.md)
 
@@ -2037,7 +2037,7 @@ Switching between 80 and 132 columns wipes the screen, cancels any scrolling reg
 
 **What you should see:** The screen is in 132-column mode and shows only this explanation: the rows of x's drawn before the switch are gone. The letter H is in the top-left corner (written right after the switch, so the cursor was at home), and the letter B is four places to its right on the same top row: it was written after moving up 99 rows from row 7, which shows that the scrolling region set before the switch (rows 5 to 10) is gone. When the screen is not cleared, x's remain; when the cursor stays put, H appears in the middle of the screen; when the scrolling region survives, B stops on row 5.
 
-![Switching the line width clears the screen on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/modes/deccolm-clears-screen-and-homes--demo.png)
+![Switching the line width clears the screen on Genuine VT100 firmware (emulated) (test demo)](../media/72/721c29eea35a4bb16729fda01ecfb53fd8c61621c29a44793609d694511d4656.png)
 
 **Why this could not be scored**
 
@@ -2064,7 +2064,7 @@ On a DEC terminal in new-line mode, a line feed also returns the cursor to the s
 
 **What you should see:** The letters V and F cover the dots at the start of rows 6 and 9: each was written after one vertical tab or form feed sent from column 30 of the row above, with new-line mode on. When new-line mode does not apply to them, the letters land in column 30 of those rows and the dots stay visible.
 
-![New-line mode also applies to vertical tab and form feed on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/modes/lnm-applies-to-vt-and-ff--demo.png)
+![New-line mode also applies to vertical tab and form feed on Genuine VT100 firmware (emulated) (test demo)](../media/4b/4b009c0562311168951e7e383dccc00d5aaeeaf8ebcaf8901926c42bde7641dd.png)
 
 [Compare with the original](../../library/dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md)
 
@@ -2087,7 +2087,7 @@ A DEC terminal can turn its whole screen to dark letters on a light background a
 
 **What you should see:** The whole screen is light with dark letters, and the text says so. When the screen stays dark with light letters, the setting was ignored.
 
-![Switching the whole screen to dark-on-light on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/modes/decscnm-is-a-mode--demo.png)
+![Switching the whole screen to dark-on-light on Genuine VT100 firmware (emulated) (test demo)](../media/49/49e98bdbad57c99886e443ce1a7e1bdd81e89c69bdeed381dc055091b4c14421.png)
 
 **Why this could not be scored**
 
@@ -2116,7 +2116,7 @@ A VT100 can pretend to be its predecessor, the VT52, which used a different and 
 
 **What you should see:** The letter A covers the dot on row 8, column 20. It was written after the switch to VT52 commands, two VT52 "cursor up" commands from row 10, and the switch back. When the switch is ignored, the VT52 commands do nothing and A lands on row 10, under the dot; stray characters may also appear there.
 
-![Switching to the older VT52 command set on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/modes/decanm-reset-enters-vt52-mode--demo.png)
+![Switching to the older VT52 command set on Genuine VT100 firmware (emulated) (test demo)](../media/d8/d88f6f710593eb43e22ed2dd2a0a6e2812f778beec361ba86c418ce5d342494b.png)
 
 [Compare with the original](../../library/dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md)
 
@@ -2140,7 +2140,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/27/captures/dec-vt100-reports-cpr-honours-origin-mode--demo.png)
+![Cursor reports inside a scrolling region (origin mode) on Genuine VT100 firmware (emulated) (test demo)](../media/b1/b1f6ad233404e80b24a5d8fb864d00221752798b7bb65e2be94b0d5040d599d1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2171,7 +2171,7 @@ Asked what kind of device it is, a VT100 answers with the code for a VT100 follo
 
 **What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" shows ESC \[ ? 1 ; 0 c (a VT100 without options) or ESC \[ ? 1 ; 2 c (a VT100 with the Advanced Video Option), matching one of the two correct answers printed below it. Any other code means the terminal is not identifying as a plain VT100 or one with the Advanced Video Option (the VT100 has other option codes, for its processor and graphics options, but this standard does not accept them).
 
-![Identifying as a VT100 on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/17/captures/dec-vt100-reports-da1-vt100-parameters--demo.png)
+![Identifying as a VT100 on Genuine VT100 firmware (emulated) (test demo)](../media/61/6145d966098b110afd46f2ecce2a64c9142ef780de756c2610ce832d5dcf73dd.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2198,7 +2198,7 @@ A program can ask a VT100 for its serial-line settings, such as parity, bits per
 
 **What you should see:** The terminal was asked for its line settings twice. Each "Terminal answered:" line shows ESC \[ followed by seven numbers separated by ; and a final x: the first answer starts with 2 and the second with 3, and both have 1 in the sixth place. "(no answer)" or a different shape means the request is not supported.
 
-![Asking the terminal for its line settings on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/21/captures/dec-vt100-reports-decreqtparm-reply-shape--demo.png)
+![Asking the terminal for its line settings on Genuine VT100 firmware (emulated) (test demo)](../media/65/65e9ce2e3f64bdfb5d3c0ae6579e64c437e72ca7433427cb42b2f657850a7556.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2225,7 +2225,7 @@ The full-reset command puts the terminal back as it was at power-on: the screen 
 
 **What you should see:** The screen was reset with a scrolling region (rows 5 to 10) and origin mode on; afterwards this explanation was drawn and the letter A written after a jump to row 99. A covers the dot at the start of the bottom row. When the region or origin mode survives the reset, A lands on row 10 or is mixed into the explanation, and the dot stays visible.
 
-![A full reset removes the scrolling region on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/reset/ris-resets-margins-and-origin-mode--demo.png)
+![A full reset removes the scrolling region on Genuine VT100 firmware (emulated) (test demo)](../media/bb/bb0f35ec3f930d31775840612b5283697ddb1c609cc10ab0845ab241cebf9830.png)
 
 **What went wrong**
 
@@ -2253,7 +2253,7 @@ DEC service engineers used a test pattern that fills the whole screen with the l
 
 **What you should see:** The whole screen is filled with the letter E, except for a box in the middle holding this explanation. A star sits in the top-left corner: it was written right after the pattern was drawn, so the cursor was at home. When the pattern is not supported, the screen is empty around the box; when the cursor stays where it was, the star is elsewhere.
 
-![The screen-alignment test pattern on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/reset/decaln-fills-screen-with-e--demo.png)
+![The screen-alignment test pattern on Genuine VT100 firmware (emulated) (test demo)](../media/bb/bb0f35ec3f930d31775840612b5283697ddb1c609cc10ab0845ab241cebf9830.png)
 
 **Why this could not be scored**
 
@@ -2281,7 +2281,7 @@ Drawing the screen-alignment pattern puts the terminal back into whole-screen ad
 
 **What you should see:** The screen is full of E's except a box in the middle holding this explanation. The bottom-left corner shows the letter A instead of an E: before the pattern, rows 5 to 10 were a scrolling region with origin mode on, and A was written after a jump to row 99 once the pattern had been drawn. When the region or origin mode survives, A replaces an E at the start of row 10 instead and the bottom-left corner shows E.
 
-![The test pattern also removes the scrolling region on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/reset/decaln-resets-margins-and-origin-mode--demo.png)
+![The test pattern also removes the scrolling region on Genuine VT100 firmware (emulated) (test demo)](../media/eb/ebb7fc6d5603486fcb818cfa34ed32616d6fb0ba634147ea3c3b4c94c8cde0ae.png)
 
 [Compare with the original](../../library/dec-vt100/reset/decaln-resets-margins-and-origin-mode/README.md)
 
@@ -2304,7 +2304,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
-![Setting a scrolling region sends the cursor home on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/23/captures/dec-vt100-scroll-decstbm-homes-cursor--demo.png)
+![Setting a scrolling region sends the cursor home on Genuine VT100 firmware (emulated) (test demo)](../media/36/364985f3a591e87c659ea6e500c59647075c3eeca9f481632c6cdb40c2568634.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2333,7 +2333,7 @@ Origin mode makes the screen act as if it started at the top of the scrolling re
 
 **What you should see:** Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the start of row 5, the first row of the region: it was written right after the region was set with origin mode on while the cursor was near the bottom-right corner. When setting a region leaves the cursor where it was, or homes it to the top of the screen, O appears elsewhere and the dot stays visible.
 
-![Setting a scrolling region with origin mode on sends the cursor to the top of the region on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/29/captures/dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode--demo.png)
+![Setting a scrolling region with origin mode on sends the cursor to the top of the region on Genuine VT100 firmware (emulated) (test demo)](../media/65/65d69a5f30c737caa4747bb1d8204496803ccd8e211fabf65ae1ca4c89283d11.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2362,7 +2362,7 @@ The smallest scrolling region a DEC terminal accepts is two rows. A request for 
 
 **What you should see:** Two bars of = mark a region, rows 5 to 10. The letter A covers the dot on row 7, where the cursor was when a one-row region (row 8 only) was requested: the request did nothing. B covers the dot on row 10: it was written after moving the cursor down 20 rows from A, which stops at the old region's last row. When the bad request is obeyed, A lands in the top-left corner, and B lands below the bars.
 
-![A scrolling region must be at least two rows on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/scroll/decstbm-rejects-single-line-region--demo.png)
+![A scrolling region must be at least two rows on Genuine VT100 firmware (emulated) (test demo)](../media/cb/cb34178a4c91f7b78878bbf035c91f817603bdb8c2caf081f6d4ae67b9be19fa.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-rejects-single-line-region/README.md)
 
@@ -2385,7 +2385,7 @@ When a program sets a scrolling region but leaves out its top or bottom row, the
 
 **What you should see:** The letters A and B cover the dots on the bottom row and C covers the dot on row 10. Each was written after moving the cursor down 99 rows: after a region was cleared with no limits (A), after a region with only a top row, 5 (B), and after a region with only a bottom row, 10 (C). When a missing limit is not taken as the edge of the screen, a letter stops on an earlier row and its dot stays visible.
 
-![Leaving out the region's limits means the whole screen on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/scroll/decstbm-defaults-to-full-screen--demo.png)
+![Leaving out the region's limits means the whole screen on Genuine VT100 firmware (emulated) (test demo)](../media/b0/b01dadae0155a8dbcba296667693c10bc49a48372f9d9b5b3d6a45646d3c47b8.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md)
 
@@ -2408,7 +2408,7 @@ With the terminal's new-line setting off, index moves the cursor straight down o
 
 **What you should see:** The letters A and B cover the dots on rows 6 and 10, column 20: A was written after one index from row 5, B after two from row 8. When index does not move the cursor, the letters land on rows 5 and 8; when it also returns to the first column, they land at the start of the row.
 
-![Index: moving down one row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/scroll/ind-moves-down-one-line--demo.png)
+![Index: moving down one row on Genuine VT100 firmware (emulated) (test demo)](../media/c0/c0dfe01a1e0451bf276d947c80341e7d7217536eb89d827eaf74dc4eccaf210f.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-moves-down-one-line/README.md)
 
@@ -2431,7 +2431,7 @@ When the cursor is on the last row of the scrolling region and the program moves
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region, ending with 3 on row 10, the region's last row: each digit was written after an index at the bottom row, so the earlier ones moved up with the scroll. Nothing is below the lower bar. When the cursor leaves the region, the digits land below the lower bar.
 
-![Moving down at the bottom of the region keeps the cursor there on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/scroll/ind-stays-on-bottom-margin--demo.png)
+![Moving down at the bottom of the region keeps the cursor there on Genuine VT100 firmware (emulated) (test demo)](../media/cc/ccb578f4bddfa2fd9ea717827df12ebafbc3b1d1cfb8c081f72956a46a623075.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-stays-on-bottom-margin/README.md)
 
@@ -2454,7 +2454,7 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
-![Scrolling up moves only the rows of the scrolling region on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/scroll/ind-scrolls-only-the-region--demo.png)
+![Scrolling up moves only the rows of the scrolling region on Genuine VT100 firmware (emulated) (test demo)](../media/cb/cb18f5563f86eda049e742f5a53a99879009cd9321b55094a6d848703921230b.png)
 
 **Why this could not be scored**
 
@@ -2488,7 +2488,7 @@ Reverse index moves the cursor up one row. When the cursor is already on the fir
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region going up to 3 on row 5, the region's first row: each was written after a reverse index on that row, so the earlier ones moved down with the scroll. Nothing is above the upper bar. When the cursor leaves the region, the digits land above the upper bar.
 
-![Moving up at the top of the region keeps the cursor there on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/scroll/ri-stays-on-top-margin--demo.png)
+![Moving up at the top of the region keeps the cursor there on Genuine VT100 firmware (emulated) (test demo)](../media/e4/e4eb91c99d7d8ebe9a314a5b47ffc17c672b4c9ee6940c03a4c404e4f9eb2d8f.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-stays-on-top-margin/README.md)
 
@@ -2511,7 +2511,7 @@ Reverse index at the top of a scrolling region pushes the region's rows down by 
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them rows 5 and 6 are empty and "region row 5" to "region row 8" now sit on rows 7 to 10, because the region scrolled down twice. When the whole screen scrolls instead, the outside lines move down too; when nothing scrolls, the region still starts with "region row 5" on row 5.
 
-![Scrolling down moves only the rows of the scrolling region on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/scroll/ri-scrolls-only-the-region--demo.png)
+![Scrolling down moves only the rows of the scrolling region on Genuine VT100 firmware (emulated) (test demo)](../media/41/41cd15f58b877c5a0d4ac6e53a201098e61314aeab6ac7fe60e560cc1004f7ff.png)
 
 **Why this could not be scored**
 
@@ -2541,7 +2541,7 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 **What you should see:** The title stays on the top row and the line "bottom row: must stay on row 24" stays on the bottom row. The letter L covers the dot at the end of the bottom row (written after a line feed there) and R covers the dot at the end of the top row (written after a reverse index there). Two bars of = mark the region, rows 5 to 10, which must be unchanged. When the screen scrolls, the title or the bottom line moves and a letter lands one row away from its dot.
 
-![Outside the scrolling region nothing scrolls on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/scroll/index-outside-region-never-scrolls--demo.png)
+![Outside the scrolling region nothing scrolls on Genuine VT100 firmware (emulated) (test demo)](../media/22/22bb3732e7ca19e964e4744e4b361c637fcb4a1aa227a238311ae7ab8358abb8.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/index-outside-region-never-scrolls/README.md)
 
@@ -2596,7 +2596,7 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
-![A text style stays on when the cursor moves on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/sgr/sgr-persists-across-cursor-moves--demo.png)
+![A text style stays on when the cursor moves on Genuine VT100 firmware (emulated) (test demo)](../media/46/46564c0fb51a7b1c6c436f832526371c264ec83ba33cdf5aac24593b8e22da25.png)
 
 **Why this could not be scored**
 
@@ -2626,7 +2626,7 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/sgr/erase-leaves-cells-unattributed--demo.png)
+![Erasing leaves plain blanks, whatever the style on Genuine VT100 firmware (emulated) (test demo)](../media/79/794b1b22f3f464a3659123a3b1309aceb0e86589cdc7813d1b3738465f828f98.png)
 
 **Why this could not be scored**
 
@@ -2656,7 +2656,7 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 **What you should see:** On row 6, with tab stops only at columns 20 and 40, the digits 1, 2 and 3 cover the dots at columns 20, 40 and 80 (the far right): each was written after one tab. On row 8 the digit 4 covers the dot at the far right: it was written after three tabs from column 75. Row 9 stays empty. When a tab past the last stop wraps, 3 or 4 turns up at the start of the next row.
 
-![A tab past the last tab stop stops at the right edge on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/tabs/ht-stops-at-last-column--demo.png)
+![A tab past the last tab stop stops at the right edge on Genuine VT100 firmware (emulated) (test demo)](../media/91/91712dc59dd49ee0b1aa03b85c97e9157934196fd29c44f2464cffd11eca28a7.png)
 
 [Compare with the original](../../library/dec-vt100/tabs/ht-stops-at-last-column/README.md)
 
@@ -2680,7 +2680,7 @@ With automatic wrapping on, a character written in the last column of a line sta
 
 **What you should see:** X sits in the last column of row 5, and Y covers the dot at the start of row 6: the wrap happened only when Y arrived. Right after X was written, the terminal was asked where the cursor is; the line "Terminal answered:" must match the line above it, "Correct answer: row 5, column 80", the column X is in. Z sits in the bottom-right corner with the cursor on it, and the title is still on the top row, because writing Z did not scroll the screen. A terminal that moves the cursor off the edge answers column 81 or row 6, column 1, even when the letters land in the right places; a terminal that wraps as soon as it writes in the last column also scrolls everything up one row when Z is written: the title disappears and Z ends up on the second-to-last row.
 
-![Writing in the last column waits before wrapping on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/wrap/decawm-pending-wrap--demo.png)
+![Writing in the last column waits before wrapping on Genuine VT100 firmware (emulated) (test demo)](../media/d5/d599d7ea4998fe2c37fbef69f326424a616da982577fc86cfd48d9f25acffc92.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
 
@@ -2705,7 +2705,7 @@ After a character lands in the last column, the terminal waits to wrap until the
 
 **What you should see:** Row 5 starts with Y and ends with X: X was written in the last column, the cursor went back to the start of the line, and Y was written there. Row 8 ends with "YX": after X the cursor stepped one place left and Y was written there. The dots at the start of rows 6 and 9 stay uncovered. When the wrap is not cancelled, Y appears on row 6 or row 9 instead.
 
-![Moving the cursor away cancels a waiting wrap on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion--demo.png)
+![Moving the cursor away cancels a waiting wrap on Genuine VT100 firmware (emulated) (test demo)](../media/08/0872df849e57c4008dae23c33556a0e5fbfece1b24fcc0547a7007c42802cd99.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md)
 
@@ -2731,7 +2731,7 @@ Changing the text style, for example switching reverse video off, does not move 
 
 **What you should see:** Row 5 ends with X in the last column and row 6 starts with Y, covering the dot there: the style was switched between X and Y. When changing the style cancels the wrap, Y replaces X at the end of row 5 and the dot on row 6 stays visible.
 
-![Changing the text style keeps a waiting wrap on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/wrap/pending-wrap-survives-sgr--demo.png)
+![Changing the text style keeps a waiting wrap on Genuine VT100 firmware (emulated) (test demo)](../media/dd/dd2b6aa61ce2d4d1280dc910aa444b6830a8770ddaf225a934622c61832af8c4.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-survives-sgr/README.md)
 
@@ -2755,7 +2755,7 @@ With automatic wrapping switched off, text that runs past the right edge does no
 
 **What you should see:** Row 5 ends with the letter Z in the last column: "XYZ" was written starting in that column with wrapping off, so Y replaced X and Z replaced Y. Row 6 starts with a dot that nothing covers. When the terminal wraps anyway, Y and Z appear at the start of row 6.
 
-![With wrapping off, the last column is overwritten on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/wrap/decawm-reset-overwrites-last-column--demo.png)
+![With wrapping off, the last column is overwritten on Genuine VT100 firmware (emulated) (test demo)](../media/8b/8b30d5a2becf5c92b0fffe052c90a3541ec41626591aeec278efc7e68b9ab57c.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-reset-overwrites-last-column/README.md)
 

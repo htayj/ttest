@@ -100,7 +100,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Indic conjuncts have a two-cell measurement cap on st in an isolated X11 window (test demo)](pairs/2026-11-16T211657Z-9b45/run.lisp.evidence/2026-11-16T211657Z-9b45/1/1/captures/wcwidth-spec-width-indic--demo.png)
+![Indic conjuncts have a two-cell measurement cap on st in an isolated X11 window (test demo)](../media/d9/d92c2440cf916729f1dc510ef46f0b4b5f1e4c43ef57b7a2b29a5949e11f95f3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -127,7 +127,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Combining marks add no cells on st in an isolated X11 window (test demo)](pairs/2026-11-16T212108Z-8a64/run.lisp.evidence/2026-11-16T212108Z-8a64/1/1/captures/wcwidth-spec-width-marks--demo.png)
+![Combining marks add no cells on st in an isolated X11 window (test demo)](../media/b8/b8b9523760e1cd2241ca9e538750d21a91c3c29144ba95fce023168ea617c7bc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -202,7 +202,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Regional indicators pair into two-cell flags on st in an isolated X11 window (test demo)](pairs/2026-11-16T213908Z-545e/run.lisp.evidence/2026-11-16T213908Z-545e/1/1/captures/wcwidth-spec-width-regional--demo.png)
+![Regional indicators pair into two-cell flags on st in an isolated X11 window (test demo)](../media/48/48d33ff3bfd35d62dc47335c3ff29e975718ab50005f7fe566bb7b145ab73b7a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -329,7 +329,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Joined emoji occupy one two-cell cluster on st in an isolated X11 window (test demo)](pairs/2026-11-16T214725Z-d4f5/run.lisp.evidence/2026-11-16T214725Z-d4f5/1/1/captures/wcwidth-spec-width-zwj--demo.png)
+![Joined emoji occupy one two-cell cluster on st in an isolated X11 window (test demo)](../media/8e/8e442158b5abce1315b66392c0eabcb5e48b625aef54521f951e4e0b816f191b.png)
 
 **What went wrong**
 

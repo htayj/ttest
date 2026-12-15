@@ -38,7 +38,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/2/captures/xterm-mouse-events-normal-reports-press-release--demo.png)
+![Reporting a mouse press and release on WezTerm in an isolated X11 window (test demo)](../media/be/be32fb28729e750d5dd29203775bcd10979121b49b24c9707634c4673f29600c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -65,7 +65,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/4/captures/xterm-mouse-events-highlight-handshake-completes--demo.png)
+![Finishing a mouse selection handshake on WezTerm in an isolated X11 window (test demo)](../media/96/962393763066edd81c37037e463779a80f0f43527d7ef697a8a603a2944c3fac.png)
 
 **What went wrong**
 
@@ -97,7 +97,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/6/captures/xterm-mouse-events-button-motion-requires-button--demo.png)
+![Reporting motion only while a button is held on WezTerm in an isolated X11 window (test demo)](../media/d9/d97096b5060974168c33a80fc188a8b16b1fe66cb3026328457cc7ab15cedaa7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -124,7 +124,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/8/captures/xterm-mouse-events-any-motion-reports-movement--demo.png)
+![Reporting motion without a held button on WezTerm in an isolated X11 window (test demo)](../media/73/73a69407ce5683bb3eaa9fbef607e975058300a6ce7e0956b56785876296aae8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -151,7 +151,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/10/captures/xterm-mouse-events-utf8-encodes-coordinates--demo.png)
+![Encoding a distant mouse column as UTF-8 on WezTerm in an isolated X11 window (test demo)](../media/56/5609eeff4ecea5153bbe18617448eff8cee3c34562a641f2e001578ed9f5e5de.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -178,7 +178,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/12/captures/xterm-mouse-events-sgr-encodes-press-release--demo.png)
+![Distinguishing mouse press from release on WezTerm in an isolated X11 window (test demo)](../media/92/92aa6168350ad59cfbb1ba204b2a7aa794221667d29fc01b6b89fcf2ebdf263f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -205,7 +205,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/14/captures/xterm-mouse-events-urxvt-encodes-coordinates--demo.png)
+![Writing mouse coordinates as decimal numbers on WezTerm in an isolated X11 window (test demo)](../media/59/599dccf35577515fc38ce1a3bc7cd66aae4ad8cd05459906371793595979055b.png)
 
 **What went wrong**
 
@@ -237,7 +237,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/16/captures/xterm-mouse-events-sgr-pixel-uses-text-pixels--demo.png)
+![Reporting mouse position in pixels on WezTerm in an isolated X11 window (test demo)](../media/d0/d0a4611f9f0608a73e4e46523e39db8e533687b00abb92c1ec9fd47561fb6355.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -264,7 +264,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/18/captures/xterm-mouse-events-focus-reports-transitions--demo.png)
+![Reporting when the window loses and regains focus on WezTerm in an isolated X11 window (test demo)](../media/b0/b050e237c2e258736aa739cf4ff814bc98e08c9b697ef4fb5e4757e49b1f224c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -291,7 +291,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/22/captures/xterm-mouse-modes-mouse-tracking-modes-are-stored--demo.png)
+![Turning mouse reporting on and off on WezTerm in an isolated X11 window (test demo)](../media/85/853db4fbe00cc9a4075865e3be4a96162b0d4037f34d9a9637b10fb4d7bc23db.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -318,7 +318,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/25/captures/xterm-mouse-modes-mouse-protocols-are-mutually-exclusive--demo.png)
+![Only one kind of mouse reporting at a time on WezTerm in an isolated X11 window (test demo)](../media/95/9582b79e8d31d88efc2e58e4e626c2f19a8a3a67ee3cdb0b920a0b3666fea020.png)
 
 **What went wrong**
 
@@ -352,7 +352,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/28/captures/xterm-mouse-modes-mouse-encodings-are-mutually-exclusive--demo.png)
+![Choosing how mouse reports are spelled on WezTerm in an isolated X11 window (test demo)](../media/90/90e9cf60e12292ab4224c52a6dd7263f3e2629c4a5ca872cf81663f2a435828f.png)
 
 **What went wrong**
 
@@ -384,7 +384,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on WezTerm in an isolated X11 window (test demo)](pairs/2026-11-17T110742Z-bcbe/run.lisp.evidence/2026-11-17T110742Z-bcbe/1/30/captures/xterm-mouse-modes-focus-event-mode-is-stored--demo.png)
+![Asking to be told when the window gains or loses focus on WezTerm in an isolated X11 window (test demo)](../media/1e/1eb459652cb7bf37959e4e447ec35bc418b36522fec625d1ce6241fa75c4fe2e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

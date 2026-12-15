@@ -64,7 +64,7 @@ Instead of receiving a typed letter, a program can ask to receive the identity o
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting a letter as a key rather than text on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/2/captures/kitty-keyboard-protocol-keyboard-all-keys-as-escape--demo.png)
+![Reporting a letter as a key rather than text on kitty in an isolated X11 window (test demo)](../media/d8/d82bc0fe83e560d1188513fafde511b30e2eede373138a6c7d72450a532d3d7c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -91,7 +91,7 @@ A shortcut can have both an ordinary and a shifted identity. The demo taps Contr
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The shifted identity may be absent; a redundant US base identity is also accepted.
 
-![Including a shifted shortcut identity on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/4/captures/kitty-keyboard-protocol-keyboard-alternate-key-identity--demo.png)
+![Including a shifted shortcut identity on kitty in an isolated X11 window (test demo)](../media/ac/ac7acaffe6f6630ca6bdcecbdb3a4e0aba2fa14c4b6597b47a47b59db0ea4aa5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -118,7 +118,7 @@ A program can ask for both the key identity and the letter it would type in one 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
 
-![Including the typed letter inside a key report on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/6/captures/kitty-keyboard-protocol-keyboard-associated-text--demo.png)
+![Including the typed letter inside a key report on kitty in an isolated X11 window (test demo)](../media/fd/fd4b2f676d2194f689a6d51bc69328ddd1f5529a34b9ad01dd49dc65e7c22981.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -145,7 +145,7 @@ Changing the active layout changes which letter the key produces. The demo holds
 
 **What you should see:** The first byte line shows Kitty's expected report: 122 names lowercase Z and 121 names lowercase Y. The empty slot between the two colons means there is no shifted letter. The second line shows what the terminal actually sent. ESC names the escape byte.
 
-![A shortcut can report its US key position on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T193718Z-e0bf/run.lisp.evidence/2026-11-27T193718Z-e0bf/1/2/captures/kitty-keyboard-protocol-keyboard-base-layout-alternate-key--demo.png)
+![A shortcut can report its US key position on kitty in an isolated X11 window (test demo)](../media/db/db867be50ae54fcc3fee2781a6eee41f0621d23024b9436cf551e4211b4dc0a4.png)
 
 Rows expected: 1. Stimuli admitted: 3. Stimuli proven delivered: 3. Rows matched: 1.
 
@@ -174,7 +174,7 @@ A program can turn off selected keyboard features without disturbing the others.
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 2 8 u.
 
-![Turning off selected keyboard settings on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/8/captures/kitty-keyboard-protocol-keyboard-clear-selected-flags--demo.png)
+![Turning off selected keyboard settings on kitty in an isolated X11 window (test demo)](../media/04/04a095f445ee530b37e52f90a5df25db56975a78c67e42f686707bcee0865f03.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -201,7 +201,7 @@ Two questions go out together. A terminal that understands the keyboard question
 
 **What you should see:** The demo shows the two questions in words and the actual reply bytes. Look for a number followed by u before the identity ending in c. Zero is a valid answer.
 
-![Does the terminal answer the keyboard question first? on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T192637Z-eef0/run.lisp.evidence/2026-11-27T192637Z-eef0/1/4/captures/kitty-keyboard-protocol-keyboard-detect-before-da1--demo.png)
+![Does the terminal answer the keyboard question first? on kitty in an isolated X11 window (test demo)](../media/70/7014556554ec4e9b4c9ca074efe66c6032a853c9daa9590509fa760da298893b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -228,7 +228,7 @@ Disambiguation gives shortcuts and Escape explicit reports, so programs can dist
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Distinguishing shortcuts from typed text on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T193718Z-e0bf/run.lisp.evidence/2026-11-27T193718Z-e0bf/1/11/captures/kitty-keyboard-protocol-keyboard-disambiguated-ascii-chords--demo.png)
+![Distinguishing shortcuts from typed text on kitty in an isolated X11 window (test demo)](../media/a2/a27399aea38d125f1883baca73f8352dec7137ee3299f5470a1b7b3ab7d64632.png)
 
 Rows expected: 8. Stimuli admitted: 30. Stimuli proven delivered: 30. Rows matched: 8.
 
@@ -257,7 +257,7 @@ Control-I and Tab usually send the same character. The demo asks to tell them ap
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Control-I apart from Tab on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/10/captures/kitty-keyboard-protocol-keyboard-disambiguated-control-i--demo.png)
+![Telling Control-I apart from Tab on kitty in an isolated X11 window (test demo)](../media/7a/7aa80f6cfee6deeead91b36cb389cbcb22f272dfbc79b4d177a5ecfc6a67ef53.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -284,7 +284,7 @@ An Escape key can otherwise look like the beginning of a terminal command. The d
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Escape apart from the start of a command on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/12/captures/kitty-keyboard-protocol-keyboard-disambiguated-escape--demo.png)
+![Telling Escape apart from the start of a command on kitty in an isolated X11 window (test demo)](../media/3f/3ff5daefcb0d58efbb1a3fb579b2c7b5f76e74ef1449dd0d3f8931d3bccbd666.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -311,7 +311,7 @@ Turning on event reporting alone does not make the editing keys report releases.
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![When Enter, Tab and Backspace report releases on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T193718Z-e0bf/run.lisp.evidence/2026-11-27T193718Z-e0bf/1/15/captures/kitty-keyboard-protocol-keyboard-editing-key-release-gated--demo.png)
+![When Enter, Tab and Backspace report releases on kitty in an isolated X11 window (test demo)](../media/30/30a2157f0096ef18a2fbd6fc60a12a3ace925b8792f230ce325b945cc36663d0.png)
 
 Rows expected: 3. Stimuli admitted: 9. Stimuli proven delivered: 9. Rows matched: 3.
 
@@ -366,7 +366,7 @@ Not every key report ends in the letter u. The demo taps F3 with unambiguous rep
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping function-key endings distinct on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/14/captures/kitty-keyboard-protocol-keyboard-functional-key-table--demo.png)
+![Keeping function-key endings distinct on kitty in an isolated X11 window (test demo)](../media/14/14328c2830e0f32eeb8577e2d72539abb9d5947c603a45f5cb8f55a49b0025fe.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -393,7 +393,7 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Keeping main and alternate screen settings separate on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/16/captures/kitty-keyboard-protocol-keyboard-independent-screen-stacks--demo.png)
+![Keeping main and alternate screen settings separate on kitty in an isolated X11 window (test demo)](../media/32/3274f0b29cd38961fcc9f07be66e10c2e36a3b992c2a80535bb201397d223d88.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -486,7 +486,7 @@ Enter, Escape, Backspace, Tab and Space can send a single byte rather than a nam
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional Enter, Escape and Tab bytes on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T085256Z-f889/run.lisp.evidence/2026-11-27T085256Z-f889/1/5/captures/kitty-keyboard-protocol-keyboard-legacy-c0-keys--demo.png)
+![Traditional Enter, Escape and Tab bytes on kitty in an isolated X11 window (test demo)](../media/e8/e8b41096a61758223ed6a540d8cd572cdf4249be8edd76b3c1f5c9b1e3dd9896.png)
 
 - Test *backspace*: The terminal used Ctrl+Shift+backspace (reset\_font\_size) instead of sending the expected bytes to the program.
 - Test *tab*: The terminal used ctrl+tab (next\_tab) instead of sending the expected bytes to the program.
@@ -606,7 +606,7 @@ Making ambiguous shortcuts distinct should still let Enter submit a command. The
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping Enter usable with disambiguation on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/18/captures/kitty-keyboard-protocol-keyboard-legacy-enter-exception--demo.png)
+![Keeping Enter usable with disambiguation on kitty in an isolated X11 window (test demo)](../media/58/58a920c505c0605c04e5dabc35a1bb962b9a1b7c2e414aff51fd8e0a03641533.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -765,7 +765,7 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 **What you should see:** The demo names the Num Lock-on gesture, shows 4 on the reference line, then shows what the terminal actually sent on the captured line.
 
-![Typing with the keypad in legacy mode on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T140808Z-4186/run.lisp.evidence/2026-11-27T140808Z-4186/1/7/captures/kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence--demo.png)
+![Typing with the keypad in legacy mode on kitty in an isolated X11 window (test demo)](../media/98/981a8cf6e7f5ffa556af3b447ad12bc702af8e574d38b0942cb8163307c2d75d.png)
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -794,7 +794,7 @@ A modifier can turn a letter, digit or punctuation key into its shifted characte
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional shortcuts on printable keys on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T094607Z-ebcf/run.lisp.evidence/2026-11-27T094607Z-ebcf/1/3/captures/kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix--demo.png)
+![Traditional shortcuts on printable keys on kitty in an isolated X11 window (test demo)](../media/c2/c2dd8b9ac040dfa36f2a863c4bdf76c43014842602f5df872eb23cf70999601d.png)
 
 - Test *period*: The terminal used Ctrl+Shift+. (move\_tab\_forward) instead of sending the expected bytes to the program.
 - Test *slash*: The terminal used Ctrl+Shift+/ (search\_scrollback) instead of sending the expected bytes to the program.
@@ -833,7 +833,7 @@ An escape-code report can name the active locks. A regular text key can still ty
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-![Caps Lock and Num Lock in key reports on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T140808Z-4186/run.lisp.evidence/2026-11-27T140808Z-4186/1/11/captures/kitty-keyboard-protocol-keyboard-lock-modifier-bits--demo.png)
+![Caps Lock and Num Lock in key reports on kitty in an isolated X11 window (test demo)](../media/0a/0a3ae76119144afe91dac08e5adf36d33a2c9167acefe40966515fc0bc580e26.png)
 
 - Test *caps-lock*: The Caps Lock press reports the previous state instead of including the effect of that press.
 - Test *num-lock*: The Num Lock press reports the previous state instead of including the effect of that press.
@@ -875,7 +875,7 @@ Tapping a modifier is normally silent. Asking for every key as an escape code ca
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-![When a modifier reports itself on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T141344Z-7959/run.lisp.evidence/2026-11-27T141344Z-7959/1/1/captures/kitty-keyboard-protocol-keyboard-modifier-as-key--demo.png)
+![When a modifier reports itself on kitty in an isolated X11 window (test demo)](../media/eb/eb50d62b9bc9939bf86d233fdfb49c6015c8d4c6f13d436c95c2ab7d62b42777.png)
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -904,7 +904,7 @@ A key report can identify several held modifier keys together. The demo taps Con
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Combining Shift and Control in a key report on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/20/captures/kitty-keyboard-protocol-keyboard-modifier-mask--demo.png)
+![Combining Shift and Control in a key report on kitty in an isolated X11 window (test demo)](../media/2c/2ce8fdf111503d9a9b273a00d122f351217be6429ed7e95ddc99988def1a374f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -931,7 +931,7 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring several saved settings at once on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/22/captures/kitty-keyboard-protocol-keyboard-multi-pop--demo.png)
+![Restoring several saved settings at once on kitty in an isolated X11 window (test demo)](../media/00/0048dc34b85880a4a5ac262fd080ee6260578ff2134058230872a66941699520.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -958,7 +958,7 @@ Programs can save settings inside other temporary settings, like putting one boo
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring nested keyboard settings in order on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/24/captures/kitty-keyboard-protocol-keyboard-nested-stack--demo.png)
+![Restoring nested keyboard settings in order on kitty in an isolated X11 window (test demo)](../media/a2/a223b44b774578089d1f1c3b0351ab2441c317f324695707b134790f3cf9f95c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -985,7 +985,7 @@ A program can enable additional keyboard features without losing those already e
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 1 u.
 
-![Adding keyboard settings without clearing others on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/26/captures/kitty-keyboard-protocol-keyboard-or-flags--demo.png)
+![Adding keyboard settings without clearing others on kitty in an isolated X11 window (test demo)](../media/57/5790e18af5cf04ab65f3323db2f27c7eae787fb91c9c503bdb0563ecea414331.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1012,7 +1012,7 @@ A program can restore its last saved keyboard settings. The demo saves setting 1
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring one saved keyboard setting on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/28/captures/kitty-keyboard-protocol-keyboard-pop-default-one--demo.png)
+![Restoring one saved keyboard setting on kitty in an isolated X11 window (test demo)](../media/b7/b7e96b60082221289ff7678e47e6ac9946bfb3a76b84fee98c14d2b47711351b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1039,7 +1039,7 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Saving settings with a temporary empty mask on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/30/captures/kitty-keyboard-protocol-keyboard-push-default-zero--demo.png)
+![Saving settings with a temporary empty mask on kitty in an isolated X11 window (test demo)](../media/f3/f30de16fee362bca1348faaa8a09af2c865a277bef31eb930800ee8c4f516ca4.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1066,7 +1066,7 @@ Programs can ask which keyboard features are enabled without changing them. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Reading the current keyboard settings on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/32/captures/kitty-keyboard-protocol-keyboard-query-current-flags--demo.png)
+![Reading the current keyboard settings on kitty in an isolated X11 window (test demo)](../media/44/4459d2ba4360e73bb2194453e631ba3c4b727a12479ec46a149b9d52f1373ca3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1093,7 +1093,7 @@ A program can ask when a key is released, not just when it is pressed. The demo 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting when Escape is released on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/34/captures/kitty-keyboard-protocol-keyboard-release-event--demo.png)
+![Reporting when Escape is released on kitty in an isolated X11 window (test demo)](../media/b8/b8b7d0013ef240163ba13200f2a34ec70b42ca5f9b0e73f3f324e4fcb851dd59.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1120,7 +1120,7 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 **What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
 
-![Distinguishing a repeated key from its first press on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/36/captures/kitty-keyboard-protocol-keyboard-repeat-event--demo.png)
+![Distinguishing a repeated key from its first press on kitty in an isolated X11 window (test demo)](../media/5c/5c7eae6f0b4c892300dc8fc81db4058e83b5580d00efd98e27fdb88d0f9e6f27.png)
 
 **Why this could not be scored**
 
@@ -1154,7 +1154,7 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 8 u.
 
-![Replacing keyboard settings on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/38/captures/kitty-keyboard-protocol-keyboard-replace-flags--demo.png)
+![Replacing keyboard settings on kitty in an isolated X11 window (test demo)](../media/18/186afeb0f975e7835eb9c5210fb17acf1a23fe009feb5687ca0402990b2582a8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1181,7 +1181,7 @@ Kitty reports both lowercase i and uppercase I for Ctrl+Shift+I, but only lowerc
 
 **What you should see:** The gesture is shown above two byte lines. The reference line lists the bytes expected from Kitty, and the captured line lists the bytes the terminal sent. ESC names the escape byte.
 
-![How Shift changes a shortcut report on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T193718Z-e0bf/run.lisp.evidence/2026-11-27T193718Z-e0bf/1/17/captures/kitty-keyboard-protocol-keyboard-shifted-alternate-key--demo.png)
+![How Shift changes a shortcut report on kitty in an isolated X11 window (test demo)](../media/38/38f719854e088c22b4b54c2a6078320ed6a472ec5f16f160065563418dce9de6.png)
 
 Rows expected: 1. Stimuli admitted: 2. Stimuli proven delivered: 2. Rows matched: 1.
 
@@ -1210,7 +1210,7 @@ Think of eight spaces for saved settings. Adding a ninth should keep the newest 
 
 **What you should see:** The demo labels the expected countdown. Each reply is checked on the way down from 9 to 2. The final line should show a zero instead of 1.
 
-![Which keyboard settings survive when the history fills up? on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T192637Z-eef0/run.lisp.evidence/2026-11-27T192637Z-eef0/1/21/captures/kitty-keyboard-protocol-keyboard-stack-full-evicts-oldest--demo.png)
+![Which keyboard settings survive when the history fills up? on kitty in an isolated X11 window (test demo)](../media/3f/3f650eca3b0f0c84c811b68f47445e7879b1f5d3835aa135852ebb2a94193a98.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1237,7 +1237,7 @@ Restoring more saved keyboard settings than exist should turn all extra features
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 0 u.
 
-![Resetting settings after popping past saved levels on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T215255Z-34ef/run.lisp.evidence/2026-11-20T215255Z-34ef/1/40/captures/kitty-keyboard-protocol-keyboard-stack-underflow--demo.png)
+![Resetting settings after popping past saved levels on kitty in an isolated X11 window (test demo)](../media/75/7549b64c52c4314f07c66c1e34cd714ad207e0afffb1ae216bf9fe2a48aabaf1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1264,7 +1264,7 @@ Super, Hyper and Meta each have their own modifier bit. Pressing them together c
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-![Separate bits for Super, Hyper and Meta on kitty in an isolated X11 window (test demo)](pairs/2026-11-27T193718Z-e0bf/run.lisp.evidence/2026-11-27T193718Z-e0bf/1/22/captures/kitty-keyboard-protocol-keyboard-super-hyper-meta-mask--demo.png)
+![Separate bits for Super, Hyper and Meta on kitty in an isolated X11 window (test demo)](../media/d2/d2680b45fadfbd74f0165f5fa4dddc28b6c4d35616bade18f4a28019a6d69a18.png)
 
 Rows expected: 4. Stimuli admitted: 11. Stimuli proven delivered: 11. Rows matched: 4.
 

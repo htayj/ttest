@@ -95,7 +95,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/159/captures/ecma-48-cursor-cup--demo.png)
+![Jumping the cursor to a row and column on Native xterm in an isolated X11 window (test demo)](../media/ec/ec09d10d0b4dd28b27773408698d38e6578c24b2037ad9ee832bfb3ff7d95dce.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -122,7 +122,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/164/captures/ecma-48-cursor-cup-default-parameters--demo.png)
+![Leaving out the row or column of a cursor jump on Native xterm in an isolated X11 window (test demo)](../media/d2/d27f571384af6c3eee86d48e2dd76f7b0980ae34ccff73c59b9feccdc3e6b053.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -149,7 +149,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/157/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on Native xterm in an isolated X11 window (test demo)](../media/06/06f8c97ea17a2112e4b520536dce84b3310c7ea7877e9fab6822c1b2460c32b3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -176,7 +176,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/166/captures/ecma-48-sgr-sgr-one-selects-bold--demo.png)
+![Bold text on Native xterm in an isolated X11 window (test demo)](../media/ce/ce172d2e41ea7ee57caaa76ca14cab8e4425054abc7ba76ab198a88e4cec9d60.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -205,7 +205,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/168/captures/ecma-48-sgr-sgr-four-selects-underline--demo.png)
+![Underlined text on Native xterm in an isolated X11 window (test demo)](../media/7f/7fa9597cf0c9850510328b82a7aa4c828624c7e5581d491220898112da68b8b6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -234,7 +234,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/170/captures/ecma-48-sgr-sgr-five-selects-blink--demo.gif)
+![Blinking text on Native xterm in an isolated X11 window (test demo)](../media/0c/0cb07401e96cbf8283d4d28229aa0b10c2ab07fce77b5ef82f2233351aee7c7f.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
@@ -265,7 +265,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/172/captures/ecma-48-sgr-sgr-seven-selects-negative-image--demo.png)
+![Reverse-video text on Native xterm in an isolated X11 window (test demo)](../media/33/33965b2d758f8afd9714435411be407acbd676046eb8ca2d10f2582c6eca3baf.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -294,7 +294,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/175/captures/ecma-48-sgr-sgr-zero-cancels-all-renditions--demo.gif)
+![Switching all text styles off at once on Native xterm in an isolated X11 window (test demo)](../media/c0/c0fad5dbad9998d7ca7eceea74adb338ad0c9d2927ac30ef25d0b39757670ace.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -326,7 +326,7 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/180/captures/ecma-48-sgr-sgr-cancel-codes-clear-one-rendition--demo.gif)
+![Switching one text style off on Native xterm in an isolated X11 window (test demo)](../media/b6/b6187ef31c61d38ef4a17d65339061271c61e3b6ecf8690ede838898da6873eb.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -360,19 +360,19 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on Native xterm in an isolated X11 window, enlarged (test designate-special-graphics)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/1/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph.png)
+![Switching the main character set on Native xterm in an isolated X11 window, enlarged (test designate-special-graphics)](../media/16/16a4c1fdc93b92c2711fad5dac95ea8f5f1f2dac59a7c79b619cc0183904249b.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Switching the main character set on Native xterm in an isolated X11 window, enlarged (test designate-ascii-again)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/2/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph.png)
+![Switching the main character set on Native xterm in an isolated X11 window, enlarged (test designate-ascii-again)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Switching the main character set on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/3/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--demo.png)
+![Switching the main character set on Native xterm in an isolated X11 window (test demo)](../media/c2/c23577b68b50a9cde169a283cf790216d41fc9e1286aa143d2b94119b31d150c.png)
 
-Whole-screen captures for test designate-special-graphics: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/1/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/1/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/1/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-special-graphics-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test designate-special-graphics: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e9/e9ff7532ab44cf26a6bf9e06e8d25898471d2fb3c7a63db47caa125942b36e3a.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test designate-ascii-again: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/2/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/2/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/2/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--designate-ascii-again-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test designate-ascii-again: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bb/bb2f76b20be1333eca4c25093e26b5ca3510ac8dd317748bd451a798177e1149.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d6/d67629989438f7b52e0095f56b331cbab8251adf8367b22e076a60819b484461.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *designate-special-graphics*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
 - Test *designate-ascii-again*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
@@ -405,19 +405,19 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on Native xterm in an isolated X11 window, enlarged (test no-effect-before-so)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/4/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph.png)
+![Loading the second character set does not switch to it on Native xterm in an isolated X11 window, enlarged (test no-effect-before-so)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Loading the second character set does not switch to it on Native xterm in an isolated X11 window, enlarged (test effect-after-so)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/5/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph.png)
+![Loading the second character set does not switch to it on Native xterm in an isolated X11 window, enlarged (test effect-after-so)](../media/16/16a4c1fdc93b92c2711fad5dac95ea8f5f1f2dac59a7c79b619cc0183904249b.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Loading the second character set does not switch to it on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/6/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--demo.png)
+![Loading the second character set does not switch to it on Native xterm in an isolated X11 window (test demo)](../media/09/098b62af19170e8f80ddfc17baee01322dbb1a34fd98313d7d28350804c80a1e.png)
 
-Whole-screen captures for test no-effect-before-so: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/4/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/4/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/4/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--no-effect-before-so-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test no-effect-before-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bb/bb2f76b20be1333eca4c25093e26b5ca3510ac8dd317748bd451a798177e1149.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d6/d67629989438f7b52e0095f56b331cbab8251adf8367b22e076a60819b484461.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test effect-after-so: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/5/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/5/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/5/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--effect-after-so-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test effect-after-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e9/e9ff7532ab44cf26a6bf9e06e8d25898471d2fb3c7a63db47caa125942b36e3a.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *no-effect-before-so*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
 - Test *effect-after-so*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
@@ -450,19 +450,19 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on Native xterm in an isolated X11 window, enlarged (test so-then-si)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/7/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph.png)
+![Flipping between the two character sets on Native xterm in an isolated X11 window, enlarged (test so-then-si)](../media/25/25e4b84b4981868bad8abaa0960236c8349144a78e96713ffcc4adf22da7f2a0.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Flipping between the two character sets on Native xterm in an isolated X11 window, enlarged (test shift-lasts)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/8/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph.png)
+![Flipping between the two character sets on Native xterm in an isolated X11 window, enlarged (test shift-lasts)](../media/0f/0fcc05be0e724fb02cd1d82cd85cf9dcb2a19863b736e806ef29ae64b25aeefd.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Flipping between the two character sets on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/9/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--demo.png)
+![Flipping between the two character sets on Native xterm in an isolated X11 window (test demo)](../media/85/85ba0318a7a9b85d7a3b32436a7d79f4a3daec64ea439fd1ac7c10385118b7cc.png)
 
-Whole-screen captures for test so-then-si: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/7/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/7/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/7/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--so-then-si-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test so-then-si: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/85/859911c4ef39da8895ff495b60cf1f71e0526b9646b29de21aab8e5af5d756f2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/9d/9d78ae091ba224fff30c371a6d6cd4923f43efb1a0b1fa1e1ed2639610cb9227.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test shift-lasts: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/8/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/8/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/8/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--shift-lasts-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test shift-lasts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/05/05b7d02a66f77f3aef2771d14c8901a495a58deb1a396a0b2d2370048d26081e.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/0c/0c59e4aae8c03d75157c6bee7d45792666df0a56d49683fca64239ae82d5bf07.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *so-then-si*: The cells the test wrote look exactly like this terminal's own ─q, pixel for pixel, and not like its qq or its ──. The ─q was also checked against the pinned font.
 - Test *shift-lasts*: The rows the test wrote look exactly like this terminal's own ─── / │, pixel for pixel, and not like its qqq / x. The ─── / │ was also checked against the pinned font.
@@ -495,19 +495,19 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on Native xterm in an isolated X11 window, enlarged (test after-several-shifts)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/10/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph.png)
+![Switching sets does not forget what was loaded on Native xterm in an isolated X11 window, enlarged (test after-several-shifts)](../media/11/11e730bc102df79d8b3c47f3cc866d52c4595cd5cb6371e27927137d70ead427.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Switching sets does not forget what was loaded on Native xterm in an isolated X11 window, enlarged (test until-redesignated)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/11/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph.png)
+![Switching sets does not forget what was loaded on Native xterm in an isolated X11 window, enlarged (test until-redesignated)](../media/b6/b6025e5663874e5dc18f3b640ea2ca104ef9ea19312435d158f2ae44e4334bb5.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Switching sets does not forget what was loaded on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/12/captures/ecma-35-designation-designation-survives-locking-shifts--demo.png)
+![Switching sets does not forget what was loaded on Native xterm in an isolated X11 window (test demo)](../media/2b/2bb289c3d09023e362543f82e9dc296db174bc84e4d7dfaa2730fd69d4f9fa5b.png)
 
-Whole-screen captures for test after-several-shifts: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/10/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/10/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/10/captures/ecma-35-designation-designation-survives-locking-shifts--after-several-shifts-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test after-several-shifts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/8d/8d6dc61bab38d4be6d594aeace9fd7da160121d96442bbb6f645da866215c602.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e6/e62a3a56c1f052847a12655f89703b305eb6fc5c3d33d978bc2e493b6f8c81af.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test until-redesignated: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/11/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/11/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/11/captures/ecma-35-designation-designation-survives-locking-shifts--until-redesignated-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test until-redesignated: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/90/9026193a597de18861768044eab6c48951e123861347603329c56833d3d3fd92.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/2d/2df437a689390816b79e7cf3ad33da8a8c1a54ea64f5c5c236e1987c65e37488.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *after-several-shifts*: The cell the test wrote looks exactly like this terminal's own ─, pixel for pixel, and not like its q. The ─ was also checked against the pinned font.
 - Test *until-redesignated*: The cell the test wrote looks exactly like this terminal's own q, pixel for pixel, and not like its ─. The q was also checked against the pinned font.
@@ -540,21 +540,21 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 until switching back on Native xterm in an isolated X11 window, enlarged (test scored)](pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph.png)
+![Using character slot G2 until switching back on Native xterm in an isolated X11 window, enlarged (test scored)](../media/9a/9a48287e44b39fb1f7eb93d2520170d8548d2b99d7485a89fa4eecfd709635c4.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Using character slot G2 until switching back on Native xterm in an isolated X11 window (test demo)](pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s1.png)
+![Using character slot G2 until switching back on Native xterm in an isolated X11 window (test demo)](../media/3d/3d4d718e40e7ef47142fc68949cd947d86680fd6888ba9a063c5578c726abdb8.png)
 
 *The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
 
-![Using character slot G2 until switching back on Native xterm in an isolated X11 window, enlarged (test demo)](pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph.png)
+![Using character slot G2 until switching back on Native xterm in an isolated X11 window, enlarged (test demo)](../media/9a/9a48287e44b39fb1f7eb93d2520170d8548d2b99d7485a89fa4eecfd709635c4.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/03/030b468cd74d95f18b32b1fc96479587126314b609c8332879052c4b6e10641a.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/0b/0bfc7c4c10eb5c9c4f851c3cf2395d377e0b459c2e4d9d20cfdceb28645bba4e.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test demo: before the test <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/3d/3d4d718e40e7ef47142fc68949cd947d86680fd6888ba9a063c5578c726abdb8.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/0e/0ee68163929d9109e3a07d0bcd295c81b34707b7ecaaf88b994bfc5c6e3eeaec.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *scored*: The cells the test wrote look exactly like this terminal's own ──q, pixel for pixel, and not like its qqq or its ───. The ──q was also checked against the pinned font.
 - Test *demo*: The cells the test wrote look exactly like this terminal's own ──q, pixel for pixel, and not like its qqq or its ───. The ──q was also checked against the pinned font.
@@ -583,21 +583,21 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 for just one character on Native xterm in an isolated X11 window, enlarged (test scored)](pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph.png)
+![Using character slot G2 for just one character on Native xterm in an isolated X11 window, enlarged (test scored)](../media/50/506be6d0ec76e8fa920a026f8f989a5c87bf596ae3e2d5eb39dddac839053d28.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Using character slot G2 for just one character on Native xterm in an isolated X11 window (test demo)](pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s1.png)
+![Using character slot G2 for just one character on Native xterm in an isolated X11 window (test demo)](../media/5d/5d83b3c4c62873ade3e4d8696af5ed2a30c3d3dad2b11c697d402c868a6b4bfc.png)
 
 *The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
 
-![Using character slot G2 for just one character on Native xterm in an isolated X11 window, enlarged (test demo)](pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph.png)
+![Using character slot G2 for just one character on Native xterm in an isolated X11 window, enlarged (test demo)](../media/50/506be6d0ec76e8fa920a026f8f989a5c87bf596ae3e2d5eb39dddac839053d28.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/0a/0ae680176100cd4cb6fd2ef9ec659d9af03fabdaf59c2fe2eb55c18b437aa1a5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/09/098205a26da9ae298b967814dc6ef553833234758e61bf79a8890ef5f3edd42c.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test demo: before the test <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T014831Z-476d/run.lisp.evidence/2026-12-03T014831Z-476d/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/5d/5d83b3c4c62873ade3e4d8696af5ed2a30c3d3dad2b11c697d402c868a6b4bfc.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/2d/2da45df3b808f1aaec0b8da763c015e011e22cf072ba813411239d6e58c635f0.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *scored*: The cells the test wrote look exactly like this terminal's own ─qq, pixel for pixel, and not like its qqq or its ─── or its ──q. The ─qq was also checked against the pinned font.
 - Test *demo*: The cells the test wrote look exactly like this terminal's own ─qq, pixel for pixel, and not like its qqq or its ─── or its ──q. The ─qq was also checked against the pinned font.
@@ -626,21 +626,21 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 until switching back on Native xterm in an isolated X11 window, enlarged (test scored)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/17/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph.png)
+![Using character slot G3 until switching back on Native xterm in an isolated X11 window, enlarged (test scored)](../media/9a/9a48287e44b39fb1f7eb93d2520170d8548d2b99d7485a89fa4eecfd709635c4.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Using character slot G3 until switching back on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/18/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--demo-glyph-s1.png)
+![Using character slot G3 until switching back on Native xterm in an isolated X11 window (test demo)](../media/a9/a93986ca805a516f26610093d238936a9426c5df0b5c880fdeed35152e1e2bcb.png)
 
 *The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
 
-![Using character slot G3 until switching back on Native xterm in an isolated X11 window, enlarged (test demo)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/18/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--demo-glyph.png)
+![Using character slot G3 until switching back on Native xterm in an isolated X11 window, enlarged (test demo)](../media/9a/9a48287e44b39fb1f7eb93d2520170d8548d2b99d7485a89fa4eecfd709635c4.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/17/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/17/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/17/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/03/030b468cd74d95f18b32b1fc96479587126314b609c8332879052c4b6e10641a.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/0b/0bfc7c4c10eb5c9c4f851c3cf2395d377e0b459c2e4d9d20cfdceb28645bba4e.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test demo: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/18/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/18/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/18/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/a9/a93986ca805a516f26610093d238936a9426c5df0b5c880fdeed35152e1e2bcb.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/5d/5de4a52650d16e2fa3443113eb872915747605e66e4a3b75ee7886c8d872f4dd.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *scored*: The cells the test wrote look exactly like this terminal's own ──q, pixel for pixel, and not like its qqq or its ───. The ──q was also checked against the pinned font.
 - Test *demo*: The cells the test wrote look exactly like this terminal's own ──q, pixel for pixel, and not like its qqq or its ───. The ──q was also checked against the pinned font.
@@ -669,21 +669,21 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 for just one character on Native xterm in an isolated X11 window, enlarged (test scored)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/19/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph.png)
+![Using character slot G3 for just one character on Native xterm in an isolated X11 window, enlarged (test scored)](../media/50/506be6d0ec76e8fa920a026f8f989a5c87bf596ae3e2d5eb39dddac839053d28.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Using character slot G3 for just one character on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/20/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--demo-glyph-s1.png)
+![Using character slot G3 for just one character on Native xterm in an isolated X11 window (test demo)](../media/ea/ea4c5d5d4e6d80bffca8a81feb6410934c4af2b8bad1654f72aaa7c4209d2f21.png)
 
 *The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
 
-![Using character slot G3 for just one character on Native xterm in an isolated X11 window, enlarged (test demo)](pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/20/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--demo-glyph.png)
+![Using character slot G3 for just one character on Native xterm in an isolated X11 window, enlarged (test demo)](../media/50/506be6d0ec76e8fa920a026f8f989a5c87bf596ae3e2d5eb39dddac839053d28.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/19/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/19/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/19/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/0a/0ae680176100cd4cb6fd2ef9ec659d9af03fabdaf59c2fe2eb55c18b437aa1a5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/09/098205a26da9ae298b967814dc6ef553833234758e61bf79a8890ef5f3edd42c.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test demo: before the test <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/20/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/20/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T174213Z-939d/run.lisp.evidence/2026-11-28T174213Z-939d/1/20/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/ea/ea4c5d5d4e6d80bffca8a81feb6410934c4af2b8bad1654f72aaa7c4209d2f21.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/cf/cfffff7b5b318b1fa9bbe3af26e4349d6380c14cdf5ad0cc2bbc98a3aa17c48d.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *scored*: The cells the test wrote look exactly like this terminal's own ─qq, pixel for pixel, and not like its qqq or its ─── or its ──q. The ─qq was also checked against the pinned font.
 - Test *demo*: The cells the test wrote look exactly like this terminal's own ─qq, pixel for pixel, and not like its qqq or its ─── or its ──q. The ─qq was also checked against the pinned font.
@@ -712,7 +712,7 @@ A program can ask xterm which model it is imitating and which version it runs. x
 
 **What you should see:** The page asks for model and version information. Expected shows ESC \[ &gt; followed by three numbers separated by semicolons and a final c. Observed shows the actual coded reply on row 7. The numbers may differ from the labels, but there must be exactly three.
 
-![Three numbers in xterm's model and version answer on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/3/captures/xterm-queries-da2-has-three-parameters--demo.png)
+![Three numbers in xterm's model and version answer on Native xterm in an isolated X11 window (test demo)](../media/9d/9d3f1de25583e427505b144a4a4521c96b4ed9bdf940182ebeaad27c982e9722.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -739,7 +739,7 @@ A physical terminal can have a factory identification number. xterm does not inv
 
 **What you should see:** Expected shows ESC P ! | followed by eight zeros and ESC backslash. Observed on row 7 should show the same coded answer. A different unit number or no answer does not match xterm's documented policy.
 
-![xterm's unit number is eight zeros on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/6/captures/xterm-queries-da3-uses-zero-unit-id--demo.png)
+![xterm's unit number is eight zeros on Native xterm in an isolated X11 window (test demo)](../media/d6/d6cb7d9ae221be912f8ece4df37fdfc8cae1540fe44bce7fbe7f9c4277876d5e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -766,7 +766,7 @@ A program can save the current value of particular terminal settings, change the
 
 **What you should see:** Wrapping at the right edge (setting 7) was on; it was saved, switched off and then restored. Asked afterwards, the terminal must answer "DECRQM says ?7 is set (1)" on the line "Terminal answered:", like the line "Correct answer:" above it. "reset (2)" means the saved value was not put back.
 
-![Saving terminal settings and putting them back later on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/9/captures/xterm-modes-xtsave-xtrestore-private-modes--demo.png)
+![Saving terminal settings and putting them back later on Native xterm in an isolated X11 window (test demo)](../media/26/26aacf144651ff452e3dfec9157b4d63e14c786c073864cec642b7ea5287ca7e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -793,7 +793,7 @@ Terminals that can show pictures inside the text keep a set of colour slots for 
 
 **What you should see:** The terminal was asked how many colour slots it has for pictures. The line "Terminal answered:" must have the form of the line "Correct answer:" above it: ESC \[ ? 1 ;, a status number, and possibly ; and the number of slots, then S. Status 0 means success; xterm set up as a VT420, which has no picture support, answers ESC \[ ? 1 ; 3 S, status 3 meaning "not available". "(no answer)" means the terminal ignored the question.
 
-![Asking how many colours are available for pictures on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/12/captures/xterm-queries-xtsmgraphics-answers-in-same-form--demo.png)
+![Asking how many colours are available for pictures on Native xterm in an isolated X11 window (test demo)](../media/33/3308ef4f202e85755e2bae751af9b3bb16b6a9597e6ec7e818cb8fb00b4fa9ea.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -820,7 +820,7 @@ Some terminal features, such as reading the clipboard or the window title, can b
 
 **What you should see:** The terminal was asked which feature groups are allowed. The line "Terminal answered:" (it may run over several lines) must start ESC \] 6 0 ; and continue with names separated by commas, such as a l l o w W i n d o w O p s, ending with ESC \\. xterm set up for ttest allows six groups. "(no answer)" means the terminal does not support the question.
 
-![Asking which risky features the user has allowed on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/15/captures/xterm-queries-xtqallowed-lists-allowed-features--demo.png)
+![Asking which risky features the user has allowed on Native xterm in an isolated X11 window (test demo)](../media/4f/4f1beb771af8e0fac32b7b47fd6a2ff54e50a7df0abfd1fadc3ebb95fceaad56.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -847,7 +847,7 @@ A program can save the current text style, such as bold or underlined, change it
 
 **What you should see:** Row 6 shows three words written one after another: "bold" in bold letters, then "underlined-reverse" still bold but also underlined and in reverse colours, then "bold-again" in bold only, because the style was saved before the middle word and restored after it. If "bold-again" is underlined or reversed, the saved style was not restored. Below, the terminal was asked for its current style after the restore; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Saving the text style and getting it back later on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/18/captures/xterm-sgr-xtpushsgr-xtpopsgr-restore-attributes--demo.png)
+![Saving the text style and getting it back later on Native xterm in an isolated X11 window (test demo)](../media/7c/7c997c9397a619e5e3297acc522e28d1d78ed8d2d3fd7e8a81d75195218ff4c4.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -874,7 +874,7 @@ When a long command wraps onto a second line, deleting characters with backspace
 
 **What you should see:** Row 6 was filled with dots ending in a | in the last column, and an x after it wrapped to the start of row 7. Two backspaces were then sent and a # written. The # must have replaced the | at the end of row 6, with the cursor waiting there, and the x must still be at the start of row 7. If the # sits at the start of row 7 instead of the x, the backspace stopped at the edge.
 
-![Backspacing from the start of a line into the line above on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/20/captures/xterm-wrap-xtrevwrap-backspace-returns-to-wrapped-line--demo.png)
+![Backspacing from the start of a line into the line above on Native xterm in an isolated X11 window (test demo)](../media/b3/b3c5ac1b9508674e1ea4148329565fcba1322e0bc2d167ebc0f5a91555383fda.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -902,7 +902,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/22/captures/xterm-mouse-events-normal-reports-press-release--demo.png)
+![Reporting a mouse press and release on Native xterm in an isolated X11 window (test demo)](../media/e6/e69c6ca9cb72afd657666951ba3f05bd430b7daf41015acdd8b04788e62ea024.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -929,7 +929,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/24/captures/xterm-mouse-events-highlight-handshake-completes--demo.png)
+![Finishing a mouse selection handshake on Native xterm in an isolated X11 window (test demo)](../media/1f/1f7f8bee8c0f1eeb03069cc2790f7ad6beb7c3c1294f40926b4993d65cbb4022.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -956,7 +956,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/26/captures/xterm-mouse-events-button-motion-requires-button--demo.png)
+![Reporting motion only while a button is held on Native xterm in an isolated X11 window (test demo)](../media/39/39dd8b77d15c3b29c7257fa3ced9f9d6f473850a32b4e80cc021f97dc328fe8a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -983,7 +983,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/28/captures/xterm-mouse-events-any-motion-reports-movement--demo.png)
+![Reporting motion without a held button on Native xterm in an isolated X11 window (test demo)](../media/9c/9c35cfac0a897bedc2e8d65003dc4d424547b685488808e4f63b366d79674272.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1010,7 +1010,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/30/captures/xterm-mouse-events-utf8-encodes-coordinates--demo.png)
+![Encoding a distant mouse column as UTF-8 on Native xterm in an isolated X11 window (test demo)](../media/89/89d2dff7119b732afb7904947c0496a26b9df01cb121246c7175e5e226264bbb.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1037,7 +1037,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/32/captures/xterm-mouse-events-sgr-encodes-press-release--demo.png)
+![Distinguishing mouse press from release on Native xterm in an isolated X11 window (test demo)](../media/7b/7bf1e3d192c100842b98ac20259d5f77a9830e2ebf20fb15fa7018704ee8a193.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1064,7 +1064,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/34/captures/xterm-mouse-events-urxvt-encodes-coordinates--demo.png)
+![Writing mouse coordinates as decimal numbers on Native xterm in an isolated X11 window (test demo)](../media/8c/8cd6ef0b1308e2e72045a626d83f658f2e3773cfa0009fa8e00b1eda7e39a824.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1091,7 +1091,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/36/captures/xterm-mouse-events-sgr-pixel-uses-text-pixels--demo.png)
+![Reporting mouse position in pixels on Native xterm in an isolated X11 window (test demo)](../media/80/8067ffd0bacab7ce616af01bcbe4ea257c6e623daa4196cad70f93e2106ec825.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1118,7 +1118,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/38/captures/xterm-mouse-events-focus-reports-transitions--demo.png)
+![Reporting when the window loses and regains focus on Native xterm in an isolated X11 window (test demo)](../media/fc/fc4cd6d45462828062d933fa3ec5b6f71e66a3d2b04a2ab4055161165f313c52.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1145,7 +1145,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/42/captures/xterm-mouse-modes-mouse-tracking-modes-are-stored--demo.png)
+![Turning mouse reporting on and off on Native xterm in an isolated X11 window (test demo)](../media/94/94b5b06f7e0f95b3b89e711ff554f94c7929f93b3e6f793c24e200cc080bbc81.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1172,7 +1172,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/45/captures/xterm-mouse-modes-mouse-protocols-are-mutually-exclusive--demo.png)
+![Only one kind of mouse reporting at a time on Native xterm in an isolated X11 window (test demo)](../media/c2/c23b41262b0acff747bf460cd311ef45378d799c4f21299ba525e9c5a3c66d89.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1199,7 +1199,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/48/captures/xterm-mouse-modes-mouse-encodings-are-mutually-exclusive--demo.png)
+![Choosing how mouse reports are spelled on Native xterm in an isolated X11 window (test demo)](../media/80/808946dc6ec0bc2384daef458f8740a9d44444be4a8ee835084791d79514d78e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1226,7 +1226,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/50/captures/xterm-mouse-modes-focus-event-mode-is-stored--demo.png)
+![Asking to be told when the window gains or loses focus on Native xterm in an isolated X11 window (test demo)](../media/f7/f7fd071e0f0b1321515b44abb90251e2bfe68d5917e3d83b5f37d53fc23c4221.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1253,7 +1253,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/52/captures/xterm-modified-keys-encoding-modify-other-keys-level-one--demo.png)
+![Spelling out Control-1 on Native xterm in an isolated X11 window (test demo)](../media/b4/b4ffb8050db988a35bf9db330bd8d4d47b4cebd5eb17763b4fbec9bc544a9639.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1280,7 +1280,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/54/captures/xterm-modified-keys-encoding-modify-other-keys-level-two--demo.png)
+![Telling Control-Space apart from a zero byte on Native xterm in an isolated X11 window (test demo)](../media/a4/a44878a12a8734a967aa7224938adbb611ae4ac35acfb0338643a89dfef19661.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1307,7 +1307,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/56/captures/xterm-modified-keys-encoding-format-other-keys-selects-csi-u--demo.png)
+![Changing the spelling of Control-1 on Native xterm in an isolated X11 window (test demo)](../media/e9/e9e850515eb3acc2dcca297d08b815211a7d731d98ecb04d976e65e30fe69122.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1334,7 +1334,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/59/captures/xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys--demo.png)
+![Asking the keyboard to report Ctrl and Alt combinations in full on Native xterm in an isolated X11 window (test demo)](../media/5c/5c4c601bc20119d91dc90726352053e0851c3d3d65bed9d93c659c9187c8222c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1361,7 +1361,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-![Asking for the keyboard setting through the general settings report on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/61/captures/xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss--demo.png)
+![Asking for the keyboard setting through the general settings report on Native xterm in an isolated X11 window (test demo)](../media/0f/0fd099c09b38f313a58151443a2d8f4b49e0f9d9625d007eaa99831e349e6595.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1388,7 +1388,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/63/captures/bracketed-paste-events-paste-wraps-when-enabled--demo.png)
+![Marking pasted text on Native xterm in an isolated X11 window (test demo)](../media/5e/5eae51192b6661d52a5313621dc97cf18c344c4e6709a0d781bf94daefcd3afc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1415,7 +1415,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/65/captures/bracketed-paste-events-paste-unwrapped-when-disabled--demo.png)
+![Leaving pasted text unmarked on Native xterm in an isolated X11 window (test demo)](../media/50/508be5ed32336357e4b4f695271854364d1e3a4f048c5954c7fd4ef2e16f2ce1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1442,7 +1442,7 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/67/captures/bracketed-paste-modes-bracketed-paste-mode-is-stored--demo.png)
+![Asking to have pasted text marked as pasted on Native xterm in an isolated X11 window (test demo)](../media/90/903c1fad64047163b0bc5d8d3845187101ec11aa2a7811676c083f1c4ae74825.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1469,7 +1469,7 @@ A program running in the terminal, even on another computer over ssh, can put te
 
 **What you should see:** The word ttest was put on the clipboard (sent as dHRlc3Q=, its base64 spelling), then the terminal was asked what the clipboard holds. The line "Terminal answered:" must read ESC \] 5 2 ; c ; d H R l c 3 Q = ESC \\, like the line "Correct answer:" above it. Other letters after c ; mean the clipboard holds something else; "(no answer)" means the terminal does not let programs read the clipboard, so the copy could not be checked.
 
-![Copying to the clipboard from a program, and reading it back on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/70/captures/osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection--demo.png)
+![Copying to the clipboard from a program, and reading it back on Native xterm in an isolated X11 window (test demo)](../media/d7/d7942e2786b680b071220fd445342ba5a4d5b06fbdf9fd8a2c3263cfd450d8a3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1496,7 +1496,7 @@ The basic colours that programs ask for by number, such as "red", look different
 
 **What you should see:** The terminal was asked what colour entry 1 of its palette is (the colour programs get when they ask for red). The line "Terminal answered:" must start like the line "Correct answer:" above it, ESC \] 4 ; 1 ; r g b :, followed by three groups of hexadecimal digits for red, green and blue, and end with ESC \\. xterm's default red is c d c d / 0 0 0 0 / 0 0 0 0; other terminals have other reds. "(no answer)" means the terminal does not tell.
 
-![Asking what colour a palette entry really is on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/74/captures/xterm-color-control-colour-osc-four-reports-palette-colour--demo.png)
+![Asking what colour a palette entry really is on Native xterm in an isolated X11 window (test demo)](../media/c4/c49ad412fa8ec0f6520a5e497fdb5f112f9879971f88f646187b8165490b26ba.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1523,7 +1523,7 @@ A program can redefine a colour of the terminal's palette, for example so that "
 
 **What you should see:** The sentence on row 6 was written in palette colour 1, normally red, and colour 1 was then changed to a medium blue. The sentence must now be blue, not red. Below, the terminal was asked for colour 1; the line "Terminal answered:" must read ESC \] 4 ; 1 ; r g b : 0 0 0 0 / 8 0 8 0 / f f f f ESC \\, like the line "Correct answer:" above it. Red text, or an answer with other digits, means the colour was not changed.
 
-![Changing a colour of the terminal's palette on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/77/captures/xterm-color-control-colour-osc-four-sets-palette-colour--demo.png)
+![Changing a colour of the terminal's palette on Native xterm in an isolated X11 window (test demo)](../media/fd/fd6eb93ab4b70a0a7c3d7cd2baea6111dcd6af1ed2c6cc24755e6dc3afbbafb8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1550,7 +1550,7 @@ Apart from the numbered palette, a terminal has a default text colour and a defa
 
 **What you should see:** The default text colour was changed to yellow and the default background to dark navy blue, so the whole window must show yellow text on navy. Below, the terminal was asked for both; the two "Terminal answered:" lines must read ESC \] 1 0 ; r g b : f f f f / f f f f / 0 0 0 0 ESC \\ and ESC \] 1 1 ; r g b : 0 0 0 0 / 0 0 0 0 / 8 0 8 0 ESC \\, each like the "Correct answer:" line above it. The terminal's usual colours, or other digits, mean the change was ignored.
 
-![Changing the terminal's own text and background colours on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/80/captures/xterm-color-control-colour-osc-ten-eleven-set-default-colours--demo.png)
+![Changing the terminal's own text and background colours on Native xterm in an isolated X11 window (test demo)](../media/3e/3e165d9dff2f6a9d014887befee3c1c38bd4b6e6bf598ab09834ce496147a1e5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1577,7 +1577,7 @@ The original colour codes offer only eight colours. Most terminals also have a p
 
 **What you should see:** Three blocks are coloured from the 256-colour palette: bright red (colour 196) on row 5, deep blue (21) on row 6 and green (46) on row 7, each after a label saying which colour to expect. A missing, grey or wrongly coloured block means the colour number was not understood. Below, the terminal was asked for its current text colour after choosing colour 196; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Picking text and background colours from a 256-colour palette on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/83/captures/xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour--demo.png)
+![Picking text and background colours from a 256-colour palette on Native xterm in an isolated X11 window (test demo)](../media/4c/4cfe557fd43f12475ff9345f28224c727d8767a67fc0d328d8ca2765b4198d4f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1604,7 +1604,7 @@ Beyond a palette of fixed colours, a program can ask for any of about sixteen mi
 
 **What you should see:** Three blocks are painted with colours given as red, green and blue amounts: orange on row 5, teal on row 6 and purple on row 7, each after a label naming the colour. A missing or grey block, or one in a clearly different colour, means the amounts were not understood. Below, the terminal was asked for its current text colour after choosing orange; the line "Terminal answered:" must match the line "Correct answer:" above it (the colons in the answer are another spelling of the same colour).
 
-![Picking any colour by its red, green and blue amounts on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/86/captures/xterm-extended-sgr-color-colour-sgr-38-2-semicolon-direct-colour--demo.png)
+![Picking any colour by its red, green and blue amounts on Native xterm in an isolated X11 window (test demo)](../media/38/38bea5ae7b1e7b8a98fae51fdf4c21c4a2919bb000ac8a315b4dba7234a91ad6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1631,7 +1631,7 @@ The international standard that defines the extended colour codes separates thei
 
 **What you should see:** Three blocks are painted with colours given in the colon spelling: orange from the palette (colour 208) on row 5, sky blue by red, green and blue amounts on row 6, and the same sky blue with the optional colour-space number on row 7. A missing, grey or wrongly coloured block means that spelling was not understood. Below, the terminal was asked for its current text colour after choosing palette colour 100 in the colon spelling; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Picking colours with the standard colon spelling on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/90/captures/xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours--demo.png)
+![Picking colours with the standard colon spelling on Native xterm in an isolated X11 window (test demo)](../media/32/32fb4e91d21014db413d8b6b182134e03221a293fcfa79339125c3fb355b89a6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1658,7 +1658,7 @@ Full-screen programs such as editors and pagers switch to a separate, second scr
 
 **What you should see:** The cursor was put between the brackets on row 8, then the terminal switched to the second screen, moved the cursor elsewhere and switched back. The cursor must be resting between the brackets again, and all the text must be on screen as it was drawn. A cursor somewhere else means the position was not remembered.
 
-![Coming back from a full-screen program with the cursor where it was on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/92/captures/xterm-alt-screen-alt-screen-1049-saves-and-restores-cursor--demo.png)
+![Coming back from a full-screen program with the cursor where it was on Native xterm in an isolated X11 window (test demo)](../media/fb/fbd801c829be32c08e8e62f8bfd960c34d2b8c7086597e0c7d0514e08ec5d4af.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1685,7 +1685,7 @@ When a full-screen program switches to the second screen, that screen is wiped f
 
 **What you should see:** The picture shows the second screen. Only the title and the explanation are on it; rows 6 and 8 are empty. Text there was written earlier on the second screen (row 6) and on the first screen (row 8) and says what went wrong if it is visible: row 6 means the second screen was not wiped, row 8 means the terminal did not switch screens at all.
 
-![A full-screen program starts on an empty second screen on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/94/captures/xterm-alt-screen-alt-screen-1049-clears-alternate-screen-on-entry--demo.png)
+![A full-screen program starts on an empty second screen on Native xterm in an isolated X11 window (test demo)](../media/bc/bc95c8e0e4b03d904d528ba30c7d2010351a229db6fd9ec27c4186727b5c0f2a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1714,7 +1714,7 @@ While a full-screen program such as an editor runs on the second screen, the she
 
 **What you should see:** Row 6 reads "Normal screen text: this line must be back after the switch." The terminal switched to the second screen, filled rows 6 to 10 with a warning there, and switched back, so no warning about the second screen is visible. A visible warning means the terminal did not switch back, or never had a second screen and wrote over the first.
 
-![The shell's text comes back after a full-screen program exits on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/97/captures/xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit--demo.png)
+![The shell's text comes back after a full-screen program exits on Native xterm in an isolated X11 window (test demo)](../media/4d/4d4df5d69a74b73dc9020af014341faaba05063f69ed6db316e1a29cde359658.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1743,7 +1743,7 @@ One of the ways to switch to the second screen wipes it on the way out. Whatever
 
 **What you should see:** The picture shows the second screen. A line was written on row 8 of the second screen and the terminal then left it with the wiping switch; now the second screen is shown again without wiping. Only the title and explanation should be visible: if row 8 says "If you can read this line, leaving the second screen did not wipe it", the wipe did not happen.
 
-![Leaving the second screen wipes it behind you on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/99/captures/xterm-alt-screen-alt-screen-1047-clears-alternate-screen-on-exit--demo.png)
+![Leaving the second screen wipes it behind you on Native xterm in an isolated X11 window (test demo)](../media/7c/7cf30c9a8d07451de7a45ba60ef68b2ffcd3aac9519f5fdad0e34c719e10df64.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1772,7 +1772,7 @@ Some terminal descriptions save and restore the cursor with the same family of c
 
 **What you should see:** The cursor was put between the brackets on row 8 and its position remembered; it was then moved elsewhere and told to return. The cursor must be resting between the brackets. A cursor somewhere else means the position was not remembered or not restored.
 
-![Remembering the cursor position with the screen-switching codes on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/101/captures/xterm-alt-screen-alt-screen-1048-saves-and-restores-cursor--demo.png)
+![Remembering the cursor position with the screen-switching codes on Native xterm in an isolated X11 window (test demo)](../media/09/09e5342b13002c29fde582605e3444265a83083e9b5f6a136a7d72a8188eb67f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1799,7 +1799,7 @@ A program can give the terminal window a title, the text the desktop shows in th
 
 **What you should see:** The window title was set to ttest-title and the terminal was then asked what its title is. The line "Terminal answered:" must read ESC \] l t t e s t - t i t l e ESC \\, like the line "Correct answer:" above it: the small letter l marks a window title. Another title means it was not set; "(no answer)" means the terminal does not report its title, so the setting could not be checked.
 
-![Setting the window title on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/103/captures/xterm-title-title-osc-two-sets-window-title--demo.png)
+![Setting the window title on Native xterm in an isolated X11 window (test demo)](../media/c4/c49051ef642b5341db5c47e61ff00f739893ea33a245b6bae7f5ecc5f5621e1b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1826,7 +1826,7 @@ Besides the window title, a terminal keeps a second, shorter name for when the w
 
 **What you should see:** Both names were set to ttest-both in one go, then the terminal was asked for each. For the icon name the line "Terminal answered:" must read ESC \] L t t e s t - b o t h ESC \\ (capital L), and for the window title ESC \] l t t e s t - b o t h ESC \\ (small l), each matching the "Correct answer:" line above it. A different name on either line means only one of the two was set; "(no answer)" means the terminal does not report the name.
 
-![Setting the window title and the icon name together on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/106/captures/xterm-title-title-osc-zero-sets-title-and-icon-label--demo.png)
+![Setting the window title and the icon name together on Native xterm in an isolated X11 window (test demo)](../media/a3/a31dc9b88c548f6f9b0b0d7ea7636c810989d947ee85ef7b44a765b087cac38a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1853,7 +1853,7 @@ A program that changes the window title, such as an editor showing the file name
 
 **What you should see:** The title was set to ttest-first and saved, then changed to ttest-second, then the saved one was put back. Asked in between, the terminal must answer ESC \] l t t e s t - s e c o n d ESC \\; asked at the end, ESC \] l t t e s t - f i r s t ESC \\. Each "Terminal answered:" line must match the "Correct answer:" line above it. If the last answer still says ttest-second, the saved title was not put back; "(no answer)" means the terminal does not report its title.
 
-![Saving the window title and putting it back later on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/108/captures/xterm-title-title-title-stack-push-and-pop--demo.png)
+![Saving the window title and putting it back later on Native xterm in an isolated X11 window (test demo)](../media/99/996cbb9fe6e7cbcbf50ec7404f32082464148d681069b07d1539dbfc83a1b5c6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1880,7 +1880,7 @@ A window title can contain characters that would confuse a program reading the t
 
 **What you should see:** The title was set to abc. With the hexadecimal setting on, asking for the title must give ESC \] l 6 1 6 2 6 3 ESC \\ (61, 62 and 63 are the codes of a, b and c); with it off again, ESC \] l a b c ESC \\. Each "Terminal answered:" line must match the "Correct answer:" line above it. Plain abc in the first answer means the setting was ignored; "(no answer)" means the terminal does not report its title.
 
-![Getting the window title back as hexadecimal digits on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/111/captures/xterm-title-title-xtsmtitle-reports-title-in-hexadecimal--demo.png)
+![Getting the window title back as hexadecimal digits on Native xterm in an isolated X11 window (test demo)](../media/9b/9bb1ed8cb21faf4b797a45f9e55cec7bcec39cbe83fdc1f5c45eb40fd000f734.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1907,7 +1907,7 @@ A terminal can add up the character codes in a rectangle of the screen and repor
 
 **What you should see:** An A was written on row 15 and the terminal was asked three times for the checksum of that one cell. First the default, which must read ESC P 1 ! ~ F F B F ESC \\ (the negative total); then, after switching to the plain total, ESC P 2 ! ~ 0 0 4 1 ESC \\ (41 is the code of A); then, after switching back, ESC P 3 ! ~ F F B F ESC \\ again. Each "Terminal answered:" line must match the "Correct answer:" line above it. The same number in all three answers means the switch did nothing; "(no answer)" means the terminal does not report checksums at all.
 
-![Switching how the screen checksum is worked out on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/113/captures/xterm-queries-checksum-xtchecksum-bit-one-stops-negation--demo.png)
+![Switching how the screen checksum is worked out on Native xterm in an isolated X11 window (test demo)](../media/ef/efad523fec3941d79e32762e39e129327682315cbb0de87fd7134c324ec4b47a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1934,7 +1934,7 @@ A program can ask the terminal which program it is and which version it runs, an
 
 **What you should see:** The terminal was asked for its name and version. The line "Terminal answered:" shows the reply character by character: it starts with ESC P &gt; |, then comes the terminal's name and version, and it ends with ESC \\. xterm 412 answers ESC P &gt; | X T e r m ( 4 1 2 ) ESC \\, the same as the line "Correct answer:" above it. Another terminal names itself instead, but the reply must still start with ESC P &gt; | and end with ESC \\. "(no answer)" means the terminal does not support the question.
 
-![Asking the terminal for its name and version on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/116/captures/xterm-queries-queries-xtversion-reports-name-and-version--demo.png)
+![Asking the terminal for its name and version on Native xterm in an isolated X11 window (test demo)](../media/5d/5dcca2dfdfb769c828df050752c81a8b7898cead091178ab86e7147ae30db76d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1961,7 +1961,7 @@ Instead of trusting a database of terminal descriptions that may be out of date,
 
 **What you should see:** The terminal was asked how many colours it has (the capability Co, sent as the hexadecimal digits 4 3 6 f). The line "Terminal answered:" must start like the line "Correct answer:" above it: ESC P 1 + r, the name 4 3 6 f again, then =. After the = comes the number of colours in hexadecimal digits; xterm with 256 colours sends 3 2 3 5 3 6, the digits of "256", and the reply ends with ESC \\. A reply starting ESC P 0 + r means the terminal claims not to know the name; "(no answer)" means it does not support the question.
 
-![Asking the terminal for one of its capabilities by name on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/119/captures/xterm-queries-queries-xtgettcap-answers-known-capability--demo.png)
+![Asking the terminal for one of its capabilities by name on Native xterm in an isolated X11 window (test demo)](../media/f9/f995486095d70d54a75400b2043cc60ff942488d925696182e23d0b12e2a2d9e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1988,7 +1988,7 @@ When a program asks the terminal about a capability it does not know, the termin
 
 **What you should see:** The terminal was asked about a capability called zz, which no terminal has (sent as the hexadecimal digits 7 a 7 a). The line "Terminal answered:" must read ESC P 0 + r ESC \\, like the line "Correct answer:" above it; the 0 after ESC P means "not known". A reply with 1 instead of 0 claims a capability that does not exist, and "(no answer)" means the terminal left the question unanswered.
 
-![Being told plainly that a capability is unknown on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/121/captures/xterm-queries-queries-xtgettcap-rejects-unknown-capability--demo.png)
+![Being told plainly that a capability is unknown on Native xterm in an isolated X11 window (test demo)](../media/27/27bfb3c356dc8333b34d27c17e1264d5e55663140ff4d67712bd09088e0e25d1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2015,7 +2015,7 @@ A program can ask the terminal which styles, such as bold or underline, are used
 
 **What you should see:** Row 5 holds AB in bold underlined letters followed by a plain C. The terminal was asked twice which styles the characters share. For A and B together the line "Terminal answered:" must read ESC \[ 0 ; 1 ; 4 m (bold is 1, underline is 4). For A, B and C together it must read ESC \[ 0 m, because the plain C shares no style with them. Each answer sits under its "Correct answer:" line; a different reply means the terminal reports styles the letters do not share, or misses ones they do.
 
-![Asking which text styles a stretch of the screen has on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/124/captures/xterm-queries-queries-xtreportsgr-reports-common-attributes--demo.png)
+![Asking which text styles a stretch of the screen has on Native xterm in an isolated X11 window (test demo)](../media/8a/8adf30a34fae0485b0158edc23a820201cff193b72b36bfedd2d81e708bb528e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2042,7 +2042,7 @@ A program can ask the terminal how many rows and columns of text fit on the scre
 
 **What you should see:** The terminal, whose screen is 24 rows by 80 columns, was asked for its size. The line "Terminal answered:" must read ESC \[ 8 ; 2 4 ; 8 0 t, like the line "Correct answer:" above it: 8 marks the kind of answer, then 24 rows and 80 columns. Other numbers mean the terminal reported the wrong size; "(no answer)" means it does not answer the question.
 
-![Asking how many rows and columns the screen has on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/126/captures/xterm-winops-winops-xtwinops-18-reports-text-area-in-characters--demo.png)
+![Asking how many rows and columns the screen has on Native xterm in an isolated X11 window (test demo)](../media/78/78e702a4de0cfd994a05c97e288bfe9ab79855297b90fc8778492e137836b661.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2069,7 +2069,7 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 
 **What you should see:** The terminal was asked how much text would fit on its whole display. The line "Terminal answered:" must have the shape of the line "Correct answer:" above it: ESC \[ 9 ;, a number of rows, ;, a number of columns, and t. The numbers depend on the display and font (for example, xterm on a 1280 by 1024 display answers 78 rows and 213 columns) and describe the display, not the window; a window can extend beyond the display. A reply that does not start with 9, or "(no answer)", is a failure.
 
-![Asking how much text would fit on the whole display on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/128/captures/xterm-winops-winops-xtwinops-19-reports-screen-in-characters--demo.png)
+![Asking how much text would fit on the whole display on Native xterm in an isolated X11 window (test demo)](../media/2a/2a2201a59e311019c02ee736ae93a275d34d4c731582de53bc9b4b41708239ad.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2096,7 +2096,7 @@ A program can ask how many pixels high and wide the text area is, and how big on
 
 **What you should see:** The terminal was asked two questions. For the size of the text area the line "Terminal answered:" must have the shape ESC \[ 4 ; height ; width t, and for the size of one character ESC \[ 6 ; height ; width t, as on the "Correct answer:" lines. The numbers depend on the font; for a 6 by 13 pixel font, such as xterm's fixed font, they are 312 by 480 and 13 by 6, and the text area is 24 rows times the character height and 80 columns times its width. A reply starting with another number, or "(no answer)", is a failure.
 
-![Asking how big the text area and one character are in pixels on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/131/captures/xterm-winops-winops-xtwinops-14-16-report-pixel-sizes--demo.png)
+![Asking how big the text area and one character are in pixels on Native xterm in an isolated X11 window (test demo)](../media/32/321ad8142702aaf050cf78a79d2b00cd6ec837286a2ffaf0ce275a5194b0c403.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2123,7 +2123,7 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 **What you should see:** The terminal, whose window is open on the screen, was asked whether it is open or minimised. The line "Terminal answered:" must read ESC \[ 1 t, like the line "Correct answer:" above it; 1 means open. ESC \[ 2 t would claim the window is minimised, and "(no answer)" means the terminal does not answer the question.
 
-![Asking whether the terminal window is open or minimised on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-20T233707Z-879c/run.lisp.evidence/2026-11-20T233707Z-879c/1/133/captures/xterm-winops-winops-xtwinops-11-reports-window-state--demo.png)
+![Asking whether the terminal window is open or minimised on Native xterm in an isolated X11 window (test demo)](../media/83/83392fe492ea11d86cefaaa581fbdae2130df118bb4826f7ce3f7a533dd5968b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

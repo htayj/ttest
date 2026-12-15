@@ -26,7 +26,7 @@ A program running in the terminal, even on another computer over ssh, can put te
 
 **What you should see:** The word ttest was put on the clipboard (sent as dHRlc3Q=, its base64 spelling), then the terminal was asked what the clipboard holds. The line "Terminal answered:" must read ESC \] 5 2 ; c ; d H R l c 3 Q = ESC \\, like the line "Correct answer:" above it. Other letters after c ; mean the clipboard holds something else; "(no answer)" means the terminal does not let programs read the clipboard, so the copy could not be checked.
 
-![Copying to the clipboard from a program, and reading it back on xterm acting as a VT420 (test demo)](pairs/2026-11-21T125815Z-860b/run.lisp.evidence/2026-11-21T125815Z-860b/1/3/captures/osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection--demo.png)
+![Copying to the clipboard from a program, and reading it back on xterm acting as a VT420 (test demo)](../media/d7/d7942e2786b680b071220fd445342ba5a4d5b06fbdf9fd8a2c3263cfd450d8a3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -62,7 +62,7 @@ Instead of receiving a typed letter, a program can ask to receive the identity o
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting a letter as a key rather than text on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204550Z-9d78/run.lisp.evidence/2026-11-16T204550Z-9d78/1/1/captures/kitty-keyboard-protocol-keyboard-all-keys-as-escape--demo.png)
+![Reporting a letter as a key rather than text on Alacritty in an isolated X11 window (test demo)](../media/3a/3a7927f9b76f2701d8389278b5e049bbe5c085f695def80242a78bb329ac0106.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -89,7 +89,7 @@ A shortcut can have both an ordinary and a shifted identity. The demo taps Contr
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The shifted identity may be absent; a redundant US base identity is also accepted.
 
-![Including a shifted shortcut identity on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204550Z-3e65/run.lisp.evidence/2026-11-16T204550Z-3e65/1/1/captures/kitty-keyboard-protocol-keyboard-alternate-key-identity--demo.png)
+![Including a shifted shortcut identity on Alacritty in an isolated X11 window (test demo)](../media/22/22ef76787b22b57f3cc32dc11f68f496dc40f46da763e963ffa4aabde65c5e78.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -116,7 +116,7 @@ A program can ask for both the key identity and the letter it would type in one 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
 
-![Including the typed letter inside a key report on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204618Z-ae82/run.lisp.evidence/2026-11-16T204618Z-ae82/1/1/captures/kitty-keyboard-protocol-keyboard-associated-text--demo.png)
+![Including the typed letter inside a key report on Alacritty in an isolated X11 window (test demo)](../media/ec/ec17e072a50929a021e437cf3747caae09308004180f548b7dd5e378030c0410.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -143,7 +143,7 @@ Changing the active layout changes which letter the key produces. The demo holds
 
 **What you should see:** The first byte line shows Kitty's expected report: 122 names lowercase Z and 121 names lowercase Y. The empty slot between the two colons means there is no shifted letter. The second line shows what the terminal actually sent. ESC names the escape byte.
 
-![A shortcut can report its US key position on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T143602Z-8147/run.lisp.evidence/2026-11-27T143602Z-8147/1/2/captures/kitty-keyboard-protocol-keyboard-base-layout-alternate-key--demo.png)
+![A shortcut can report its US key position on Alacritty in an isolated X11 window (test demo)](../media/3f/3fa41644aff2ac799b3085b03c291b3d3d88a99aef496d674b07ee99caed0faa.png)
 
 Rows expected: 1. Stimuli admitted: 3. Stimuli proven delivered: 3. Rows matched: 1.
 
@@ -172,7 +172,7 @@ A program can turn off selected keyboard features without disturbing the others.
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 2 8 u.
 
-![Turning off selected keyboard settings on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204618Z-c069/run.lisp.evidence/2026-11-16T204618Z-c069/1/1/captures/kitty-keyboard-protocol-keyboard-clear-selected-flags--demo.png)
+![Turning off selected keyboard settings on Alacritty in an isolated X11 window (test demo)](../media/5c/5c2d79dff7c6b32dabb11ba826b42fdbe2566ae2f789f9029707ffd367adcc1e.png)
 
 **What went wrong**
 
@@ -201,7 +201,7 @@ Disambiguation gives shortcuts and Escape explicit reports, so programs can dist
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Distinguishing shortcuts from typed text on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T094659Z-c9d6/run.lisp.evidence/2026-11-27T094659Z-c9d6/1/9/captures/kitty-keyboard-protocol-keyboard-disambiguated-ascii-chords--demo.png)
+![Distinguishing shortcuts from typed text on Alacritty in an isolated X11 window (test demo)](../media/e4/e4354ea38e1932ccf39c6cfb42776869b70dcbc28c8e42c362b57bd0dddfa5cb.png)
 
 Rows expected: 8. Stimuli admitted: 30. Stimuli proven delivered: 30. Rows matched: 8.
 
@@ -230,7 +230,7 @@ Control-I and Tab usually send the same character. The demo asks to tell them ap
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Control-I apart from Tab on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204646Z-1fef/run.lisp.evidence/2026-11-16T204646Z-1fef/1/1/captures/kitty-keyboard-protocol-keyboard-disambiguated-control-i--demo.png)
+![Telling Control-I apart from Tab on Alacritty in an isolated X11 window (test demo)](../media/ba/ba28e0d0f3ad749ee297cab0c19e840738876a2c9b5b3c1bb1c734aa103cb977.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -303,7 +303,7 @@ With ambiguous key encodings turned off, the terminal sends the defined code for
 
 **What you should see:** The gesture is shown above two byte lines. The reference line lists the bytes expected from Kitty, and the captured line lists the bytes the terminal sent. ESC names the escape byte.
 
-![Codes for keys that do not type text on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T144312Z-228e/run.lisp.evidence/2026-11-27T144312Z-228e/1/7/captures/kitty-keyboard-protocol-keyboard-functional-key-codes--demo.png)
+![Codes for keys that do not type text on Alacritty in an isolated X11 window (test demo)](../media/70/708f3f59ed7a99e8f5b90f95d78179db961d15db2305420ceea2744f1d59e831.png)
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -354,7 +354,7 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Keeping main and alternate screen settings separate on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204713Z-697c/run.lisp.evidence/2026-11-16T204713Z-697c/1/1/captures/kitty-keyboard-protocol-keyboard-independent-screen-stacks--demo.png)
+![Keeping main and alternate screen settings separate on Alacritty in an isolated X11 window (test demo)](../media/74/7403f70222a30f3819c7727cb48c3809f7141dc01265f498d8034a5eee2257a2.png)
 
 **What went wrong**
 
@@ -452,7 +452,7 @@ Enter, Escape, Backspace, Tab and Space can send a single byte rather than a nam
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional Enter, Escape and Tab bytes on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T094959Z-684b/run.lisp.evidence/2026-11-27T094959Z-684b/1/7/captures/kitty-keyboard-protocol-keyboard-legacy-c0-keys--demo.png)
+![Traditional Enter, Escape and Tab bytes on Alacritty in an isolated X11 window (test demo)](../media/fd/fd535fcf8f0360f4390cf709f089c1e9e7e170355be513ad032194ffb4f69f07.png)
 
 - Test *backspace*: Neither cold run matched the expected response.
 - Test *tab*: Neither cold run matched the expected response.
@@ -566,7 +566,7 @@ Making ambiguous shortcuts distinct should still let Enter submit a command. The
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping Enter usable with disambiguation on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204741Z-7b34/run.lisp.evidence/2026-11-16T204741Z-7b34/1/1/captures/kitty-keyboard-protocol-keyboard-legacy-enter-exception--demo.png)
+![Keeping Enter usable with disambiguation on Alacritty in an isolated X11 window (test demo)](../media/ad/ad2701996d280dcd443588f1bce727f04e367a48a6374c384dc683a09d144911.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -593,7 +593,7 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Arrow keys in normal mode on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T100611Z-3a22/run.lisp.evidence/2026-11-27T100611Z-3a22/1/8/captures/kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys--demo.png)
+![Arrow keys in normal mode on Alacritty in an isolated X11 window (test demo)](../media/be/be15d8d77bf90d25ebce83fb9409e6c363814c76b57dfdf86c04584aee482639.png)
 
 - Test *down*: Neither cold run matched the expected response.
 - Test *left*: Neither cold run matched the expected response.
@@ -641,7 +641,7 @@ Insert, Delete, Page Up, Page Down and Menu identify themselves with a number an
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional editing-key reports on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T100855Z-36c0/run.lisp.evidence/2026-11-27T100855Z-36c0/1/2/captures/kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys--demo.png)
+![Traditional editing-key reports on Alacritty in an isolated X11 window (test demo)](../media/ed/edf2a6fcc68653c408b07c0baee23657e5a3224436c2e7e7e704815aaec09db9.png)
 
 - Test *menu*: Neither cold run matched the expected response.
 
@@ -677,7 +677,7 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional function-key reports on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T101344Z-ff0c/run.lisp.evidence/2026-11-27T101344Z-ff0c/1/3/captures/kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12--demo.png)
+![Traditional function-key reports on Alacritty in an isolated X11 window (test demo)](../media/d2/d28832911d3fd0db8d8aa556e863a272f959a2b5d2cdf53da9d1844a8cee40a1.png)
 
 - Test *f11*: This terminal's own key description (terminfo) has no entry for this chord, so there were no expected bytes to compare.
 - Test *f12*: This terminal's own key description (terminfo) has no entry for this chord, so there were no expected bytes to compare.
@@ -716,7 +716,7 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 **What you should see:** The demo names the Num Lock-on gesture, shows 4 on the reference line, then shows what the terminal actually sent on the captured line.
 
-![Typing with the keypad in legacy mode on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T145054Z-7a5c/run.lisp.evidence/2026-11-27T145054Z-7a5c/1/7/captures/kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence--demo.png)
+![Typing with the keypad in legacy mode on Alacritty in an isolated X11 window (test demo)](../media/b4/b477c3cab589de4c768ab6365b9bb2575795db79c61a36c5ccc919c2481e5e82.png)
 
 - Test *kp-enter*: Neither cold run matched the expected response.
 
@@ -752,7 +752,7 @@ A modifier can turn a letter, digit or punctuation key into its shifted characte
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional shortcuts on printable keys on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T102631Z-8588/run.lisp.evidence/2026-11-27T102631Z-8588/1/3/captures/kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix--demo.png)
+![Traditional shortcuts on printable keys on Alacritty in an isolated X11 window (test demo)](../media/6d/6d76196275368f47a7fdf4c734f0e4a5f740feb99574ccfb766803f7a5926071.png)
 
 - Test *period*: Neither cold run matched the expected response.
 - Test *slash*: Neither cold run matched the expected response.
@@ -791,7 +791,7 @@ An escape-code report can name the active locks. A regular text key can still ty
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-![Caps Lock and Num Lock in key reports on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T145054Z-7a5c/run.lisp.evidence/2026-11-27T145054Z-7a5c/1/11/captures/kitty-keyboard-protocol-keyboard-lock-modifier-bits--demo.png)
+![Caps Lock and Num Lock in key reports on Alacritty in an isolated X11 window (test demo)](../media/42/42674a8137c4e4aa7d0d7d5b3b41f1e40bbfc445877a792d39f456549558a624.png)
 
 - Test *caps-lock*: Neither cold run matched the expected response.
 - Test *num-lock*: Neither cold run matched the expected response.
@@ -875,7 +875,7 @@ A key report can identify several held modifier keys together. The demo taps Con
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Combining Shift and Control in a key report on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204739Z-fb52/run.lisp.evidence/2026-11-16T204739Z-fb52/1/1/captures/kitty-keyboard-protocol-keyboard-modifier-mask--demo.png)
+![Combining Shift and Control in a key report on Alacritty in an isolated X11 window (test demo)](../media/e4/e41207010a85dfe49d38c402094c058ef252edd0a17158a58383406725a13cde.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -902,7 +902,7 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring several saved settings at once on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204808Z-a572/run.lisp.evidence/2026-11-16T204808Z-a572/1/1/captures/kitty-keyboard-protocol-keyboard-multi-pop--demo.png)
+![Restoring several saved settings at once on Alacritty in an isolated X11 window (test demo)](../media/9d/9d134742f2c216ff9e58af88bbddab46c2e6f7211b40c4e1261fc0bda7f905e7.png)
 
 **What went wrong**
 
@@ -931,7 +931,7 @@ Programs can save settings inside other temporary settings, like putting one boo
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring nested keyboard settings in order on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204807Z-bf79/run.lisp.evidence/2026-11-16T204807Z-bf79/1/1/captures/kitty-keyboard-protocol-keyboard-nested-stack--demo.png)
+![Restoring nested keyboard settings in order on Alacritty in an isolated X11 window (test demo)](../media/e3/e31f2cb139a75083680b732d8022b7c01d9b342f07cf2d8016b9ceeab0b8729d.png)
 
 **What went wrong**
 
@@ -960,7 +960,7 @@ A program can enable additional keyboard features without losing those already e
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 1 u.
 
-![Adding keyboard settings without clearing others on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204834Z-5376/run.lisp.evidence/2026-11-16T204834Z-5376/1/1/captures/kitty-keyboard-protocol-keyboard-or-flags--demo.png)
+![Adding keyboard settings without clearing others on Alacritty in an isolated X11 window (test demo)](../media/b0/b090f9db07e50294b07eca08dd4802f9f5a5f5e147eb8a78e005d1e8e8071001.png)
 
 **What went wrong**
 
@@ -989,7 +989,7 @@ A program can restore its last saved keyboard settings. The demo saves setting 1
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring one saved keyboard setting on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204833Z-1cef/run.lisp.evidence/2026-11-16T204833Z-1cef/1/1/captures/kitty-keyboard-protocol-keyboard-pop-default-one--demo.png)
+![Restoring one saved keyboard setting on Alacritty in an isolated X11 window (test demo)](../media/55/5573a780bcc9775d6d261f421dc5b0f5bba1ede86facffbacd74a0b4aa4b1f96.png)
 
 **What went wrong**
 
@@ -1018,7 +1018,7 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Saving settings with a temporary empty mask on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204901Z-fb73/run.lisp.evidence/2026-11-16T204901Z-fb73/1/1/captures/kitty-keyboard-protocol-keyboard-push-default-zero--demo.png)
+![Saving settings with a temporary empty mask on Alacritty in an isolated X11 window (test demo)](../media/f5/f554ab630b12561cd4e8e868af298c27c696c49616771362e87cf89c811bea1f.png)
 
 **What went wrong**
 
@@ -1047,7 +1047,7 @@ Programs can ask which keyboard features are enabled without changing them. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Reading the current keyboard settings on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204900Z-4d5d/run.lisp.evidence/2026-11-16T204900Z-4d5d/1/1/captures/kitty-keyboard-protocol-keyboard-query-current-flags--demo.png)
+![Reading the current keyboard settings on Alacritty in an isolated X11 window (test demo)](../media/79/792d87918d092c213824b33b095f226596d6aaa2122dc3580789e5e1554dcf2e.png)
 
 **What went wrong**
 
@@ -1076,7 +1076,7 @@ A program can ask when a key is released, not just when it is pressed. The demo 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting when Escape is released on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204927Z-0ff7/run.lisp.evidence/2026-11-16T204927Z-0ff7/1/1/captures/kitty-keyboard-protocol-keyboard-release-event--demo.png)
+![Reporting when Escape is released on Alacritty in an isolated X11 window (test demo)](../media/86/86eb85bd1ec0dd344348cebf4ca21b6cdcb8aa81ec904621b87f4961e033abaa.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1103,7 +1103,7 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 **What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
 
-![Distinguishing a repeated key from its first press on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204926Z-c393/run.lisp.evidence/2026-11-16T204926Z-c393/1/1/captures/kitty-keyboard-protocol-keyboard-repeat-event--demo.png)
+![Distinguishing a repeated key from its first press on Alacritty in an isolated X11 window (test demo)](../media/fb/fba4fbb1aa241696d89896d8bbb60eae28f40d644ffee9c4b66e3c9d7153ba67.png)
 
 **Why this could not be scored**
 
@@ -1135,7 +1135,7 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 8 u.
 
-![Replacing keyboard settings on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204954Z-1622/run.lisp.evidence/2026-11-16T204954Z-1622/1/1/captures/kitty-keyboard-protocol-keyboard-replace-flags--demo.png)
+![Replacing keyboard settings on Alacritty in an isolated X11 window (test demo)](../media/f4/f43bcf09f22869aa05d6b1c3374ff99531f2b08b78ecdfc194cb158eb9922495.png)
 
 **What went wrong**
 
@@ -1164,7 +1164,7 @@ Kitty reports both lowercase i and uppercase I for Ctrl+Shift+I, but only lowerc
 
 **What you should see:** The gesture is shown above two byte lines. The reference line lists the bytes expected from Kitty, and the captured line lists the bytes the terminal sent. ESC names the escape byte.
 
-![How Shift changes a shortcut report on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T145613Z-4548/run.lisp.evidence/2026-11-27T145613Z-4548/1/3/captures/kitty-keyboard-protocol-keyboard-shifted-alternate-key--demo.png)
+![How Shift changes a shortcut report on Alacritty in an isolated X11 window (test demo)](../media/6d/6db69adeae8a463d2fb629bcb49818aa72c71c1003282d9bbdcb7685fe769003.png)
 
 Rows expected: 1. Stimuli admitted: 2. Stimuli proven delivered: 2. Rows matched: 1.
 
@@ -1193,7 +1193,7 @@ Restoring more saved keyboard settings than exist should turn all extra features
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 0 u.
 
-![Resetting settings after popping past saved levels on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T204952Z-c339/run.lisp.evidence/2026-11-16T204952Z-c339/1/1/captures/kitty-keyboard-protocol-keyboard-stack-underflow--demo.png)
+![Resetting settings after popping past saved levels on Alacritty in an isolated X11 window (test demo)](../media/d8/d8b98a85f10011d94794cce95dff84abcd06fda4853f4bdb7737cfdd25a2bcff.png)
 
 **What went wrong**
 
@@ -1222,7 +1222,7 @@ Super, Hyper and Meta each have their own modifier bit. Pressing them together c
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-![Separate bits for Super, Hyper and Meta on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-27T145613Z-4548/run.lisp.evidence/2026-11-27T145613Z-4548/1/8/captures/kitty-keyboard-protocol-keyboard-super-hyper-meta-mask--demo.png)
+![Separate bits for Super, Hyper and Meta on Alacritty in an isolated X11 window (test demo)](../media/fc/fc2f813905dff308694a3ba5b06703613f9ac210d4b1f224e5fbd1d362a19afd.png)
 
 - Test *hyper*: Neither cold run matched the expected response.
 - Test *meta*: Neither cold run matched the expected response.

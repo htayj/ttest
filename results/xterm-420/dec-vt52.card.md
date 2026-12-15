@@ -35,7 +35,7 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 **What you should see:** A plus sign marks the middle of a small cross; the letters U, D, R and L cover the dots directly above, below, right and left of it, each written after one VT52 move from the plus sign. The letter E covers the dot in the top-right corner of the screen: it was moved up and right three times each from row 2, column 78, more than there was room for. When the moves do nothing, the letters pile up on the plus sign; when they do not stop at the edge, E is missing from its corner.
 
-![VT52 arrow commands move one step and stop at the edge on xterm acting as a VT420 (test demo)](pairs/2026-11-21T122720Z-d430/run.lisp.evidence/2026-11-21T122720Z-d430/1/7/captures/dec-vt52-cursor-cursor-moves-stop-at-edges--demo.png)
+![VT52 arrow commands move one step and stop at the edge on xterm acting as a VT420 (test demo)](../media/32/326be96f6693dd84d5e1ccd575d18aacf80b411b8860b0eafcd56d6c6fd9a49d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -69,7 +69,7 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 **What you should see:** The letter H covers the dot in the top-left corner: it was written after the VT52 home command, sent with the cursor near the bottom of the screen. When the command is ignored, H appears near the bottom instead and the dot stays visible.
 
-![The VT52 home command on xterm acting as a VT420 (test demo)](pairs/2026-11-21T122720Z-d430/run.lisp.evidence/2026-11-21T122720Z-d430/1/9/captures/dec-vt52-cursor-esc-h-homes-cursor--demo.png)
+![The VT52 home command on xterm acting as a VT420 (test demo)](../media/6e/6e36c2d9c5ba0c346d4e2b656fd3f126ead8949d6be27fb9d704df3a606a8fa7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -98,7 +98,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on xterm acting as a VT420 (test demo)](pairs/2026-11-21T122720Z-d430/run.lisp.evidence/2026-11-21T122720Z-d430/1/13/captures/dec-vt52-cursor-esc-y-addresses-line-and-column--demo.png)
+![The VT52 jump to a row and column on xterm acting as a VT420 (test demo)](../media/79/79c83004e449fedf7a5d065c84350d971cf5f6499daf9d0d21f11a7d6b8eedb9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -129,7 +129,7 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 **What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
 
-![A VT52 jump past the edge keeps that coordinate on xterm acting as a VT420 (test demo)](pairs/2026-11-21T122720Z-d430/run.lisp.evidence/2026-11-21T122720Z-d430/1/16/captures/dec-vt52-cursor-esc-y-ignores-out-of-range-values--demo.png)
+![A VT52 jump past the edge keeps that coordinate on xterm acting as a VT420 (test demo)](../media/d6/d64f8b130e87f0df35240c8a0cb345e4ea8827d1afeccf423200cf57d7f4cd6d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -159,7 +159,7 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 **What you should see:** The letter A covers the dot on row 9, column 20: it was written after one VT52 reverse line feed from row 10. When the command is ignored, A sits on row 10 under the dot.
 
-![The VT52 reverse line feed moves up a row on xterm acting as a VT420 (test demo)](pairs/2026-11-21T122720Z-d430/run.lisp.evidence/2026-11-21T122720Z-d430/1/18/captures/dec-vt52-cursor-esc-i-moves-cursor-up--demo.png)
+![The VT52 reverse line feed moves up a row on xterm acting as a VT420 (test demo)](../media/67/6777f8ea49eef4c2770b809748b9b11f2b798ec6aa2490d9b7c725a75f31e7b0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -188,7 +188,7 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
 
-![The VT52 erase to the end of the screen on xterm acting as a VT420 (test demo)](pairs/2026-11-21T122720Z-d430/run.lisp.evidence/2026-11-21T122720Z-d430/1/21/captures/dec-vt52-erase-esc-j-erases-to-end-of-screen--demo.png)
+![The VT52 erase to the end of the screen on xterm acting as a VT420 (test demo)](../media/ec/ec99859f64bb3d2d40eca72410086ea841bac90e00cad2529bc7c829efde2983.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -218,7 +218,7 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
 
-![The VT52 erase to the end of the line on xterm acting as a VT420 (test demo)](pairs/2026-11-21T122720Z-d430/run.lisp.evidence/2026-11-21T122720Z-d430/1/24/captures/dec-vt52-erase-esc-k-erases-to-end-of-line--demo.png)
+![The VT52 erase to the end of the line on xterm acting as a VT420 (test demo)](../media/e7/e71110624f50d741efe6d1d54432a269355fb3a319808b0cf4468e0601d3b0af.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -248,7 +248,7 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 **What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
 
-![Leaving VT52 mode on xterm acting as a VT420 (test demo)](pairs/2026-11-21T122720Z-d430/run.lisp.evidence/2026-11-21T122720Z-d430/1/26/captures/dec-vt52-modes-esc-less-than-returns-to-ansi-mode--demo.png)
+![Leaving VT52 mode on xterm acting as a VT420 (test demo)](../media/24/24a0e39e814e7dd2e9cb3ea555a195a64a02116cdd6147bde5471d9b74dbbd16.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -277,7 +277,7 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What you should see:** The terminal was switched to VT52 commands and asked to identify itself. The line "Terminal answered:" shows ESC / Z, matching the correct compatibility-mode answer printed above it. "(no answer)" or a different code does not match the VT100's VT52-mode reply.
 
-![Identifying VT52 compatibility mode on xterm acting as a VT420 (test demo)](pairs/2026-11-21T122720Z-d430/run.lisp.evidence/2026-11-21T122720Z-d430/1/28/captures/dec-vt52-reports-esc-z-identifies-as-vt52--demo.png)
+![Identifying VT52 compatibility mode on xterm acting as a VT420 (test demo)](../media/53/5394ce606ab0cb2cbfe61eda77f593865a6e0308e127edc04ab875c84e7b9332.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -306,7 +306,7 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 **What you should see:** The top row is empty except for an S written there after the scroll, and the line "was on row 1" now sits on row 2, "was on row 2" on row 3. When the command does not scroll, the title and those lines stay where they were and S overwrites the title's first letter.
 
-![The VT52 reverse line feed scrolls back at the top on xterm acting as a VT420 (test demo)](pairs/2026-11-21T122720Z-d430/run.lisp.evidence/2026-11-21T122720Z-d430/1/30/captures/dec-vt52-scroll-esc-i-at-top-scrolls-down--demo.png)
+![The VT52 reverse line feed scrolls back at the top on xterm acting as a VT420 (test demo)](../media/cc/cc72f3639b637dca56e7935ffc2f63381a7b2f9bac96cc205f66d0bc5fa4f114.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -28,7 +28,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T031647Z-3a78/run.lisp.evidence/2026-11-25T031647Z-3a78/1/2/captures/bracketed-paste-events-paste-wraps-when-enabled--demo.png)
+![Marking pasted text on common-term in an isolated X11 window (test demo)](../media/ad/ad01fc5d8b85bacc7c25f0967fc01ddabd6f0da5f2661d63541a9f508f468ec8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T031647Z-3a78/run.lisp.evidence/2026-11-25T031647Z-3a78/1/4/captures/bracketed-paste-events-paste-unwrapped-when-disabled--demo.png)
+![Leaving pasted text unmarked on common-term in an isolated X11 window (test demo)](../media/a0/a0b0615b3d9d48f5cebc6385ac3969c9600581c341b711ca53a652e0fd8d8664.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,7 +82,7 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T031647Z-3a78/run.lisp.evidence/2026-11-25T031647Z-3a78/1/6/captures/bracketed-paste-modes-bracketed-paste-mode-is-stored--demo.png)
+![Asking to have pasted text marked as pasted on common-term in an isolated X11 window (test demo)](../media/e0/e0c5b3ec9c582fe8a16346bab7039b82fe40d276062a87caae3b2744c4192484.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -8,7 +8,7 @@ Outcomes show both cold runs (×2 if equal). A protocol pass does not establish 
 
 | Case | Outcomes | Observation | Evidence | Source generation |
 |---|---|---|---|---|
-| [Asking the terminal where the cursor is](../../library/ecma-48/reports/cpr-reply/README.md) · answered <sub>verified</sub> | pass ×2 |  |  | [2026-11-24T235841Z-b100](../common-term/pairs/2026-11-24T235841Z-b100/run.lisp) |
-| home-is-one-one <sub>verified</sub> | pass ×2 |  |  | [2026-11-24T235841Z-b100](../common-term/pairs/2026-11-24T235841Z-b100/run.lisp) |
-| reports-position <sub>verified</sub> | pass ×2 |  |  | [2026-11-24T235841Z-b100](../common-term/pairs/2026-11-24T235841Z-b100/run.lisp) |
-| demo <sub>verified</sub> | pass ×2 |  | <img src="../common-term/pairs/2026-11-24T235841Z-b100/run.lisp.evidence/2026-11-24T235841Z-b100/1/4/captures/ecma-48-reports-cpr-reply--demo.png" alt="Captured terminal output" width="240"> | [2026-11-24T235841Z-b100](../common-term/pairs/2026-11-24T235841Z-b100/run.lisp) |
+| [Asking the terminal where the cursor is](../../library/ecma-48/reports/cpr-reply/README.md) · answered <sub>verified</sub> | pass ×2 |  |  | [2026-11-24T235841Z-b100](../common-term/pairs/2026-11-24T235841Z-b100.tar.zst) |
+| home-is-one-one <sub>verified</sub> | pass ×2 |  |  | [2026-11-24T235841Z-b100](../common-term/pairs/2026-11-24T235841Z-b100.tar.zst) |
+| reports-position <sub>verified</sub> | pass ×2 |  |  | [2026-11-24T235841Z-b100](../common-term/pairs/2026-11-24T235841Z-b100.tar.zst) |
+| demo <sub>verified</sub> | pass ×2 |  | <img src="../media/62/62af7740e5c4891a82e48b8b4acaa941b790e881b2b3d48e72e1f7668ccbf793.png" alt="Captured terminal output" width="240"> | [2026-11-24T235841Z-b100](../common-term/pairs/2026-11-24T235841Z-b100.tar.zst) |

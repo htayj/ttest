@@ -30,7 +30,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T205851Z-09ba/run.lisp.evidence/2026-11-16T205851Z-09ba/1/1/captures/xterm-modified-keys-encoding-modify-other-keys-level-one--demo.png)
+![Spelling out Control-1 on Alacritty in an isolated X11 window (test demo)](../media/8f/8fb66ce69265fb00e83855036d0a805b9c7a0f3fa9dc7e46a3370783c479e8de.png)
 
 **What went wrong**
 
@@ -60,7 +60,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T205909Z-fb02/run.lisp.evidence/2026-11-16T205909Z-fb02/1/1/captures/xterm-modified-keys-encoding-modify-other-keys-level-two--demo.png)
+![Telling Control-Space apart from a zero byte on Alacritty in an isolated X11 window (test demo)](../media/9c/9cac8ef588d67fabd1d6d160aef719ec0da51babaabb47d92432f4a26b9f709c.png)
 
 **What went wrong**
 
@@ -90,7 +90,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T205919Z-f723/run.lisp.evidence/2026-11-16T205919Z-f723/1/1/captures/xterm-modified-keys-encoding-format-other-keys-selects-csi-u--demo.png)
+![Changing the spelling of Control-1 on Alacritty in an isolated X11 window (test demo)](../media/25/25378a01ae14647361fb0d1f453dd2e50c2ef262877021fb946e69b1aa209ae5.png)
 
 **What went wrong**
 

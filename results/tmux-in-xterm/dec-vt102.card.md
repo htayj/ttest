@@ -127,7 +127,7 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving back one character on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/controls/bs-moves-back-one-position--demo.png)
+![Moving back one character on tmux inside xterm (test demo)](../media/60/60fb204641371c44f6e0b2d001df9ab896fabc3b603ce11d07cdef09e9538828.png)
 
 [Compare with the original](../../library/ecma-48/controls/bs-moves-back-one-position/README.md)
 
@@ -149,7 +149,7 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 **What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
 
-![Returning to the start of a line on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/controls/cr-moves-to-line-home--demo.png)
+![Returning to the start of a line on tmux inside xterm (test demo)](../media/94/9461ac6957109f4798f6a725210d5f61be2a8dbc07daaf6885782f970ab25b6c.png)
 
 [Compare with the original](../../library/ecma-48/controls/cr-moves-to-line-home/README.md)
 
@@ -171,7 +171,7 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 **What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving down without returning left on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/controls/lf-moves-to-following-line--demo.png)
+![Moving down without returning left on tmux inside xterm (test demo)](../media/7c/7c1599e2aba9d5074717d50234b720573e43dc409ec67f2619d3db1fa09c25a7.png)
 
 [Compare with the original](../../library/ecma-48/controls/lf-moves-to-following-line/README.md)
 
@@ -193,7 +193,7 @@ This old printer control asks for the next line tabulation stop. The character p
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a vertical tab on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/controls/vt-preserves-character-position--demo.png)
+![Keeping the column during a vertical tab on tmux inside xterm (test demo)](../media/eb/eb7e608b92175cbdf02e131657a1099f0ccc6ddf1694b53d30d31fa2f1ade465.png)
 
 [Compare with the original](../../library/ecma-48/controls/vt-preserves-character-position/README.md)
 
@@ -215,7 +215,7 @@ This old printer control asks for the page home line of the next form or page. T
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a form feed on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/controls/ff-preserves-character-position--demo.png)
+![Keeping the column during a form feed on tmux inside xterm (test demo)](../media/ba/ba880cab7bb4ecd85351f76164a0cf242201e24c98d3a1746fdfab6e424a14b8.png)
 
 [Compare with the original](../../library/ecma-48/controls/ff-preserves-character-position/README.md)
 
@@ -237,7 +237,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/6/run.lisp.evidence/ecma-48/cursor/cup--demo.svg)
+![Jumping the cursor to a row and column on tmux inside xterm (test demo)](../media/e3/e3cab5a8100e7bdc5b0c99faa82831343d25827004b02c57509b97e8f912b513.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -300,7 +300,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/cursor/cup-default-parameters--demo.png)
+![Leaving out the row or column of a cursor jump on tmux inside xterm (test demo)](../media/8f/8f6e863abd729a11a098bcdb04272b3e69304a77babbb2686ffbfce7803d43d6.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
 
@@ -322,7 +322,7 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 **What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor up on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/cursor/cuu-moves-cursor-up--demo.png)
+![Moving the cursor up on tmux inside xterm (test demo)](../media/51/5169144ad9c8e850cfb654639f84489e554574b7fede26c5bc4cdc9bd7b69b15.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cuu-moves-cursor-up/README.md)
 
@@ -344,7 +344,7 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 **What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor down on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/cursor/cud-moves-cursor-down--demo.png)
+![Moving the cursor down on tmux inside xterm (test demo)](../media/84/8481b693ae587000967d5096749704e2c281b4fe5f9bcfa6899a4290c718f350.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cud-moves-cursor-down/README.md)
 
@@ -366,7 +366,7 @@ A program can move the cursor a given number of columns to the right on the same
 
 **What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/cursor/cuf-moves-cursor-right--demo.png)
+![Moving the cursor right on tmux inside xterm (test demo)](../media/a3/a339ea074f0343886d07eb733f091d20314588547eef9481c797fe216a8a0c08.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cuf-moves-cursor-right/README.md)
 
@@ -388,7 +388,7 @@ A program can move the cursor a given number of columns to the left on the same 
 
 **What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor left on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/cursor/cub-moves-cursor-left--demo.png)
+![Moving the cursor left on tmux inside xterm (test demo)](../media/e2/e29b612c7a1ffba691f701fa9b6321c150b0a01b8d4a2e8c916de7b68157043f.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cub-moves-cursor-left/README.md)
 
@@ -410,7 +410,7 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 **What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
 
-![Jumping the cursor to a row and column (second form) on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/cursor/hvp-moves-cursor-to-line-and-column--demo.png)
+![Jumping the cursor to a row and column (second form) on tmux inside xterm (test demo)](../media/37/378d6bd94b5dbd40caa0aa326f2141e06e638adabae06626d8365d2eeb538279.png)
 
 [Compare with the original](../../library/ecma-48/cursor/hvp-moves-cursor-to-line-and-column/README.md)
 
@@ -432,7 +432,7 @@ A program can delete a given number of characters at the cursor, pulling the res
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
-![Deleting characters from a row on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/62/run.lisp.evidence/ecma-48/edit/dch-deletes-characters--demo.svg)
+![Deleting characters from a row on tmux inside xterm (test demo)](../media/cc/cccd123361801442f9ae62cb4203d5160b06f9963d21a483ac1eb35b76ab703b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -498,7 +498,7 @@ A program can open up a given number of empty rows at the cursor's row, pushing 
 
 **What you should see:** Five numbered lines were written on rows 8 to 12 and two blank rows were inserted at row 10. Line 1 and line 2 stay on rows 8 and 9, rows 10 and 11 are empty, and lines 3, 4 and 5 now sit on rows 12, 13 and 14, each still saying the row it was written on. When insertion fails the five lines are still together on rows 8 to 12; when the wrong number of rows opens, the gap has a different height.
 
-![Inserting blank rows on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/65/run.lisp.evidence/ecma-48/edit/il-inserts-blank-lines--demo.svg)
+![Inserting blank rows on tmux inside xterm (test demo)](../media/0d/0def238716341e2fac3c4f37db8c9b604deb8abde9901b3d698490ff31d305bd.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -561,7 +561,7 @@ A program can delete a given number of rows starting at the cursor's row, pullin
 
 **What you should see:** Seven numbered lines were written on rows 8 to 14 and two rows were deleted at row 10. Lines 1 and 2 stay on rows 8 and 9, lines 3 and 4 are gone, and lines 5, 6 and 7 now sit on rows 10, 11 and 12, each still saying the row it was written on; rows 13 and 14 are empty. When deletion fails, lines 3 and 4 are still there; when the wrong number of rows goes, a different line follows line 2.
 
-![Deleting rows on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/68/run.lisp.evidence/ecma-48/edit/dl-deletes-lines--demo.svg)
+![Deleting rows on tmux inside xterm (test demo)](../media/21/21fa2d36c75f228b6ab8de1c142a6e798650cf3d072ee27c017f3f3c0ae83c60.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -624,7 +624,7 @@ A terminal can be switched between overwriting text, like a typewriter, and inse
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
-![Typing in insert mode on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/71/run.lisp.evidence/ecma-48/edit/irm-inserts-written-characters--demo.svg)
+![Typing in insert mode on tmux inside xterm (test demo)](../media/ff/ffaa6694a16a5d9844fe985e12c958a3560a6112f4219dd4e8064c90b3ced04f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -690,7 +690,7 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/74/run.lisp.evidence/ecma-48/erase/ed-zero-erases-to-end-of-screen--demo.svg)
+![Erasing from the cursor to the end of the screen on tmux inside xterm (test demo)](../media/94/94609919a1b44850560edf37805d746489845c140c5a2dd7212fdc2acf940ad4.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -753,7 +753,7 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/76/run.lisp.evidence/ecma-48/erase/ed-one-erases-from-start-of-screen--demo.svg)
+![Erasing from the top of the screen to the cursor on tmux inside xterm (test demo)](../media/18/180f34e0ba41fc05b7b7bca42e4062cb76b4b2162ba3116f387bc921594d915c.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -816,7 +816,7 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/78/run.lisp.evidence/ecma-48/erase/ed-two-erases-whole-screen--demo.svg)
+![Clearing the whole screen on tmux inside xterm (test demo)](../media/5a/5a67ca5cbbf33c76cd223e1944d2a1a37203dbd08a5004ea0e560cc622d2201f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -879,7 +879,7 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/81/run.lisp.evidence/ecma-48/erase/el-zero-erases-to-end-of-line--demo.svg)
+![Erasing from the cursor to the end of the row on tmux inside xterm (test demo)](../media/a0/a0799ec951153de0dbd894f9a9c6e8a69ee1ba641093b774702bd25179457337.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -942,7 +942,7 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/83/run.lisp.evidence/ecma-48/erase/el-one-erases-from-start-of-line--demo.svg)
+![Erasing from the start of the row to the cursor on tmux inside xterm (test demo)](../media/79/795073746af527431cae809658bfd98857a5c3b2ec1e0ea2d289baee246779e1.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1005,7 +1005,7 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/85/run.lisp.evidence/ecma-48/erase/el-two-erases-whole-line--demo.svg)
+![Erasing the whole row on tmux inside xterm (test demo)](../media/1d/1d95f9fdf457d96271143c3098a187a22804fffc3bfbfca93ff942e554186b94.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1068,7 +1068,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/4/run.lisp.evidence/ecma-48/reports/cpr-reply--demo.svg)
+![Asking the terminal where the cursor is on tmux inside xterm (test demo)](../media/12/126fa4491d7dc2a60c46d33ccbb51f69c142c07d59f374da3405c63643deeb8a.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1131,7 +1131,7 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 **What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
 
-![Asking the terminal what kind of device it is on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/reports/da-request-answered--demo.png)
+![Asking the terminal what kind of device it is on tmux inside xterm (test demo)](../media/04/0442c12a27291c92e42f47ac5c3dac39012743353446f69530622bdca9021db1.png)
 
 [Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
 
@@ -1153,7 +1153,7 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 **What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
 
-![Asking the terminal whether it is working on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/reports/dsr-five-answered-with-status--demo.png)
+![Asking the terminal whether it is working on tmux inside xterm (test demo)](../media/d0/d03c98b9cb3a2934511c1907109d43044cfeec468f83a82bd45ec90f8e245abf.png)
 
 [Compare with the original](../../library/ecma-48/reports/dsr-five-answered-with-status/README.md)
 
@@ -1175,7 +1175,7 @@ A program can move the cursor to the start of the next row with a single code, d
 
 **What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
 
-![Going to the start of the next row in one step on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/scroll/nel-moves-to-start-of-next-line--demo.png)
+![Going to the start of the next row in one step on tmux inside xterm (test demo)](../media/80/805db83cd248f5985c57cde7f69898a3c99493057e17b0f938e919bc74701192.png)
 
 [Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
 
@@ -1197,7 +1197,7 @@ A program can step the cursor up one row in the same column with a single code, 
 
 **What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
 
-![Stepping the cursor up one row on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/scroll/ri-moves-cursor-up-one-line--demo.png)
+![Stepping the cursor up one row on tmux inside xterm (test demo)](../media/cf/cf03b7481806ae80a89698566e5d430f688651d62bc56997191559eac1cb4900.png)
 
 [Compare with the original](../../library/ecma-48/scroll/ri-moves-cursor-up-one-line/README.md)
 
@@ -1219,7 +1219,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/87/run.lisp.evidence/ecma-48/sgr/sgr-one-selects-bold--demo.svg)
+![Bold text on tmux inside xterm (test demo)](../media/dc/dc2c42aeb486c6909a5acde3aef1da635f58c18c2c6d75a576f7f8b0c2720d11.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1284,7 +1284,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/89/run.lisp.evidence/ecma-48/sgr/sgr-four-selects-underline--demo.svg)
+![Underlined text on tmux inside xterm (test demo)](../media/ab/ab3b1d993968d7602ebcdb4941122e0c8de6ef4c47d45f279a579b3512d0a98d.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1351,7 +1351,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Blinking text on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/91/run.lisp.evidence/ecma-48/sgr/sgr-five-selects-blink--demo.svg)
+![Blinking text on tmux inside xterm (test demo)](../media/20/20d82ce92cd120cfd1a52de78c928b50b958b1c79e1d598142511dd3c1dbb42e.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1416,7 +1416,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/93/run.lisp.evidence/ecma-48/sgr/sgr-seven-selects-negative-image--demo.svg)
+![Reverse-video text on tmux inside xterm (test demo)](../media/72/727d1234d92bdbb0665fde5315afd7dd150b3fc08985d28e4623d12fe3ffde8a.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1483,7 +1483,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Switching all text styles off at once on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/96/run.lisp.evidence/ecma-48/sgr/sgr-zero-cancels-all-renditions--demo.svg)
+![Switching all text styles off at once on tmux inside xterm (test demo)](../media/f1/f1cf069334ca8bc3f20d21e620717cc12126a3777a2eeff95b2650f79e1a815e.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1549,7 +1549,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/tabs/hts-sets-tab-stop--demo.png)
+![Setting a tab stop on tmux inside xterm (test demo)](../media/33/33f469a1002f093970abf4f15ac12cf2b65fd243f931384091dd7ef7537d28ae.png)
 
 [Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
 
@@ -1571,7 +1571,7 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/tabs/tbc-zero-clears-stop-at-cursor--demo.png)
+![Removing one tab stop on tmux inside xterm (test demo)](../media/33/336d3b2eee42d0a54c3d0e444c680190ba1d73881b87c56615bdd11f71dc95e3.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-zero-clears-stop-at-cursor/README.md)
 
@@ -1593,7 +1593,7 @@ When a program sends the code for removing tab stops without a number, the termi
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop with the short form on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/tabs/tbc-no-parameter-means-zero--demo.png)
+![Removing one tab stop with the short form on tmux inside xterm (test demo)](../media/2a/2a488563035db621e04cec502531cc3735e7662908ab12d4991f8cc9c512bf24.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-no-parameter-means-zero/README.md)
 
@@ -1615,7 +1615,7 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 **What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
 
-![Removing all tab stops on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-48/tabs/tbc-three-clears-all-stops--demo.png)
+![Removing all tab stops on tmux inside xterm (test demo)](../media/8a/8a2b932bd11cf698d2f9dcb9f45c5a11854fd0baa526ac71f72add11c04df4e9.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-three-clears-all-stops/README.md)
 
@@ -1637,7 +1637,7 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.png)
+![Switching the main character set on tmux inside xterm (test demo)](../media/ec/ecc6cd8caea145fbfd45dbd22b090a8b23e5acad7b036b017210725e99076235.png)
 
 **Why this could not be scored**
 
@@ -1667,7 +1667,7 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-35/designation/scs-into-g1-waits-for-shift-out--demo.png)
+![Loading the second character set does not switch to it on tmux inside xterm (test demo)](../media/6e/6e366b9eb523bc9a76ba380ef100dd23dc53752174ba7ea45807875f961842c7.png)
 
 **Why this could not be scored**
 
@@ -1697,7 +1697,7 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.png)
+![Flipping between the two character sets on tmux inside xterm (test demo)](../media/85/857cd728fc65fc1aa6cff9c7c34b77630f23441c3b1b1c9da4ae7abed3104ab1.png)
 
 **Why this could not be scored**
 
@@ -1727,7 +1727,7 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/ecma-35/designation/designation-survives-locking-shifts--demo.png)
+![Switching sets does not forget what was loaded on tmux inside xterm (test demo)](../media/9a/9af425ca248badeadad32c3fad531a2573556fa33c3957d34248eee7d5ce7fc9.png)
 
 **Why this could not be scored**
 
@@ -1757,7 +1757,7 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 **What you should see:** A plus sign marks the middle of a small cross; the letters U, D, R and L cover the dots directly above, below, right and left of it, each written after one VT52 move from the plus sign. The letter E covers the dot in the top-right corner of the screen: it was moved up and right three times each from row 2, column 78, more than there was room for. When the moves do nothing, the letters pile up on the plus sign; when they do not stop at the edge, E is missing from its corner.
 
-![VT52 arrow commands move one step and stop at the edge on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt52/cursor/cursor-moves-stop-at-edges--demo.png)
+![VT52 arrow commands move one step and stop at the edge on tmux inside xterm (test demo)](../media/62/6209966e4f34bf037a782ae16491374c854c69b9e572d3a06d0a6cf121be92ac.png)
 
 **What went wrong**
 
@@ -1796,7 +1796,7 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 **What you should see:** The letter H covers the dot in the top-left corner: it was written after the VT52 home command, sent with the cursor near the bottom of the screen. When the command is ignored, H appears near the bottom instead and the dot stays visible.
 
-![The VT52 home command on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt52/cursor/esc-h-homes-cursor--demo.png)
+![The VT52 home command on tmux inside xterm (test demo)](../media/65/6507e6e7db6d9b19e88830b788957d10f356d60e3f69613264d348b04daeffdf.png)
 
 **What went wrong**
 
@@ -1825,7 +1825,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/100/run.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.svg)
+![The VT52 jump to a row and column on tmux inside xterm (test demo)](../media/a3/a3eebc4ff229c1341c3d4f2f43804072527343af8c6583096125d78944592d7a.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1899,7 +1899,7 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 **What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
 
-![A VT52 jump past the edge keeps that coordinate on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.png)
+![A VT52 jump past the edge keeps that coordinate on tmux inside xterm (test demo)](../media/16/16d5ca407fa32c43f5e96d2da106ee38cc524ef9fbbbffbd268903479fcbb713.png)
 
 **Why this could not be scored**
 
@@ -1928,7 +1928,7 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 **What you should see:** The letter A covers the dot on row 9, column 20: it was written after one VT52 reverse line feed from row 10. When the command is ignored, A sits on row 10 under the dot.
 
-![The VT52 reverse line feed moves up a row on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt52/cursor/esc-i-moves-cursor-up--demo.png)
+![The VT52 reverse line feed moves up a row on tmux inside xterm (test demo)](../media/f6/f6f39a5dbb92a8aab4c0d83cda5d3e50c185cc06543031f7eb94fec6afe37e66.png)
 
 **What went wrong**
 
@@ -1957,7 +1957,7 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 **What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
 
-![Leaving VT52 mode on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt52/modes/esc-less-than-returns-to-ansi-mode--demo.png)
+![Leaving VT52 mode on tmux inside xterm (test demo)](../media/f7/f7ccae67aad461543301c4306b0e4711d0e6143c0a2b8fca3ebb02f97e635b72.png)
 
 **Why this could not be scored**
 
@@ -1986,7 +1986,7 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What you should see:** The terminal was switched to VT52 commands and asked to identify itself. The line "Terminal answered:" shows ESC / Z, matching the correct compatibility-mode answer printed above it. "(no answer)" or a different code does not match the VT100's VT52-mode reply.
 
-![Identifying VT52 compatibility mode on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt52/reports/esc-z-identifies-as-vt52--demo.png)
+![Identifying VT52 compatibility mode on tmux inside xterm (test demo)](../media/84/849d4c940655012608b5c124a202fa9e726e6f3c98adf2a904bdb6a9061d5c80.png)
 
 **What went wrong**
 
@@ -2015,7 +2015,7 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 **What you should see:** The top row is empty except for an S written there after the scroll, and the line "was on row 1" now sits on row 2, "was on row 2" on row 3. When the command does not scroll, the title and those lines stay where they were and S overwrites the title's first letter.
 
-![The VT52 reverse line feed scrolls back at the top on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.png)
+![The VT52 reverse line feed scrolls back at the top on tmux inside xterm (test demo)](../media/7a/7ac316c389fc233ee0a31a83c656d9db160fef76e6599459f30da667ece1e954.png)
 
 **What went wrong**
 
@@ -2044,7 +2044,7 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/charset/special-graphics-draws-lines--demo.png)
+![Drawing boxes with the line-drawing characters on tmux inside xterm (test demo)](../media/1b/1b62fc5fc34ff13fe2652a9c532e30a9d4f6e0242992c9da35fa69176a97e8fa.png)
 
 **Why this could not be scored**
 
@@ -2074,7 +2074,7 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/26/run.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg)
+![The British character set shows a pound sign for # on tmux inside xterm (test demo)](../media/2c/2cd9403933ca18e56dca504afdcf73169b3c4327a3bd5ce6890ed4bd2db62e40.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2146,7 +2146,7 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 **What you should see:** The title stays on the top row, the letter R sits in the top-right corner, B in the bottom-left corner and C in the bottom-right corner, with the cursor on C; a legend below the title says where each letter belongs. When a jump past the edge is ignored or wraps around, its letter appears somewhere else; when the screen scrolls, the title and the legend move up or disappear.
 
-![Jumping past the edge of the screen stops at the edge on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/10/run.lisp.evidence/dec-vt100/cursor/cup-clamps-to-screen--demo.svg)
+![Jumping past the edge of the screen stops at the edge on tmux inside xterm (test demo)](../media/a9/a946870db56e1d31318c3ded808204c1bce984e20680179b94eed05d105d81d1.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2209,7 +2209,7 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 6, each covering the dot that marked its place, and the letter C sits at the start of row 10, covering its dot. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When 0 is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![A zero row or column in a cursor jump means 1 on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/cup-zero-parameter-means-one--demo.png)
+![A zero row or column in a cursor jump means 1 on tmux inside xterm (test demo)](../media/3b/3bc6aa7116bd19b4be5e06e3e9eeeb0ab8248c51e0b505432400bbb016ddf918.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-zero-parameter-means-one/README.md)
 
@@ -2231,7 +2231,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. Inside it the letter A covers the dot on row 7, column 4 (row 3 of the region), and B covers the dot at the start of row 10, the region's last row, although B was sent to row 99. When origin mode is ignored, A appears on row 3 of the screen and B on the bottom row of the screen, and both dots stay visible.
 
-![Cursor jumps inside a scrolling region (origin mode) on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/cup-honours-origin-mode--demo.png)
+![Cursor jumps inside a scrolling region (origin mode) on tmux inside xterm (test demo)](../media/dc/dc98cccf61ff196d0b3a8c7aa47ff239990f2d9f7337fb783f7d9440fa16fa6a.png)
 
 **Why this could not be scored**
 
@@ -2259,7 +2259,7 @@ When a program moves the cursor up by more rows than there are, the terminal sto
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 8, the region's first row, although it was moved up 20 rows from row 12. The letter B covers the dot at the end of the top row: it started on row 5, above the region, and stopped on row 1. When the region is ignored, A lands on row 1 and overwrites part of the title; when the cursor wraps around, a letter turns up near the bottom of the screen and its dot stays visible.
 
-![Moving the cursor up stops at the top of the scrolling region on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/cuu-stops-at-top-margin--demo.png)
+![Moving the cursor up stops at the top of the scrolling region on tmux inside xterm (test demo)](../media/4c/4c12b5d26febfd0b9dfc53fcee5e6f14c3f4d56e794814a16fa94a971f3e76ff.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cuu-stops-at-top-margin/README.md)
 
@@ -2282,7 +2282,7 @@ When a program moves the cursor down by more rows than there are, the terminal s
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 14, the region's last row, although it was moved down 20 rows from row 9. The letter B covers the dot on the bottom row of the screen: it started on row 18, below the region. When the region is ignored, A lands on the bottom row next to B; when the screen scrolls, the bars and the title move up.
 
-![Moving the cursor down stops at the bottom of the scrolling region on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/cud-stops-at-bottom-margin--demo.png)
+![Moving the cursor down stops at the bottom of the scrolling region on tmux inside xterm (test demo)](../media/58/58ca40776676e66725ed5f8a287006d5e4fbbba923872a30580ab16448bc9ad4.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cud-stops-at-bottom-margin/README.md)
 
@@ -2305,7 +2305,7 @@ When a program moves the cursor right by more columns than are left on the line,
 
 **What you should see:** The letters A and B sit in the last column of rows 5 and 7, at the far right, each at the end of the arrow that points to its place. A was moved right 200 columns from the start of its row, B 40 columns from column 60. When the cursor wraps instead of stopping, the letters land at the start of rows 6 and 8, under the arrows.
 
-![Moving the cursor right stops at the right edge on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/cuf-stops-at-right-margin--demo.png)
+![Moving the cursor right stops at the right edge on tmux inside xterm (test demo)](../media/54/54e81f3e889bcd22738983eda000c042c2d83c72f074060333081b6582e3c528.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cuf-stops-at-right-margin/README.md)
 
@@ -2328,7 +2328,7 @@ When a program moves the cursor left by more columns than there are, the termina
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was moved left 99 columns from column 40, B 3 columns from column 2. When the cursor wraps back instead of stopping, a letter lands at the end of the row above and its dot stays visible.
 
-![Moving the cursor left stops at the left edge on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/cub-stops-at-left-margin--demo.png)
+![Moving the cursor left stops at the left edge on tmux inside xterm (test demo)](../media/91/91b59eae867b91cb3d132b6e6349a495c8a198c41362815f43f1a715aab23f68.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cub-stops-at-left-margin/README.md)
 
@@ -2351,7 +2351,7 @@ DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" mo
 
 **What you should see:** A plus sign marks the middle of a small cross on row 10. The letters U, D, R and L cover the dots directly above, below, right and left of it: each was written after moving the cursor 0 steps from the plus sign. When 0 means no movement, the letters all land on the plus sign itself (only the last, L, stays visible there) and the four dots remain.
 
-![A cursor move of zero steps moves one step on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/cursor-moves-treat-zero-as-one--demo.png)
+![A cursor move of zero steps moves one step on tmux inside xterm (test demo)](../media/a1/a1c14fc5e9c84e8e0119859dabb62215f6c5f1914fae28cc7b4973da601db824.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-treat-zero-as-one/README.md)
 
@@ -2374,7 +2374,7 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 **What you should see:** The title stays on the top row and the line "bottom row: this text must stay on row 24" stays on the bottom row, with the letters T and B covering the dots that mark where the cursor ended after moving 5 rows up from the top and 5 rows down from the bottom. When cursor movement scrolls, the title or the bottom line moves off its row and a blank row appears.
 
-![Moving the cursor never scrolls the screen on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/29/run.lisp.evidence/dec-vt100/cursor/cursor-moves-never-scroll--demo.svg)
+![Moving the cursor never scrolls the screen on tmux inside xterm (test demo)](../media/9d/9d304edf683c1ac4acb6af8a6c9a24a7dcedb5cb5cdbd5be394317160b3357d9.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2437,7 +2437,7 @@ Backspace moves the cursor one place to the left. In the first column there is n
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was written after five backspaces from column 3, B after three backspaces from column 1. When backspace wraps to the line above, a letter turns up at the end of the row above its dot and the dot stays visible.
 
-![Backspace in the first column stays put on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/bs-stops-at-left-margin--demo.png)
+![Backspace in the first column stays put on tmux inside xterm (test demo)](../media/60/60ebc9ee717714ba235a8b5a8f57780e2af3c1dce9cd3ccdb9efe845a93a716e.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/bs-stops-at-left-margin/README.md)
 
@@ -2460,7 +2460,7 @@ Two old printer controls, vertical tab and form feed, mean "skip to the next mar
 
 **What you should see:** The letters V and F cover the dots on rows 6 and 9, column 20: each was written after one vertical tab or form feed sent from the row above, column 20. The legend stays on screen. When form feed clears the screen, everything above F disappears; when either control jumps elsewhere, its letter lands on another row and its dot stays visible.
 
-![Vertical tab and form feed act as a line feed on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/vt-and-ff-act-as-line-feed--demo.png)
+![Vertical tab and form feed act as a line feed on tmux inside xterm (test demo)](../media/5f/5f5e8b9db2d345fffd78fddb7c8de6845d5db88ef6089f73366acd6fa10d87be.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/vt-and-ff-act-as-line-feed/README.md)
 
@@ -2484,7 +2484,7 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 **What you should see:** The letter A covers the dot on row 8, column 30, where the cursor was saved before it moved to the bottom-right corner to write "far away". When restoring fails, A appears right after "far away" in the bottom-right corner, or at the top-left corner, and the dot stays visible.
 
-![Saving and restoring the cursor position on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/decsc-saves-cursor-position--demo.png)
+![Saving and restoring the cursor position on tmux inside xterm (test demo)](../media/eb/eb9bc36450e1b6d226de29eaa72cfe1e644020e366db4fee83c31070c3ed7f3b.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-cursor-position/README.md)
 
@@ -2509,7 +2509,7 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Saving and restoring the text style on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/33/run.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.svg)
+![Saving and restoring the text style on tmux inside xterm (test demo)](../media/ca/caa924a2723fa8544deddbe17cf194d5a0ec193a95736db4bd4f5a263162d454.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2576,7 +2576,7 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/decsc-saves-character-set--demo.png)
+![Saving and restoring the character set on tmux inside xterm (test demo)](../media/2d/2d8fc2ee84b07f6445cb0180e0c5d45b464b11914ee1739ab879a1771c628135.png)
 
 **Why this could not be scored**
 
@@ -2606,7 +2606,7 @@ When origin mode is on, cursor jumps count from the top of the scrolling region.
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. The letter A covers the dot on row 10, the region's last row: it was written after restoring a cursor saved with origin mode on (origin mode was switched off in between) and jumping to row 99, which stops at the region's bottom only while origin mode is on. When origin mode is not restored, A lands on the bottom row of the screen and the dot stays visible.
 
-![Saving and restoring origin mode on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/cursor/decsc-saves-origin-mode--demo.png)
+![Saving and restoring origin mode on tmux inside xterm (test demo)](../media/08/089004c0790ba684940894384930ed3f8c794bff493b2a6304ad087ae75db061.png)
 
 **Why this could not be scored**
 
@@ -2636,7 +2636,7 @@ A program can erase everything after the cursor, or everything before it, to cle
 
 **What you should see:** The rows above row 8 and the start of row 8 were erased, then the letter B was written: it sits right after the arrow on row 8. Rows 9 to 15 still show their x's. Everything after row 16, column 40 was erased, then A was written: it sits right after the arrow on row 16. When an erase moves the cursor, B or A appears somewhere else, often in a corner.
 
-![Erasing part of the screen leaves the cursor where it is on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/erase/ed-leaves-cursor-in-place--demo.png)
+![Erasing part of the screen leaves the cursor where it is on tmux inside xterm (test demo)](../media/d7/d78d4d2bb72b6358416d5873140522a5f1df7dfd6dd8dd54e5f1e2ac28c830c2.png)
 
 [Compare with the original](../../library/dec-vt100/erase/ed-leaves-cursor-in-place/README.md)
 
@@ -2659,7 +2659,7 @@ Clearing the whole screen on a DEC terminal does not send the cursor to the top-
 
 **What you should see:** The screen was full of x's and was cleared while the cursor was on row 12, column 40; then the letter A was written. A sits right after the arrow on row 12. When clearing moves the cursor home, A appears in the top-left corner (overwriting the title's first letter) and nothing follows the arrow.
 
-![Clearing the whole screen does not move the cursor on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/erase/ed-two-leaves-cursor-in-place--demo.png)
+![Clearing the whole screen does not move the cursor on tmux inside xterm (test demo)](../media/e6/e6e9e453d3858ab2f1abb25fbbda3c098febd69945abcab598bd54f31deb777d.png)
 
 [Compare with the original](../../library/dec-vt100/erase/ed-two-leaves-cursor-in-place/README.md)
 
@@ -2682,7 +2682,7 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 
 **What you should see:** Rows 6, 8 and 10 were full of x's. On row 6 everything from column 40 on was erased, on row 8 everything up to column 40, and row 10 completely, each time with the cursor on column 40; then A, B and C were written. A follows the remaining x's on row 6; B and C sit right after their arrows on rows 8 and 10. When an erase moves the cursor, the letter appears at the start or end of its row instead.
 
-![Erasing part of a line leaves the cursor where it is on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/erase/el-leaves-cursor-in-place--demo.png)
+![Erasing part of a line leaves the cursor where it is on tmux inside xterm (test demo)](../media/54/544d22c398e309873fb2cfcf5fa51a10cb150738a195c4a671374f8a2664f679.png)
 
 [Compare with the original](../../library/dec-vt100/erase/el-leaves-cursor-in-place/README.md)
 
@@ -2705,7 +2705,7 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 
 **What you should see:** Row 5 shows "WIDE LETTERS" in double-width characters, ending in a Z that sits in the line's last position, at the right edge of the screen. Row 7 is an ordinary line whose Z, written in its last column, is also at the right edge. When double width is not supported, row 5 has ordinary letters and its Z sits in the middle of the screen, in column 40.
 
-![Double-width lines hold half as many characters on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/lines/decdwl-halves-line-width--demo.png)
+![Double-width lines hold half as many characters on tmux inside xterm (test demo)](../media/e1/e1b572bc112fa924800d2156f6f52b3465f155acf106205a788592235614f818.png)
 
 **What went wrong**
 
@@ -2735,7 +2735,7 @@ A DEC terminal can show a heading in characters twice as tall and twice as wide,
 
 **What you should see:** Rows 5 and 6 together show "BIG" in double-height letters (the top halves on row 5, the bottom halves on row 6), each row ending in half of a big Z at the right edge of the screen. When double height is not supported, "BIG" appears twice in ordinary letters and each Z sits in column 40, the middle of the screen.
 
-![Double-height lines hold half as many characters on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/lines/decdhl-halves-line-width--demo.png)
+![Double-height lines hold half as many characters on tmux inside xterm (test demo)](../media/85/85d744579132d6f833f9f7686d3166711d9c9e717079e7fbe5b7a5c009eb5693.png)
 
 **What went wrong**
 
@@ -2763,7 +2763,7 @@ When the screen, or the part holding a double-width line, is erased, the line go
 
 **What you should see:** Row 5 was a double-width line before the screen was cleared. After the clear, "ordinary again" on row 5 is in normal-width letters and a Z, written after a jump to column 999 on that row, is at the far right of the screen. When the line stays double-width, the text is wide and Z sits where column 40 ends.
 
-![Clearing the screen makes wide lines normal again on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/lines/erase-restores-single-width--demo.png)
+![Clearing the screen makes wide lines normal again on tmux inside xterm (test demo)](../media/15/15024aa25722d009e8c0165ad2939df4fac7156ff6a42f310d97f090e2a33af4.png)
 
 **Why this could not be scored**
 
@@ -2791,7 +2791,7 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 
 **What you should see:** The screen is in 132-column mode, so the characters are narrower and the ruler of digits along row 5 reaches the right edge. The letter Z sits at the far right of row 7, in column 132, where a jump to column 999 stopped. When the terminal stays at 80 columns, the ruler wraps onto row 6 and Z sits in column 80, in the middle of the line of dots.
 
-![Switching between 80 and 132 columns on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/modes/deccolm-selects-column-count--demo.png)
+![Switching between 80 and 132 columns on tmux inside xterm (test demo)](../media/2e/2e488f4517be579abbdad2dbc2d09c6b66222c6cdffe3495b86a22e9f511ec7a.png)
 
 **What went wrong**
 
@@ -2820,7 +2820,7 @@ Switching between 80 and 132 columns wipes the screen, cancels any scrolling reg
 
 **What you should see:** The screen is in 132-column mode and shows only this explanation: the rows of x's drawn before the switch are gone. The letter H is in the top-left corner (written right after the switch, so the cursor was at home), and the letter B is four places to its right on the same top row: it was written after moving up 99 rows from row 7, which shows that the scrolling region set before the switch (rows 5 to 10) is gone. When the screen is not cleared, x's remain; when the cursor stays put, H appears in the middle of the screen; when the scrolling region survives, B stops on row 5.
 
-![Switching the line width clears the screen on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/modes/deccolm-clears-screen-and-homes--demo.png)
+![Switching the line width clears the screen on tmux inside xterm (test demo)](../media/a7/a7c515cb4aba776792670ac2b75ba1d94695b3b2ee88e0b220ffd196087bee3c.png)
 
 **Why this could not be scored**
 
@@ -2848,7 +2848,7 @@ On a DEC terminal in new-line mode, a line feed also returns the cursor to the s
 
 **What you should see:** The letters V and F cover the dots at the start of rows 6 and 9: each was written after one vertical tab or form feed sent from column 30 of the row above, with new-line mode on. When new-line mode does not apply to them, the letters land in column 30 of those rows and the dots stay visible.
 
-![New-line mode also applies to vertical tab and form feed on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/modes/lnm-applies-to-vt-and-ff--demo.png)
+![New-line mode also applies to vertical tab and form feed on tmux inside xterm (test demo)](../media/05/05e95edf3ec3c902b3f50bf43bc63bdfe0e95d004d32589c85f6e51110dabdf9.png)
 
 **What went wrong**
 
@@ -2876,7 +2876,7 @@ A DEC terminal can turn its whole screen to dark letters on a light background a
 
 **What you should see:** The whole screen is light with dark letters, and the text says so. When the screen stays dark with light letters, the setting was ignored.
 
-![Switching the whole screen to dark-on-light on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/modes/decscnm-is-a-mode--demo.png)
+![Switching the whole screen to dark-on-light on tmux inside xterm (test demo)](../media/91/91c82607281c21166692d244700d8f9e5d67486e1acfdd953b067ab5844ec7cf.png)
 
 **What went wrong**
 
@@ -2905,7 +2905,7 @@ A VT100 can pretend to be its predecessor, the VT52, which used a different and 
 
 **What you should see:** The letter A covers the dot on row 8, column 20. It was written after the switch to VT52 commands, two VT52 "cursor up" commands from row 10, and the switch back. When the switch is ignored, the VT52 commands do nothing and A lands on row 10, under the dot; stray characters may also appear there.
 
-![Switching to the older VT52 command set on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/modes/decanm-reset-enters-vt52-mode--demo.png)
+![Switching to the older VT52 command set on tmux inside xterm (test demo)](../media/39/39f0940ccdeb56434527ef5ac31908cd4c0a9f160237b829c5c7215e92f7a3e3.png)
 
 **What went wrong**
 
@@ -2934,7 +2934,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/40/run.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.svg)
+![Cursor reports inside a scrolling region (origin mode) on tmux inside xterm (test demo)](../media/52/52beb0b2bae4a4efabb44c64574dbfc786b6f34f7667123d3120027e274aff9e.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3004,7 +3004,7 @@ Asked what kind of device it is, a VT102 answers with the code for a VT102. Prog
 
 **What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" shows ESC \[ ? 6 c, matching the correct answer printed below it. A VT100-style answer such as ESC \[ ? 1 ; 2 c, or any other code, means the terminal is not identifying as a VT102.
 
-![Identifying as a VT102 on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png)
+![Identifying as a VT102 on tmux inside xterm (test demo)](../media/7f/7f00f87bd122b41889556f4b5aafe217fe8967203e1419e36dd24139f7159414.png)
 
 **What went wrong**
 
@@ -3031,7 +3031,7 @@ The full-reset command puts the terminal back as it was at power-on: the screen 
 
 **What you should see:** The screen was reset with a scrolling region (rows 5 to 10) and origin mode on; afterwards this explanation was drawn and the letter A written after a jump to row 99. A covers the dot at the start of the bottom row. When the region or origin mode survives the reset, A lands on row 10 or is mixed into the explanation, and the dot stays visible.
 
-![A full reset removes the scrolling region on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/reset/ris-resets-margins-and-origin-mode--demo.png)
+![A full reset removes the scrolling region on tmux inside xterm (test demo)](../media/39/39d203e620f363b8cda92210393ebc88f3a084706bd48fcf23dc1b8e3e840421.png)
 
 [Compare with the original](../../library/dec-vt100/reset/ris-resets-margins-and-origin-mode/README.md)
 
@@ -3055,7 +3055,7 @@ DEC service engineers used a test pattern that fills the whole screen with the l
 
 **What you should see:** The whole screen is filled with the letter E, except for a box in the middle holding this explanation. A star sits in the top-left corner: it was written right after the pattern was drawn, so the cursor was at home. When the pattern is not supported, the screen is empty around the box; when the cursor stays where it was, the star is elsewhere.
 
-![The screen-alignment test pattern on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/36/run.lisp.evidence/dec-vt100/reset/decaln-fills-screen-with-e--demo.svg)
+![The screen-alignment test pattern on tmux inside xterm (test demo)](../media/a6/a69daa94554bafcf1aa07f9a20b83814a4ae8c9f3a897f676fa125acdc500391.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3118,7 +3118,7 @@ Drawing the screen-alignment pattern puts the terminal back into whole-screen ad
 
 **What you should see:** The screen is full of E's except a box in the middle holding this explanation. The bottom-left corner shows the letter A instead of an E: before the pattern, rows 5 to 10 were a scrolling region with origin mode on, and A was written after a jump to row 99 once the pattern had been drawn. When the region or origin mode survives, A replaces an E at the start of row 10 instead and the bottom-left corner shows E.
 
-![The test pattern also removes the scrolling region on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/reset/decaln-resets-margins-and-origin-mode--demo.png)
+![The test pattern also removes the scrolling region on tmux inside xterm (test demo)](../media/78/7808150b577adfb7dcddb5238f85728ff1084c2ed82dff788cdb5b514f2ce724.png)
 
 [Compare with the original](../../library/dec-vt100/reset/decaln-resets-margins-and-origin-mode/README.md)
 
@@ -3141,7 +3141,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
-![Setting a scrolling region sends the cursor home on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/15/run.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor--demo.svg)
+![Setting a scrolling region sends the cursor home on tmux inside xterm (test demo)](../media/f8/f89ee559d72999ea40a0c097b07a41f70b228c4ba97942ead2041252033a5f03.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3230,7 +3230,7 @@ The smallest scrolling region a DEC terminal accepts is two rows. A request for 
 
 **What you should see:** Two bars of = mark a region, rows 5 to 10. The letter A covers the dot on row 7, where the cursor was when a one-row region (row 8 only) was requested: the request did nothing. B covers the dot on row 10: it was written after moving the cursor down 20 rows from A, which stops at the old region's last row. When the bad request is obeyed, A lands in the top-left corner, and B lands below the bars.
 
-![A scrolling region must be at least two rows on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/scroll/decstbm-rejects-single-line-region--demo.png)
+![A scrolling region must be at least two rows on tmux inside xterm (test demo)](../media/a3/a3f313f67ffe0ad273fbc12754a37042a839ec33ed98807b7e0e01e27df20b27.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-rejects-single-line-region/README.md)
 
@@ -3253,7 +3253,7 @@ When a program sets a scrolling region but leaves out its top or bottom row, the
 
 **What you should see:** The letters A and B cover the dots on the bottom row and C covers the dot on row 10. Each was written after moving the cursor down 99 rows: after a region was cleared with no limits (A), after a region with only a top row, 5 (B), and after a region with only a bottom row, 10 (C). When a missing limit is not taken as the edge of the screen, a letter stops on an earlier row and its dot stays visible.
 
-![Leaving out the region's limits means the whole screen on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/scroll/decstbm-defaults-to-full-screen--demo.png)
+![Leaving out the region's limits means the whole screen on tmux inside xterm (test demo)](../media/aa/aa202c0e9321f02d952c4aeae75dae7e8d42fee9802a83c19f59c261da9fadd6.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md)
 
@@ -3276,7 +3276,7 @@ With the terminal's new-line setting off, index moves the cursor straight down o
 
 **What you should see:** The letters A and B cover the dots on rows 6 and 10, column 20: A was written after one index from row 5, B after two from row 8. When index does not move the cursor, the letters land on rows 5 and 8; when it also returns to the first column, they land at the start of the row.
 
-![Index: moving down one row on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/scroll/ind-moves-down-one-line--demo.png)
+![Index: moving down one row on tmux inside xterm (test demo)](../media/0d/0d766f218a6aee6ab1ae821ac9c59141ad61dab5a60fb264421d56f39c095803.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-moves-down-one-line/README.md)
 
@@ -3299,7 +3299,7 @@ When the cursor is on the last row of the scrolling region and the program moves
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region, ending with 3 on row 10, the region's last row: each digit was written after an index at the bottom row, so the earlier ones moved up with the scroll. Nothing is below the lower bar. When the cursor leaves the region, the digits land below the lower bar.
 
-![Moving down at the bottom of the region keeps the cursor there on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/scroll/ind-stays-on-bottom-margin--demo.png)
+![Moving down at the bottom of the region keeps the cursor there on tmux inside xterm (test demo)](../media/59/59037b29ca291aadc37a54ccf3e4696d97634d561f9e91832a32844c2c9d6e82.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-stays-on-bottom-margin/README.md)
 
@@ -3322,7 +3322,7 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
-![Scrolling up moves only the rows of the scrolling region on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/47/run.lisp.evidence/dec-vt100/scroll/ind-scrolls-only-the-region--demo.svg)
+![Scrolling up moves only the rows of the scrolling region on tmux inside xterm (test demo)](../media/e3/e3a89c3defe36622477be0d724048c6fed3d29726e93457e48ad89f71869d1cd.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3385,7 +3385,7 @@ Reverse index moves the cursor up one row. When the cursor is already on the fir
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region going up to 3 on row 5, the region's first row: each was written after a reverse index on that row, so the earlier ones moved down with the scroll. Nothing is above the upper bar. When the cursor leaves the region, the digits land above the upper bar.
 
-![Moving up at the top of the region keeps the cursor there on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/scroll/ri-stays-on-top-margin--demo.png)
+![Moving up at the top of the region keeps the cursor there on tmux inside xterm (test demo)](../media/29/292f6028bdcb8d0fdfae2c13b0b25f4a618a2449dd2334cfb82c3d0ffe4d0763.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-stays-on-top-margin/README.md)
 
@@ -3408,7 +3408,7 @@ Reverse index at the top of a scrolling region pushes the region's rows down by 
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them rows 5 and 6 are empty and "region row 5" to "region row 8" now sit on rows 7 to 10, because the region scrolled down twice. When the whole screen scrolls instead, the outside lines move down too; when nothing scrolls, the region still starts with "region row 5" on row 5.
 
-![Scrolling down moves only the rows of the scrolling region on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/50/run.lisp.evidence/dec-vt100/scroll/ri-scrolls-only-the-region--demo.svg)
+![Scrolling down moves only the rows of the scrolling region on tmux inside xterm (test demo)](../media/80/8019faa7ae060ec60c6bfd777f27bca1ed1ec7a78354ae5eefc16270e31c3dbc.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3471,7 +3471,7 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 **What you should see:** The title stays on the top row and the line "bottom row: must stay on row 24" stays on the bottom row. The letter L covers the dot at the end of the bottom row (written after a line feed there) and R covers the dot at the end of the top row (written after a reverse index there). Two bars of = mark the region, rows 5 to 10, which must be unchanged. When the screen scrolls, the title or the bottom line moves and a letter lands one row away from its dot.
 
-![Outside the scrolling region nothing scrolls on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/scroll/index-outside-region-never-scrolls--demo.png)
+![Outside the scrolling region nothing scrolls on tmux inside xterm (test demo)](../media/7b/7b9f2b600240e06e70c3aebd5888a9da5fcc4fc0393883878d8e76d199785347.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/index-outside-region-never-scrolls/README.md)
 
@@ -3498,7 +3498,7 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Text styles add up on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/53/run.lisp.evidence/dec-vt100/sgr/sgr-attributes-combine--demo.svg)
+![Text styles add up on tmux inside xterm (test demo)](../media/31/317afadc0d97a282879d97bd631b46555fe831c15907708bbcdd0fe157560be8.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3564,7 +3564,7 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
-![A text style stays on when the cursor moves on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/56/run.lisp.evidence/dec-vt100/sgr/sgr-persists-across-cursor-moves--demo.svg)
+![A text style stays on when the cursor moves on tmux inside xterm (test demo)](../media/8d/8d0892724ee897e9559ecd18bd36b930c40479b701f4666356de9ed10766d1cb.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3629,7 +3629,7 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/59/run.lisp.evidence/dec-vt100/sgr/erase-leaves-cells-unattributed--demo.svg)
+![Erasing leaves plain blanks, whatever the style on tmux inside xterm (test demo)](../media/b1/b1a9e4975d95039c98ac4fbdbeabcdf1e8ca2b03b55210096147567275cbe91c.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3694,7 +3694,7 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 **What you should see:** On row 6, with tab stops only at columns 20 and 40, the digits 1, 2 and 3 cover the dots at columns 20, 40 and 80 (the far right): each was written after one tab. On row 8 the digit 4 covers the dot at the far right: it was written after three tabs from column 75. Row 9 stays empty. When a tab past the last stop wraps, 3 or 4 turns up at the start of the next row.
 
-![A tab past the last tab stop stops at the right edge on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/tabs/ht-stops-at-last-column--demo.png)
+![A tab past the last tab stop stops at the right edge on tmux inside xterm (test demo)](../media/7b/7b4ecbf9b048c7b498bb834b56a72dfb9bf9b1c8c843694d24a351bd07c78ed2.png)
 
 [Compare with the original](../../library/dec-vt100/tabs/ht-stops-at-last-column/README.md)
 
@@ -3718,7 +3718,7 @@ With automatic wrapping on, a character written in the last column of a line sta
 
 **What you should see:** X sits in the last column of row 5, and Y covers the dot at the start of row 6: the wrap happened only when Y arrived. Right after X was written, the terminal was asked where the cursor is; the line "Terminal answered:" must match the line above it, "Correct answer: row 5, column 80", the column X is in. Z sits in the bottom-right corner with the cursor on it, and the title is still on the top row, because writing Z did not scroll the screen. A terminal that moves the cursor off the edge answers column 81 or row 6, column 1, even when the letters land in the right places; a terminal that wraps as soon as it writes in the last column also scrolls everything up one row when Z is written: the title disappears and Z ends up on the second-to-last row.
 
-![Writing in the last column waits before wrapping on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/wrap/decawm-pending-wrap--demo.png)
+![Writing in the last column waits before wrapping on tmux inside xterm (test demo)](../media/95/95aafefa33852e15d8e3e03a579fbb75870b5b8490a5af4fdb48d90435cf0dd3.png)
 
 **What went wrong**
 
@@ -3748,7 +3748,7 @@ After a character lands in the last column, the terminal waits to wrap until the
 
 **What you should see:** Row 5 starts with Y and ends with X: X was written in the last column, the cursor went back to the start of the line, and Y was written there. Row 8 ends with "YX": after X the cursor stepped one place left and Y was written there. The dots at the start of rows 6 and 9 stay uncovered. When the wrap is not cancelled, Y appears on row 6 or row 9 instead.
 
-![Moving the cursor away cancels a waiting wrap on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion--demo.png)
+![Moving the cursor away cancels a waiting wrap on tmux inside xterm (test demo)](../media/0d/0da84eaf2c178dce375aebb5faac3ba2818a348a42ce1772a66a0f2e6258cf2c.png)
 
 **Why this could not be scored**
 
@@ -3776,7 +3776,7 @@ Changing the text style, for example switching reverse video off, does not move 
 
 **What you should see:** Row 5 ends with X in the last column and row 6 starts with Y, covering the dot there: the style was switched between X and Y. When changing the style cancels the wrap, Y replaces X at the end of row 5 and the dot on row 6 stays visible.
 
-![Changing the text style keeps a waiting wrap on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/wrap/pending-wrap-survives-sgr--demo.png)
+![Changing the text style keeps a waiting wrap on tmux inside xterm (test demo)](../media/cf/cf69a4d3b21e8c12d563c005d8ebf1a37ca88e775b1518572ee4d2530fbfc802.png)
 
 **Why this could not be scored**
 
@@ -3805,7 +3805,7 @@ With automatic wrapping switched off, text that runs past the right edge does no
 
 **What you should see:** Row 5 ends with the letter Z in the last column: "XYZ" was written starting in that column with wrapping off, so Y replaced X and Z replaced Y. Row 6 starts with a dot that nothing covers. When the terminal wraps anyway, Y and Z appear at the start of row 6.
 
-![With wrapping off, the last column is overwritten on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt100/wrap/decawm-reset-overwrites-last-column--demo.png)
+![With wrapping off, the last column is overwritten on tmux inside xterm (test demo)](../media/4e/4e546557b3d78c2e23dd582f59d3303df33dda2a01980fd6a6be3f65b9582086.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-reset-overwrites-last-column/README.md)
 
@@ -3829,7 +3829,7 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 **What you should see:** Row 6 first held ABCD followed by a long run of x's reaching the right edge. The cursor went to the first x and the terminal was told to delete 99 characters, more than the row had left. Row 6 now reads only ABCD, every x is gone, and row 7 underneath is unchanged. A terminal that ignores an oversized count leaves the x's in place; one that carries the deletion onto the next row eats the start of row 7.
 
-![Deleting more characters than the line has left on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/13/run.lisp.evidence/dec-vt102/edit/dch-clamps-at-line-end--demo.svg)
+![Deleting more characters than the line has left on tmux inside xterm (test demo)](../media/42/42170210ba9319b0e38c9fc258e51205e360055637743e443ee1c946df1b3dd2.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3895,7 +3895,7 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 
 **What you should see:** Row 8 first read "Hello, XXXXworld". The cursor went to the first X, the terminal deleted four characters, and a capital W was then written wherever the cursor had stopped. Row 8 now reads "Hello, World", and the line "Terminal answered:" matches "Correct answer: row 8, column 8" above it. A terminal that moves the cursor while deleting puts the W somewhere else on the row and answers a different position.
 
-![Deleting characters leaves the cursor where it was on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt102/edit/dch-leaves-cursor-in-place--demo.png)
+![Deleting characters leaves the cursor where it was on tmux inside xterm (test demo)](../media/a0/a0cbeb43c4db572d4c8d74a308c08ee08d7ee843832a5f582592fd0e3c0d0e89.png)
 
 [Compare with the original](../../library/dec-vt102/edit/dch-leaves-cursor-in-place/README.md)
 
@@ -3918,7 +3918,7 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
 
-![Inserting lines inside a scrolling region on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/18/run.lisp.evidence/dec-vt102/edit/il-stays-inside-scrolling-region--demo.svg)
+![Inserting lines inside a scrolling region on tmux inside xterm (test demo)](../media/ee/ee3784287c2ccb4bdebcd9c0d8acdf3a12a77ec5167f45b41fb20948fed3bb25.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3981,7 +3981,7 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
 
-![Deleting lines inside a scrolling region on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/21/run.lisp.evidence/dec-vt102/edit/dl-stays-inside-scrolling-region--demo.svg)
+![Deleting lines inside a scrolling region on tmux inside xterm (test demo)](../media/1f/1f14f89f9547ab0f8b255079325d60daf6565a1e59936e656827e741194f7ba8.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4044,7 +4044,7 @@ When a program has fenced off a band of rows as its scrolling region, the rows o
 
 **What you should see:** Rows 6 to 9 formed a scrolling region and the cursor was on row 12, below it, in column 30. The terminal was told to insert one line and then to delete two. Rows 12, 13 and 14 still say they are on rows 12, 13 and 14, and the line "Terminal answered:" matches "Correct answer: row 12, column 30". A terminal that carries out the commands anyway moves or removes those lines and usually answers column 1.
 
-![Inserting or deleting lines outside the scrolling region does nothing on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt102/edit/il-dl-ignored-outside-scrolling-region--demo.png)
+![Inserting or deleting lines outside the scrolling region does nothing on tmux inside xterm (test demo)](../media/b4/b4096988bbe08a21a20a4aa6af77cd6779e4d4dacdc5dd9136e35eb78e4cd3a1.png)
 
 [Compare with the original](../../library/dec-vt102/edit/il-dl-ignored-outside-scrolling-region/README.md)
 
@@ -4071,7 +4071,7 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 **What you should see:** Row 7 ended in ABCDEFGH at the right edge of the screen. In insert mode, 1234 was written just before the A: the letters slid right, so row 7 now ends in 1234ABCD at the right edge, and EFGH were dropped. Row 8 is unchanged. A terminal without insert mode writes over the letters and shows 1234EFGH; one that wraps the pushed letters shows EFGH at the start of row 8.
 
-![Insert mode drops what is pushed off the right edge on tmux inside xterm (test demo)](pairs/2026-12-03T063517Z-de87/run.lisp.evidence/instances/1/24/run.lisp.evidence/dec-vt102/edit/irm-drops-characters-past-right-edge--demo.svg)
+![Insert mode drops what is pushed off the right edge on tmux inside xterm (test demo)](../media/4e/4ed700cffecf2ecb315e2afab7403c2b8131d3671472f65cf2054c948ad31ad0.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4137,7 +4137,7 @@ In insert mode the terminal makes room for each new character, but the cursor st
 
 **What you should see:** Row 8 read "In insert mode: \[\] &lt;- ..." and the cursor went to the \] before the word "inserted" was written in insert mode. The word now sits between the brackets, the \] and the rest of the sentence moved right, and the line "Terminal answered:" matches "Correct answer: row 8, column 26", the column of the \]. A terminal that does not move the cursor while inserting answers column 18; one without insert mode writes over the \] and the text after it.
 
-![Insert mode moves the cursor along as it writes on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt102/edit/irm-cursor-advances-as-in-replace--demo.png)
+![Insert mode moves the cursor along as it writes on tmux inside xterm (test demo)](../media/52/522f722da28a9e567a2ef0b896174f2158833ebbbdca0615b110b29ec2164fde.png)
 
 **Why this could not be scored**
 
@@ -4165,7 +4165,7 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 **What you should see:** Insert mode was switched on, the terminal was fully reset (which also clears the screen), and then this explanation was drawn. Row 8 first read "XXXXX &lt;- HELLO must replace these five X's"; then HELLO was written at the start of row 8. Row 8 now reads "HELLO &lt;- HELLO must replace these five X's" with no X left. If insert mode survived the reset, the X's are pushed right and row 8 reads "HELLOXXXXX &lt;- ...".
 
-![A full reset turns insert mode off on tmux inside xterm (test demo)](run-2026-11-16T010844Z.lisp.evidence/dec-vt102/reset/ris-resets-insert-mode--demo.png)
+![A full reset turns insert mode off on tmux inside xterm (test demo)](../media/5d/5ddf3e9f9412c5f719a74079610572ad9b1ec6b99189a19d6ff720bf62ba147f.png)
 
 [Compare with the original](../../library/dec-vt102/reset/ris-resets-insert-mode/README.md)
 

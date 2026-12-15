@@ -76,7 +76,7 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving back one character on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/8/captures/ecma-48-controls-bs-moves-back-one-position--demo.png)
+![Moving back one character on Genuine VT100 firmware (emulated) (test demo)](../media/1a/1a06b5bf0cee9e040d26b43f531570d5ecda31f1ca153fb217b94f0d21eb2532.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -103,7 +103,7 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 **What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
 
-![Returning to the start of a line on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/10/captures/ecma-48-controls-cr-moves-to-line-home--demo.png)
+![Returning to the start of a line on Genuine VT100 firmware (emulated) (test demo)](../media/79/79ff7bf5df209e3ef1d86acfffe6528d6131fd48cb7e0cd7112c4dc69f2948ca.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -130,7 +130,7 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 **What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving down without returning left on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/12/captures/ecma-48-controls-lf-moves-to-following-line--demo.png)
+![Moving down without returning left on Genuine VT100 firmware (emulated) (test demo)](../media/0c/0c36672f3c499ad4114a89d69244fb80bb6274a5059b85a0aa4b9d5295d17714.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -157,7 +157,7 @@ This old printer control asks for the next line tabulation stop. The character p
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a vertical tab on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/14/captures/ecma-48-controls-vt-preserves-character-position--demo.png)
+![Keeping the column during a vertical tab on Genuine VT100 firmware (emulated) (test demo)](../media/20/20ea930317dd92b28419e2bfa3bbec0ab12329cdef13046aff86c20168431ea0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -184,7 +184,7 @@ This old printer control asks for the page home line of the next form or page. T
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a form feed on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/16/captures/ecma-48-controls-ff-preserves-character-position--demo.png)
+![Keeping the column during a form feed on Genuine VT100 firmware (emulated) (test demo)](../media/f4/f4e99f012c59facc4b9ebbf2104d5b5320d770c8085b3f42c761d2127e85bf8a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -211,7 +211,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/6/captures/ecma-48-cursor-cup--demo.png)
+![Jumping the cursor to a row and column on Genuine VT100 firmware (emulated) (test demo)](../media/4f/4f0ac7f5ee3fad620db61de4aea0990f3c1920f9335ff24083e86a37b1076417.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -238,7 +238,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/21/captures/ecma-48-cursor-cup-default-parameters--demo.png)
+![Leaving out the row or column of a cursor jump on Genuine VT100 firmware (emulated) (test demo)](../media/b7/b7469ee63d3ad9f87d687c54a6b6564db0a1e8872fcf98b0e3099adf08fe4377.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -265,7 +265,7 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 **What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor up on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/24/captures/ecma-48-cursor-cuu-moves-cursor-up--demo.png)
+![Moving the cursor up on Genuine VT100 firmware (emulated) (test demo)](../media/3f/3f6425aa57a338293afde1010c64ca6d72405ed6ab0d48bc66c74bc981d73a24.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -292,7 +292,7 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 **What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor down on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/27/captures/ecma-48-cursor-cud-moves-cursor-down--demo.png)
+![Moving the cursor down on Genuine VT100 firmware (emulated) (test demo)](../media/f1/f1676d45407546d42fa46c880a1cffed0cef3250fe0adc3265aff6b8ff2aa027.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -319,7 +319,7 @@ A program can move the cursor a given number of columns to the right on the same
 
 **What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/30/captures/ecma-48-cursor-cuf-moves-cursor-right--demo.png)
+![Moving the cursor right on Genuine VT100 firmware (emulated) (test demo)](../media/0e/0ebcd6e63c1c3a55eda913b1cfff848e6d8212bf9c5c2622caba9be1cac49234.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -346,7 +346,7 @@ A program can move the cursor a given number of columns to the left on the same 
 
 **What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor left on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/33/captures/ecma-48-cursor-cub-moves-cursor-left--demo.png)
+![Moving the cursor left on Genuine VT100 firmware (emulated) (test demo)](../media/21/2120fdb77c6bc8ec8afd6750edf73e7f4c18f97e3329d03138d8ede5784ab673.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -373,7 +373,7 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 **What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
 
-![Jumping the cursor to a row and column (second form) on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/38/captures/ecma-48-cursor-hvp-moves-cursor-to-line-and-column--demo.png)
+![Jumping the cursor to a row and column (second form) on Genuine VT100 firmware (emulated) (test demo)](../media/9b/9b9d40a9937daa770bbade75ec37240d47e3d6e740c11a46187a29d500eb2838.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -400,7 +400,7 @@ A program can move the cursor to a given column while it stays on the same row. 
 
 **What you should see:** On row 8, A was written after jumping from column 60 to column 30 and covers the dot there. On row 12, B was written after a jump with no number given (meaning column 1) and covers the dot at the start of that row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 60.
 
-![Jumping the cursor to a column on the same row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/cha-moves-cursor-to-column--demo.png)
+![Jumping the cursor to a column on the same row on Genuine VT100 firmware (emulated) (test demo)](../media/8c/8cc086c6a74869b08e146d81b388048da3c7aaba0172cb8a2baea956d488d3d6.png)
 
 **What went wrong**
 
@@ -428,7 +428,7 @@ The standard has a second code that also moves the cursor to a given column on t
 
 **What you should see:** On row 8, A was written after jumping from column 60 to column 30 with the second form and covers the dot there. On row 12, B was written after a jump with no number given (meaning column 1) and covers the dot at the start of that row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 60.
 
-![Jumping the cursor to a column on the same row (second form) on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/hpa-moves-cursor-to-column--demo.png)
+![Jumping the cursor to a column on the same row (second form) on Genuine VT100 firmware (emulated) (test demo)](../media/7b/7bb69de3fdc23ee164b91811098f28f379c139413b99349f9287dcb9bbfac932.png)
 
 **What went wrong**
 
@@ -456,7 +456,7 @@ A program can move the cursor to a given row while it stays in the same column. 
 
 **What you should see:** A was written after jumping from row 20 to row 15 in column 10 and covers the dot there. B was written after a jump with no number given (meaning row 1) from row 20, column 70, and covers the dot at the right of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still on row 20.
 
-![Jumping the cursor to a row in the same column on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/vpa-moves-cursor-to-line--demo.png)
+![Jumping the cursor to a row in the same column on Genuine VT100 firmware (emulated) (test demo)](../media/0a/0aa53fbadfe31c20c89ad1cfacf2c0e74c38b4284fb20697ecc3823d15a5a06c.png)
 
 **What went wrong**
 
@@ -484,7 +484,7 @@ A program can move the cursor down a given number of rows and back to the left e
 
 **What you should see:** A was written after moving 3 rows down from row 5, column 40 and covers the dot at the start of row 8. B was written after the same move with no number given (meaning 1 row) from row 12, column 40, and covers the dot at the start of row 13. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 1". When the move goes wrong, a dot stays visible and its letter lands elsewhere, often in column 40.
 
-![Moving the cursor to the start of a later row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/cnl-moves-to-start-of-later-line--demo.png)
+![Moving the cursor to the start of a later row on Genuine VT100 firmware (emulated) (test demo)](../media/f8/f8975bc6eaafd0f3cedcb257ca54c7979d8d00f2e2a9c9c7fdbe4c30657d6411.png)
 
 **What went wrong**
 
@@ -512,7 +512,7 @@ A program can move the cursor up a given number of rows and back to the left edg
 
 **What you should see:** A was written after moving 3 rows up from row 11, column 40 and covers the dot at the start of row 8. B was written after the same move with no number given (meaning 1 row) from row 14, column 40, and covers the dot at the start of row 13. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 1". When the move goes wrong, a dot stays visible and its letter lands elsewhere, often in column 40.
 
-![Moving the cursor to the start of an earlier row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/cpl-moves-to-start-of-earlier-line--demo.png)
+![Moving the cursor to the start of an earlier row on Genuine VT100 firmware (emulated) (test demo)](../media/59/59e7b8fee27ad4a77b944d593bf63ff9583dcfdce5bdf6bdbce3db34bfeb66c2.png)
 
 **What went wrong**
 
@@ -540,7 +540,7 @@ The standard has a second code for moving the cursor a given number of columns t
 
 **What you should see:** On row 8, A was written after moving 20 columns right with the second form from the bar in column 10 and covers the dot in column 30. On row 12, B was written after the same move with no number given (meaning 1 column) and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right (second form) on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/hpr-moves-cursor-right--demo.png)
+![Moving the cursor right (second form) on Genuine VT100 firmware (emulated) (test demo)](../media/89/8966352d67b974208dc3875c7be8a0dc7b34f5107f67e731c24af1de6dc36f53.png)
 
 **What went wrong**
 
@@ -568,7 +568,7 @@ The standard has a second code for moving the cursor down a given number of rows
 
 **What you should see:** Two letters were written after moving down from row 8 with the second form: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row.
 
-![Moving the cursor down (second form) on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/vpr-moves-cursor-down--demo.png)
+![Moving the cursor down (second form) on Genuine VT100 firmware (emulated) (test demo)](../media/58/589154a04d7f558a138a1e27bc3ec2c20918dfabfaf10dba9d31e01f50c1efa1.png)
 
 **What went wrong**
 
@@ -596,7 +596,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 **What you should see:** Tab stops were set at columns 10, 20, 30, 40 and 50, marked with | on row 6. On row 8, A was written after jumping 3 stops forward from column 1 and covers the dot under the stop at column 30. On row 12, B was written after a jump with no number given (meaning 1 stop) from column 1 and covers the dot under the stop at column 10. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands under another stop or at the left edge.
 
-![Jumping forward several tab stops at once on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/cht-moves-to-later-tab-stop--demo.png)
+![Jumping forward several tab stops at once on Genuine VT100 firmware (emulated) (test demo)](../media/fd/fddcdd240e3ff9f0a3a2681d1df50ff99ad2f507f2ac7f9ac0b27fde5b9f1257.png)
 
 **What went wrong**
 
@@ -624,7 +624,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 **What you should see:** Tab stops were set at columns 10, 20, 30, 40 and 50, marked with | on row 6. On row 8, A was written after jumping 2 stops back from column 55 and covers the dot under the stop at column 40. On row 12, B was written after a jump with no number given (meaning 1 stop) from column 35 and covers the dot under the stop at column 30. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jump goes wrong, a dot stays visible and its letter lands under another stop or stays where the jump started.
 
-![Jumping back to an earlier tab stop on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/cbt-moves-to-earlier-tab-stop--demo.png)
+![Jumping back to an earlier tab stop on Genuine VT100 firmware (emulated) (test demo)](../media/cd/cd3aec2a19be8672e03217c60154ee90254bdbb00aed258146ae86dca46c7f80.png)
 
 **What went wrong**
 
@@ -652,7 +652,7 @@ A program can open a gap of blank characters at the cursor, pushing the rest of 
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five blanks were inserted in front of the letter J. That row now reads ABCDEFGHI, a five-character gap, then JKLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. When insertion fails the alphabet is unbroken; when the gap opens in the wrong place or has the wrong width, the two rows no longer line up.
 
-![Opening a gap in a row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/edit/ich-inserts-blank-characters--demo.png)
+![Opening a gap in a row on Genuine VT100 firmware (emulated) (test demo)](../media/c1/c14b79ee03b7e304d745c7c998c5245bfe70092fb662c7a257203e7fa865f6e5.png)
 
 **Why this could not be scored**
 
@@ -682,7 +682,7 @@ A program can delete a given number of characters at the cursor, pulling the res
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
-![Deleting characters from a row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/edit/dch-deletes-characters--demo.png)
+![Deleting characters from a row on Genuine VT100 firmware (emulated) (test demo)](../media/5b/5bc55e465a16871289a490980f1020f6f3391565aa0d6ef192423816c2ec2bff.png)
 
 **Why this could not be scored**
 
@@ -712,7 +712,7 @@ A program can open up a given number of empty rows at the cursor's row, pushing 
 
 **What you should see:** Five numbered lines were written on rows 8 to 12 and two blank rows were inserted at row 10. Line 1 and line 2 stay on rows 8 and 9, rows 10 and 11 are empty, and lines 3, 4 and 5 now sit on rows 12, 13 and 14, each still saying the row it was written on. When insertion fails the five lines are still together on rows 8 to 12; when the wrong number of rows opens, the gap has a different height.
 
-![Inserting blank rows on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/edit/il-inserts-blank-lines--demo.png)
+![Inserting blank rows on Genuine VT100 firmware (emulated) (test demo)](../media/8f/8fabdf67aa2c5c13877ee031e7c6973a4d2a35507ba6ce4e21cc8b8790f8c1bc.png)
 
 **Why this could not be scored**
 
@@ -745,7 +745,7 @@ A program can delete a given number of rows starting at the cursor's row, pullin
 
 **What you should see:** Seven numbered lines were written on rows 8 to 14 and two rows were deleted at row 10. Lines 1 and 2 stay on rows 8 and 9, lines 3 and 4 are gone, and lines 5, 6 and 7 now sit on rows 10, 11 and 12, each still saying the row it was written on; rows 13 and 14 are empty. When deletion fails, lines 3 and 4 are still there; when the wrong number of rows goes, a different line follows line 2.
 
-![Deleting rows on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/edit/dl-deletes-lines--demo.png)
+![Deleting rows on Genuine VT100 firmware (emulated) (test demo)](../media/5e/5e468b7b39db89ab0a817dacfadeb835cfb3eef2bab47b97a1b67d786341a416.png)
 
 **Why this could not be scored**
 
@@ -778,7 +778,7 @@ A terminal can be switched between overwriting text, like a typewriter, and inse
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
-![Typing in insert mode on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/edit/irm-inserts-written-characters--demo.png)
+![Typing in insert mode on Genuine VT100 firmware (emulated) (test demo)](../media/25/25f0a5c5e5bd6a34cb0b47f187822608d96d5d1cf163bf9dedcef4a9a108f09c.png)
 
 **Why this could not be scored**
 
@@ -808,7 +808,7 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/erase/ed-zero-erases-to-end-of-screen--demo.png)
+![Erasing from the cursor to the end of the screen on Genuine VT100 firmware (emulated) (test demo)](../media/8b/8b91c33532c9d3caaf5da3c65314e6950e6198fb35614452e4738fe042d019d4.png)
 
 **Why this could not be scored**
 
@@ -838,7 +838,7 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/erase/ed-one-erases-from-start-of-screen--demo.png)
+![Erasing from the top of the screen to the cursor on Genuine VT100 firmware (emulated) (test demo)](../media/e0/e07169bc002afdf187ac10295977585642442b41f2c48700d8b96084c4bfa7e1.png)
 
 **Why this could not be scored**
 
@@ -866,7 +866,7 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/erase/ed-two-erases-whole-screen--demo.png)
+![Clearing the whole screen on Genuine VT100 firmware (emulated) (test demo)](../media/03/03a89b5775cd6ae7380ad31d39af35033a6dbb1d6110e4bc9db947b04563a673.png)
 
 **Why this could not be scored**
 
@@ -894,7 +894,7 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/erase/el-zero-erases-to-end-of-line--demo.png)
+![Erasing from the cursor to the end of the row on Genuine VT100 firmware (emulated) (test demo)](../media/db/db8e92656523f99d74ea94f72d004acfb22788064aa5dd77c49ee75dbab04d9a.png)
 
 **Why this could not be scored**
 
@@ -924,7 +924,7 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/erase/el-one-erases-from-start-of-line--demo.png)
+![Erasing from the start of the row to the cursor on Genuine VT100 firmware (emulated) (test demo)](../media/87/870ce23420307bddd6313555229df0e96a0897a14f35c5a0385fbfa73d65aad1.png)
 
 **Why this could not be scored**
 
@@ -952,7 +952,7 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/erase/el-two-erases-whole-line--demo.png)
+![Erasing the whole row on Genuine VT100 firmware (emulated) (test demo)](../media/b4/b47b253046ad3f32ac8fe4079bd04cd4f5a781bad1f1155d9129596e3975eec3.png)
 
 **Why this could not be scored**
 
@@ -980,7 +980,7 @@ A program can blank out a given number of characters from the cursor onwards, wi
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, and on row 7 ten characters were erased starting at column 20. Row 7 shows 19 E, a gap of 10 blanks, then the remaining 31 E, which have not moved; the other rows are complete. When erasing fails, row 7 has no gap; when the gap has the wrong width, the E after it start in the wrong place or the letters after the gap have moved left.
 
-![Blanking out a few characters on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/erase/ech-erases-characters-at-cursor--demo.png)
+![Blanking out a few characters on Genuine VT100 firmware (emulated) (test demo)](../media/95/95e39c197ed525cb67359c997664b87781075d10fd0097830c9ba9648918d232.png)
 
 **Why this could not be scored**
 
@@ -1010,7 +1010,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on Genuine VT100 firmware (emulated) (test demo)](../media/56/5635de2ad33024bf005af2fa84ff5c6f715513f6dd5542e5525a348b24e1b590.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1037,7 +1037,7 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 **What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
 
-![Asking the terminal what kind of device it is on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/44/captures/ecma-48-reports-da-request-answered--demo.png)
+![Asking the terminal what kind of device it is on Genuine VT100 firmware (emulated) (test demo)](../media/72/72cd27de413bda81d89281f9c057ed99680d3aff63acc80ec168a3ef08f80460.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1064,7 +1064,7 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 **What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
 
-![Asking the terminal whether it is working on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/46/captures/ecma-48-reports-dsr-five-answered-with-status--demo.png)
+![Asking the terminal whether it is working on Genuine VT100 firmware (emulated) (test demo)](../media/4e/4e735eb82e2cb447ab96d5d1bb1e2b616ef586c56579b693187768675a2b229c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1091,7 +1091,7 @@ A program can make everything on the screen move up by a given number of rows, a
 
 **What you should see:** Four lines, each saying which row it was written on (rows 10, 12, 14 and 24), were written and the screen content was then moved up 3 rows. Each line now sits 3 rows higher, next to a marker on its right that names the row it is on: row 7, 9, 11 and 21. Rows 22 to 24 are new and empty. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll in the wrong direction or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content up on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/scroll/su-moves-content-up--demo.png)
+![Scrolling the screen content up on Genuine VT100 firmware (emulated) (test demo)](../media/4d/4d2ccfe49ea27f2c626b485b07addf17b6523d2cdfbd9952646f31bb23b0fea3.png)
 
 **Why this could not be scored**
 
@@ -1124,7 +1124,7 @@ A program can make everything on the screen move down by a given number of rows:
 
 **What you should see:** Four lines, each saying which row it was written on (rows 5, 7, 9 and 23), were written and the screen content was then moved down 3 rows. The first three lines now sit 3 rows lower, next to markers on their right naming rows 8, 10 and 12; the line written on row 23 was pushed off the bottom and is gone. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll the wrong way or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content down on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/scroll/sd-moves-content-down--demo.png)
+![Scrolling the screen content down on Genuine VT100 firmware (emulated) (test demo)](../media/6f/6f14ccc1308c66a0d60d9fa55b9de305ec6741f8db97fb69377578dd7e756fa4.png)
 
 **Why this could not be scored**
 
@@ -1157,7 +1157,7 @@ When a program moves the screen content up or down, the cursor stays at the same
 
 **What you should see:** The cursor was put on row 12, column 40, the content was moved up 5 rows, and the terminal was asked where the cursor is: the line "Terminal answered:" matches "Correct answer: row 12, column 40". Then the content was moved up 3 and down 3 rows and an X was written at the cursor; the X sits between the brackets, which were drawn afterwards around row 12, column 40. When the scroll drags the cursor along, the answer names another row and the X lands above or below the brackets.
 
-![Scrolling the content leaves the cursor where it was on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/scroll/su-sd-leave-cursor-in-place--demo.png)
+![Scrolling the content leaves the cursor where it was on Genuine VT100 firmware (emulated) (test demo)](../media/22/22ae0667681131e4f84ed668e1c7dcd9aa045a4226495f32fb72f887d5a4560e.png)
 
 **Why this could not be scored**
 
@@ -1185,7 +1185,7 @@ A program can move the cursor to the start of the next row with a single code, d
 
 **What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
 
-![Going to the start of the next row in one step on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/49/captures/ecma-48-scroll-nel-moves-to-start-of-next-line--demo.png)
+![Going to the start of the next row in one step on Genuine VT100 firmware (emulated) (test demo)](../media/03/0341fb0b9bcc312ec78de2d47de7c4f660c2c2dc94605b0fd4d29629ab884bfe.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1212,7 +1212,7 @@ A program can step the cursor up one row in the same column with a single code, 
 
 **What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
 
-![Stepping the cursor up one row on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/52/captures/ecma-48-scroll-ri-moves-cursor-up-one-line--demo.png)
+![Stepping the cursor up one row on Genuine VT100 firmware (emulated) (test demo)](../media/e8/e80c5016367501abecceef1c30abb3ebbafa633ce5fc65f73b08813af7a02151.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1239,7 +1239,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/sgr/sgr-one-selects-bold--demo.png)
+![Bold text on Genuine VT100 firmware (emulated) (test demo)](../media/fd/fd39d35f881b1a7a07b5058b0de4d4fc8e000bac0201ff4046d4bedf1719fc02.png)
 
 **Why this could not be scored**
 
@@ -1270,7 +1270,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/sgr/sgr-four-selects-underline--demo.png)
+![Underlined text on Genuine VT100 firmware (emulated) (test demo)](../media/88/8859adc3d4ba3ace796fffe69275148332687f41ba73527dfd40de861ec50f02.png)
 
 **Why this could not be scored**
 
@@ -1301,7 +1301,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/sgr/sgr-five-selects-blink--demo.gif)
+![Blinking text on Genuine VT100 firmware (emulated) (test demo)](../media/aa/aac14a4e971747ec9299aa8c201fabac9a5b09e0acb113bf0f7927657b7d3787.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -1334,7 +1334,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/sgr/sgr-seven-selects-negative-image--demo.png)
+![Reverse-video text on Genuine VT100 firmware (emulated) (test demo)](../media/2b/2ba975d9430b8097defa652471a6ab51226222f500584d2e3c97914b36a7f98d.png)
 
 **Why this could not be scored**
 
@@ -1365,7 +1365,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/sgr/sgr-zero-cancels-all-renditions--demo.gif)
+![Switching all text styles off at once on Genuine VT100 firmware (emulated) (test demo)](../media/81/818ee086858a59d2bc198329a90cc6381840362fde3d03bb40bd3cae7b7f6524.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -1400,7 +1400,7 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition--demo.gif)
+![Switching one text style off on Genuine VT100 firmware (emulated) (test demo)](../media/c4/c4805887b48daa777cb88bd385f7bde251ae88e1be85aab134beba91e9fb4c7d.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -1439,7 +1439,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/41/captures/ecma-48-tabs-hts-sets-tab-stop--demo.png)
+![Setting a tab stop on Genuine VT100 firmware (emulated) (test demo)](../media/97/97c559183eadc9e454a25b8eb00b18011adc171099f119be4600fbecbf587237.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1466,7 +1466,7 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/54/captures/ecma-48-tabs-tbc-zero-clears-stop-at-cursor--demo.png)
+![Removing one tab stop on Genuine VT100 firmware (emulated) (test demo)](../media/c0/c01c5c5c729f84cf18e88ea10e593a0c1b88c6ef5ca3095a893a37c60437cfaf.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1493,7 +1493,7 @@ When a program sends the code for removing tab stops without a number, the termi
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop with the short form on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/56/captures/ecma-48-tabs-tbc-no-parameter-means-zero--demo.png)
+![Removing one tab stop with the short form on Genuine VT100 firmware (emulated) (test demo)](../media/8f/8f64b3caa44872225b7e005733ea0ea50c791e4f3d451d7a2d4b8e729ccec62e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1520,7 +1520,7 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 **What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
 
-![Removing all tab stops on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/58/captures/ecma-48-tabs-tbc-three-clears-all-stops--demo.png)
+![Removing all tab stops on Genuine VT100 firmware (emulated) (test demo)](../media/05/055d092de2546427ab209eac25e96b28a61596858374019b365021f1029bdf18.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -28,7 +28,7 @@ Programs can briefly hold visible updates while drawing. This example turns that
 
 **What you should see:** The terminal answer should say the switch is reset (2), matching Correct answer. The scored check also asks while the switch is set.
 
-![Remembering the screen-update switch on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T220155Z-9b0a/run.lisp.evidence/2026-11-20T220155Z-9b0a/1/2/captures/synchronized-output-2026-modes-sync-mode-is-stored--demo.png)
+![Remembering the screen-update switch on kitty in an isolated X11 window (test demo)](../media/32/32d804ce84b03f97215edaa20753010eb824db4e7d005cf37a119feec2852511.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -55,7 +55,7 @@ Holding the visible picture must not stop the terminal reading drawing instructi
 
 **What you should see:** ABC appears on row 5 after release. Terminal answered should report row 5, column 13; that answer was collected before the hold was released.
 
-![Drawing commands still run while updates are held on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T220155Z-9b0a/run.lisp.evidence/2026-11-20T220155Z-9b0a/1/4/captures/synchronized-output-2026-reports-sync-keeps-parser-running--demo.png)
+![Drawing commands still run while updates are held on kitty in an isolated X11 window (test demo)](../media/20/2096e647170be9c1b755f282c92ad25124a6f706797e9753e31f8047da7e10cb.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -82,25 +82,25 @@ A program can finish drawing a replacement picture before showing it. This demo 
 
 **What you should see:** The before image and held animation should show red WAIT. After explicit release, green DONE should appear in the released animation. Read actual capture timestamps; early change is an observation, not a claim about a universal timeout.
 
-![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test held-frame)](pairs/2026-11-20T220155Z-9b0a/run.lisp.evidence/2026-11-20T220155Z-9b0a/1/5/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--held-frame-held.gif)
+![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test held-frame)](../media/79/79935f1fb7e136ffb44ef3962d0c38ede7221edcc17b0b7295e69fa82cc2472c.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test held-frame)](pairs/2026-11-20T220155Z-9b0a/run.lisp.evidence/2026-11-20T220155Z-9b0a/1/5/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--held-frame-released.gif)
+![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test held-frame)](../media/46/4642aef1616330f2203f190c8fb9941842e8aaa410f0018bf2f0c54821b6bdf3.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test held-frame)](pairs/2026-11-20T220155Z-9b0a/run.lisp.evidence/2026-11-20T220155Z-9b0a/1/5/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--held-frame-before.png)
+![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test held-frame)](../media/51/513df8e6882cd7b3ea0fad48fdf6194952494b298c7c91d1b2112e301ec2abaa.png)
 
-![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T220155Z-9b0a/run.lisp.evidence/2026-11-20T220155Z-9b0a/1/6/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-held.gif)
+![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test demo)](../media/49/49f4fb21f85ed33183468bbc1cc47e8ae949d58211f1f96289666107d3af4815.gif)
 
 *No change seen during 0.1 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T220155Z-9b0a/run.lisp.evidence/2026-11-20T220155Z-9b0a/1/6/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-released.gif)
+![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test demo)](../media/44/4446e5323b720af333b1fb4b050a6f1fd537ce4e785d4ef5c84fb4ebd8465e4c.gif)
 
 *No change seen during 0.2 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T220155Z-9b0a/run.lisp.evidence/2026-11-20T220155Z-9b0a/1/6/captures/synchronized-output-2026-rendering-sync-holds-until-explicit-release--demo-before.png)
+![Hold keeps WAIT; explicit release shows DONE on kitty in an isolated X11 window (test demo)](../media/51/513df8e6882cd7b3ea0fad48fdf6194952494b298c7c91d1b2112e301ec2abaa.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

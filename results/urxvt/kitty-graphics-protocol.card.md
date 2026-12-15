@@ -33,21 +33,21 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](../media/71/71a9a156f93ea74922e5a772d42a6b3666dc9cfd266a67e7d0e02fa88c756579.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](../media/d8/d8cfdd20705ac30b78814178b1af59737877162bd25938804e64e820657f3a81.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](../media/2a/2a2489a4c0aca1fda9e459960a3e6b8f4bfae128ba587006fc0e8fdc33aa02d2.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](../media/55/55fc10c291ac90b4110e53631a995d2e78e88e48c9fd58c11360f9e09ed4bf66.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](../media/0d/0d2e187d72b65b3c6131cee3179f229833ab1fd0c0a4e3a9a7dfce19dde5f194.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-reference.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](../media/be/be59f1d165d4dd38c854bc66d34583d12a1ea3268f5a26f4b8e88a7b45274e75.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-proof.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](../media/66/66bd1a071447492188405426b8a12542d172f02c486adc63ab14f752c78f9763.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](../media/4e/4ef9bb5a8ea1e664ce5c50198cf80f3440d4055bb59c159aed8ce85e33025550.png)
 
 **Why this could not be scored**
 
@@ -82,7 +82,7 @@ A program can send one red dot as a trial picture. The terminal should report th
 
 **What you should see:** The picture trial is invisible. Expected reply and Observed reply should both identify the trial image and end in OK. The terminal is also asked to identify itself after the trial so a missing graphics reply cannot leave the program waiting indefinitely.
 
-![Trying a tiny picture without keeping it on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T083054Z-cb2a/urxvt-lowmem-kitty-graphics-protocol.lisp.evidence/2026-11-17T083054Z-cb2a/1/4/captures/kitty-graphics-protocol-graphics-query-rgb-replies--demo.png)
+![Trying a tiny picture without keeping it on rxvt-unicode in an isolated X11 window (test demo)](../media/6d/6def820203d744f0ff9d8db461d67102aa2252ca1ba8330e295b737b0862c86e.png)
 
 **What went wrong**
 
@@ -114,7 +114,7 @@ A picture request cannot name both an exact image and an image number. This tria
 
 **What you should see:** No picture should be drawn. Expected reply names EINVAL, and Observed reply should begin with the same identifier fields and EINVAL error name. Any explanation after the error name can differ or be absent.
 
-![Rejecting two conflicting picture identifiers on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T083054Z-cb2a/urxvt-lowmem-kitty-graphics-protocol.lisp.evidence/2026-11-17T083054Z-cb2a/1/6/captures/kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix--demo.png)
+![Rejecting two conflicting picture identifiers on rxvt-unicode in an isolated X11 window (test demo)](../media/c6/c63fc994b5b29d490c08f63138dfd23d052bb75b6ff65939ba4864a88c10a4d6.png)
 
 **What went wrong**
 
@@ -146,7 +146,7 @@ Trying a picture is different from saving it. After a successful trial, this pro
 
 **What you should see:** No picture should be drawn. The trial first receives OK. Expected reply then names ENOENT for the attempted display, and Observed reply should start with that same image, placement and error name.
 
-![A trial picture is not saved for later display on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T083054Z-cb2a/urxvt-lowmem-kitty-graphics-protocol.lisp.evidence/2026-11-17T083054Z-cb2a/1/8/captures/kitty-graphics-protocol-graphics-query-does-not-store--demo.png)
+![A trial picture is not saved for later display on rxvt-unicode in an isolated X11 window (test demo)](../media/71/7148ad73d98d77b54471fe75066afb8c53fe102e275c558d13a6d115d78c5f9c.png)
 
 **What went wrong**
 
@@ -178,7 +178,7 @@ Programs can upload a small picture now and display it later. This trial sends a
 
 **What you should see:** Only the text labels should be visible; this is a save-only request, not a display request. Expected reply and Observed reply should identify the saved image and end in OK. This reply check does not prove that a picture can be drawn.
 
-![Saving a picture without asking to show it on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T083054Z-cb2a/urxvt-lowmem-kitty-graphics-protocol.lisp.evidence/2026-11-17T083054Z-cb2a/1/10/captures/kitty-graphics-protocol-graphics-transmission-acknowledged--demo.png)
+![Saving a picture without asking to show it on rxvt-unicode in an isolated X11 window (test demo)](../media/1e/1e2b5eeda7841c9e9200429dc35d0b09254c6456c3d439aa4cc1b7c5e9292d24.png)
 
 **What went wrong**
 
@@ -210,7 +210,7 @@ After saving a two-by-two red picture, the program asks to put it at a labelled 
 
 **What you should see:** A tiny red square should sit at row 12, column 10, immediately below the location label. Expected reply and Observed reply should end in OK and name the same image and placement. The scored claim here is the reply, not the square appearance.
 
-![Acknowledging a request to show a saved red square on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T083054Z-cb2a/urxvt-lowmem-kitty-graphics-protocol.lisp.evidence/2026-11-17T083054Z-cb2a/1/12/captures/kitty-graphics-protocol-graphics-placement-acknowledged--demo.png)
+![Acknowledging a request to show a saved red square on rxvt-unicode in an isolated X11 window (test demo)](../media/70/701a00915852835bad3468a98f6d8adafc8866279d34d22380b970df742960b3.png)
 
 **What went wrong**
 
@@ -242,7 +242,7 @@ An application may accidentally request an image the terminal does not have. The
 
 **What you should see:** No picture should be drawn. Expected reply names ENOENT for the requested picture and placement, and Observed reply should begin with those same identifiers and error name. The explanation after the colon is not prescribed.
 
-![Asking for a picture that was never saved on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T083054Z-cb2a/urxvt-lowmem-kitty-graphics-protocol.lisp.evidence/2026-11-17T083054Z-cb2a/1/14/captures/kitty-graphics-protocol-graphics-missing-image-enoent--demo.png)
+![Asking for a picture that was never saved on rxvt-unicode in an isolated X11 window (test demo)](../media/70/70ca3e62ed733255a134679c3809d05bb3d659f802670b507f9be89bcbdbf00a.png)
 
 **What went wrong**
 
@@ -274,7 +274,7 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 
 **What you should see:** No picture should remain or appear. The upload first receives OK. After deletion, Expected reply names ENOENT for the display attempt, and Observed reply should begin with the same identifiers and error name.
 
-![Removing a saved picture so it cannot be shown again on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T083054Z-cb2a/urxvt-lowmem-kitty-graphics-protocol.lisp.evidence/2026-11-17T083054Z-cb2a/1/16/captures/kitty-graphics-protocol-graphics-delete-frees-image--demo.png)
+![Removing a saved picture so it cannot be shown again on rxvt-unicode in an isolated X11 window (test demo)](../media/ea/ea6bbe45537bf0e80553e8764512ba69b28870c890f4e72b67cc9fa44d4817fa.png)
 
 **What went wrong**
 

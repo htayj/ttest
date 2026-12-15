@@ -103,7 +103,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Indic conjuncts have a two-cell measurement cap on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T140546Z-dce3/run.lisp.evidence/2026-11-17T140546Z-dce3/1/1/captures/wcwidth-spec-width-indic--demo.png)
+![Indic conjuncts have a two-cell measurement cap on foot on an isolated Wayland display (test demo)](../media/c6/c64e84e82ec432dc110098e2116de707663dbe5cd136fc8eaee285f9bbbaf96f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -130,7 +130,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Combining marks add no cells on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T141058Z-6b7b/run.lisp.evidence/2026-11-17T141058Z-6b7b/1/1/captures/wcwidth-spec-width-marks--demo.png)
+![Combining marks add no cells on foot on an isolated Wayland display (test demo)](../media/ae/ae93594fef470f2b8b3a047f84567d3836845a0cfc8979c8b067414ad53ecd9a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -183,7 +183,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Narrow printable samples take one cell on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T142542Z-69d6/run.lisp.evidence/2026-11-17T142542Z-69d6/1/1/captures/wcwidth-spec-width-narrow--demo.png)
+![Narrow printable samples take one cell on foot on an isolated Wayland display (test demo)](../media/4b/4b511d52dfa8141806d3c6329457c5395ae1449be2eabcc2e8cda4fc9fda6e48.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -210,7 +210,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Regional indicators pair into two-cell flags on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T142616Z-05c3/run.lisp.evidence/2026-11-17T142616Z-05c3/1/1/captures/wcwidth-spec-width-regional--demo.png)
+![Regional indicators pair into two-cell flags on foot on an isolated Wayland display (test demo)](../media/b3/b3b3a246d720e489dab51605629d2419ee30c1ad578157bd12ff073e6c55fdc0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -237,7 +237,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Isolated spacing marks have zero measured advance on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T142734Z-49d3/run.lisp.evidence/2026-11-17T142734Z-49d3/1/1/captures/wcwidth-spec-width-spacing-marks--demo.png)
+![Isolated spacing marks have zero measured advance on foot on an isolated Wayland display (test demo)](../media/8a/8afef1e906e38661c7f0f55a53bf73aaa87fedeaa1dd6dd22e3a9bbb6167f5d3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -264,7 +264,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Text-style selectors can narrow eligible symbols on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T142809Z-beb4/run.lisp.evidence/2026-11-17T142809Z-beb4/1/1/captures/wcwidth-spec-width-vs15--demo.png)
+![Text-style selectors can narrow eligible symbols on foot on an isolated Wayland display (test demo)](../media/f8/f8baf2ab2bcca8788f7837daa88bdf5050c8503c1703f06afe66bd3cf1f89646.png)
 
 **What went wrong**
 
@@ -293,7 +293,7 @@ The ruler starts at the sample's left edge. The line below contains the listed c
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Emoji-style selectors widen eligible narrow symbols on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T142844Z-ad3d/run.lisp.evidence/2026-11-17T142844Z-ad3d/1/1/captures/wcwidth-spec-width-vs16--demo.png)
+![Emoji-style selectors widen eligible narrow symbols on foot on an isolated Wayland display (test demo)](../media/6c/6c508e2fecf2d305ac48c9315f844027a9809b1fd4801c68779ccd4931bd683f.png)
 
 **What went wrong**
 

@@ -30,7 +30,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T222203Z-d04c/run.lisp.evidence/2026-11-20T222203Z-d04c/1/2/captures/xterm-modified-keys-encoding-modify-other-keys-level-one--demo.png)
+![Spelling out Control-1 on kitty in an isolated X11 window (test demo)](../media/ce/ce2af398b00c1fbc092b6b09b05e0c93ec1e2ab25447baec1613894fbe2bc642.png)
 
 **What went wrong**
 
@@ -62,7 +62,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T222203Z-d04c/run.lisp.evidence/2026-11-20T222203Z-d04c/1/4/captures/xterm-modified-keys-encoding-modify-other-keys-level-two--demo.png)
+![Telling Control-Space apart from a zero byte on kitty in an isolated X11 window (test demo)](../media/63/632b665ac9504739ac7261f237bf0f23cb93fae55ad3f3e9cbd83c4c4f73f9ce.png)
 
 **What went wrong**
 
@@ -94,7 +94,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T222203Z-d04c/run.lisp.evidence/2026-11-20T222203Z-d04c/1/6/captures/xterm-modified-keys-encoding-format-other-keys-selects-csi-u--demo.png)
+![Changing the spelling of Control-1 on kitty in an isolated X11 window (test demo)](../media/f9/f9692f7b373829129dc7219fba0d06e9c2c0cdb83b25085c9bfc5370cb745a35.png)
 
 **What went wrong**
 
@@ -126,7 +126,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T222203Z-d04c/run.lisp.evidence/2026-11-20T222203Z-d04c/1/9/captures/xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys--demo.png)
+![Asking the keyboard to report Ctrl and Alt combinations in full on kitty in an isolated X11 window (test demo)](../media/78/78f6d852c7b52986b81328b106c0aec094b5afecd06b89a62ee78a32418227a7.png)
 
 **What went wrong**
 
@@ -160,7 +160,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-![Asking for the keyboard setting through the general settings report on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T222203Z-d04c/run.lisp.evidence/2026-11-20T222203Z-d04c/1/11/captures/xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss--demo.png)
+![Asking for the keyboard setting through the general settings report on kitty in an isolated X11 window (test demo)](../media/4a/4a6d40bcbf795917dc550ae5861197d32f7a488929c625b3663314b76aea6cba.png)
 
 **What went wrong**
 

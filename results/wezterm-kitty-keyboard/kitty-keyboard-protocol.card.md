@@ -42,7 +42,7 @@ Changing the active layout changes which letter the key produces. The demo holds
 
 **What you should see:** The first byte line shows Kitty's expected report: 122 names lowercase Z and 121 names lowercase Y. The empty slot between the two colons means there is no shifted letter. The second line shows what the terminal actually sent. ESC names the escape byte.
 
-![A shortcut can report its US key position on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T145755Z-8554/run.lisp.evidence/2026-11-27T145755Z-8554/1/2/captures/kitty-keyboard-protocol-keyboard-base-layout-alternate-key--demo.png)
+![A shortcut can report its US key position on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/05/05696533ce9f6947fa73f0caaff0be356ec9084981b75dff7fa1303fab6b7b59.png)
 
 Rows expected: 1. Stimuli admitted: 3. Stimuli proven delivered: 3. Rows matched: 1.
 
@@ -71,7 +71,7 @@ Disambiguation gives shortcuts and Escape explicit reports, so programs can dist
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Distinguishing shortcuts from typed text on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T110257Z-5724/run.lisp.evidence/2026-11-27T110257Z-5724/1/9/captures/kitty-keyboard-protocol-keyboard-disambiguated-ascii-chords--demo.png)
+![Distinguishing shortcuts from typed text on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/04/0406442e92080a2276f9d740fb168a110d512e4c86e832b04ae96d3a81888839.png)
 
 - Test *escape*: Neither cold run matched the expected response.
 - Test *i*: Neither cold run matched the expected response.
@@ -155,7 +155,7 @@ With ambiguous key encodings turned off, the terminal sends the defined code for
 
 **What you should see:** The gesture is shown above two byte lines. The reference line lists the bytes expected from Kitty, and the captured line lists the bytes the terminal sent. ESC names the escape byte.
 
-![Codes for keys that do not type text on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T150526Z-18f9/run.lisp.evidence/2026-11-27T150526Z-18f9/1/7/captures/kitty-keyboard-protocol-keyboard-functional-key-codes--demo.png)
+![Codes for keys that do not type text on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/69/69ff84b01b2f6d82453f9ebca2d32b92aec1e1265ea180958c33e025fb1d6e6b.png)
 
 - Test *media-track-next*: Neither cold run matched the expected response.
 - Test *media-track-previous*: Neither cold run matched the expected response.
@@ -278,7 +278,7 @@ Enter, Escape, Backspace, Tab and Space can send a single byte rather than a nam
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional Enter, Escape and Tab bytes on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T110630Z-a82a/run.lisp.evidence/2026-11-27T110630Z-a82a/1/7/captures/kitty-keyboard-protocol-keyboard-legacy-c0-keys--demo.png)
+![Traditional Enter, Escape and Tab bytes on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/de/de9b84a622b32d3bf08c81c2a4f522d43f0aaf6a04a831e352c54995037caf9c.png)
 
 - Test *enter*: Neither cold run matched the expected response.
 - Test *escape*: Neither cold run matched the expected response.
@@ -329,7 +329,7 @@ Control changes selected letters, punctuation and digits into control bytes. Som
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Which bytes Control shortcuts send on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T112036Z-ae19/run.lisp.evidence/2026-11-27T112036Z-ae19/1/6/captures/kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map--demo.png)
+![Which bytes Control shortcuts send on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/1b/1be8a3e30dbb6d016136fa0559969ecbaec1783321d4031c2fa2d5e170e1dc7b.png)
 
 - Test *space*: Neither cold run matched the expected response.
 
@@ -413,7 +413,7 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Arrow keys in normal mode on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T112326Z-ebbf/run.lisp.evidence/2026-11-27T112326Z-ebbf/1/8/captures/kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys--demo.png)
+![Arrow keys in normal mode on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/60/6045af93dee9734adcb2a1633acdce2ff9080fb9fd193b10364ac2ae7ff0386b.png)
 
 - Test *up*: Neither cold run matched the expected response.
 - Test *down*: Neither cold run matched the expected response.
@@ -470,7 +470,7 @@ Insert, Delete, Page Up, Page Down and Menu identify themselves with a number an
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional editing-key reports on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T112619Z-9944/run.lisp.evidence/2026-11-27T112619Z-9944/1/2/captures/kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys--demo.png)
+![Traditional editing-key reports on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/a1/a116ef4d2afc336fbfc7831905071e045f1621fac85846d84855d8d60e9c2fb0.png)
 
 - Test *menu*: Neither cold run matched the expected response.
 - Test *demo*: Neither cold run matched the expected response.
@@ -509,7 +509,7 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional function-key reports on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T112911Z-538a/run.lisp.evidence/2026-11-27T112911Z-538a/1/3/captures/kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12--demo.png)
+![Traditional function-key reports on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/7d/7d2f3e2aca1f1532e55d22d11a41dc4c442e74dae61a02bafe6ac16e0527d16d.png)
 
 - Test *f11*: Neither cold run matched the expected response.
 - Test *f12*: Neither cold run matched the expected response.
@@ -617,7 +617,7 @@ A modifier can turn a letter, digit or punctuation key into its shifted characte
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional shortcuts on printable keys on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T114540Z-cf21/run.lisp.evidence/2026-11-27T114540Z-cf21/1/3/captures/kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix--demo.png)
+![Traditional shortcuts on printable keys on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/2c/2c775d37a40cc6b0179065629095ace7f859ca04a389927ffeb636735b781ede.png)
 
 - Test *period*: Neither cold run matched the expected response.
 - Test *slash*: Neither cold run matched the expected response.
@@ -656,7 +656,7 @@ An escape-code report can name the active locks. A regular text key can still ty
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-![Caps Lock and Num Lock in key reports on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T151323Z-cb92/run.lisp.evidence/2026-11-27T151323Z-cb92/1/11/captures/kitty-keyboard-protocol-keyboard-lock-modifier-bits--demo.png)
+![Caps Lock and Num Lock in key reports on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/0e/0ec6399a08da7102dde4ec182348b66a55040fbcad3dace51dce9a62fcbaa59f.png)
 
 - Test *caps-lock*: Neither cold run matched the expected response.
 - Test *num-lock*: Neither cold run matched the expected response.
@@ -767,7 +767,7 @@ Kitty reports both lowercase i and uppercase I for Ctrl+Shift+I, but only lowerc
 
 **What you should see:** The gesture is shown above two byte lines. The reference line lists the bytes expected from Kitty, and the captured line lists the bytes the terminal sent. ESC names the escape byte.
 
-![How Shift changes a shortcut report on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T151856Z-92d9/run.lisp.evidence/2026-11-27T151856Z-92d9/1/3/captures/kitty-keyboard-protocol-keyboard-shifted-alternate-key--demo.png)
+![How Shift changes a shortcut report on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/cd/cd21263c40dda51a024da5b4c309d5f8f10e312e95e3d484dd0fa1f748489f91.png)
 
 Rows expected: 1. Stimuli admitted: 2. Stimuli proven delivered: 2. Rows matched: 1.
 
@@ -796,7 +796,7 @@ Super, Hyper and Meta each have their own modifier bit. Pressing them together c
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-![Separate bits for Super, Hyper and Meta on WezTerm with the kitty keyboard protocol turned on (test demo)](pairs/2026-11-27T151856Z-92d9/run.lisp.evidence/2026-11-27T151856Z-92d9/1/8/captures/kitty-keyboard-protocol-keyboard-super-hyper-meta-mask--demo.png)
+![Separate bits for Super, Hyper and Meta on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/bc/bc2f906d5e92879fdd384a299775a090f84da243cc1188f588c7c1241df4ce6d.png)
 
 - Test *super*: Neither cold run matched the expected response.
 - Test *hyper*: Neither cold run matched the expected response.

@@ -27,7 +27,7 @@ Programs can briefly hold visible updates while drawing. This example turns that
 
 **What you should see:** The terminal answer should say the switch is reset (2), matching Correct answer. The scored check also asks while the switch is set.
 
-![Remembering the screen-update switch on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135207Z-9d18/run.lisp.evidence/2026-11-17T135207Z-9d18/1/1/captures/synchronized-output-2026-modes-sync-mode-is-stored--demo.png)
+![Remembering the screen-update switch on foot on an isolated Wayland display (test demo)](../media/77/77325ed9f365bba8dc22917385412931a8c5594e22adb4db4afd9d6f22200ea9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -54,7 +54,7 @@ Holding the visible picture must not stop the terminal reading drawing instructi
 
 **What you should see:** ABC appears on row 5 after release. Terminal answered should report row 5, column 13; that answer was collected before the hold was released.
 
-![Drawing commands still run while updates are held on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T135330Z-5b9e/run.lisp.evidence/2026-11-17T135330Z-5b9e/1/1/captures/synchronized-output-2026-reports-sync-keeps-parser-running--demo.png)
+![Drawing commands still run while updates are held on foot on an isolated Wayland display (test demo)](../media/75/75edee614bf3c5b12299b8949f712f9afb80b69e9c1a3bb1c25e810eadb391fa.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -44,7 +44,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T204931Z-d9de/run.lisp.evidence/2026-11-18T204931Z-d9de/1/5/captures/ecma-48-cursor-cup--demo.png)
+![Jumping the cursor to a row and column on xterm acting as a colour VT525 (test demo)](../media/52/523849fbd22f2951a242dc28672c69219d0c5a3fe4ab953064c3c165802e4bc2.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -71,7 +71,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T205752Z-d9a9/run.lisp.evidence/2026-11-18T205752Z-d9a9/1/5/captures/ecma-48-cursor-cup-default-parameters--demo.png)
+![Leaving out the row or column of a cursor jump on xterm acting as a colour VT525 (test demo)](../media/c3/c3f20008331f2244ff09b8a51809f476c8bffb9db3ee948dc0539c621a495d5d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -120,7 +120,7 @@ A program can ask xterm which model it is imitating and which version it runs. x
 
 **What you should see:** The page asks for model and version information. Expected shows ESC \[ &gt; followed by three numbers separated by semicolons and a final c. Observed shows the actual coded reply on row 7. The numbers may differ from the labels, but there must be exactly three.
 
-![Three numbers in xterm's model and version answer on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T203207Z-5cea/run.lisp.evidence/2026-11-18T203207Z-5cea/1/1/captures/xterm-queries-da2-has-three-parameters--demo.png)
+![Three numbers in xterm's model and version answer on xterm acting as a colour VT525 (test demo)](../media/ac/acc0c991380ef6d710ecfb930b57786df207f5b133aff2d8a3436015e6cfb38f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -147,7 +147,7 @@ A physical terminal can have a factory identification number. xterm does not inv
 
 **What you should see:** Expected shows ESC P ! | followed by eight zeros and ESC backslash. Observed on row 7 should show the same coded answer. A different unit number or no answer does not match xterm's documented policy.
 
-![xterm's unit number is eight zeros on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T203326Z-2c44/run.lisp.evidence/2026-11-18T203326Z-2c44/1/1/captures/xterm-queries-da3-uses-zero-unit-id--demo.png)
+![xterm's unit number is eight zeros on xterm acting as a colour VT525 (test demo)](../media/45/45128e15301c52fbf6e477715f2394c0f8ab094d89027868f773782b3f87ab64.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -174,7 +174,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T203518Z-8f28/run.lisp.evidence/2026-11-18T203518Z-8f28/1/1/captures/xterm-mouse-events-normal-reports-press-release--demo.png)
+![Reporting a mouse press and release on xterm acting as a colour VT525 (test demo)](../media/15/15e571e7d1a65627d3ea117b70975a2a908285f49ca3cab283367aefa879ed34.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -201,7 +201,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T203612Z-08c0/run.lisp.evidence/2026-11-18T203612Z-08c0/1/1/captures/xterm-mouse-events-highlight-handshake-completes--demo.png)
+![Finishing a mouse selection handshake on xterm acting as a colour VT525 (test demo)](../media/33/33126141499c055163cb58f466ec233dd7d4b5c0b7fb7801a527c13ac92db35b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -228,7 +228,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T203710Z-8163/run.lisp.evidence/2026-11-18T203710Z-8163/1/1/captures/xterm-mouse-events-button-motion-requires-button--demo.png)
+![Reporting motion only while a button is held on xterm acting as a colour VT525 (test demo)](../media/34/34f51ed7366dd39d889636b20402d329124b2bcafd7cef1c064b09f257579586.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -255,7 +255,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T203807Z-a267/run.lisp.evidence/2026-11-18T203807Z-a267/1/1/captures/xterm-mouse-events-any-motion-reports-movement--demo.png)
+![Reporting motion without a held button on xterm acting as a colour VT525 (test demo)](../media/82/82e388bedbf83339d8e90bf7c6b15e1df5009738e47d5d87796b3d9e2a088108.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -282,7 +282,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T203903Z-4d74/run.lisp.evidence/2026-11-18T203903Z-4d74/1/1/captures/xterm-mouse-events-utf8-encodes-coordinates--demo.png)
+![Encoding a distant mouse column as UTF-8 on xterm acting as a colour VT525 (test demo)](../media/36/36297b5b8c6bf56b11c99886b355b37c0248a6a6d6b4781b69c5403c68eb51d5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -309,7 +309,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T204003Z-3ab9/run.lisp.evidence/2026-11-18T204003Z-3ab9/1/1/captures/xterm-mouse-events-sgr-encodes-press-release--demo.png)
+![Distinguishing mouse press from release on xterm acting as a colour VT525 (test demo)](../media/64/64fce4673219ba1249a5b094a627f615a80bdee08fdd5ca0c95ecfc56aa65cb9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -336,7 +336,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T204059Z-783c/run.lisp.evidence/2026-11-18T204059Z-783c/1/1/captures/xterm-mouse-events-urxvt-encodes-coordinates--demo.png)
+![Writing mouse coordinates as decimal numbers on xterm acting as a colour VT525 (test demo)](../media/0c/0ca490bd858d9c4f0364f0397dc30b1271a4372639daf83384f88a831fe12132.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -363,7 +363,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T204155Z-30ef/run.lisp.evidence/2026-11-18T204155Z-30ef/1/1/captures/xterm-mouse-events-sgr-pixel-uses-text-pixels--demo.png)
+![Reporting mouse position in pixels on xterm acting as a colour VT525 (test demo)](../media/69/69a2dc23ec7be2b2b6081b921534db3aded2e87e2da35d5fb2057fc9de4bc41e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -390,7 +390,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T204252Z-6616/run.lisp.evidence/2026-11-18T204252Z-6616/1/1/captures/xterm-mouse-events-focus-reports-transitions--demo.png)
+![Reporting when the window loses and regains focus on xterm acting as a colour VT525 (test demo)](../media/c4/c4439bb5c4db7d47ccbe289106452a907f4015d28e1017baa250c9cb28069cfc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -417,7 +417,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T204349Z-8c70/run.lisp.evidence/2026-11-18T204349Z-8c70/1/1/captures/xterm-modified-keys-encoding-modify-other-keys-level-one--demo.png)
+![Spelling out Control-1 on xterm acting as a colour VT525 (test demo)](../media/23/23293a284b91b66667590708a037619a5f9e132d197236aa76c576d11d637a5c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -444,7 +444,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T204443Z-33c8/run.lisp.evidence/2026-11-18T204443Z-33c8/1/1/captures/xterm-modified-keys-encoding-modify-other-keys-level-two--demo.png)
+![Telling Control-Space apart from a zero byte on xterm acting as a colour VT525 (test demo)](../media/65/6563af356da01fdf07ccaa8595ff4a3490dab6c47cec54a4b85ce190b4bf3b1c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -471,7 +471,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T204536Z-edf0/run.lisp.evidence/2026-11-18T204536Z-edf0/1/1/captures/xterm-modified-keys-encoding-format-other-keys-selects-csi-u--demo.png)
+![Changing the spelling of Control-1 on xterm acting as a colour VT525 (test demo)](../media/cd/cd41e5dab75b6fce0fa40a8453ff423279cfbd2b9df9bc77abf0060d7c23bd8a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -498,7 +498,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T204630Z-04d2/run.lisp.evidence/2026-11-18T204630Z-04d2/1/1/captures/bracketed-paste-events-paste-wraps-when-enabled--demo.png)
+![Marking pasted text on xterm acting as a colour VT525 (test demo)](../media/a4/a44504310579a8e2e2ab4c60c2aa1ac0a247f8152acdade3936616d13074f925.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -525,7 +525,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on xterm acting as a colour VT525 (test demo)](pairs/2026-11-18T204724Z-bae0/run.lisp.evidence/2026-11-18T204724Z-bae0/1/1/captures/bracketed-paste-events-paste-unwrapped-when-disabled--demo.png)
+![Leaving pasted text unmarked on xterm acting as a colour VT525 (test demo)](../media/fc/fcf8cabd6318ab5ff6746bfdaa0dfe3627bf5a742a78b6d1900047473e96aae9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 

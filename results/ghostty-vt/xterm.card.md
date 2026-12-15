@@ -93,7 +93,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-48/cursor/cup--demo.svg)
+![Jumping the cursor to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/17/175fa8869d9e0099d74e324d59321c3f85a34af0142d3baf009ecf12def4cc69.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -156,7 +156,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-48/cursor/cup-default-parameters--demo.svg)
+![Leaving out the row or column of a cursor jump on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/07/07bcccfcef24260b4834d4723a1c621ebf812c8cf1a792cb51c834173b63e94a.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -219,7 +219,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-48/reports/cpr-reply--demo.svg)
+![Asking the terminal where the cursor is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/51/514949d6ac552f5829388ccea1aa8ca269d93ec965cf95d1be08667b85df94c6.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -282,7 +282,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-48/sgr/sgr-one-selects-bold--demo.svg)
+![Bold text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/f1/f10bcbfff9657b1a281b882b9af798dd30c877ce1821fb9022e0ac2df0d89bbf.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -347,7 +347,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-48/sgr/sgr-four-selects-underline--demo.svg)
+![Underlined text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ed/ed178acadd50570189ea7bbe917fea38744de2b1769e4629b823ed6d4d563cf5.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -414,7 +414,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Blinking text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-48/sgr/sgr-five-selects-blink--demo.svg)
+![Blinking text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/58/58e4c0740df1336cf399d5a4bb57aba56f922bb55bf31bd55b0e8a55f75c4ceb.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -479,7 +479,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-48/sgr/sgr-seven-selects-negative-image--demo.svg)
+![Reverse-video text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/c1/c145e8b620faf27ade0c3a3176be9dfcafe26b300b121d22b122206bb2d2a577.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -546,7 +546,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Switching all text styles off at once on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-48/sgr/sgr-zero-cancels-all-renditions--demo.svg)
+![Switching all text styles off at once on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/14/1470cc38d65a61b5ffd13c529408a8d40ff9b4097c277fb53287086bfa0eae0f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -614,7 +614,7 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Switching one text style off on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition--demo.svg)
+![Switching one text style off on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/13/13a1cdc46c4fcc1ca6298f44d833338aaa5dd09cd0a047d41108f47f62b7fce0.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -682,7 +682,7 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.svg)
+![Switching the main character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/41/415d11c014e3e9f4bd4f9a261bd64a5e0131f318b32802fbe7796aeec1bf7a2f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -747,7 +747,7 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-35/designation/scs-into-g1-waits-for-shift-out--demo.svg)
+![Loading the second character set does not switch to it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/40/403ac25c624e50bbaf094c4387ef79076c58e54e2bc683fda6ac9d74d7148323.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -812,7 +812,7 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.svg)
+![Flipping between the two character sets on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/98/98a32bc493e82a46ca95f637e3997ff8b5a75653392dfe1609a0b1ef12c62d25.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -877,7 +877,7 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-35/designation/designation-survives-locking-shifts--demo.svg)
+![Switching sets does not forget what was loaded on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/05/05828f26e32e61c62b02b32e949bb32ccb627ad24fa69906ad6bc7594849dfeb.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -942,7 +942,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-35/invocation/ls2-invokes-g2-until-shift-in--demo.svg)
+![Using character slot G2 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/98/98b828d875f3c5e26d3952517eaacd6ce8d1bbd2734a364e24e55fe7f520536e.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1007,7 +1007,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-35/invocation/ss2-invokes-g2-for-one-character--demo.svg)
+![Using character slot G2 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/56/5618e17c46d851ef41b70ef7a20fd83f3ca620f3063addf91878c5cde012ba16.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1072,7 +1072,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-35/invocation/ls3-invokes-g3-until-shift-in--demo.svg)
+![Using character slot G3 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/c9/c942c8bc21cdd525c74b2ad891dc9705a4eb738b8d7e64fdb3a912fe168e1d6b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1137,7 +1137,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/ecma-35/invocation/ss3-invokes-g3-for-one-character--demo.svg)
+![Using character slot G3 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/94/9432c4f52f6b6e3fea0377d1bbd635b3da35ad85594625437b905ffe3819a539.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1202,7 +1202,7 @@ A program can ask xterm which model it is imitating and which version it runs. x
 
 **What you should see:** The page asks for model and version information. Expected shows ESC \[ &gt; followed by three numbers separated by semicolons and a final c. Observed shows the actual coded reply on row 7. The numbers may differ from the labels, but there must be exactly three.
 
-![Three numbers in xterm's model and version answer on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm/queries/da2-has-three-parameters--demo.svg)
+![Three numbers in xterm's model and version answer on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/fd/fd6bc543fce4190123ba431e3ab496c2ba0d6172b480e48ec6ec2933d18abe8d.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1265,7 +1265,7 @@ A physical terminal can have a factory identification number. xterm does not inv
 
 **What you should see:** Expected shows ESC P ! | followed by eight zeros and ESC backslash. Observed on row 7 should show the same coded answer. A different unit number or no answer does not match xterm's documented policy.
 
-![xterm's unit number is eight zeros on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm/queries/da3-uses-zero-unit-id--demo.svg)
+![xterm's unit number is eight zeros on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/21/21b9d8fb736538751940a05108ca8853c8b33d612699ce0b1b855f593305ddd0.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1328,7 +1328,7 @@ A program can save the current value of particular terminal settings, change the
 
 **What you should see:** Wrapping at the right edge (setting 7) was on; it was saved, switched off and then restored. Asked afterwards, the terminal must answer "DECRQM says ?7 is set (1)" on the line "Terminal answered:", like the line "Correct answer:" above it. "reset (2)" means the saved value was not put back.
 
-![Saving terminal settings and putting them back later on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm/modes/xtsave-xtrestore-private-modes--demo.svg)
+![Saving terminal settings and putting them back later on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/0b/0b2b84a49f018739aa030baaa17a9b629a40365f96698337332ec362d9c01663.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1391,7 +1391,7 @@ Terminals that can show pictures inside the text keep a set of colour slots for 
 
 **What you should see:** The terminal was asked how many colour slots it has for pictures. The line "Terminal answered:" must have the form of the line "Correct answer:" above it: ESC \[ ? 1 ;, a status number, and possibly ; and the number of slots, then S. Status 0 means success; xterm set up as a VT420, which has no picture support, answers ESC \[ ? 1 ; 3 S, status 3 meaning "not available". "(no answer)" means the terminal ignored the question.
 
-![Asking how many colours are available for pictures on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm/queries/xtsmgraphics-answers-in-same-form--demo.svg)
+![Asking how many colours are available for pictures on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/21/21f189a2d3412ce9a0b2d4359bcd9db8502cc865f60ddc2bf4d361cc4d39367f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1461,7 +1461,7 @@ Some terminal features, such as reading the clipboard or the window title, can b
 
 **What you should see:** The terminal was asked which feature groups are allowed. The line "Terminal answered:" (it may run over several lines) must start ESC \] 6 0 ; and continue with names separated by commas, such as a l l o w W i n d o w O p s, ending with ESC \\. xterm set up for ttest allows six groups. "(no answer)" means the terminal does not support the question.
 
-![Asking which risky features the user has allowed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm/queries/xtqallowed-lists-allowed-features--demo.svg)
+![Asking which risky features the user has allowed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/01/0155845054e34e814cfe8dedbada7fe1f2317dfc6321d102ed83003fb886c657.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1531,7 +1531,7 @@ A program can save the current text style, such as bold or underlined, change it
 
 **What you should see:** Row 6 shows three words written one after another: "bold" in bold letters, then "underlined-reverse" still bold but also underlined and in reverse colours, then "bold-again" in bold only, because the style was saved before the middle word and restored after it. If "bold-again" is underlined or reversed, the saved style was not restored. Below, the terminal was asked for its current style after the restore; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Saving the text style and getting it back later on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes--demo.svg)
+![Saving the text style and getting it back later on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/45/4573d1245455e94ed707da55226f28c4ce041a99671833ae19296701bfccfb92.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1601,7 +1601,7 @@ When a long command wraps onto a second line, deleting characters with backspace
 
 **What you should see:** Row 6 was filled with dots ending in a | in the last column, and an x after it wrapped to the start of row 7. Two backspaces were then sent and a # written. The # must have replaced the | at the end of row 6, with the cursor waiting there, and the x must still be at the start of row 7. If the # sits at the start of row 7 instead of the x, the backspace stopped at the edge.
 
-![Backspacing from the start of a line into the line above on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line--demo.svg)
+![Backspacing from the start of a line into the line above on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/27/27790b2efa4801fcb6d614af294186c12b212fd29edae210cdb97cf3980531b4.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1664,7 +1664,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/events/normal-reports-press-release--demo.svg)
+![Reporting a mouse press and release on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/7b/7bbbde0eaba244c2cd8c47a609ef285bf78eed36bf5b6ecd396ab9c646947850.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1727,7 +1727,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/events/highlight-handshake-completes--demo.svg)
+![Finishing a mouse selection handshake on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/a6/a6d14ffb57670f095f88c09a0d00fdb75db292111aee6684ebbecc88e3fdd4cf.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1795,7 +1795,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/events/button-motion-requires-button--demo.svg)
+![Reporting motion only while a button is held on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/1a/1a4226659ac2a842c88d249a5f557c6e05c4ac6f5c93136843f3e56896d3632b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1858,7 +1858,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/events/any-motion-reports-movement--demo.svg)
+![Reporting motion without a held button on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/65/651072222dcd8403fbf0632a60a8aac3947b2f9acf21f3200867eaf3bb3865bb.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1921,7 +1921,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/events/utf8-encodes-coordinates--demo.svg)
+![Encoding a distant mouse column as UTF-8 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/6b/6b08eceb6e5d608e03c9d36ebdc9e3021ed5f30e37d58c7d0c3232ba8b20798b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1984,7 +1984,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/events/sgr-encodes-press-release--demo.svg)
+![Distinguishing mouse press from release on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/a3/a3bf5d4e7ab0de06e08b006f2b18e487727b0a4c22d1b051062a3fe9c51bd253.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2047,7 +2047,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/events/urxvt-encodes-coordinates--demo.svg)
+![Writing mouse coordinates as decimal numbers on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ca/ca59b43f62249610ba44da9a999321a0aadd40803d23c9b2baeec9489dc52ddc.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2110,7 +2110,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/events/sgr-pixel-uses-text-pixels--demo.svg)
+![Reporting mouse position in pixels on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ff/ffa288879d138d7f09d21fb50de974902d415497d10d8c922c88b8e8a9b663f7.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2178,7 +2178,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/events/focus-reports-transitions--demo.svg)
+![Reporting when the window loses and regains focus on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/c5/c543ea6b53baddb878c11b78ea37ae121210455fac71fd1bc6488fcf8ab2a998.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2241,7 +2241,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/modes/mouse-tracking-modes-are-stored--demo.svg)
+![Turning mouse reporting on and off on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/c2/c28e2f27f49edc3972c4809a279f1f7863b4cdb37a1c27f41acc579c95443b2f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2304,7 +2304,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive--demo.svg)
+![Only one kind of mouse reporting at a time on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ae/aed3ebf520e3694152a4095d6b37ca8b1f77321f2e68e9b8fd69faa6e683af4d.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2374,7 +2374,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive--demo.svg)
+![Choosing how mouse reports are spelled on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/de/de64c6bb1c1dec2f980e2988366dd943e439267f530f0b4350a0848ce1e3b859.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2442,7 +2442,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-mouse/modes/focus-event-mode-is-stored--demo.svg)
+![Asking to be told when the window gains or loses focus on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/5c/5cceec3d4ea839a97c9a1632d3c7ae621b8284f24d0aa9ba90cf4a62238cf9ab.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2505,7 +2505,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-modified-keys/encoding/modify-other-keys-level-one--demo.svg)
+![Spelling out Control-1 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/12/12412e224de2c46cbf177cd6b8443359fdc660c21f5005e715a969c5ca3b7d72.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2573,7 +2573,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-modified-keys/encoding/modify-other-keys-level-two--demo.svg)
+![Telling Control-Space apart from a zero byte on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/87/875163696b5a6b4d103ce02947fbb40817c0393085c4f1451ac2fd521c2a53c7.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2641,7 +2641,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-modified-keys/encoding/format-other-keys-selects-csi-u--demo.svg)
+![Changing the spelling of Control-1 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/79/79ee1fdb4c5aa6d255b4dec1ca54957fee82592bd24639a5b7e85a450727e647.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2709,7 +2709,7 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2 and the terminal was asked for it: the first "Terminal answered:" line must read ESC \[ &gt; 4 ; 2 m. Then the setting was returned to its default and asked for again: the second line must read ESC \[ &gt; 4 ; 0 m. Each must match the "Correct answer:" line above it. A 0 in the first answer means the setting was ignored; "(no answer)" means the terminal cannot report it.
 
-![Asking the keyboard to report Ctrl and Alt combinations in full on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.svg)
+![Asking the keyboard to report Ctrl and Alt combinations in full on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ba/baf9f094d2387f996fe09f8dfd542108d3a096ec3c7953fb706b96fbfbc26c50.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2779,7 +2779,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-![Asking for the keyboard setting through the general settings report on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss--demo.svg)
+![Asking for the keyboard setting through the general settings report on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/37/378a4de74723824ed1fed8fc4f77f5968c08390c043f5a686beb28a13782c92b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2849,7 +2849,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/bracketed-paste/events/paste-wraps-when-enabled--demo.svg)
+![Marking pasted text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/09/09abb3f332c657ca4e717650a9ad5c4ba9f80985cb696f400c77b3286958652b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2912,7 +2912,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/bracketed-paste/events/paste-unwrapped-when-disabled--demo.svg)
+![Leaving pasted text unmarked on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/b7/b770d5d6c8e405d5ed378d035926586839347a708ea8cd9f9264de135ebc0e37.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2975,7 +2975,7 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/bracketed-paste/modes/bracketed-paste-mode-is-stored--demo.svg)
+![Asking to have pasted text marked as pasted on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/d5/d5e8a3a6b45c6709ed44f84e0872038f7ba2fca1ca3837dd728add9985c56325.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3038,7 +3038,7 @@ A program running in the terminal, even on another computer over ssh, can put te
 
 **What you should see:** The word ttest was put on the clipboard (sent as dHRlc3Q=, its base64 spelling), then the terminal was asked what the clipboard holds. The line "Terminal answered:" must read ESC \] 5 2 ; c ; d H R l c 3 Q = ESC \\, like the line "Correct answer:" above it. Other letters after c ; mean the clipboard holds something else; "(no answer)" means the terminal does not let programs read the clipboard, so the copy could not be checked.
 
-![Copying to the clipboard from a program, and reading it back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.svg)
+![Copying to the clipboard from a program, and reading it back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/7e/7e505969a8102456f37a25b9e15f2201b2f2f9e1d5f0f0863c5370eb9b7c650a.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3108,7 +3108,7 @@ The basic colours that programs ask for by number, such as "red", look different
 
 **What you should see:** The terminal was asked what colour entry 1 of its palette is (the colour programs get when they ask for red). The line "Terminal answered:" must start like the line "Correct answer:" above it, ESC \] 4 ; 1 ; r g b :, followed by three groups of hexadecimal digits for red, green and blue, and end with ESC \\. xterm's default red is c d c d / 0 0 0 0 / 0 0 0 0; other terminals have other reds. "(no answer)" means the terminal does not tell.
 
-![Asking what colour a palette entry really is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-color-control/colour/osc-four-reports-palette-colour--demo.svg)
+![Asking what colour a palette entry really is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/2b/2bd0681994aac5a50b3bdd708787d2f747c6bdf2cee088bc4a97cb1e3d0812e3.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3171,7 +3171,7 @@ A program can redefine a colour of the terminal's palette, for example so that "
 
 **What you should see:** The sentence on row 6 was written in palette colour 1, normally red, and colour 1 was then changed to a medium blue. The sentence must now be blue, not red. Below, the terminal was asked for colour 1; the line "Terminal answered:" must read ESC \] 4 ; 1 ; r g b : 0 0 0 0 / 8 0 8 0 / f f f f ESC \\, like the line "Correct answer:" above it. Red text, or an answer with other digits, means the colour was not changed.
 
-![Changing a colour of the terminal's palette on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.svg)
+![Changing a colour of the terminal's palette on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/b9/b9c29eb11017b30840c721da4e2c0f7982783ef8f07ce3c43d5ab6ae9b9d8937.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3234,7 +3234,7 @@ Apart from the numbered palette, a terminal has a default text colour and a defa
 
 **What you should see:** The default text colour was changed to yellow and the default background to dark navy blue, so the whole window must show yellow text on navy. Below, the terminal was asked for both; the two "Terminal answered:" lines must read ESC \] 1 0 ; r g b : f f f f / f f f f / 0 0 0 0 ESC \\ and ESC \] 1 1 ; r g b : 0 0 0 0 / 0 0 0 0 / 8 0 8 0 ESC \\, each like the "Correct answer:" line above it. The terminal's usual colours, or other digits, mean the change was ignored.
 
-![Changing the terminal's own text and background colours on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-color-control/colour/osc-ten-eleven-set-default-colours--demo.svg)
+![Changing the terminal's own text and background colours on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/e1/e1006368d12cac4411542a339d5f0709b02e9481823baa34957d2d87a377af79.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3297,7 +3297,7 @@ The original colour codes offer only eight colours. Most terminals also have a p
 
 **What you should see:** Three blocks are coloured from the 256-colour palette: bright red (colour 196) on row 5, deep blue (21) on row 6 and green (46) on row 7, each after a label saying which colour to expect. A missing, grey or wrongly coloured block means the colour number was not understood. Below, the terminal was asked for its current text colour after choosing colour 196; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Picking text and background colours from a 256-colour palette on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour--demo.svg)
+![Picking text and background colours from a 256-colour palette on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/5c/5c5757d5ee5b817edfaa529efe61b38297a72fb1867ef14fc2963038dca0e282.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3360,7 +3360,7 @@ Beyond a palette of fixed colours, a program can ask for any of about sixteen mi
 
 **What you should see:** Three blocks are painted with colours given as red, green and blue amounts: orange on row 5, teal on row 6 and purple on row 7, each after a label naming the colour. A missing or grey block, or one in a clearly different colour, means the amounts were not understood. Below, the terminal was asked for its current text colour after choosing orange; the line "Terminal answered:" must match the line "Correct answer:" above it (the colons in the answer are another spelling of the same colour).
 
-![Picking any colour by its red, green and blue amounts on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour--demo.svg)
+![Picking any colour by its red, green and blue amounts on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/57/5726f8852707a466ff84f8d1ade795645360ea03a8b6b24600c0c7eed9fa329f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3423,7 +3423,7 @@ The international standard that defines the extended colour codes separates thei
 
 **What you should see:** Three blocks are painted with colours given in the colon spelling: orange from the palette (colour 208) on row 5, sky blue by red, green and blue amounts on row 6, and the same sky blue with the optional colour-space number on row 7. A missing, grey or wrongly coloured block means that spelling was not understood. Below, the terminal was asked for its current text colour after choosing palette colour 100 in the colon spelling; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Picking colours with the standard colon spelling on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.svg)
+![Picking colours with the standard colon spelling on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/da/daa86b87fe78fe7a87bf0c6cce9fefdad839d4498d18cb2e4b24a9f6864fb3d6.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3486,7 +3486,7 @@ Full-screen programs such as editors and pagers switch to a separate, second scr
 
 **What you should see:** The cursor was put between the brackets on row 8, then the terminal switched to the second screen, moved the cursor elsewhere and switched back. The cursor must be resting between the brackets again, and all the text must be on screen as it was drawn. A cursor somewhere else means the position was not remembered.
 
-![Coming back from a full-screen program with the cursor where it was on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor--demo.svg)
+![Coming back from a full-screen program with the cursor where it was on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/c4/c4abc75fbb68aee0e3aa53f4b9f9885738f973c1a35e9ae1594ec55a41ee78f2.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3549,7 +3549,7 @@ When a full-screen program switches to the second screen, that screen is wiped f
 
 **What you should see:** The picture shows the second screen. Only the title and the explanation are on it; rows 6 and 8 are empty. Text there was written earlier on the second screen (row 6) and on the first screen (row 8) and says what went wrong if it is visible: row 6 means the second screen was not wiped, row 8 means the terminal did not switch screens at all.
 
-![A full-screen program starts on an empty second screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.svg)
+![A full-screen program starts on an empty second screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/10/1029373acec32c3d9e59f08ea476d6b52979b3a50ac80b4065ce6f6159c1657d.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3612,7 +3612,7 @@ While a full-screen program such as an editor runs on the second screen, the she
 
 **What you should see:** Row 6 reads "Normal screen text: this line must be back after the switch." The terminal switched to the second screen, filled rows 6 to 10 with a warning there, and switched back, so no warning about the second screen is visible. A visible warning means the terminal did not switch back, or never had a second screen and wrote over the first.
 
-![The shell's text comes back after a full-screen program exits on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit--demo.svg)
+![The shell's text comes back after a full-screen program exits on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/d9/d9e042bc3bda5d5d569a5b197bb87cd4186f585787ff231da7de908c52fabb40.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3675,7 +3675,7 @@ One of the ways to switch to the second screen wipes it on the way out. Whatever
 
 **What you should see:** The picture shows the second screen. A line was written on row 8 of the second screen and the terminal then left it with the wiping switch; now the second screen is shown again without wiping. Only the title and explanation should be visible: if row 8 says "If you can read this line, leaving the second screen did not wipe it", the wipe did not happen.
 
-![Leaving the second screen wipes it behind you on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit--demo.svg)
+![Leaving the second screen wipes it behind you on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/b8/b88cab4818361847fd0f6a233a16043d443483c30e933e4138c070446d8147c9.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3738,7 +3738,7 @@ Some terminal descriptions save and restore the cursor with the same family of c
 
 **What you should see:** The cursor was put between the brackets on row 8 and its position remembered; it was then moved elsewhere and told to return. The cursor must be resting between the brackets. A cursor somewhere else means the position was not remembered or not restored.
 
-![Remembering the cursor position with the screen-switching codes on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor--demo.svg)
+![Remembering the cursor position with the screen-switching codes on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ab/abbad0652530876dae5feac1c879172f9d8f935a085c66b5881bb6d748e9d662.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3801,7 +3801,7 @@ A program can give the terminal window a title, the text the desktop shows in th
 
 **What you should see:** The window title was set to ttest-title and the terminal was then asked what its title is. The line "Terminal answered:" must read ESC \] l t t e s t - t i t l e ESC \\, like the line "Correct answer:" above it: the small letter l marks a window title. Another title means it was not set; "(no answer)" means the terminal does not report its title, so the setting could not be checked.
 
-![Setting the window title on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-title/title/osc-two-sets-window-title--demo.svg)
+![Setting the window title on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/9b/9b3217c48031d8bd8c6e4c05a782848f25ee270538788079705ba9026314f1e0.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3869,7 +3869,7 @@ Besides the window title, a terminal keeps a second, shorter name for when the w
 
 **What you should see:** Both names were set to ttest-both in one go, then the terminal was asked for each. For the icon name the line "Terminal answered:" must read ESC \] L t t e s t - b o t h ESC \\ (capital L), and for the window title ESC \] l t t e s t - b o t h ESC \\ (small l), each matching the "Correct answer:" line above it. A different name on either line means only one of the two was set; "(no answer)" means the terminal does not report the name.
 
-![Setting the window title and the icon name together on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-title/title/osc-zero-sets-title-and-icon-label--demo.svg)
+![Setting the window title and the icon name together on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/fa/fa8a50a47ed069c0f2c1aae72590525a4c7d9d7acea108693d5d9fc999702066.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3939,7 +3939,7 @@ A program that changes the window title, such as an editor showing the file name
 
 **What you should see:** The title was set to ttest-first and saved, then changed to ttest-second, then the saved one was put back. Asked in between, the terminal must answer ESC \] l t t e s t - s e c o n d ESC \\; asked at the end, ESC \] l t t e s t - f i r s t ESC \\. Each "Terminal answered:" line must match the "Correct answer:" line above it. If the last answer still says ttest-second, the saved title was not put back; "(no answer)" means the terminal does not report its title.
 
-![Saving the window title and putting it back later on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.svg)
+![Saving the window title and putting it back later on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/db/dbecd68856db5a9e0c8b201989eeda01f9ae70450e75f6c95030d511fe548c3e.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4007,7 +4007,7 @@ A window title can contain characters that would confuse a program reading the t
 
 **What you should see:** The title was set to abc. With the hexadecimal setting on, asking for the title must give ESC \] l 6 1 6 2 6 3 ESC \\ (61, 62 and 63 are the codes of a, b and c); with it off again, ESC \] l a b c ESC \\. Each "Terminal answered:" line must match the "Correct answer:" line above it. Plain abc in the first answer means the setting was ignored; "(no answer)" means the terminal does not report its title.
 
-![Getting the window title back as hexadecimal digits on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.svg)
+![Getting the window title back as hexadecimal digits on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/45/45b8a7f38b9ad85ec7de790ba33105efd3b83e90499896afeb24c8cbda8346f1.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4080,7 +4080,7 @@ A terminal can add up the character codes in a rectangle of the screen and repor
 
 **What you should see:** An A was written on row 15 and the terminal was asked three times for the checksum of that one cell. First the default, which must read ESC P 1 ! ~ F F B F ESC \\ (the negative total); then, after switching to the plain total, ESC P 2 ! ~ 0 0 4 1 ESC \\ (41 is the code of A); then, after switching back, ESC P 3 ! ~ F F B F ESC \\ again. Each "Terminal answered:" line must match the "Correct answer:" line above it. The same number in all three answers means the switch did nothing; "(no answer)" means the terminal does not report checksums at all.
 
-![Switching how the screen checksum is worked out on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-queries/checksum/xtchecksum-bit-one-stops-negation--demo.svg)
+![Switching how the screen checksum is worked out on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/2d/2dd341fa78be5156cf021fc5c08bea02843d686acec257753ff362449dc01af7.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4148,7 +4148,7 @@ A program can ask the terminal which program it is and which version it runs, an
 
 **What you should see:** The terminal was asked for its name and version. The line "Terminal answered:" shows the reply character by character: it starts with ESC P &gt; |, then comes the terminal's name and version, and it ends with ESC \\. xterm 412 answers ESC P &gt; | X T e r m ( 4 1 2 ) ESC \\, the same as the line "Correct answer:" above it. Another terminal names itself instead, but the reply must still start with ESC P &gt; | and end with ESC \\. "(no answer)" means the terminal does not support the question.
 
-![Asking the terminal for its name and version on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-queries/queries/xtversion-reports-name-and-version--demo.svg)
+![Asking the terminal for its name and version on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/df/dfcee60153683fd4c9ddae63579f08a0735c33970d8ac073e86f03ee42a276c5.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4211,7 +4211,7 @@ Instead of trusting a database of terminal descriptions that may be out of date,
 
 **What you should see:** The terminal was asked how many colours it has (the capability Co, sent as the hexadecimal digits 4 3 6 f). The line "Terminal answered:" must start like the line "Correct answer:" above it: ESC P 1 + r, the name 4 3 6 f again, then =. After the = comes the number of colours in hexadecimal digits; xterm with 256 colours sends 3 2 3 5 3 6, the digits of "256", and the reply ends with ESC \\. A reply starting ESC P 0 + r means the terminal claims not to know the name; "(no answer)" means it does not support the question.
 
-![Asking the terminal for one of its capabilities by name on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-queries/queries/xtgettcap-answers-known-capability--demo.svg)
+![Asking the terminal for one of its capabilities by name on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/a3/a3ac9448930d3736b47472a745759641c5b92b163f9c2e3fbb82e2265e52e75b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4281,7 +4281,7 @@ When a program asks the terminal about a capability it does not know, the termin
 
 **What you should see:** The terminal was asked about a capability called zz, which no terminal has (sent as the hexadecimal digits 7 a 7 a). The line "Terminal answered:" must read ESC P 0 + r ESC \\, like the line "Correct answer:" above it; the 0 after ESC P means "not known". A reply with 1 instead of 0 claims a capability that does not exist, and "(no answer)" means the terminal left the question unanswered.
 
-![Being told plainly that a capability is unknown on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.svg)
+![Being told plainly that a capability is unknown on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/10/10f6dcf3bb16250112a27adc0ea8b361c83268c9beba6cbaef6746bbde99a9dc.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4349,7 +4349,7 @@ A program can ask the terminal which styles, such as bold or underline, are used
 
 **What you should see:** Row 5 holds AB in bold underlined letters followed by a plain C. The terminal was asked twice which styles the characters share. For A and B together the line "Terminal answered:" must read ESC \[ 0 ; 1 ; 4 m (bold is 1, underline is 4). For A, B and C together it must read ESC \[ 0 m, because the plain C shares no style with them. Each answer sits under its "Correct answer:" line; a different reply means the terminal reports styles the letters do not share, or misses ones they do.
 
-![Asking which text styles a stretch of the screen has on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-queries/queries/xtreportsgr-reports-common-attributes--demo.svg)
+![Asking which text styles a stretch of the screen has on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/40/40e6bdbb327fc92da3af9cdb2858483f05d6ead9275bc9c11108d49e6e7e698b.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4419,7 +4419,7 @@ A program can ask the terminal how many rows and columns of text fit on the scre
 
 **What you should see:** The terminal, whose screen is 24 rows by 80 columns, was asked for its size. The line "Terminal answered:" must read ESC \[ 8 ; 2 4 ; 8 0 t, like the line "Correct answer:" above it: 8 marks the kind of answer, then 24 rows and 80 columns. Other numbers mean the terminal reported the wrong size; "(no answer)" means it does not answer the question.
 
-![Asking how many rows and columns the screen has on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-winops/winops/xtwinops-18-reports-text-area-in-characters--demo.svg)
+![Asking how many rows and columns the screen has on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/1a/1af1a881f0f78f217b7f328c27147b95e6696673d21a0662ff92bdd8fb219afe.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4487,7 +4487,7 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 
 **What you should see:** The terminal was asked how much text would fit on its whole display. The line "Terminal answered:" must have the shape of the line "Correct answer:" above it: ESC \[ 9 ;, a number of rows, ;, a number of columns, and t. The numbers depend on the display and font (for example, xterm on a 1280 by 1024 display answers 78 rows and 213 columns) and describe the display, not the window; a window can extend beyond the display. A reply that does not start with 9, or "(no answer)", is a failure.
 
-![Asking how much text would fit on the whole display on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-winops/winops/xtwinops-19-reports-screen-in-characters--demo.svg)
+![Asking how much text would fit on the whole display on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/04/04e4fb4294ca83230187409fc8d5055950997d2f70339f48c535ddf8a2785594.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4555,7 +4555,7 @@ A program can ask how many pixels high and wide the text area is, and how big on
 
 **What you should see:** The terminal was asked two questions. For the size of the text area the line "Terminal answered:" must have the shape ESC \[ 4 ; height ; width t, and for the size of one character ESC \[ 6 ; height ; width t, as on the "Correct answer:" lines. The numbers depend on the font; for a 6 by 13 pixel font, such as xterm's fixed font, they are 312 by 480 and 13 by 6, and the text area is 24 rows times the character height and 80 columns times its width. A reply starting with another number, or "(no answer)", is a failure.
 
-![Asking how big the text area and one character are in pixels on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.svg)
+![Asking how big the text area and one character are in pixels on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ee/eef853b022797cd14e81e45bcea21ff9dbc3c6550271fe8288300a6bc0e82ef0.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4625,7 +4625,7 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 **What you should see:** The terminal, whose window is open on the screen, was asked whether it is open or minimised. The line "Terminal answered:" must read ESC \[ 1 t, like the line "Correct answer:" above it; 1 means open. ESC \[ 2 t would claim the window is minimised, and "(no answer)" means the terminal does not answer the question.
 
-![Asking whether the terminal window is open or minimised on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004352Z-717d/xterm.lisp.evidence/xterm-winops/winops/xtwinops-11-reports-window-state--demo.svg)
+![Asking whether the terminal window is open or minimised on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/d2/d255de73857a0f7c9d7c2894b17534db34d301446341755a53ad918fb2c6b1bf.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 

@@ -146,7 +146,7 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving back one character on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/201/captures/ecma-48-controls-bs-moves-back-one-position--demo.png)
+![Moving back one character on rxvt-unicode in an isolated X11 window (test demo)](../media/7c/7c7912dabb7cd5846410bd960cd5b751929ac40b53069df73d9d4ad12e1f5ed1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -173,7 +173,7 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 **What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
 
-![Returning to the start of a line on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/203/captures/ecma-48-controls-cr-moves-to-line-home--demo.png)
+![Returning to the start of a line on rxvt-unicode in an isolated X11 window (test demo)](../media/30/30cce092af643a1f8f578c989e99825a23440e7ba29db7fd16e6beea3170cf7d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -200,7 +200,7 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 **What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving down without returning left on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/205/captures/ecma-48-controls-lf-moves-to-following-line--demo.png)
+![Moving down without returning left on rxvt-unicode in an isolated X11 window (test demo)](../media/ff/ff8ce7cf046663b882a02ec0df6f93813ae46114bf753ac179bee635b95abe0e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -227,7 +227,7 @@ This old printer control asks for the next line tabulation stop. The character p
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a vertical tab on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/207/captures/ecma-48-controls-vt-preserves-character-position--demo.png)
+![Keeping the column during a vertical tab on rxvt-unicode in an isolated X11 window (test demo)](../media/54/548ac41598da84147f3b6af8466b25a68cff4fc76609ba277786bf8dce43993a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -254,7 +254,7 @@ This old printer control asks for the page home line of the next form or page. T
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a form feed on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/209/captures/ecma-48-controls-ff-preserves-character-position--demo.png)
+![Keeping the column during a form feed on rxvt-unicode in an isolated X11 window (test demo)](../media/61/61753a16d6a8498b6a44b461f08ac787d29a22b07cfc580b4f5514608e001313.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -281,7 +281,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/6/captures/ecma-48-cursor-cup--demo.png)
+![Jumping the cursor to a row and column on rxvt-unicode in an isolated X11 window (test demo)](../media/ec/ec09d10d0b4dd28b27773408698d38e6578c24b2037ad9ee832bfb3ff7d95dce.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -308,7 +308,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/214/captures/ecma-48-cursor-cup-default-parameters--demo.png)
+![Leaving out the row or column of a cursor jump on rxvt-unicode in an isolated X11 window (test demo)](../media/c3/c3f20008331f2244ff09b8a51809f476c8bffb9db3ee948dc0539c621a495d5d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -335,7 +335,7 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 **What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor up on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/217/captures/ecma-48-cursor-cuu-moves-cursor-up--demo.png)
+![Moving the cursor up on rxvt-unicode in an isolated X11 window (test demo)](../media/dc/dc58c5c5e27f293dfb3ca0516cdd44de0996757d4f636fb668624f253aede6ef.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -362,7 +362,7 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 **What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor down on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/220/captures/ecma-48-cursor-cud-moves-cursor-down--demo.png)
+![Moving the cursor down on rxvt-unicode in an isolated X11 window (test demo)](../media/f9/f93a037d2bbc470955b06692356b37a17d62a208005fe677321d27369af1cda7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -389,7 +389,7 @@ A program can move the cursor a given number of columns to the right on the same
 
 **What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/223/captures/ecma-48-cursor-cuf-moves-cursor-right--demo.png)
+![Moving the cursor right on rxvt-unicode in an isolated X11 window (test demo)](../media/8a/8ab6068f80326080a37ac40b84bc6b6a7411f08df6be1e320a0f4f3c17929c09.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -416,7 +416,7 @@ A program can move the cursor a given number of columns to the left on the same 
 
 **What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor left on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/226/captures/ecma-48-cursor-cub-moves-cursor-left--demo.png)
+![Moving the cursor left on rxvt-unicode in an isolated X11 window (test demo)](../media/07/071765c25d3b7513afb74879caa08ffed7e0feb35f032ebda5766e0180582b92.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -443,7 +443,7 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 **What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
 
-![Jumping the cursor to a row and column (second form) on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/231/captures/ecma-48-cursor-hvp-moves-cursor-to-line-and-column--demo.png)
+![Jumping the cursor to a row and column (second form) on rxvt-unicode in an isolated X11 window (test demo)](../media/7e/7e987b60b10277f2800753353e217ba0cee76ac038db74d1f79e0ed1540dbe34.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -470,7 +470,7 @@ A program can delete a given number of characters at the cursor, pulling the res
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
-![Deleting characters from a row on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/70/captures/ecma-48-edit-dch-deletes-characters--demo.png)
+![Deleting characters from a row on rxvt-unicode in an isolated X11 window (test demo)](../media/71/711a2dec84a4385a82b16bd18dc9f9689aa13d6eb91218ff21b4cd33d972e455.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -500,7 +500,7 @@ A program can open up a given number of empty rows at the cursor's row, pushing 
 
 **What you should see:** Five numbered lines were written on rows 8 to 12 and two blank rows were inserted at row 10. Line 1 and line 2 stay on rows 8 and 9, rows 10 and 11 are empty, and lines 3, 4 and 5 now sit on rows 12, 13 and 14, each still saying the row it was written on. When insertion fails the five lines are still together on rows 8 to 12; when the wrong number of rows opens, the gap has a different height.
 
-![Inserting blank rows on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/73/captures/ecma-48-edit-il-inserts-blank-lines--demo.png)
+![Inserting blank rows on rxvt-unicode in an isolated X11 window (test demo)](../media/0f/0fa6a65aedc090c7afba5895623388477df44898cdd66e3e5c5e998abe039756.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -530,7 +530,7 @@ A program can delete a given number of rows starting at the cursor's row, pullin
 
 **What you should see:** Seven numbered lines were written on rows 8 to 14 and two rows were deleted at row 10. Lines 1 and 2 stay on rows 8 and 9, lines 3 and 4 are gone, and lines 5, 6 and 7 now sit on rows 10, 11 and 12, each still saying the row it was written on; rows 13 and 14 are empty. When deletion fails, lines 3 and 4 are still there; when the wrong number of rows goes, a different line follows line 2.
 
-![Deleting rows on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/76/captures/ecma-48-edit-dl-deletes-lines--demo.png)
+![Deleting rows on rxvt-unicode in an isolated X11 window (test demo)](../media/82/824c09b5eae988fba4cbf1c7200fa0e6bb0a343994cdeae6af5ab2b74dbaa098.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -560,7 +560,7 @@ A terminal can be switched between overwriting text, like a typewriter, and inse
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
-![Typing in insert mode on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/79/captures/ecma-48-edit-irm-inserts-written-characters--demo.png)
+![Typing in insert mode on rxvt-unicode in an isolated X11 window (test demo)](../media/5d/5d9797fc4df916be3784d9b3c59991f35e59a25bc81018b8939e12f9b754f9ec.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -590,7 +590,7 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/82/captures/ecma-48-erase-ed-zero-erases-to-end-of-screen--demo.png)
+![Erasing from the cursor to the end of the screen on rxvt-unicode in an isolated X11 window (test demo)](../media/bf/bf7853bc384ee2210ab034f64ea4b98861ac441b7e35d380ced2abf1182aab47.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -620,7 +620,7 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/84/captures/ecma-48-erase-ed-one-erases-from-start-of-screen--demo.png)
+![Erasing from the top of the screen to the cursor on rxvt-unicode in an isolated X11 window (test demo)](../media/04/04df1e753ac59756fc415e817d1b3597d2f460902d16fd24f8ba66de059a2151.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -649,7 +649,7 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/86/captures/ecma-48-erase-ed-two-erases-whole-screen--demo.png)
+![Clearing the whole screen on rxvt-unicode in an isolated X11 window (test demo)](../media/1c/1c010490c1352d4b69600df07972f56380e3e51cbed155f7b6e62174fb1bd89d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -678,7 +678,7 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/89/captures/ecma-48-erase-el-zero-erases-to-end-of-line--demo.png)
+![Erasing from the cursor to the end of the row on rxvt-unicode in an isolated X11 window (test demo)](../media/4f/4f1385fa3ae7d1caa410dfb489e6b36d89313f592bdda335335e5a8c21ed1833.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -708,7 +708,7 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/91/captures/ecma-48-erase-el-one-erases-from-start-of-line--demo.png)
+![Erasing from the start of the row to the cursor on rxvt-unicode in an isolated X11 window (test demo)](../media/a1/a1a9584bee49913759ce5a709e6984a584ed0cc216a58525dc5cf98d779a490f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -737,7 +737,7 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/93/captures/ecma-48-erase-el-two-erases-whole-line--demo.png)
+![Erasing the whole row on rxvt-unicode in an isolated X11 window (test demo)](../media/94/94ca72ee25d10cb8f545d910ce7cbaa74c21aa950c23aa6c3bdc36278d8746b5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -766,7 +766,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on rxvt-unicode in an isolated X11 window (test demo)](../media/06/06f8c97ea17a2112e4b520536dce84b3310c7ea7877e9fab6822c1b2460c32b3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -793,7 +793,7 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 **What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
 
-![Asking the terminal what kind of device it is on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/260/captures/ecma-48-reports-da-request-answered--demo.png)
+![Asking the terminal what kind of device it is on rxvt-unicode in an isolated X11 window (test demo)](../media/04/04c303b94cde000eb6463f7ba210968de7f5b066e680e23d13efc61a283bfc3e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -820,7 +820,7 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 **What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
 
-![Asking the terminal whether it is working on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/262/captures/ecma-48-reports-dsr-five-answered-with-status--demo.png)
+![Asking the terminal whether it is working on rxvt-unicode in an isolated X11 window (test demo)](../media/cd/cd76b9b9f5debedef3de7b1e98b675017d29d37b02fbde97b72cfe7128b1a907.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -847,7 +847,7 @@ A program can move the cursor to the start of the next row with a single code, d
 
 **What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
 
-![Going to the start of the next row in one step on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/265/captures/ecma-48-scroll-nel-moves-to-start-of-next-line--demo.png)
+![Going to the start of the next row in one step on rxvt-unicode in an isolated X11 window (test demo)](../media/8c/8c03ee7b2a35089eab7e4de86cc766363704493dba6d62ff5dd20392414cdeee.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -874,7 +874,7 @@ A program can step the cursor up one row in the same column with a single code, 
 
 **What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
 
-![Stepping the cursor up one row on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/268/captures/ecma-48-scroll-ri-moves-cursor-up-one-line--demo.png)
+![Stepping the cursor up one row on rxvt-unicode in an isolated X11 window (test demo)](../media/ec/ec488467de4fb00929318ded7cd98c45b50969a1957b8c351f84d381e004714e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -901,7 +901,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/270/captures/ecma-48-sgr-sgr-one-selects-bold--demo.png)
+![Bold text on rxvt-unicode in an isolated X11 window (test demo)](../media/3e/3e09a6764fc06dec056fb8d9a6f89e0da915215d49dadcc1a777d8b8924e1e21.png)
 
 **Why this could not be scored**
 
@@ -935,7 +935,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/272/captures/ecma-48-sgr-sgr-four-selects-underline--demo.png)
+![Underlined text on rxvt-unicode in an isolated X11 window (test demo)](../media/36/361cd147d7feade75533c697feb5ff0977e2fa3e0fad692db2a0a7f8b0dff5ef.png)
 
 **Why this could not be scored**
 
@@ -969,7 +969,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/274/captures/ecma-48-sgr-sgr-five-selects-blink--demo.gif)
+![Blinking text on rxvt-unicode in an isolated X11 window (test demo)](../media/c2/c26a135a361c920d5f8afa9c251add431447e30fecb4190891c62ec629531131.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
@@ -1005,7 +1005,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/276/captures/ecma-48-sgr-sgr-seven-selects-negative-image--demo.png)
+![Reverse-video text on rxvt-unicode in an isolated X11 window (test demo)](../media/dd/dd5cf3452915df5c089dfd30154d7ce059d16df874bdc9f4e433333a9064d9ab.png)
 
 **Why this could not be scored**
 
@@ -1039,7 +1039,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/279/captures/ecma-48-sgr-sgr-zero-cancels-all-renditions--demo.gif)
+![Switching all text styles off at once on rxvt-unicode in an isolated X11 window (test demo)](../media/2d/2d80dbd117b66a8063d553bc9e33406aa3c7682b65074b8019d4f6b411cf32a4.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -1077,7 +1077,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/282/captures/ecma-48-tabs-hts-sets-tab-stop--demo.png)
+![Setting a tab stop on rxvt-unicode in an isolated X11 window (test demo)](../media/80/80e0b9006d5a47c1b803b0f909f433a2612e60dab23ed21e6c567c421e25e73e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1104,7 +1104,7 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/284/captures/ecma-48-tabs-tbc-zero-clears-stop-at-cursor--demo.png)
+![Removing one tab stop on rxvt-unicode in an isolated X11 window (test demo)](../media/3d/3ddd84ac67fe0b4efd82657753010957689f0c77438526218e7ef9a157e24c22.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1131,7 +1131,7 @@ When a program sends the code for removing tab stops without a number, the termi
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop with the short form on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/286/captures/ecma-48-tabs-tbc-no-parameter-means-zero--demo.png)
+![Removing one tab stop with the short form on rxvt-unicode in an isolated X11 window (test demo)](../media/de/de1ac47632ef4d623c235d3de917d69e9d5002e0bbf3b8103609e73f520a569f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1158,7 +1158,7 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 **What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
 
-![Removing all tab stops on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/288/captures/ecma-48-tabs-tbc-three-clears-all-stops--demo.png)
+![Removing all tab stops on rxvt-unicode in an isolated X11 window (test demo)](../media/5d/5d852e2064768149db7f36da2e23f8a108443945fa44cedb3a952ce7303d169f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1185,7 +1185,7 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/291/captures/ecma-35-designation-scs-into-g0-takes-effect-at-once--demo.png)
+![Switching the main character set on rxvt-unicode in an isolated X11 window (test demo)](../media/ae/ae025aac2bf404a430af87da22725ee2e43499665e6fe0feb95a903c8e4be73c.png)
 
 **Why this could not be scored**
 
@@ -1218,7 +1218,7 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/294/captures/ecma-35-designation-scs-into-g1-waits-for-shift-out--demo.png)
+![Loading the second character set does not switch to it on rxvt-unicode in an isolated X11 window (test demo)](../media/46/464e525ab8bebad7987f645c8eedce3814b2785e99d2fb8186e5e2a11acb08b6.png)
 
 **Why this could not be scored**
 
@@ -1251,7 +1251,7 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/297/captures/ecma-35-designation-locking-shifts-invoke-g0-and-g1--demo.png)
+![Flipping between the two character sets on rxvt-unicode in an isolated X11 window (test demo)](../media/00/009501603a0f79e67b7b66fd2469bbbbf02e228f492109af298c4cf1ecf2660e.png)
 
 **Why this could not be scored**
 
@@ -1284,7 +1284,7 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/300/captures/ecma-35-designation-designation-survives-locking-shifts--demo.png)
+![Switching sets does not forget what was loaded on rxvt-unicode in an isolated X11 window (test demo)](../media/08/0870c384a05821174202347611df82da0dc23dc0650c0dcc8e529b50448e4126.png)
 
 **Why this could not be scored**
 
@@ -1317,7 +1317,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 until switching back on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T093325Z-4067/urxvt-lowmem-draft-33.lisp.evidence/2026-11-17T093325Z-4067/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo.png)
+![Using character slot G2 until switching back on rxvt-unicode in an isolated X11 window (test demo)](../media/eb/eb7f785e4edd76f46b3fff61f69f2ed4e22deed322cf95f8f77b7d8b2d2b7ce3.png)
 
 **Why this could not be scored**
 
@@ -1349,7 +1349,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 for just one character on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T093416Z-12a8/urxvt-lowmem-draft-35.lisp.evidence/2026-11-17T093416Z-12a8/1/1/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo.png)
+![Using character slot G2 for just one character on rxvt-unicode in an isolated X11 window (test demo)](../media/c9/c90b0501d6e5a21aa5c887274fc89320e61400b102ca05f299abf6a612139396.png)
 
 **Why this could not be scored**
 
@@ -1381,7 +1381,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 until switching back on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T093508Z-4967/urxvt-lowmem-draft-37.lisp.evidence/2026-11-17T093508Z-4967/1/1/captures/ecma-35-invocation-ls3-invokes-g3-until-shift-in--demo.png)
+![Using character slot G3 until switching back on rxvt-unicode in an isolated X11 window (test demo)](../media/77/7756e5ec722a781aa05ae8a866473fefe1149246bbc97160a420740f87db7b2a.png)
 
 **Why this could not be scored**
 
@@ -1413,7 +1413,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 for just one character on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T093600Z-16fb/urxvt-lowmem-draft-39.lisp.evidence/2026-11-17T093600Z-16fb/1/1/captures/ecma-35-invocation-ss3-invokes-g3-for-one-character--demo.png)
+![Using character slot G3 for just one character on rxvt-unicode in an isolated X11 window (test demo)](../media/0f/0f577fce973958fdd3748f7c50c22676177968c204c555f4060bdbf72237f302.png)
 
 **Why this could not be scored**
 
@@ -1445,7 +1445,7 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 **What you should see:** A plus sign marks the middle of a small cross; the letters U, D, R and L cover the dots directly above, below, right and left of it, each written after one VT52 move from the plus sign. The letter E covers the dot in the top-right corner of the screen: it was moved up and right three times each from row 2, column 78, more than there was room for. When the moves do nothing, the letters pile up on the plus sign; when they do not stop at the edge, E is missing from its corner.
 
-![VT52 arrow commands move one step and stop at the edge on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/307/captures/dec-vt52-cursor-cursor-moves-stop-at-edges--demo.png)
+![VT52 arrow commands move one step and stop at the edge on rxvt-unicode in an isolated X11 window (test demo)](../media/17/17fcf20afc0880ba3a4a1f1ce7a6642bd7fd88a44724fbce2fbcf2926f6ec241.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1479,7 +1479,7 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 **What you should see:** The letter H covers the dot in the top-left corner: it was written after the VT52 home command, sent with the cursor near the bottom of the screen. When the command is ignored, H appears near the bottom instead and the dot stays visible.
 
-![The VT52 home command on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/309/captures/dec-vt52-cursor-esc-h-homes-cursor--demo.png)
+![The VT52 home command on rxvt-unicode in an isolated X11 window (test demo)](../media/ab/ab351c269284500869d0c0d18c14b002623288594d93913732c6f345027be5f7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1508,7 +1508,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/313/captures/dec-vt52-cursor-esc-y-addresses-line-and-column--demo.png)
+![The VT52 jump to a row and column on rxvt-unicode in an isolated X11 window (test demo)](../media/64/6424691550b09857b667107f063cc3819b9a7579536312e42e02bf44d692dad8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1539,7 +1539,7 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 **What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
 
-![A VT52 jump past the edge keeps that coordinate on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/316/captures/dec-vt52-cursor-esc-y-ignores-out-of-range-values--demo.png)
+![A VT52 jump past the edge keeps that coordinate on rxvt-unicode in an isolated X11 window (test demo)](../media/6f/6fccc5168927aa81ab0ef3f3d14e31d967fa163483431c273f001211cdb2ab10.png)
 
 **What went wrong**
 
@@ -1573,7 +1573,7 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 **What you should see:** The letter A covers the dot on row 9, column 20: it was written after one VT52 reverse line feed from row 10. When the command is ignored, A sits on row 10 under the dot.
 
-![The VT52 reverse line feed moves up a row on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/318/captures/dec-vt52-cursor-esc-i-moves-cursor-up--demo.png)
+![The VT52 reverse line feed moves up a row on rxvt-unicode in an isolated X11 window (test demo)](../media/53/5302ce855b6ee236b566534ac7ea4e65b0b71c9c7df6ced11173db14348e4ad6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1602,7 +1602,7 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
 
-![The VT52 erase to the end of the screen on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T093717Z-8eaf/urxvt-lowmem-draft-42.lisp.evidence/2026-11-17T093717Z-8eaf/1/1/captures/dec-vt52-erase-esc-j-erases-to-end-of-screen--demo.png)
+![The VT52 erase to the end of the screen on rxvt-unicode in an isolated X11 window (test demo)](../media/9a/9abe11bd131bd515886e782a9e7792460191eb15eddc6d07c6f28f8d32b2628c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1630,7 +1630,7 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
 
-![The VT52 erase to the end of the line on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T093834Z-c3ab/urxvt-lowmem-draft-45.lisp.evidence/2026-11-17T093834Z-c3ab/1/1/captures/dec-vt52-erase-esc-k-erases-to-end-of-line--demo.png)
+![The VT52 erase to the end of the line on rxvt-unicode in an isolated X11 window (test demo)](../media/18/18bb236ccd6ed6207e142e0a92c291e9259e4cb694acb4e4b07cb5fc71b53988.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1658,7 +1658,7 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 **What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
 
-![Leaving VT52 mode on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/320/captures/dec-vt52-modes-esc-less-than-returns-to-ansi-mode--demo.png)
+![Leaving VT52 mode on rxvt-unicode in an isolated X11 window (test demo)](../media/e2/e28c8c499877a869ef993b2e3a187d57b1c047d05c647a740d134c575f5f2f7a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1687,7 +1687,7 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What you should see:** The terminal was switched to VT52 commands and asked to identify itself. The line "Terminal answered:" shows ESC / Z, matching the correct compatibility-mode answer printed above it. "(no answer)" or a different code does not match the VT100's VT52-mode reply.
 
-![Identifying VT52 compatibility mode on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/322/captures/dec-vt52-reports-esc-z-identifies-as-vt52--demo.png)
+![Identifying VT52 compatibility mode on rxvt-unicode in an isolated X11 window (test demo)](../media/b8/b89ebf5f66a79c4afc8fac841fe5174ed098880765db999e48a090cd812d949a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1716,7 +1716,7 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 **What you should see:** The top row is empty except for an S written there after the scroll, and the line "was on row 1" now sits on row 2, "was on row 2" on row 3. When the command does not scroll, the title and those lines stay where they were and S overwrites the title's first letter.
 
-![The VT52 reverse line feed scrolls back at the top on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/324/captures/dec-vt52-scroll-esc-i-at-top-scrolls-down--demo.png)
+![The VT52 reverse line feed scrolls back at the top on rxvt-unicode in an isolated X11 window (test demo)](../media/fb/fbc7fb0f60b8cc6366471d86d6d56ad113c5e044b8a60b444b1ca2b173546093.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1745,7 +1745,7 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/45/captures/dec-vt100-charset-special-graphics-draws-lines--demo.png)
+![Drawing boxes with the line-drawing characters on rxvt-unicode in an isolated X11 window (test demo)](../media/6a/6a61c6ed8d34ab65d7d13b365b20afb6de34ebb188693f8a9ba9fc35d6a0fa6e.png)
 
 **Why this could not be scored**
 
@@ -1778,7 +1778,7 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/43/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo.png)
+![The British character set shows a pound sign for # on rxvt-unicode in an isolated X11 window (test demo)](../media/4e/4e429792acedefa05f5ca76a81793332b12a976cb8e85936fe3a01f8d3e14177.png)
 
 **Why this could not be scored**
 
@@ -1812,7 +1812,7 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 **What you should see:** The title stays on the top row, the letter R sits in the top-right corner, B in the bottom-left corner and C in the bottom-right corner, with the cursor on C; a legend below the title says where each letter belongs. When a jump past the edge is ignored or wraps around, its letter appears somewhere else; when the screen scrolls, the title and the legend move up or disappear.
 
-![Jumping past the edge of the screen stops at the edge on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/10/captures/dec-vt100-cursor-cup-clamps-to-screen--demo.png)
+![Jumping past the edge of the screen stops at the edge on rxvt-unicode in an isolated X11 window (test demo)](../media/3e/3e087427515719fb6f148ab68eb88d01842ecb368a90ca0db10b00146415a561.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1842,7 +1842,7 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 6, each covering the dot that marked its place, and the letter C sits at the start of row 10, covering its dot. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When 0 is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![A zero row or column in a cursor jump means 1 on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/51/captures/dec-vt100-cursor-cup-zero-parameter-means-one--demo.png)
+![A zero row or column in a cursor jump means 1 on rxvt-unicode in an isolated X11 window (test demo)](../media/49/49e18ef992a9297ec3522d62d453e3d698efd7b460549b537a5ebe8babbfb725.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1895,7 +1895,7 @@ When a program moves the cursor up by more rows than there are, the terminal sto
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 8, the region's first row, although it was moved up 20 rows from row 12. The letter B covers the dot at the end of the top row: it started on row 5, above the region, and stopped on row 1. When the region is ignored, A lands on row 1 and overwrites part of the title; when the cursor wraps around, a letter turns up near the bottom of the screen and its dot stays visible.
 
-![Moving the cursor up stops at the top of the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/62/captures/dec-vt100-cursor-cuu-stops-at-top-margin--demo.png)
+![Moving the cursor up stops at the top of the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](../media/04/04857520f4bdd908b9dd450a3bd1c6102111a7c1ec71e236c13a8d39f94ed5be.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1923,7 +1923,7 @@ When a program moves the cursor down by more rows than there are, the terminal s
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 14, the region's last row, although it was moved down 20 rows from row 9. The letter B covers the dot on the bottom row of the screen: it started on row 18, below the region. When the region is ignored, A lands on the bottom row next to B; when the screen scrolls, the bars and the title move up.
 
-![Moving the cursor down stops at the bottom of the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/56/captures/dec-vt100-cursor-cud-stops-at-bottom-margin--demo.png)
+![Moving the cursor down stops at the bottom of the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](../media/0f/0f8b87472e3b85260848803a80b54e09c2c8126d50296e7a8ae61dc766af4146.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1951,7 +1951,7 @@ When a program moves the cursor right by more columns than are left on the line,
 
 **What you should see:** The letters A and B sit in the last column of rows 5 and 7, at the far right, each at the end of the arrow that points to its place. A was moved right 200 columns from the start of its row, B 40 columns from column 60. When the cursor wraps instead of stopping, the letters land at the start of rows 6 and 8, under the arrows.
 
-![Moving the cursor right stops at the right edge on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/69/captures/dec-vt100-cursor-cuf-stops-at-right-margin--demo.png)
+![Moving the cursor right stops at the right edge on rxvt-unicode in an isolated X11 window (test demo)](../media/9b/9bbe76592dc694c045dc6e2dc2e24ad076a70210f6847fb44c8611d75c7fd223.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1979,7 +1979,7 @@ When a program moves the cursor left by more columns than there are, the termina
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was moved left 99 columns from column 40, B 3 columns from column 2. When the cursor wraps back instead of stopping, a letter lands at the end of the row above and its dot stays visible.
 
-![Moving the cursor left stops at the left edge on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/72/captures/dec-vt100-cursor-cub-stops-at-left-margin--demo.png)
+![Moving the cursor left stops at the left edge on rxvt-unicode in an isolated X11 window (test demo)](../media/73/739ae9653174671a3704c4b5aece67ac361a7888af1a0efd2717dc5553d53c95.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2007,7 +2007,7 @@ DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" mo
 
 **What you should see:** A plus sign marks the middle of a small cross on row 10. The letters U, D, R and L cover the dots directly above, below, right and left of it: each was written after moving the cursor 0 steps from the plus sign. When 0 means no movement, the letters all land on the plus sign itself (only the last, L, stays visible there) and the four dots remain.
 
-![A cursor move of zero steps moves one step on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/77/captures/dec-vt100-cursor-cursor-moves-treat-zero-as-one--demo.png)
+![A cursor move of zero steps moves one step on rxvt-unicode in an isolated X11 window (test demo)](../media/89/89bbbff84c95a5c8be8fca0d6bc5fdd57db50eae9aa46571f97d738b832207d5.png)
 
 **What went wrong**
 
@@ -2038,7 +2038,7 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 **What you should see:** The title stays on the top row and the line "bottom row: this text must stay on row 24" stays on the bottom row, with the letters T and B covering the dots that mark where the cursor ended after moving 5 rows up from the top and 5 rows down from the bottom. When cursor movement scrolls, the title or the bottom line moves off its row and a blank row appears.
 
-![Moving the cursor never scrolls the screen on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/46/captures/dec-vt100-cursor-cursor-moves-never-scroll--demo.png)
+![Moving the cursor never scrolls the screen on rxvt-unicode in an isolated X11 window (test demo)](../media/8a/8a965b1dda709ccf733bfddfe970467f5f46ef9bb288d4e7135478d36f9c4a57.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2068,7 +2068,7 @@ Backspace moves the cursor one place to the left. In the first column there is n
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was written after five backspaces from column 3, B after three backspaces from column 1. When backspace wraps to the line above, a letter turns up at the end of the row above its dot and the dot stays visible.
 
-![Backspace in the first column stays put on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/83/captures/dec-vt100-cursor-bs-stops-at-left-margin--demo.png)
+![Backspace in the first column stays put on rxvt-unicode in an isolated X11 window (test demo)](../media/9a/9ac8b493a96193afddf2f7f9697026b13d472b264a11906d36048b24f90ea7e2.png)
 
 **What went wrong**
 
@@ -2099,7 +2099,7 @@ Two old printer controls, vertical tab and form feed, mean "skip to the next mar
 
 **What you should see:** The letters V and F cover the dots on rows 6 and 9, column 20: each was written after one vertical tab or form feed sent from the row above, column 20. The legend stays on screen. When form feed clears the screen, everything above F disappears; when either control jumps elsewhere, its letter lands on another row and its dot stays visible.
 
-![Vertical tab and form feed act as a line feed on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/86/captures/dec-vt100-cursor-vt-and-ff-act-as-line-feed--demo.png)
+![Vertical tab and form feed act as a line feed on rxvt-unicode in an isolated X11 window (test demo)](../media/46/46ea8779ad2045b408304de76c21e293bf1a52fbc4f61bb075e6ef04d326b0ea.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2128,7 +2128,7 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 **What you should see:** The letter A covers the dot on row 8, column 30, where the cursor was saved before it moved to the bottom-right corner to write "far away". When restoring fails, A appears right after "far away" in the bottom-right corner, or at the top-left corner, and the dot stays visible.
 
-![Saving and restoring the cursor position on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/89/captures/dec-vt100-cursor-decsc-saves-cursor-position--demo.png)
+![Saving and restoring the cursor position on rxvt-unicode in an isolated X11 window (test demo)](../media/08/08837dde79663df44cb4246b14d2e9db33aaba02643673107f9c91b53cf218fc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2156,7 +2156,7 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
 
-![Saving and restoring the text style on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/93/captures/dec-vt100-cursor-decsc-saves-graphic-rendition--demo.gif)
+![Saving and restoring the text style on rxvt-unicode in an isolated X11 window (test demo)](../media/ff/ff5046971d7f1dd782aabe3c6dce78de9aa25f3e0e3daa8febfb28cef9640c08.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -2193,7 +2193,7 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/96/captures/dec-vt100-cursor-decsc-saves-character-set--demo.png)
+![Saving and restoring the character set on rxvt-unicode in an isolated X11 window (test demo)](../media/ba/baf9f07ae17d823ba694f9ec6cc697a9815706564effce376aadce649eeb5a7a.png)
 
 **Why this could not be scored**
 
@@ -2254,7 +2254,7 @@ A program can erase everything after the cursor, or everything before it, to cle
 
 **What you should see:** The rows above row 8 and the start of row 8 were erased, then the letter B was written: it sits right after the arrow on row 8. Rows 9 to 15 still show their x's. Everything after row 16, column 40 was erased, then A was written: it sits right after the arrow on row 16. When an erase moves the cursor, B or A appears somewhere else, often in a corner.
 
-![Erasing part of the screen leaves the cursor where it is on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/103/captures/dec-vt100-erase-ed-leaves-cursor-in-place--demo.png)
+![Erasing part of the screen leaves the cursor where it is on rxvt-unicode in an isolated X11 window (test demo)](../media/2f/2f20f841914eae9b52c55b3616aba18a6ae13401312d733a507fd1b3fa66f4ad.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2282,7 +2282,7 @@ Clearing the whole screen on a DEC terminal does not send the cursor to the top-
 
 **What you should see:** The screen was full of x's and was cleared while the cursor was on row 12, column 40; then the letter A was written. A sits right after the arrow on row 12. When clearing moves the cursor home, A appears in the top-left corner (overwriting the title's first letter) and nothing follows the arrow.
 
-![Clearing the whole screen does not move the cursor on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/106/captures/dec-vt100-erase-ed-two-leaves-cursor-in-place--demo.png)
+![Clearing the whole screen does not move the cursor on rxvt-unicode in an isolated X11 window (test demo)](../media/d6/d65eab07a849df19e005e1b94192e5d9bb7370617eef2e7d92204caa80f672b2.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2310,7 +2310,7 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 
 **What you should see:** Rows 6, 8 and 10 were full of x's. On row 6 everything from column 40 on was erased, on row 8 everything up to column 40, and row 10 completely, each time with the cursor on column 40; then A, B and C were written. A follows the remaining x's on row 6; B and C sit right after their arrows on rows 8 and 10. When an erase moves the cursor, the letter appears at the start or end of its row instead.
 
-![Erasing part of a line leaves the cursor where it is on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/110/captures/dec-vt100-erase-el-leaves-cursor-in-place--demo.png)
+![Erasing part of a line leaves the cursor where it is on rxvt-unicode in an isolated X11 window (test demo)](../media/81/815921b0970fa503bfe007f697e3f853cad2a9f1bfbdf63f1b1a37fab7ca12d3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2338,7 +2338,7 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 
 **What you should see:** Row 5 shows "WIDE LETTERS" in double-width characters, ending in a Z that sits in the line's last position, at the right edge of the screen. Row 7 is an ordinary line whose Z, written in its last column, is also at the right edge. When double width is not supported, row 5 has ordinary letters and its Z sits in the middle of the screen, in column 40.
 
-![Double-width lines hold half as many characters on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/114/captures/dec-vt100-lines-decdwl-halves-line-width--demo.png)
+![Double-width lines hold half as many characters on rxvt-unicode in an isolated X11 window (test demo)](../media/4a/4abf8a2affe2a6d04f30692122934b3d67ed4edddc15617b60fe7e9177fb2839.png)
 
 **What went wrong**
 
@@ -2371,7 +2371,7 @@ A DEC terminal can show a heading in characters twice as tall and twice as wide,
 
 **What you should see:** Rows 5 and 6 together show "BIG" in double-height letters (the top halves on row 5, the bottom halves on row 6), each row ending in half of a big Z at the right edge of the screen. When double height is not supported, "BIG" appears twice in ordinary letters and each Z sits in column 40, the middle of the screen.
 
-![Double-height lines hold half as many characters on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/117/captures/dec-vt100-lines-decdhl-halves-line-width--demo.png)
+![Double-height lines hold half as many characters on rxvt-unicode in an isolated X11 window (test demo)](../media/17/17c721e1ab6006c26e25582beffef56438eb6b3ba581c6caa87b669f00c00a15.png)
 
 **What went wrong**
 
@@ -2428,7 +2428,7 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 
 **What you should see:** The screen is in 132-column mode, so the characters are narrower and the ruler of digits along row 5 reaches the right edge. The letter Z sits at the far right of row 7, in column 132, where a jump to column 999 stopped. When the terminal stays at 80 columns, the ruler wraps onto row 6 and Z sits in column 80, in the middle of the line of dots.
 
-![Switching between 80 and 132 columns on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/123/captures/dec-vt100-modes-deccolm-selects-column-count--demo.png)
+![Switching between 80 and 132 columns on rxvt-unicode in an isolated X11 window (test demo)](../media/73/737c7830495d4a0882e3e02c4f2d6b1917bd8d76aa04daedcfd69e1d438e77b9.png)
 
 **What went wrong**
 
@@ -2486,7 +2486,7 @@ On a DEC terminal in new-line mode, a line feed also returns the cursor to the s
 
 **What you should see:** The letters V and F cover the dots at the start of rows 6 and 9: each was written after one vertical tab or form feed sent from column 30 of the row above, with new-line mode on. When new-line mode does not apply to them, the letters land in column 30 of those rows and the dots stay visible.
 
-![New-line mode also applies to vertical tab and form feed on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/130/captures/dec-vt100-modes-lnm-applies-to-vt-and-ff--demo.png)
+![New-line mode also applies to vertical tab and form feed on rxvt-unicode in an isolated X11 window (test demo)](../media/e2/e24c97e1e59cd0f6ec45cb5114250059248810f887be57fa3428a415581cb150.png)
 
 **What went wrong**
 
@@ -2517,7 +2517,7 @@ A DEC terminal can turn its whole screen to dark letters on a light background a
 
 **What you should see:** The whole screen is light with dark letters, and the text says so. When the screen stays dark with light letters, the setting was ignored.
 
-![Switching the whole screen to dark-on-light on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/133/captures/dec-vt100-modes-decscnm-is-a-mode--demo.png)
+![Switching the whole screen to dark-on-light on rxvt-unicode in an isolated X11 window (test demo)](../media/3c/3c13ab82e2ca41c60decea847bbedf599a684e0446d47668f950ce2a2ad3fa09.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2544,7 +2544,7 @@ A VT100 can pretend to be its predecessor, the VT52, which used a different and 
 
 **What you should see:** The letter A covers the dot on row 8, column 20. It was written after the switch to VT52 commands, two VT52 "cursor up" commands from row 10, and the switch back. When the switch is ignored, the VT52 commands do nothing and A lands on row 10, under the dot; stray characters may also appear there.
 
-![Switching to the older VT52 command set on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/135/captures/dec-vt100-modes-decanm-reset-enters-vt52-mode--demo.png)
+![Switching to the older VT52 command set on rxvt-unicode in an isolated X11 window (test demo)](../media/3c/3c9b29de71f135dfc9f7ff559ea5f7e46ae5ecb66a9053d11d0e65ff5297fa59.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2573,7 +2573,7 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 **What you should see:** The page has a light background and dark letters, including NORMAL COLOURS on row 6. The dark default background should have become light across the entire page.
 
-![Reversing the screen colours on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T093052Z-bdea/urxvt-lowmem-draft-27.lisp.evidence/2026-11-17T093052Z-bdea/1/1/captures/dec-vt100-rendering-decscnm-reverses-screen--demo-appearance.png)
+![Reversing the screen colours on rxvt-unicode in an isolated X11 window (test demo)](../media/ab/ab59c8b777f6d3325c70de84cba4c866203a2378f42c15288fd69d4b30c5abab.png)
 
 **Why this could not be scored**
 
@@ -2603,7 +2603,7 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
 
-![A line of wider letters on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T093144Z-855b/urxvt-lowmem-draft-29.lisp.evidence/2026-11-17T093144Z-855b/1/1/captures/dec-vt100-rendering-decdwl-doubles-glyph-width--demo-appearance.png)
+![A line of wider letters on rxvt-unicode in an isolated X11 window (test demo)](../media/4b/4be973403903bc54423c4de79e280a7a6b071e651a70ce8472b8bc3e6bb58b4f.png)
 
 **Why this could not be scored**
 
@@ -2633,7 +2633,7 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
 
-![Two rows make one tall line on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T093235Z-a635/urxvt-lowmem-draft-31.lisp.evidence/2026-11-17T093235Z-a635/1/1/captures/dec-vt100-rendering-decdhl-draws-two-halves--demo-appearance.png)
+![Two rows make one tall line on rxvt-unicode in an isolated X11 window (test demo)](../media/eb/ebb95608ef79340fb553dced089ecb9bb4fb0d17e4fd1a573b2e0b1c1e12b10e.png)
 
 **Why this could not be scored**
 
@@ -2663,7 +2663,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/50/captures/dec-vt100-reports-cpr-honours-origin-mode--demo.png)
+![Cursor reports inside a scrolling region (origin mode) on rxvt-unicode in an isolated X11 window (test demo)](../media/c7/c784608245acf89d0394f7817134f1af11b0e1f511f3076fb4bf24796fc1cf74.png)
 
 **What went wrong**
 
@@ -2697,7 +2697,7 @@ Asked what kind of device it is, a VT102 answers with the code for a VT102. Prog
 
 **What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" shows ESC \[ ? 6 c, matching the correct answer printed below it. A VT100-style answer such as ESC \[ ? 1 ; 2 c, or any other code, means the terminal is not identifying as a VT102.
 
-![Identifying as a VT102 on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/137/captures/dec-vt100-reports-da1-vt100-parameters--demo.png)
+![Identifying as a VT102 on rxvt-unicode in an isolated X11 window (test demo)](../media/59/59cdae741a014560e90de9ca1fc698ef37f3a6a0db5d5c396ff146994177c19a.png)
 
 **What went wrong**
 
@@ -2727,7 +2727,7 @@ The full-reset command puts the terminal back as it was at power-on: the screen 
 
 **What you should see:** The screen was reset with a scrolling region (rows 5 to 10) and origin mode on; afterwards this explanation was drawn and the letter A written after a jump to row 99. A covers the dot at the start of the bottom row. When the region or origin mode survives the reset, A lands on row 10 or is mixed into the explanation, and the dot stays visible.
 
-![A full reset removes the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/140/captures/dec-vt100-reset-ris-resets-margins-and-origin-mode--demo.png)
+![A full reset removes the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](../media/01/019492fcffdea4b903741dad202ecc1f2afc5c5f839012f2782cd6c985bb56b7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2756,7 +2756,7 @@ DEC service engineers used a test pattern that fills the whole screen with the l
 
 **What you should see:** The whole screen is filled with the letter E, except for a box in the middle holding this explanation. A star sits in the top-left corner: it was written right after the pattern was drawn, so the cursor was at home. When the pattern is not supported, the screen is empty around the box; when the cursor stays where it was, the star is elsewhere.
 
-![The screen-alignment test pattern on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/143/captures/dec-vt100-reset-decaln-fills-screen-with-e--demo.png)
+![The screen-alignment test pattern on rxvt-unicode in an isolated X11 window (test demo)](../media/30/30346192007fb56fd8df74c3a032b3d532f090349e2187ca3399ea1519cf9be6.png)
 
 **What went wrong**
 
@@ -2791,7 +2791,7 @@ Drawing the screen-alignment pattern puts the terminal back into whole-screen ad
 
 **What you should see:** The screen is full of E's except a box in the middle holding this explanation. The bottom-left corner shows the letter A instead of an E: before the pattern, rows 5 to 10 were a scrolling region with origin mode on, and A was written after a jump to row 99 once the pattern had been drawn. When the region or origin mode survives, A replaces an E at the start of row 10 instead and the bottom-left corner shows E.
 
-![The test pattern also removes the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/146/captures/dec-vt100-reset-decaln-resets-margins-and-origin-mode--demo.png)
+![The test pattern also removes the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](../media/1f/1f8bec30d372a60a03f326c754ba99351d0bcf237cb61e71023e940ce7f1e1ce.png)
 
 **What went wrong**
 
@@ -2822,7 +2822,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
-![Setting a scrolling region sends the cursor home on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/15/captures/dec-vt100-scroll-decstbm-homes-cursor--demo.png)
+![Setting a scrolling region sends the cursor home on rxvt-unicode in an isolated X11 window (test demo)](../media/88/880628f0e7c5c9eba31bc35917b92d01957c0d321a674d4a65dd39fd4617d7ae.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2877,7 +2877,7 @@ The smallest scrolling region a DEC terminal accepts is two rows. A request for 
 
 **What you should see:** Two bars of = mark a region, rows 5 to 10. The letter A covers the dot on row 7, where the cursor was when a one-row region (row 8 only) was requested: the request did nothing. B covers the dot on row 10: it was written after moving the cursor down 20 rows from A, which stops at the old region's last row. When the bad request is obeyed, A lands in the top-left corner, and B lands below the bars.
 
-![A scrolling region must be at least two rows on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/59/captures/dec-vt100-scroll-decstbm-rejects-single-line-region--demo.png)
+![A scrolling region must be at least two rows on rxvt-unicode in an isolated X11 window (test demo)](../media/52/529aeb0bfb929ea846651cf636a53272a942670972e17ade932ae0ff01c0a2bb.png)
 
 **What went wrong**
 
@@ -2908,7 +2908,7 @@ When a program sets a scrolling region but leaves out its top or bottom row, the
 
 **What you should see:** The letters A and B cover the dots on the bottom row and C covers the dot on row 10. Each was written after moving the cursor down 99 rows: after a region was cleared with no limits (A), after a region with only a top row, 5 (B), and after a region with only a bottom row, 10 (C). When a missing limit is not taken as the edge of the screen, a letter stops on an earlier row and its dot stays visible.
 
-![Leaving out the region's limits means the whole screen on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/153/captures/dec-vt100-scroll-decstbm-defaults-to-full-screen--demo.png)
+![Leaving out the region's limits means the whole screen on rxvt-unicode in an isolated X11 window (test demo)](../media/b0/b08db7593ead1da960550f2fcb8afe1874f5b4778194029edf818de09941ec4d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2936,7 +2936,7 @@ With the terminal's new-line setting off, index moves the cursor straight down o
 
 **What you should see:** The letters A and B cover the dots on rows 6 and 10, column 20: A was written after one index from row 5, B after two from row 8. When index does not move the cursor, the letters land on rows 5 and 8; when it also returns to the first column, they land at the start of the row.
 
-![Index: moving down one row on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/156/captures/dec-vt100-scroll-ind-moves-down-one-line--demo.png)
+![Index: moving down one row on rxvt-unicode in an isolated X11 window (test demo)](../media/21/2109b78708310e4de85b81a3d7473d3485856a23751293169a805261d568e4a2.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2964,7 +2964,7 @@ When the cursor is on the last row of the scrolling region and the program moves
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region, ending with 3 on row 10, the region's last row: each digit was written after an index at the bottom row, so the earlier ones moved up with the scroll. Nothing is below the lower bar. When the cursor leaves the region, the digits land below the lower bar.
 
-![Moving down at the bottom of the region keeps the cursor there on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/161/captures/dec-vt100-scroll-ind-stays-on-bottom-margin--demo.png)
+![Moving down at the bottom of the region keeps the cursor there on rxvt-unicode in an isolated X11 window (test demo)](../media/3a/3aa7c92c3c45f736ec1a171b527d04ad2b72f83c28cc8e929679595791f1c603.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2992,7 +2992,7 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
-![Scrolling up moves only the rows of the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/64/captures/dec-vt100-scroll-ind-scrolls-only-the-region--demo.png)
+![Scrolling up moves only the rows of the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](../media/9a/9a352844ab9cbbdd56c76ac0655b50111f1c3729bfe603efdbc88c49f3cccc9a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3024,7 +3024,7 @@ Reverse index moves the cursor up one row. When the cursor is already on the fir
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region going up to 3 on row 5, the region's first row: each was written after a reverse index on that row, so the earlier ones moved down with the scroll. Nothing is above the upper bar. When the cursor leaves the region, the digits land above the upper bar.
 
-![Moving up at the top of the region keeps the cursor there on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/169/captures/dec-vt100-scroll-ri-stays-on-top-margin--demo.png)
+![Moving up at the top of the region keeps the cursor there on rxvt-unicode in an isolated X11 window (test demo)](../media/8a/8a1dd52b956cb75226fda1b304deb542dd1ba83966233ca3f42e9b8e9118a225.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3052,7 +3052,7 @@ Reverse index at the top of a scrolling region pushes the region's rows down by 
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them rows 5 and 6 are empty and "region row 5" to "region row 8" now sit on rows 7 to 10, because the region scrolled down twice. When the whole screen scrolls instead, the outside lines move down too; when nothing scrolls, the region still starts with "region row 5" on row 5.
 
-![Scrolling down moves only the rows of the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/67/captures/dec-vt100-scroll-ri-scrolls-only-the-region--demo.png)
+![Scrolling down moves only the rows of the scrolling region on rxvt-unicode in an isolated X11 window (test demo)](../media/20/2089041a92bb0a4c9b6140655733a06babc0c9393930f46a44f03fa31c5f2194.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3082,7 +3082,7 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 **What you should see:** The title stays on the top row and the line "bottom row: must stay on row 24" stays on the bottom row. The letter L covers the dot at the end of the bottom row (written after a line feed there) and R covers the dot at the end of the top row (written after a reverse index there). Two bars of = mark the region, rows 5 to 10, which must be unchanged. When the screen scrolls, the title or the bottom line moves and a letter lands one row away from its dot.
 
-![Outside the scrolling region nothing scrolls on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/176/captures/dec-vt100-scroll-index-outside-region-never-scrolls--demo.png)
+![Outside the scrolling region nothing scrolls on rxvt-unicode in an isolated X11 window (test demo)](../media/6d/6df7e635cae63621c5c01834f632d87da121453f9188052adeb0147f4e0f46cf.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3112,7 +3112,7 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
-![Text styles add up on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/179/captures/dec-vt100-sgr-sgr-attributes-combine--demo.gif)
+![Text styles add up on rxvt-unicode in an isolated X11 window (test demo)](../media/02/02f5068ed0e89cea54057c5565deca5b8de306af5e7a7bd42c574ae10032a56d.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -3147,7 +3147,7 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
-![A text style stays on when the cursor moves on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/182/captures/dec-vt100-sgr-sgr-persists-across-cursor-moves--demo.png)
+![A text style stays on when the cursor moves on rxvt-unicode in an isolated X11 window (test demo)](../media/0e/0ec1a42aaea799c7383f5e922b6647d2aa71924d8e5870cfc7d1fe67e9a37c05.png)
 
 **Why this could not be scored**
 
@@ -3180,7 +3180,7 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/185/captures/dec-vt100-sgr-erase-leaves-cells-unattributed--demo.png)
+![Erasing leaves plain blanks, whatever the style on rxvt-unicode in an isolated X11 window (test demo)](../media/d3/d36e688ec8a320b389b1a0fc2657d2db264ef605f08c4b4c7ca4fdcce2a97482.png)
 
 **Why this could not be scored**
 
@@ -3213,7 +3213,7 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 **What you should see:** On row 6, with tab stops only at columns 20 and 40, the digits 1, 2 and 3 cover the dots at columns 20, 40 and 80 (the far right): each was written after one tab. On row 8 the digit 4 covers the dot at the far right: it was written after three tabs from column 75. Row 9 stays empty. When a tab past the last stop wraps, 3 or 4 turns up at the start of the next row.
 
-![A tab past the last tab stop stops at the right edge on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/189/captures/dec-vt100-tabs-ht-stops-at-last-column--demo.png)
+![A tab past the last tab stop stops at the right edge on rxvt-unicode in an isolated X11 window (test demo)](../media/8d/8d5c76a60ead7510a6d6c5babd06994bd595a59c99ffa4b62680273382fa78c7.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3242,7 +3242,7 @@ With automatic wrapping on, a character written in the last column of a line sta
 
 **What you should see:** X sits in the last column of row 5, and Y covers the dot at the start of row 6: the wrap happened only when Y arrived. Right after X was written, the terminal was asked where the cursor is; the line "Terminal answered:" must match the line above it, "Correct answer: row 5, column 80", the column X is in. Z sits in the bottom-right corner with the cursor on it, and the title is still on the top row, because writing Z did not scroll the screen. A terminal that moves the cursor off the edge answers column 81 or row 6, column 1, even when the letters land in the right places; a terminal that wraps as soon as it writes in the last column also scrolls everything up one row when Z is written: the title disappears and Z ends up on the second-to-last row.
 
-![Writing in the last column waits before wrapping on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/37/captures/dec-vt100-wrap-decawm-pending-wrap--demo.png)
+![Writing in the last column waits before wrapping on rxvt-unicode in an isolated X11 window (test demo)](../media/ee/eeea6b9e9e4e1c85252a653b888e323b56452105e755702a5813b46b1f713450.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3272,7 +3272,7 @@ After a character lands in the last column, the terminal waits to wrap until the
 
 **What you should see:** Row 5 starts with Y and ends with X: X was written in the last column, the cursor went back to the start of the line, and Y was written there. Row 8 ends with "YX": after X the cursor stepped one place left and Y was written there. The dots at the start of rows 6 and 9 stay uncovered. When the wrap is not cancelled, Y appears on row 6 or row 9 instead.
 
-![Moving the cursor away cancels a waiting wrap on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/193/captures/dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion--demo.png)
+![Moving the cursor away cancels a waiting wrap on rxvt-unicode in an isolated X11 window (test demo)](../media/21/2172d8f6c24098c34c8a600c62e97341d4bd6243c5a1ef43faebd01086fe3afc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3303,7 +3303,7 @@ Changing the text style, for example switching reverse video off, does not move 
 
 **What you should see:** Row 5 ends with X in the last column and row 6 starts with Y, covering the dot there: the style was switched between X and Y. When changing the style cancels the wrap, Y replaces X at the end of row 5 and the dot on row 6 stays visible.
 
-![Changing the text style keeps a waiting wrap on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/196/captures/dec-vt100-wrap-pending-wrap-survives-sgr--demo.png)
+![Changing the text style keeps a waiting wrap on rxvt-unicode in an isolated X11 window (test demo)](../media/1c/1cfd18d2e25aef3325459e5a09a991e0dcbc8305f7f11c546ff66912cb3e265f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3332,7 +3332,7 @@ With automatic wrapping switched off, text that runs past the right edge does no
 
 **What you should see:** Row 5 ends with the letter Z in the last column: "XYZ" was written starting in that column with wrapping off, so Y replaced X and Z replaced Y. Row 6 starts with a dot that nothing covers. When the terminal wraps anyway, Y and Z appear at the start of row 6.
 
-![With wrapping off, the last column is overwritten on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/199/captures/dec-vt100-wrap-decawm-reset-overwrites-last-column--demo.png)
+![With wrapping off, the last column is overwritten on rxvt-unicode in an isolated X11 window (test demo)](../media/e8/e8e55800a349f09d13c4082f9cb2d0465caff2f8c5829e209537798f00e47efa.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3361,7 +3361,7 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 **What you should see:** Row 6 first held ABCD followed by a long run of x's reaching the right edge. The cursor went to the first x and the terminal was told to delete 99 characters, more than the row had left. Row 6 now reads only ABCD, every x is gone, and row 7 underneath is unchanged. A terminal that ignores an oversized count leaves the x's in place; one that carries the deletion onto the next row eats the start of row 7.
 
-![Deleting more characters than the line has left on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/13/captures/dec-vt102-edit-dch-clamps-at-line-end--demo.png)
+![Deleting more characters than the line has left on rxvt-unicode in an isolated X11 window (test demo)](../media/91/916ae45d37de6a4bb8c9c1a6a13c95e64c0ad15b6a6b85fcf95944c0d21ca40b.png)
 
 **Why this could not be scored**
 
@@ -3393,7 +3393,7 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 
 **What you should see:** Row 8 first read "Hello, XXXXworld". The cursor went to the first X, the terminal deleted four characters, and a capital W was then written wherever the cursor had stopped. Row 8 now reads "Hello, World", and the line "Terminal answered:" matches "Correct answer: row 8, column 8" above it. A terminal that moves the cursor while deleting puts the W somewhere else on the row and answers a different position.
 
-![Deleting characters leaves the cursor where it was on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/17/captures/dec-vt102-edit-dch-leaves-cursor-in-place--demo.png)
+![Deleting characters leaves the cursor where it was on rxvt-unicode in an isolated X11 window (test demo)](../media/cf/cfadac09e5193f037593b713efbbee08048465a86882fbd78607a8072de78c1d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3421,7 +3421,7 @@ Commands that delete characters, insert lines or delete lines take a count. DEC 
 
 **What you should see:** Each edit below was sent with a count of 0. On row 5 the X has been deleted, so the digits read 1234 without a gap. Under "Insert one blank line above B" a blank row now separates A from B, and C follows B. Under "Delete the X line" the X line is gone, so E sits directly under D. A terminal that treats 0 as "nothing" still shows 12X34, no blank row between A and B, and the X line between D and E.
 
-![A count of zero deletes or inserts one on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T091127Z-d69d/urxvt-lowmem-draft-04.lisp.evidence/2026-11-17T091127Z-d69d/1/7/captures/dec-vt102-edit-dch-il-dl-zero-means-one--demo.png)
+![A count of zero deletes or inserts one on rxvt-unicode in an isolated X11 window (test demo)](../media/fe/fec8aeea15a394571d41d15e84d7cba14c25ab039cd682892e55cf6f2d769aa5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3449,7 +3449,7 @@ When a program inserts a blank line or deletes a line at the cursor, the cursor 
 
 **What you should see:** The cursor was placed in column 40 of row 18 and a blank line was inserted there; the letter I and its label were then written wherever the cursor stood, so they start in column 1 of row 18. Then a line was deleted from column 40 of row 21, and the letter D with its label starts in column 1 of row 21. Both "Terminal answered:" lines match the "Correct answer:" lines above them. A terminal that leaves the cursor in column 40 answers column 40 and writes the I and D lines halfway across the screen.
 
-![Inserting or deleting a line sends the cursor to the start of the line on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T092245Z-9245/urxvt-lowmem-draft-09.lisp.evidence/2026-11-17T092245Z-9245/1/5/captures/dec-vt102-edit-il-dl-move-cursor-to-column-one--demo.png)
+![Inserting or deleting a line sends the cursor to the start of the line on rxvt-unicode in an isolated X11 window (test demo)](../media/37/37445bad4891694d7dee07f2f61d2e6bc099d79c999f4c86d3b733ef4cfb8afc.png)
 
 **What went wrong**
 
@@ -3478,7 +3478,7 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
 
-![Inserting lines inside a scrolling region on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/18/captures/dec-vt102-edit-il-stays-inside-scrolling-region--demo.png)
+![Inserting lines inside a scrolling region on rxvt-unicode in an isolated X11 window (test demo)](../media/ff/ffbace0efa7c37b33119f8fa8b1917164c07a28b1d692675487bc117cd96f140.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3508,7 +3508,7 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
 
-![Deleting lines inside a scrolling region on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/21/captures/dec-vt102-edit-dl-stays-inside-scrolling-region--demo.png)
+![Deleting lines inside a scrolling region on rxvt-unicode in an isolated X11 window (test demo)](../media/b4/b4aa499cec8308594633e33a1e9a45066655444de1ba0a662f1dc590343e12a2.png)
 
 **What went wrong**
 
@@ -3540,7 +3540,7 @@ When a program has fenced off a band of rows as its scrolling region, the rows o
 
 **What you should see:** Rows 6 to 9 formed a scrolling region and the cursor was on row 12, below it, in column 30. The terminal was told to insert one line and then to delete two. Rows 12, 13 and 14 still say they are on rows 12, 13 and 14, and the line "Terminal answered:" matches "Correct answer: row 12, column 30". A terminal that carries out the commands anyway moves or removes those lines and usually answers column 1.
 
-![Inserting or deleting lines outside the scrolling region does nothing on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/26/captures/dec-vt102-edit-il-dl-ignored-outside-scrolling-region--demo.png)
+![Inserting or deleting lines outside the scrolling region does nothing on rxvt-unicode in an isolated X11 window (test demo)](../media/17/171ff46533377c99032137fe03acd144737eafb5b07c198c53e8f8b20d65fec8.png)
 
 **What went wrong**
 
@@ -3575,7 +3575,7 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 **What you should see:** Row 7 ended in ABCDEFGH at the right edge of the screen. In insert mode, 1234 was written just before the A: the letters slid right, so row 7 now ends in 1234ABCD at the right edge, and EFGH were dropped. Row 8 is unchanged. A terminal without insert mode writes over the letters and shows 1234EFGH; one that wraps the pushed letters shows EFGH at the start of row 8.
 
-![Insert mode drops what is pushed off the right edge on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/29/captures/dec-vt102-edit-irm-drops-characters-past-right-edge--demo.png)
+![Insert mode drops what is pushed off the right edge on rxvt-unicode in an isolated X11 window (test demo)](../media/60/6070192f91b720452728e9906a7660a06bc6e1cbb557d6bc428aa2107cc058a9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3605,7 +3605,7 @@ In insert mode the terminal makes room for each new character, but the cursor st
 
 **What you should see:** Row 8 read "In insert mode: \[\] &lt;- ..." and the cursor went to the \] before the word "inserted" was written in insert mode. The word now sits between the brackets, the \] and the rest of the sentence moved right, and the line "Terminal answered:" matches "Correct answer: row 8, column 26", the column of the \]. A terminal that does not move the cursor while inserting answers column 18; one without insert mode writes over the \] and the text after it.
 
-![Insert mode moves the cursor along as it writes on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/40/captures/dec-vt102-edit-irm-cursor-advances-as-in-replace--demo.png)
+![Insert mode moves the cursor along as it writes on rxvt-unicode in an isolated X11 window (test demo)](../media/f4/f47a386b9b07b168bc368bc6289487118aac7fb326481ea75803fe299cc14335.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3634,7 +3634,7 @@ The program writes SCREEN at the top of an otherwise blank 24-row page and reque
 
 **What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows what the xterm sink received: a single-width line marker and an attribute reset, SCREEN, another attribute reset and a carriage return with line feed, then a bare carriage return and line feed for each of the 23 empty rows. On a terminal whose print carries plain text only, the expected bytes are SCREEN, a carriage return and a line feed, then a carriage return and line feed for each empty row; a terminal that ends its lines with a line feed alone shows only line feeds there.
 
-![Printing the displayed page on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/31/captures/dec-vt102-printer-mc-zero-prints-screen--demo.png)
+![Printing the displayed page on rxvt-unicode in an isolated X11 window (test demo)](../media/73/734c7ee8b1894bb4d840b61808b4cea1d28d35641c0e6ffdbfd66bef77ce0543.png)
 
 **What went wrong**
 
@@ -3666,7 +3666,7 @@ Printer-controller mode routes RAW and a carriage-return/line-feed pair to the p
 
 **What you should see:** The printer sink line shows RAW then 0x0D 0x0A, not just a line feed. The explanatory text is drawn only after printer-controller mode is turned off.
 
-![Sending raw text to the printer on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/33/captures/dec-vt102-printer-mc-five-routes-to-printer--demo.png)
+![Sending raw text to the printer on rxvt-unicode in an isolated X11 window (test demo)](../media/84/8462053c0fa911e8eb4196564ec7bb5836fa7b613cbe5acf5e51a33ab3c75f51.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3693,7 +3693,7 @@ The screen starts with EARLIER. Printer-controller mode sends RAW to the printer
 
 **What you should see:** DISPLAY replaces EARLIER at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
 
-![Returning from the printer to the screen on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/35/captures/dec-vt102-printer-mc-four-resumes-display--demo.png)
+![Returning from the printer to the screen on rxvt-unicode in an isolated X11 window (test demo)](../media/3b/3bf94d7cf997def6522688269810d885028e77fdca59b1d99cbdfea7183536af.png)
 
 **Why this could not be scored**
 
@@ -3727,7 +3727,7 @@ OUT is outside a two-row margin region and IN is inside. One print selects only 
 
 **What you should see:** OUT and IN remain on rows 1 and 2. The final sink observation contains both words for the full-page print; the separately scored first print contains only IN.
 
-![Printing the margin region or the whole page on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/37/captures/dec-vt102-printer-decpex-selects-print-extent--demo.png)
+![Printing the margin region or the whole page on rxvt-unicode in an isolated X11 window (test demo)](../media/84/844250fecc4bd0677bc96e58cd89661e7c2886d6eae4b0e9abd9908121351afe.png)
 
 **What went wrong**
 
@@ -3759,7 +3759,7 @@ The same page is printed twice. Form-feed mode is off for the first print and on
 
 **What you should see:** FORM remains at the top of the screen. The final printer observation ends in 0x0C after the carriage-return and line-feed pairs; the earlier scored print has no 0x0C.
 
-![Ending a printed page with form feed on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/39/captures/dec-vt102-printer-decpff-controls-form-feed--demo.png)
+![Ending a printed page with form feed on rxvt-unicode in an isolated X11 window (test demo)](../media/99/996e886d9b42d5b0ce7596d87f2075b433d0aa44885f554f060b60395faa1fc5.png)
 
 **What went wrong**
 
@@ -3791,7 +3791,7 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 **What you should see:** Insert mode was switched on, the terminal was fully reset (which also clears the screen), and then this explanation was drawn. Row 8 first read "XXXXX &lt;- HELLO must replace these five X's"; then HELLO was written at the start of row 8. Row 8 now reads "HELLO &lt;- HELLO must replace these five X's" with no X left. If insert mode survived the reset, the X's are pushed right and row 8 reads "HELLOXXXXX &lt;- ...".
 
-![A full reset turns insert mode off on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T074308Z-d9b7/run.lisp.evidence/2026-12-01T074308Z-d9b7/1/41/captures/dec-vt102-reset-ris-resets-insert-mode--demo.png)
+![A full reset turns insert mode off on rxvt-unicode in an isolated X11 window (test demo)](../media/33/333ae7b6fc72bdd87687674c8b448b393b072edda760ceb6ff6f36b2044d254b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
