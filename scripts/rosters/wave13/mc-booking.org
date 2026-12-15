@@ -19,6 +19,18 @@ python3 -IB scripts/cadr-booking.py roster --exact > /dev/null
 
 Inventory is read-only: require both booleans true before booking. Use fresh output paths; discard output on nonzero exit. Keep the booking under the clean candidate, at its top level. No command above arms a generation, writes relay configuration or opens a socket.
 
+Before the box, prepare both the setup booking and an unarmed sessions booking from those pins. The box agent runs the receipt writer once for the coordinator, against the reviewed sessions booking and its SHA-256. Use the operator's normal private directory for both writer and guards. From the reviewed Git worktree, run the candidate scripts. Complete the master and candidate range checks and guard *every* keep before P, including the inputs even though setup does not expose them. Guard the lease directory after the setup pin. Stop before arming on any unexplained finding or verification failure.
+
+#+begin_src sh
+cd "$REVIEWED_WORKTREE"
+python3 -IB "$CANDIDATE/scripts/cadr-policy.py" input-receipts --class live "$SESSIONS" "$SESSIONS_SHA"
+python3 -IB "$CANDIDATE/scripts/private-values-guard.py" tree "$CANDIDATE"
+python3 -IB "$CANDIDATE/scripts/private-values-guard.py" tree "$LEASE"
+python3 -IB "$CANDIDATE/scripts/private-values-guard.py" tree "$INPUTS" --inputs-booking "$SESSIONS" "$SESSIONS_SHA"
+#+end_src
+
+The writer prints only counts in sorted input-name order (including MANIFEST.txt): full tier 1, full tier 2, driver tier 1. It exclusively creates private =input-receipts.json= (0600); never copy it into a keep. Only the booked inputs tree and ladder preflight use these receipts. Recheck affected keeps after any rebooking or pin change; a deadline change does not require new receipts. Changed inputs, manifest or unexpected hits are a stop, not a reason to regenerate receipts.
+
 Immediately before arming each generation (P, A and every session), run =python3 -IB scripts/cadr-policy.py host-check --class live= from the pinned candidate against the same validated route used for the pin. Require exit zero and both booleans true: the pinned device is up with carrier (=carrier=) and that same device holds the exact pinned local IPv4 address (=address=). The check reads local interface state only. If either check fails or cannot be verified, do not arm or dispatch. This host prerequisite is re-bookable and charges neither a session nor lock time. Do not substitute another device or address. A failed lease after arming is still subject to the normal closure rules.
 
 Deadlines are seconds in P, A, S1 through S5 order. Use setup scope for P and A: its keeps are the lease directory and candidate only. The input directory must not be visible to the setup lease or scanned by its driver. Use sessions scope for a ladder: it adds the inputs as the third keep. Before each release the coordinator must pin the selected booking and matching keeps, confirm the tree and remaining time under §7.1, and arm only the unused generation being released. Later session limits depend on actual time remaining; regenerate and re-pin before arming if a limit changes. A booking is not a release.

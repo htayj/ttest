@@ -17,7 +17,6 @@ import time
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from cadr_route import private_bytes, read_config, unique
-from private_tokens import Scanner
 
 
 POLICY = runpy.run_path(str(HERE / 'cadr-policy.py'))
@@ -39,21 +38,28 @@ def require(ok, predicate='driver-check'):
         raise Refused(predicate)
 
 
-def keep_scan(roots, config):
-    scanner = Scanner(config)
-    scanner.addresses.clear()
-    scanner.words = scanner.ports
-    def inspect(data):
-        require(not any(tier == 1 and kind in ('ip', 'number') for _, _, _, tier, kind in scanner.hits(data)))
+def keep_scan(roots, config, receipts=None):
+    scanner = POLICY['driver_scanner'](config)
+    require(receipts is None or receipts.directory in roots)
+    def inspect(data, path=None):
+        hits = POLICY['driver_hits'](scanner, data)
+        if path is None:
+            require(next(hits, None) is None)
+        else:
+            receipts.check(path, data, hits, driver=True)
     def fail(exc):
         raise exc
     for root in roots:
         POLICY['check_keep_tree'](root)
         require(root == root.resolve(strict=True))
+        inputs = receipts is not None and root == receipts.directory
         for folder, dirs, files, parent in os.fwalk(root, onerror=fail):
+            if inputs:
+                require(not dirs and set(files) == receipts.rows.keys())
             for name in dirs + files:
                 inspect(os.fsencode(Path(folder, name)))
                 mode = os.stat(name, dir_fd=parent, follow_symlinks=False).st_mode
+                require(not inputs or stat.S_ISREG(mode))
                 if stat.S_ISLNK(mode):
                     target = os.readlink(name, dir_fd=parent)
                     inspect(os.fsencode(target))
@@ -65,7 +71,7 @@ def keep_scan(roots, config):
                     with os.fdopen(fd, 'rb') as stream:
                         info = os.fstat(fd)
                         require(stat.S_ISREG(info.st_mode) and info.st_size <= 512 << 20)
-                        inspect(stream.read(info.st_size + 1))
+                        inspect(stream.read(info.st_size + 1), Path(folder, name) if inputs else None)
                         after = os.fstat(fd)
                         require((info.st_size, info.st_ctime_ns) == (after.st_size, after.st_ctime_ns))
 
@@ -114,7 +120,8 @@ def preflight(booking, digest, generation, role, private):
     if role != 'canary':
         LAUNCHER['live_plan'](plan, HERE.parent, role)
     pins(plan, role, HERE.parent)
-    keep_scan(keeps, config)
+    receipts = POLICY['InputReceipts'](private, plan['inputs']) if role == 'ladder' else None
+    keep_scan(keeps, config, receipts)
     return plan, config
 
 

@@ -1,6 +1,9 @@
+from contextlib import nullcontext, redirect_stderr, redirect_stdout
 from copy import deepcopy
+from io import StringIO
 import ipaddress
 import json
+import os
 from pathlib import Path
 import runpy
 import shutil
@@ -79,6 +82,160 @@ class Booking(unittest.TestCase):
                     self.assertEqual(subprocess.run(book + ['roster', '--exact'], capture_output=True).returncode, 1)
                 plant.unlink()
             self.assertEqual(subprocess.run(book + ['roster', '--exact'], capture_output=True).returncode, 0)
+
+    def test_input_receipts(self):
+        driver = runpy.run_path(str(ROOT / 'scripts/e2e-cadr-driver.py'))
+        policy = driver['POLICY']
+        names = runpy.run_path(str(ROOT / 'scripts/cadr-inputs.py'))['NAMES']
+        programs = dict.fromkeys(L['LIVE_PROGRAMS'], str(Path(sys.executable).resolve()))
+        reader = runpy.run_path(str(ROOT / 'scripts/e2e-ladder-reader.py'))
+        programs.update(glx=runpy.run_path(str(ROOT / 'scripts/cadr-display.py'))['GLX'],
+                        xdotool=reader['XDO'], **{'import': reader['CAPTURE']})
+        pins = BOOK['pins'](programs)
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            private = root / '.local/state/ttest-mc'
+            inputs, lease, booking = root / 'inputs', root / 'lease', root / 'sessions.json'
+            for directory in (private, inputs, lease):
+                directory.mkdir(mode=0o700, parents=True)
+            route = private / 'chaos-route.json'
+            receipt = private / 'input-receipts.json'
+            tool = [sys.executable, '-IB', ROOT / 'scripts/cadr-policy.py', 'input-receipts', '--class', 'synthetic',
+                    '--private-dir', private]
+            guard = [sys.executable, '-IB', ROOT / 'scripts/private-values-guard.py', 'tree']
+            subnet = str(int(CONFIG['subnet'], 8)) + ' '
+            port = str(CONFIG['usim_port'])
+            disk = 'chaos ' + (CONFIG['bridge_address'] + ' ') * 8 + subnet * 29
+            usim = 'chaos ' + subnet * 10 + port
+            symbols = subnet * 3
+            data = dict.fromkeys(names, 'clean')
+            data.update({'disk-sys-303-0.img': disk, 'ucadr.sym': symbols, 'usim': usim})
+
+            def book():
+                rows = ['Staged path (relative to this manifest) | bytes | SHA-256 | museum source path (relative to inspection checkout)']
+                for name, contents in sorted(data.items()):
+                    path = inputs / name
+                    path.touch(exist_ok=True)
+                    path.chmod(0o600)
+                    path.write_text(contents)
+                    path.chmod(0o500 if name == 'usim' else 0o400)
+                    rows.append(f'{name} | {path.stat().st_size} | {L["digest"](path)} | synthetic')
+                manifest = inputs / 'MANIFEST.txt'
+                manifest.touch(exist_ok=True)
+                manifest.chmod(0o600)
+                manifest.write_text('\n'.join(rows))
+                manifest.chmod(0o400)
+                plan = BOOK['booking'](pins, 'sessions', 'example', [60] * 7, lease, inputs, L['digest'](manifest))
+                booking.write_text(json.dumps(plan))
+                return plan['inputs']
+
+            env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+            env.update(HOME=str(root), GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull)
+
+            def run(args):
+                return subprocess.run(args, cwd=root, env=env, capture_output=True)
+
+            def refuse_writer(path, digest):
+                result = run([*tool, path, digest])
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (1, b'', b'CADR policy refused\n'))
+                self.assertFalse(receipt.exists())
+
+            def check_guard(ok, path, digest, directory=inputs):
+                result = run([*guard, directory, '--inputs-booking', path, digest])
+                self.assertEqual(result.returncode, 0 if ok else 1)
+                self.assertEqual((result.stdout, result.stderr),
+                                 (b'', b'' if ok else b'private guard: could not verify scope or private settings\n'))
+
+            def check(ok, directory=inputs):
+                check_guard(ok, booking, L['digest'](booking), directory)
+                out, err = StringIO(), StringIO()
+                expected = nullcontext() if ok else self.assertRaises(ValueError)
+                with redirect_stdout(out), redirect_stderr(err), expected:
+                    receipts = policy['InputReceipts'](private, booked)
+                    driver['keep_scan']([inputs, lease], CONFIG, receipts)
+                self.assertEqual((out.getvalue(), err.getvalue()), ('', ''))
+
+            self.assertEqual(run(['git', 'init', '-q']).returncode, 0)
+            book()
+            result = run([*guard, inputs])
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b'', b'private guard: no values held\n'))
+            check_guard(False, booking, L['digest'](booking))
+            route.write_text(json.dumps(CONFIG))
+            route.chmod(0o600)
+            scanner = policy['Scanner'](CONFIG)
+            self.assertEqual(list(scanner.hits(symbols.encode())), [])
+            self.assertEqual([hit[3:] for hit in scanner.hits(symbols.encode(), b'ucadr.sym')], [(2, 'subnet')] * 3)
+            for name, plant in [('usim', usim + ' ' + port), ('usim', usim.replace(port, CONFIG['bridge_address'])),
+                                ('promh.sym', CONFIG['local_ip']), ('disk-sys-303-0.img', disk + subnet),
+                                ('ucadr.sym', subnet * 2), ('ucadr.sym', subnet * 4)]:
+                with self.subTest(name=name, size=len(plant)), patch.dict(data, {name: plant}):
+                    book()
+                    refuse_writer(booking, L['digest'](booking))
+            booked = book()
+            setup = root / 'setup.json'
+            setup.write_text(json.dumps(BOOK['booking'](pins, 'setup', 'example', [60] * 7, lease, inputs, booked['manifest'])))
+            invalid = [(booking, '0' * 64), (setup, L['digest'](setup))]
+            for path, digest in invalid:
+                with self.subTest(writer=path.name):
+                    refuse_writer(path, digest)
+            result = run([*tool, booking, L['digest'](booking)])
+            counts = [[0, 0, 0], [8, 29, 0]] + [[0, 0, 0]] * 4 + [[0, 3, 0], [1, 10, 1]]
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (0, (json.dumps(counts) + '\n').encode(), b''))
+            self.assertEqual(receipt.stat().st_mode & 0o7777, 0o600)
+            original = receipt.read_bytes()
+            for path, digest in invalid:
+                with self.subTest(guard=path.name):
+                    check_guard(False, path, digest)
+            result = run([*tool, booking, L['digest'](booking)])
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (1, b'', b'CADR policy refused\n'))
+            self.assertEqual(receipt.read_bytes(), original)
+            check(True)
+            with patch.dict(data, {'promh.sym': 'clean2'}):
+                booked = book()
+                check(False)
+            booked = book()
+            check(True)
+            self.assertEqual(run([*guard, inputs]).returncode, 1)
+            with self.assertRaises(ValueError):
+                driver['keep_scan']([inputs], CONFIG)
+            for change in [{'start': 0}, {'end': len(usim) - 1}, {'tier': True}, {'class': 'ip'}, {'sha256': '0' * 64}]:
+                with self.subTest(field=next(iter(change))):
+                    record = json.loads(original)
+                    record['files']['usim'][-1].update(change)
+                    receipt.write_text(json.dumps(record))
+                    check(False)
+            with self.subTest(field='tier/class swap'):
+                record = json.loads(original)
+                entries = record['files']['usim']
+                number, = (entry for entry in entries if entry['tier'] == 1)
+                subnet_entry = next(entry for entry in entries if entry['tier'] == 2)
+                for key in ('tier', 'class'):
+                    number[key], subnet_entry[key] = subnet_entry[key], number[key]
+                receipt.write_text(json.dumps(record))
+                policy['InputReceipts'](private, booked)
+                check(False)
+            receipt.write_bytes(original)
+            receipt.chmod(0o644)
+            check(False)
+            receipt.chmod(0o600)
+            shutil.copytree(inputs, lease, dirs_exist_ok=True)
+            check(False, lease)
+            for path in lease.iterdir():
+                path.unlink()
+            receipts = policy['InputReceipts'](private, booked)
+            changed = usim.encode() + b' '
+            with self.assertRaises(ValueError):
+                receipts.check(inputs / 'usim', changed, policy['Scanner'](CONFIG).hits(changed, b'usim'))
+            with self.assertRaises(ValueError):
+                receipts.check(inputs / 'usim', changed, policy['driver_hits'](policy['driver_scanner'](CONFIG), changed), driver=True)
+            (inputs / 'usim').chmod(0o600)
+            (inputs / 'usim').write_text(usim + ' ')
+            (inputs / 'usim').chmod(0o500)
+            check(False)
+            data['usim'] += ' '
+            booked = book()
+            check(False)
+
     def test_inventory_command(self):
         supported = ('fs_root_directory state_filename screenshot_filename kbd monitor grab_keyboard geometry scale '
                      'scale_filter allow_resize beep_amplitude special_key prommcr_filename promsym_filename mcrsym_filename '
