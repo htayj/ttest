@@ -53,12 +53,13 @@
     (let* ((row (score-row id measured))
            (n (getf row :n)) (na (getf row :not-applicable)) (definite (getf row :determinable))
            (outside (loop for entry being the hash-values of by-id
-                          count (and (member (getf entry :status) statuses)
-                                     (or (not (eq projection :own)) (equal id (getf entry :row)))
-                                     (not (entry-uncounted-reason entry))))))
+                          when (and (member (getf entry :status) statuses)
+                                    (or (not (eq projection :own)) (equal id (getf entry :row)))
+                                    (not (entry-uncounted-reason entry)))
+                            collect (getf entry :id))))
       (values (list :selected selected :not-applicable na :never-run (- selected n)
                     :indeterminate (- n na definite) :definite definite :pass (getf row :pass)
-                    :outside-target outside)
+                    :outside-target (length outside) :outside-ids (sort outside #'string<))
               (nreverse reasons)
               (unobservable-state-counts states)))))
 

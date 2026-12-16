@@ -20,6 +20,12 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ ${#positionals[@]} -le 2 ] || { echo "$usage" >&2; exit 2; }
+for arg in "${extra[@]}"; do
+  if [ "$arg" = --out ]; then
+    echo 'run-xterm.sh: forwarded --out is not allowed; use TTEST_RUN_DIR to choose a scratch directory.' >&2
+    exit 2
+  fi
+done
 
 display_width=0
 display_height=0

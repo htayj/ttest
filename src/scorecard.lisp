@@ -1004,8 +1004,11 @@
   (let ((observed (rest (result-observed result))))
     (case (result-outcome result)
       (:fail (destructuring-bind (red green blue) (getf observed :wrong-pixels-per-block)
-               (format nil "the three squares were not drawn exactly as placed: ~D of the 256 pixels of the red square, ~D of the green and ~D of the blue had the wrong colour, and ~D pixel~:P changed elsewhere on the screen"
-                       red green blue (getf observed :outside-changes))))
+               (let* ((outside (getf observed :outside-changes))
+                      (outside-only (and (zerop red) (zerop green) (zerop blue) (plusp outside))))
+                 (format nil "the three squares were ~Adrawn exactly as placed: ~D of the 256 pixels of the red square, ~D of the green and ~D of the blue had the wrong colour, and ~D pixel~:P changed elsewhere on the screen~A"
+                         (if outside-only "" "not ") red green blue outside
+                         (if outside-only ", which the test does not allow" "")))))
       ((:unsupported :not-applicable)
        "the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this")
       (t (case (getf observed :query)

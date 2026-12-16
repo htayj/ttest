@@ -376,11 +376,9 @@
 (defun check-data-text (value)
   (if value (call-with-data-printing (lambda () (prin1-to-string value))) 'null))
 
-(defun check-behaviour-file (root behaviour-id)
-  (let* ((parts (uiop:split-string behaviour-id :separator "/"))
-         (relative (and (>= (length parts) 3)
-                        (format nil "standards/~A/behaviours/~A.lisp" (first parts) (second parts)))))
-    (if (and relative (probe-file (merge-pathnames relative root))) relative 'null)))
+(defun check-behaviour-file (catalog behaviour-id)
+  (let ((file (gethash behaviour-id (catalog-locations catalog))))
+    (if file (enough-namestring file (catalog-root catalog)) 'null)))
 
 (defun check-json-object (&rest pairs)
   (let ((table (make-hash-table :test #'equal)))
@@ -394,10 +392,7 @@
 (defun check-baseline-outcomes (path scope)
   (multiple-value-bind (rows baseline-scope)
       (if (equal "json" (pathname-type path))
-          (let ((json (com.inuoe.jzon:parse path :max-depth 16)))
-            (unless (and (hash-table-p json) (eql 2 (gethash "schema" json)) (eq t (gethash "dev" json))
-                         (vectorp (gethash "results" json)) (not (stringp (gethash "results" json))))
-              (usage-fail "~A is not a scoped ttest check summary" path))
+          (let ((json (check-read-baseline-json path)))
             (values (loop for item across (gethash "results" json)
                           collect (cons (gethash "test" item) (gethash "outcome" item)))
                     (loop for key in '("subject" "standard" "include_draft" "max_level" "observed_level")
@@ -416,23 +411,28 @@
 (defparameter *check-failing-outcomes* '("fail" "deviant" "error"))
 
 (defun check-diff (rows baseline)
-  (flet ((row-test (row) (gethash "test" row))
-         (row-outcome (row) (gethash "outcome" row))
-         (before (row) (cdr (assoc (gethash "test" row) baseline :test #'equal))))
-    (list :newly-passing (loop for row in rows
-                               when (and baseline (equal "pass" (row-outcome row)) (before row)
-                                         (not (equal "pass" (before row))))
-                                 collect (row-test row))
-          :regressed (loop for row in rows
-                           when (and (equal "pass" (before row)) (not (equal "pass" (row-outcome row))))
-                             collect (row-test row))
-          :remaining-failures (remove-if-not (lambda (row) (member (row-outcome row) *check-failing-outcomes* :test #'equal))
-                                             rows))))
+  (loop for row in rows
+        for id = (gethash "test" row)
+        for outcome = (gethash "outcome" row)
+        for match = (assoc id baseline :test #'equal)
+        for before = (cdr match)
+        when match collect id into compared
+        when (and baseline (not match)) collect id into added
+        when (and match (equal "pass" outcome) (not (equal "pass" before))) collect id into newly-passing
+        when (and (equal "pass" before) (not (equal "pass" outcome))) collect id into regressed
+        when (member outcome *check-failing-outcomes* :test #'equal) collect row into remaining-failures
+        finally (when (and baseline (not compared))
+                  (usage-fail "Baseline shares no cases with this selection"))
+                (return (list :compared compared
+                              :omitted (loop for (id) in baseline
+                                             unless (member id compared :test #'equal) collect id)
+                              :added added :newly-passing newly-passing :regressed regressed
+                              :remaining-failures remaining-failures))))
 
-(defun check-result-row (root result isolated)
+(defun check-result-row (catalog result isolated)
   (check-json-object "test" (result-test-id result)
                      "behaviour" (result-behaviour-id result)
-                     "file" (check-behaviour-file root (result-behaviour-id result))
+                     "file" (check-behaviour-file catalog (result-behaviour-id result))
                      "outcome" (check-outcome-name (result-conformance-outcome result))
                      "launch" (if (member (result-test-id result) isolated :test #'equal) "cold" "warm")
                      "expected" (check-data-text (result-expected result))
@@ -442,10 +442,9 @@
 (defun check-seconds (from to)
   (if (and from to) (/ (round (- to from) 10) 100.0) 'null))
 
-(defun check-summary (run timing started finished baseline-path baseline reasons)
-  (let* ((root (system-root))
-         (isolated (getf timing :cold-cases))
-         (rows (mapcar (lambda (result) (check-result-row root result isolated)) (run-results run)))
+(defun check-summary (catalog run timing started finished baseline-path baseline reasons)
+  (let* ((isolated (getf timing :cold-cases))
+         (rows (mapcar (lambda (result) (check-result-row catalog result isolated)) (run-results run)))
          (diff (check-diff rows baseline))
          (counts (check-json-object)))
     (dolist (row rows) (incf (gethash (gethash "outcome" row) counts 0)))
@@ -470,6 +469,9 @@
                 "cold_cases_s" (check-seconds (getf timing :isolated-start) (getf timing :isolated-finished))
                 "display_teardown_s" (check-seconds (getf timing :job-end) finished))
       "baseline" (if baseline-path (uiop:native-namestring baseline-path) 'null)
+      "compared" (coerce (getf diff :compared) 'vector)
+      "omitted" (coerce (getf diff :omitted) 'vector)
+      "added" (coerce (getf diff :added) 'vector)
       "newly_passing" (coerce (getf diff :newly-passing) 'vector)
       "regressed" (coerce (getf diff :regressed) 'vector)
       "remaining_failures" (coerce (getf diff :remaining-failures) 'vector)
@@ -491,8 +493,14 @@
       (format stream "  warm cases ~A s in ~D instance~:P~%" (gethash "warm_cases_s" timing) (gethash "warm_instances" summary)))
     (unless (eq 'null (gethash "cold_cases_s" timing))
       (format stream "  cold cases ~A s, one fresh terminal each~%" (gethash "cold_cases_s" timing)))
+    (unless (eq 'null (gethash "baseline" summary))
+      (let ((compared (length (getf diff :compared))) (omitted (length (getf diff :omitted))))
+        (format stream "  baseline: compared ~D of ~D; ~D baseline cases not run; ~D new~%"
+                compared (+ compared omitted) omitted (length (getf diff :added)))))
     (dolist (row (getf diff :remaining-failures))
-      (format stream "  ~A: ~A (~A)~%" (gethash "outcome" row) (gethash "test" row) (gethash "file" row)))
+      (let ((file (gethash "file" row)))
+        (format stream "  ~A: ~A~@[ (~A)~]~%" (gethash "outcome" row) (gethash "test" row)
+                (unless (eq 'null file) file))))
     (when (getf diff :regressed) (format stream "  regressed: ~{~A~^, ~}~%" (getf diff :regressed)))
     (when (getf diff :newly-passing) (format stream "  newly passing: ~{~A~^, ~}~%" (getf diff :newly-passing)))
     (format stream "scratch: ~A~%" (uiop:native-namestring out))))
@@ -556,7 +564,7 @@
                  (timing (list* :process-start process-start (first (read-data-file (merge-pathnames "timing.lisp" out))))))
             (unless (typep run 'dev-run) (control-fail "Check output is not marked as a development run"))
             (multiple-value-bind (summary diff counts)
-                (check-summary run timing started finished baseline-path
+                (check-summary catalog run timing started finished baseline-path
                                (and baseline-path (check-baseline-outcomes baseline-path (check-scope run))) reasons)
               (with-open-file (stream (merge-pathnames "check.json" out) :direction :output :if-exists :error
                                                                          :external-format :utf-8)

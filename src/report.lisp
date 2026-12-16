@@ -2270,14 +2270,20 @@
                                       " — selected cases, declared and cross-check families, both cold outcomes, and their captures. These are separate from the scorecards above. A ratchet can match its known gaps without covering every case: the matrix lists how many cases were blocked by prerequisites and identifies them by case ID. They are not passes."))))
     (overview-subject-blocks catalog runs)
     (list (list :heading 2 (inlines "Find your way"))
-          (list :list (list (inlines '(:link (:library) "Behaviour library")
-                                     " — every behaviour in plain language, with its original exemplar.")
-                            (inlines '(:link (:standards) "Standards")
-                                     " — every standard, terminal and protocol in the catalog.")
-                            (inlines '(:link (:gaps) "Where terminals disagree")
-                                     " — for people writing programs that run in a terminal: the behaviours on which terminals as they ship give different results.")
-                            (inlines '(:link (:coverage) "Test coverage")
-                                     " — for people working on ttest: how much of each scorecard has been measured so far."))))
+          (list :list (append
+                       (list (inlines '(:link (:library) "Behaviour library")
+                                      " — every behaviour in plain language, with its original exemplar.")
+                             (inlines '(:link (:standards) "Standards")
+                                      " — every standard, terminal and protocol in the catalog.")
+                             (inlines '(:link (:gaps) "Where terminals disagree")
+                                      " — for people writing programs that run in a terminal: the behaviours on which terminals as they ship give different results.")
+                             (inlines '(:link (:coverage) "Test coverage")
+                                      " — for people working on ttest: how much of each scorecard has been measured so far."))
+                       (when repository
+                         (list (inlines '(:link "docs/getting-started.md" "Getting started")
+                                        " — for people working on ttest: preparing the development shell, the "
+                                        '(:code "dev") " and " '(:code "check")
+                                        " loops, exit codes, where runs are written, and what ttest cannot do yet."))))))
     (when repository
       (list (list :heading 2 (inlines "Regenerating these pages"))
             (list :paragraph
@@ -2301,6 +2307,58 @@
                            " and rebuilt only when flake.nix, flake.lock or a file the shell reads changes; "
                            '(:code "--refresh") " rebuilds it and " '(:code "--print-key")
                            " prints the current key."))
+            (list :heading 3 (inlines "Exit status"))
+            (list :paragraph
+                  (inlines '(:code "bin/ttest run") " exits 0 once it has written the run and its scorecards, whatever "
+                           '(:code "--known") " finds. The gate is " '(:code "bin/ttest score RUN --known FILE")
+                           ": it exits 1 on any mismatch, improvements included (update the known file with "
+                           '(:code "bin/ttest known RUN --out FILE") "), and 2 on a usage or known-file error. "
+                           '(:code "bin/ttest e2e") " exits the same way as " '(:code "score")
+                           ". The run scripts call " '(:code "score") " like this when a known file exists."))
+            (list :heading 3 (inlines "Where runs go"))
+            (list :paragraph
+                  (inlines "The run scripts (" '(:code "scripts/run-xterm.sh") ", " '(:code "run-tmux.sh") ", "
+                           '(:code "run-ghostty-vt.sh") " and " '(:code "reference-runs.sh")
+                           ") write each run to scratch, in " '(:code "$TTEST_RUN_DIR/SUBJECT/") " or by default "
+                           '(:code "${XDG_STATE_HOME:-~/.local/state}/ttest-runs/SUBJECT/") ", never under "
+                           '(:code "results/") ". Give " '(:code "bin/ttest run") " an " '(:code "--out")
+                           " path in scratch too: without one it still writes into " '(:code "results/SUBJECT/")
+                           ". " '(:code "results/") " holds bundles, and every reader (" '(:code "score") ", "
+                           '(:code "report") ", " '(:code "library") " and the rest) refuses the whole checkout while a loose run sits there, until it is moved out or packed."))
+            (list :paragraph
+                  (inlines "A run reaches the repository in one of three separate ways. Run the commands from the checkout root; "
+                           '(:code "scripts/evidence.py") " needs Python 3.14 or later, which the development shell has."))
+            (list :heading 4 (inlines "Exemplar pictures from a run"))
+            (list :paragraph
+                  (inlines '(:code "bin/ttest library --import-exemplars RUN --site DIR")
+                           " reads RUN where the run script left it, in scratch, and copies the pictures the library uses into "
+                           '(:code "library/") ". DIR is a built site (" '(:code "bin/ttest site") " writes "
+                           '(:code "_site/") "), used to check the storage budget. Nothing is copied into "
+                           '(:code "results/") "; regenerate and commit the pages as above."))
+            (list :heading 4 (inlines "Storing a loose run on purpose"))
+            (list :paragraph
+                  (inlines "Move the run file and its " '(:code ".lisp.evidence/") " directory into "
+                           '(:code "results/SUBJECT/")
+                           ". Pack it, write its plain files back, stage the new bundle and pictures, and check that everything the checkout needs is tracked:"))
+            (list :code-block (format nil "python3 -IB scripts/evidence.py pack results/SUBJECT/RUN.lisp~%python3 -IB scripts/evidence.py materialize~%git add results/SUBJECT/RUN.lisp.tar.zst results/media~%python3 -IB scripts/evidence.py check --materialized --git~%"))
+            (list :paragraph
+                  (inlines "The plain run file stays out of git; only the bundle and the pictures are committed."))
+            (list :heading 4 (inlines "Pairs and references"))
+            (list :paragraph
+                  (inlines "The e2e routes write pairs and references straight into "
+                           '(:code "results/SUBJECT/pairs/ID/") " and " '(:code "results/SUBJECT/references/ID/")
+                           ". Pack the unit first:"))
+            (list :code-block (format nil "python3 -IB scripts/evidence.py pack results/SUBJECT/pairs/ID~%"))
+            (list :paragraph
+                  (inlines "Then add its line to " '(:code "results/acquisitions.lisp") ", for example "
+                           '(:code "(\"SUBJECT/pairs/ID/run.lisp\" :pair :cross-check)")
+                           "; the existing lines show the other kinds. " '(:code "materialize")
+                           " refuses a unit that has no line there. Then write the plain files back, stage the bundle, the pictures and the index, and check:"))
+            (list :code-block (format nil "python3 -IB scripts/evidence.py materialize~%git add results/SUBJECT/pairs/ID.tar.zst results/media results/acquisitions.lisp~%python3 -IB scripts/evidence.py check --materialized --git~%"))
+            (list :paragraph
+                  (inlines "A reference is the same with " '(:code "references") " in place of " '(:code "pairs")
+                           ", except that its line in " '(:code "results/acquisitions.lisp")
+                           " has only the kind, for example " '(:code "(\"SUBJECT/references/ID/run.lisp\" :single)") "."))
             (list :heading 2 (inlines "License"))
             (list :paragraph
                   (inlines "Copyright (C) 2026 ttest contributors. ttest is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; see "
@@ -2328,6 +2386,16 @@
     (when (plusp outside)
       (format nil "The score also counts ~D result~:P for behaviour~:P this target no longer selects; ~[~;it is~:;they are~] not in the other columns."
               outside outside))))
+
+(defun coverage-outside-disclosure (accounting verified)
+  (let ((sentence (coverage-outside-text verified))
+        (ids (getf accounting :outside-ids)))
+    (inlines (when sentence (inlines '(:br) sentence))
+             (when ids
+               (inlines '(:br) "Behaviours this target no longer selects: "
+                        (join-inlines (mapcar (lambda (id) (list :link (list :behaviour id) (list :code id))) ids)
+                                      ", ")
+                        ".")))))
 
 (defun coverage-accounting (catalog scored projection set)
   (let ((score (getf scored :score))
@@ -2374,7 +2442,8 @@
           (inlines (if (and (zerop (getf verified :selected)) (zerop (getf verified :outside-target)))
                        "no verified behaviours yet"
                        (format nil "measured ~A; ~A" (coverage-measured-text verified verified-row)
-                               (coverage-passed-text verified-row)))))))
+                               (coverage-passed-text verified-row)))
+                   (coverage-outside-disclosure accounting verified)))))
 
 (defparameter *coverage-groups*
   '((:compatibility "Compatibility targets"

@@ -18,6 +18,8 @@ python3 -IB "$root/tests/mame-route-launcher.py"
 python3 -IB "$root/tests/firmware-canary-scan.py" --self-test
 work=$(mktemp -d "${1:?usage: script-harnesses.sh SCRATCH-DIRECTORY}/harnesses.XXXXXX")
 trap 'rm -rf "$work"' EXIT
+export XDG_STATE_HOME="$work/state"
+unset TTEST_RUN_DIR
 mkdir -p "$work/scripts" "$work/subjects" "$work/bin" "$work/mocks"
 if [[ $(uname -s) == Linux ]]; then
     python3 -IB "$root/tests/netns-contract.py" self-test
@@ -72,11 +74,19 @@ printf '%s\n' "$@" >>"$TTEST_LOG"
 case "$1" in
   index) echo 'xterm-525 stand-in --max-level 5' ;;
   run)
-    while [ "$1" != --out ]; do shift; done
-    printf '(run)\n' >"$2"
-    printf 'scorecard\n' >"$2.card.txt"
+    out=
+    while [ $# -gt 0 ]; do
+      if [ "$1" = --out ]; then
+        out=$2
+        shift
+      fi
+      shift
+    done
+    [ -n "$out" ] || exit 64
+    printf '(run)\n' >"$out"
+    printf 'scorecard\n' >"$out.card.txt"
     ;;
-  library) exit 17 ;;
+  library) exit "${TTEST_MOCK_LIBRARY_STATUS:-0}" ;;
   score) printf 'behaviours\npass example/behaviour\n\n' ;;
 esac
 SH
@@ -118,6 +128,35 @@ for launcher in run-xterm run-tmux; do
 done
 [ ! -e "$HARNESS_LOG" ] || exit 1
 [ ! -e "$TTEST_LOG" ] || exit 1
+mkdir -p "$work/results/xterm-102"
+status=0
+"$work/scripts/run-xterm.sh" xterm-102 dec-vt102 -- --out results/xterm-102/run-local.lisp >"$work/forwarded-out.log" 2>&1 || status=$?
+[ "$status" = 2 ]
+rg -q -- 'forwarded --out is not allowed' "$work/forwarded-out.log"
+[ ! -e "$HARNESS_LOG" ]
+[ ! -e "$TTEST_LOG" ]
+rmdir "$work/results/xterm-102" "$work/results"
+assert_run_outputs() {
+  local subject=$1 count=$2 out
+  local -a outputs
+  mapfile -t outputs < <(awk '$0 == "--out" { getline; print }' "$TTEST_LOG")
+  [ "${#outputs[@]}" -eq "$count" ]
+  for out in "${outputs[@]}"; do
+    [[ $out = "$XDG_STATE_HOME/ttest-runs/$subject/"run-*.lisp ]]
+    [ "$(cat "$out")" = '(run)' ]
+    [ "$(stat -c %a "$(dirname "$out")")" = 700 ]
+  done
+  [ ! -e "$work/results" ]
+}
+
+assert_reference_run() {
+  local out
+  assert_run_outputs xterm-525 1
+  out=$(awk '$0 == "--out" { getline; print }' "$TTEST_LOG")
+  [ "$(awk '$0 == "--import-exemplars" { getline; print }' "$TTEST_LOG")" = "$out" ]
+  [ "$(awk '$0 == "score" { getline; print }' "$TTEST_LOG")" = "$out" ]
+}
+
 "$work/scripts/run-xterm.sh" xterm-220-8bit dec-vt220 -- --max-level 2 >"$work/run.log"
 rg -q -- '-screen 0 1280x1024x24' "$HARNESS_LOG"
 rg -qx -- '-n' "$HARNESS_LOG"
@@ -127,19 +166,30 @@ rg -q '^\*utf8: 0$' "$HARNESS_LOG"
 rg -q '^\*c132: true$' "$HARNESS_LOG"
 DISPLAY=:311 "$work/scripts/run-xterm.sh" xterm-220-8bit dec-vt220 >"$work/small-display.log"
 [ "$(rg -c -- '-screen 0 1280x1024x24' "$HARNESS_LOG")" = 2 ]
+assert_run_outputs xterm-220-8bit 2
+: >"$TTEST_LOG"
+TTEST_MOCK_LIBRARY_STATUS=0 "$work/scripts/reference-runs.sh" dec-vt520 >"$work/reference-ok.log" 2>&1
+rg -qx 'summary: 1 reference runs, 0 run failures, 0 exemplar import failures' "$work/reference-ok.log"
+assert_reference_run
+: >"$TTEST_LOG"
 status=0
-"$work/scripts/reference-runs.sh" dec-vt520 >"$work/reference.log" 2>&1 || status=$?
+TTEST_MOCK_LIBRARY_STATUS=17 "$work/scripts/reference-runs.sh" dec-vt520 >"$work/reference.log" 2>&1 || status=$?
 [ "$status" = 1 ]
 rg -q 'summary: 1 reference runs, 0 run failures, 1 exemplar import failures' "$work/reference.log" || { cat "$work/reference.log" >&2; exit 1; }
+assert_reference_run
+: >"$TTEST_LOG"
 "$work/scripts/reference-runs.sh" --no-import dec-vt520 >"$work/no-import.log" 2>&1
 rg -q 'summary: 1 reference runs, 0 run failures, 0 exemplar import failures' "$work/no-import.log"
+assert_run_outputs xterm-525 1
 rg -q -- '^--include-draft$' "$TTEST_LOG"
 : >"$TTEST_LOG"
 TTEST_INCLUDE_DRAFT=0 "$work/scripts/run-xterm.sh" xterm-525 dec-vt520 >"$work/verified.log"
+assert_run_outputs xterm-525 1
 ! rg -q -- '^--include-draft$' "$TTEST_LOG"
 : >"$TTEST_LOG"
 : >"$HARNESS_LOG"
 DISPLAY=:310 TTEST_INCLUDE_DRAFT=0 "$work/scripts/run-tmux.sh" ecma-48 >"$work/tmux.log"
+assert_run_outputs tmux-in-xterm 1
 rg -q '^ecma-48$' "$TTEST_LOG"
 ! rg -q -- '^--include-draft$' "$TTEST_LOG"
 rg -q '^\*c132: true$' "$HARNESS_LOG"
@@ -148,7 +198,30 @@ rg -q '^\*utf8: 2$' "$HARNESS_LOG"
 TTEST_INCLUDE_DRAFT=0 "$work/scripts/run-ghostty-vt.sh" ecma-48 >"$work/ghostty.log"
 rg -q '^ecma-48$' "$TTEST_LOG"
 ! rg -q -- '^--include-draft$' "$TTEST_LOG"
-echo 'subject harness checks passed: Xvfb geometry, subject resources, importer failures, standard selection, draft filtering'
+assert_run_outputs ghostty-vt 1
+: >"$TTEST_LOG"
+TTEST_RUN_DIR="$work/elsewhere" "$work/scripts/run-ghostty-vt.sh" ecma-48 >"$work/override.log"
+override=$(awk '$0 == "--out" { getline; print }' "$TTEST_LOG")
+[[ $override = "$work/elsewhere/ghostty-vt/"run-*.lisp ]]
+[ "$(cat "$override")" = '(run)' ]
+[ ! -e "$work/results" ]
+mkdir "$work/results"
+ln -s "$work/results" "$work/results-alias"
+mkdir "$work/unrelated"
+ln -s "$work/elsewhere" "$work/unrelated/results"
+for override in "$work/results" "$work/results-alias/child" "$work/unrelated/results" relative; do
+  for launcher in run-ghostty-vt reference-runs; do
+    : >"$TTEST_LOG"
+    status=0
+    TTEST_RUN_DIR="$override" "$work/scripts/$launcher.sh" dec-vt520 >"$work/refused-output.log" 2>&1 || status=$?
+    [ "$status" = 2 ]
+    rg -q 'A loose run under bundled results cannot be scored or imported' "$work/refused-output.log"
+    [ ! -s "$TTEST_LOG" ]
+  done
+done
+rmdir "$work/results"
+[ ! -e "$work/relative" ]
+echo 'subject harness checks passed: Xvfb geometry, subject resources, scratch runs, exemplar imports, standard selection, draft filtering'
 python3 -I - "$root" "$work" <<'PY'
 import hashlib
 import json
@@ -252,20 +325,35 @@ export TTEST_TERMINAL_SIMULATOR="$work/custom-crt"
 mkdir "$work/legacy-mocks"
 cat >"$work/legacy-mocks/python3" <<'SH'
 #!/usr/bin/env bash
-if [[ ${1-} = -IB && ${2-} = "$LEGACY_EVIDENCE_SCRIPT" ]]; then
+if [[ $# -eq 7 && $1 = -IB && $2 = "$LEGACY_EVIDENCE_SCRIPT" && $3 = --results &&
+      $(realpath -- "$4") = "$LEGACY_RESULTS_ROOT" &&
+      $5 = check && $6 = --materialized && $7 = --reader ]]; then
   exec "$LEGACY_REAL_PYTHON" "$@"
 fi
-[ "$1" = -I ] && [ "$2" = scripts/e2e-legacy.py ] && [ "$3" = verify ] || exit 64
+[[ ${1-} = -I && ${2-} = scripts/e2e-legacy.py && ${3-} = verify ]] || exit 64
 printf '%s\n' "${*:4}" >>"$LEGACY_VERIFY_LOG"
 SH
 chmod +x "$work/legacy-mocks/python3"
 if [ ! -x /usr/bin/env ]; then
   sed -i "1s|^#!/usr/bin/env bash|#!$(command -v bash)|" "$work/legacy-mocks/python3"
 fi
-legacy_real_python=$(command -v python3)
-(cd "$root" && PATH="$work/legacy-mocks:$PATH" LEGACY_VERIFY_LOG="$work/legacy-verify.log" \
-  LEGACY_EVIDENCE_SCRIPT="$root/scripts/evidence.py" LEGACY_REAL_PYTHON="$legacy_real_python" \
-  LEGACY_ROSTER_SCRATCH="$work/legacy-roster/" sbcl --script tests/legacy-roster.lisp)
+(
+  cd "$root"
+  export LEGACY_VERIFY_LOG="$work/legacy-verify.log" LEGACY_EVIDENCE_SCRIPT="$root/scripts/evidence.py"
+  export LEGACY_REAL_PYTHON=$(command -v python3)
+  export LEGACY_RESULTS_ROOT=$(realpath "$root/results") LEGACY_ROSTER_SCRATCH="$work/legacy-roster/"
+  export PATH="$work/legacy-mocks:$PATH"
+  assert_legacy_refused() {
+    local status=0
+    python3 -IB "$LEGACY_EVIDENCE_SCRIPT" --results "$@" || status=$?
+    [ "$status" = 64 ]
+  }
+  assert_legacy_refused "$LEGACY_RESULTS_ROOT/" check --materialized --reader extra
+  assert_legacy_refused "$work" check --materialized --reader
+  assert_legacy_refused "$LEGACY_RESULTS_ROOT/" check --materialized
+  assert_legacy_refused "$LEGACY_RESULTS_ROOT/" materialize --materialized --reader
+  sbcl --script tests/legacy-roster.lisp
+)
 
 dev_root="$work/dev env root"
 mkdir -p "$dev_root/scripts" "$dev_root/nix" "$dev_root/tests" "$dev_root/results" "$work/dev-env-bin"

@@ -187,6 +187,7 @@ Click a score for the full scorecard, with a picture of every demo. How much of 
 - [Standards](library/standards.md) — every standard, terminal and protocol in the catalog.
 - [Where terminals disagree](library/gaps.md) — for people writing programs that run in a terminal: the behaviours on which terminals as they ship give different results.
 - [Test coverage](library/coverage.md) — for people working on ttest: how much of each scorecard has been measured so far.
+- [Getting started](docs/getting-started.md) — for people working on ttest: preparing the development shell, the `dev` and `check` loops, exit codes, where runs are written, and what ttest cannot do yet.
 
 ## Regenerating these pages
 
@@ -204,6 +205,51 @@ Preview obsolete runs with `bin/ttest prune-runs`; add `--delete` to remove them
 `nix flake check` (check `report`) fails while they are out of date.
 
 For tests and iteration, `scripts/dev-env -- COMMAND` runs a command in the development shell's environment without copying the repository into the Nix store. The environment is cached under `${XDG_CACHE_HOME:-~/.cache}/ttest-dev-env` and rebuilt only when flake.nix, flake.lock or a file the shell reads changes; `--refresh` rebuilds it and `--print-key` prints the current key.
+
+### Exit status
+
+`bin/ttest run` exits 0 once it has written the run and its scorecards, whatever `--known` finds. The gate is `bin/ttest score RUN --known FILE`: it exits 1 on any mismatch, improvements included (update the known file with `bin/ttest known RUN --out FILE`), and 2 on a usage or known-file error. `bin/ttest e2e` exits the same way as `score`. The run scripts call `score` like this when a known file exists.
+
+### Where runs go
+
+The run scripts (`scripts/run-xterm.sh`, `run-tmux.sh`, `run-ghostty-vt.sh` and `reference-runs.sh`) write each run to scratch, in `$TTEST_RUN_DIR/SUBJECT/` or by default `${XDG_STATE_HOME:-~/.local/state}/ttest-runs/SUBJECT/`, never under `results/`. Give `bin/ttest run` an `--out` path in scratch too: without one it still writes into `results/SUBJECT/`. `results/` holds bundles, and every reader (`score`, `report`, `library` and the rest) refuses the whole checkout while a loose run sits there, until it is moved out or packed.
+
+A run reaches the repository in one of three separate ways. Run the commands from the checkout root; `scripts/evidence.py` needs Python 3.14 or later, which the development shell has.
+
+#### Exemplar pictures from a run
+
+`bin/ttest library --import-exemplars RUN --site DIR` reads RUN where the run script left it, in scratch, and copies the pictures the library uses into `library/`. DIR is a built site (`bin/ttest site` writes `_site/`), used to check the storage budget. Nothing is copied into `results/`; regenerate and commit the pages as above.
+
+#### Storing a loose run on purpose
+
+Move the run file and its `.lisp.evidence/` directory into `results/SUBJECT/`. Pack it, write its plain files back, stage the new bundle and pictures, and check that everything the checkout needs is tracked:
+
+```
+python3 -IB scripts/evidence.py pack results/SUBJECT/RUN.lisp
+python3 -IB scripts/evidence.py materialize
+git add results/SUBJECT/RUN.lisp.tar.zst results/media
+python3 -IB scripts/evidence.py check --materialized --git
+```
+
+The plain run file stays out of git; only the bundle and the pictures are committed.
+
+#### Pairs and references
+
+The e2e routes write pairs and references straight into `results/SUBJECT/pairs/ID/` and `results/SUBJECT/references/ID/`. Pack the unit first:
+
+```
+python3 -IB scripts/evidence.py pack results/SUBJECT/pairs/ID
+```
+
+Then add its line to `results/acquisitions.lisp`, for example `("SUBJECT/pairs/ID/run.lisp" :pair :cross-check)`; the existing lines show the other kinds. `materialize` refuses a unit that has no line there. Then write the plain files back, stage the bundle, the pictures and the index, and check:
+
+```
+python3 -IB scripts/evidence.py materialize
+git add results/SUBJECT/pairs/ID.tar.zst results/media results/acquisitions.lisp
+python3 -IB scripts/evidence.py check --materialized --git
+```
+
+A reference is the same with `references` in place of `pairs`, except that its line in `results/acquisitions.lisp` has only the kind, for example `("SUBJECT/references/ID/run.lisp" :single)`.
 
 ## License
 

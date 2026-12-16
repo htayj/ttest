@@ -184,6 +184,10 @@ pathlib.Path(dst).write_bytes(png[:20] if fault=='truncated' else b'bad png' if 
       (true (search "0 of the 256 pixels of the red square, 0 of the green and 0 of the blue had the wrong colour, and 1 pixel changed elsewhere" spill))
       (true (search "did not answer the graphics question, answered the ordinary status question" silence))
       (false (search "did not answer at all" silence)))
+    (is equal "the three squares were drawn exactly as placed: 0 of the 256 pixels of the red square, 0 of the green and 0 of the blue had the wrong colour, and 1 pixel changed elsewhere on the screen, which the test does not allow"
+        (text :spill))
+    (is equal "the three squares were not drawn exactly as placed: 256 of the 256 pixels of the red square, 256 of the green and 256 of the blue had the wrong colour, and 0 pixels changed elsewhere on the screen"
+        (text :missing))
     (true (search "but the screen changed" (text :draw-without-reply)))
     (true (search "was not the expected one" (text :malformed-reply)))
     (true (search "did not answer a question the test needed" (text :no-sentinel)))

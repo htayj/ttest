@@ -2,8 +2,25 @@ root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 standard=dec-vt102
 record_exit='"$@" 2>"$0.stderr"; echo $? >"$0.exit"'
 
+scratch_run_directory() {
+  local base=${TTEST_RUN_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/ttest-runs} directory results
+  if [[ $base = /* && $base/ != */results/* ]] && base=$(realpath -m -- "$base") &&
+      results=$(realpath -m -- "$root/results") &&
+      [[ $base != "$results" && $base != "$results/"* && $base/ != */results/* ]] &&
+      directory=$(realpath -m -- "$base${1:+/$1}") &&
+      [[ $directory != "$results" && $directory != "$results/"* && $directory/ != */results/* ]]; then
+    printf '%s\n' "$directory"
+  else
+    echo "${0##*/}: TTEST_RUN_DIR must be absolute and outside any results directory. A loose run under bundled results cannot be scored or imported; see the README procedure to store a run on purpose." >&2
+    return 2
+  fi
+}
+
 run_file_for() {
-  echo "$root/results/$1/run-$(date -u +%Y-%m-%dT%H%M%SZ).lisp"
+  local directory
+  directory=$(scratch_run_directory "$1") || return $?
+  (umask 077; mkdir -p -- "$directory") || return $?
+  printf '%s/run-%s.lisp\n' "${directory%/}" "$(date -u +%Y-%m-%dT%H%M%SZ)"
 }
 
 known_file_for() {

@@ -97,6 +97,7 @@
                                                      (getf score :behaviours))
                   for extra = (getf counts :outside-target)
                   do (true (<= (getf row :n) (+ (getf counts :selected) extra)))
+                     (is equal (if (zerop extra) nil '("base/test/excluded")) (getf counts :outside-ids))
                      (if (zerop extra)
                          (is equal (list (getf row :pass) (getf row :determinable) (getf row :not-applicable))
                              (list (getf counts :pass) (getf counts :definite) (getf counts :not-applicable))
@@ -133,7 +134,7 @@
                                         (list (view-result "a/test/0" :pass) (view-result "a/test/1" :unsupported)
                                               (view-result "a/test/disputed" :pass :status :disputed)))))
       (is equal '(:selected 200 :not-applicable 1 :never-run 198 :indeterminate 0 :definite 1 :pass 1
-                  :outside-target 0)
+                  :outside-target 0 :outside-ids nil)
           counts)
       (is = 1/199 (t::target-measured-share counts))
       (false (= 1 (t::target-measured-share counts))))))
@@ -150,15 +151,17 @@
     (flet ((counts (subject projection statuses)
              (t::target-accounting catalog subject :xterm projection statuses results)))
       (is equal '(:selected 1 :not-applicable 0 :never-run 0 :indeterminate 1 :definite 0 :pass 0
-                  :outside-target 0)
+                  :outside-target 0 :outside-ids nil)
           (counts bound :own '(:draft)))
       (is equal '(:selected 2 :not-applicable 0 :never-run 0 :indeterminate 1 :definite 1 :pass 1
-                  :outside-target 0)
+                  :outside-target 0 :outside-ids nil)
           (counts bound :closure '(:draft)))
       (is equal '(:selected 0 :not-applicable 0 :never-run 0 :indeterminate 0 :definite 0 :pass 0
-                  :outside-target 1)
+                  :outside-target 1 :outside-ids ("base/test/change"))
           (counts (t::make-subject) :own '(:draft)))
       (is = 2 (getf (counts (t::make-subject) :closure '(:draft)) :outside-target))
+      (is equal '("base/test/change" "base/test/inherit")
+          (getf (counts (t::make-subject) :closure '(:draft)) :outside-ids))
       (false (t::target-measured-share (counts bound :own '(:verified)))))))
 
 (define-test (views direct-projection-is-first-row)
@@ -188,7 +191,7 @@
                                              (view-result "base/test/excluded" :pass)
                                              (view-result "base/test/stray" :pass :status :disputed)))))
     (is equal '(:selected 1 :not-applicable 0 :never-run 0 :indeterminate 0 :definite 1 :pass 1
-                :outside-target 1)
+                :outside-target 1 :outside-ids ("base/test/excluded"))
         counts)))
 
 (define-test (views target-coverage)
