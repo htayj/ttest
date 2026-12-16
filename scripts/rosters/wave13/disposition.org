@@ -8,10 +8,11 @@ pass, and a route or ladder admission does not establish a terminal
 conformance result.
 
 - MC phase B completed: CADR SUPDUP and TELNET were ladder-admitted.
-  By the user's decision, MC2, museum admission, the CF-L catalogue
-  freeze and the museum run were deferred to the end of the roadmap, to
-  run in that sequence before the post-roadmap audit. No production
-  evidence is credited for those stages.
+  After planning showed that at most one SUPDUP behaviour could be
+  scored, the user decided not to pursue MC2 subject registration,
+  museum admission, the CF-L catalogue freeze or the museum run. No
+  CADR subject is scored and no production evidence is credited; the
+  ladder admission is not a conformance result.
 - MG closed as Blocked: route. F5 and F6 closed with blocked route
   dispositions; they supply no result for the blocked scopes.
 - Medley DMCHAT and VTCHAT closed with nothing imported.
@@ -54,6 +55,6 @@ conformance result.
   decision, and shared observer or report-prerequisite changes. A change
   to an admitted fingerprint needs a current-pin footprint check and
   approval before editing. No second epoch is automatic.
-- The deferred CADR chain retains CF-L as a prerequisite for the museum
-  run; qualifying ladder evidence does not waive the freeze or the new
-  subject admissions.
+- Reopening the CADR chain needs a fresh plan and decision. CF-L stays a
+  prerequisite for any museum run; ladder evidence does not waive the
+  freeze or the new subject admissions.
