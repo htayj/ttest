@@ -1017,8 +1017,8 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **What went wrong**
 
-- Test *scored*: the three squares were not drawn exactly as placed: 0 of the 256 pixels of the red square, 0 of the green and 0 of the blue had the wrong colour, and 395 pixels changed elsewhere on the screen
-- Test *demo*: the three squares were not drawn exactly as placed: 0 of the 256 pixels of the red square, 0 of the green and 0 of the blue had the wrong colour, and 395 pixels changed elsewhere on the screen
+- Test *scored*: the three squares were drawn exactly as placed: 0 of the 256 pixels of the red square, 0 of the green and 0 of the blue had the wrong colour, and 395 pixels changed elsewhere on the screen, which the test does not allow
+- Test *demo*: the three squares were drawn exactly as placed: 0 of the 256 pixels of the red square, 0 of the green and 0 of the blue had the wrong colour, and 395 pixels changed elsewhere on the screen, which the test does not allow
 
 The picture has not been compared with an approved picture for this terminal.
 

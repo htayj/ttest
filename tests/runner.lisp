@@ -2118,23 +2118,22 @@
   (with-capture-directory (directory)
     (let* ((path (merge-pathnames "sink" directory))
            (context (t::make-e2e-context :xterm-printer path))
-           (thread nil))
+           (remaining (symbol-function 't::seconds-until))
+           (calls 0))
       (with-open-file (stream path :direction :output :element-type '(unsigned-byte 8))
         (write-sequence #(65) stream))
-      (unwind-protect
-           (progn
-             (setf thread (sb-thread:make-thread
-                           (lambda ()
-                             (sleep 0.03)
-                             (with-open-file (stream path :direction :output :if-exists :append
-                                                          :element-type '(unsigned-byte 8))
-                               (write-sequence #(13 10 88) stream)))))
-             (let* ((ack (t::e2e-xterm-printer context '(:kind :printer-read :offset 0 :timeout-ms 1000 :max-bytes 64)))
-                    (bytes (getf (getf ack :observed) :bytes)))
-               (is equalp #(65 13 10 88) bytes)
-               (false (t::match-input '(:bytes 65 13 10) bytes)))
-             (sb-thread:join-thread thread))
-        (when (and thread (sb-thread:thread-alive-p thread)) (sb-thread:terminate-thread thread))))))
+      (with-test-function (t::seconds-until
+                           (lambda (deadline)
+                             (when (= 1 (incf calls))
+                               (with-open-file (stream path :direction :output :if-exists :append
+                                                            :element-type '(unsigned-byte 8))
+                                 (write-sequence #(13 10 88) stream)))
+                             (funcall remaining deadline)))
+        (let* ((ack (t::e2e-xterm-printer context '(:kind :printer-read :offset 0 :timeout-ms 1000 :max-bytes 64)))
+               (bytes (getf (getf ack :observed) :bytes)))
+          (is equalp #(65 13 10 88) bytes)
+          (false (t::match-input '(:bytes 65 13 10) bytes))
+          (true (> calls 1)))))))
 
 (define-test printer-admission-requires-observed-sink-bytes
   :parent runner

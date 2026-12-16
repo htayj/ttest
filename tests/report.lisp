@@ -350,6 +350,80 @@
   (with-results-directory (root)
     (true (search "No runs have been recorded yet." (t::readme-text (report-catalog) root)))))
 
+(defun deliberate-import-commands ()
+  (let ((lines (uiop:read-file-lines (merge-pathnames "tests/evidence.py" (t::system-root)))))
+    (loop for line in (rest (member "DELIBERATE_IMPORT_COMMANDS = (" lines :test #'string=))
+          until (string= line ")")
+          collect (format nil "~{~A~^ ~}"
+                          (loop for open = (position #\" line) then (position #\" line :start (1+ close))
+                                for close = (and open (position #\" line :start (1+ open)))
+                                while close
+                                collect (subseq line (1+ open) close))))))
+
+(defun fill-command (template unit media)
+  (loop for (placeholder . value) in (list (cons "{unit}" unit) (cons "{media}" media))
+        do (loop for start = (search placeholder template)
+                 while start
+                 do (setf template (concatenate 'string (subseq template 0 start) value
+                                                (subseq template (+ start (length placeholder))))))
+        finally (return template)))
+
+(defun ordered-positions (text needles start)
+  (loop for needle in needles
+        for position = (search needle text :start2 start)
+        collect position
+        while position
+        do (setf start (+ position (length needle)))))
+
+(define-test readme-guide-exit-status-and-storage-procedures
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (readme (t::readme-text catalog root))
+           (overview (t::render-html-body (t::overview-document catalog (t::current-scorecards catalog root)) '()))
+           (commands (deliberate-import-commands))
+           (loose (search "#### Storing a loose run on purpose" readme))
+           (indexed (search "#### Pairs and references" readme))
+           (exemplars (search "#### Exemplar pictures from a run" readme))
+           (license (search "## License" readme)))
+      (is equal '("python3 -IB scripts/evidence.py pack {unit}"
+                  "python3 -IB scripts/evidence.py materialize"
+                  "git add {unit}.tar.zst {media}"
+                  "python3 -IB scripts/evidence.py check --materialized --git")
+          commands)
+      (true (search "- [Getting started](docs/getting-started.md) — for people working on ttest: preparing the development shell, the `dev` and `check` loops, exit codes, where runs are written, and what ttest cannot do yet." readme))
+      (false (search "getting-started" overview))
+      (true (search "`bin/ttest run` exits 0 once it has written the run and its scorecards, whatever `--known` finds." readme))
+      (true (search "The gate is `bin/ttest score RUN --known FILE`: it exits 1 on any mismatch, improvements included (update the known file with `bin/ttest known RUN --out FILE`), and 2 on a usage or known-file error." readme))
+      (true (search "`bin/ttest e2e` exits the same way as `score`." readme))
+      (true (search "write each run to scratch, in `$TTEST_RUN_DIR/SUBJECT/` or by default `${XDG_STATE_HOME:-~/.local/state}/ttest-runs/SUBJECT/`, never under `results/`." readme))
+      (true (and exemplars loose indexed license (< exemplars loose indexed license)))
+      (let ((import (search "`bin/ttest library --import-exemplars RUN --site DIR` reads RUN where the run script left it, in scratch" readme :start2 exemplars)))
+        (true (and import (< import loose)))
+        (true (search "Nothing is copied into `results/`" readme :start2 exemplars :end2 loose))
+        (false (search "evidence.py" readme :start2 exemplars :end2 loose)))
+      (let ((positions (ordered-positions
+                        (subseq readme loose indexed)
+                        (mapcar (lambda (command) (fill-command command "results/SUBJECT/RUN.lisp" "results/media"))
+                                commands)
+                        0)))
+        (is = 4 (length positions))
+        (true (every #'identity positions))
+        (false (search "acquisitions.lisp" readme :start2 loose :end2 indexed)))
+      (let* ((section (subseq readme indexed license))
+             (filled (mapcar (lambda (command) (fill-command command "results/SUBJECT/pairs/ID" "results/media"))
+                             commands))
+             (positions (ordered-positions section filled 0))
+             (entry (search "Then add its line to `results/acquisitions.lisp`" section)))
+        (is = 4 (length positions))
+        (true (every #'identity positions))
+        (true (and entry (< (first positions) entry (second positions))))
+        (true (search (concatenate 'string (third filled) " results/acquisitions.lisp") section))
+        (true (search "`materialize` refuses a unit that has no line there." section))
+        (true (search "for example `(\"SUBJECT/pairs/ID/run.lisp\" :pair :cross-check)`" section))
+        (true (search "A reference is the same with `references` in place of `pairs`, except that its line in `results/acquisitions.lisp` has only the kind, for example `(\"SUBJECT/references/ID/run.lisp\" :single)`." section))
+        (false (search "references/ID/run.lisp\" :pair" section))))))
+
 (define-test overview-cell-scores
   :parent "report"
   (flet ((row (&rest outcomes)
@@ -565,6 +639,103 @@
         (t::coverage-outside-text '(:outside-target 1)))
     (is string= "The score also counts 2 results for behaviours this target no longer selects; they are not in the other columns."
         (t::coverage-outside-text '(:outside-target 2)))))
+
+(define-test coverage-outside-disclosure-text
+  :parent "report"
+  (flet ((render (accounting verified)
+           (t::render-markdown-inlines (t::coverage-outside-disclosure accounting verified)
+                                       (t::make-resolver :markdown '("library")))))
+    (false (t::coverage-outside-disclosure '(:outside-target 0 :outside-ids nil) '(:outside-target 0 :outside-ids nil)))
+    (is string= "" (render '(:outside-target 0 :outside-ids nil) '(:outside-target 0 :outside-ids nil)))
+    (is string= "<br>Behaviours this target no longer selects: [`a/x/one`](a/x/one/README.md), [`b/y/two`](b/y/two/README.md)."
+        (render '(:outside-target 2 :outside-ids ("a/x/one" "b/y/two")) '(:outside-target 0 :outside-ids nil)))
+    (is string= "<br>The score also counts 2 results for behaviours this target no longer selects; they are not in the other columns.<br>Behaviours this target no longer selects: [`a/x/one`](a/x/one/README.md), [`b/y/two`](b/y/two/README.md)."
+        (render '(:outside-target 2 :outside-ids ("a/x/one" "b/y/two"))
+                '(:outside-target 2 :outside-ids ("a/x/one" "b/y/two"))))))
+
+(defun verified-outside-view-fixture (root)
+  (let ((catalog (scorecard-view-fixture root))
+        (support (make-hash-table :test #'equal)))
+    (dolist (id '("base/test/excluded" "base/test/inherited"))
+      (setf (gethash (list id "base") support) :verified
+            (t::behaviour-status (t::find-behaviour catalog id)) :verified))
+    (setf (t::catalog-current-support catalog) support)
+    catalog))
+
+(defun text-lines-with (text needle)
+  (remove-if-not (lambda (line) (search needle line)) (uiop:split-string text :separator '(#\Newline))))
+
+(define-test coverage-outside-disclosure-columns
+  :parent "report"
+  (let ((counted "The score also counts 1 result for behaviour this target no longer selects; it is not in the other columns.")
+        (named-markdown "Behaviours this target no longer selects: [`base/test/excluded`](base/test/excluded/README.md).")
+        (named-html "Behaviours this target no longer selects: <a href=\"base/test/excluded/index.html\"><code>base/test/excluded</code></a>."))
+    (with-results-directory (root)
+      (let* ((catalog (verified-outside-view-fixture root))
+             (document (t::coverage-document catalog (t::current-scorecards catalog root)))
+             (markdown (t::render-markdown document '("library")))
+             (html (t::render-html-body document '("library"))))
+        (is equal (list (format nil "| xterm-102 | [VT100](../results/xterm-102/dec-vt100.card.md) | 1 | 0 | 0 | 0 | 1 of 1 (100%) | 2 of 2 passed (too few for a percentage)<br>~A | measured 1 of 1 (100%); 2 of 2 passed (too few for a percentage)<br>~A<br>~A |"
+                                counted counted named-markdown))
+            (text-lines-with markdown "[VT100](../results/xterm-102/dec-vt100.card.md)"))
+        (let ((rows (text-lines-with html "<a href=\"../cards/xterm-102/dec-vt100.html\">")))
+          (is = 1 (length rows))
+          (true (uiop:string-suffix-p (first rows)
+                                      (format nil "<td>2 of 2 passed (too few for a percentage)<br>~A</td><td>measured 1 of 1 (100%); 2 of 2 passed (too few for a percentage)<br>~A<br>~A</td></tr>"
+                                              counted counted named-html))))
+        (is = 7 (length (text-lines-with markdown named-markdown)))
+        (is = 7 (length (text-lines-with html named-html)))
+        (is equal '("| xterm-102 | [ECMA-48](../results/xterm-102/ecma-48.card.md) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 1 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 1 of 2 passed (too few for a percentage) |")
+            (text-lines-with markdown "[ECMA-48](../results/xterm-102/ecma-48.card.md)"))
+        (true (search "<td>1 of 2 passed (too few for a percentage)</td><td>measured 2 of 2 (100%); 1 of 2 passed (too few for a percentage)</td></tr>" html))
+        (dolist (line (text-lines-with markdown "own](../results/"))
+          (false (search "no longer selects" line))
+          (true (search " | no verified behaviours yet |" line)))))
+    (with-results-directory (root)
+      (let* ((catalog (scorecard-view-fixture root))
+             (markdown (t::render-markdown (t::coverage-document catalog (t::current-scorecards catalog root))
+                                           '("library"))))
+        (is equal (list (format nil "| xterm-102 | [VT100](../results/xterm-102/dec-vt100.card.md) | 1 | 0 | 0 | 0 | 1 of 1 (100%) | 2 of 2 passed (too few for a percentage)<br>~A | no verified behaviours yet<br>~A |"
+                                counted named-markdown))
+            (text-lines-with markdown "[VT100](../results/xterm-102/dec-vt100.card.md)"))))))
+
+(define-test coverage-outside-disclosure-keeps-fractions
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (verified-outside-view-fixture root))
+           (cards (t::current-scorecards catalog root))
+           (disclosure (symbol-function 't::coverage-outside-disclosure)))
+      (flet ((pages ()
+               (let ((coverage (t::coverage-document catalog cards))
+                     (overview (t::overview-document catalog cards)))
+                 (list (t::render-markdown coverage '("library"))
+                       (t::render-html-body coverage '("library"))
+                       (t::readme-text catalog root cards)
+                       (t::render-html-body overview '())))))
+        (destructuring-bind (markdown html readme overview) (pages)
+          (destructuring-bind (plain-markdown plain-html plain-readme plain-overview)
+              (unwind-protect
+                   (progn (setf (symbol-function 't::coverage-outside-disclosure) (constantly nil))
+                          (pages))
+                (setf (symbol-function 't::coverage-outside-disclosure) disclosure))
+            (is string= plain-readme readme)
+            (is string= plain-overview overview)
+            (loop for (with without end) in (list (list markdown plain-markdown " |")
+                                                  (list html plain-html "</td></tr>"))
+                  for lines = (uiop:split-string with :separator '(#\Newline))
+                  for plain-lines = (uiop:split-string without :separator '(#\Newline))
+                  do (is = (length plain-lines) (length lines))
+                     (is = 7 (count nil (mapcar #'string= lines plain-lines)))
+                     (loop for line in lines
+                           for plain in plain-lines
+                           unless (string= line plain)
+                             do (let ((cut (- (length plain) (length end))))
+                                  (true (uiop:string-suffix-p plain end))
+                                  (true (uiop:string-suffix-p line end))
+                                  (is string= (subseq plain 0 cut) (subseq line 0 cut))
+                                  (is string= "<br>The score also counts 1 result"
+                                      (subseq line cut (+ cut (length "<br>The score also counts 1 result"))))
+                                  (true (search "no longer selects: " line :start2 cut)))))))))))
 
 (defun titled-catalog (catalog)
   (dolist (behaviour (t::all-behaviours catalog) catalog)
@@ -1263,6 +1434,74 @@
                (t::prune-runs catalog root :stream (make-broadcast-stream))
                (is = total checks)))
         (setf (symbol-function 't::verify-materialized-results) verify)))))
+
+(defun bundled-reference-fixture (root)
+  (let* ((ids '("h/cursor/first" "h/cursor/second" "h/cursor/third"))
+         (file (merge-pathnames "standards/h/behaviours/cursor.lisp" root))
+         (forms (mapcar (lambda (id) (behaviour-form id :status :verified)) ids))
+         (catalog (apply #'catalog-of
+                         (standard-form :h :reference-impl '(:subjects (:sim)))
+                         '(subject :id :sim :declared-claims (:h))
+                         '(subject :id :xterm-102 :program "xterm")
+                         forms)))
+    (t::write-data-forms forms file)
+    (t::write-text-file (merge-pathnames "results/acquisitions.lisp" root) "")
+    (setf (t::catalog-root catalog) root)
+    (dolist (id ids)
+      (setf (gethash id (t::catalog-locations catalog)) file))
+    (flet ((save-unpinned-run (name ids)
+             (let ((run (t::make-run :id name :subject "sim" :standard-id "h"
+                                     :results (loop for id in ids collect
+                                                (t::make-result :test-id (concatenate 'string id "#one")
+                                                                :behaviour-id id :subject "sim" :run-id name
+                                                                :outcome :pass :tier 1 :observed '(:cursor 1 1))))))
+               (report-save-run root run name)
+               run)))
+      (save-unpinned-run "older" (list (first ids)))
+      (let ((run (save-unpinned-run "newer" ids)))
+        (setf (t::catalog-verifications catalog)
+              (loop for id in ids
+                    collect (t::make-verification-record
+                             :behaviour id :standard "h" :status :verified :source-audit '(:result :confirmed)
+                             :reference (append '((:subject "sim" :run "newer" :outcome :pass :tier 1)
+                                                  (:subject "xterm-102" :run "unavailable-glyph-reference"
+                                                   :outcome :pass :tier 4 :glyph-anchor t))
+                                                (when (equal id (first ids))
+                                                  '((:subject "sim" :run "older" :outcome :pass :tier 1
+                                                     :superseded-by "newer")))))))
+        (bundle-prune-fixture root)
+        (values catalog run)))))
+
+(define-test bundled-reference-phases-check-materialization-once
+  :parent "report"
+  (with-results-directory (root)
+    (multiple-value-bind (catalog run) (bundled-reference-fixture root)
+      (let ((verify (symbol-function 't::verify-materialized-results))
+            (stamp (merge-pathnames "results/.materialized" root))
+            (replacement (merge-pathnames "results/.materialized-next" root))
+            (checks 0)
+            (t::*read-memo* nil))
+        (unwind-protect
+             (progn
+               (setf (symbol-function 't::verify-materialized-results)
+                     (lambda (results)
+                       (incf checks)
+                       (funcall verify results)))
+               (let ((score (t::score-run run catalog)))
+                 (is equal '(:awaiting-reverification :awaiting-reverification :awaiting-reverification)
+                     (mapcar (lambda (entry) (getf entry :status)) (getf score :behaviours))))
+               (is = 1 checks "score-run")
+               (let ((before checks))
+                 (t::check-catalog catalog)
+                 (is = 1 (- checks before) "check-catalog"))
+               (let ((identity (t::memo-file-identity stamp))
+                     (before checks))
+                 (uiop:copy-file stamp replacement)
+                 (uiop:rename-file-overwriting-target replacement stamp)
+                 (false (equal identity (t::memo-file-identity stamp)))
+                 (t::check-catalog catalog)
+                 (is = 1 (- checks before) "check-catalog after stamp replacement")))
+          (setf (symbol-function 't::verify-materialized-results) verify))))))
 
 (define-test animated-import-preserves-metadata-and-old-files
   :parent "report"

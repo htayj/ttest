@@ -58,6 +58,31 @@
                                           (uiop:temporary-directory))
                          "results" :fresh t))
 
+(defun check-read-baseline-json (path)
+  (let ((json (handler-case (com.inuoe.jzon:parse path :max-depth 16)
+                (error (condition)
+                  (usage-fail "Cannot parse baseline JSON ~A: ~A" path condition)))))
+    (unless (and (hash-table-p json) (eql 2 (gethash "schema" json)) (eq t (gethash "dev" json))
+                 (vectorp (gethash "results" json)) (not (stringp (gethash "results" json))))
+      (usage-fail "~A is not a scoped ttest check summary" path))
+    json))
+
+(defun check-validate-request (options)
+  (required-option options :terminal)
+  (required-option options :standard)
+  (when (getf options :timeout) (parse-seconds (getf options :timeout)))
+  (when (getf options :max-level) (parse-max-level (getf options :max-level)))
+  (when (getf options :out)
+    (let ((directory (uiop:ensure-directory-pathname (user-pathname (getf options :out)))))
+      (when (probe-file directory)
+        (usage-fail "ttest dev writes each run's results into a new directory of its own; ~A already exists"
+                    (uiop:native-namestring directory)))
+      (check-dev-scratch-location directory "results")))
+  (when (getf options :baseline)
+    (let ((path (user-pathname (getf options :baseline))))
+      (unless (uiop:file-exists-p path) (usage-fail "--baseline does not exist: ~A" path))
+      (when (equal "json" (pathname-type path)) (check-read-baseline-json path)))))
+
 (defun command-check (arguments)
   (multiple-value-bind (positionals options)
       (parse-arguments arguments :flags '("include-draft" "child" "visual")
@@ -78,6 +103,7 @@
           ((some (lambda (key) (getf options key)) '(:e2e-plan :control))
            (usage-fail "--e2e-plan and --control belong to the internal check child"))
           (t
+           (check-validate-request options)
            (or (check-dispatch arguments)
                (progn
                  (load-quietly "ttest/e2e")

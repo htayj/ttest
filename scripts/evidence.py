@@ -268,7 +268,8 @@ def scan_subject(results, subject, found):
         elif entry.is_file():
             if name.endswith(SUFFIX):
                 found.bundles[relative] = pathlib.Path(entry.path)
-            elif name.endswith(CARD_SUFFIXES):
+            elif (name.endswith(CARD_SUFFIXES)
+                  or (name.endswith(".error.txt") and legacy_head_p(name[:-len(".error.txt")]))):
                 found.plain.append(relative)
             elif legacy_head_p(name):
                 heads.add(relative)
@@ -969,6 +970,33 @@ def stamped_keys(stamp):
     return keys
 
 
+def unpacked_acquisition_message(key):
+    message = (f"{key} is on disk but has no bundle; move it out of results/ (scratch runs belong outside), "
+               "or store it on purpose with python3 -IB scripts/evidence.py pack UNIT")
+    if key.split("/")[1] in COLLECTIONS:
+        message += " and add its acquisition index entry to results/acquisitions.lisp before materializing"
+    return message
+
+
+def unchanged_bundle_count(results, found, stamp, owned):
+    try:
+        if stamp is None or not (results / OWNED).is_file() or stamp["digest"] != layout_digest(results):
+            return None
+        _, bundles, errors = read_all_bundles(results, found)
+        expected = {bundle.unit.key: bundle for bundle in bundles}
+        if errors or owned != expected.keys() or found.units.keys() - expected.keys():
+            return None
+        if stamp["units"] != sorted(entry for bundle in bundles for entry in bundle.entries()):
+            return None
+        if index_errors(results, expected):
+            return None
+        if all(unit_state(results, bundle)[0] == "match" for bundle in bundles):
+            return len(bundles)
+    except (EvidenceError, OSError, UnicodeDecodeError):
+        return None
+    return None
+
+
 def materialize(results):
     if not bundled_p(results):
         print("materialize: plain layout; nothing to materialize")
@@ -978,7 +1006,13 @@ def materialize(results):
         found = scan(results)
         refuse_unknown(found)
         shutil.rmtree(work, ignore_errors=True)
-        ours = stamped_keys(read_stamp(results)) | read_owned(results)
+        stamp = read_stamp(results)
+        owned = read_owned(results)
+        unchanged = unchanged_bundle_count(results, found, stamp, owned)
+        if unchanged is not None:
+            print(f"materialize: {unchanged} bundle(s), 0 written, {unchanged} already in place")
+            return 0
+        ours = stamped_keys(stamp) | owned
         if (results / STAMP).exists():
             write_owned(results, ours, work)
             (results / STAMP).unlink()
@@ -990,8 +1024,8 @@ def materialize(results):
         errors += index_errors(results, expected)
         strays = sorted(key for key in found.units if key not in expected and key not in ours)
         if strays:
-            raise EvidenceError("refusing to materialize: acquisitions on disk without a bundle "
-                                "(pack them or remove them): " + ", ".join(strays))
+            raise EvidenceError("refusing to materialize: acquisitions on disk without a bundle:\n  "
+                                + "\n  ".join(unpacked_acquisition_message(key) for key in strays))
         plan = []
         for key, bundle in sorted(expected.items()):
             state, problems = unit_state(results, bundle)
@@ -1104,9 +1138,9 @@ def command_check(arguments):
         errors.append(f"results/{STAMP} is unreadable")
     strays = sorted(set(found.units) - set(expected))
     for key in strays:
-        message = f"{key} is on disk but has no bundle (unpacked acquisition or stray)"
+        message = unpacked_acquisition_message(key)
         if arguments.reader and key.split("/")[1] in COLLECTIONS:
-            print(f"warning: {message}; pack it with scripts/evidence.py pack", file=sys.stderr)
+            print(f"warning: {message}", file=sys.stderr)
         else:
             errors.append(message)
     if stamp is None or arguments.snapshot:

@@ -7,7 +7,8 @@ require_acquisition_lease
 
 usage="usage: reference-runs.sh [--no-import] STANDARD...   (inside nix develop; needs xvfb-run, xdotool, import)
   Runs every reference subject that 'ttest index --reference STANDARD' names, with its --max-level,
-  writes the run files under results/<subject>/, imports exemplars, and prints behaviour → outcome per subject."
+  keeps the run files in scratch storage (TTEST_RUN_DIR, or ttest-runs under your state directory),
+  imports exemplars directly from those files, and prints behaviour → outcome per subject."
 xvfb_server_args='-screen 0 1280x1024x24 -nolisten tcp'
 terminal_simulator_timeout=${TTEST_TERMINAL_SIMULATOR_TIMEOUT:-5}
 
@@ -144,6 +145,7 @@ for arg in "$@"; do
   esac
 done
 [ ${#standards[@]} -gt 0 ] || { echo "$usage" >&2; exit 2; }
+scratch_run_directory >/dev/null
 
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT

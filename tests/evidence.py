@@ -3,6 +3,7 @@ import importlib.util
 import io
 import os
 from pathlib import Path
+from unittest.mock import patch
 import random
 import shutil
 import stat
@@ -17,6 +18,12 @@ PAIRS = ("alpha/pairs/2026-01-01T000000Z-aaaa", "alpha/pairs/2026-01-02T000000Z-
 REFERENCE = "beta/references/2026-01-03T000000Z-cccc"
 LEGACY = "alpha/run-2026-01-04T000000Z.lisp"
 PICTURE = bytes(range(256)) * 9
+DELIBERATE_IMPORT_COMMANDS = (
+    ("python3", "-IB", "scripts/evidence.py", "pack", "{unit}"),
+    ("python3", "-IB", "scripts/evidence.py", "materialize"),
+    ("git", "add", "{unit}.tar.zst", "{media}"),
+    ("python3", "-IB", "scripts/evidence.py", "check", "--materialized", "--git"),
+)
 
 
 def tool_module():
@@ -26,10 +33,13 @@ def tool_module():
     return module
 
 
-def run(results, *arguments, input=None):
-    completed = subprocess.run([sys.executable, "-IB", str(TOOL), "--results", str(results), *arguments],
-                               input=input, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+def run_command(command, *, input=None, cwd=None):
+    completed = subprocess.run(command, input=input, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     return completed.returncode, completed.stdout.decode(errors="replace"), completed.stderr.decode(errors="replace")
+
+
+def run(results, *arguments, input=None):
+    return run_command([sys.executable, "-IB", str(TOOL), "--results", str(results), *arguments], input=input)
 
 
 def ok(results, *arguments):
@@ -213,9 +223,19 @@ def test_materialize(work):
     store = target / "media" / hashlib.sha256(PICTURE).hexdigest()[:2] / (hashlib.sha256(PICTURE).hexdigest() + ".png")
     assert picture.stat().st_ino == store.stat().st_ino
     assert stat.S_IMODE((target / PAIRS[1] / "run.lisp").stat().st_mode) == 0o444
-    assert "0 written" in ok(target, "materialize")
-    stamp = (target / ".materialized").read_text()
     module = tool_module()
+    sidecar = target / (LEGACY + ".error.txt")
+    write(sidecar, b"run diagnostic\n")
+    write(target / "alpha/run-failed.lisp.error.txt", b"failed before writing head\n")
+    ok(target, "check", "--materialized", "--reader")
+    metadata = [target / name for name in (".materialized", ".materialize-owned")]
+    before = [(info.st_ino, info.st_mtime_ns) for info in map(Path.stat, metadata)]
+    with patch.object(module.os, "sync") as sync:
+        assert module.materialize(target) == 0
+        sync.assert_not_called()
+    assert [(info.st_ino, info.st_mtime_ns) for info in map(Path.stat, metadata)] == before
+    assert sidecar.read_bytes() == b"run diagnostic\n"
+    stamp = (target / ".materialized").read_text()
     assert module.read_stamp(target)["digest"] == module.layout_digest(target)
     assert f'"{LEGACY}.evidence/"' in stamp and f'"{PAIRS[0]}/"' in stamp
 
@@ -524,6 +544,81 @@ def git(repository, *arguments, input=None):
                                    GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1")).stdout.decode().strip()
 
 
+def test_deliberate_import(work):
+    source = fixture(work / "source")
+    repository = work / "repository"
+    results = copy(packed(work, source, dictionary(work, source)), repository / "results")
+    git(repository, "init", "-q")
+    write(repository / "scripts/evidence.py", TOOL.read_bytes())
+    ok(results, "materialize")
+    git(repository, "add", "results")
+    ok(results, "check", "--materialized", "--git")
+    index = results / "acquisitions.lisp"
+    original_index = index.read_bytes()
+
+    def step(command, *extra, refusal=None):
+        if command[0] == "git":
+            return git(repository, *command[1:], *extra)
+        status, out, error = run_command((*command, *extra), cwd=repository)
+        assert status == (1 if refusal else 0), (command, status, out, error)
+        if refusal:
+            assert refusal in out + error, (refusal, out, error)
+        return error
+
+    run_name = "run-new.lisp"
+    scratch = work / "scratch/alpha" / run_name
+    write(scratch, (source / LEGACY).read_bytes())
+    refused(results, "is not inside", "pack", str(scratch))
+
+    for relative, entry in ((f"alpha/{run_name}", None),
+                            ("alpha/pairs/new", ":pair :ratchet"),
+                            ("beta/references/new", ":single")):
+        unit = "results/" + relative
+        picture = PICTURE + relative.encode()
+        digest = hashlib.sha256(picture).hexdigest()
+        media = f"results/media/{digest[:2]}/{digest}.png"
+        pack, materialize, stage, check = (
+            tuple(arg.format(unit=unit, media=media) for arg in command)
+            for command in DELIBERATE_IMPORT_COMMANDS
+        )
+        target = repository / unit
+        head = target / "run.lisp" if entry else target
+        if entry:
+            write(head, scratch.read_bytes())
+            write(head.with_name(head.name + ".evidence") / "proof.png", picture)
+        else:
+            evidence = scratch.with_name(scratch.name + ".evidence")
+            sidecar = scratch.with_name(scratch.name + ".error.txt")
+            write(evidence / "proof.png", picture)
+            write(sidecar, b"plain diagnostic\n")
+            shutil.copyfile(scratch, head)
+            copy(evidence, head.with_name(head.name + ".evidence"))
+            shutil.copyfile(sidecar, head.with_name(head.name + ".error.txt"))
+        diagnostic = "move it out of results/ (scratch runs belong outside)"
+        error = refused(results, diagnostic, "check", "--materialized")
+        assert "python3 -IB scripts/evidence.py pack UNIT" in error
+        if entry:
+            assert "add its acquisition index entry" in error
+        else:
+            refused(results, diagnostic, "materialize")
+        step(pack)
+        if entry:
+            assert (results / ".materialized").exists()
+            step(materialize, refusal="has no acquisition index entry")
+            assert not (results / ".materialized").exists()
+            with index.open("ab") as stream:
+                stream.write(f'("{relative}/run.lisp" {entry})\n'.encode())
+        else:
+            assert index.read_bytes() == original_index
+        step(materialize)
+        error = step(check, refusal="is not tracked by git")
+        assert f"{relative}.tar.zst is not tracked by git" in error
+        assert f"{media.removeprefix('results/')} is not tracked by git" in error
+        step(stage, *(('results/acquisitions.lisp',) if entry else ()))
+        step(check)
+        assert head.relative_to(repository).as_posix() not in git(repository, "ls-files").splitlines()
+
+
 def test_unpack_in_place(work):
     results = fixture(work / "back/source")
     one = packed(work / "back", results, dictionary(work / "back", results))
@@ -575,7 +670,8 @@ def test_unpack_tracked(work):
 
 def main():
     tests = [test_plain_layout, test_train_is_deterministic, test_round_trip, test_materialize, test_refusals,
-             test_fileset, test_source_snapshot, test_interruption, test_pack_in_place, test_unpack_in_place, test_unpack_tracked]
+             test_fileset, test_source_snapshot, test_interruption, test_pack_in_place, test_deliberate_import,
+             test_unpack_in_place, test_unpack_tracked]
     for test in tests:
         with tempfile.TemporaryDirectory() as directory:
             test(Path(directory))

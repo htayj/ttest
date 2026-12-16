@@ -43,6 +43,7 @@ class Screen:
             self.publish(name, self.pid)
             if fault() == "two-windows":
                 self.publish(name + "-second", self.pid)
+            self.atomic("windows.done", b"")
 
     def publish(self, name, pid):
         record = {"pid": pid, "raster": self.name + ".pgm", "width": self.width, "height": self.height}

@@ -168,12 +168,15 @@
   (with-results-directory (root)
     (let* ((catalog (report-catalog))
            (run (report-run catalog "xterm-102" "2026-11-15T120000Z-bbbb"))
-           (path (report-run-path root "xterm-102" "published"))
+           (path (merge-pathnames "scratch/xterm-102/published.lisp" root))
+           (loose (report-run-path root "xterm-102" "published"))
            (work (merge-pathnames "work/" root))
            (site (merge-pathnames "site/" root))
            (library (merge-pathnames "library/" root))
            (context (t::make-e2e-context :work-directory work))
            (result (report-find-result run "ecma-48/cursor/cup#positions")))
+      (prune-layout-fixture root)
+      (bundle-prune-fixture root)
       (ensure-directories-exist site)
       (ensure-directories-exist (merge-pathnames "captures/" work))
       (write-pixel-fixture (merge-pathnames "captures/fixture.png" work))
@@ -192,7 +195,9 @@
         (false (getf item :problem))
         (is equal (t::run-environment run)
             (getf (t::read-exemplar-provenance library "ecma-48/cursor/cup") :environment)))
-      (true (probe-file (merge-pathnames "ecma-48/cursor/cup/exemplar.png" library))))))
+      (true (probe-file (merge-pathnames "ecma-48/cursor/cup/exemplar.png" library)))
+      (t::write-run run loose)
+      (fail (t::read-run loose) t::results-not-materialized))))
 
 (define-test registered-m3-api
   :parent cli

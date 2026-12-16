@@ -54,12 +54,15 @@
 ")
       catalog)))
 
-(defun route-image-command (root)
-  (let ((path (merge-pathnames "image.sh" root))
-        (sbcl (uiop:run-program '("sh" "-c" "command -v sbcl") :output '(:string :stripped t))))
+(defun route-image-command (root fault)
+  (let ((path (merge-pathnames "image.sh" root)))
     (with-open-file (stream path :direction :output :if-exists :supersede)
-      (format stream "#!/bin/sh~%exec ~A --script ~A \"$@\"~%" sbcl
-              (namestring (merge-pathnames "tests/e2e-route-image.lisp" (t::system-root)))))
+      (format stream "#!/bin/sh~%")
+      (if (equal fault "runner-exits-before-transport-open")
+          (format stream "printf '%s\\n' 'runner could not start' 'additional diagnostic' >&2~%exit 73~%")
+          (format stream "exec ~A --script ~A \"$@\"~%"
+                  (uiop:run-program '("sh" "-c" "command -v sbcl") :output '(:string :stripped t))
+                  (namestring (merge-pathnames "tests/e2e-route-image.lisp" (t::system-root))))))
     (sb-posix:chmod (namestring path) #o755)
     (namestring path)))
 
@@ -88,7 +91,7 @@
         (t::*core-source-root* (route-source-root root)))
     (unwind-protect
          (progn
-           (sb-posix:setenv "TTEST_CORE" (route-image-command root) 1)
+           (sb-posix:setenv "TTEST_CORE" (route-image-command root fault) 1)
            (if fault (sb-posix:setenv "TTEST_FIXTURE_FAULT" fault 1) (sb-posix:unsetenv "TTEST_FIXTURE_FAULT"))
            (funcall function))
       (loop for (name . value) in saved
@@ -456,6 +459,12 @@
                (false (probe-file (merge-pathnames "aggregate.lisp" work)))
                (false (probe-file (merge-pathnames "instances/2/1/plan.lisp" work)))
                (false (route-fake-markers work))))))
+
+(define-test fixture-runner-exits-before-transport-open
+  :parent e2e-routes
+  (with-route-scratch (root)
+    (is equal "Fixture runner exited (status 73) before publishing a window: runner could not start"
+        (route-failure root :fixture-dial-in "runner-exits-before-transport-open"))))
 
 (define-test fixture-route-fakes-refuse-vt-queries
   :parent e2e-routes
