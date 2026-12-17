@@ -356,8 +356,7 @@
                                  (search "character-set" id))))
       (or (legacy-blocked-reason note)
           (cond
-            ((and visual (equal subject "ghostty-vt"))
-             '(:by-design "This library does not render the terminal display."))
+            ((and visual (equal subject "ghostty-vt")) *library-display-reason*)
             ((and (equal subject "terminal-simulator-vt100")
                   (equal id "dec-vt100/modes/decscnm-is-a-mode") (recorded "no route: needs one of :decrqm"))
              '(:by-design "The VT100 firmware has no mode status report for this check."))
@@ -419,7 +418,13 @@
              '(:no-approved-comparison "The scaled glyph observation did not determine the outcome.")))))))
 
 (defun effective-unobservable-reason (result &optional (subject (result-subject result)))
-  (or (result-unobservable-reason result) (legacy-unobservable-reason result subject)))
+  (let ((reason (result-unobservable-reason result)))
+    (cond ((and (eq :no-approved-comparison (first reason)) (equal subject "ghostty-vt")
+                (rgb-placement-case-p (result-test-id result)) (rgb-placement-expected-p result)
+                (null (result-observed result)))
+           *library-display-reason*)
+          (reason)
+          (t (legacy-unobservable-reason result subject)))))
 
 (defun validate-result-reason (result file form)
   (let ((reason (result-unobservable-reason result)))

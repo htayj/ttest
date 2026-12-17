@@ -1020,12 +1020,17 @@
                   "the terminal did not answer a question the test needed to check this"
                   "the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked")))))))
 
+(defun rgb-placement-without-display-p (entry result)
+  (and (rgb-placement-expected-p result) (eq :unobservable (result-outcome result))
+       (eq :by-design (first (scorecard-result-reason entry result)))))
+
 (defun result-problem-inlines (result &optional entry)
   (when (glyph-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-result-text result))))
   (when (glyph-scaled-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-scaled-result-text result))))
   (when (and (rgb-placement-expected-p result)
+             (not (rgb-placement-without-display-p entry result))
              (member (result-outcome result) '(:fail :unsupported :not-applicable :unobservable)))
     (return-from result-problem-inlines (inlines (rgb-placement-result-text result entry))))
   (when (and (eq :unobservable (result-outcome result)) (consp (result-observed result))
@@ -1381,7 +1386,8 @@
                                   (getf entry :unmet-assumptions)))
          (list (list :paragraph (inlines "That in turn relies on " (blocker-inlines blocker)
                                          (format nil ", which ~A on this terminal." (blocker-outcome-text blocker)))))))
-     (when (some (lambda (result) (and (result-evidence result) (not (glyph-family-observation result)))) unscored)
+     (when (some (lambda (result) (and (result-evidence result) (not (glyph-family-observation result))
+                                       (not (rgb-placement-without-display-p entry result)))) unscored)
        (list (list :paragraph
                    (inlines "The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against "
                             (list :em "What you should see") "."))))
@@ -1415,6 +1421,7 @@
          (stated-verdicts (mapcar #'result-outcome stated))
          (pending (remove-if (lambda (result)
                                (or (null (result-visual result))
+                                   (rgb-placement-without-display-p entry result)
                                    (member (result-visual-outcome result) stated-verdicts)))
                              (getf entry :results))))
     (cond ((null pending) nil)

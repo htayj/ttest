@@ -1,6 +1,9 @@
 (in-package #:ttest)
 
+(defparameter *library-display-reason* '(:by-design "This library does not render the terminal display."))
+
 (defun rgb-placement-scope (run-id session environment semantic-config e2e)
+  (when (eq :library (getf e2e :role)) (return-from rgb-placement-scope :library))
   (let ((controller (session-controller session)))
     (when (and e2e (control-capability-p controller :screenshot) (equal run-id (controller-run controller))
                (environment-p environment) semantic-config
@@ -94,6 +97,7 @@
 
 (defun rgb-placement-reference (session arguments env)
   (declare (ignore arguments))
+  (when (eq :library *rgb-placement-environment*) (return-from rgb-placement-reference :pass))
   (setf *rgb-placement-reference*
         (handler-case
             (let ((size (rgb-placement-geometry (env-geometry env))) (nonce (parse-integer (print-nonce) :radix 16)))
@@ -108,6 +112,9 @@
 (defun expect-rgb-placement (session arguments env)
   (declare (ignore arguments))
   (let ((expected '(:rgb-placement :opaque-rgb-16x16)))
+    (when (eq :library *rgb-placement-environment*)
+      (setf *rgb-placement-unobservable-reason* *library-display-reason*)
+      (return-from expect-rgb-placement (values :unobservable nil expected (second *library-display-reason*) 4)))
     (handler-case
         (let* ((size (rgb-placement-geometry (env-geometry env))) (reference *rgb-placement-reference*)
                (nonce (loop for candidate = (parse-integer (print-nonce) :radix 16)

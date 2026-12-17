@@ -347,10 +347,10 @@
    :sha256 "a7e70a3cc23e98b5efb1522e8570d6d08a8f2995e5f8b976e591402acab1e367"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/results.lisp"
-   :sha256 "34130ff04a9422b086cacce2f53b17bf6ee5776c537293e4452388b500fa56e3"
+   :sha256 "f9319d89dede134fb3a010d2ffe08730ebbe26b6cbd8ada436b6c95d0e4e0344"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/rgb-placement.lisp"
-   :sha256 "eba549773308a76f28e5381728728d218aeaff970dcdcbcb10e4f5586f67c037"
+   :sha256 "149bb156002ebf51b7f50261ad23559e7affa2e28f183bc15fb78e57fed1c276"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/runner.lisp"
    :sha256 "ea595030eda595c4dcd465b6f12803a689b4da438d8f26a1b67a3d53e9acecc3"
@@ -461,16 +461,16 @@
    :sha256 "6348e33da033f8667ea91c23bc7a2bfa152e5e357e46487e0013d2a91106ec9f"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("tests/fixtures/serve/catalog/subjects/serve-fixture-supdup.lisp"
-   :sha256 "93420d51ecbf925f4ae5331e677582f7a1c0832b7a24f5a7349fb3a4a48541af"
+   :sha256 "2042eec4e91b499ad82d4e348c946a2f54c26880851a1d0a290e2a3006698a2d"
    :class :explicit :routes ("serve:fixture-subjects"))
   ("tests/fixtures/serve/catalog/subjects/serve-fixture-telnet.lisp"
-   :sha256 "0b1d819372da344b3553f2e822acd101ae191d4647786c754327f277f8f0684d"
+   :sha256 "f0ba13f3644fd39dec4a4e07cca44d4babc46ea9caf0f8946dfc982fd456919d"
    :class :explicit :routes ("serve:fixture-subjects"))
   ("tests/fixtures/serve/supdup.lisp"
-   :sha256 "913f8cf4ab4c778c442d5b87f5b24831b98142a4f104efcd8a535cd114025e01"
+   :sha256 "507ba3cfbe8ba1b5bd46748eb0cd211dc46b7c2dd6650219baa7e40b59a06577"
    :class :explicit :routes ("serve:supdup.lisp"))
   ("tests/fixtures/serve/telnet.lisp"
-   :sha256 "c268c889f420e77ef191ed3b9aed4d26e2009a2a91c7de1386de3384cd748172"
+   :sha256 "2e192d9f67096b2f6475c74b077571926c08b316ba783a3f12c65440aebdecb3"
    :class :explicit :routes ("serve:telnet.lisp"))
   ("tests/private-values-guard.py"
    :sha256 "261c417a4eed2f5f3437ad4b53795bec7c913e35b855d6107385fc17b1f817d4"

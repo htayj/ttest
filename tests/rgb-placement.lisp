@@ -148,6 +148,29 @@ pathlib.Path(dst).write_bytes(png[:20] if fault=='truncated' else b'bad png' if 
                    :malformed-reply :truncated-reply :no-sentinel :draw-without-reply))
     (is eq :unobservable (t::result-outcome (selected-rgb-fixture fault)))))
 
+(define-test rgb-placement-needs-a-display :parent runner
+  (let ((reason '(:by-design "This library does not render the terminal display."))
+        (geometry-calls 0))
+    (with-test-function (t::rgb-placement-geometry (lambda (geometry) (declare (ignore geometry)) (incf geometry-calls)))
+      (dolist (slug '("scored" "demo"))
+        (let* ((id (format nil "kitty-graphics-protocol/graphics/opaque-rgb-placement#~A" slug))
+               (run (t::run-selected-case (rgb-fixture-catalog) "ghostty-vt" "kitty" (make-fake-session) id
+                                          :include-draft t :e2e '(:schema 1 :role :library :route "ghostty-vt")
+                                          :nixpkgs "fixture" :catalog-rev "fixture"))
+               (result (first (t::run-results run))))
+          (is eq :unobservable (t::result-outcome result))
+          (is equal reason (t::result-unobservable-reason result))
+          (setf (t::result-unobservable-reason result) '(:no-approved-comparison "Missing geometry"))
+          (is equal reason (t::effective-unobservable-reason result))
+          (is equal (second reason) (rgb-fixture-text (t::result-problem-inlines result)))
+          (false (t::visual-regression-blocks (list :results (list result)))))))
+    (is = 0 geometry-calls))
+  (let* ((result (selected-rgb-fixture :wrong-scope))
+         (reason (t::effective-unobservable-reason result)))
+    (is eq :unobservable (t::result-outcome result))
+    (is eq :no-approved-comparison (first reason))
+    (true (search "needs exact selected-case scope and measured cell geometry" (second reason)))))
+
 (define-test rgb-placement-scores-the-proof-not-the-checkpoint :parent runner
   (dolist (slug '("scored" "demo"))
     (let ((result (selected-rgb-fixture :delayed :slug slug)))

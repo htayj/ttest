@@ -40,5 +40,5 @@
     ("src/catalog.lisp" "4fe6209ca2c916f01f6148a7fda1b2f6526394cc66b6e09aac68acc201c955d0")
     ("src/reader.lisp" "a7e70a3cc23e98b5efb1522e8570d6d08a8f2995e5f8b976e591402acab1e367")
     ("src/pixels.lisp" "ffc0a0436095ed039bf9e33826b73efd8efd8f805a68eb7affed36f0d62c09f4")
-    ("src/results.lisp" "34130ff04a9422b086cacce2f53b17bf6ee5776c537293e4452388b500fa56e3")
+    ("src/results.lisp" "f9319d89dede134fb3a010d2ffe08730ebbe26b6cbd8ada436b6c95d0e4e0344")
     ("src/graph.lisp" "18ea9d7ce2b7a3414db5ea5f6b10f5671826dd31c703488d395e8357c4084e94")))
