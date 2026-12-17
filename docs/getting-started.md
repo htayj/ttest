@@ -65,7 +65,7 @@ Without `--source` it runs the engine pinned in `flake.lock`. `--behaviour ID` a
 Before the first check:
 
 - Run it inside the development shell (`scripts/dev-env -- …`). The shell sets `TTEST_E2E_FONT_DIR`, the pinned fonts every terminal uses; `check` refuses to start without it.
-- Initialize the acquisition dispatcher's lock once after each boot (it lives under `/tmp`): `scripts/dev-env -- python3 -I scripts/e2e-dispatch.py --init`. All of your acquisitions on the machine take turns through this one lock. `check` asks the dispatcher for it, prints `ttest check: waiting for the acquisition dispatcher (one runner)`, and waits while another acquisition holds the lock or the machine is busy.
+- Initialize the acquisition dispatcher's lock once after each boot (it lives under `/tmp`): `scripts/dev-env -- python3 -I scripts/e2e-dispatch.py --init`. All of your acquisitions on the machine take turns through this one lock. If another acquisition holds the lock or the machine is busy, `check` retries every 30 seconds for up to 1200 seconds by default. Use `--no-wait` to try once, `--wait SECONDS` to set a different limit, or `--wait 0` to wait indefinitely. The limit covers admission, not the check itself.
 
 Then run one standard against one terminal, rerun a single case, and compare against the first run:
 
@@ -78,6 +78,22 @@ scripts/dev-env -- bin/ttest check --terminal xterm --subject xterm-102 --standa
 `--terminal` names the adapter (how ttest launches and drives the program) and `--subject` the configuration (default: the subject named like the adapter). The summary ends with `scratch: DIR`; `DIR/check.json` lists every case under `results`, and its `test` field is the ID `--case` takes (repeat `--case` for several). `--baseline` takes a `check.json` from an earlier check, or a run file, for the same subject and standard, and the summary then names regressed and newly passing cases. `--out` must name a new directory outside every git work tree; by default each check gets a fresh one under `$TMPDIR/ttest-check/`. `--visual`, `--max-level 1-5`, `--include-draft` and `--timeout SECONDS` are also accepted.
 
 `check` accepts only the X11 adapters that use the plain session: `xterm`, `kitty`, `ghostty`, `alacritty`, `wezterm`, `contour`, `rio`, `vt100` and `common-term`. It refuses `st` and `urxvt` (they need their own session types), `foot` (Wayland), the Medley chat adapters, the MAME serial adapters and the dial-in clients of `ttest serve`.
+
+### Check your own build
+
+Use `--program PATH` to change the executable, not the adapter or subject. The path may be a symlink, but it must resolve to a regular executable named like the adapter. For example:
+
+```sh
+scripts/dev-env -- bin/ttest check --terminal xterm --subject xterm-102 --standard dec-vt102 --program ./build/xterm
+scripts/dev-env -- bin/ttest check --terminal kitty --standard dec-vt102 --program ./result/bin/kitty
+```
+
+- `xterm` and `alacritty` accept a standalone file or a Nix package. `kitty`, `wezterm` and `ghostty` need the files installed beside the program, so pass a package's `result/bin/NAME`. For a package, `check` puts a launcher in the Nix store that runs the original executable in place. For a standalone file it copies just that file into the store, so the build must work away from its build directory.
+- `rio` accepts a standalone ELF executable or a Nix package whose `bin` contains only the `rio` ELF executable.
+- `contour` needs a Nix package with exactly two executables in `bin`: `contour` must name the absolute path of `.contour-wrapped`, the ELF executable it starts. The Rio and Contour adapters check the running process against the package, so `check` uses these packages directly.
+- `vt100` and `common-term` pin the package itself and refuse `--program`.
+
+Use trusted builds only. Store copies are readable by other users and can be garbage-collected. `check` verifies the selected program before dispatch and again before launch; it stops rather than falling back to the stock terminal. The first summary line shows the requested path. `check.json` records it under `program` along with the resolved path, layout, store, file and target paths and SHA-256 digests. The run stays in scratch and cannot be published or imported as exemplars.
 
 ## 6. Full runs and where they are written
 
@@ -100,7 +116,7 @@ The run scripts write each run to scratch, never under `results/`:
 | `dev` | no standard it attempted stopped with an error; selected standards it skipped (`not run`) do not count | a standard stopped with an error (see `STANDARD.error.txt` in scratch) | usage or other error |
 | `validate` | no catalog errors | catalog errors | usage or other error |
 
-The `check` row covers checks that ran to completion. `check` also exits 1 when the acquisition dispatcher cannot start, for example when its lock was never initialized, so confirm a regression in the summary's `regressed:` line or the `regressed` list in `check.json` before acting on exit status 1.
+The `check` row covers checks that ran to completion. `check` exits 75 without running a check if acquisition is still busy when the wait limit expires or when `--no-wait` tries once. `check` also exits 1 when the acquisition dispatcher cannot start, for example when its lock was never initialized, so confirm a regression in the summary's `regressed:` line or the `regressed` list in `check.json` before acting on exit status 1.
 
 To gate on a known file, run `bin/ttest score RUN --known FILE` after `run`, as the run scripts do. After an improvement, update the known file with `bin/ttest known RUN --out FILE`.
 
@@ -108,11 +124,11 @@ To gate on a known file, run `bin/ttest score RUN --known FILE` after `run`, as 
 
 A subject configuration is a file under `subjects/`: which program to run, its version, its settings and environment, and which adapter drives it, for example `(subject :id :alacritty :program "alacritty" … :config (:backend :tty :e2e-adapter :alacritty …))`. A new configuration of a terminal ttest already drives is a new subject file whose `:program` equals the adapter's program name.
 
-An adapter, under `src/e2e/adapters/`, is the code that launches a terminal, sizes it, sends it input and reads it back. The registry of adapters is closed: a new adapter changes admitted acquisition routes and needs its own route review and admission. The program itself always comes from the Nix package pinned in `flake.lock`.
+An adapter, under `src/e2e/adapters/`, is the code that launches a terminal, sizes it, sends it input and reads it back. The registry of adapters is closed: a new adapter changes admitted acquisition routes and needs its own route review and admission. The development shell supplies the default terminal packages from the `flake.lock` pins.
 
 ## 9. Limits
 
-- There is no way to point `check` or `e2e` at an arbitrary build of a terminal. The terminal is chosen by adapter and subject name, and the binary is the pinned Nix package.
+- `--program` is for `check` (also `e2e --fast`) only. It does not add an adapter or override a package for a full `e2e` run.
 - `dev` runs only `common-term-engine`. common-term and its engine are packaged for x86_64 Linux only.
 - `check` runs only the nine adapters listed in section 5, one acquisition at a time on a machine.
 - Output of `dev` and `check` is development output: it is written only to scratch outside git work trees, it is never published, it cannot be imported as exemplars or stored in `results/`, and it is never filed under an admitted terminal's identity.

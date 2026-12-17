@@ -26,30 +26,37 @@
               (or (find label rows :test #'equal :key (lambda (row) (getf row :label)))
                   (error "Missing ~A row in ~A score set" label set)))))))
 
+(defun resolved-target-selection (catalog subject standard-id projection statuses)
+  (let ((id (catalog-id standard-id)))
+    (loop for resolved in (effective-behaviours catalog id :bindings (subject-claim-bindings subject id))
+          for behaviour = (resolved-behaviour resolved)
+          for override = (resolved-overridden-in resolved)
+          when (and (ecase projection
+                      ((:direct :closure) t)
+                      (:own (equal id (or override (behaviour-home behaviour)))))
+                    (member (effective-status catalog behaviour override) statuses))
+            collect resolved)))
+
+(defun target-selection (catalog subject standard-id projection statuses)
+  (mapcar #'resolved-behaviour (resolved-target-selection catalog subject standard-id projection statuses)))
+
 (defun target-accounting (catalog subject standard-id projection statuses results)
   "Account for a bound target using current score :behaviours, one entry per ID."
   (let* ((id (catalog-id standard-id))
-         (bindings (subject-claim-bindings subject id))
          (by-id (make-id-table))
          (selected 0) (measured nil) (reasons nil) (states nil))
     (dolist (entry results)
       (setf (gethash (getf entry :id) by-id) entry))
-    (dolist (resolved (effective-behaviours catalog id :bindings bindings))
-      (let* ((behaviour (resolved-behaviour resolved))
-             (override (resolved-overridden-in resolved)))
-        (when (and (ecase projection
-                     ((:direct :closure) t)
-                     (:own (equal id (or override (behaviour-home behaviour)))))
-                   (member (effective-status catalog behaviour override) statuses))
-          (incf selected)
-          (let ((entry (gethash (behaviour-id behaviour) by-id)))
-            (when entry
-              (remhash (behaviour-id behaviour) by-id)
-              (push (list (counted-entry-outcome entry) (behaviour-required behaviour)) measured)
-              (let ((reason (entry-uncounted-reason entry)))
-                (if reason
-                    (push reason reasons)
-                    (push (getf entry :unobservable-state) states))))))))
+    (dolist (behaviour (target-selection catalog subject id projection statuses))
+      (incf selected)
+      (let ((entry (gethash (behaviour-id behaviour) by-id)))
+        (when entry
+          (remhash (behaviour-id behaviour) by-id)
+          (push (list (counted-entry-outcome entry) (behaviour-required behaviour)) measured)
+          (let ((reason (entry-uncounted-reason entry)))
+            (if reason
+                (push reason reasons)
+                (push (getf entry :unobservable-state) states))))))
     (let* ((row (score-row id measured))
            (n (getf row :n)) (na (getf row :not-applicable)) (definite (getf row :determinable))
            (outside (loop for entry being the hash-values of by-id
@@ -503,6 +510,7 @@ case of PERSONA-ID at one of POLICIES and today's subject configuration."
     (cond ((null subject) :unknown)
           ((subject-reference subject) :emulated)
           ((member (getf config :backend) *engine-backends*) :engine)
+          ((eq (getf config :backend) :serve) :transport)
           ((some (lambda (key) (getf config key)) *configured-subject-settings*) :configured))))
 
 (defun default-terminal-subject-p (catalog subject-id)

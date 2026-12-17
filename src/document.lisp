@@ -128,6 +128,8 @@
          (values (if markdown "library/made-of.md" "library/made-of.html") (first arguments)))
         (:gaps
          (values (if markdown "library/gaps.md" "library/gaps.html") (first arguments)))
+        (:compare
+         (values (format nil "library/compare/~A.~:[html~;md~]" (first arguments) markdown) (second arguments)))
         (:target
          (destructuring-bind (persona subject &optional anchor) arguments
            (values (format nil "library/targets/~A/~A.~:[html~;md~]" persona subject markdown) anchor)))

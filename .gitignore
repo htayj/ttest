@@ -12,3 +12,4 @@ results/.materialize-tmp/
 roms/
 
 .claude/agents/
+__pycache__/

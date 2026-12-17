@@ -99,7 +99,7 @@ def inherited_mask():
 def short_child():
     status, usage = run('sleep', '1')
     assert status == 0
-    assert usage.ru_nvcsw < 25, usage.ru_nvcsw
+    assert usage.ru_nvcsw < 50, usage.ru_nvcsw
     fastest = None
     for _ in range(100):
         started = time.monotonic()

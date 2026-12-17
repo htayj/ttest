@@ -111,6 +111,158 @@
       (control-fail "Warm check shard does not match its plan"))
     run))
 
+(defun check-json-object (&rest pairs)
+  (let ((table (make-hash-table :test #'equal)))
+    (loop for (key value) on pairs by #'cddr do (setf (gethash key table) value))
+    table))
+
+(defvar *check-store-root* "/nix/store/")
+(defvar *check-store-add*
+  (lambda (program directory)
+    (uiop:run-program (list "nix" "store" "add" "--name" (format nil "ttest-check-~A" program)
+                            (uiop:native-namestring directory))
+                      :output '(:string :stripped t) :error-output :interactive)))
+(defvar *check-program-probe*
+  (lambda (program) (values (namestring (e2e-program-path program)) (e2e-program-pin program))))
+
+(defun check-plain-adapter (adapter)
+  (let ((entry (find-e2e-adapter adapter)))
+    (unless (and (eq :x11 (getf entry :display)) (eq 'session (getf entry :session-class)))
+      (usage-fail "ttest check drives X11 adapters with the plain session only"))))
+
+(defun check-regular-executable (file)
+  (let ((stat (ignore-errors (sb-posix:lstat file))))
+    (unless stat (usage-fail "--program file does not exist: ~A" file))
+    (unless (sb-posix:s-isreg (sb-posix:stat-mode stat))
+      (usage-fail "--program requires a regular file: ~A" file))
+    (unless (ignore-errors (zerop (sb-posix:access file sb-posix:x-ok)))
+      (usage-fail "--program file is not executable: ~A" file))))
+
+(defun check-elf-target (file)
+  (with-open-file (in file :element-type '(unsigned-byte 8))
+    (unless (every (lambda (byte) (eql byte (read-byte in nil))) #(127 69 76 70))
+      (usage-fail "~A must be an ELF file; a script would make /proc/PID/exe point at the interpreter" file))))
+
+(defun check-program-package (file program)
+  (when (uiop:string-prefix-p *check-store-root* file)
+    (let ((end (position #\/ file :start (length *check-store-root*))))
+      (unless (and end (string= file (format nil "/bin/~A" program) :start1 end))
+        (usage-fail "--program needs STORE/bin/~A, not ~A" program file))
+      (subseq file 0 end))))
+
+(defun check-direct-target (adapter store file)
+  (let* ((bin (format nil "~A/bin/" store))
+         (allowed (ecase adapter (:rio '("rio")) (:contour '("contour" ".contour-wrapped"))))
+         (extra (set-difference (directory-entry-names bin) allowed :test #'equal)))
+    (when extra
+      (usage-fail "--program would put ~A~A ahead of pinned helpers on PATH" bin (first extra)))
+    (ecase adapter
+      (:rio file)
+      (:contour
+       (let ((target (concatenate 'string bin ".contour-wrapped")))
+         (check-regular-executable target)
+         (check-elf-target target)
+         (unless (search (sb-ext:string-to-octets target :external-format :utf-8) (read-octets file))
+           (usage-fail "--program contour wrapper does not name ~A" target))
+         target)))))
+
+(defun check-program-layout (adapter program resolved)
+  (let ((store (check-program-package resolved program)))
+    (case adapter
+      (:rio (check-elf-target resolved))
+      (:contour
+       (unless store
+         (usage-fail "contour's confinement check accepts only STORE/bin/.contour-wrapped started by STORE/bin/contour; build contour into the Nix store and pass result/bin/contour")))
+      ((:kitty :wezterm :ghostty)
+       (unless store
+         (usage-fail "~A needs the files installed beside it (a lone copy would start without them or fall back to the stock ones on PATH); build it into the Nix store and pass result/bin/~A" program program))))
+    (cond ((not store) (values "staged-file" nil nil))
+          ((member adapter '(:rio :contour)) (values "direct" store (check-direct-target adapter store resolved)))
+          (t (values "launcher" nil resolved)))))
+
+(defun check-stage-program (program resolved launcher)
+  (let* ((bash (when launcher (namestring (e2e-program-path "bash"))))
+         (directory (uiop:ensure-directory-pathname
+                     (sb-posix:mkdtemp (merge-pathnames "ttest-program-XXXXXX" (uiop:temporary-directory)))))
+         (file (merge-pathnames (format nil "bin/~A" program) directory)))
+    (unwind-protect
+         (progn
+           (ensure-directories-exist file)
+           (if launcher
+               (progn
+                 (unless (check-program-package bash "bash") (usage-fail "--program needs a store bash on PATH"))
+                 (check-regular-executable bash)
+                 (write-text-file file (format nil "#!~A~%exec ~A \"$@\"~%" bash (uiop:escape-sh-token resolved))))
+               (uiop:copy-file (uiop:parse-native-namestring resolved) file))
+           (sb-posix:chmod file #o755)
+           (let ((sha (e2e-sha256-file file)))
+             (values (funcall *check-store-add* program directory) sha)))
+      (uiop:delete-directory-tree directory :validate t))))
+
+(defun check-prepare-program (options)
+  (let* ((adapter (option-keyword (getf options :terminal)))
+         (program (string-downcase (symbol-name adapter)))
+         (path (getf options :program)))
+    (check-plain-adapter adapter)
+    (case adapter
+      (:vt100 (usage-fail "vt100 pins its package through TTEST_E2E_VT100; --program is not supported"))
+      (:common-term (usage-fail "common-term pins the locked flake output; --program is not supported"))
+      ((:xterm :alacritty :kitty :wezterm :ghostty :rio :contour))
+      (otherwise (usage-fail "--program is not supported for ~A" program)))
+    (let* ((input (or (probe-file (user-pathname path)) (usage-fail "--program file does not exist: ~A" path)))
+           (resolved (uiop:native-namestring input)))
+      (check-regular-executable resolved)
+      (unless (equal (file-namestring input) program)
+        (usage-fail "--program must resolve to a file named ~A, not ~A" program resolved))
+      (multiple-value-bind (form direct target) (check-program-layout adapter program resolved)
+        (e2e-check-subject adapter (find-subject (load-catalog) (catalog-id (or (getf options :subject) program))))
+        (multiple-value-bind (store staged-sha)
+            (if direct direct (check-stage-program program resolved target))
+          (let* ((file (format nil "~A/bin/~A" store program))
+                 (sha (or staged-sha (e2e-sha256-file file))))
+            (check-json-object "path" path "resolved" resolved "form" form "store" store "file" file "sha256" sha
+                               "target" (or target file) "target_sha256" (if target (e2e-sha256-file target) sha))))))))
+
+(defun check-program-pin-matches (record pin)
+  (unless (and (equal (gethash "file" record) (getf pin :file))
+               (equal (gethash "store" record) (getf pin :store))
+               (equal (gethash "sha256" record) (getf pin :sha256)))
+    (usage-fail "--program file, store or digest changed: ~A" (gethash "file" record))))
+
+(defun check-verify-program (adapter path)
+  (when path
+    (let* ((text (or (uiop:getenv "TTEST_CHECK_PROGRAM") (usage-fail "Missing --program record")))
+           (record (com.inuoe.jzon:parse text :max-depth 2))
+           (program (string-downcase (symbol-name adapter))))
+      (unless (and (hash-table-p record) (equal path (gethash "path" record))
+                   (every (lambda (key) (stringp (gethash key record)))
+                          '("resolved" "form" "store" "file" "sha256" "target" "target_sha256"))
+                   (equal (gethash "file" record) (format nil "~A/bin/~A" (gethash "store" record) program)))
+        (usage-fail "Invalid --program record for ~A" path))
+      (let ((file (gethash "file" record)) (target (gethash "target" record)))
+        (check-regular-executable file)
+        (multiple-value-bind (found pin) (funcall *check-program-probe* program)
+          (unless (equal file found) (usage-fail "--program PATH resolved to ~A instead of ~A" found file))
+          (check-program-pin-matches record pin)
+          (check-regular-executable target)
+          (unless (equal (gethash "target_sha256" record) (e2e-sha256-file target))
+            (usage-fail "--program target digest changed: ~A" target))
+          (when (and (member adapter '(:rio :contour)) (not (e2e-confined-executable-p pin target)))
+            (usage-fail "--program target fails confinement: ~A" target))))
+      record)))
+
+(defun call-with-check-program (options function)
+  (let ((record (check-prepare-program options))
+        (path (uiop:getenv "PATH")) (previous (uiop:getenv "TTEST_CHECK_PROGRAM")))
+    (unwind-protect
+         (progn
+           (sb-posix:setenv "PATH" (format nil "~A/bin:~A" (gethash "store" record) path) 1)
+           (sb-posix:setenv "TTEST_CHECK_PROGRAM" (com.inuoe.jzon:stringify record) 1)
+           (check-verify-program (option-keyword (getf options :terminal)) (getf options :program))
+           (funcall function))
+      (sb-posix:setenv "PATH" path 1)
+      (if previous (sb-posix:setenv "TTEST_CHECK_PROGRAM" previous 1) (sb-posix:unsetenv "TTEST_CHECK_PROGRAM")))))
+
 (defun check-execute-instance (job catalog cases segment &key cold prerequisites)
   (e2e-verify-display-scope)
   (let* ((adapter (getf job :adapter))
@@ -141,6 +293,9 @@
     (unwind-protect
          (progn
            (e2e-build-route-policy display adapter subject context job)
+           (when (getf job :program-record)
+             (check-program-pin-matches (getf job :program-record)
+                                        (getf (e2e-policy-value context :render-policy nil) :terminal-package)))
            (let* ((argv (append (list "bash" (namestring (merge-pathnames "scripts/e2e-child.sh" (system-root)))
                                       (namestring (merge-pathnames "exit" work)) (namestring (merge-pathnames "child.stderr" work)) "--"
                                       (namestring (merge-pathnames "bin/ttest" (system-root))) "check" "--child"
@@ -349,7 +504,12 @@
 (defun check-internal-job (path)
   (let* ((path (user-pathname path))
          (job (e2e-read-object path))
+         (program (check-verify-program (getf job :adapter) (getf job :program)))
          (display-file (merge-pathnames "display/display" (getf job :work))))
+    (when program
+      (unless (equal (getf job :program-json) (uiop:getenv "TTEST_CHECK_PROGRAM"))
+        (usage-fail "--program record changed after dispatch"))
+      (setf (getf job :program-record) program))
     (unless (and (equal (uiop:getenv "TTEST_CHECK_JOB_SHA256") (e2e-sha256-file path))
                  (eql 1 (getf job :schema)) (eq :check (getf job :mode))
                  (probe-file display-file)
@@ -379,11 +539,6 @@
 (defun check-behaviour-file (catalog behaviour-id)
   (let ((file (gethash behaviour-id (catalog-locations catalog))))
     (if file (enough-namestring file (catalog-root catalog)) 'null)))
-
-(defun check-json-object (&rest pairs)
-  (let ((table (make-hash-table :test #'equal)))
-    (loop for (key value) on pairs by #'cddr do (setf (gethash key table) value))
-    table))
 
 (defun check-scope (run)
   (list (run-subject run) (run-standard-id run) (recorded-draft-scope run)
@@ -442,14 +597,17 @@
 (defun check-seconds (from to)
   (if (and from to) (/ (round (- to from) 10) 100.0) 'null))
 
-(defun check-summary (catalog run timing started finished baseline-path baseline reasons)
+(defun check-summary (catalog run timing started finished baseline-path baseline reasons &optional program)
+  (let ((store (getf (run-environment run) :package-store)))
+    (when (and program store (not (equal store (gethash "store" program))))
+      (control-fail "Check run package ~A differs from --program store ~A" store (gethash "store" program))))
   (let* ((isolated (getf timing :cold-cases))
          (rows (mapcar (lambda (result) (check-result-row catalog result isolated)) (run-results run)))
          (diff (check-diff rows baseline))
          (counts (check-json-object)))
     (dolist (row rows) (incf (gethash (gethash "outcome" row) counts 0)))
     (values
-     (check-json-object
+     (apply #'check-json-object
       "schema" 2 "dev" t "subject" (run-subject run) "standard" (run-standard-id run) "run" (run-id run)
       "include_draft" (and (run-include-draft run) t)
       "max_level" (or (run-level run) 0) "observed_level" (or (getf (run-probe run) :level) 0)
@@ -475,14 +633,16 @@
       "newly_passing" (coerce (getf diff :newly-passing) 'vector)
       "regressed" (coerce (getf diff :regressed) 'vector)
       "remaining_failures" (coerce (getf diff :remaining-failures) 'vector)
-      "results" (coerce rows 'vector))
+      "results" (coerce rows 'vector)
+      (when program (list "program" program)))
      diff counts)))
 
 (defun check-print-summary (summary diff counts out stream)
-  (let ((cases (gethash "cases" summary)) (timing (gethash "timing" summary)))
-    (format stream "ttest check (development only, never published): ~A / ~A, ~D case~:P (~D warm, ~D cold)~%"
+  (let ((cases (gethash "cases" summary)) (timing (gethash "timing" summary)) (program (gethash "program" summary)))
+    (format stream "ttest check (development only, never published): ~A / ~A, ~D case~:P (~D warm, ~D cold)~@[, program ~A~]~%"
             (gethash "subject" summary) (gethash "standard" summary)
-            (gethash "total" cases) (gethash "warm" cases) (gethash "cold" cases))
+            (gethash "total" cases) (gethash "warm" cases) (gethash "cold" cases)
+            (and program (gethash "path" program)))
     (format stream "  ~{~A~^, ~}~%"
             (loop for outcome in (append *tallied-outcomes* '(:not-applicable))
                   for count = (gethash (check-outcome-name outcome) counts)
@@ -497,18 +657,32 @@
       (let ((compared (length (getf diff :compared))) (omitted (length (getf diff :omitted))))
         (format stream "  baseline: compared ~D of ~D; ~D baseline cases not run; ~D new~%"
                 compared (+ compared omitted) omitted (length (getf diff :added)))))
-    (dolist (row (getf diff :remaining-failures))
-      (let ((file (gethash "file" row)))
-        (format stream "  ~A: ~A~@[ (~A)~]~%" (gethash "outcome" row) (gethash "test" row)
-                (unless (eq 'null file) file))))
+    (loop for rest on (getf diff :remaining-failures)
+          for index from 0
+          for row = (first rest)
+          when (= index 10) do (format stream "  ~D more; see ~A~%" (length rest)
+                                      (uiop:native-namestring (merge-pathnames "check.json" out)))
+                               (return)
+          do (let ((file (gethash "file" row)))
+               (format stream "  ~A: ~A~@[ (~A)~]~%" (gethash "outcome" row) (gethash "test" row)
+                       (unless (eq 'null file) file)))
+             (loop for key in '("expected" "observed" "note")
+                   for value = (gethash key row)
+                   when (and (stringp value) (plusp (length value)))
+                     do (let* ((limit 120)
+                               (long (> (length value) limit))
+                               (line (substitute-if-not #\Space #'graphic-char-p
+                                                        (if long (subseq value 0 (1- limit)) value))))
+                          (format stream "    ~A: ~A~:[~;…~]~%" key line long))))
     (when (getf diff :regressed) (format stream "  regressed: ~{~A~^, ~}~%" (getf diff :regressed)))
     (when (getf diff :newly-passing) (format stream "  newly passing: ~{~A~^, ~}~%" (getf diff :newly-passing)))
     (format stream "scratch: ~A~%" (uiop:native-namestring out))))
 
 (defun check-command-leased (options)
-  (let* ((process-start (check-process-start-ms))
+  (let* ((adapter (option-keyword (required-option options :terminal)))
+         (program (check-verify-program adapter (getf options :program)))
+         (process-start (check-process-start-ms))
          (started (check-time-ms))
-         (adapter (option-keyword (required-option options :terminal)))
          (standard (catalog-id (required-option options :standard)))
          (subject-id (catalog-id (or (getf options :subject) (getf options :terminal))))
          (out (check-scratch-output (getf options :out) subject-id standard))
@@ -523,9 +697,7 @@
          (e2e-options (list :standard standard :subject subject-id
                             :include-draft (getf options :include-draft) :max-level max-level))
          (display-range (e2e-display-range nil)))
-    (unless (and (eq :x11 (getf (find-e2e-adapter adapter) :display))
-                 (eq 'session (getf (find-e2e-adapter adapter) :session-class)))
-      (usage-fail "ttest check drives X11 adapters with the plain session only"))
+    (check-plain-adapter adapter)
     (unless (and fonts (probe-file fonts)) (usage-fail "TTEST_E2E_FONT_DIR is required"))
     (e2e-check-subject adapter subject)
     (find-standard catalog standard)
@@ -554,6 +726,9 @@
           (write-text-file fontconfig
                            (format nil "<?xml version=\"1.0\"?><!DOCTYPE fontconfig SYSTEM \"urn:fontconfig:fonts.dtd\"><fontconfig><dir>~A</dir><cachedir>~A</cachedir></fontconfig>"
                                    (xml-escape fonts) (xml-escape (namestring (merge-pathnames "font-cache/" work)))))
+          (when program
+            (setf (getf job :program) (getf options :program)
+                  (getf job :program-json) (uiop:getenv "TTEST_CHECK_PROGRAM")))
           (write-data-forms (list job) job-path :if-exists :error)
           (call-with-e2e-display context
                                  (list "env" (format nil "TTEST_CHECK_JOB_SHA256=~A" (e2e-sha256-file job-path))
@@ -565,7 +740,7 @@
             (unless (typep run 'dev-run) (control-fail "Check output is not marked as a development run"))
             (multiple-value-bind (summary diff counts)
                 (check-summary catalog run timing started finished baseline-path
-                               (and baseline-path (check-baseline-outcomes baseline-path (check-scope run))) reasons)
+                               (and baseline-path (check-baseline-outcomes baseline-path (check-scope run))) reasons program)
               (with-open-file (stream (merge-pathnames "check.json" out) :direction :output :if-exists :error
                                                                          :external-format :utf-8)
                 (com.inuoe.jzon:stringify summary :stream stream :pretty t))
