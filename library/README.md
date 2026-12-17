@@ -6,7 +6,7 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 <a id="ecma-48"></a>
 
-## ECMA-48 Control Functions for Coded Character Sets (5th edition) <sub>`ecma-48`</sub>
+## ECMA-48 Control Functions for Coded Character Sets (5th edition) <sub>`ecma-48`</sub> · [compare terminals](compare/ecma-48.md)
 
 ECMA-48 Control Functions for Coded Character Sets (5th edition) has 51 behaviours, all of its own, listed below. 3 more listed below apply only to some versions or settings and are not in that count.
 
@@ -69,7 +69,7 @@ ECMA-48 Control Functions for Coded Character Sets (5th edition) has 51 behaviou
 
 <a id="ecma-35"></a>
 
-## ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition) <sub>`ecma-35`</sub>
+## ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition) <sub>`ecma-35`</sub> · [compare terminals](compare/ecma-35.md)
 
 ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition) has 8 behaviours, all of its own, listed below.
 
@@ -86,7 +86,7 @@ ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th ed
 
 <a id="dec-vt52"></a>
 
-## DEC VT52 DECscope <sub>`dec-vt52`</sub>
+## DEC VT52 DECscope <sub>`dec-vt52`</sub> · [compare terminals](compare/dec-vt52.md)
 
 DEC VT52 DECscope has 10 behaviours, all of its own, listed below. 2 more listed below apply only to some versions or settings and are not in that count.
 
@@ -107,7 +107,7 @@ DEC VT52 DECscope has 10 behaviours, all of its own, listed below. 2 more listed
 
 <a id="dec-vt100"></a>
 
-## DEC VT100 (strict; AVO optional) <sub>`dec-vt100`</sub>
+## DEC VT100 (strict; AVO optional) <sub>`dec-vt100`</sub> · [compare terminals](compare/dec-vt100.md)
 
 DEC VT100 (strict; AVO optional) has 111 behaviours in all: 61 of its own, listed below, and 50 it takes from [ECMA-48](README.md#ecma-48) (32), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 111.
 
@@ -177,7 +177,7 @@ DEC VT100 (strict; AVO optional) has 111 behaviours in all: 61 of its own, liste
 
 <a id="dec-vt102"></a>
 
-## DEC VT102 (DEC Level 1) <sub>`dec-vt102`</sub>
+## DEC VT102 (DEC Level 1) <sub>`dec-vt102`</sub> · [compare terminals](compare/dec-vt102.md)
 
 DEC VT102 (DEC Level 1) has 129 behaviours in all: 16 of its own, listed below, and 113 it takes from [VT100](README.md#dec-vt100) (59), [ECMA-48](README.md#ecma-48) (36), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 129.
 
@@ -202,7 +202,7 @@ DEC VT102 (DEC Level 1) has 129 behaviours in all: 16 of its own, listed below, 
 
 <a id="dec-vt220"></a>
 
-## DEC VT220 (DEC Level 2) <sub>`dec-vt220`</sub>
+## DEC VT220 (DEC Level 2) <sub>`dec-vt220`</sub> · [compare terminals](compare/dec-vt220.md)
 
 DEC VT220 (DEC Level 2) has 164 behaviours in all: 33 of its own, listed below, and 131 it takes from [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (59), [ECMA-48](README.md#ecma-48) (39), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 164.
 
@@ -244,7 +244,7 @@ DEC VT220 (DEC Level 2) has 164 behaviours in all: 33 of its own, listed below, 
 
 <a id="dec-vt320"></a>
 
-## DEC VT320 (DEC Level 3) <sub>`dec-vt320`</sub>
+## DEC VT320 (DEC Level 3) <sub>`dec-vt320`</sub> · [compare terminals](compare/dec-vt320.md)
 
 DEC VT320 (DEC Level 3) has 185 behaviours in all: 22 of its own, listed below, and 163 it takes from [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (59), [ECMA-48](README.md#ecma-48) (39), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 185.
 
@@ -275,7 +275,7 @@ DEC VT320 (DEC Level 3) has 185 behaviours in all: 22 of its own, listed below, 
 
 <a id="dec-vt420"></a>
 
-## DEC VT420 (DEC Level 4) <sub>`dec-vt420`</sub>
+## DEC VT420 (DEC Level 4) <sub>`dec-vt420`</sub> · [compare terminals](compare/dec-vt420.md)
 
 DEC VT420 (DEC Level 4) has 222 behaviours in all: 36 of its own, listed below, and 186 it takes from [VT320](README.md#dec-vt320) (20), [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (59), [ECMA-48](README.md#ecma-48) (42), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 222.
 
@@ -320,7 +320,7 @@ DEC VT420 (DEC Level 4) has 222 behaviours in all: 36 of its own, listed below, 
 
 <a id="dec-vt520"></a>
 
-## DEC VT520 / VT525 (DEC Level 5) <sub>`dec-vt520`</sub>
+## DEC VT520 / VT525 (DEC Level 5) <sub>`dec-vt520`</sub> · [compare terminals](compare/dec-vt520.md)
 
 DEC VT520 / VT525 (DEC Level 5) has 242 behaviours in all: 13 of its own, listed below, and 229 it takes from [VT420](README.md#dec-vt420) (34), [VT320](README.md#dec-vt320) (20), [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (59), [ECMA-48](README.md#ecma-48) (51), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 242.
 
@@ -342,7 +342,7 @@ DEC VT520 / VT525 (DEC Level 5) has 242 behaviours in all: 13 of its own, listed
 
 <a id="xterm"></a>
 
-## XTerm extensions (xterm-originated control functions, modes and protocols) <sub>`xterm`</sub>
+## XTerm extensions (xterm-originated control functions, modes and protocols) <sub>`xterm`</sub> · [compare terminals](compare/xterm.md)
 
 XTerm extensions (xterm-originated control functions, modes and protocols) has 71 behaviours in all: 7 of its own, listed below, and 64 it takes from [xterm mouse](README.md#xterm-mouse) (13), [xterm keys](README.md#xterm-modified-keys) (5), [bracketed paste](README.md#bracketed-paste) (3), [OSC 52 clipboard](README.md#osc-52-clipboard) (1), [xterm colours](README.md#xterm-color-control) (3), [256/true colour](README.md#xterm-extended-sgr-color) (3), [alt screen](README.md#xterm-alt-screen) (6), [titles](README.md#xterm-title) (4), [xterm queries](README.md#xterm-queries) (5), [window ops](README.md#xterm-winops) (4), [ECMA-48](README.md#ecma-48) (9) and [ECMA-35](README.md#ecma-35) (8). A scorecard for this standard can show results for any of the 71.
 
@@ -358,7 +358,7 @@ XTerm extensions (xterm-originated control functions, modes and protocols) has 7
 
 <a id="xterm-mouse"></a>
 
-## XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) <sub>`xterm-mouse`</sub>
+## XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) <sub>`xterm-mouse`</sub> · [compare terminals](compare/xterm-mouse.md)
 
 XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) has 13 behaviours, all of its own, listed below.
 
@@ -380,7 +380,7 @@ XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) has 13 behavio
 
 <a id="xterm-modified-keys"></a>
 
-## XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) <sub>`xterm-modified-keys`</sub>
+## XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) <sub>`xterm-modified-keys`</sub> · [compare terminals](compare/xterm-modified-keys.md)
 
 XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) has 5 behaviours, all of its own, listed below.
 
@@ -394,7 +394,7 @@ XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style k
 
 <a id="bracketed-paste"></a>
 
-## Bracketed paste (DECSET 2004) and xterm readline paste modes <sub>`bracketed-paste`</sub>
+## Bracketed paste (DECSET 2004) and xterm readline paste modes <sub>`bracketed-paste`</sub> · [compare terminals](compare/bracketed-paste.md)
 
 Bracketed paste (DECSET 2004) and xterm readline paste modes has 3 behaviours, all of its own, listed below.
 
@@ -406,7 +406,7 @@ Bracketed paste (DECSET 2004) and xterm readline paste modes has 3 behaviours, a
 
 <a id="osc-52-clipboard"></a>
 
-## OSC 52 Manipulate Selection Data <sub>`osc-52-clipboard`</sub>
+## OSC 52 Manipulate Selection Data <sub>`osc-52-clipboard`</sub> · [compare terminals](compare/osc-52-clipboard.md)
 
 OSC 52 Manipulate Selection Data has 1 behaviour of its own, listed below.
 
@@ -416,7 +416,7 @@ OSC 52 Manipulate Selection Data has 1 behaviour of its own, listed below.
 
 <a id="xterm-color-control"></a>
 
-## XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) <sub>`xterm-color-control`</sub>
+## XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) <sub>`xterm-color-control`</sub> · [compare terminals](compare/xterm-color-control.md)
 
 XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) has 3 behaviours, all of its own, listed below.
 
@@ -428,7 +428,7 @@ XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLOR
 
 <a id="xterm-extended-sgr-color"></a>
 
-## Indexed (88/256) and direct-colour SGR 38/48 <sub>`xterm-extended-sgr-color`</sub>
+## Indexed (88/256) and direct-colour SGR 38/48 <sub>`xterm-extended-sgr-color`</sub> · [compare terminals](compare/xterm-extended-sgr-color.md)
 
 Indexed (88/256) and direct-colour SGR 38/48 has 3 behaviours, all of its own, listed below.
 
@@ -440,7 +440,7 @@ Indexed (88/256) and direct-colour SGR 38/48 has 3 behaviours, all of its own, l
 
 <a id="xterm-alt-screen"></a>
 
-## XTerm alternate screen buffer (47, 1046-1049, ED 3) <sub>`xterm-alt-screen`</sub>
+## XTerm alternate screen buffer (47, 1046-1049, ED 3) <sub>`xterm-alt-screen`</sub> · [compare terminals](compare/xterm-alt-screen.md)
 
 XTerm alternate screen buffer (47, 1046-1049, ED 3) has 6 behaviours, all of its own, listed below.
 
@@ -455,7 +455,7 @@ XTerm alternate screen buffer (47, 1046-1049, ED 3) has 6 behaviours, all of its
 
 <a id="xterm-title"></a>
 
-## XTerm window and icon titles (OSC 0/1/2, title stack, title modes) <sub>`xterm-title`</sub>
+## XTerm window and icon titles (OSC 0/1/2, title stack, title modes) <sub>`xterm-title`</sub> · [compare terminals](compare/xterm-title.md)
 
 XTerm window and icon titles (OSC 0/1/2, title stack, title modes) has 4 behaviours, all of its own, listed below.
 
@@ -468,7 +468,7 @@ XTerm window and icon titles (OSC 0/1/2, title stack, title modes) has 4 behavio
 
 <a id="xterm-queries"></a>
 
-## XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) <sub>`xterm-queries`</sub>
+## XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) <sub>`xterm-queries`</sub> · [compare terminals](compare/xterm-queries.md)
 
 XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) has 5 behaviours, all of its own, listed below.
 
@@ -482,7 +482,7 @@ XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHE
 
 <a id="xterm-winops"></a>
 
-## XTWINOPS window manipulation (CSI Ps;Ps;Ps t) <sub>`xterm-winops`</sub>
+## XTWINOPS window manipulation (CSI Ps;Ps;Ps t) <sub>`xterm-winops`</sub> · [compare terminals](compare/xterm-winops.md)
 
 XTWINOPS window manipulation (CSI Ps;Ps;Ps t) has 4 behaviours, all of its own, listed below.
 
@@ -495,7 +495,7 @@ XTWINOPS window manipulation (CSI Ps;Ps;Ps t) has 4 behaviours, all of its own, 
 
 <a id="kitty"></a>
 
-## kitty terminal protocol extensions <sub>`kitty`</sub>
+## kitty terminal protocol extensions <sub>`kitty`</sub> · [compare terminals](compare/kitty.md)
 
 kitty terminal protocol extensions has 49 behaviours in all: 2 of its own, listed below, and 47 it takes from [kitty keyboard](README.md#kitty-keyboard-protocol) (39) and [kitty graphics](README.md#kitty-graphics-protocol) (8). A scorecard for this standard can show results for any of the 49.
 
@@ -506,7 +506,7 @@ kitty terminal protocol extensions has 49 behaviours in all: 2 of its own, liste
 
 <a id="kitty-keyboard-protocol"></a>
 
-## kitty comprehensive keyboard protocol (CSI u progressive enhancement) <sub>`kitty-keyboard-protocol`</sub>
+## kitty comprehensive keyboard protocol (CSI u progressive enhancement) <sub>`kitty-keyboard-protocol`</sub> · [compare terminals](compare/kitty-keyboard-protocol.md)
 
 kitty comprehensive keyboard protocol (CSI u progressive enhancement) has 39 behaviours, all of its own, listed below.
 
@@ -554,7 +554,7 @@ kitty comprehensive keyboard protocol (CSI u progressive enhancement) has 39 beh
 
 <a id="kitty-graphics-protocol"></a>
 
-## kitty terminal graphics protocol (APC G) <sub>`kitty-graphics-protocol`</sub>
+## kitty terminal graphics protocol (APC G) <sub>`kitty-graphics-protocol`</sub> · [compare terminals](compare/kitty-graphics-protocol.md)
 
 kitty terminal graphics protocol (APC G) has 8 behaviours, all of its own, listed below.
 
@@ -571,7 +571,7 @@ kitty terminal graphics protocol (APC G) has 8 behaviours, all of its own, liste
 
 <a id="synchronized-output-2026"></a>
 
-## Synchronized output (DEC private mode 2026) <sub>`synchronized-output-2026`</sub>
+## Synchronized output (DEC private mode 2026) <sub>`synchronized-output-2026`</sub> · [compare terminals](compare/synchronized-output-2026.md)
 
 Synchronized output (DEC private mode 2026) has 3 behaviours, all of its own, listed below.
 
@@ -583,7 +583,7 @@ Synchronized output (DEC private mode 2026) has 3 behaviours, all of its own, li
 
 <a id="in-band-resize-2048"></a>
 
-## In-band window resize notifications (DEC 2048) <sub>`in-band-resize-2048`</sub>
+## In-band window resize notifications (DEC 2048) <sub>`in-band-resize-2048`</sub> · [compare terminals](compare/in-band-resize-2048.md)
 
 In-band window resize notifications (DEC 2048) has 5 behaviours, all of its own, listed below.
 
@@ -597,7 +597,7 @@ In-band window resize notifications (DEC 2048) has 5 behaviours, all of its own,
 
 <a id="osc8-hyperlinks"></a>
 
-## OSC 8 hyperlinks <sub>`osc8-hyperlinks`</sub>
+## OSC 8 hyperlinks <sub>`osc8-hyperlinks`</sub> · [compare terminals](compare/osc8-hyperlinks.md)
 
 OSC 8 hyperlinks has 5 behaviours, all of its own, listed below.
 
@@ -611,7 +611,7 @@ OSC 8 hyperlinks has 5 behaviours, all of its own, listed below.
 
 <a id="wcwidth-spec"></a>
 
-## wcwidth specification (python-wcwidth, measured by ucs-detect) <sub>`wcwidth-spec`</sub>
+## wcwidth specification (python-wcwidth, measured by ucs-detect) <sub>`wcwidth-spec`</sub> · [compare terminals](compare/wcwidth-spec.md)
 
 wcwidth specification (python-wcwidth, measured by ucs-detect) has 12 behaviours, all of its own, listed below.
 
@@ -632,7 +632,7 @@ wcwidth specification (python-wcwidth, measured by ucs-detect) has 12 behaviours
 
 <a id="terminal-unicode-core"></a>
 
-## Terminal Unicode Core (DEC mode 2027 grapheme clustering) <sub>`terminal-unicode-core`</sub>
+## Terminal Unicode Core (DEC mode 2027 grapheme clustering) <sub>`terminal-unicode-core`</sub> · [compare terminals](compare/terminal-unicode-core.md)
 
 Terminal Unicode Core (DEC mode 2027 grapheme clustering) has 7 behaviours, all of its own, listed below.
 
@@ -710,7 +710,7 @@ Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind) has 4 behaviours in all: 2
 
 <a id="telnet-nvt"></a>
 
-## TELNET Network Virtual Terminal (RFC 854) <sub>`telnet-nvt`</sub>
+## TELNET Network Virtual Terminal (RFC 854) <sub>`telnet-nvt`</sub> · [compare terminals](compare/telnet-nvt.md)
 
 TELNET Network Virtual Terminal (RFC 854) has 7 behaviours in all: 3 of its own, listed below, and 4 it takes from [dumb terminal](README.md#dumb) (2) and [ECMA-48](README.md#ecma-48) (2). A scorecard for this standard can show results for any of the 7.
 

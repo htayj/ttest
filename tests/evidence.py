@@ -29,6 +29,7 @@ DELIBERATE_IMPORT_COMMANDS = (
 def tool_module():
     spec = importlib.util.spec_from_file_location("evidence_under_test", TOOL)
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
@@ -231,13 +232,76 @@ def test_materialize(work):
     metadata = [target / name for name in (".materialized", ".materialize-owned")]
     before = [(info.st_ino, info.st_mtime_ns) for info in map(Path.stat, metadata)]
     with patch.object(module.os, "sync") as sync:
-        assert module.materialize(target) == 0
+        assert module.materialize(target, jobs=1) == 0
+        assert module.materialize(target, jobs=4) == 0
         sync.assert_not_called()
     assert [(info.st_ino, info.st_mtime_ns) for info in map(Path.stat, metadata)] == before
     assert sidecar.read_bytes() == b"run diagnostic\n"
     stamp = (target / ".materialized").read_text()
     assert module.read_stamp(target)["digest"] == module.layout_digest(target)
     assert f'"{LEGACY}.evidence/"' in stamp and f'"{PAIRS[0]}/"' in stamp
+
+
+def test_parallel_checks(work):
+    plain = fixture(work / "source")
+    duplicate = plain / PAIRS[0] / "run.lisp.evidence/dec-vt100/wrap/z--duplicate.png"
+    write(duplicate, PICTURE)
+    source = packed(work, plain, dictionary(work, plain))
+    clean = materialized(work, source, "clean")
+
+    def completed(results, jobs, *args, env=None):
+        options = ["--jobs", str(jobs)] if jobs is not None else []
+        process = subprocess.run([sys.executable, "-IB", str(TOOL), "--results", str(results),
+                                  *args, *options], capture_output=True, env=env)
+        return process.returncode, process.stdout, process.stderr
+
+    def compare(tree, *args):
+        serial = completed(tree, 1, *args)
+        assert completed(tree, 4, *args) == serial, (args, serial)
+        return serial
+
+    checks = [("check",), ("check", "--materialized"), ("check", "--materialized", "--reader")]
+    for args in checks + [("materialize",)]:
+        assert compare(clean, *args)[0] == 0
+    invalid = dict(os.environ, TTEST_EVIDENCE_JOBS="0")
+    for args in [("check",), ("materialize",)]:
+        status, _, error = completed(clean, None, *args, env=invalid)
+        assert status == 2 and b"--jobs must be positive" in error, error
+        assert completed(clean, 1, *args, env=invalid) == completed(clean, 1, *args)
+
+    damaged = copy(clean, work / "damaged")
+    write(damaged / f"{PAIRS[0]}/run.lisp", b"changed")
+    (damaged / f"{PAIRS[1]}/run.lisp.repeat.lisp").unlink()
+    write(damaged / f"{REFERENCE}/stray.lisp", b"stray member")
+    for args in checks:
+        status, out, error = compare(damaged, *args)
+        assert status == 1, (out, error)
+        for message in (b"run.lisp (changed)", b"run.lisp.repeat.lisp (missing)", b"stray.lisp"):
+            assert message in error, (message, error)
+    serial = completed(copy(damaged, work / "repair-serial"), 1, "materialize")
+    parallel = completed(copy(damaged, work / "repair-parallel"), 4, "materialize")
+    assert parallel == serial and serial[0] == 0, (serial, parallel)
+    same_tree(work / "repair-serial", work / "repair-parallel")
+
+    write(damaged / f"{REFERENCE}.tar.zst", b"invalid zstd frame")
+    write(damaged / "beta/pairs/2026-01-05T000000Z-dddd/run.lisp", b"unindexed pair")
+    digest = hashlib.sha256(PICTURE).hexdigest()
+    media = f"media/{digest[:2]}/{digest}.png"
+    (damaged / media).unlink()
+    write(damaged / ".materialized", b"\xff")
+    for args in checks:
+        status, out, error = compare(damaged, *args)
+        assert status == 1, (out, error)
+        missing = f"media store file {media} is missing".encode()
+        corrupt = f"{REFERENCE}.tar.zst: not a zstd frame".encode()
+        assert error.count(missing) == 2 and error.index(missing) < error.index(corrupt), error
+        assert b"results/.materialized is unreadable" in error, error
+        assert error.startswith(b"warning:") == ("--reader" in args), error
+    serial = completed(copy(damaged, work / "faults-serial"), 1, "materialize")
+    parallel = completed(copy(damaged, work / "faults-parallel"), 4, "materialize")
+    assert parallel == serial and serial[0] == 1, (serial, parallel)
+    assert b"refusing to materialize" in serial[2] and corrupt in serial[2], serial
+    same_tree(work / "faults-serial", work / "faults-parallel")
 
 
 def test_fileset(work):
@@ -491,6 +555,7 @@ def test_interruption(work):
     driver = ("import importlib.util, os, sys\n"
               f"spec = importlib.util.spec_from_file_location('evidence_killed', {str(TOOL)!r})\n"
               "module = importlib.util.module_from_spec(spec)\n"
+              "sys.modules[spec.name] = module\n"
               "spec.loader.exec_module(module)\n"
               "original = module.write_unit\n"
               "count = [0]\n"
@@ -670,7 +735,8 @@ def test_unpack_tracked(work):
 
 def main():
     tests = [test_plain_layout, test_train_is_deterministic, test_round_trip, test_materialize, test_refusals,
-             test_fileset, test_source_snapshot, test_interruption, test_pack_in_place, test_deliberate_import,
+             test_parallel_checks, test_fileset, test_source_snapshot, test_interruption, test_pack_in_place,
+             test_deliberate_import,
              test_unpack_in_place, test_unpack_tracked]
     for test in tests:
         with tempfile.TemporaryDirectory() as directory:

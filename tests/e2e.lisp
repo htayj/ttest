@@ -3,6 +3,122 @@
 (define-test e2e)
 (define-test e2e-evidence-finalization :parent e2e)
 
+(defparameter *policy-input-manifest* "tests/fixtures/policy-inputs.lisp")
+
+(defun source-string-literals (file)
+  ;; Scan tokens without resolving packages, evaluating reader forms, or skipping feature branches.
+  (with-open-file (stream file :external-format :utf-8)
+    (with-standard-io-syntax
+      (let ((*read-eval* nil))
+        (loop for char = (read-char stream nil)
+              while char
+              when (char= char #\") collect (progn (unread-char char stream) (read stream))
+              when (char= char #\;) do (read-line stream nil)
+              when (char= char #\\) do (read-char stream)
+              when (char= char #\|)
+                do (loop for escaped = (read-char stream)
+                         until (char= escaped #\|)
+                         when (char= escaped #\\) do (read-char stream))
+              when (char= char #\#)
+                do (case (peek-char nil stream nil)
+                     (#\\ (read-char stream) (read-char stream))
+                     (#\| (read-char stream)
+                          (funcall (get-dispatch-macro-character #\# #\|) stream #\| nil))))))))
+
+(defun policy-input-literal-p (value)
+  (or (member value '("ttest.asd" "flake.lock" "flake.nix") :test #'string=)
+      (let ((slash (position #\/ value)))
+        (and slash
+             (member (subseq value 0 slash)
+                     '("src" "scripts" "tests" "nix" "goldens" "subjects" "bin" ".githooks")
+                     :test #'string=)
+             (not (intersection (uiop:split-string value :separator "/") '("" "." "..")
+                                :test #'string=))
+             (not (find #\Null value))))))
+
+(defun policy-input-regular-file-p (path)
+  (handler-case (sb-posix:s-isreg (sb-posix:stat-mode (sb-posix:stat path)))
+    (sb-posix:syscall-error (condition)
+      (unless (member (sb-posix:syscall-errno condition) (list sb-posix:enoent sb-posix:enotdir))
+        (error condition)))))
+
+(defun policy-input-problems (root manifest)
+  (let ((pinned (getf manifest :pinned))
+        (not-pinned (getf manifest :not-pinned))
+        (problems nil))
+    (flet ((rooted (path) (concatenate 'string (namestring (uiop:ensure-directory-pathname root)) path)))
+      (loop for (path . properties) in pinned
+            for file = (rooted path)
+            for routes = (getf properties :routes)
+            do (when (assoc path not-pinned :test #'equal)
+                 (push (format nil "~A is both :pinned and :not-pinned in ~A" path *policy-input-manifest*) problems))
+               (cond ((not (policy-input-regular-file-p file))
+                      (push (format nil "~A is missing; required by ~{~A~^, ~} (~A)"
+                                    path routes *policy-input-manifest*) problems))
+                     ((not (equal (getf properties :sha256) (t::raw-file-sha256 file)))
+                      (push (format nil "~A changed; this moves ~{~A~^, ~}; if approved, update ~A in the same change"
+                                    path routes *policy-input-manifest*) problems))))
+      (labels ((scan (directory)
+                 (dolist (file (uiop:directory-files directory "*.lisp"))
+                   (dolist (literal (remove-duplicates (source-string-literals file) :test #'equal))
+                     (when (and (policy-input-literal-p literal)
+                                (not (assoc literal pinned :test #'equal))
+                                (not (assoc literal not-pinned :test #'equal))
+                                (policy-input-regular-file-p (rooted literal)))
+                       (push (format nil "~A is named in ~A; decide whether to add it to :pinned or :not-pinned in ~A"
+                                     literal (enough-namestring file root) *policy-input-manifest*) problems))))
+                 (dolist (child (uiop:subdirectories directory))
+                   (scan child))))
+        (scan (merge-pathnames "src/" root))))
+    (nreverse problems)))
+
+(define-test e2e-policy-input-inventory
+  :parent e2e
+  (let* ((root (t::system-root))
+         (manifest (first (t::read-data-file (merge-pathnames *policy-input-manifest* root)))))
+    (is equal nil (policy-input-problems root manifest))))
+
+(define-test e2e-policy-input-guard
+  :parent e2e-policy-input-inventory
+  (with-results-directory (root)
+    (flet ((put (path content)
+             (with-open-file (stream (ensure-directories-exist (merge-pathnames path root))
+                                     :direction :output :if-exists :supersede)
+               (write-string content stream))))
+      (let* ((path "nix/wrapper.sh")
+             (helper "scripts/e2e-printer.sh")
+             (extra "tests/other.txt")
+             (routes '("dump:m3-blink" "dump:m3-static" "dump:m4-glyph"))
+             (manifest (list :pinned
+                             (loop for (name . names) in (list (list path "bitmap-cpu:wrapper") (cons helper routes))
+                                   do (put name "original")
+                                   collect (list name :class :explicit :routes names :sha256
+                                                 (t::raw-file-sha256 (merge-pathnames name root)))))))
+        (flet ((problems () (policy-input-problems root manifest))
+               (diagnostic (messages &rest fragments)
+                 (is = 1 (length messages))
+                 (dolist (fragment fragments)
+                   (true (search fragment (or (first messages) ""))))))
+          (is equal nil (problems))
+          (put path "changed")
+          (diagnostic (problems) path "changed" "bitmap-cpu:wrapper" *policy-input-manifest*)
+          (delete-file (merge-pathnames path root))
+          (diagnostic (problems) path "missing" "bitmap-cpu:wrapper")
+          (put path "original")
+          (put helper "changed")
+          (apply #'diagnostic (problems) helper "changed" *policy-input-manifest* routes)
+          (put helper "original")
+          (put extra "fixture")
+          (put "src/nested/readers.lisp"
+               (format nil "; ~S~%#| #| ~S |# |#~%#~C~C~%|~S|~%" extra extra #\\ #\" extra))
+          (is equal nil (problems))
+          (put "src/nested/readers.lisp" (format nil "#+some-feature (load ~S)" extra))
+          (diagnostic (problems) extra "src/nested/readers.lisp" ":not-pinned")
+          (setf (getf manifest :not-pinned) (list (list extra "Used by a test, not pinned")))
+          (is equal nil (problems))
+          (push (list path "Conflicting entry") (getf manifest :not-pinned))
+          (diagnostic (problems) path "both :pinned and :not-pinned"))))))
+
 (define-test e2e-case-isolation
   :parent e2e
   (let* ((catalog (runner-catalog))

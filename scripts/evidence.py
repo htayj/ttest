@@ -5,6 +5,7 @@ import ctypes
 import fcntl
 import hashlib
 import io
+import itertools
 import multiprocessing
 import os
 import pathlib
@@ -532,26 +533,33 @@ def owned_media_path(root, relative):
     return path
 
 
+def media_problem(results, item):
+    relative = item["media"]
+    path = owned_media_path(results, relative)
+    try:
+        mode = os.lstat(path).st_mode
+    except FileNotFoundError:
+        return f"media store file {relative} is missing"
+    if not stat.S_ISREG(mode):
+        return f"media store entry {relative} is not a regular file"
+    if path.stat().st_size != item["size"] or sha256_file(path) != item["sha256"]:
+        return f"media store file {relative} does not match its name"
+    return None
+
+
 class MediaCheck:
     def __init__(self, results):
         self.results = results
         self.seen = {}
 
-    def __call__(self, item):
+    def __call__(self, item, probes=None):
         relative = item["media"]
         if relative not in self.seen:
-            path = owned_media_path(self.results, relative)
-            try:
-                mode = os.lstat(path).st_mode
-            except FileNotFoundError:
-                self.seen[relative] = f"media store file {relative} is missing"
-            else:
-                if not stat.S_ISREG(mode):
-                    self.seen[relative] = f"media store entry {relative} is not a regular file"
-                elif path.stat().st_size != item["size"] or sha256_file(path) != item["sha256"]:
-                    self.seen[relative] = f"media store file {relative} does not match its name"
-                else:
-                    self.seen[relative] = None
+            problem = (media_problem(self.results, item) if probes is None
+                       else probes[(relative, item["size"])])
+            if isinstance(problem, Exception):
+                raise problem
+            self.seen[relative] = problem
         if self.seen[relative]:
             raise EvidenceError(self.seen[relative])
 
@@ -675,8 +683,7 @@ def pack_units(source_results, destination, keys_entries, dictionary, jobs, work
     dictionaries.update(load_dictionaries(destination))
     source = (dictionary.name, dictionary.content) if dictionary else None
     written = kept = 0
-    with (concurrent.futures.ProcessPoolExecutor(max_workers=jobs, mp_context=multiprocessing.get_context("fork"))
-          if jobs > 1 else _Serial()) as executor:
+    with executor_for(jobs) as executor:
         futures = [executor.submit(encode_unit, source_results, key, entries, source) for key, entries in keys_entries]
         for future in futures:
             key, data, text, media = future.result()
@@ -692,6 +699,13 @@ def pack_units(source_results, destination, keys_entries, dictionary, jobs, work
                 write_atomic(target, data, work)
                 written += 1
     return written, kept
+
+
+def executor_for(jobs, **options):
+    if jobs == 1:
+        return _Serial()
+    return concurrent.futures.ProcessPoolExecutor(max_workers=jobs, mp_context=multiprocessing.get_context("fork"),
+                                                   **options)
 
 
 class _Serial:
@@ -835,21 +849,50 @@ def reread(results, bundle, dictionaries):
     return fresh
 
 
-def read_all_bundles(results, found):
+def init_bundle_reader(results, dictionaries):
+    global _bundle_results, _bundle_dictionaries
+    _bundle_results, _bundle_dictionaries = results, dictionaries
+
+
+def probe_bundle(relative):
+    bundle = read_bundle(_bundle_results, relative, _bundle_dictionaries)
+    dictionary_id = bundle.dictionary.zstd.dict_id if bundle.dictionary else None
+    bundle.dictionary = bundle.members = None
+    probes = {}
+    for item in bundle.files:
+        key = (item["media"], item["size"])
+        if key[0] and key not in probes:
+            try:
+                probes[key] = media_problem(_bundle_results, item)
+            except (EvidenceError, OSError) as error:
+                probes[key] = error
+    return bundle, dictionary_id, probes
+
+
+def read_all_bundles(results, found, jobs=1):
     dictionaries = load_dictionaries(results)
     media = MediaCheck(results)
     bundles = []
     errors = []
-    for relative in sorted(found.bundles):
-        try:
-            bundle = read_bundle(results, relative, dictionaries)
-            for item in bundle.files:
-                if item["media"]:
-                    media(item)
-            bundle.members = None
-            bundles.append(bundle)
-        except EvidenceError as error:
-            errors.append(str(error))
+    paths = sorted(found.bundles)
+    jobs = min(jobs, len(paths)) if paths else 1
+    with executor_for(jobs, initializer=init_bundle_reader, initargs=(results, dictionaries)) as executor:
+        futures = [executor.submit(probe_bundle, relative) for relative in paths] if jobs > 1 else ()
+        for i, relative in enumerate(paths):
+            try:
+                if jobs > 1:
+                    bundle, dictionary_id, probes = futures[i].result()
+                    bundle.dictionary = dictionaries.get(dictionary_id)
+                else:
+                    bundle = read_bundle(results, relative, dictionaries)
+                    probes = None
+                for item in bundle.files:
+                    if item["media"]:
+                        media(item, probes)
+                bundle.members = None
+                bundles.append(bundle)
+            except EvidenceError as error:
+                errors.append(str(error))
     return dictionaries, bundles, errors
 
 
@@ -873,12 +916,12 @@ def existing_files(results, entries):
     return files, problems
 
 
-def unit_state(results, bundle):
-    entries = bundle.unit.possible_entries()
+def unit_state(results, unit, members):
+    entries = unit.possible_entries()
     if not any(os.path.lexists(results / entry.rstrip("/")) for entry in entries):
         return "absent", []
     files, problems = existing_files(results, entries)
-    expected = {item["path"]: item for item in bundle.files}
+    expected = {item["path"]: item for item in members}
     problems += sorted(set(files) - set(expected))
     problems += [f"{relative} (missing)" for relative in sorted(set(expected) - set(files))]
     for relative in sorted(set(files) & set(expected)):
@@ -887,6 +930,16 @@ def unit_state(results, bundle):
         if path.stat().st_size != item["size"] or sha256_file(path) != item["sha256"]:
             problems.append(f"{relative} (changed)")
     return ("match" if not problems else "differs"), problems
+
+
+def unit_states(results, bundles, jobs):
+    if jobs == 1 or len(bundles) <= 1:
+        for bundle in bundles:
+            yield unit_state(results, bundle.unit, bundle.files)
+    else:
+        with executor_for(min(jobs, len(bundles))) as executor:
+            yield from executor.map(unit_state, itertools.repeat(results), (bundle.unit for bundle in bundles),
+                                    (bundle.files for bundle in bundles))
 
 
 def remove_entries(results, entries):
@@ -978,11 +1031,11 @@ def unpacked_acquisition_message(key):
     return message
 
 
-def unchanged_bundle_count(results, found, stamp, owned):
+def unchanged_bundle_count(results, found, stamp, owned, jobs):
     try:
         if stamp is None or not (results / OWNED).is_file() or stamp["digest"] != layout_digest(results):
             return None
-        _, bundles, errors = read_all_bundles(results, found)
+        _, bundles, errors = read_all_bundles(results, found, jobs)
         expected = {bundle.unit.key: bundle for bundle in bundles}
         if errors or owned != expected.keys() or found.units.keys() - expected.keys():
             return None
@@ -990,14 +1043,14 @@ def unchanged_bundle_count(results, found, stamp, owned):
             return None
         if index_errors(results, expected):
             return None
-        if all(unit_state(results, bundle)[0] == "match" for bundle in bundles):
+        if all(state == "match" for state, _ in unit_states(results, bundles, jobs)):
             return len(bundles)
     except (EvidenceError, OSError, UnicodeDecodeError):
         return None
     return None
 
 
-def materialize(results):
+def materialize(results, jobs=1):
     if not bundled_p(results):
         print("materialize: plain layout; nothing to materialize")
         return 0
@@ -1008,7 +1061,7 @@ def materialize(results):
         shutil.rmtree(work, ignore_errors=True)
         stamp = read_stamp(results)
         owned = read_owned(results)
-        unchanged = unchanged_bundle_count(results, found, stamp, owned)
+        unchanged = unchanged_bundle_count(results, found, stamp, owned, jobs)
         if unchanged is not None:
             print(f"materialize: {unchanged} bundle(s), 0 written, {unchanged} already in place")
             return 0
@@ -1017,7 +1070,7 @@ def materialize(results):
             write_owned(results, ours, work)
             (results / STAMP).unlink()
             sync_directory(results)
-        dictionaries, bundles, errors = read_all_bundles(results, found)
+        dictionaries, bundles, errors = read_all_bundles(results, found, jobs)
         if errors:
             raise EvidenceError("refusing to materialize:\n  " + "\n  ".join(errors))
         expected = {bundle.unit.key: bundle for bundle in bundles}
@@ -1027,8 +1080,9 @@ def materialize(results):
             raise EvidenceError("refusing to materialize: acquisitions on disk without a bundle:\n  "
                                 + "\n  ".join(unpacked_acquisition_message(key) for key in strays))
         plan = []
-        for key, bundle in sorted(expected.items()):
-            state, problems = unit_state(results, bundle)
+        ordered = [expected[key] for key in sorted(expected)]
+        for bundle, (state, problems) in zip(ordered, unit_states(results, ordered, jobs)):
+            key = bundle.unit.key
             if state == "differs" and key not in ours:
                 errors.append(f"{key} differs from its bundle and was not written by materialize: "
                               + ", ".join(problems[:5]))
@@ -1057,7 +1111,7 @@ def materialize(results):
 
 
 def command_materialize(arguments):
-    return materialize(arguments.results)
+    return materialize(arguments.results, arguments.jobs)
 
 
 def parse_index(results):
@@ -1117,7 +1171,7 @@ def command_check(arguments):
     dictionaries = {}
     bundles = []
     try:
-        dictionaries, bundles, bundle_errors = read_all_bundles(results, found)
+        dictionaries, bundles, bundle_errors = read_all_bundles(results, found, arguments.jobs)
         errors += bundle_errors
     except EvidenceError as error:
         errors.append(str(error))
@@ -1154,8 +1208,9 @@ def command_check(arguments):
             errors.append(f"results/{STAMP} does not match the bundles and dictionaries present")
         if stamp["units"] != entries:
             errors.append(f"results/{STAMP} does not list the units of the bundles present")
-        for key, bundle in sorted(expected.items()):
-            state, problems = unit_state(results, bundle)
+        ordered = [expected[key] for key in sorted(expected)]
+        for bundle, (state, problems) in zip(ordered, unit_states(results, ordered, arguments.jobs)):
+            key = bundle.unit.key
             if state != "match":
                 errors.append(f"{key} is {'not materialized' if state == 'absent' else 'not as bundled'}"
                               + (": " + ", ".join(problems[:5]) if problems else ""))
@@ -1282,7 +1337,8 @@ def unpack_in_place(results, track):
         print("unpack: already in the plain layout")
         return 0
     with Lock(results), tempfile.TemporaryDirectory(dir=results.parent, prefix=".unpack-") as work:
-        if command_check(argparse.Namespace(results=results, reader=False, materialized=False, git=False, snapshot=False)):
+        if command_check(argparse.Namespace(results=results, reader=False, materialized=False, git=False,
+                                            snapshot=False, jobs=1)):
             raise EvidenceError("refusing to replace an inconsistent results tree")
         found = scan(results)
         plain = pathlib.Path(work) / "plain"
@@ -1322,8 +1378,11 @@ def main(argv=None):
     train.add_argument("--out", required=True)
     train.add_argument("--size", type=int, default=256 * 1024)
     train.add_argument("--sample-bytes", type=int, default=64 * 1024 * 1024)
-    commands.add_parser("materialize", help="write every bundle's files at their original paths")
+    materializer = commands.add_parser("materialize", help="write every bundle's files at their original paths")
     check = commands.add_parser("check", help="verify bundles, media, dictionaries, index and materialization")
+    for command in (materializer, check):
+        command.add_argument("--jobs", type=int, default=os.getenv("TTEST_EVIDENCE_JOBS"),
+                             help="verification workers (default: TTEST_EVIDENCE_JOBS or up to 8 usable CPUs)")
     check.add_argument("--snapshot", action="store_true", help="verify the source before extraction; reject materializer output")
     check.add_argument("--materialized", action="store_true", help="also require a complete materialization")
     check.add_argument("--reader", action="store_true", help="allow new unindexed pairs with a warning")
@@ -1341,6 +1400,11 @@ def main(argv=None):
     arguments = parser.parse_args(argv)
     if arguments.command == "pack" and (arguments.jobs < 1 or (arguments.dict and arguments.no_dict)):
         parser.error("--jobs must be positive, and --dict and --no-dict exclude each other")
+    if arguments.command in ("check", "materialize"):
+        if arguments.jobs is None:
+            arguments.jobs = min(8, os.process_cpu_count() or 1)
+        if arguments.jobs < 1:
+            parser.error("--jobs must be positive")
     arguments.results = arguments.results.absolute()
     handlers = {"pack": command_pack, "train": command_train, "materialize": command_materialize,
                 "check": command_check, "show": command_show, "layout": command_layout, "unpack": command_unpack}

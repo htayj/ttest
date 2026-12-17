@@ -87,15 +87,35 @@
           shim))))
 
 (defun call-with-route-environment (root fault function)
-  (let ((saved (mapcar (lambda (name) (cons name (uiop:getenv name))) '("TTEST_CORE" "TTEST_FIXTURE_FAULT")))
+  (let ((saved (mapcar (lambda (name) (cons name (uiop:getenv name)))
+                       '("TTEST_CORE" "TTEST_FIXTURE_FAULT" "XDG_CACHE_HOME")))
         (t::*core-source-root* (route-source-root root)))
     (unwind-protect
          (progn
+           (unless (uiop:getenv "XDG_CACHE_HOME")
+             (sb-posix:setenv "XDG_CACHE_HOME" (namestring (uiop:xdg-cache-home)) 1))
            (sb-posix:setenv "TTEST_CORE" (route-image-command root fault) 1)
            (if fault (sb-posix:setenv "TTEST_FIXTURE_FAULT" fault 1) (sb-posix:unsetenv "TTEST_FIXTURE_FAULT"))
            (funcall function))
       (loop for (name . value) in saved
             do (if value (sb-posix:setenv name value 1) (sb-posix:unsetenv name))))))
+
+(define-test route-cache-environment
+  :parent e2e-routes
+  (let* ((name "XDG_CACHE_HOME") (saved (uiop:getenv name)))
+    (unwind-protect
+         (with-route-scratch (root)
+           (sb-posix:unsetenv name)
+           (let ((resolved (namestring (uiop:xdg-cache-home))))
+             (call-with-route-environment root nil
+               (lambda () (is equal resolved (uiop:getenv name))))
+             (false (uiop:getenv name)))
+           (let ((explicit (namestring (merge-pathnames "cache/" root))))
+             (sb-posix:setenv name explicit 1)
+             (call-with-route-environment root nil
+               (lambda () (is equal explicit (uiop:getenv name))))
+             (is equal explicit (uiop:getenv name))))
+      (if saved (sb-posix:setenv name saved 1) (sb-posix:unsetenv name)))))
 
 (defun route-published (root adapter)
   (let* ((catalog (route-catalog root))

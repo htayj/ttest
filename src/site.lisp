@@ -281,6 +281,19 @@ table.made-of td:first-child { min-width: 10rem; }
 table.gaps td:first-child { width: 50%; }
 table.gaps code { white-space: normal; overflow-wrap: anywhere; }
 table.gaps .terminal { white-space: nowrap; }
+.compare-wrap { max-height: min(80vh, 48rem); overflow: auto; overscroll-behavior: contain; }
+table.compare { width: auto; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
+.compare th, .compare td { padding: 0.25rem 0.45rem; vertical-align: middle; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+.compare thead th { position: sticky; top: 0; z-index: 2; vertical-align: bottom; text-align: center; background: var(--surface); }
+.compare thead th:first-child { left: 0; z-index: 3; text-align: left; }
+.compare tbody th { position: sticky; left: 0; z-index: 1; min-width: 14rem; max-width: 22rem; line-height: 1.3; font-weight: 400; text-align: left; background: var(--bg); }
+.compare tbody th code { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 40rem) { .compare tbody th { min-width: 6rem; max-width: 8.5rem; font-size: 0.85rem; overflow-wrap: anywhere; } }
+.compare .col-label { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; line-height: 1.2; }
+.compare td { text-align: center; white-space: nowrap; }
+.compare td a, .compare td a:visited { color: inherit; text-decoration: none; }
+.compare tbody tr:last-child th, .compare tbody tr:last-child td { font-weight: 600; background: var(--surface); }
+@media print { .compare-wrap { max-height: none; overflow: visible; } .compare thead th, .compare tbody th { position: static; } }
 
 @media (max-width: 40rem) {
   .matrix tbody th { min-width: 7rem; max-width: 8.5rem; font-size: 0.85rem; }

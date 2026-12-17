@@ -229,7 +229,14 @@
                   ./bin/ttest
                   ./ttest.asd
                   ./flake.lock
+                  ./.githooks
+                  ./nix/cadr-cell.nix
+                  ./nix/common-term.nix
+                  ./nix/common-term-engine-child.lisp
+                  ./nix/common-term-launch.sh
                   ./nix/common-term-link-dump.lisp
+                  ./nix/e2e-netns.nix
+                  ./nix/terminal-simulator-flat.shader
                   ./src
                   ./tests
                   ./standards
@@ -248,6 +255,7 @@
                 --eval '(require :asdf)' \
                 --eval '(asdf:load-asd (truename "ttest.asd"))' \
                 --eval '(asdf:test-system :ttest)'
+              patchShebangs .githooks
               bash tests/script-harnesses.sh "$TMPDIR"
               touch "$out"
             '';
@@ -293,6 +301,7 @@
           in
           pkgs.runCommand "ttest-report"
             {
+              TTEST_CORE = "${self.packages.${pkgs.system}.ttest-core}/bin/ttest-core";
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = fileset.toSource {
                 root = ./.;
@@ -304,6 +313,7 @@
                   ./subjects
                   ./third_party/unicode
                   ./scripts
+                  ./flake.nix
                   ./flake.lock
                   ./nix/common-term-engine-child.lisp
                   (fileset.maybeMissing ./goldens)
@@ -327,13 +337,13 @@
                 cp -r library/. "$generated/library/"
                 while IFS= read -r page; do rm "$page"; done < <(rg --files "$generated/library" -g '*.md')
               fi
-              sbcl --dynamic-space-size 6GB --script bin/ttest library --out "$generated/library" > "$TMPDIR/library.txt" || {
+              bash bin/ttest library --out "$generated/library" > "$TMPDIR/library.txt" || {
                 echo "ttest library failed (a page links to a picture that is not in the repository?):" >&2
                 cat "$TMPDIR/library.txt" >&2
                 exit 1
               }
-              sbcl --dynamic-space-size 6GB --script bin/ttest report --out "$generated/README.md" > /dev/null
-              sbcl --dynamic-space-size 6GB --script bin/ttest validate > "$TMPDIR/validate.txt" || {
+              bash bin/ttest report --out "$generated/README.md" > /dev/null
+              bash bin/ttest validate > "$TMPDIR/validate.txt" || {
                 cat "$TMPDIR/validate.txt" >&2
                 exit 1
               }
@@ -369,6 +379,7 @@
           in
           pkgs.runCommand "ttest-site"
             {
+              TTEST_CORE = "${self.packages.${pkgs.system}.ttest-core}/bin/ttest-core";
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = fileset.toSource {
                 root = ./.;
@@ -380,6 +391,7 @@
                   ./subjects
                   ./third_party/unicode
                   ./scripts
+                  ./flake.nix
                   ./flake.lock
                   ./nix/common-term-engine-child.lisp
                   (fileset.maybeMissing ./goldens)
@@ -397,8 +409,8 @@
               cd source
               python3 -I scripts/evidence.py check --snapshot
               python3 -I scripts/evidence.py materialize
-              sbcl --dynamic-space-size 6GB --script bin/ttest site --out "$TMPDIR/site"
-              sbcl --dynamic-space-size 6GB --script bin/ttest site --out "$TMPDIR/again" > /dev/null
+              bash bin/ttest site --out "$TMPDIR/site"
+              bash bin/ttest site --out "$TMPDIR/again" > /dev/null
               diff -r "$TMPDIR/site" "$TMPDIR/again" || {
                 echo "ttest site is not deterministic: two builds differ" >&2
                 exit 1

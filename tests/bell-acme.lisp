@@ -292,9 +292,10 @@
                     (lambda () (sb-thread:with-mutex (lock) (list :connections connections :walks (reverse walks))))))
       (setf stop t)
       (when thread
+        (sb-bsd-sockets:socket-close server)
         (handler-case (sb-thread:join-thread thread :timeout 5)
           (error () (sb-thread:terminate-thread thread))))
-      (sb-bsd-sockets:socket-close server)
+      (ignore-errors (sb-bsd-sockets:socket-close server))
       (ignore-errors (delete-file (merge-pathnames "acme" root)))
       (sb-posix:close fd)
       (uiop:delete-empty-directory root))))
