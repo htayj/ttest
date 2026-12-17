@@ -7,6 +7,7 @@ SUBJ = ["alacritty", "foot", "ghostty", "kitty", "wezterm", "rio", "contour"]
 SCALED_OUT = {"dec-vt100/rendering/decswl-draws-single-width-again", "dec-vt100/rendering/erase-draws-single-width-again"}
 out = [("generation", "subject", "standard", "cap", "draft", "roots")]
 excl = [("subject", "standard", "behaviour", "cases", "class", "reason")]
+route_excl = []
 for std, tag in (("ecma-48", "e"), ("dec-vt102", "s")):
     for s in SUBJ:
         rs = [r for r in rows if r["subject"] == s and r["standard"] == std]
@@ -43,9 +44,18 @@ for std, tag in (("ecma-48", "e"), ("dec-vt102", "s")):
             else:
                 cur = cand
         parts.append(cur)
+        # Route exclusions must not shift the original part boundaries.
+        route_absent = set()
+        if s == "foot":
+            for r in keep:
+                if r["animated"] == "t" and r["case"].endswith("#demo"):
+                    route_absent.add(r["case"])
+                    route_excl.append((s, std, r["behaviour"], "1", "route-absent",
+                                       "foot (Wayland) has no admitted animation capture"))
         for i, p in enumerate(parts, 1):
-            out.append((f"core/{tag}{i}-{s}", s, std, "nil", "t", ";".join(p)))
+            out.append((f"core/{tag}{i}-{s}", s, std, "nil", "t",
+                        ";".join(case for case in p if case not in route_absent)))
         if s == "alacritty":
             print(std, [(len(p), len(closure(p)) - len(p)) for p in parts])
 open("plan-request.tsv", "w").write("".join("\t".join(x) + "\n" for x in out))
-open("exclusions.tsv", "w").write("".join("\t".join(x) + "\n" for x in excl))
+open("exclusions.tsv", "w").write("".join("\t".join(x) + "\n" for x in excl + route_excl))

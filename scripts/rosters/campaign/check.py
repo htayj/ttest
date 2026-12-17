@@ -14,7 +14,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent / "wave13"))
 from check import rows
 
-PIN = "79926c90103bbbd6c857992f37519ac7bcf378f0"
+PIN = "7509a3cdd0bc7b4434b60db481098e26f308e15e"
 MAX_SLOTS = 100
 ROLES = 2
 ENCODE_ALLOWANCE = 120
@@ -22,6 +22,7 @@ PILOT_RATE = 15
 PLANNING_RATE = 7
 CPR = "ecma-48/reports/cpr-reply"
 CPR_SUBJECTS = {"alacritty", "foot", "ghostty", "kitty", "wezterm"}
+FOOT_ANIMATION_REASON = "foot (Wayland) has no admitted animation capture"
 METRICS = ("roots", "prerequisites", "instances", "behaviours", "draft_roots", "animated")
 GEN_FIELDS = (
     "generation branch purpose route subject adapter standard level cap draft profile epoch "
@@ -93,7 +94,18 @@ def validate(data):
         for case_id, row in case_index.items():
             families[row["behaviour"]].add(case_id)
         excluded = unique(exclusions[key], lambda r: r["behaviour"], "exclusion")
-        for behaviour, row in excluded.items():
+        animation_exclusions = set()
+        for behaviour, row in list(excluded.items()):
+            if row["class"] == "route-absent":
+                demo = f"{behaviour}#demo"
+                require(subject == "foot" and row["cases"] == "1" and row["reason"] == FOOT_ANIMATION_REASON
+                        and demo in families.get(behaviour, ()) and case_index[demo]["animated"] == "t"
+                        and len(families[behaviour]) > 1,
+                        f"invalid animation exclusion: {key} {behaviour}")
+                animation_exclusions.add(demo)
+                families[behaviour].remove(demo)
+                del excluded[behaviour]
+                continue
             require(behaviour in families and len(families[behaviour]) == int(row["cases"]),
                     f"invalid exclusion family: {key} {behaviour}")
             selection = selections.get((*key, behaviour))
@@ -102,6 +114,9 @@ def validate(data):
                         f"missing held m4-glyph selection: {key} {behaviour}")
             else:
                 require(not selection, f"excluded cell is not blank: {key} {behaviour}")
+        if subject == "foot":
+            require(animation_exclusions == {case for case, row in case_index.items() if row["animated"] == "t"},
+                    f"missing animation exclusion: {key}")
         if standard == "dec-vt102" and subject in CPR_SUBJECTS:
             cpr_selection = selections.get((*key, CPR))
             require(cpr_selection and cpr_selection["profile"] == "m4-glyph",
@@ -187,7 +202,10 @@ def check_totals(summaries, totals):
     for part, subject, row in summaries.values():
         by_part[part].append(row)
         by_subject[subject].append(row)
-    require(set(expected) == set(by_part) | {"campaign", "subject"}, "wrong total: unexpected part set")
+    defaults = set(by_part) | {"campaign", "subject"}
+    overrides = {f"{part}-{subject}" for part, subject, _ in summaries.values()}
+    overrides.update(f"subject-{subject}" for subject in by_subject)
+    require(defaults <= set(expected) <= defaults | overrides, "wrong total: unexpected part set")
 
     def metrics(group):
         return {key: sum(len(list(filter(None, r[key].split(";")))) if key == "animated" else r[key]
@@ -200,11 +218,18 @@ def check_totals(summaries, totals):
                 if per_part else metrics(group) == targets, f"wrong total: {label} metrics")
 
     for part, group in by_part.items():
-        compare(part, group, expected[part], per_part=True)
+        default_group = []
+        for row in group:
+            label = f"{part}-{row['subject']}"
+            if label in expected:
+                compare(label, [row], expected[label], per_part=True)
+            else:
+                default_group.append(row)
+        compare(part, default_group, expected[part], per_part=True)
     for subject, group in by_subject.items():
         require({part for part, owner, _ in summaries.values() if owner == subject} == set(by_part),
                 f"wrong total: missing part for {subject}")
-        compare(subject, group, expected["subject"])
+        compare(subject, group, expected.get(f"subject-{subject}", expected["subject"]))
     compare("campaign", [row for _, _, row in summaries.values()], expected["campaign"])
 
 
@@ -248,6 +273,10 @@ def planted(data):
     def total(copy):
         next(r for r in copy["expected"] if r["part"] == "campaign")["instances"] = "0"
 
+    def missing_animation(copy):
+        copy["exclusions"].remove(next(r for r in copy["exclusions"] if r["class"] == "route-absent"))
+
+    reject("missing animation exclusion", "missing animation exclusion", missing_animation)
     reject("duplicate root", "duplicate root", duplicate)
     reject("static glyph behaviour", "glyph behaviour in static part", glyph)
     reject("missing prerequisite family", "missing prerequisite family", missing)
@@ -258,9 +287,11 @@ def main():
     parser = argparse.ArgumentParser(description="Check the frozen Core VT campaign roster, without launches")
     parser.add_argument("scratch", type=Path, help="existing directory for fresh launch-free resolver output")
     parser.add_argument("--write-generations", action="store_true")
+    parser.add_argument("--acquisition-root", type=Path, default=ROOT,
+                        help="pinned worktree without imported campaign pairs")
     args = parser.parse_args()
     scratch = args.scratch.resolve(strict=True)
-    pin = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    pin = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=args.acquisition_root, text=True).strip()
     require(pin == PIN, f"expected acquisition pin {PIN}, got {pin}")
     require(scratch != HERE, "scratch directory must be separate from the tracked roster")
     for script, script_args in (
@@ -268,7 +299,7 @@ def main():
         (HERE.parent / "wave13/resolve.lisp", ["plan", HERE / "plan-request.tsv", scratch / "plan.tsv"]),
         (HERE / "selections.lisp", [HERE / "scopes-request.tsv", scratch / "selections.tsv"]),
     ):
-        subprocess.run(["sbcl", "--script", script, *script_args], cwd=ROOT, check=True)
+        subprocess.run(["sbcl", "--script", script, *script_args], cwd=args.acquisition_root, check=True)
     for name in ("cases.tsv", "plan.tsv"):
         require((HERE / name).read_bytes() == (scratch / name).read_bytes(), f"fresh resolver disagrees: {name}")
     data = {name: rows(HERE / f"{name}.tsv") for name in

@@ -90,3 +90,10 @@ contour	dec-vt102	ecma-35/invocation/ls2-invokes-g2-until-shift-in	2	no-admitted
 contour	dec-vt102	ecma-35/invocation/ls3-invokes-g3-until-shift-in	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
 contour	dec-vt102	ecma-35/invocation/ss2-invokes-g2-for-one-character	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
 contour	dec-vt102	ecma-35/invocation/ss3-invokes-g3-for-one-character	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+foot	ecma-48	ecma-48/sgr/sgr-five-selects-blink	1	route-absent	foot (Wayland) has no admitted animation capture
+foot	ecma-48	ecma-48/sgr/sgr-zero-cancels-all-renditions	1	route-absent	foot (Wayland) has no admitted animation capture
+foot	ecma-48	ecma-48/sgr/sgr-cancel-codes-clear-one-rendition	1	route-absent	foot (Wayland) has no admitted animation capture
+foot	dec-vt102	dec-vt100/cursor/decsc-saves-graphic-rendition	1	route-absent	foot (Wayland) has no admitted animation capture
+foot	dec-vt102	dec-vt100/sgr/sgr-attributes-combine	1	route-absent	foot (Wayland) has no admitted animation capture
+foot	dec-vt102	ecma-48/sgr/sgr-five-selects-blink	1	route-absent	foot (Wayland) has no admitted animation capture
+foot	dec-vt102	ecma-48/sgr/sgr-zero-cancels-all-renditions	1	route-absent	foot (Wayland) has no admitted animation capture
