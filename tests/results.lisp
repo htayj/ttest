@@ -222,10 +222,47 @@
            (is equal "uncommitted" (t::catalog-revision nil)))
       (if saved
           (sb-posix:setenv "TTEST_CATALOG_REV" saved 1)
-          (sb-posix:unsetenv "TTEST_CATALOG_REV"))))
-  (is equal "results/xterm-102/r1.lisp"
-      (enough-namestring (t::default-run-pathname (t::system-root) "xterm-102" "r1")
-                         (t::system-root))))
+          (sb-posix:unsetenv "TTEST_CATALOG_REV")))))
+
+(defmacro with-run-environment ((variable value) &body body)
+  (let ((name (gensym "VARIABLE")) (saved (gensym "SAVED")) (new (gensym "VALUE")))
+    `(let* ((,name ,variable) (,saved (uiop:getenv ,name)) (,new ,value))
+       (unwind-protect
+            (progn
+              (if ,new (sb-posix:setenv ,name ,new 1) (sb-posix:unsetenv ,name))
+              ,@body)
+         (if ,saved (sb-posix:setenv ,name ,saved 1) (sb-posix:unsetenv ,name))))))
+
+(define-test default-run-destination
+  :parent "results"
+  (with-results-directory (root)
+    (let ((state (namestring (merge-pathnames "state/" root)))
+          (scratch (namestring (merge-pathnames "scratch/" root)))
+          (results (merge-pathnames "results/" root))
+          (link (merge-pathnames "alias" root)))
+      (flet ((destination () (t::default-run-pathname root "xterm-102" "r1")))
+        (let ((*error-output* (make-string-output-stream)))
+          (with-run-environment ("XDG_STATE_HOME" state)
+            (with-run-environment ("TTEST_RUN_DIR" scratch)
+              (let ((path (destination)))
+                (is equal (merge-pathnames "scratch/xterm-102/r1.lisp" root) path)
+                (is string= (format nil "ttest run: ~A (outside results/); use --out to choose another location.~%" path)
+                    (get-output-stream-string *error-output*))))
+            (with-run-environment ("TTEST_RUN_DIR" "")
+              (is equal (merge-pathnames "state/ttest/runs/xterm-102/r1.lisp" root) (destination))))
+          (with-run-environment ("TTEST_RUN_DIR" nil)
+            (with-run-environment ("XDG_STATE_HOME" nil)
+              (is equal (merge-pathnames ".local/state/ttest/runs/xterm-102/r1.lisp" (user-homedir-pathname))
+                  (destination))))
+          (false (probe-file scratch))
+          (with-run-environment ("TTEST_RUN_DIR" (namestring (merge-pathnames "nested/" results)))
+            (fail (destination) t::ttest-error))
+          (ensure-directories-exist results)
+          (sb-posix:symlink (uiop:native-namestring results) (uiop:native-namestring link))
+          (unwind-protect
+               (with-run-environment ("TTEST_RUN_DIR" (namestring link))
+                 (fail (destination) t::ttest-error))
+            (delete-file link)))))))
 
 (defun animation-sample-analysis (&optional (status :change-seen))
   (list :frames 41 :interval-ms 100 :duration-ms 4000 :period-ms 2000

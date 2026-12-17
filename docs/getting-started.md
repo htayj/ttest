@@ -103,7 +103,7 @@ The run scripts write each run to scratch, never under `results/`:
 - `scripts/run-ghostty-vt.sh` uses the ghostty-vt library and needs no lease.
 - The run file goes to `$TTEST_RUN_DIR/SUBJECT/run-STAMP.lisp`, or by default to `${XDG_STATE_HOME:-~/.local/state}/ttest-runs/SUBJECT/`. The scripts refuse, with exit status 2, a `TTEST_RUN_DIR` that is relative or lies inside a `results` directory.
 
-`bin/ttest run` without `--out` still writes into `results/SUBJECT/`, where the bundled layout makes every reader refuse the checkout until the run is moved out or packed; give it an `--out` path in scratch. To keep a run in the repository on purpose, follow the procedures under "Regenerating these pages" in `README.md`: exemplar import from scratch, storing a loose run, and pairs and references are three separate procedures.
+`bin/ttest run` without `--out` prints its destination to standard error and writes to `$TTEST_RUN_DIR/SUBJECT/RUN-ID.lisp` or, by default, `${XDG_STATE_HOME:-~/.local/state}/ttest/runs/SUBJECT/RUN-ID.lisp`. The default destination must be outside the checkout's `results/`. To keep a run in the repository on purpose, use `--out results/SUBJECT/RUN-ID.lisp` and pack it before running another reader. Follow the procedures under "Regenerating these pages" in `README.md`: exemplar import from scratch, storing a loose run, and pairs and references are three separate procedures.
 
 ## 7. Exit status
 

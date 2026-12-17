@@ -1,4 +1,7 @@
+import contextlib
 import hashlib
+import itertools
+import time
 import importlib.util
 import io
 import os
@@ -281,7 +284,12 @@ def test_parallel_checks(work):
     serial = completed(copy(damaged, work / "repair-serial"), 1, "materialize")
     parallel = completed(copy(damaged, work / "repair-parallel"), 4, "materialize")
     assert parallel == serial and serial[0] == 0, (serial, parallel)
-    same_tree(work / "repair-serial", work / "repair-parallel")
+    same_tree(work / "repair-serial", work / "repair-parallel", ignore={".materialized"})
+    module = tool_module()
+    stamps = [module.read_stamp(work / name) for name in ("repair-serial", "repair-parallel")]
+    assert all(module.fast_verdict(work / name, stamp) is None
+               for name, stamp in zip(("repair-serial", "repair-parallel"), stamps))
+    assert stamps[0]["units"] == stamps[1]["units"] and stamps[0]["digest"] == stamps[1]["digest"]
 
     write(damaged / f"{REFERENCE}.tar.zst", b"invalid zstd frame")
     write(damaged / "beta/pairs/2026-01-05T000000Z-dddd/run.lisp", b"unindexed pair")
@@ -334,6 +342,8 @@ def test_source_snapshot(work):
     plain = fixture(work / "source")
     source = packed(work, plain, dictionary(work, plain))
     ok(source, "check", "--snapshot")
+    (plain / ".materialize-tmp").mkdir()
+    refused(plain, ".materialize-tmp does not belong in a source snapshot", "check", "--snapshot")
     member = f"{PAIRS[0]}/run.lisp"
     write(source / member, (plain / member).read_bytes())
     refused(source, "not materialized", "check", "--snapshot")
@@ -733,11 +743,610 @@ def test_unpack_tracked(work):
     assert ok(repository / "results", "layout").strip() == "plain"
 
 
+BARE = "alpha/bare.lisp"
+MEMBER = PAIRS[0] + "/run.lisp"
+
+
+def change_byte(path):
+    data = path.read_bytes()
+    path.chmod(0o644)
+    path.write_bytes(bytes([data[0] ^ 1]) + data[1:] if data else data)
+
+
+def add_entry(path, kind):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if kind == "directory":
+        path.mkdir()
+    elif kind == "symlink":
+        path.symlink_to("missing")
+    elif kind == "fifo":
+        os.mkfifo(path)
+    else:
+        path.write_bytes(b"unexpected")
+
+
+def invoke(module, results, command, *options):
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        code = module.main(["--results", str(results), command, "--jobs", "1", *options])
+    return code, out.getvalue(), err.getvalue()
+
+
+class IdentityFixture:
+    def __init__(self, work):
+        self.tool = tool_module()
+        plain = fixture(work / "source")
+        write(plain / BARE, b"(run)\n")
+        self.plain = plain
+        self.source = packed(work, plain, dictionary(work, plain))
+        self.root = work / "tree/results"
+        self.stamp = self.root / self.tool.STAMP
+        self.member = self.root / MEMBER
+        self.count = len(self.tool.scan(self.source).bundles)
+        assert self.count == 7
+
+    def fresh(self, *, sealed=True):
+        if self.root.exists():
+            shutil.rmtree(self.root)
+        copy(self.source, self.root)
+        if sealed:
+            self.materialize()
+        return self.root
+
+    def materialize(self, *, identity=True, status=0, clock=None):
+        module = self.tool
+        now = time.time_ns() + 3_000_000_000 if clock is None else clock
+        with (patch.object(module.os, "sync"), patch.object(module.time, "time_ns", return_value=now),
+              patch.object(module.time, "sleep") as wait):
+            result = invoke(module, self.root, "materialize")
+        assert result[0] == status, result
+        if status == 0:
+            stamp = module.read_stamp(self.root)
+            assert ("identity" in stamp) == identity, result
+            if identity:
+                sealed = stamp["identity"]
+                assert stamp.keys() == module.STAMP_BINDINGS.keys()
+                assert sealed["units"] == len(stamp["units"])
+                lines = "".join(entry + "\n" for entry in stamp["units"])
+                assert sealed["units-sha256"] == hashlib.sha256(lines.encode()).hexdigest()
+                assert stamp["digest"] == sealed["layout"] == module.layout_digest(self.root)
+            else:
+                assert "materialize: identity not recorded:" in result[2], result
+        return result, wait
+
+    def write_stamp(self, stamp):
+        self.stamp.write_text(self.tool.render_stamp(stamp["digest"], stamp["units"], stamp.get("identity")))
+
+    def check(self, *options, force=False):
+        module = self.tool
+        with (patch.dict(os.environ, TTEST_EVIDENCE_FULL="1" if force else "0"),
+              patch.object(module, "decode_bundle", wraps=module.decode_bundle) as decode,
+              patch.object(module, "verify_tree", wraps=module.verify_tree) as verify,
+              patch.object(module, "fast_verdict", wraps=module.fast_verdict) as fast,
+              patch.object(module, "read_stamp", wraps=module.read_stamp) as stamp):
+            result = invoke(module, self.root, "check", "--materialized", *options)
+        if force or "--reader" not in options or "--git" in options or "--snapshot" in options:
+            fast.assert_not_called()
+            stamp.assert_called_once_with(self.root, identity=False)
+        if not verify.called:
+            assert not decode.called and fast.called
+        self.decoded = decode.call_count
+        self.full = verify.called
+        return result
+
+    def equivalent(self, status=None, *, reason=None, message=None, ci=False):
+        if reason is not None:
+            actual = self.tool.fast_verdict(self.root, self.tool.read_stamp(self.root))
+            assert actual in (reason if isinstance(reason, tuple) else (reason,)), (reason, actual)
+        reader = self.check("--reader")
+        if reason:
+            assert self.full, reader
+        if message == "does not list the units of the bundles present":
+            assert self.decoded == self.count, reader
+        forced = self.check("--reader", force=True)
+        assert forced == reader, (forced, reader)
+        if status is not None:
+            assert reader[0] == status, reader
+        if message:
+            assert message in reader[2], reader
+        if ci:
+            nonreader = self.check()
+            if reader[0] == 0 and reader[2].startswith("warning: "):
+                assert nonreader[0] == 1 and reader[2].replace("warning: ", "check: ") == nonreader[2], nonreader
+            else:
+                assert nonreader[0] == forced[0], (reader, nonreader)
+        return reader
+
+
+def identity_clean(case):
+    m = case.tool
+    root = case.fresh()
+    stamp = m.read_stamp(root)
+    assert m.fast_verdict(root, stamp) is None
+    before = m.file_identity(case.stamp.stat())
+    result, wait = case.materialize()
+    wait.assert_not_called()
+    assert "0 written" in result[1] and m.file_identity(case.stamp.stat()) == before
+    assert case.check("--reader")[0] == 0 and not case.full and case.decoded == 0
+    case.equivalent(0)
+    assert case.decoded == case.count
+    assert case.check("--reader", "--snapshot")[0] == 1 and case.decoded == case.count
+    link = Path("run.lisp.evidence/dec-vt100/wrap/a--demo.png")
+    shared = [root / pair / link for pair in PAIRS]
+    assert shared[0].samefile(shared[1]) and shared[0].stat().st_nlink == 3
+    assert m.fast_verdict(root, stamp) is None
+    for path in ("alpha/pairs/stray", "beta/references/new"):
+        write(root / path / "run.lisp", b"unindexed")
+        case.equivalent(0, message="warning:", ci=True)
+        assert case.check("--reader")[0] == 0 and case.decoded == 0
+    for options in ((), ("--git",), ("--reader", "--git")):
+        case.check(*options)
+        assert case.decoded == case.count
+
+
+def identity_invariants(case):
+    m = case.tool
+    for when in ("first", "repeat", "after"):
+        root = case.fresh(sealed=when != "first")
+        write(root / "media/00/unused.png", PICTURE)
+        if when != "after":
+            result, _ = case.materialize(identity=False)
+            assert "unused.png" in result[2]
+        case.equivalent(1, reason="F7" if when == "after" else "F1", message="not used by any bundle")
+    for relative in (m.IGNORE, "alpha/stray.lisp"):
+        root = case.fresh(sealed=False)
+        write(root / relative, b"wrong")
+        if relative == m.IGNORE:
+            case.materialize(identity=False)
+        else:
+            case.materialize(status=1)
+            assert not case.stamp.exists()
+        case.equivalent(1, reason="F1")
+    for kind in ("symlink", "fifo", "directory"):
+        for prefix in ("media", PAIRS[0]):
+            root = case.fresh(sealed=False)
+            add_entry(root / prefix / "extra", kind)
+            if prefix == "media":
+                case.materialize(identity=False)
+            else:
+                case.materialize(status=1)
+                assert not case.stamp.exists()
+            case.equivalent(1, reason="F1")
+    for kind, name in (("file", ".extra"), ("directory", "sub"), ("symlink", "dict-9"),
+                       ("file", "other"), ("fifo", "pipe")):
+        root = case.fresh()
+        add_entry(root / "bundles" / name, kind)
+        case.equivalent(1, reason="F8", message="not a dictionary")
+        case.materialize(status=1)
+        assert not case.stamp.exists()
+        case.equivalent(1)
+    for edit in ("hidden", "empty", "remove", "link", "root-link"):
+        root = case.fresh()
+        media = root / "media"
+        path = next(media.rglob("*.png"))
+        if edit == "hidden":
+            write(media / ".hidden", b"unexpected")
+        elif edit == "empty":
+            (media / "empty").mkdir()
+        elif edit == "remove":
+            path.unlink()
+        else:
+            path = media if edit == "root-link" else path
+            saved = root.parent / edit
+            path.rename(saved)
+            path.symlink_to(saved)
+        case.equivalent(1, reason=("F2", "F7", "F9"))
+
+
+def identity_sidecars(case):
+    for edit, when in itertools.product(("extra", "empty", "missing"), ("after", "first", "repeat")):
+        root = case.fresh(sealed=when != "first")
+        if edit == "missing":
+            if when == "first":
+                write(root / LEGACY, (case.plain / LEGACY).read_bytes())
+            else:
+                shutil.rmtree(root / (LEGACY + ".evidence"))
+        else:
+            side = root / (BARE + ".evidence")
+            side.mkdir()
+            if edit == "extra":
+                write(side / "extra", b"extra")
+        if when == "after":
+            case.equivalent(1, reason=("F4", "F6"), message="not as bundled")
+        elif when == "first":
+            result, _ = case.materialize(status=1)
+            assert "was not written by materialize" in result[2] and not case.stamp.exists()
+            case.equivalent(1)
+        else:
+            result, _ = case.materialize()
+            assert "1 written" in result[1]
+            case.equivalent(0)
+
+
+def identity_edits(case):
+    m = case.tool
+    root = case.fresh()
+    original = case.member.stat()
+    change_byte(case.member)
+    os.utime(case.member, ns=(original.st_atime_ns, original.st_mtime_ns))
+    assert case.member.stat().st_ctime_ns != original.st_ctime_ns
+    case.equivalent(1, reason="F9", message="(changed)")
+    case.fresh()
+    case.member.touch()
+    case.equivalent(0, reason="F9")
+    case.materialize()
+    assert m.fast_verdict(root, m.read_stamp(root)) is None
+    case.equivalent(0)
+    for edit in ("extra", "remove", "replace"):
+        case.fresh()
+        if edit == "extra":
+            write(case.member.parent / "extra", b"more")
+        elif edit == "remove":
+            case.member.unlink()
+        else:
+            shutil.copy2(case.member, root / "replacement")
+            os.replace(root / "replacement", case.member)
+        case.equivalent(0 if edit == "replace" else 1, reason="F9" if edit == "replace" else "F6")
+    for relative in (BARE + m.SUFFIX, "bundles/dict-1", m.INDEX):
+        case.fresh()
+        change_byte(root / relative)
+        case.equivalent(1, reason="F9" if relative == m.INDEX else "F11")
+    for schema in (None, 999):
+        case.fresh()
+        stamp = m.read_stamp(root)
+        if schema is None:
+            del stamp["identity"]
+        else:
+            stamp["identity"]["schema"] = schema
+        case.write_stamp(stamp)
+        case.equivalent(0, reason="F1")
+
+
+def identity_intervening_edits(case):
+    m = case.tool
+    for repeat, point in itertools.product((False, True), ("reading", "confirm", "before", "after")):
+        root = case.fresh(sealed=repeat)
+        if repeat:
+            stamp = m.read_stamp(root)
+            del stamp["identity"]
+            case.write_stamp(stamp)
+        changed = []
+        digest, confirm, replace = m.hashlib.file_digest, m.fast_verdict, m.os.replace
+
+        def edit(phase):
+            if not changed and phase == point:
+                change_byte(case.member)
+                changed.append(phase)
+
+        def reading(stream, algorithm):
+            result = digest(stream, algorithm)
+            if (isinstance(stream.name, int) and case.member.exists()
+                    and os.path.samestat(os.fstat(stream.fileno()), case.member.stat())):
+                edit("reading")
+            return result
+
+        def confirming(*args, **kwargs):
+            edit("confirm")
+            return confirm(*args, **kwargs)
+
+        def replacing(source, target):
+            if target == case.stamp:
+                edit("before")
+            replace(source, target)
+            if target == case.stamp:
+                edit("after")
+
+        with (patch.object(m.hashlib, "file_digest", reading), patch.object(m, "fast_verdict", confirming),
+              patch.object(m.os, "replace", replacing), patch.object(m, "verify_tree", wraps=m.verify_tree) as verify):
+            late = point in ("before", "after")
+            repaired = repeat and point == "reading"
+            result, _ = case.materialize(identity=late or repaired)
+            passes = 3 if repaired else 1 if late else 2
+            assert changed == [point] and verify.call_count == passes, (repeat, point, result)
+        if repaired:
+            assert "1 written" in result[1] and case.member.read_bytes() == (case.plain / MEMBER).read_bytes()
+            case.equivalent(0)
+        else:
+            case.equivalent(1, reason="F9" if late else "F1", message="changed")
+    for repeat, future in itertools.product((False, True), repeat=2):
+        root = case.fresh(sealed=repeat)
+        ignore = root / m.IGNORE
+        now = time.time_ns()
+        timestamp = now + (10_000_000_000 if future else -500_000_000)
+        os.utime(ignore, ns=(timestamp, timestamp))
+        with patch.object(m, "verify_tree", wraps=m.verify_tree) as verify:
+            result, wait = case.materialize(identity=False, clock=now)
+            verify.assert_called_once()
+        assert "timestamp" in result[2]
+        if repeat:
+            wait.assert_not_called()
+        else:
+            wait.assert_called_once_with(1.5)
+        case.equivalent(0, reason="F1")
+
+
+def identity_forgery_control(case):
+    m = case.tool
+    git(case.root.parent, "init", "-q")
+    for layout in (False, True):
+        root = case.fresh()
+        git(root.parent, "add", "results")
+        for options in ((), ("--git",)):
+            assert case.check(*options)[0] == 0 and case.decoded == case.count
+        stamp = m.read_stamp(root)
+        if layout:
+            change_byte(root / (BARE + m.SUFFIX))
+            stamp["digest"] = stamp["identity"]["layout"] = m.layout_digest(root)
+        else:
+            change_byte(case.member)
+            _, bundles, errors = m.read_all_bundles(root, m.scan(root))
+            assert not errors
+            paths = {item[key] for bundle in bundles for item in bundle.files
+                     for key in ("path", "media") if item[key]}
+            identities = {path: m.file_identity((root / path).stat()) for path in paths | {m.INDEX, m.IGNORE}}
+            stamp["identity"]["sha256"] = m.identities_digest(identities)
+        case.write_stamp(stamp)
+        assert case.check("--reader")[0] == 0 and case.decoded == 0
+        assert case.check("--reader", force=True)[0] == 1 and case.decoded == case.count
+        for options in ((), ("--git",)):
+            assert case.check(*options)[0] == 1 and case.decoded == case.count
+
+
+def identity_coverage(case):
+    root = case.fresh()
+    m = case.tool
+
+    def observe(force):
+        dirs, opened, stats, checked = set(), set(), set(), set()
+
+        def record(function, seen):
+            def call(path, *args, **kwargs):
+                if isinstance(path, (str, os.PathLike)) and Path(path).is_relative_to(root):
+                    seen.add(Path(path).relative_to(root).as_posix())
+                return function(path, *args, **kwargs)
+            return call
+
+        with (patch("builtins.open", record(open, opened)), patch.object(io, "open", record(io.open, opened)),
+              patch.object(os, "scandir", record(os.scandir, dirs)), patch.object(os, "stat", record(os.stat, stats)),
+              patch.object(os, "lstat", record(os.lstat, stats)),
+              patch.object(m, "identities_digest", wraps=m.identities_digest) as identities):
+            assert case.check("--reader", force=force)[0] == 0 and case.full == force
+            if not force:
+                checked.update(identities.call_args.args[0])
+        return dirs, opened, stats, checked
+
+    full_dirs, full_open, full_stats, _ = observe(True)
+    fast_dirs, fast_open, fast_stats, checked = observe(False)
+    assert full_dirs <= fast_dirs, full_dirs - fast_dirs
+    assert full_open <= fast_open | checked, full_open - fast_open - checked
+    assert checked <= fast_stats and full_stats <= fast_stats | fast_open | fast_dirs, full_stats - fast_stats - fast_open - fast_dirs
+    assert fast_open == set(m.layout_files(root)) | {m.STAMP, m.INDEX, m.IGNORE}, fast_open
+    case.equivalent(0)
+
+
+def identity_layout_binding(case):
+    root = case.fresh()
+    m = case.tool
+    layout = m.layout_files(root)
+    bundles = sorted(m.scan(root).bundles)
+    changes = [(path,) for path in layout] + list(itertools.combinations(bundles, 2)) + [(BARE,)]
+    for change in changes:
+        case.fresh()
+        stamp = m.read_stamp(root)
+        if change == (BARE,):
+            path = case.plain / BARE
+            path.write_bytes(b"other run")
+            dictionary = ("dict-1", (root / "bundles/dict-1").read_bytes())
+            _, data, _, _ = m.encode_unit(case.plain, BARE, [BARE], dictionary)
+            path.write_bytes(b"(run)\n")
+            (root / (BARE + m.SUFFIX)).write_bytes(data)
+            m.read_bundle(root, BARE + m.SUFFIX, m.load_dictionaries(root))
+        elif len(change) == 2:
+            a, b = (root / relative for relative in change)
+            original = a.read_bytes()
+            a.write_bytes(b.read_bytes())
+            b.write_bytes(original)
+        else:
+            change_byte(root / change[0])
+        case.equivalent(1, reason="F11", ci=True)
+        stamp["digest"] = m.layout_digest(root)
+        case.write_stamp(stamp)
+        case.equivalent(1, reason="F3", ci=True)
+
+
+def identity_stamp_binding(case):
+    root = case.fresh()
+    m = case.tool
+    stamp = m.read_stamp(root)
+    assert stamp.keys() == m.STAMP_BINDINGS.keys() == {"schema", "digest", "units", "identity"}
+    assert m.plist(m.read_forms(case.stamp.read_text(), m.STAMP)[0][1:],
+                   ("schema", "digest", "units"), m.STAMP) == m.read_stamp(root, identity=False)
+    lines = stamp["units"]
+    size = case.stamp.stat().st_size
+    variants = [lines[::-1]]
+    for i, line in enumerate(lines):
+        if i + 1 < len(lines):
+            variants.append(lines[:i] + [lines[i + 1], line] + lines[i + 2:])
+        variants.extend((lines[:i] + [line] + lines[i:], lines[:i] + lines[i + 1:]))
+    for units in variants:
+        case.write_stamp(dict(stamp, units=units))
+        if len(units) == len(lines):
+            assert case.stamp.stat().st_size == size
+        case.equivalent(1, reason="F3", message="does not list the units of the bundles present", ci=True)
+    case.write_stamp(dict(stamp, digest="0" * 64))
+    case.equivalent(1, reason="F3", ci=True)
+    case.write_stamp(stamp)
+    case.stamp.write_text(case.stamp.read_text().replace(":schema 1", ":schema 9", 1))
+    case.equivalent(1, reason="F1", ci=True)
+
+
+def identity_family(case):
+    m = case.tool
+    root = case.fresh()
+    directories = {root, root / m.WORK} | {path for path in root.rglob("*") if path.is_dir()}
+    paths = sorted(path for path in root.rglob("*") if path.is_file())
+    for key in m.stamped_keys(m.read_stamp(root)):
+        directories.update(root / entry for entry in m.Unit(key).possible_entries())
+    for parent, kind in itertools.product(sorted(directories), ("file", "dot", "directory", "symlink", "fifo")):
+        case.fresh()
+        if parent.is_file():
+            parent.unlink()
+        add_entry(parent / (".extra" if kind == "dot" else "extra"), kind)
+        case.equivalent(ci=True)
+    for path, edit in itertools.product(paths, ("delete", "rewrite", "touch", "replace", "chmod")):
+        case.fresh()
+        if edit == "delete":
+            path.unlink()
+        elif edit == "rewrite":
+            change_byte(path)
+        elif edit == "touch":
+            path.touch()
+        elif edit == "replace":
+            shutil.copy2(path, root / "replacement")
+            os.replace(root / "replacement", path)
+        else:
+            path.chmod(stat.S_IMODE(path.stat().st_mode) ^ stat.S_IXUSR)
+        case.equivalent(ci=True)
+
+
+COVERED = ("member", "media", "index", "ignore", "bundle", "dictionary")
+
+
+def covered_path(case, name):
+    m = case.tool
+    root = case.root
+    return {"member": root / MEMBER, "media": min((root / "media").rglob("*.png")), "index": root / m.INDEX,
+            "ignore": root / m.IGNORE, "bundle": root / (BARE + m.SUFFIX),
+            "dictionary": root / "bundles/dict-1"}[name]
+
+
+def identity_drift_by_class(case):
+    m = case.tool
+    for name, point in itertools.product(COVERED[1:], ("reading", "confirm", "before", "after")):
+        root = case.fresh()
+        stamp = m.read_stamp(root)
+        del stamp["identity"]
+        case.write_stamp(stamp)
+        target = covered_path(case, name)
+        changed, reads = [], {}
+        real_open, real_fstat, real_replace, real_confirm = m.os.open, m.os.fstat, m.os.replace, m.fast_verdict
+
+        def edit(phase):
+            if not changed and phase == point:
+                change_byte(target)
+                changed.append(phase)
+
+        def opening(path, flags, *args, **kwargs):
+            descriptor = real_open(path, flags, *args, **kwargs)
+            if not kwargs and Path(path) == target:
+                reads[descriptor] = 0
+            return descriptor
+
+        def fstating(descriptor, **kwargs):
+            if descriptor in reads:
+                reads[descriptor] += 1
+                if reads[descriptor] == 2:
+                    del reads[descriptor]
+                    edit("reading")
+            return real_fstat(descriptor, **kwargs)
+
+        def confirming(*args, **kwargs):
+            if kwargs.get("confirm") is not None:
+                edit("confirm")
+            return real_confirm(*args, **kwargs)
+
+        def replacing(source, destination, **kwargs):
+            if Path(destination) == case.stamp:
+                edit("before")
+            real_replace(source, destination, **kwargs)
+            if Path(destination) == case.stamp:
+                edit("after")
+
+        with (patch.object(m.os, "open", opening), patch.object(m.os, "fstat", fstating),
+              patch.object(m.os, "replace", replacing), patch.object(m, "fast_verdict", confirming),
+              patch.object(m.os, "sync"), patch.object(m.time, "sleep"),
+              patch.object(m.time, "time_ns", return_value=time.time_ns() + 3_000_000_000)):
+            result = invoke(m, root, "materialize")
+        late = point in ("before", "after")
+        stamp = m.read_stamp(root)
+        assert changed == [point] and bool(stamp and "identity" in stamp) == late, (name, point, result)
+        case.equivalent(1, reason=("F11" if name in ("bundle", "dictionary") else "F9") if late else "F1")
+
+
+def identity_racy_by_class(case):
+    m = case.tool
+    for name, repeat, future in itertools.product(COVERED, (False, True), (False, True)):
+        root = case.fresh(sealed=repeat)
+        target = covered_path(case, name)
+        if not target.exists():
+            continue
+        clock = time.time_ns() + 3_000_000_000
+        moment = clock + (10_000_000_000 if future else -500_000_000)
+        os.utime(target, ns=(moment, moment))
+        with patch.object(m, "verify_tree", wraps=m.verify_tree) as verify:
+            result, _ = case.materialize(identity=False, clock=clock)
+            verify.assert_called_once()
+        names = {path.relative_to(root).as_posix() for path in root.rglob("*")
+                 if path.is_file() and path.samefile(target)}
+        assert any(f"{relative} has a recent or future timestamp" in result[2] for relative in names), result
+        case.equivalent(0, reason="F1")
+
+
+def identity_links_and_stamp_text(case):
+    m = case.tool
+
+    def relink(root):
+        member = root / PAIRS[0] / "run.lisp.evidence/dec-vt100/wrap/a--demo.svg"
+        source = next(path for path in (root / "media").rglob("*.svg") if path.samefile(member))
+        member.unlink()
+        os.link(source, member)
+
+    links = ((relink, 0, "F9"),
+             (lambda root: os.link(root / MEMBER, root.parent / "outside"), 0, "F9"),
+             (lambda root: os.link(min((root / "media").rglob("*.png")), root / PAIRS[0] / "extra.png"), 1, "F6"),
+             (lambda root: os.link(root / "bundles/dict-1", root / "bundles/dict-2"), 1, "F11"))
+    for edit, status, reason in links:
+        root = case.fresh()
+        (root.parent / "outside").unlink(missing_ok=True)
+        edit(root)
+        case.equivalent(status, reason=reason)
+
+    def escaped(text):
+        start = text.index(':digest "') + len(':digest "')
+        end = text.index('"', start)
+        return text[:start] + "".join("\\" + character for character in text[start:end]) + text[end:]
+
+    def inside(text):
+        head, marker, identity = text.partition("; :identity")
+        return head.rstrip()[:-1] + "\n" + marker + identity + ")\n"
+
+    rewrites = ((lambda text: text.replace("\n", "\r\n"), None),
+                (lambda text: "; note\n" + text + "; note\n", None),
+                (escaped, None),
+                (lambda text: text + text[text.index("; :identity"):], None),
+                (inside, "F1"),
+                (lambda text: text + "; :identity (:schema 2)\n", "F1"))
+    for rewrite, reason in rewrites:
+        root = case.fresh()
+        case.stamp.write_text(rewrite(case.stamp.read_text()))
+        assert m.fast_verdict(root, m.read_stamp(root)) == reason
+        case.equivalent(0, reason=reason)
+
+
+def test_identity(work):
+    case = IdentityFixture(work)
+    for scenario in (identity_clean, identity_invariants, identity_sidecars, identity_edits,
+                     identity_intervening_edits, identity_forgery_control, identity_coverage,
+                     identity_stamp_binding, identity_layout_binding, identity_family,
+                     identity_drift_by_class, identity_racy_by_class, identity_links_and_stamp_text):
+        scenario(case)
+
+
 def main():
     tests = [test_plain_layout, test_train_is_deterministic, test_round_trip, test_materialize, test_refusals,
              test_parallel_checks, test_fileset, test_source_snapshot, test_interruption, test_pack_in_place,
              test_deliberate_import,
-             test_unpack_in_place, test_unpack_tracked]
+             test_unpack_in_place, test_unpack_tracked, test_identity]
     for test in tests:
         with tempfile.TemporaryDirectory() as directory:
             test(Path(directory))

@@ -2374,9 +2374,11 @@
                            '(:code "run-ghostty-vt.sh") " and " '(:code "reference-runs.sh")
                            ") write each run to scratch, in " '(:code "$TTEST_RUN_DIR/SUBJECT/") " or by default "
                            '(:code "${XDG_STATE_HOME:-~/.local/state}/ttest-runs/SUBJECT/") ", never under "
-                           '(:code "results/") ". Give " '(:code "bin/ttest run") " an " '(:code "--out")
-                           " path in scratch too: without one it still writes into " '(:code "results/SUBJECT/")
-                           ". " '(:code "results/") " holds bundles, and every reader (" '(:code "score") ", "
+                           '(:code "results/") ". Without " '(:code "--out") ", " '(:code "bin/ttest run")
+                           " prints its destination to standard error and writes to " '(:code "$TTEST_RUN_DIR/SUBJECT/RUN-ID.lisp")
+                           " or by default " '(:code "${XDG_STATE_HOME:-~/.local/state}/ttest/runs/SUBJECT/RUN-ID.lisp")
+                           ", outside the checkout's " '(:code "results/") ". "
+                           '(:code "results/") " holds bundles, and every reader (" '(:code "score") ", "
                            '(:code "report") ", " '(:code "library") " and the rest) refuses the whole checkout while a loose run sits there, until it is moved out or packed."))
             (list :paragraph
                   (inlines "A run reaches the repository in one of three separate ways. Run the commands from the checkout root; "
@@ -2390,8 +2392,8 @@
                            '(:code "results/") "; regenerate and commit the pages as above."))
             (list :heading 4 (inlines "Storing a loose run on purpose"))
             (list :paragraph
-                  (inlines "Move the run file and its " '(:code ".lisp.evidence/") " directory into "
-                           '(:code "results/SUBJECT/")
+                  (inlines "Run with " '(:code "--out results/SUBJECT/RUN.lisp") " or move an existing run file and its "
+                           '(:code ".lisp.evidence/") " directory into " '(:code "results/SUBJECT/")
                            ". Pack it, write its plain files back, stage the new bundle and pictures, and check that everything the checkout needs is tracked:"))
             (list :code-block (format nil "python3 -IB scripts/evidence.py pack results/SUBJECT/RUN.lisp~%python3 -IB scripts/evidence.py materialize~%git add results/SUBJECT/RUN.lisp.tar.zst results/media~%python3 -IB scripts/evidence.py check --materialized --git~%"))
             (list :paragraph

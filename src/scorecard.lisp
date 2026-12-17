@@ -1006,9 +1006,11 @@
       (:fail (destructuring-bind (red green blue) (getf observed :wrong-pixels-per-block)
                (let* ((outside (getf observed :outside-changes))
                       (outside-only (and (zerop red) (zerop green) (zerop blue) (plusp outside))))
-                 (format nil "the three squares were ~Adrawn exactly as placed: ~D of the 256 pixels of the red square, ~D of the green and ~D of the blue had the wrong colour, and ~D pixel~:P changed elsewhere on the screen~A"
-                         (if outside-only "" "not ") red green blue outside
-                         (if outside-only ", which the test does not allow" "")))))
+                 (if outside-only
+                     (format nil "all three squares were exact; ~D pixel~:P changed elsewhere on the screen, which the test does not allow"
+                             outside)
+                     (format nil "the three squares were not drawn exactly as placed: ~D of the 256 pixels of the red square, ~D of the green and ~D of the blue had the wrong colour, and ~D pixel~:P changed elsewhere on the screen"
+                             red green blue outside)))))
       ((:unsupported :not-applicable)
        "the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this")
       (t (case (getf observed :query)
@@ -1594,9 +1596,17 @@
       (list (test-lines-block (mapcar (lambda (result) (list result (inlines (glyph-scaled-result-text result))))
                                       passes))))))
 
+(defparameter *rgb-placement-illustration*
+  (format nil "        col 10    col 20    col 30~%        v         v         v~%row 12  RED       GREEN     BLUE~%~%Every other cell stays blank: no text, no cursor.~%"))
+
 (defun rgb-placement-card-blocks (results)
-  (when (some (lambda (result) (and (rgb-placement-expected-p result) (eq :pass (result-outcome result)))) results)
-    (list (list :paragraph (inlines "ttest took one picture just before the squares were drawn and one after, each with a fresh light-and-dark strip so that an old picture cannot pass for a new one. In the later picture every pixel of the three squares has exactly the colour that was sent, and no other pixel changed. No stored reference picture is used.")))))
+  (append
+   (when (some #'rgb-placement-expected-p results)
+     (list (list :paragraph (inlines '(:strong "Illustration, not scored:")
+                                     " drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen."))
+           (list :code-block *rgb-placement-illustration*)))
+   (when (some (lambda (result) (and (rgb-placement-expected-p result) (eq :pass (result-outcome result)))) results)
+     (list (list :paragraph (inlines "ttest took one picture just before the squares were drawn and one after, each with a fresh light-and-dark strip so that an old picture cannot pass for a new one. In the later picture every pixel of the three squares has exactly the colour that was sent, and no other pixel changed. No stored reference picture is used."))))))
 
 (defun scaled-class-label (entry)
   (let ((outcome (getf entry :scaled-class)))

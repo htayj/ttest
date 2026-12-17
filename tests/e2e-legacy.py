@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -116,7 +117,7 @@ class Admission(unittest.TestCase):
 
 class Pane(unittest.TestCase):
     def answer(self, panes, screen):
-        def query(argv):
+        def query(argv, watchdog):
             return {'list-panes': panes, 'capture-pane': screen}[argv[3]]
         return query
 
@@ -125,7 +126,7 @@ class Pane(unittest.TestCase):
         panes = 'probe %0 100 80 24 555\n'
         screen = '\n' * 3 + '  ' + marker + '\n' * 21
         with mock.patch.object(legacy, 'query', self.answer(panes, screen)):
-            self.assertEqual(legacy.check_pane(['tmux', '-S', 'sock'], 100, 'marker', marker)[0], 555)
+            self.assertEqual(legacy.check_pane(['tmux', '-S', 'sock'], 100, 'marker', marker, legacy.Watchdog())[0], 555)
         for name, panes_out, screen_out in [
                 ('second pane', panes + 'probe %1 101 80 24 555\n', screen),
                 ('other session', 'other %0 100 80 24 555\n', screen),
@@ -137,7 +138,7 @@ class Pane(unittest.TestCase):
             with self.subTest(name):
                 with mock.patch.object(legacy, 'query', self.answer(panes_out, screen_out)):
                     with self.assertRaises(ValueError):
-                        legacy.check_pane(['tmux', '-S', 'sock'], 100, 'marker', marker)
+                        legacy.check_pane(['tmux', '-S', 'sock'], 100, 'marker', marker, legacy.Watchdog())
 
 
 class Policy(unittest.TestCase):
@@ -191,6 +192,7 @@ class Policy(unittest.TestCase):
             return lambda: (self.root / name).write_text('changed')
         mutations = [('edited source', edit('src/e2e/b.lisp')), ('new source', edit('src/e2e/c.lisp')),
                      ('edited runner', edit('scripts/legacy-selected.lisp')),
+                     ('edited watchdog', edit('scripts/e2e-legacy.py')),
                      ('edited shard', lambda: Path(args[0], 'run.lisp').write_text('(other)\n'))]
         for route in legacy.ROLES:
             mutations_for_route = mutations + [(name, edit(name)) for name in self.FILES[route]]
@@ -199,7 +201,7 @@ class Policy(unittest.TestCase):
                     for directory in (Path(self.temporary.name) / route,):
                         if directory.exists():
                             shutil.rmtree(directory)
-                    for path in self.FILES[route] + ['src/e2e/b.lisp', 'scripts/legacy-selected.lisp']:
+                    for path in self.FILES[route] + ['src/e2e/b.lisp', 'scripts/legacy-selected.lisp', 'scripts/e2e-legacy.py']:
                         (self.root / path).write_text(path)
                     (self.root / 'src/e2e/c.lisp').unlink(missing_ok=True)
                     args = self.receipt(route)
@@ -245,8 +247,8 @@ class Roster(unittest.TestCase):
         with mock.patch.object(legacy, 'pinned', lambda path: '/nix/store/sbcl'), \
              mock.patch.object(legacy.shutil, 'which', lambda name: name), \
              mock.patch.object(legacy.subprocess, 'run', self.plan(cases)), \
-             mock.patch.object(legacy, 'run', lambda args: launched.append(args)):
-            legacy.roster(self.args(**changes))
+             mock.patch.object(legacy, 'run', lambda args, watchdog: launched.append(args)):
+            legacy.roster(self.args(**changes), legacy.Watchdog())
         return launched
 
     def test_prerequisites_first_in_each_replay(self):
@@ -279,8 +281,8 @@ class Roster(unittest.TestCase):
                                                lambda argv, **kwargs: Path(argv[4] + '.json').write_text(json.dumps(
                                                    dict(run='r', route='ghostty-vt', standard='dec-vt520',
                                                         cases=[dict(id='root', assumes=[])])))), \
-                             mock.patch.object(legacy, 'run', lambda args: None):
-                            legacy.roster(self.args(**change))
+                             mock.patch.object(legacy, 'run', lambda args, watchdog: None):
+                            legacy.roster(self.args(**change), legacy.Watchdog())
                     else:
                         self.acquire(plan, **change)
 
@@ -301,9 +303,9 @@ class Roster(unittest.TestCase):
                                lambda argv, **kwargs: Path(argv[4] + '.json').write_text(json.dumps(
                                    dict(run='r', route='ghostty-vt', standard='dec-vt102',
                                         cases=[dict(id='root', assumes=[])])))), \
-             mock.patch.object(legacy, 'run', lambda args: None):
+             mock.patch.object(legacy, 'run', lambda args, watchdog: None):
             with self.assertRaises(ValueError):
-                legacy.roster(self.args(route='tmux-in-xterm', standard='dec-vt102'))
+                legacy.roster(self.args(route='tmux-in-xterm', standard='dec-vt102'), legacy.Watchdog())
 
     def test_display_launch_passes_the_roster_position_inside(self):
         launched = []
@@ -315,9 +317,9 @@ class Roster(unittest.TestCase):
         args = legacy.argparse.Namespace(route='tmux-in-xterm', work=self.base / 'one', standard='dec-vt102',
                                          case='root', inside=False, position=position)
         with mock.patch.dict(os.environ, {'TTEST_E2E_FONTCONFIG': '/fonts'}), \
-             mock.patch.object(legacy.subprocess, 'run', record):
+             mock.patch.object(legacy.subprocess, 'Popen', record):
             with self.assertRaises(RuntimeError):
-                legacy.run(args)
+                legacy.run(args, legacy.Watchdog())
         command = launched[0]
         inside = command.index('--inside')
         self.assertEqual(command[inside:], ['--inside', 'tmux-in-xterm', str(self.base / 'one'), 'dec-vt102', 'root',
@@ -330,7 +332,7 @@ class Roster(unittest.TestCase):
         with mock.patch.object(legacy.sys, 'argv', argv), \
              mock.patch.object(legacy.subprocess, 'run', lambda *a, **k: None), \
              mock.patch.object(legacy.os, 'chdir', lambda path: None), \
-             mock.patch.object(legacy, 'run', lambda args: seen.append((args.case, args.position))):
+             mock.patch.object(legacy, 'run', lambda args, watchdog: seen.append((args.case, args.position))):
             legacy.main()
         self.assertEqual(seen, [('root', ['/plan.lisp', '1', '2', '/dir/1'])])
 
@@ -341,9 +343,256 @@ class Roster(unittest.TestCase):
                 with mock.patch.object(legacy.sys, 'argv', ['e2e-legacy.py', *argv]), \
                      mock.patch.object(legacy.subprocess, 'run', lambda *a, **k: None), \
                      mock.patch.object(legacy.os, 'chdir', lambda path: None), \
-                     mock.patch.object(legacy, 'run', lambda args: self.fail('launched')):
+                     mock.patch.object(legacy, 'run', lambda args, watchdog: self.fail('launched')):
                     with self.assertRaises(ValueError):
                         legacy.main()
+
+class Watchdog(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.base = Path(temporary.name)
+
+    def stub_launch(self, answer):
+        def launch(watchdog, slot, argv, **kwargs):
+            watchdog.timeout()
+            process = answer(argv, **kwargs)
+            setattr(watchdog, slot, process)
+            return process
+        return mock.patch.object(legacy.Watchdog, 'launch', launch)
+
+    def test_invalid_watchdog(self):
+        for value in ('0', '-1', 'nan', 'inf', 'invalid'):
+            argv = ['e2e-legacy.py', '--watchdog', value, 'ghostty-vt', str(self.base / 'work'), 'std', 'root']
+            with self.subTest(value=value), mock.patch.object(sys, 'argv', argv), \
+                 mock.patch.object(sys, 'stderr'), mock.patch.object(legacy.subprocess, 'run') as run:
+                with self.assertRaises(SystemExit) as error:
+                    legacy.main()
+                self.assertEqual(error.exception.code, 2)
+                run.assert_not_called()
+
+    def test_check_spends_the_budget_before_acquisition(self):
+        argv = ['e2e-legacy.py', '--watchdog', '10', 'ghostty-vt', str(self.base / 'work'), 'std', 'root']
+        now = 100
+
+        def dispatch_check(argv):
+            self.assertEqual(argv[-2:], ['scripts/e2e-dispatch.py', '--check'])
+            return mock.Mock(communicate=expire, returncode=0)
+
+        def expire(*, timeout):
+            nonlocal now
+            self.assertEqual(timeout, 10)
+            now += 10
+            return None, None
+
+        with mock.patch.object(sys, 'argv', argv), mock.patch.object(legacy.os, 'chdir'), \
+             mock.patch.object(legacy.time, 'monotonic', lambda: now), \
+             self.stub_launch(dispatch_check), mock.patch.object(legacy, 'run') as run:
+            with self.assertRaises(legacy.WatchdogExpired):
+                legacy.main()
+            run.assert_not_called()
+
+    def test_roster_reuses_one_deadline_through_publish(self):
+        args = legacy.argparse.Namespace(route='ghostty-vt', work=self.base / 'work', standard='std', case=['root'],
+                                         out=self.base / 'run.lisp')
+        now = 100
+        seen = []
+
+        def command(argv):
+            def communicate(*, timeout):
+                nonlocal now
+                seen.append((argv[3], timeout))
+                if argv[3] == 'plan':
+                    Path(argv[4] + '.json').write_text(json.dumps(dict(route=args.route, standard=args.standard,
+                                                                     cases=[dict(id='root', assumes=[])])))
+                    now += 2
+                    return None, None
+                now += timeout
+                raise legacy.subprocess.TimeoutExpired(argv, timeout)
+            return mock.Mock(communicate=communicate, returncode=0, stdout=None)
+
+        def instance(args, watchdog):
+            nonlocal now
+            seen.append((args.position[1], watchdog.timeout()))
+            now += 3
+
+        with mock.patch.object(legacy.time, 'monotonic', lambda: now), \
+             mock.patch.object(legacy, 'pinned', return_value='/nix/store/sbcl'), \
+             mock.patch.object(legacy, 'run', instance), self.stub_launch(command):
+            with self.assertRaises(legacy.WatchdogExpired), legacy.Watchdog(110) as watchdog:
+                legacy.roster(args, watchdog)
+        self.assertEqual(seen, [('plan', 10), ('1', 8), ('2', 5), ('publish', 2)])
+
+    def test_query_and_finish_keep_local_caps(self):
+        record, _ = fixture('ghostty-vt')
+        args = legacy.argparse.Namespace(route='ghostty-vt', case='selected', standard='ecma-48', position=[])
+        (self.base / 'admission.json').write_text(json.dumps(record))
+        policy = dict(programs={'sbcl': '/nix/store/sbcl'})
+        for budget, query, finish in ((None, 3, 60), (100, 3, 60), (2, 2, 2)):
+            with self.subTest(budget=budget), mock.patch.object(legacy.time, 'monotonic', return_value=100), \
+                 mock.patch.object(legacy, 'policy', return_value=policy), \
+                 mock.patch.object(legacy.subprocess, 'run') as run:
+                process = mock.Mock(communicate=mock.Mock(return_value=(None, None)), returncode=0)
+                deadline = None if budget is None else 100 + budget
+                with self.stub_launch(lambda *a, **k: process), legacy.Watchdog(deadline) as watchdog:
+                    legacy.query(['tmux-stub'], watchdog)
+                    legacy.finalize(self.base, args, watchdog)
+                calls = run.call_args_list if budget is None else process.communicate.call_args_list
+                self.assertEqual([call.kwargs['timeout'] for call in calls], [query, finish])
+
+    def test_display_timeout_hands_off_to_the_supervisors_cleanup(self):
+        args = legacy.argparse.Namespace(route='tmux-in-xterm', work=self.base / 'work', standard='std',
+                                         case='root', inside=False, position=[])
+        process = mock.Mock()
+        process.poll.return_value = None
+        now = 100
+
+        def wait(*, timeout):
+            nonlocal now
+            self.assertEqual(timeout, 5)
+            if not process.terminate.called:
+                now += timeout
+                raise legacy.subprocess.TimeoutExpired('display-stub', timeout)
+            return 0
+
+        process.wait.side_effect = wait
+        with mock.patch.object(legacy.time, 'monotonic', lambda: now), \
+             mock.patch.dict(os.environ, {'TTEST_E2E_FONTCONFIG': '/fonts'}), \
+             self.stub_launch(launch := mock.Mock(return_value=process)), \
+             mock.patch.object(legacy, 'finalize') as finalize:
+            with self.assertRaises(legacy.WatchdogExpired), legacy.Watchdog(105) as watchdog:
+                legacy.run(args, watchdog)
+        argv = launch.call_args.args[0]
+        inside = argv.index('--inside')
+        self.assertEqual(argv[inside + 1:inside + 3], ['--watchdog-deadline', '105'])
+        self.assertEqual(process.method_calls, [mock.call.wait(timeout=5), mock.call.poll(), mock.call.terminate(),
+                                                mock.call.wait(timeout=5)])
+        finalize.assert_not_called()
+
+    def test_watchdog_interrupts_launch_before_and_after_fork(self):
+        init = legacy.subprocess.Popen.__init__
+        argv = [sys.executable, '-IB', '-c', 'raise SystemExit("exec should not be reached")']
+
+        for method in ('start', 'command'):
+            for after_fork in (False, True):
+                with self.subTest(method=method, after_fork=after_fork):
+                    def stalled_init(process, argv, **kwargs):
+                        if not after_fork:
+                            time.sleep(2)
+                            self.fail('watchdog did not interrupt process creation')
+                        kwargs['preexec_fn'] = lambda: time.sleep(30)
+                        init(process, argv, **kwargs)
+
+                    started = time.monotonic()
+                    with mock.patch.object(legacy.subprocess.Popen, '__init__', stalled_init):
+                        with self.assertRaises(legacy.WatchdogExpired), legacy.Watchdog(started + .5) as watchdog:
+                            getattr(watchdog, method)(argv)
+                    self.assertLess(time.monotonic() - started, 2)
+                    process = watchdog.process if method == 'start' else watchdog.command_process
+                    if after_fork:
+                        expected = legacy.signal.SIGTERM if method == 'start' else legacy.signal.SIGKILL
+                        self.assertEqual(process.returncode, -expected)
+                    else:
+                        self.assertIsNone(getattr(process, 'pid', None))
+
+    def test_command_subtracts_launch_time_from_wait(self):
+        now = 100
+        process = mock.Mock(communicate=mock.Mock(return_value=(None, None)), returncode=0)
+
+        def launch(argv):
+            nonlocal now
+            now += 2
+            return process
+
+        with mock.patch.object(legacy.time, 'monotonic', lambda: now), self.stub_launch(launch):
+            with legacy.Watchdog(105) as watchdog:
+                watchdog.command(['stub'])
+                watchdog.command(['stub'], timeout=2.5)
+        self.assertEqual(process.communicate.call_args_list, [mock.call(timeout=3), mock.call(timeout=.5)])
+
+    def test_watched_command_preserves_output_and_exit_status(self):
+        argv = [sys.executable, '-IB', '-c', 'import sys; print("reply"); sys.exit(int(sys.argv[1]))']
+        capture = dict(stdout=legacy.subprocess.PIPE, text=True)
+        with legacy.Watchdog(time.monotonic() + 5) as watchdog:
+            self.assertEqual(watchdog.command([*argv, '0'], **capture).stdout, 'reply\n')
+            with self.assertRaises(legacy.subprocess.CalledProcessError) as error:
+                watchdog.command([*argv, '2'], **capture)
+            self.assertEqual((error.exception.returncode, error.exception.stdout), (2, 'reply\n'))
+
+    def test_phase_wait_ends_and_reaps_child(self):
+        with self.assertRaises(legacy.WatchdogExpired), legacy.Watchdog(time.monotonic() + .5) as watchdog:
+            child = watchdog.start([sys.executable, '-IB', '-c', 'import time; time.sleep(30)'])
+            legacy.wait_message(child, self.base / 'never.json', 120, watchdog)
+        self.assertEqual(child.returncode, -legacy.signal.SIGTERM)
+
+    def test_selected_exit_and_tree_wait_consume_remaining_budget(self):
+        for stalled in ('process', 'tree'):
+            with self.subTest(stalled=stalled):
+                now = 100
+                args = legacy.argparse.Namespace(route='ghostty-vt', work=self.base / stalled, standard='std',
+                                                 case='root', inside=False, position=[])
+                process = mock.Mock(pid=os.getpid())
+                process.poll.return_value = None if stalled == 'process' else 0
+                policy = dict(programs={'sbcl': '/nix/store/sbcl', 'library': '/mock/library'})
+
+                def sleep(seconds):
+                    nonlocal now
+                    self.assertLessEqual(seconds, 102 - now)
+                    now += seconds
+
+                def wait(*, timeout):
+                    if process.terminate.called or stalled == 'tree':
+                        return 0
+                    self.assertEqual(timeout, 2)
+                    sleep(timeout)
+                    raise legacy.subprocess.TimeoutExpired('runner-stub', timeout)
+
+                process.wait.side_effect = wait
+                with mock.patch.dict(os.environ, {'NAMESPACE': str(self.base)}, clear=True), \
+                     mock.patch.object(legacy.time, 'monotonic', lambda: now), \
+                     mock.patch.object(legacy.time, 'sleep', sleep), \
+                     self.stub_launch(lambda *a, **k: process), \
+                     mock.patch.object(legacy, 'policy', return_value=policy), \
+                     mock.patch.object(legacy, 'wait_message', return_value={}), \
+                     mock.patch.object(legacy, 'check_message'), \
+                     mock.patch.object(Path, 'read_text', return_value='/mock/library'):
+                    with self.assertRaises(legacy.WatchdogExpired), legacy.Watchdog(102) as watchdog:
+                        legacy.run(args, watchdog)
+                self.assertEqual(now, 102)
+                if stalled == 'process':
+                    self.assertEqual(process.wait.call_args_list, [mock.call(timeout=2), mock.call(timeout=5)])
+                    process.terminate.assert_called_once_with()
+                else:
+                    process.wait.assert_called_once_with(timeout=2)
+                    process.terminate.assert_not_called()
+
+    def test_cli_exits_nonzero_when_local_policy_work_stalls(self):
+        code = '''
+import runpy, sys, time
+from unittest import mock
+
+def trace(frame, event, arg):
+    if event == 'call' and frame.f_code.co_name == 'policy':
+        time.sleep(30)
+    return trace
+
+path, work = sys.argv[1:]
+sys.argv = [path, '--watchdog', '.5', 'ghostty-vt', work, 'std', 'root']
+def dispatch_check(process, argv, **kwargs):
+    assert argv[-2:] == ['scripts/e2e-dispatch.py', '--check']
+    process.returncode = 0
+    process.communicate = lambda **kwargs: (None, None)
+
+with mock.patch('subprocess.Popen.__init__', dispatch_check), mock.patch.dict('os.environ', {'NAMESPACE': work}):
+    sys.settrace(trace)
+    runpy.run_path(path, run_name='__main__')
+'''
+        env = {key: value for key, value in os.environ.items() if key != 'DISPLAY'}
+        completed = legacy.subprocess.run([sys.executable, '-IB', '-c', code, legacy.__file__, str(self.base / 'work')],
+                                          env=env, capture_output=True, text=True, timeout=5)
+        self.assertEqual(completed.returncode, 1, completed.stderr)
+        self.assertEqual(completed.stderr, 'legacy acquisition exceeded watchdog\n')
+
 
 if __name__ == '__main__':
     unittest.main()

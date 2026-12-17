@@ -212,7 +212,7 @@ For tests and iteration, `scripts/dev-env -- COMMAND` runs a command in the deve
 
 ### Where runs go
 
-The run scripts (`scripts/run-xterm.sh`, `run-tmux.sh`, `run-ghostty-vt.sh` and `reference-runs.sh`) write each run to scratch, in `$TTEST_RUN_DIR/SUBJECT/` or by default `${XDG_STATE_HOME:-~/.local/state}/ttest-runs/SUBJECT/`, never under `results/`. Give `bin/ttest run` an `--out` path in scratch too: without one it still writes into `results/SUBJECT/`. `results/` holds bundles, and every reader (`score`, `report`, `library` and the rest) refuses the whole checkout while a loose run sits there, until it is moved out or packed.
+The run scripts (`scripts/run-xterm.sh`, `run-tmux.sh`, `run-ghostty-vt.sh` and `reference-runs.sh`) write each run to scratch, in `$TTEST_RUN_DIR/SUBJECT/` or by default `${XDG_STATE_HOME:-~/.local/state}/ttest-runs/SUBJECT/`, never under `results/`. Without `--out`, `bin/ttest run` prints its destination to standard error and writes to `$TTEST_RUN_DIR/SUBJECT/RUN-ID.lisp` or by default `${XDG_STATE_HOME:-~/.local/state}/ttest/runs/SUBJECT/RUN-ID.lisp`, outside the checkout's `results/`. `results/` holds bundles, and every reader (`score`, `report`, `library` and the rest) refuses the whole checkout while a loose run sits there, until it is moved out or packed.
 
 A run reaches the repository in one of three separate ways. Run the commands from the checkout root; `scripts/evidence.py` needs Python 3.14 or later, which the development shell has.
 
@@ -222,7 +222,7 @@ A run reaches the repository in one of three separate ways. Run the commands fro
 
 #### Storing a loose run on purpose
 
-Move the run file and its `.lisp.evidence/` directory into `results/SUBJECT/`. Pack it, write its plain files back, stage the new bundle and pictures, and check that everything the checkout needs is tracked:
+Run with `--out results/SUBJECT/RUN.lisp` or move an existing run file and its `.lisp.evidence/` directory into `results/SUBJECT/`. Pack it, write its plain files back, stage the new bundle and pictures, and check that everything the checkout needs is tracked:
 
 ```
 python3 -IB scripts/evidence.py pack results/SUBJECT/RUN.lisp

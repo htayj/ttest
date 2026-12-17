@@ -136,7 +136,7 @@
    :sha256 "29806094c89ec9c208cd64e701cb30a0b6f67c1d575f65a403a4b362c6804fae"
    :class :cadr-live-files-only :routes ("cadr:live_files"))
   ("scripts/e2e-legacy.py"
-   :sha256 "5e7857ca66985b8bff29d21ed6602c7dfe1179b31f95513b33605eaaa61cf5f2"
+   :sha256 "4dff3c8c821273c79c7bb171e2c5ad0b158d0ec5b656f65d4f83c33ff5b02451"
    :class :c11-legacy-or-cadr-only :routes ("c11:ghostty-vt" "c11:tmux-in-xterm"))
   ("scripts/e2e-mame-route.py"
    :sha256 "914f02d04139f12c9d707f52d3e82ea387f338817c13da7090822f8dbcba2fd9"
@@ -347,10 +347,10 @@
    :sha256 "a7e70a3cc23e98b5efb1522e8570d6d08a8f2995e5f8b976e591402acab1e367"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/results.lisp"
-   :sha256 "eecaf6319942476ad5dc1cc570f975c511dd9c65328011f77fba4f0990255729"
+   :sha256 "34130ff04a9422b086cacce2f53b17bf6ee5776c537293e4452388b500fa56e3"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/rgb-placement.lisp"
-   :sha256 "e3bb97e77ae86f7bad5f5cf581c28923584501c14b75fa105bee67307902c58b"
+   :sha256 "eba549773308a76f28e5381728728d218aeaff970dcdcbcb10e4f5586f67c037"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/runner.lisp"
    :sha256 "ea595030eda595c4dcd465b6f12803a689b4da438d8f26a1b67a3d53e9acecc3"
@@ -461,16 +461,16 @@
    :sha256 "6348e33da033f8667ea91c23bc7a2bfa152e5e357e46487e0013d2a91106ec9f"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("tests/fixtures/serve/catalog/subjects/serve-fixture-supdup.lisp"
-   :sha256 "747af1a05b838f80390810da7052f0a7fa17719d17c5242e02d562230f49d9bf"
+   :sha256 "93420d51ecbf925f4ae5331e677582f7a1c0832b7a24f5a7349fb3a4a48541af"
    :class :explicit :routes ("serve:fixture-subjects"))
   ("tests/fixtures/serve/catalog/subjects/serve-fixture-telnet.lisp"
-   :sha256 "82be41b670aa8f554401ac6c03c36b8e7afd16690a1459a5df473935d5ec47a4"
+   :sha256 "0b1d819372da344b3553f2e822acd101ae191d4647786c754327f277f8f0684d"
    :class :explicit :routes ("serve:fixture-subjects"))
   ("tests/fixtures/serve/supdup.lisp"
-   :sha256 "829154460007fac63858f1f5e24a2ceaefd87dc2a1e291f10fed68458d68eb09"
+   :sha256 "913f8cf4ab4c778c442d5b87f5b24831b98142a4f104efcd8a535cd114025e01"
    :class :explicit :routes ("serve:supdup.lisp"))
   ("tests/fixtures/serve/telnet.lisp"
-   :sha256 "7ae4ee9d2579b38c09094cd36d0746543b97481c76fab683b39fca3e64f76b4d"
+   :sha256 "c268c889f420e77ef191ed3b9aed4d26e2009a2a91c7de1386de3384cd748172"
    :class :explicit :routes ("serve:telnet.lisp"))
   ("tests/private-values-guard.py"
    :sha256 "261c417a4eed2f5f3437ad4b53795bec7c913e35b855d6107385fc17b1f817d4"
