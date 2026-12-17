@@ -2,7 +2,7 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 8 behaviours: 7 pass, 1 fail.
+The newest results recorded outcomes for 8 behaviours: 8 pass.
 
 <sub>Verification of the rules themselves: 7 verified; 1 draft.</sub>
 
@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❌ fail | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
+| ✅ pass | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
 | ✅ pass | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | ✅ pass | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | ✅ pass | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -27,48 +27,51 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## ❌ Red, green and blue squares at the labelled positions
+## ✅ Red, green and blue squares on an otherwise blank screen
 
-Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files.
+Programs can draw pictures at the text cursor. This test clears the screen, hides the cursor and puts one solid red, one solid green and one solid blue square in a row, using small raw pictures rather than image files. Nothing else is written on the screen, so the squares carry no labels there; the labelled illustration on this page shows where each one belongs. A reply from the terminal only confirms that it accepted a picture, so the squares themselves are checked.
 
-**What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
+**What you should see:** In the final rgb-blocks picture the screen is blank apart from three opaque squares, each exactly 16 pixels wide and 16 pixels high, with no scaling or transparency: red with its top-left corner at row 12, column 10; green at row 12, column 20; blue at row 12, column 30. There is no text, no cursor and no picture anywhere else, and any other pixel that changes fails the test. The scoring frames contain a light-and-dark freshness strip on row 18 that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](../media/ff/ff3a762f30edba614c3b482ab04f8b6e95bd245f885ee0325f405c95785784d5.png)
+![Red, green and blue squares on an otherwise blank screen on kitty in an isolated X11 window (test scored)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](../media/6d/6d4fc4fbfa238edfa027eeb5d1a7d2bbc6e1acf50c4751b012d4a9a8524a0987.png)
+![Red, green and blue squares on an otherwise blank screen on kitty in an isolated X11 window (test scored)](../media/05/0504169bb2381af3c73b180c6d805c029f3a04351284aec7720d93e2a1007352.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](../media/e8/e854b545b45f40702ef2bf449caf7ade83844e5238e70ebfb042e21db741042b.png)
+![Red, green and blue squares on an otherwise blank screen on kitty in an isolated X11 window (test scored)](../media/8a/8a5a87f42354617019f4a028753e3be7d8a757f1036132aa52aa95d7212e0159.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](../media/70/70650756d6e8773a73dc9bbc722eada4b01c7129fcec337fbb44a15d78c0ec0a.png)
+![Red, green and blue squares on an otherwise blank screen on kitty in an isolated X11 window (test scored)](../media/3b/3b0bbef841ff809b1af7c8099cfccda4773c9de7d70202c0431622817bab5977.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](../media/ff/ff3a762f30edba614c3b482ab04f8b6e95bd245f885ee0325f405c95785784d5.png)
+![Red, green and blue squares on an otherwise blank screen on kitty in an isolated X11 window (test demo)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](../media/18/1836c1a71ae840a36d8ad1c95ca8a381161705462e4b7c7db509471a8503f8d5.png)
+![Red, green and blue squares on an otherwise blank screen on kitty in an isolated X11 window (test demo)](../media/9d/9d61bfa23cbd3eacc22f7426a340303f13b667aab563fea1d33a8fa3379985dd.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](../media/1a/1a10b848a305aaba69b12699db00837c7cbc38a28e3daaa13a77f4957940ec9a.png)
+![Red, green and blue squares on an otherwise blank screen on kitty in an isolated X11 window (test demo)](../media/1f/1f692a9e53c8a69a31e43b665e8b75b82c3ace82404dab3b29c2c97085c78183.png)
 
-![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test demo)](../media/70/70650756d6e8773a73dc9bbc722eada4b01c7129fcec337fbb44a15d78c0ec0a.png)
+![Red, green and blue squares on an otherwise blank screen on kitty in an isolated X11 window (test demo)](../media/3b/3b0bbef841ff809b1af7c8099cfccda4773c9de7d70202c0431622817bab5977.png)
 
-**What went wrong**
+**Illustration, not scored:** drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen.
 
-- Test *scored*: the three squares were drawn exactly as placed: 0 of the 256 pixels of the red square, 0 of the green and 0 of the blue had the wrong colour, and 395 pixels changed elsewhere on the screen, which the test does not allow
-- Test *demo*: the three squares were drawn exactly as placed: 0 of the 256 pixels of the red square, 0 of the green and 0 of the blue had the wrong colour, and 395 pixels changed elsewhere on the screen, which the test does not allow
+```
+        col 10    col 20    col 30
+        v         v         v
+row 12  RED       GREEN     BLUE
+
+Every other cell stays blank: no text, no cursor.
+```
+
+ttest took one picture just before the squares were drawn and one after, each with a fresh light-and-dark strip so that an old picture cannot pass for a new one. In the later picture every pixel of the three squares has exactly the colour that was sent, and no other pixel changed. No stored reference picture is used.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` ❌, `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` ❌</sub>
+<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` ✅, `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T022832Z-8d1e`, primary cold run of a paired acquisition, recorded 2026-12-01T02:28:32Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f8b636303a457ab1696bf54fe943ba1363786484`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a8f6716f9029f8def8d56f393d04a8b06915502037133cc77f8c917bce93fd09.
-- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: Wrong pixels (red/green/blue): 0/0/0; changes outside blocks: 395
-- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: Wrong pixels (red/green/blue): 0/0/0; changes outside blocks: 395
-- Exact check for test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: expected `(:RGB-PLACEMENT :OPAQUE-RGB-16X16)`; observed `(:RGB-PLACEMENT :QUERY :OK :QUERY-ID 185662803 :REPLIES ("APC Gi=185662803;OK")  :CELL-SIZE (10 19) :EPOCH 2 :BACKGROUND (0 0 0 255) :REFERENCE  ("8005fb5db71af22e550bcdfa786e9610633a9dffb98ba483d81984e0ba76bc53"   8519556429413088595)  :ACTUAL  ("541510d7a8190f0a28c0f6240ebd493cdb085d04f0630102d2b08b52149eb125"   1321515354980058086)  :PRESENTATION-PIXELS  "876d9dcb3220fe73da4cbe5f730b006f5ae2697e0762a5dcd18409aedfcd9a1b"  :WRONG-PIXELS-PER-BLOCK (0 0 0) :OUTSIDE-CHANGES 395 :CHANGED-PIXELS 1163)`
-- Exact check for test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: expected `(:RGB-PLACEMENT :OPAQUE-RGB-16X16)`; observed `(:RGB-PLACEMENT :QUERY :OK :QUERY-ID 263740197 :REPLIES ("APC Gi=263740197;OK")  :CELL-SIZE (10 19) :EPOCH 2 :BACKGROUND (0 0 0 255) :REFERENCE  ("2696f309ce5498fd73c4713dc1963a6c1dbff443ed55533aa55226f31401f969"   8428227994802981)  :ACTUAL  ("895c83c305031480c5eb314241b05ad56e5a0ba487ae4df0515be0f7276ccb58"   3363680367862176454)  :PRESENTATION-PIXELS  "876d9dcb3220fe73da4cbe5f730b006f5ae2697e0762a5dcd18409aedfcd9a1b"  :WRONG-PIXELS-PER-BLOCK (0 0 0) :OUTSIDE-CHANGES 395 :CHANGED-PIXELS 1163)`
+- Run `2026-12-17T104632Z-f66e`, primary cold run of a paired acquisition, recorded 2026-12-17T10:46:32Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `79926c90103bbbd6c857992f37519ac7bcf378f0`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -283,8 +286,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-graphics-protocol | — (7/8, n<10) | 100% (8/8) | 8 | 7 | 1 | 0 | 0 | 0 | 0 | 0 |
-| kitty-graphics-protocol (own) | — (7/8, n<10) | 100% (8/8) | 8 | 7 | 1 | 0 | 0 | 0 | 0 | 0 |
+| kitty-graphics-protocol | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| kitty-graphics-protocol (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -301,7 +304,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T022832Z-8d1e`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-17T104632Z-f66e`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`

@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 
 from compression import zstd
 
@@ -31,6 +32,10 @@ PLAIN_DIRECTORIES = ("matrix", "keyboard-rosters")
 COLLECTIONS = ("pairs", "references")
 EVIDENCE_DIRECTORIES = ("aborts", "width")
 STAMP = ".materialized"
+INDEX = "acquisitions.lisp"
+STAMP_BINDINGS = {"schema": SCHEMA, "digest": "layout", "units": ("units", "units-sha256"), "identity": 2}
+IDENTITY_FIELDS = ("schema", "layout", "units", "units-sha256", "members", "members-sha256",
+                   "media", "media-sha256", "sha256", "index", "sealed-ns")
 OWNED = ".materialize-owned"
 LOCK = ".materialize.lock"
 WORK = ".materialize-tmp"
@@ -74,6 +79,71 @@ def sha256_bytes(data):
 def sha256_file(path):
     with open(path, "rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+class Drift(Exception):
+    pass
+
+
+def file_identity(info):
+    if not stat.S_ISREG(info.st_mode):
+        raise Drift("not a regular file")
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
+def hash_with_identity(path, buffer=None):
+    before = file_identity(os.lstat(path))
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+        opened = file_identity(os.fstat(stream.fileno()))
+        if buffer is None:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        else:
+            buffer.write(stream.read())
+            digest = sha256_bytes(buffer.getvalue())
+        read = file_identity(os.fstat(stream.fileno()))
+    if not before == opened == read == file_identity(os.lstat(path)):
+        raise Drift(f"{path} changed while being read")
+    return digest, before
+
+
+class Capture:
+    def __init__(self):
+        self.files = {}
+        self.layout = {}
+        self.hashes = {}
+
+    def record(self, relative, identity):
+        if self.files.setdefault(relative, identity) != identity:
+            raise Drift(f"{relative} changed between reads")
+
+    def merge(self, other):
+        for relative, identity in other.files.items():
+            self.record(relative, identity)
+        self.layout.update(other.layout)
+        self.hashes.update(other.hashes)
+
+
+def verified_bytes(results, relative, capture, *, layout=False):
+    path = results / relative
+    if capture is None:
+        return path.read_bytes()
+    buffer = io.BytesIO()
+    digest, identity = hash_with_identity(path, buffer)
+    capture.hashes[relative] = digest
+    if layout:
+        capture.layout[relative] = identity
+    else:
+        capture.record(relative, identity)
+    return buffer.getvalue()
+
+
+def matches_item(results, item, relative, capture):
+    path = results / relative
+    if capture is None:
+        return path.stat().st_size == item["size"] and sha256_file(path) == item["sha256"]
+    digest, identity = hash_with_identity(path)
+    capture.record(relative, identity)
+    return identity[2] == item["size"] and digest == item["sha256"]
 
 
 def lisp_string(text):
@@ -337,7 +407,11 @@ def layout_files(results):
 
 def layout_digest(results, files=None):
     files = layout_files(results) if files is None else files
-    text = "".join(f"{relative}\t{sha256_file(results / relative)}\n" for relative in files)
+    return digest_layout(files, (sha256_file(results / relative) for relative in files))
+
+
+def digest_layout(files, hashes):
+    text = "".join(f"{relative}\t{digest}\n" for relative, digest in zip(files, hashes, strict=True))
     return sha256_bytes(text.encode("utf-8"))
 
 
@@ -361,14 +435,19 @@ class Dictionary:
         self.number = int(match.group(1)) if match else 0
 
 
-def load_dictionaries(results):
-    dictionaries = {}
+def dictionary_names(results):
     for entry in entries_of(results / "bundles"):
         if entry.is_symlink() or not entry.is_file() or not DICTIONARY.match(entry.name):
             raise EvidenceError(f"bundles/{entry.name} is not a dictionary (expected regular files named dict-N)")
-        dictionary = Dictionary(entry.name, pathlib.Path(entry.path).read_bytes())
+        yield entry.name
+
+
+def load_dictionaries(results, capture=None):
+    dictionaries = {}
+    for name in dictionary_names(results):
+        dictionary = Dictionary(name, verified_bytes(results, f"bundles/{name}", capture, layout=True))
         if dictionary.zstd.dict_id in dictionaries:
-            raise EvidenceError(f"bundles/{entry.name} repeats dictionary id {dictionary.zstd.dict_id}")
+            raise EvidenceError(f"bundles/{name} repeats dictionary id {dictionary.zstd.dict_id}")
         dictionaries[dictionary.zstd.dict_id] = dictionary
     return dictionaries
 
@@ -514,14 +593,15 @@ def decode_bundle(data, where, dictionaries, expected_unit=None):
     return Bundle(None, unit, dictionary, files, contents, text)
 
 
-def read_bundle(results, relative, dictionaries):
+def read_bundle(results, relative, dictionaries, capture=None):
     unit = unit_for_bundle(relative)
     if unit is None:
         raise EvidenceError(f"{relative}: not a bundle path")
     path = results / relative
     if not stat.S_ISREG(os.lstat(path).st_mode):
         raise EvidenceError(f"{relative}: not a regular file")
-    bundle = decode_bundle(path.read_bytes(), relative, dictionaries, unit)
+    data = verified_bytes(results, relative, capture, layout=True)
+    bundle = decode_bundle(data, relative, dictionaries, unit)
     bundle.relative = relative
     return bundle
 
@@ -533,7 +613,7 @@ def owned_media_path(root, relative):
     return path
 
 
-def media_problem(results, item):
+def media_problem(results, item, capture=None):
     relative = item["media"]
     path = owned_media_path(results, relative)
     try:
@@ -542,20 +622,21 @@ def media_problem(results, item):
         return f"media store file {relative} is missing"
     if not stat.S_ISREG(mode):
         return f"media store entry {relative} is not a regular file"
-    if path.stat().st_size != item["size"] or sha256_file(path) != item["sha256"]:
+    if not matches_item(results, item, relative, capture):
         return f"media store file {relative} does not match its name"
     return None
 
 
 class MediaCheck:
-    def __init__(self, results):
+    def __init__(self, results, capture=None):
+        self.capture = capture
         self.results = results
         self.seen = {}
 
     def __call__(self, item, probes=None):
         relative = item["media"]
         if relative not in self.seen:
-            problem = (media_problem(self.results, item) if probes is None
+            problem = (media_problem(self.results, item, self.capture) if probes is None
                        else probes[(relative, item["size"])])
             if isinstance(problem, Exception):
                 raise problem
@@ -590,7 +671,7 @@ def sync_directory(path):
         os.close(descriptor)
 
 
-def write_atomic(path, data, work, mode=0o444):
+def stage_bytes(path, data, work, mode):
     work.mkdir(parents=True, exist_ok=True)
     temporary = work / f"{path.name}.{os.getpid()}.part"
     with open(temporary, "wb") as stream:
@@ -598,6 +679,11 @@ def write_atomic(path, data, work, mode=0o444):
         stream.flush()
         os.fsync(stream.fileno())
     os.chmod(temporary, mode)
+    return temporary
+
+
+def write_atomic(path, data, work, mode=0o444):
+    temporary = stage_bytes(path, data, work, mode)
     path.parent.mkdir(parents=True, exist_ok=True)
     os.replace(temporary, path)
     sync_directory(path.parent)
@@ -854,8 +940,9 @@ def init_bundle_reader(results, dictionaries):
     _bundle_results, _bundle_dictionaries = results, dictionaries
 
 
-def probe_bundle(relative):
-    bundle = read_bundle(_bundle_results, relative, _bundle_dictionaries)
+def probe_bundle(relative, capturing):
+    capture = Capture() if capturing else None
+    bundle = read_bundle(_bundle_results, relative, _bundle_dictionaries, capture)
     dictionary_id = bundle.dictionary.zstd.dict_id if bundle.dictionary else None
     bundle.dictionary = bundle.members = None
     probes = {}
@@ -863,28 +950,30 @@ def probe_bundle(relative):
         key = (item["media"], item["size"])
         if key[0] and key not in probes:
             try:
-                probes[key] = media_problem(_bundle_results, item)
+                probes[key] = media_problem(_bundle_results, item, capture)
             except (EvidenceError, OSError) as error:
                 probes[key] = error
-    return bundle, dictionary_id, probes
+    return bundle, dictionary_id, probes, capture
 
 
-def read_all_bundles(results, found, jobs=1):
-    dictionaries = load_dictionaries(results)
-    media = MediaCheck(results)
+def read_all_bundles(results, found, jobs=1, capture=None):
+    dictionaries = load_dictionaries(results, capture)
+    media = MediaCheck(results, capture)
     bundles = []
     errors = []
     paths = sorted(found.bundles)
     jobs = min(jobs, len(paths)) if paths else 1
     with executor_for(jobs, initializer=init_bundle_reader, initargs=(results, dictionaries)) as executor:
-        futures = [executor.submit(probe_bundle, relative) for relative in paths] if jobs > 1 else ()
+        futures = [executor.submit(probe_bundle, relative, capture is not None) for relative in paths] if jobs > 1 else ()
         for i, relative in enumerate(paths):
             try:
                 if jobs > 1:
-                    bundle, dictionary_id, probes = futures[i].result()
+                    bundle, dictionary_id, probes, captured = futures[i].result()
+                    if captured is not None:
+                        capture.merge(captured)
                     bundle.dictionary = dictionaries.get(dictionary_id)
                 else:
-                    bundle = read_bundle(results, relative, dictionaries)
+                    bundle = read_bundle(results, relative, dictionaries, capture)
                     probes = None
                 for item in bundle.files:
                     if item["media"]:
@@ -897,7 +986,7 @@ def read_all_bundles(results, found, jobs=1):
 
 
 def existing_files(results, entries):
-    files = {}
+    files = set()
     problems = []
     for entry in entries:
         path = results / entry.rstrip("/")
@@ -907,39 +996,45 @@ def existing_files(results, entries):
             listing = Scan()
             walk_files(results, entry.rstrip("/"), listing)
             problems += listing.unknown
-            for relative in listing.plain:
-                files[relative] = results / relative
+            files.update(listing.plain)
         elif path.is_symlink() or not path.is_file():
             problems.append(entry)
         else:
-            files[entry] = path
+            files.add(entry)
     return files, problems
 
 
-def unit_state(results, unit, members):
+def unit_state(results, unit, members, capture=None):
     entries = unit.possible_entries()
     if not any(os.path.lexists(results / entry.rstrip("/")) for entry in entries):
         return "absent", []
     files, problems = existing_files(results, entries)
     expected = {item["path"]: item for item in members}
-    problems += sorted(set(files) - set(expected))
-    problems += [f"{relative} (missing)" for relative in sorted(set(expected) - set(files))]
-    for relative in sorted(set(files) & set(expected)):
-        path = files[relative]
-        item = expected[relative]
-        if path.stat().st_size != item["size"] or sha256_file(path) != item["sha256"]:
+    problems += sorted(files - expected.keys())
+    problems += [f"{relative} (missing)" for relative in sorted(expected.keys() - files)]
+    for relative in sorted(files & expected.keys()):
+        if not matches_item(results, expected[relative], relative, capture):
             problems.append(f"{relative} (changed)")
     return ("match" if not problems else "differs"), problems
 
 
-def unit_states(results, bundles, jobs):
+def probe_unit(results, unit, members, capturing):
+    capture = Capture() if capturing else None
+    return unit_state(results, unit, members, capture), capture
+
+
+def unit_states(results, bundles, jobs, capture=None):
     if jobs == 1 or len(bundles) <= 1:
         for bundle in bundles:
-            yield unit_state(results, bundle.unit, bundle.files)
+            yield unit_state(results, bundle.unit, bundle.files, capture)
     else:
         with executor_for(min(jobs, len(bundles))) as executor:
-            yield from executor.map(unit_state, itertools.repeat(results), (bundle.unit for bundle in bundles),
-                                    (bundle.files for bundle in bundles))
+            states = executor.map(probe_unit, itertools.repeat(results), (bundle.unit for bundle in bundles),
+                                  (bundle.files for bundle in bundles), itertools.repeat(capture is not None))
+            for state, captured in states:
+                if captured is not None:
+                    capture.merge(captured)
+                yield state
 
 
 def remove_entries(results, entries):
@@ -992,26 +1087,42 @@ def append_owned(results, key):
         os.fsync(stream.fileno())
 
 
-def read_stamp(results):
+def read_stamp(results, *, identity=True):
     path = results / STAMP
     if not path.exists():
         return None
     try:
-        forms = read_forms(path.read_text(encoding="utf-8"), STAMP)
+        text = path.read_text(encoding="utf-8")
+        forms = read_forms(text, STAMP)
         if len(forms) != 1 or not isinstance(forms[0], list) or forms[0][:1] != [Keyword("materialized")]:
             return None
         fields = plist(forms[0][1:], ("schema", "digest", "units"), STAMP)
         if (fields["schema"] != SCHEMA or not isinstance(fields["digest"], str) or not isinstance(fields["units"], list)
                 or not all(isinstance(entry, str) and not isinstance(entry, Keyword) for entry in fields["units"])):
             return None
-        return fields
-    except (EvidenceError, UnicodeDecodeError):
+    except (EvidenceError, ValueError):
         return None
+    if identity:
+        _, marker, extra = text.rpartition("\n; :identity ")
+        if marker:
+            try:
+                values = read_forms(extra, STAMP)
+                if len(values) == 1:
+                    fields["identity"] = plist(values[0], IDENTITY_FIELDS, STAMP)
+            except (EvidenceError, ValueError):
+                pass
+    return fields
 
 
-def render_stamp(digest, entries):
-    return (f"(:materialized :schema {SCHEMA}\n :digest {lisp_string(digest)}\n :units ("
+def render_stamp(digest, entries, identity=None):
+    text = (f"(:materialized :schema {SCHEMA}\n :digest {lisp_string(digest)}\n :units ("
             + "\n         ".join(lisp_string(entry) for entry in entries) + "))\n")
+    if identity is not None:
+        # Old checkouts require exactly three plist keys and skip Lisp comments.
+        fields = (f":{key} {lisp_string(value) if isinstance(value, str) else value}"
+                  for key, value in identity.items())
+        text += "; :identity (" + " ".join(fields) + ")\n"
+    return text
 
 
 def stamped_keys(stamp):
@@ -1031,23 +1142,195 @@ def unpacked_acquisition_message(key):
     return message
 
 
-def unchanged_bundle_count(results, found, stamp, owned, jobs):
+def lines_digest(lines):
+    return sha256_bytes("".join(f"{line}\n" for line in lines).encode())
+
+
+def identities_digest(files):
+    return lines_digest(f"{name}\t{dev}\t{ino}\t{size}\t{mtime}\t{ctime}"
+                        for name, (dev, ino, size, mtime, ctime) in sorted(files.items()))
+
+
+def too_recent(files, sealed):
+    return next((name for name, info in files.items() if max(info[-2:]) >= sealed - 1_000_000_000), None)
+
+
+def media_listing(results):
+    listing = Scan()
+    root = results / "media"
+    if root.is_dir() and not root.is_symlink():
+        walk_files(results, "media", listing)
+    return listing
+
+
+def stray_messages(found, expected, reader):
+    errors, warnings = [], []
+    for key in sorted(found.units.keys() - expected):
+        message = unpacked_acquisition_message(key)
+        if reader and key.split("/")[1] in COLLECTIONS:
+            warnings.append(f"warning: {message}")
+        else:
+            errors.append(message)
+    return errors, warnings
+
+
+def fast_verdict(results, stamp, jobs=1, *, found=None, warnings=None, confirm=None):
+    step = "F1"
     try:
-        if stamp is None or not (results / OWNED).is_file() or stamp["digest"] != layout_digest(results):
-            return None
-        _, bundles, errors = read_all_bundles(results, found, jobs)
-        expected = {bundle.unit.key: bundle for bundle in bundles}
-        if errors or owned != expected.keys() or found.units.keys() - expected.keys():
-            return None
-        if stamp["units"] != sorted(entry for bundle in bundles for entry in bundle.entries()):
-            return None
-        if index_errors(results, expected):
-            return None
-        if all(state == "match" for state, _ in unit_states(results, bundles, jobs)):
-            return len(bundles)
-    except (EvidenceError, OSError, UnicodeDecodeError):
+        if not stamp or stamp.keys() != STAMP_BINDINGS.keys() or stamp["schema"] != STAMP_BINDINGS["schema"]:
+            return step
+        identity = stamp["identity"]
+        if identity["schema"] != STAMP_BINDINGS["identity"]:
+            return step
+        step = "F2"
+        if found is None:
+            found = scan(results)
+        if found.unknown:
+            return step
+        step = "F3"
+        entries = stamp["units"]
+        count, digest = STAMP_BINDINGS["units"]
+        if (stamp["digest"] != identity[STAMP_BINDINGS["digest"]] or len(entries) != identity[count]
+                or lines_digest(entries) != identity[digest] or entries != sorted(set(entries))):
+            return step
+        units = {}
+        for relative in found.bundles:
+            unit = unit_for_bundle(relative)
+            if unit is None or unit.key in units:
+                return step
+            units[unit.key] = unit
+        stamped = set(entries)
+        if (units.keys() != stamped_keys(stamp)
+                or not stamped.issubset(entry for unit in units.values() for entry in unit.possible_entries())):
+            return step
+        step = "F4"
+        for key, unit in units.items():
+            possible = unit.possible_entries()
+            if any(os.path.lexists(results / entry.rstrip("/")) != (entry in stamped) for entry in possible):
+                return step
+            if sorted(found.units.get(key, ())) != sorted(entry for entry in possible if entry in stamped):
+                return step
+        step = "F5"
+        errors, notices = stray_messages(found, units.keys(), True)
+        if errors:
+            return step
+        step = "F6"
+        members = []
+        for unit in units.values():
+            files, problems = existing_files(results, unit.possible_entries())
+            if problems:
+                return step
+            members.extend(files)
+        if len(members) != identity["members"] or lines_digest(sorted(members)) != identity["members-sha256"]:
+            return step
+        step = "F7"
+        media = media_listing(results)
+        if (media.unknown or len(media.plain) != identity["media"]
+                or lines_digest(sorted(media.plain)) != identity["media-sha256"]):
+            return step
+        step = "F8"
+        layout = sorted([*found.bundles, *(f"bundles/{name}" for name in dictionary_names(results))])
+        if layout != layout_files(results):
+            return step
+        step = "F9"
+        prefix = os.fspath(results) + os.sep
+        files = {name: file_identity(os.lstat(prefix + name)) for name in (*members, *media.plain, INDEX, IGNORE)}
+        if too_recent(files, identity["sealed-ns"]) or identities_digest(files) != identity["sha256"]:
+            return step
+        step = "F10"
+        if sha256_file(results / INDEX) != identity["index"] or (results / IGNORE).read_bytes() != IGNORE_TEXT.encode():
+            return step
+        step = "F11"
+        if jobs == 1 or len(layout) < 2:
+            actual = layout_digest(results, layout)
+        else:
+            with executor_for(min(jobs, len(layout))) as executor:
+                hashes = executor.map(sha256_file, (results / name for name in layout), chunksize=32)
+                actual = digest_layout(layout, hashes)
+        if actual != identity["layout"]:
+            return step
+        if confirm is not None and confirm != {name: file_identity(os.lstat(results / name)) for name in layout}:
+            return step
+        if warnings is not None:
+            warnings.extend(notices)
         return None
-    return None
+    except (OSError, EvidenceError, Drift, KeyError, TypeError, ValueError):
+        return step
+
+
+def bundle_entries(bundles):
+    return sorted(entry for bundle in bundles for entry in bundle.entries())
+
+
+def make_identity(capture, bundles, referenced, sealed):
+    entries = bundle_entries(bundles)
+    members = sorted(item["path"] for bundle in bundles for item in bundle.files)
+    media = sorted(referenced)
+    if capture.files.keys() != set(members) | referenced | {INDEX, IGNORE}:
+        raise Drift("covered file set changed")
+    return {"schema": STAMP_BINDINGS["identity"], "layout": capture.digest,
+            "units": len(entries), "units-sha256": lines_digest(entries),
+            "members": len(members), "members-sha256": lines_digest(members),
+            "media": len(media), "media-sha256": lines_digest(media),
+            "sha256": identities_digest(capture.files), "index": capture.hashes[INDEX], "sealed-ns": sealed}
+
+
+def seal(results, work, jobs, *, existing=None, owned=None, entries=None):
+    path = results / STAMP
+    if existing is None:
+        time.sleep(1.5)
+    elif not (results / OWNED).is_file():
+        return None
+    verified = False
+    for _ in range(2):
+        sealed = time.time_ns()
+        found = scan(results)
+        try:
+            errors, _, bundles, referenced, capture = verify_tree(results, found, existing, jobs, capture=True)
+            if existing is not None and not verified:
+                if (not capture.reusable or owned != {bundle.unit.key for bundle in bundles}
+                        or found.units.keys() - owned):
+                    return None
+                entries = existing["units"]
+            verified = True
+            if errors:
+                reason = errors[0]
+                break
+            if entries != bundle_entries(bundles):
+                raise Drift("bundle entries changed")
+            recent = too_recent(capture.files, sealed) or too_recent(capture.layout, sealed)
+            if recent:
+                reason = f"{recent} has a recent or future timestamp"
+                break
+            identity = make_identity(capture, bundles, referenced, sealed)
+            previous = existing and existing.get("identity")
+            unchanged = previous and previous == {**identity, "sealed-ns": previous["sealed-ns"]}
+            candidate = dict(schema=SCHEMA, digest=capture.digest, units=entries,
+                             identity=previous if unchanged else identity)
+            temporary = None
+            if not unchanged:
+                data = render_stamp(capture.digest, entries, identity).encode()
+                temporary = stage_bytes(path, data, work, 0o644)
+            try:
+                failure = fast_verdict(results, candidate, jobs, confirm=capture.layout)
+                if failure:
+                    raise Drift(f"confirmation failed at {failure}")
+                if temporary:
+                    os.replace(temporary, path)
+                    sync_directory(results)
+                return len(bundles)
+            finally:
+                if temporary:
+                    temporary.unlink(missing_ok=True)
+        except (Drift, EvidenceError, OSError, UnicodeDecodeError) as error:
+            reason = str(error)
+    if existing is not None and not verified:
+        return None
+    digest = existing["digest"] if existing else layout_digest(results)
+    if not existing or "identity" in existing:
+        write_atomic(path, render_stamp(digest, entries).encode(), work, 0o644)
+    print(f"materialize: identity not recorded: {reason}", file=sys.stderr)
+    return len(owned) if existing else None
 
 
 def materialize(results, jobs=1):
@@ -1061,8 +1344,9 @@ def materialize(results, jobs=1):
         shutil.rmtree(work, ignore_errors=True)
         stamp = read_stamp(results)
         owned = read_owned(results)
-        unchanged = unchanged_bundle_count(results, found, stamp, owned, jobs)
+        unchanged = seal(results, work, jobs, existing=stamp, owned=owned) if stamp else None
         if unchanged is not None:
+            shutil.rmtree(work, ignore_errors=True)
             print(f"materialize: {unchanged} bundle(s), 0 written, {unchanged} already in place")
             return 0
         ours = stamped_keys(stamp) | owned
@@ -1101,10 +1385,10 @@ def materialize(results, jobs=1):
             write_unit(results, reread(results, bundle, dictionaries), work, results, True)
             written += 1
         shutil.rmtree(work, ignore_errors=True)
-        entries = sorted(entry for bundle in bundles for entry in bundle.entries())
+        entries = bundle_entries(bundles)
         os.sync()
         write_owned(results, expected, work)
-        write_atomic(results / STAMP, render_stamp(layout_digest(results), entries).encode(), work, 0o644)
+        seal(results, work, jobs, entries=entries)
         shutil.rmtree(work, ignore_errors=True)
     print(f"materialize: {len(bundles)} bundle(s), {written} written, {len(bundles) - written} already in place")
     return 0
@@ -1114,12 +1398,14 @@ def command_materialize(arguments):
     return materialize(arguments.results, arguments.jobs)
 
 
-def parse_index(results):
-    path = results / "acquisitions.lisp"
+def parse_index(results, capture=None):
+    path = results / INDEX
     if not path.is_file() or path.is_symlink():
         raise EvidenceError("bundled results require a regular acquisitions.lisp index")
     entries = {}
-    for form in read_forms(path.read_text(encoding="utf-8"), "acquisitions.lisp"):
+    text = (path.read_text(encoding="utf-8") if capture is None else
+            io.TextIOWrapper(io.BytesIO(verified_bytes(results, INDEX, capture)), encoding="utf-8").read())
+    for form in read_forms(text, INDEX):
         if not isinstance(form, list) or not form or not isinstance(form[0], str) or isinstance(form[0], Keyword):
             raise EvidenceError("acquisitions.lisp: unexpected entry")
         parts = form[0].split("/")
@@ -1132,8 +1418,8 @@ def parse_index(results):
     return entries
 
 
-def index_errors(results, expected):
-    index = parse_index(results)
+def index_errors(results, expected, capture=None):
+    index = parse_index(results, capture)
     collections = {key for key in expected if key.split("/")[1] in COLLECTIONS}
     errors = [f"indexed acquisition {key} has no bundle" for key in sorted(index.keys() - collections)]
     errors += [f"bundle {expected[key].relative} has no acquisition index entry" for key in sorted(collections - index.keys())]
@@ -1156,64 +1442,93 @@ def tracked_files(results):
     return {item.decode()[len(prefix):] for item in listing.split(b"\0") if item}
 
 
-def command_check(arguments):
-    results = arguments.results
-    found = scan(results)
+def scan_errors(results, found, snapshot):
     errors = [f"unrecognised path {item}" for item in found.unknown]
-    if arguments.snapshot:
+    if snapshot:
         errors += [f"{name} does not belong in a source snapshot" for name in sorted(found.layout & {STAMP, OWNED, LOCK, WORK})]
-        if found.units and not (results / "acquisitions.lisp").is_file():
+        if found.units and not (results / INDEX).is_file():
             errors.append("results snapshot lacks acquisitions.lisp")
-    if not bundled_p(results):
-        if arguments.materialized:
-            errors.append("--materialized given, but results/ is in the plain layout")
-        return report(errors, f"check: plain layout, {len(found.units)} acquisition unit(s), nothing bundled")
-    dictionaries = {}
+    return errors
+
+
+def verify_tree(results, found, stamp, jobs, capture=False, *, reader=True, materialized=True,
+                snapshot=False, dictionaries=None):
+    identities = Capture() if capture else None
+    errors = scan_errors(results, found, snapshot)
     bundles = []
     try:
-        dictionaries, bundles, bundle_errors = read_all_bundles(results, found, arguments.jobs)
+        loaded, bundles, bundle_errors = read_all_bundles(results, found, jobs, identities)
+        if dictionaries is not None:
+            dictionaries.update(loaded)
         errors += bundle_errors
     except EvidenceError as error:
         errors.append(str(error))
     expected = {bundle.unit.key: bundle for bundle in bundles}
     referenced = {item["media"] for bundle in bundles for item in bundle.files if item["media"]}
-    media_root = results / "media"
-    if media_root.is_dir() and not media_root.is_symlink():
-        listing = Scan()
-        walk_files(results, "media", listing)
-        errors += [f"unrecognised media store entry {item}" for item in listing.unknown]
-        errors += [f"media store file {item} is not used by any bundle" for item in listing.plain if item not in referenced]
-    ignore = results / IGNORE
-    if not ignore.is_file() or ignore.read_bytes() != IGNORE_TEXT.encode():
+    reusable = not errors
+    listing = media_listing(results)
+    errors += [f"unrecognised media store entry {item}" for item in listing.unknown]
+    errors += [f"media store file {item} is not used by any bundle" for item in listing.plain if item not in referenced]
+    if not (results / IGNORE).is_file() or verified_bytes(results, IGNORE, identities) != IGNORE_TEXT.encode():
         errors.append(f"results/{IGNORE} is missing or differs from the bundled layout's ignore rules")
-    errors += index_errors(results, expected)
-    stamp = read_stamp(results)
+    before_index = len(errors)
+    errors += index_errors(results, expected, identities)
     if (results / STAMP).exists() and stamp is None:
         errors.append(f"results/{STAMP} is unreadable")
-    strays = sorted(set(found.units) - set(expected))
-    for key in strays:
-        message = unpacked_acquisition_message(key)
-        if arguments.reader and key.split("/")[1] in COLLECTIONS:
-            print(f"warning: {message}", file=sys.stderr)
-        else:
-            errors.append(message)
-    if stamp is None or arguments.snapshot:
+    strays, warnings = stray_messages(found, expected.keys(), reader)
+    errors += strays
+    if (stamp is None and not capture) or snapshot:
         partial = sorted(set(found.units) & set(expected))
         errors += [f"{key} is on disk, but results/ is not materialized (interrupted materialize?)" for key in partial]
-        if arguments.materialized:
+        if materialized:
             errors.append("results/ is not materialized")
     else:
-        entries = sorted(entry for bundle in bundles for entry in bundle.entries())
-        if stamp["digest"] != layout_digest(results):
-            errors.append(f"results/{STAMP} does not match the bundles and dictionaries present")
-        if stamp["units"] != entries:
-            errors.append(f"results/{STAMP} does not list the units of the bundles present")
+        if capture:
+            files = layout_files(results)
+            if identities.layout.keys() != set(files):
+                errors.append("layout does not match the decoded bundles and dictionaries")
+                identities.digest = None
+            else:
+                identities.digest = digest_layout(files, map(identities.hashes.__getitem__, files))
+        if stamp is not None:
+            if stamp["digest"] != (identities.digest if capture else layout_digest(results)):
+                errors.append(f"results/{STAMP} does not match the bundles and dictionaries present")
+            if stamp["units"] != bundle_entries(bundles):
+                errors.append(f"results/{STAMP} does not list the units of the bundles present")
         ordered = [expected[key] for key in sorted(expected)]
-        for bundle, (state, problems) in zip(ordered, unit_states(results, ordered, arguments.jobs)):
+        for bundle, (state, problems) in zip(ordered, unit_states(results, ordered, jobs, identities)):
             key = bundle.unit.key
             if state != "match":
                 errors.append(f"{key} is {'not materialized' if state == 'absent' else 'not as bundled'}"
                               + (": " + ", ".join(problems[:5]) if problems else ""))
+    if capture:
+        identities.reusable = reusable and len(errors) == before_index
+    return errors, warnings, bundles, referenced, identities
+
+
+def command_check(arguments):
+    results = arguments.results
+    found = scan(results)
+    if not bundled_p(results):
+        errors = scan_errors(results, found, arguments.snapshot)
+        if arguments.materialized:
+            errors.append("--materialized given, but results/ is in the plain layout")
+        return report(errors, f"check: plain layout, {len(found.units)} acquisition unit(s), nothing bundled")
+    fast = (arguments.materialized and arguments.reader and not arguments.git and not arguments.snapshot
+            and os.getenv("TTEST_EVIDENCE_FULL") != "1")
+    stamp = read_stamp(results, identity=fast)
+    warnings = []
+    if fast and fast_verdict(results, stamp, arguments.jobs, found=found, warnings=warnings) is None:
+        for warning in warnings:
+            print(warning, file=sys.stderr)
+        return report([], f"check: bundled layout, {len(found.bundles)} bundle(s), "
+                      f"{stamp['identity']['media']} media file(s), materialized")
+    dictionaries = {}
+    errors, warnings, bundles, referenced, _ = verify_tree(
+        results, found, stamp, arguments.jobs, reader=arguments.reader, materialized=arguments.materialized,
+        snapshot=arguments.snapshot, dictionaries=dictionaries)
+    for warning in warnings:
+        print(warning, file=sys.stderr)
     if arguments.git:
         tracked = tracked_files(results)
         errors += [f"{relative} is a plain acquisition file tracked by git"

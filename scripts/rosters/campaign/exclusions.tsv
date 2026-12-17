@@ -1,0 +1,92 @@
+subject	standard	behaviour	cases	class	reason
+alacritty	dec-vt102	dec-vt100/charset/scs-uk-set-shows-pound	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+alacritty	dec-vt102	dec-vt100/charset/special-graphics-draws-lines	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+alacritty	dec-vt102	dec-vt100/cursor/decsc-saves-character-set	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+alacritty	dec-vt102	dec-vt100/rendering/decswl-draws-single-width-again	2	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+alacritty	dec-vt102	dec-vt100/rendering/erase-draws-single-width-again	3	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+alacritty	dec-vt102	ecma-35/designation/designation-survives-locking-shifts	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+alacritty	dec-vt102	ecma-35/designation/locking-shifts-invoke-g0-and-g1	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+alacritty	dec-vt102	ecma-35/designation/scs-into-g0-takes-effect-at-once	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+alacritty	dec-vt102	ecma-35/designation/scs-into-g1-waits-for-shift-out	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+alacritty	dec-vt102	ecma-35/invocation/ls2-invokes-g2-until-shift-in	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+alacritty	dec-vt102	ecma-35/invocation/ls3-invokes-g3-until-shift-in	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+alacritty	dec-vt102	ecma-35/invocation/ss2-invokes-g2-for-one-character	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+alacritty	dec-vt102	ecma-35/invocation/ss3-invokes-g3-for-one-character	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+foot	dec-vt102	dec-vt100/charset/scs-uk-set-shows-pound	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+foot	dec-vt102	dec-vt100/charset/special-graphics-draws-lines	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+foot	dec-vt102	dec-vt100/cursor/decsc-saves-character-set	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+foot	dec-vt102	dec-vt100/rendering/decswl-draws-single-width-again	2	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+foot	dec-vt102	dec-vt100/rendering/erase-draws-single-width-again	3	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+foot	dec-vt102	ecma-35/designation/designation-survives-locking-shifts	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+foot	dec-vt102	ecma-35/designation/locking-shifts-invoke-g0-and-g1	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+foot	dec-vt102	ecma-35/designation/scs-into-g0-takes-effect-at-once	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+foot	dec-vt102	ecma-35/designation/scs-into-g1-waits-for-shift-out	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+foot	dec-vt102	ecma-35/invocation/ls2-invokes-g2-until-shift-in	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+foot	dec-vt102	ecma-35/invocation/ls3-invokes-g3-until-shift-in	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+foot	dec-vt102	ecma-35/invocation/ss2-invokes-g2-for-one-character	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+foot	dec-vt102	ecma-35/invocation/ss3-invokes-g3-for-one-character	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+ghostty	dec-vt102	dec-vt100/charset/scs-uk-set-shows-pound	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+ghostty	dec-vt102	dec-vt100/charset/special-graphics-draws-lines	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+ghostty	dec-vt102	dec-vt100/cursor/decsc-saves-character-set	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+ghostty	dec-vt102	dec-vt100/rendering/decswl-draws-single-width-again	2	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+ghostty	dec-vt102	dec-vt100/rendering/erase-draws-single-width-again	3	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+ghostty	dec-vt102	ecma-35/designation/designation-survives-locking-shifts	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+ghostty	dec-vt102	ecma-35/designation/locking-shifts-invoke-g0-and-g1	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+ghostty	dec-vt102	ecma-35/designation/scs-into-g0-takes-effect-at-once	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+ghostty	dec-vt102	ecma-35/designation/scs-into-g1-waits-for-shift-out	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+ghostty	dec-vt102	ecma-35/invocation/ls2-invokes-g2-until-shift-in	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+ghostty	dec-vt102	ecma-35/invocation/ls3-invokes-g3-until-shift-in	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+ghostty	dec-vt102	ecma-35/invocation/ss2-invokes-g2-for-one-character	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+ghostty	dec-vt102	ecma-35/invocation/ss3-invokes-g3-for-one-character	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+kitty	dec-vt102	dec-vt100/charset/scs-uk-set-shows-pound	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+kitty	dec-vt102	dec-vt100/charset/special-graphics-draws-lines	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+kitty	dec-vt102	dec-vt100/cursor/decsc-saves-character-set	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+kitty	dec-vt102	dec-vt100/rendering/decswl-draws-single-width-again	2	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+kitty	dec-vt102	dec-vt100/rendering/erase-draws-single-width-again	3	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+kitty	dec-vt102	ecma-35/designation/designation-survives-locking-shifts	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+kitty	dec-vt102	ecma-35/designation/locking-shifts-invoke-g0-and-g1	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+kitty	dec-vt102	ecma-35/designation/scs-into-g0-takes-effect-at-once	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+kitty	dec-vt102	ecma-35/designation/scs-into-g1-waits-for-shift-out	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+kitty	dec-vt102	ecma-35/invocation/ls2-invokes-g2-until-shift-in	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+kitty	dec-vt102	ecma-35/invocation/ls3-invokes-g3-until-shift-in	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+kitty	dec-vt102	ecma-35/invocation/ss2-invokes-g2-for-one-character	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+kitty	dec-vt102	ecma-35/invocation/ss3-invokes-g3-for-one-character	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+wezterm	dec-vt102	dec-vt100/charset/scs-uk-set-shows-pound	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+wezterm	dec-vt102	dec-vt100/charset/special-graphics-draws-lines	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+wezterm	dec-vt102	dec-vt100/cursor/decsc-saves-character-set	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+wezterm	dec-vt102	dec-vt100/rendering/decswl-draws-single-width-again	2	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+wezterm	dec-vt102	dec-vt100/rendering/erase-draws-single-width-again	3	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+wezterm	dec-vt102	ecma-35/designation/designation-survives-locking-shifts	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+wezterm	dec-vt102	ecma-35/designation/locking-shifts-invoke-g0-and-g1	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+wezterm	dec-vt102	ecma-35/designation/scs-into-g0-takes-effect-at-once	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+wezterm	dec-vt102	ecma-35/designation/scs-into-g1-waits-for-shift-out	3	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+wezterm	dec-vt102	ecma-35/invocation/ls2-invokes-g2-until-shift-in	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+wezterm	dec-vt102	ecma-35/invocation/ls3-invokes-g3-until-shift-in	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+wezterm	dec-vt102	ecma-35/invocation/ss2-invokes-g2-for-one-character	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+wezterm	dec-vt102	ecma-35/invocation/ss3-invokes-g3-for-one-character	2	held-glyph-pair	the existing m4-glyph selection stands; a static run would displace it with a result that has no glyph observer
+rio	dec-vt102	dec-vt100/charset/scs-uk-set-shows-pound	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+rio	dec-vt102	dec-vt100/charset/special-graphics-draws-lines	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+rio	dec-vt102	dec-vt100/cursor/decsc-saves-character-set	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+rio	dec-vt102	dec-vt100/rendering/decswl-draws-single-width-again	2	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+rio	dec-vt102	dec-vt100/rendering/erase-draws-single-width-again	3	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+rio	dec-vt102	ecma-35/designation/designation-survives-locking-shifts	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+rio	dec-vt102	ecma-35/designation/locking-shifts-invoke-g0-and-g1	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+rio	dec-vt102	ecma-35/designation/scs-into-g0-takes-effect-at-once	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+rio	dec-vt102	ecma-35/designation/scs-into-g1-waits-for-shift-out	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+rio	dec-vt102	ecma-35/invocation/ls2-invokes-g2-until-shift-in	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+rio	dec-vt102	ecma-35/invocation/ls3-invokes-g3-until-shift-in	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+rio	dec-vt102	ecma-35/invocation/ss2-invokes-g2-for-one-character	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+rio	dec-vt102	ecma-35/invocation/ss3-invokes-g3-for-one-character	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+contour	dec-vt102	dec-vt100/charset/scs-uk-set-shows-pound	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+contour	dec-vt102	dec-vt100/charset/special-graphics-draws-lines	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+contour	dec-vt102	dec-vt100/cursor/decsc-saves-character-set	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+contour	dec-vt102	dec-vt100/rendering/decswl-draws-single-width-again	2	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+contour	dec-vt102	dec-vt100/rendering/erase-draws-single-width-again	3	no-counted-case	only :glyph-scaled and demo cases; the scaled observer is admitted on the eight UTF-8 xterm subjects only
+contour	dec-vt102	ecma-35/designation/designation-survives-locking-shifts	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+contour	dec-vt102	ecma-35/designation/locking-shifts-invoke-g0-and-g1	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+contour	dec-vt102	ecma-35/designation/scs-into-g0-takes-effect-at-once	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+contour	dec-vt102	ecma-35/designation/scs-into-g1-waits-for-shift-out	3	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+contour	dec-vt102	ecma-35/invocation/ls2-invokes-g2-until-shift-in	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+contour	dec-vt102	ecma-35/invocation/ls3-invokes-g3-until-shift-in	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+contour	dec-vt102	ecma-35/invocation/ss2-invokes-g2-for-one-character	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter
+contour	dec-vt102	ecma-35/invocation/ss3-invokes-g3-for-one-character	2	no-admitted-profile	the glyph observer needs m4-glyph, which is not admitted for this adapter

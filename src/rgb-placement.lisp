@@ -1,6 +1,9 @@
 (in-package #:ttest)
 
+(defparameter *library-display-reason* '(:by-design "This library does not render the terminal display."))
+
 (defun rgb-placement-scope (run-id session environment semantic-config e2e)
+  (when (eq :library (getf e2e :role)) (return-from rgb-placement-scope :library))
   (let ((controller (session-controller session)))
     (when (and e2e (control-capability-p controller :screenshot) (equal run-id (controller-run controller))
                (environment-p environment) semantic-config
@@ -32,12 +35,14 @@
       (error "RGB placement needs exact selected-case scope and measured cell geometry"))
     size))
 
-(defun rgb-placement-draw-marker (session nonce)
-  (apply #'session-send session
-         (append '((:csi "18;1" #\H))
-                 (loop for bit in (rgb-placement-marker-bits nonce)
-                       append (list (list :csi (if bit "7" "0") #\m) '(:text " ")))
-                 '((:csi "0" #\m) (:csi "20;1" #\H)))))
+(defun rgb-placement-marker-forms (nonce)
+  (let ((bits (rgb-placement-marker-bits (or nonce 0))))
+    (append '((:csi "18;1" #\H))
+            (if nonce
+                (append (loop for bit in bits append (list (list :csi (if bit "7" "0") #\m) '(:text " ")))
+                        '((:csi "0" #\m)))
+                (list '(:csi "0" #\m) (list :text (make-string (length bits) :initial-element #\Space))))
+            '((:csi "20;1" #\H)))))
 
 (defun rgb-placement-capture (session name nonce size)
   (let* ((epoch (session-geometry-epoch session))
@@ -45,8 +50,7 @@
          (directory (uiop:pathname-directory-pathname file))
          (relative (format nil "captures/~A.png" (file-name-safe (evidence-stem *executing-case-id* name)))))
     (when (probe-file (merge-pathnames relative directory)) (error "RGB capture path already exists"))
-    (if nonce (rgb-placement-draw-marker session nonce)
-        (session-send session '(:csi "18;1" #\H) '(:csi "2" #\K) '(:csi "20;1" #\H)))
+    (apply #'session-send session (rgb-placement-marker-forms nonce))
     (multiple-value-bind (items note) (take-snapshot session *executing-case-id* :name name)
       (let* ((item (first items)) (metadata (getf item :capture))
              (crop (getf *rgb-placement-environment* :crop)))
@@ -93,6 +97,7 @@
 
 (defun rgb-placement-reference (session arguments env)
   (declare (ignore arguments))
+  (when (eq :library *rgb-placement-environment*) (return-from rgb-placement-reference :pass))
   (setf *rgb-placement-reference*
         (handler-case
             (let ((size (rgb-placement-geometry (env-geometry env))) (nonce (parse-integer (print-nonce) :radix 16)))
@@ -107,6 +112,9 @@
 (defun expect-rgb-placement (session arguments env)
   (declare (ignore arguments))
   (let ((expected '(:rgb-placement :opaque-rgb-16x16)))
+    (when (eq :library *rgb-placement-environment*)
+      (setf *rgb-placement-unobservable-reason* *library-display-reason*)
+      (return-from expect-rgb-placement (values :unobservable nil expected (second *library-display-reason*) 4)))
     (handler-case
         (let* ((size (rgb-placement-geometry (env-geometry env))) (reference *rgb-placement-reference*)
                (nonce (loop for candidate = (parse-integer (print-nonce) :radix 16)

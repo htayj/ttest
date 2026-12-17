@@ -1006,9 +1006,11 @@
       (:fail (destructuring-bind (red green blue) (getf observed :wrong-pixels-per-block)
                (let* ((outside (getf observed :outside-changes))
                       (outside-only (and (zerop red) (zerop green) (zerop blue) (plusp outside))))
-                 (format nil "the three squares were ~Adrawn exactly as placed: ~D of the 256 pixels of the red square, ~D of the green and ~D of the blue had the wrong colour, and ~D pixel~:P changed elsewhere on the screen~A"
-                         (if outside-only "" "not ") red green blue outside
-                         (if outside-only ", which the test does not allow" "")))))
+                 (if outside-only
+                     (format nil "all three squares were exact; ~D pixel~:P changed elsewhere on the screen, which the test does not allow"
+                             outside)
+                     (format nil "the three squares were not drawn exactly as placed: ~D of the 256 pixels of the red square, ~D of the green and ~D of the blue had the wrong colour, and ~D pixel~:P changed elsewhere on the screen"
+                             red green blue outside)))))
       ((:unsupported :not-applicable)
        "the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this")
       (t (case (getf observed :query)
@@ -1018,12 +1020,17 @@
                   "the terminal did not answer a question the test needed to check this"
                   "the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked")))))))
 
+(defun rgb-placement-without-display-p (entry result)
+  (and (rgb-placement-expected-p result) (eq :unobservable (result-outcome result))
+       (eq :by-design (first (scorecard-result-reason entry result)))))
+
 (defun result-problem-inlines (result &optional entry)
   (when (glyph-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-result-text result))))
   (when (glyph-scaled-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-scaled-result-text result))))
   (when (and (rgb-placement-expected-p result)
+             (not (rgb-placement-without-display-p entry result))
              (member (result-outcome result) '(:fail :unsupported :not-applicable :unobservable)))
     (return-from result-problem-inlines (inlines (rgb-placement-result-text result entry))))
   (when (and (eq :unobservable (result-outcome result)) (consp (result-observed result))
@@ -1379,7 +1386,8 @@
                                   (getf entry :unmet-assumptions)))
          (list (list :paragraph (inlines "That in turn relies on " (blocker-inlines blocker)
                                          (format nil ", which ~A on this terminal." (blocker-outcome-text blocker)))))))
-     (when (some (lambda (result) (and (result-evidence result) (not (glyph-family-observation result)))) unscored)
+     (when (some (lambda (result) (and (result-evidence result) (not (glyph-family-observation result))
+                                       (not (rgb-placement-without-display-p entry result)))) unscored)
        (list (list :paragraph
                    (inlines "The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against "
                             (list :em "What you should see") "."))))
@@ -1413,6 +1421,7 @@
          (stated-verdicts (mapcar #'result-outcome stated))
          (pending (remove-if (lambda (result)
                                (or (null (result-visual result))
+                                   (rgb-placement-without-display-p entry result)
                                    (member (result-visual-outcome result) stated-verdicts)))
                              (getf entry :results))))
     (cond ((null pending) nil)
@@ -1594,9 +1603,17 @@
       (list (test-lines-block (mapcar (lambda (result) (list result (inlines (glyph-scaled-result-text result))))
                                       passes))))))
 
+(defparameter *rgb-placement-illustration*
+  (format nil "        col 10    col 20    col 30~%        v         v         v~%row 12  RED       GREEN     BLUE~%~%Every other cell stays blank: no text, no cursor.~%"))
+
 (defun rgb-placement-card-blocks (results)
-  (when (some (lambda (result) (and (rgb-placement-expected-p result) (eq :pass (result-outcome result)))) results)
-    (list (list :paragraph (inlines "ttest took one picture just before the squares were drawn and one after, each with a fresh light-and-dark strip so that an old picture cannot pass for a new one. In the later picture every pixel of the three squares has exactly the colour that was sent, and no other pixel changed. No stored reference picture is used.")))))
+  (append
+   (when (some #'rgb-placement-expected-p results)
+     (list (list :paragraph (inlines '(:strong "Illustration, not scored:")
+                                     " drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen."))
+           (list :code-block *rgb-placement-illustration*)))
+   (when (some (lambda (result) (and (rgb-placement-expected-p result) (eq :pass (result-outcome result)))) results)
+     (list (list :paragraph (inlines "ttest took one picture just before the squares were drawn and one after, each with a fresh light-and-dark strip so that an old picture cannot pass for a new one. In the later picture every pixel of the three squares has exactly the colour that was sent, and no other pixel changed. No stored reference picture is used."))))))
 
 (defun scaled-class-label (entry)
   (let ((outcome (getf entry :scaled-class)))

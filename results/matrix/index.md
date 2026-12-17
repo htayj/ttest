@@ -56,6 +56,7 @@ Each row records a selected case on two cold runs. Selections overlap and may in
 - [ghostty-vt--dec-vt420](ghostty-vt--dec-vt420.md)
 - [ghostty-vt--dec-vt52](ghostty-vt--dec-vt52.md)
 - [ghostty-vt--dec-vt520](ghostty-vt--dec-vt520.md)
+- [ghostty-vt--kitty](ghostty-vt--kitty.md)
 - [ghostty-vt--osc8-hyperlinks](ghostty-vt--osc8-hyperlinks.md)
 - [inetutils-telnet--telnet-nvt](inetutils-telnet--telnet-nvt.md)
 - [kitty--bracketed-paste](kitty--bracketed-paste.md)

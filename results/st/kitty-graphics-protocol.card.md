@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| 🚫 unsupported | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
+| 🚫 unsupported | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
 | 🚫 unsupported | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | 🚫 unsupported | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -27,32 +27,42 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## 🚫 Red, green and blue squares at the labelled positions
+## 🚫 Red, green and blue squares on an otherwise blank screen
 
-Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files.
+Programs can draw pictures at the text cursor. This test clears the screen, hides the cursor and puts one solid red, one solid green and one solid blue square in a row, using small raw pictures rather than image files. Nothing else is written on the screen, so the squares carry no labels there; the labelled illustration on this page shows where each one belongs. A reply from the terminal only confirms that it accepted a picture, so the squares themselves are checked.
 
-**What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
+**What you should see:** In the final rgb-blocks picture the screen is blank apart from three opaque squares, each exactly 16 pixels wide and 16 pixels high, with no scaling or transparency: red with its top-left corner at row 12, column 10; green at row 12, column 20; blue at row 12, column 30. There is no text, no cursor and no picture anywhere else, and any other pixel that changes fails the test. The scoring frames contain a light-and-dark freshness strip on row 18 that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on st in an isolated X11 window (test scored)](../media/7a/7a181972b779d140c85406b27253ea834ed22e07f372629bf118c8bf05039aa0.png)
+![Red, green and blue squares on an otherwise blank screen on st in an isolated X11 window (test scored)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Red, green and blue squares at the labelled positions on st in an isolated X11 window (test scored)](../media/e4/e408d889fe563604f5f40b6fe71dd93d4406a765022aa1632c100a3dd1c9da3f.png)
+![Red, green and blue squares on an otherwise blank screen on st in an isolated X11 window (test scored)](../media/ab/abd4550063dda7b57980ce7973b472443463495c102af684f9e5f24c1c5ab99f.png)
 
-![Red, green and blue squares at the labelled positions on st in an isolated X11 window (test scored)](../media/4b/4b09b9234d5ea022ae069196528ea1d8edf259c7840a4893ab946cd570922a52.png)
+![Red, green and blue squares on an otherwise blank screen on st in an isolated X11 window (test scored)](../media/c8/c86819bc5e8b88db0ef7b11adeec62307bbd122aed9b70681515eef55a0bc18c.png)
 
-![Red, green and blue squares at the labelled positions on st in an isolated X11 window (test scored)](../media/7a/7a181972b779d140c85406b27253ea834ed22e07f372629bf118c8bf05039aa0.png)
+![Red, green and blue squares on an otherwise blank screen on st in an isolated X11 window (test scored)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Red, green and blue squares at the labelled positions on st in an isolated X11 window (test demo)](../media/7a/7a181972b779d140c85406b27253ea834ed22e07f372629bf118c8bf05039aa0.png)
+![Red, green and blue squares on an otherwise blank screen on st in an isolated X11 window (test demo)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Red, green and blue squares at the labelled positions on st in an isolated X11 window (test demo)](../media/1e/1e54a5a6d43fafb09d779b8853e63d309585b5baac71214e7727bef869c69756.png)
+![Red, green and blue squares on an otherwise blank screen on st in an isolated X11 window (test demo)](../media/6a/6a7ff0bad88dcc80c7107f7396bbebf7f96c7e1a2a1594e9f0906401038a2324.png)
 
-![Red, green and blue squares at the labelled positions on st in an isolated X11 window (test demo)](../media/d5/d5475568bc421f2eeda3e2b97e594857667b2599bc6c646479c5817c364eec50.png)
+![Red, green and blue squares on an otherwise blank screen on st in an isolated X11 window (test demo)](../media/e6/e6fb776160f83bb02f35502552fbb4fea1060e3ffdf9c28da090d2afe07217eb.png)
 
-![Red, green and blue squares at the labelled positions on st in an isolated X11 window (test demo)](../media/7a/7a181972b779d140c85406b27253ea834ed22e07f372629bf118c8bf05039aa0.png)
+![Red, green and blue squares on an otherwise blank screen on st in an isolated X11 window (test demo)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
 **What went wrong**
 
 - Test *scored*: the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this
 - Test *demo*: the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this
+
+**Illustration, not scored:** drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen.
+
+```
+        col 10    col 20    col 30
+        v         v         v
+row 12  RED       GREEN     BLUE
+
+Every other cell stays blank: no text, no cursor.
+```
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -62,9 +72,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T022918Z-0bb1`, primary cold run of a paired acquisition, recorded 2026-12-01T02:29:18Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f8b636303a457ab1696bf54fe943ba1363786484`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 47132aa97e85e3f50488f8dd51224966cd34ff0d524d1f6b538bdcc023455ac4.
+- Run `2026-12-17T104731Z-60e8`, primary cold run of a paired acquisition, recorded 2026-12-17T10:47:31Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `79926c90103bbbd6c857992f37519ac7bcf378f0`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4af4c4724856c3228788d1a85c19612eb8e241a8349aad8b680db9053fbf9005.
 - Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: No placement pixels changed and no graphics reply preceded the answered DA1 sentinel
 - Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: No placement pixels changed and no graphics reply preceded the answered DA1 sentinel
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -311,7 +321,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T022918Z-0bb1`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-17T104731Z-60e8`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

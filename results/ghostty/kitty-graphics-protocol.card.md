@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ✅ pass | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
+| ✅ pass | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
 | ✅ pass | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | ✅ pass | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | ✅ pass | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -27,27 +27,37 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## ✅ Red, green and blue squares at the labelled positions
+## ✅ Red, green and blue squares on an otherwise blank screen
 
-Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files.
+Programs can draw pictures at the text cursor. This test clears the screen, hides the cursor and puts one solid red, one solid green and one solid blue square in a row, using small raw pictures rather than image files. Nothing else is written on the screen, so the squares carry no labels there; the labelled illustration on this page shows where each one belongs. A reply from the terminal only confirms that it accepted a picture, so the squares themselves are checked.
 
-**What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
+**What you should see:** In the final rgb-blocks picture the screen is blank apart from three opaque squares, each exactly 16 pixels wide and 16 pixels high, with no scaling or transparency: red with its top-left corner at row 12, column 10; green at row 12, column 20; blue at row 12, column 30. There is no text, no cursor and no picture anywhere else, and any other pixel that changes fails the test. The scoring frames contain a light-and-dark freshness strip on row 18 that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](../media/06/069444fc2dbf4f24abc146d3b919f9b14fb76fd89e80cac1340640941e7597a2.png)
+![Red, green and blue squares on an otherwise blank screen on Ghostty GUI in an isolated X11 window (test scored)](../media/3b/3b0bbef841ff809b1af7c8099cfccda4773c9de7d70202c0431622817bab5977.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](../media/ad/ad968921f16c30bc61824b2f58bf00e2f9fae6aeb3157459e729cba621f82fc8.png)
+![Red, green and blue squares on an otherwise blank screen on Ghostty GUI in an isolated X11 window (test scored)](../media/a5/a55a9a8673d60524d9ef2144345a379c22db1543bfad5ff1d49837b1df3a313f.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](../media/ac/acaa700bdc9e716c855a636393dc3cd7dbcbaf7da24ece3f570f83aeb3fc2215.png)
+![Red, green and blue squares on an otherwise blank screen on Ghostty GUI in an isolated X11 window (test scored)](../media/f8/f89cd3c73c6ff2706f40a4a9ba9a19afc2974e2271460017b88af9b6062dfd4f.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](../media/06/069444fc2dbf4f24abc146d3b919f9b14fb76fd89e80cac1340640941e7597a2.png)
+![Red, green and blue squares on an otherwise blank screen on Ghostty GUI in an isolated X11 window (test scored)](../media/3b/3b0bbef841ff809b1af7c8099cfccda4773c9de7d70202c0431622817bab5977.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](../media/06/069444fc2dbf4f24abc146d3b919f9b14fb76fd89e80cac1340640941e7597a2.png)
+![Red, green and blue squares on an otherwise blank screen on Ghostty GUI in an isolated X11 window (test demo)](../media/3b/3b0bbef841ff809b1af7c8099cfccda4773c9de7d70202c0431622817bab5977.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](../media/94/94efe9a909a5875a0468cd7ffc38872fd374bd47ad2928b66996ac94d7e7ed7b.png)
+![Red, green and blue squares on an otherwise blank screen on Ghostty GUI in an isolated X11 window (test demo)](../media/2a/2a74c27f8e1c9197bf217a27ee9be64757fb49337587d21be686c594971c9238.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](../media/d7/d7998057a4b26077961a46a3c1459fdbd5bec71da9340d2bf26b931920ae0e2a.png)
+![Red, green and blue squares on an otherwise blank screen on Ghostty GUI in an isolated X11 window (test demo)](../media/10/10c5713ba5fd8b0d9cff5010f4d20a274d154a5d05c34a4664aebf168a5b01f0.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](../media/06/069444fc2dbf4f24abc146d3b919f9b14fb76fd89e80cac1340640941e7597a2.png)
+![Red, green and blue squares on an otherwise blank screen on Ghostty GUI in an isolated X11 window (test demo)](../media/3b/3b0bbef841ff809b1af7c8099cfccda4773c9de7d70202c0431622817bab5977.png)
+
+**Illustration, not scored:** drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen.
+
+```
+        col 10    col 20    col 30
+        v         v         v
+row 12  RED       GREEN     BLUE
+
+Every other cell stays blank: no text, no cursor.
+```
 
 ttest took one picture just before the squares were drawn and one after, each with a fresh light-and-dark strip so that an old picture cannot pass for a new one. In the later picture every pixel of the three squares has exactly the colour that was sent, and no other pixel changed. No stored reference picture is used.
 
@@ -59,9 +69,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T022630Z-f601`, primary cold run of a paired acquisition, recorded 2026-12-01T02:26:30Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f8b636303a457ab1696bf54fe943ba1363786484`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
+- Run `2026-12-17T104415Z-754a`, primary cold run of a paired acquisition, recorded 2026-12-17T10:44:15Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `79926c90103bbbd6c857992f37519ac7bcf378f0`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 147aa70734d4526ee5b59be534e0e6eaaf8c5176ce6a083ff7001bc09fb06c5c.
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -294,7 +304,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T022630Z-f601`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-17T104415Z-754a`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`

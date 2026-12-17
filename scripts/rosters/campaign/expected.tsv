@@ -1,0 +1,9 @@
+part	standard	generations	roots	prerequisites	instances	behaviours	draft_roots	animated
+e1	ecma-48	7	80	0	160	27	0	0
+e2	ecma-48	7	62	9	142	24	0	3
+s1	dec-vt102	7	99	0	198	31	19	0
+s2	dec-vt102	7	78	19	194	26	21	1
+s3	dec-vt102	7	80	19	198	25	0	1
+s4	dec-vt102	7	92	6	196	34	6	2
+subject	all	6	491	53	1088	167	46	7
+campaign	all	42	3437	371	7616	1169	322	49

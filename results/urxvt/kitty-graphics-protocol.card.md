@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❔ not checked yet | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | 🚫 unsupported | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | 🚫 unsupported | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -27,34 +27,44 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## ❔ Red, green and blue squares at the labelled positions
+## ❔ Red, green and blue squares on an otherwise blank screen
 
-Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files.
+Programs can draw pictures at the text cursor. This test clears the screen, hides the cursor and puts one solid red, one solid green and one solid blue square in a row, using small raw pictures rather than image files. Nothing else is written on the screen, so the squares carry no labels there; the labelled illustration on this page shows where each one belongs. A reply from the terminal only confirms that it accepted a picture, so the squares themselves are checked.
 
-**What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
+**What you should see:** In the final rgb-blocks picture the screen is blank apart from three opaque squares, each exactly 16 pixels wide and 16 pixels high, with no scaling or transparency: red with its top-left corner at row 12, column 10; green at row 12, column 20; blue at row 12, column 30. There is no text, no cursor and no picture anywhere else, and any other pixel that changes fails the test. The scoring frames contain a light-and-dark freshness strip on row 18 that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](../media/71/71a9a156f93ea74922e5a772d42a6b3666dc9cfd266a67e7d0e02fa88c756579.png)
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/71/71a9a156f93ea74922e5a772d42a6b3666dc9cfd266a67e7d0e02fa88c756579.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](../media/d8/d8cfdd20705ac30b78814178b1af59737877162bd25938804e64e820657f3a81.png)
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/f8/f8736f2ece70acede0c016cdf0feddc396dd66dc7145c62c91abdffac5f9ed4d.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](../media/2a/2a2489a4c0aca1fda9e459960a3e6b8f4bfae128ba587006fc0e8fdc33aa02d2.png)
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/c6/c67c9504440318ab132cc5995d2106c457332053cc0202c86cae2aa65d25b3e0.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](../media/55/55fc10c291ac90b4110e53631a995d2e78e88e48c9fd58c11360f9e09ed4bf66.png)
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/d9/d9b833cc658be76052ae293d8802fc0da67b82dd42de78206fbedad3051509ac.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](../media/0d/0d2e187d72b65b3c6131cee3179f229833ab1fd0c0a4e3a9a7dfce19dde5f194.png)
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test demo)](../media/0d/0d2e187d72b65b3c6131cee3179f229833ab1fd0c0a4e3a9a7dfce19dde5f194.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](../media/be/be59f1d165d4dd38c854bc66d34583d12a1ea3268f5a26f4b8e88a7b45274e75.png)
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test demo)](../media/dc/dc4978a4ea2f790ab814d4f06e632759b390206cb1a8a0341d2ff645e0908d1a.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](../media/66/66bd1a071447492188405426b8a12542d172f02c486adc63ab14f752c78f9763.png)
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test demo)](../media/46/466ce4b75e6153d104c1eb9b3852c48b634f852b00cf90f613e670350ab14831.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](../media/4e/4ef9bb5a8ea1e664ce5c50198cf80f3440d4055bb59c159aed8ce85e33025550.png)
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test demo)](../media/3f/3fddc2b338812118fc815ef48e33547f656ea81c0b602293ba021856f360ea4e.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked
-- Test *demo*: the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked
+- Test *scored*: the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew
+- Test *demo*: the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew
+
+**Illustration, not scored:** drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen.
+
+```
+        col 10    col 20    col 30
+        v         v         v
+row 12  RED       GREEN     BLUE
+
+Every other cell stays blank: no text, no cursor.
+```
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -64,13 +74,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T022940Z-ce07`, primary cold run of a paired acquisition, recorded 2026-12-01T02:29:40Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f8b636303a457ab1696bf54fe943ba1363786484`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b485ae55b8d6c6f616353bba3719a79abca9aac5f6a040b9fbd63f01d0e9b306.
-- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: RGB placement unobservable: RGB placement frames disagree in geometry, fiducials or final presentation
-- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: RGB placement unobservable: RGB placement frames disagree in geometry, fiducials or final presentation
+- Run `2026-12-17T104800Z-71e8`, primary cold run of a paired acquisition, recorded 2026-12-17T10:48:00Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `79926c90103bbbd6c857992f37519ac7bcf378f0`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ff0b2619390a43ab139522aa72fb579c452dbeca5f9b2fb73bdc54fde1de75bb.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: Graphics query did not return the expected identified reply
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: Graphics query did not return the expected identified reply
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
 
 </details>
 
@@ -334,7 +346,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T022940Z-ce07`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-17T104800Z-71e8`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —

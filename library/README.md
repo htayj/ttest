@@ -560,7 +560,7 @@ kitty terminal graphics protocol (APC G) has 8 behaviours, all of its own, liste
 
 | behaviour | what it is | exemplar |
 |---|---|---|
-| [Red, green and blue squares at the labelled positions](kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md) <sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · draft</sub> | Programs can draw pictures at the text cursor. | kitty in an isolated X11 window (not captured yet) |
+| [Red, green and blue squares on an otherwise blank screen](kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md) <sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · draft</sub> | Programs can draw pictures at the text cursor. | kitty in an isolated X11 window (not captured yet) |
 | [Trying a tiny picture without keeping it](kitty-graphics-protocol/graphics/query-rgb-replies/README.md) <sub>`kitty-graphics-protocol/graphics/query-rgb-replies` · verified</sub> | A program can send one red dot as a trial picture. | kitty in an isolated X11 window |
 | [Rejecting two conflicting picture identifiers](kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix/README.md) <sub>`kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix` · verified</sub> | A picture request cannot name both an exact image and an image number. | kitty in an isolated X11 window |
 | [A trial picture is not saved for later display](kitty-graphics-protocol/graphics/query-does-not-store/README.md) <sub>`kitty-graphics-protocol/graphics/query-does-not-store` · verified</sub> | Trying a picture is different from saving it. | kitty in an isolated X11 window |
