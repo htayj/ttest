@@ -1,0 +1,15 @@
+scope	subject	standard	cap	draft
+alacritty/ecma-48	alacritty	ecma-48	nil	t
+alacritty/dec-vt102	alacritty	dec-vt102	nil	t
+foot/ecma-48	foot	ecma-48	nil	t
+foot/dec-vt102	foot	dec-vt102	nil	t
+ghostty/ecma-48	ghostty	ecma-48	nil	t
+ghostty/dec-vt102	ghostty	dec-vt102	nil	t
+kitty/ecma-48	kitty	ecma-48	nil	t
+kitty/dec-vt102	kitty	dec-vt102	nil	t
+wezterm/ecma-48	wezterm	ecma-48	nil	t
+wezterm/dec-vt102	wezterm	dec-vt102	nil	t
+rio/ecma-48	rio	ecma-48	nil	t
+rio/dec-vt102	rio	dec-vt102	nil	t
+contour/ecma-48	contour	ecma-48	nil	t
+contour/dec-vt102	contour	dec-vt102	nil	t

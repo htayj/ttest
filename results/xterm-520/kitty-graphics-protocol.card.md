@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| 🚫 unsupported | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
+| 🚫 unsupported | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
 | 🚫 unsupported | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | 🚫 unsupported | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -27,32 +27,42 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## 🚫 Red, green and blue squares at the labelled positions
+## 🚫 Red, green and blue squares on an otherwise blank screen
 
-Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files.
+Programs can draw pictures at the text cursor. This test clears the screen, hides the cursor and puts one solid red, one solid green and one solid blue square in a row, using small raw pictures rather than image files. Nothing else is written on the screen, so the squares carry no labels there; the labelled illustration on this page shows where each one belongs. A reply from the terminal only confirms that it accepted a picture, so the squares themselves are checked.
 
-**What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
+**What you should see:** In the final rgb-blocks picture the screen is blank apart from three opaque squares, each exactly 16 pixels wide and 16 pixels high, with no scaling or transparency: red with its top-left corner at row 12, column 10; green at row 12, column 20; blue at row 12, column 30. There is no text, no cursor and no picture anywhere else, and any other pixel that changes fails the test. The scoring frames contain a light-and-dark freshness strip on row 18 that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT520 (test scored)](../media/ff/ffa9b375aa0003067ba9b67f1d0dce6c418db7be11083949102e3b3d8533a750.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as a VT520 (test scored)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT520 (test scored)](../media/2f/2ff0827c225d92b8313d4e7417fd285db97894d0b095597a2e299d95ae21fd66.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as a VT520 (test scored)](../media/fd/fd342f2acf7b10f873d8e580883c314a4b97c8e62de6060d65df09420be16077.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT520 (test scored)](../media/d9/d9beedadd44d8126a71ace616d3b823a4c34739bed49473d1e9e80e978c3dde5.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as a VT520 (test scored)](../media/5c/5ca04a8708df07533c2eb017000376c6399e029b755ee839e3306455f3dd2ae9.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT520 (test scored)](../media/ff/ffa9b375aa0003067ba9b67f1d0dce6c418db7be11083949102e3b3d8533a750.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as a VT520 (test scored)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT520 (test demo)](../media/ff/ffa9b375aa0003067ba9b67f1d0dce6c418db7be11083949102e3b3d8533a750.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as a VT520 (test demo)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT520 (test demo)](../media/85/85a27011fb592d46f6f7d5aca42faa2fb45cb9d40f477a7a660b8634701b8976.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as a VT520 (test demo)](../media/56/56e8d85f8fd18504054655998d4dabb7beeae38dbab102afaf165e18909becc8.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT520 (test demo)](../media/bd/bd41d29ab6f122b92284e6f5de1ce2fd105ad4dc78fe8811f0489b83c8c65ed4.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as a VT520 (test demo)](../media/cb/cbc57071b34abb82f4d89000532c454645d73ed6c01c8422c695f6200b0f651a.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as a VT520 (test demo)](../media/ff/ffa9b375aa0003067ba9b67f1d0dce6c418db7be11083949102e3b3d8533a750.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as a VT520 (test demo)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
 **What went wrong**
 
 - Test *scored*: the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this
 - Test *demo*: the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this
+
+**Illustration, not scored:** drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen.
+
+```
+        col 10    col 20    col 30
+        v         v         v
+row 12  RED       GREEN     BLUE
+
+Every other cell stays blank: no text, no cursor.
+```
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -62,9 +72,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T023302Z-8b7b`, primary cold run of a paired acquisition, recorded 2026-12-01T02:33:02Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f8b636303a457ab1696bf54fe943ba1363786484`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f672d8b9bb61a75d0bdbe4a007f8d9317a608e545d1191df289cc081efc1a747.
+- Run `2026-12-17T105224Z-1994`, primary cold run of a paired acquisition, recorded 2026-12-17T10:52:24Z, level limit 5.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `79926c90103bbbd6c857992f37519ac7bcf378f0`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment fa7cfa67b76d7e57bea04a119501ff8afaec558a705686f5d457a449974e774b.
 - Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: No placement pixels changed and no graphics reply preceded the answered DA1 sentinel
 - Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: No placement pixels changed and no graphics reply preceded the answered DA1 sentinel
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -320,7 +330,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T023302Z-8b7b`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
+- Run `2026-12-17T105224Z-1994`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>64;412;0c`
 - version (XTVERSION): `XTerm(412)`

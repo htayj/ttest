@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ✅ pass | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
+| ✅ pass | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
 | ✅ pass | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | 🚫 unsupported | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -27,27 +27,37 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## ✅ Red, green and blue squares at the labelled positions
+## ✅ Red, green and blue squares on an otherwise blank screen
 
-Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files.
+Programs can draw pictures at the text cursor. This test clears the screen, hides the cursor and puts one solid red, one solid green and one solid blue square in a row, using small raw pictures rather than image files. Nothing else is written on the screen, so the squares carry no labels there; the labelled illustration on this page shows where each one belongs. A reply from the terminal only confirms that it accepted a picture, so the squares themselves are checked.
 
-**What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
+**What you should see:** In the final rgb-blocks picture the screen is blank apart from three opaque squares, each exactly 16 pixels wide and 16 pixels high, with no scaling or transparency: red with its top-left corner at row 12, column 10; green at row 12, column 20; blue at row 12, column 30. There is no text, no cursor and no picture anywhere else, and any other pixel that changes fails the test. The scoring frames contain a light-and-dark freshness strip on row 18 that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](../media/09/09e1cb55d17eabec62145c41ad38fa405d8d26bfe1ad5fd21a33f5c9266c25be.png)
+![Red, green and blue squares on an otherwise blank screen on WezTerm in an isolated X11 window (test scored)](../media/3b/3b0bbef841ff809b1af7c8099cfccda4773c9de7d70202c0431622817bab5977.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](../media/f6/f6a8458f0430d8f7ed90e7fc505642dd0cc69bb50bd93c51901b545b6f34c17c.png)
+![Red, green and blue squares on an otherwise blank screen on WezTerm in an isolated X11 window (test scored)](../media/40/4082dd44177f1d7a66c774afb2559614b967bae2f32b4b19fbeccda1dbedadea.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](../media/8b/8b78c98c0a51d7d56860bd075f869e0eeb9cadf2c0105b45887b589a5a3f28b7.png)
+![Red, green and blue squares on an otherwise blank screen on WezTerm in an isolated X11 window (test scored)](../media/a1/a1b33056565fb45b005448404b74e201f293b39c2f31591e92fa8f16ae4b7685.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test scored)](../media/09/09e1cb55d17eabec62145c41ad38fa405d8d26bfe1ad5fd21a33f5c9266c25be.png)
+![Red, green and blue squares on an otherwise blank screen on WezTerm in an isolated X11 window (test scored)](../media/3b/3b0bbef841ff809b1af7c8099cfccda4773c9de7d70202c0431622817bab5977.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](../media/09/09e1cb55d17eabec62145c41ad38fa405d8d26bfe1ad5fd21a33f5c9266c25be.png)
+![Red, green and blue squares on an otherwise blank screen on WezTerm in an isolated X11 window (test demo)](../media/3b/3b0bbef841ff809b1af7c8099cfccda4773c9de7d70202c0431622817bab5977.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](../media/26/26d9b567d2e4371ca9ef2c2e745590e51384cfc2b0f299fdf0dc9595d4fea072.png)
+![Red, green and blue squares on an otherwise blank screen on WezTerm in an isolated X11 window (test demo)](../media/8c/8c9a9c4e75509d90e5d60990e1ee5d0843d34eac0629a694194ee65d105176dd.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](../media/37/3701be6d6903053a643a1f08f35bff5187a28f605820d2093539ef2a3084e6c8.png)
+![Red, green and blue squares on an otherwise blank screen on WezTerm in an isolated X11 window (test demo)](../media/c8/c8153adcc8c98568678e289be474e56d1bfbeebd7a98424295db1316efaf2ed1.png)
 
-![Red, green and blue squares at the labelled positions on WezTerm in an isolated X11 window (test demo)](../media/09/09e1cb55d17eabec62145c41ad38fa405d8d26bfe1ad5fd21a33f5c9266c25be.png)
+![Red, green and blue squares on an otherwise blank screen on WezTerm in an isolated X11 window (test demo)](../media/3b/3b0bbef841ff809b1af7c8099cfccda4773c9de7d70202c0431622817bab5977.png)
+
+**Illustration, not scored:** drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen.
+
+```
+        col 10    col 20    col 30
+        v         v         v
+row 12  RED       GREEN     BLUE
+
+Every other cell stays blank: no text, no cursor.
+```
 
 ttest took one picture just before the squares were drawn and one after, each with a fresh light-and-dark strip so that an old picture cannot pass for a new one. In the later picture every pixel of the three squares has exactly the colour that was sent, and no other pixel changed. No stored reference picture is used.
 
@@ -59,9 +69,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T023003Z-a085`, primary cold run of a paired acquisition, recorded 2026-12-01T02:30:03Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f8b636303a457ab1696bf54fe943ba1363786484`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b31aba610f373b3fd6fb407186e32ad467a6b23be1e07cd46eb20988d32abe41.
+- Run `2026-12-17T104830Z-9899`, primary cold run of a paired acquisition, recorded 2026-12-17T10:48:30Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `79926c90103bbbd6c857992f37519ac7bcf378f0`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment c9efd85c38c71f54b58b376b4fb7b5006ffc8f442b292ba7de1270bea7633850.
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -324,7 +334,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T023003Z-a085`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-17T104830Z-9899`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

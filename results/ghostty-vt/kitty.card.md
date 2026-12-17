@@ -8,6 +8,8 @@ The newest results recorded outcomes for 30 behaviours: 26 pass, 2 fail, 1 unsup
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `kitty`</sub>
 
+Scope: cross-check only; this terminal does not declare this claim.
+
 This card covers 30 of the 49 behaviours in [kitty terminal protocol extensions](../../library/README.md#kitty). The other 19 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The overview compares only this standard's own rules; this card covers all 2 of them.
 
 ## Summary
@@ -36,7 +38,7 @@ This card covers 30 of the 49 behaviours in [kitty terminal protocol extensions]
 | ✅ pass | [Distinguishing a repeated key from its first press](#kitty-keyboard-protocol-keyboard-repeat-event) | Holding Escape sends a first press, then repeats, then a release. |
 | ✅ pass | [Replacing keyboard settings](#kitty-keyboard-protocol-keyboard-replace-flags) | A program can replace its keyboard settings instead of adding to them. |
 | ✅ pass | [Resetting settings after popping past saved levels](#kitty-keyboard-protocol-keyboard-stack-underflow) | Restoring more saved keyboard settings than exist should turn all extra features off. |
-| – cannot be checked here | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor.<br>*This library does not render the terminal display.* |
+| – cannot be checked here | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor.<br>*This library does not render the terminal display.* |
 | ✅ pass | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | ✅ pass | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -1443,17 +1445,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## – Red, green and blue squares at the labelled positions
+## – Red, green and blue squares on an otherwise blank screen
 
-Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files.
+Programs can draw pictures at the text cursor. This test clears the screen, hides the cursor and puts one solid red, one solid green and one solid blue square in a row, using small raw pictures rather than image files. Nothing else is written on the screen, so the squares carry no labels there; the labelled illustration on this page shows where each one belongs. A reply from the terminal only confirms that it accepted a picture, so the squares themselves are checked.
 
-**What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
+**What you should see:** In the final rgb-blocks picture the screen is blank apart from three opaque squares, each exactly 16 pixels wide and 16 pixels high, with no scaling or transparency: red with its top-left corner at row 12, column 10; green at row 12, column 20; blue at row 12, column 30. There is no text, no cursor and no picture anywhere else, and any other pixel that changes fails the test. The scoring frames contain a light-and-dark freshness strip on row 18 that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on libghostty-vt, Ghostty's terminal library (no window) (test scored)](../media/48/48cbc2758bf009007991fdf7af5d1c556109b780c44283b31fbe2ecccb8d240f.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-![Red, green and blue squares at the labelled positions on libghostty-vt, Ghostty's terminal library (no window) (test scored)](../media/fb/fb844755f165ac933aed3b12842a10b1922777ed84a389a48dfaa10b3891f833.svg)
+![Red, green and blue squares on an otherwise blank screen on libghostty-vt, Ghostty's terminal library (no window) (test scored)](../media/f8/f88fd97caa59aadf2011b9d2612cedabf22faf830bb82528e71316ec85ce3c12.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1462,16 +1460,6 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 ```
 24 rows x 80 columns; cursor at row 12, column 30
 +--------------------------------------------------------------------------------+
-|Red, green and blue squares at the labelled positions                           |
-|                                                                                |
-|Expected: opaque 16x16 pixel squares; no scaling or transparency.               |
-|                                                                                |
-|Red: row 12 col 10. Green: row 12 col 20. Blue: row 12 col 30.                  |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|         RED       GREEN     BLUE                                               |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -1486,32 +1474,8 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 |                                                                                |
 |                                                                                |
 |                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
-
-<details><summary>The screen as text (test scored)</summary>
-
-```
-24 rows x 80 columns; cursor at row 16, column 69
-+--------------------------------------------------------------------------------+
-|Red, green and blue squares at the labelled positions                           |
-|                                                                                |
-|Expected: opaque 16x16 pixel squares; no scaling or transparency.               |
-|                                                                                |
-|Red: row 12 col 10. Green: row 12 col 20. Blue: row 12 col 30.                  |
 |                                                                                |
 |                                                                                |
-|                                                                                |
-|                                                                                |
-|         RED       GREEN     BLUE                                               |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|Replies confirm acceptance only; inspect all three coloured squares.            |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -1525,11 +1489,7 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 </details>
 
-![Red, green and blue squares at the labelled positions on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/48/48cbc2758bf009007991fdf7af5d1c556109b780c44283b31fbe2ecccb8d240f.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-![Red, green and blue squares at the labelled positions on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/fb/fb844755f165ac933aed3b12842a10b1922777ed84a389a48dfaa10b3891f833.svg)
+![Red, green and blue squares on an otherwise blank screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/f8/f88fd97caa59aadf2011b9d2612cedabf22faf830bb82528e71316ec85ce3c12.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1538,16 +1498,6 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 ```
 24 rows x 80 columns; cursor at row 12, column 30
 +--------------------------------------------------------------------------------+
-|Red, green and blue squares at the labelled positions                           |
-|                                                                                |
-|Expected: opaque 16x16 pixel squares; no scaling or transparency.               |
-|                                                                                |
-|Red: row 12 col 10. Green: row 12 col 20. Blue: row 12 col 30.                  |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|         RED       GREEN     BLUE                                               |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -1562,32 +1512,8 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 |                                                                                |
 |                                                                                |
 |                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 16, column 69
-+--------------------------------------------------------------------------------+
-|Red, green and blue squares at the labelled positions                           |
-|                                                                                |
-|Expected: opaque 16x16 pixel squares; no scaling or transparency.               |
-|                                                                                |
-|Red: row 12 col 10. Green: row 12 col 20. Blue: row 12 col 30.                  |
 |                                                                                |
 |                                                                                |
-|                                                                                |
-|                                                                                |
-|         RED       GREEN     BLUE                                               |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|Replies confirm acceptance only; inspect all three coloured squares.            |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -1603,26 +1529,32 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **Why this could not be scored**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
 - Test *scored*: This library does not render the terminal display.
 - Test *demo*: This library does not render the terminal display.
 
+**Illustration, not scored:** drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen.
+
+```
+        col 10    col 20    col 30
+        v         v         v
+row 12  RED       GREEN     BLUE
+
+Every other cell stays blank: no text, no cursor.
+```
+
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` incomparable, `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` incomparable</sub>
+<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` –, `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` –</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T203015Z-675e`, reference run, recorded 2026-11-20T20:30:15Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-12-17T124217Z-0dc3`, primary cold run of a paired acquisition, recorded 2026-12-17T12:42:17Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c90bb50c048d8f38abb56527b221acfb3183ca57`
 - Legacy capture: rendering environment unpinned.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: This library does not render the terminal display.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: This library does not render the terminal display.
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2112,7 +2044,22 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-20T203015Z-675e`: reference run · no level limit · 30 behaviours
+- Run `2026-12-17T124217Z-0dc3`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;22c`
+- secondary device attributes (DA2): `>1;0;0c`
+- version (XTVERSION): `libghostty`
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- Run `2026-11-20T203015Z-675e`: reference run · no level limit · 29 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`
