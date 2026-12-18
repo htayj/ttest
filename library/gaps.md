@@ -13,6 +13,16 @@ Compared: Alacritty, common-term, contour, foot, Ghostty, kitty, rio, rxvt-unico
 - Emulators of hardware terminals: Genuine VT100 firmware (emulated).
 - Connection clients with no screen of their own, checked only for what they send over the connection: GNU inetutils 2.7 telnet and plink (PuTTY 0.85) as a TELNET client.
 
+## Cannot be run on this route
+
+These behaviours are selected, but the test route cannot check them. They are not terminal failures and count in neither part of passed/total.
+
+| terminal | behaviour | why | ruling |
+|---|---|---|---|
+| Ghostty GUI in an isolated X11 window | [Arrow keys switch their reports](dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) <sub>`dec-vt100/keyboard/decckm-selects-cursor-encoding`</sub> | The X11 test setup can send a key press but cannot confirm that Ghostty received it | A62 |
+| Ghostty GUI in an isolated X11 window | [The keypad can send application reports](dec-vt100/keyboard/deckpam-selects-application-keypad/README.md) <sub>`dec-vt100/keyboard/deckpam-selects-application-keypad`</sub> | The X11 test setup can send a key press but cannot confirm that Ghostty received it | A62 |
+| Ghostty GUI in an isolated X11 window | [The keypad returns to numbers](dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) <sub>`dec-vt100/keyboard/deckpnm-restores-numeric-keypad`</sub> | The X11 test setup can send a key press but cannot confirm that Ghostty received it | A62 |
+
 Disagreements: 112 behaviours in 9 groups.
 
 ## Core VT: the formal standards and the DEC terminals <sub>40 behaviours</sub>

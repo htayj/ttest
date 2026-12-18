@@ -10,7 +10,7 @@ The newest results recorded outcomes for 124 behaviours: 86 pass, 16 fail, 22 un
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 124 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 5 have not been run on Ghostty GUI in an isolated X11 window for this card.
+This card covers 124 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 2 have not been run on Ghostty GUI in an isolated X11 window for this card. 3 cannot be run on this route: [Arrow keys switch their reports](../../library/dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md), [The keypad can send application reports](../../library/dec-vt100/keyboard/deckpam-selects-application-keypad/README.md), [The keypad returns to numbers](../../library/dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) (The X11 test setup can send a key press but cannot confirm that Ghostty received it). Excluded from passed/total.
 
 ## Summary
 
