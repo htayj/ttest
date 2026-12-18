@@ -1601,6 +1601,70 @@
         ((member standard-id sections :test #'string=) (list :made-of standard-id))
         (t (list :standards (standard-row-anchor standard-id)))))
 
+(defparameter *route-gap-mark* "‡")
+
+(defvar *route-gap-catalogs* (make-hash-table :test #'eq :weakness :key :synchronized t))
+
+(defun read-route-gaps (path catalog)
+  (let ((seen (make-hash-table :test #'equal)))
+    (loop for row in (read-data-file path)
+          do (check-plist row '(:subject :behaviour :reason :ruling) path row)
+             (dolist (key '(:subject :behaviour :reason :ruling))
+               (unless (and (stringp (getf row key)) (plusp (length (getf row key))))
+                 (data-fail path row "expected a nonempty string for ~S" key)))
+             (let* ((subject (getf row :subject)) (id (getf row :behaviour))
+                    (pair (cons subject id)))
+               (unless (and (gethash subject (catalog-subjects catalog))
+                            (gethash id (catalog-behaviours catalog)))
+                 (data-fail path row "unknown route-gap subject or behaviour"))
+               (when (gethash pair seen)
+                 (data-fail path row "duplicate route gap for ~A on ~A" id subject))
+               (setf (gethash pair seen) t))
+          collect row)))
+
+(defun route-gap-declarations (catalog)
+  (when (catalog-root catalog)
+    (multiple-value-bind (rows cached) (gethash catalog *route-gap-catalogs*)
+      (if cached rows
+          (let ((path (merge-pathnames "library/route-gaps.lisp" (catalog-root catalog))))
+            (setf (gethash catalog *route-gap-catalogs*)
+                  (when (probe-file path) (read-route-gaps path catalog))))))))
+
+(defun selected-route-gaps (catalog scored projection &optional (set :provisional))
+  (let* ((run (getf scored :run))
+         (subject-id (run-subject run))
+         (rows (remove subject-id (route-gap-declarations catalog)
+                       :key (lambda (row) (getf row :subject)) :test-not #'equal)))
+    (when rows
+      (let ((selected (target-selection catalog (or (gethash subject-id (catalog-subjects catalog)) (make-subject))
+                                        (run-standard-id run) projection (score-set-statuses set)))
+            (entries (getf (getf scored :score) :behaviours)))
+        (loop for row in rows
+              for id = (getf row :behaviour)
+              when (and (find id selected :key #'behaviour-id :test #'equal)
+                        (not (find id entries :key (lambda (entry) (getf entry :id)) :test #'equal)))
+                collect row)))))
+
+(defun route-gap-name (catalog row)
+  (let* ((id (getf row :behaviour))
+         (behaviour (find-behaviour catalog id)))
+    (list :link (list :behaviour id) (or (getf (plain-fields behaviour nil) :plain-title) id))))
+
+(defun route-gap-disclosure (catalog rows)
+  (when rows
+    (let ((reasons (remove-duplicates (mapcar (lambda (row) (getf row :reason)) rows)
+                                      :test #'equal :from-end t)))
+      (inlines (format nil "~D cannot be run on this route: " (length rows))
+               (join-inlines
+                (loop for reason in reasons
+                      collect (inlines
+                               (join-inlines (loop for row in rows
+                                                   when (equal reason (getf row :reason))
+                                                     collect (route-gap-name catalog row)) ", ")
+                               " (" reason ")"))
+                "; ")
+               ". Excluded from passed/total."))))
+
 (defun card-coverage-blocks (catalog scored cells sections)
   (let* ((run (getf scored :run))
          (subject-id (run-subject run))
@@ -1613,7 +1677,8 @@
          (selected (getf coverage :selected))
          (covered (getf coverage :covered))
          (uncounted (getf coverage :uncounted))
-         (never-run (getf coverage :never-run))
+         (route-gaps (selected-route-gaps catalog scored (if own :closure :direct)))
+         (never-run (- (getf coverage :never-run) (length route-gaps)))
          (outside (getf coverage :outside))
          (unscored (- (length (effective-behaviours catalog standard-id
                                                     :bindings (subject-claim-bindings subject standard-id)))
@@ -1637,6 +1702,7 @@
                    (when (plusp never-run)
                      (format nil " The ~:[other~;remaining~] ~[~;one has~:;~:*~D have~] not been run on ~A for this card."
                              (plusp uncounted) never-run (subject-plain-name catalog subject-id)))
+                   (when route-gaps (inlines " " (route-gap-disclosure catalog route-gaps)))
                    (when (and own (plusp (getf target :selected)))
                      (format nil " The overview compares only this standard's own rules; this card covers ~A."
                              (cond ((/= (getf target :covered) (getf target :selected))
@@ -2111,21 +2177,27 @@
          (hidden (getf row :hide-ratios))
          (scored-p (plusp (getf row :determinable)))
          (partial (and (not hidden) (incomplete-coverage-p accounting)))
-         (share (and partial (derived-share-text accounting))))
+         (share (and partial (derived-share-text accounting)))
+         (gaps (getf accounting :route-gaps))
+         (route-note (when gaps (format nil "~D cannot be run on this route" (length gaps)))))
     (inlines (list :span (list :class (format nil "score score-~A~@[~A~]" (if hidden "none" (score-band row))
                                               (and partial scored-p (incomplete-coverage-class accounting)))
-                               :title (cond (hidden "Cross-check only; no score is shown")
-                                            (partial (format nil "~A; ~A" (score-tooltip row) share))
-                                            (t (score-tooltip row)))
-                               :label (and partial
-                                           (if scored-p
-                                               (format nil "~A passed; ~A" (score-fraction-text row) share)
-                                               (format nil "No score yet; ~A" share))))
+                               :title (format nil "~A~@[; ~A~]"
+                                              (cond (hidden "Cross-check only; no score is shown")
+                                                    (partial (format nil "~A; ~A" (score-tooltip row) share))
+                                                    (t (score-tooltip row)))
+                                              route-note)
+                               :label (when (or partial route-note)
+                                        (format nil "~A~@[; ~A~]~@[; ~A~]"
+                                                (if scored-p (format nil "~A passed" (score-fraction-text row)) "No score yet")
+                                                share route-note)))
                    (list :link (projected-card-target scored projection)
-                         (cond ((and hidden scored-p) (cross-check-counts row))
-                               ((thin-coverage-p row accounting) (thin-coverage-text row accounting))
-                               ((and partial scored-p) (concatenate 'string (score-fraction-text row) *incomplete-mark*))
-                               (t (score-fraction-text row))))))))
+                         (format nil "~A~A"
+                                 (cond ((and hidden scored-p) (cross-check-counts row))
+                                       ((thin-coverage-p row accounting) (thin-coverage-text row accounting))
+                                       ((and partial scored-p) (concatenate 'string (score-fraction-text row) *incomplete-mark*))
+                                       (t (score-fraction-text row)))
+                                 (if gaps *route-gap-mark* "")))))))
 
 (defun subject-anchor (subject-id)
   (format nil "terminal-~A" subject-id))
@@ -2283,6 +2355,12 @@
                                   "."
                                   "; the line under the score shows how much of the target does.")
                               " Where less than a tenth of the target has a definite result, the dot is followed by how many behaviours that apply gave one, out of how many apply."
+                              (when (some (lambda (run)
+                                            (selected-route-gaps catalog run
+                                                                 (or (nth-value 1 (standard-role catalog (run-standard-id (getf run :run))))
+                                                                     :direct)))
+                                          runs)
+                                " A double dagger (‡) means some behaviours cannot be run on this route and count in neither part of passed/total; the scorecard names them.")
                               " The first table asks whether a terminal can stand in for another, whole terminal; the second asks which standards and protocols it follows."
                               (unless repository
                                 " Hover a score for details or a column for the full name."))))
@@ -2455,9 +2533,15 @@
 (defun coverage-accounting (catalog scored projection set)
   (let ((score (getf scored :score))
         (subject-id (run-subject (getf scored :run))))
-    (target-accounting catalog (or (gethash subject-id (catalog-subjects catalog)) (make-subject))
-                       (run-standard-id (getf scored :run)) projection (score-set-statuses set)
-                       (getf score :behaviours))))
+    (multiple-value-bind (accounting reasons states)
+        (target-accounting catalog (or (gethash subject-id (catalog-subjects catalog)) (make-subject))
+                           (run-standard-id (getf scored :run)) projection (score-set-statuses set)
+                           (getf score :behaviours))
+      (let ((gaps (selected-route-gaps catalog scored projection set)))
+        (when gaps
+          (decf (getf accounting :never-run) (length gaps))
+          (setf (getf accounting :route-gaps) gaps)))
+      (values accounting reasons states))))
 
 (defun undecided-inlines (undecided states)
   (let* ((parts (loop for (state count) on states by #'cddr
@@ -2490,6 +2574,8 @@
           (undecided-inlines (getf accounting :indeterminate) states)
           (inlines (coverage-measured-text accounting row))
           (inlines (coverage-passed-text row)
+                   (when (getf accounting :route-gaps)
+                     (inlines '(:br) (route-gap-disclosure catalog (getf accounting :route-gaps))))
                    (when outside (inlines '(:br) outside))
                    (when scaled
                      (inlines '(:br) (verbatim "~A: ~D pass, ~D fail" *scaled-class-row-label*
@@ -2626,7 +2712,7 @@
                 (inlines "Each row is one cell of the overview, counted the same way. "
                          '(:em "Selected") " is every behaviour the catalogue gives that target on that terminal (verified, provisional, awaiting re-verification or draft), whether or not it has been run. Of those, "
                          '(:em "do not apply") " are left out of every share; "
-                         '(:em "never run") " have no result yet; "
+                         '(:em "never run") " have no result yet, excluding behaviours listed as unable to run on that route; "
                          '(:em "could not be decided") " were run but could not be observed, need a person, or hit an error. "
                          '(:em "Measured") " counts the behaviours that gave a definite answer, out of those that apply. "
                          '(:em "Passed") " is the score on the overview. "
@@ -2696,6 +2782,18 @@
                           (when left-out " Left out, because they do not show a terminal as it ships:"))))
      (when left-out (list (list :list left-out))))))
 
+(defun route-gap-blocks (catalog)
+  (let ((rows (route-gap-declarations catalog)))
+    (when rows
+      (list (list :heading 2 (inlines "Cannot be run on this route"))
+            (list :paragraph (inlines "These behaviours are selected, but the test route cannot check them. They are not terminal failures and count in neither part of passed/total."))
+            (list :table (mapcar #'inlines '("terminal" "behaviour" "why" "ruling"))
+                  (loop for row in rows
+                        collect (list (inlines (subject-plain-name catalog (getf row :subject)))
+                                      (inlines (route-gap-name catalog row) " " (list :sub (list :code (getf row :behaviour))))
+                                      (inlines (getf row :reason))
+                                      (inlines (getf row :ruling)))))))))
+
 (defun gaps-document (catalog cards)
   (multiple-value-bind (gaps measured) (compatibility-gaps catalog cards)
     (let ((areas (sort (remove-duplicates (append (mapcar (lambda (gap) (getf gap :area)) gaps) measured)
@@ -2717,6 +2815,7 @@
               (list :paragraph
                     (inlines "Behaviours are grouped by the feature they belong to. Each protocol and each terminal's own set of extensions is a group of its own; the formal standards and the DEC terminals built on them form one group, core VT, and the rules for how wide a character is on screen form another.")))
         (when cards (gap-subjects-blocks catalog cards))
+        (route-gap-blocks catalog)
         (if (null gaps)
             (list (list :paragraph (inlines "No two compared terminals disagree on any counted behaviour yet.")))
             (list (list :paragraph
@@ -2810,18 +2909,22 @@
   (let ((behaviour (resolved-behaviour resolved)))
     (or (resolved-plain-title resolved) (behaviour-title behaviour) (behaviour-id behaviour))))
 
-(defun compare-cell (card selected entry id)
+(defun compare-cell (card selected entry id gaps)
   (cond ((not selected) (inlines *compare-unselected-text*))
+        ((find id gaps :key (lambda (row) (getf row :behaviour)) :test #'equal)
+         (inlines (list :link (card-target card) *route-gap-mark*)))
         ((null entry) (inlines))
         (t (multiple-value-bind (class reason) (compare-cell-class entry)
              (inlines (list :link (card-target card (behaviour-anchor id)) (compare-cell-text class reason)))))))
 
-(defun compare-legend-inlines ()
+(defun compare-legend-inlines (route-gaps)
   (inlines (format nil "~{~A~^ · ~}."
                    (loop for (class text) in '((:pass "passed") (:fail "failed") (:unsupported "not supported")
                                                (:not-applicable "does not apply")
                                                (:undecided "no definite result, followed by the reason"))
                          collect (format nil "~A ~A" (cdr (assoc class *compare-marks*)) text)))
+           (when (some #'identity route-gaps)
+             (inlines " " *route-gap-mark* " cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total."))
            " A blank cell has not been run on that terminal. The last row, “" *compare-footer-label*
            "”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply."))
 
@@ -2840,6 +2943,7 @@
                                 (dolist (entry (getf (getf card :score) :behaviours) table)
                                   (setf (gethash (getf entry :id) table) entry))))
                             columns))
+           (route-gaps (mapcar (lambda (card) (selected-route-gaps catalog card projection)) columns))
            (name (standard-display-name catalog standard-id)))
       (make-document
        :title (format nil "Compare terminals: ~A" (standard-short-name standard-id))
@@ -2851,8 +2955,10 @@
                             '(:link (:overview) "overview")
                             ". A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the "
                             '(:link (:library) "behaviour library")
-                            ". Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard."))
-             (list :paragraph (compare-legend-inlines))
+                            (if (some #'identity route-gaps)
+                                ". No result is taken from another terminal or another standard."
+                                ". Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.")))
+             (list :paragraph (compare-legend-inlines route-gaps))
              (list :table
                    (cons (inlines "behaviour")
                          (loop for card in columns
@@ -2869,7 +2975,8 @@
                                         (loop for card in columns
                                               for chosen in selected
                                               for by-id in entries
-                                              collect (compare-cell card (gethash id chosen) (gethash id by-id) id))))
+                                              for gaps in route-gaps
+                                              collect (compare-cell card (gethash id chosen) (gethash id by-id) id gaps))))
                     (list (cons (inlines *compare-footer-label*)
                                 (loop for card in columns
                                       for accounting = (coverage-accounting catalog card projection :provisional)

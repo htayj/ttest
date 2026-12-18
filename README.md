@@ -4,7 +4,7 @@ ttest is a terminal conformance suite. It sends a terminal the control sequences
 
 ## Latest scorecards
 
-Scores are **passed/total** for behaviours with a definite result, including drafts and rules awaiting re-verification. A dot (·) after a score means part of that target has no definite result yet. Where less than a tenth of the target has a definite result, the dot is followed by how many behaviours that apply gave one, out of how many apply. The first table asks whether a terminal can stand in for another, whole terminal; the second asks which standards and protocols it follows.
+Scores are **passed/total** for behaviours with a definite result, including drafts and rules awaiting re-verification. A dot (·) after a score means part of that target has no definite result yet. Where less than a tenth of the target has a definite result, the dot is followed by how many behaviours that apply gave one, out of how many apply. A double dagger (‡) means some behaviours cannot be run on this route and count in neither part of passed/total; the scorecard names them. The first table asks whether a terminal can stand in for another, whole terminal; the second asks which standards and protocols it follows.
 
 ### Can it stand in for these terminals?
 
@@ -14,7 +14,7 @@ Each column is a whole terminal: its own behaviour and what it takes from older 
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [Alacritty](#terminal-alacritty) |  |  | [1/1 · 1 of 129](results/alacritty/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
 | [foot](#terminal-foot) |  |  | [1/1 · 1 of 129](results/foot/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
-| [Ghostty](#terminal-ghostty) |  |  | [1/1 · 1 of 129](results/ghostty/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
+| [Ghostty](#terminal-ghostty) |  |  | [1/1 · 1 of 129‡](results/ghostty/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
 | [libghostty-vt](#terminal-ghostty-vt) | [0/8·](results/ghostty-vt/dec-vt52.card.md) | [86/102·](results/ghostty-vt/dec-vt100.card.md) | [99/116·](results/ghostty-vt/dec-vt102.card.md) | [113/144·](results/ghostty-vt/dec-vt220.card.md) | [116/152·](results/ghostty-vt/dec-vt320.card.md) | [131/182·](results/ghostty-vt/dec-vt420.card.md) | [143/198·](results/ghostty-vt/dec-vt520.card.md) |  |  |  |  |
 | [kitty](#terminal-kitty) |  |  | [1/1 · 1 of 129](results/kitty/dec-vt102.card.md) |  |  |  |  |  |  |  | [37/42†·](library/targets/kitty-terminal/kitty.md) |
 | [st](#terminal-st) |  |  |  |  |  |  |  |  |  | [68/78·](results/st/st.card.md) |  |
