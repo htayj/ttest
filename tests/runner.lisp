@@ -544,6 +544,102 @@
 (defun transcript-text (result)
   (map 'string #'code-char (t::result-transcript result)))
 
+(defun make-identify-session (request answer chunk-size)
+  (let* ((fake (make-fake-terminal :da1 "?6c"))
+         (query (t::encode-form request))
+         (transport (make-instance 't::scripted-transport :chunk-size chunk-size
+                                   :responder (lambda (bytes)
+                                                (let ((reply (fake-respond fake bytes)))
+                                                  (if (search query bytes) answer reply))))))
+    (t::transport-open transport)
+    (make-instance 't::session :transport transport :timeout 0.1)))
+
+(defun check-identify-sync (session probe)
+  (flet ((clean ()
+           (false (t::session-outstanding session))
+           (false (t::session-pending session))
+           (is = 0 (length (t::scripted-transport-readable (t::session-transport session))))))
+    (clean)
+    (is equal '(nil t) (multiple-value-list (t::session-collect-sentinel session nil)))
+    (clean)
+    (true (t::session-reset session probe))
+    (clean)))
+
+(defun check-vt52-identify (entry answer outcome observed display chunk-size)
+  (let* ((case (first (t::resolved-tests entry)))
+         (probe '(:geometry (24 80) :level 1))
+         (session (make-identify-session '(:esc "Z") answer chunk-size)))
+    (with-capture-directory (directory)
+      (setf (t::session-probe-result session) probe
+            (t::session-capture session)
+            (t::make-capture :run-file (capture-run-file directory)
+                             :command (fake-capture-command directory) :settle-ms 0))
+      (let ((result (t::run-case session case probe :context (t::resolved-context entry))))
+        (true (search (t::encode-forms '((:esc "Z") (:esc "<") (:csi "6" #\n))) (sent-octets session)))
+        (is eq outcome (t::result-outcome result))
+        (is equal observed (t::result-observed result))
+        (when (eq :demo (t::ttest-case-slug case))
+          (true (search (concatenate 'string "Terminal answered:   " display) (transcript-text result)))
+          (true (t::result-evidence result)))
+        (false (t::result-leaked result))
+        (check-identify-sync session probe)))))
+
+(define-test vt52-identify-fences-the-request
+  :parent runner
+  (let ((catalog (t::load-catalog)))
+    (dolist (slug '("answered" "demo"))
+      (let* ((id (concatenate 'string "dec-vt52/reports/esc-z-identifies-as-vt52#" slug))
+             (entry (t::selected-case-entry catalog "dec-vt102" id :include-draft t)))
+        (dolist (chunk '(nil 5 1))
+          (check-vt52-identify entry (t::encode-form '(:esc "/Z")) :pass '(:reply "ESC /Z") "ESC / Z" chunk)
+          (check-vt52-identify entry (fake-csi-reply "?6c") :fail '(:reply "CSI ?6c") "ESC [ ? 6 c" chunk)
+          (check-vt52-identify entry nil :unsupported '(:no-reply) "(no answer)" chunk))))))
+
+(define-test expect-reply-keeps-safe-da1-fences
+  :parent runner
+  (let ((session (make-fake-session)))
+    (dolist (example '(("5" (:csi :params (0) :final #\n) "CSI 0n")
+                       ("6" (:csi :params (1 1) :final #\R) "CSI 1;1R")))
+      (destructuring-bind (request pattern reply) example
+        (t::session-send session (list :csi request #\n))
+        (multiple-value-bind (outcome observed) (t::expect-reply session (list pattern) t)
+          (is eq :pass outcome)
+          (is equal (list :reply reply) observed)
+          (is equalp (t::encode-form t::*da1-request*)
+              (first (last (t::scripted-transport-written (t::session-transport session))))))))))
+
+(defun check-da-reply-fence (request pattern answer expected observation chunk-size)
+  (let ((session (make-identify-session request answer chunk-size)))
+    (t::session-send session request)
+    (multiple-value-bind (outcome observed) (t::expect-reply session (list pattern) t)
+      (is equalp (t::encode-forms (list request t::*cpr-request*)) (sent-octets session))
+      (is eq expected outcome)
+      (is equal observation observed))
+    (check-identify-sync session '(:geometry (24 80) :level 1))))
+
+(define-test expect-reply-fences-da2-and-da3-with-cpr
+  :parent runner
+  (dolist (example '(((">" ">0") (:csi :private ">" :params (:int :int :int) :final #\c)
+                      (:csi ">41;412;0" #\c) "CSI >41;412;0c")
+                     (("=" "=0") (:dcs :intermediate "!" :final #\| :payload (:hex 8))
+                      (:dcs "!|00000000") "DCS !|00000000")))
+    (destructuring-bind (requests pattern reply observation) example
+      (dolist (params requests)
+        (let ((request (list :csi params #\c)))
+          (dolist (chunk '(nil 5 1))
+            (check-da-reply-fence request pattern (t::encode-form reply) :pass (list :reply observation) chunk)
+            (check-da-reply-fence request pattern (fake-csi-reply "?6c") :fail '(:reply "CSI ?6c") chunk)
+            (check-da-reply-fence request pattern nil :unsupported '(:no-reply) chunk)))))))
+
+(define-test expect-reply-refuses-conflicting-fences
+  :parent runner
+  (dolist (example '(((:esc "Z") (:csi :final #\R))
+                     ((:csi "6" #\n) (:csi :private "?" :final #\c))))
+    (let ((session (make-fake-session)))
+      (t::session-send session (first example))
+      (fail (t::expect-reply session (rest example) t) t::protocol-error)
+      (is = 1 (length (t::scripted-transport-written (t::session-transport session)))))))
+
 (define-test human-observation
   :parent runner
   (is string= "ESC [ ? 1 ; 2 c" (t::human-observation '(:reply "CSI ?1;2c")))
@@ -1480,7 +1576,7 @@
                   (run-steps session '((:send (:csi "" #\c))
                                        (:expect-reply (:or (:csi :private "?" :params (99) :final #\c)
                                                            (:csi :private "?" :params (:*) :final #\c))))))))
-  (fail (t::reply-sentinel '(:or (:csi :private "?" :final #\c) (:csi :final #\R)))
+  (fail (t::reply-sentinel (make-fake-session) '(:or (:csi :private "?" :final #\c) (:csi :final #\R)))
         't::protocol-error))
 
 (defun resetting-session (dropped)

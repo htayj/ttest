@@ -353,7 +353,7 @@
    :sha256 "149bb156002ebf51b7f50261ad23559e7affa2e28f183bc15fb78e57fed1c276"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/runner.lisp"
-   :sha256 "ea595030eda595c4dcd465b6f12803a689b4da438d8f26a1b67a3d53e9acecc3"
+   :sha256 "cd0af784056c086d58f69bfadcf0ce82c7a9ce59b607a5aacff3c67e9b77fb20"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/serve.lisp"
    :sha256 "de00ca85cd2cdb612d12bf7772d541a3a48d928dc5b05d4bade7621e00cf19b6"
@@ -461,16 +461,16 @@
    :sha256 "6348e33da033f8667ea91c23bc7a2bfa152e5e357e46487e0013d2a91106ec9f"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("tests/fixtures/serve/catalog/subjects/serve-fixture-supdup.lisp"
-   :sha256 "2042eec4e91b499ad82d4e348c946a2f54c26880851a1d0a290e2a3006698a2d"
+   :sha256 "efa7fe6e917aa45564ace2238b49cc0b4cf7a05379c033e3f56dcdb8aaba8d99"
    :class :explicit :routes ("serve:fixture-subjects"))
   ("tests/fixtures/serve/catalog/subjects/serve-fixture-telnet.lisp"
-   :sha256 "f0ba13f3644fd39dec4a4e07cca44d4babc46ea9caf0f8946dfc982fd456919d"
+   :sha256 "338efd32a4233e0205a4ccf5c1d835fe8435961727e8a44875b125fed51d499c"
    :class :explicit :routes ("serve:fixture-subjects"))
   ("tests/fixtures/serve/supdup.lisp"
-   :sha256 "507ba3cfbe8ba1b5bd46748eb0cd211dc46b7c2dd6650219baa7e40b59a06577"
+   :sha256 "e61babc77a3a7498465a62ecf18b18385be12a5140edf1a308adacac3634243c"
    :class :explicit :routes ("serve:supdup.lisp"))
   ("tests/fixtures/serve/telnet.lisp"
-   :sha256 "2e192d9f67096b2f6475c74b077571926c08b316ba783a3f12c65440aebdecb3"
+   :sha256 "a666da7dc420886ef973d2daac08e64e1d5ce8886b0437c1796c96b4782e8113"
    :class :explicit :routes ("serve:telnet.lisp"))
   ("tests/private-values-guard.py"
    :sha256 "261c417a4eed2f5f3437ad4b53795bec7c913e35b855d6107385fc17b1f817d4"
