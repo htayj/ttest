@@ -97,3 +97,6 @@ foot	dec-vt102	dec-vt100/cursor/decsc-saves-graphic-rendition	1	route-absent	foo
 foot	dec-vt102	dec-vt100/sgr/sgr-attributes-combine	1	route-absent	foot (Wayland) has no admitted animation capture
 foot	dec-vt102	ecma-48/sgr/sgr-five-selects-blink	1	route-absent	foot (Wayland) has no admitted animation capture
 foot	dec-vt102	ecma-48/sgr/sgr-zero-cancels-all-renditions	1	route-absent	foot (Wayland) has no admitted animation capture
+ghostty	dec-vt102	dec-vt100/keyboard/decckm-selects-cursor-encoding	2	route-absent	Ghostty (GTK4/XI2) selects no core key events; X11 RECORD cannot prove press delivery
+ghostty	dec-vt102	dec-vt100/keyboard/deckpam-selects-application-keypad	2	route-absent	Ghostty (GTK4/XI2) selects no core key events; X11 RECORD cannot prove press delivery
+ghostty	dec-vt102	dec-vt100/keyboard/deckpnm-restores-numeric-keypad	2	route-absent	Ghostty (GTK4/XI2) selects no core key events; X11 RECORD cannot prove press delivery

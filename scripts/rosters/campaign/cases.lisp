@@ -17,8 +17,15 @@
   (loop for step in (append (ttest-case-setup case) (ttest-case-steps case))
         thereis (and (consp step) (eq (first step) :snapshot) (getf (rest step) :animation) t)))
 
-(destructuring-bind (requests out) (rest sb-ext:*posix-argv*)
-  (let ((catalog (load-catalog (uiop:getcwd))))
+(defun campaign-press-p (tree)
+  (and (consp tree)
+       (or (eq (car tree) :press)
+           (campaign-press-p (car tree))
+           (campaign-press-p (cdr tree)))))
+
+(destructuring-bind (requests out &optional presses-out) (rest sb-ext:*posix-argv*)
+  (let ((catalog (load-catalog (uiop:getcwd)))
+        (presses '()))
     (with-open-file (s out :direction :output :if-exists :supersede)
       (format s "subject	standard	ordinal	case	behaviour	status	glyph	animated	assumes	source_hash~%")
       (dolist (line (rest (uiop:read-file-lines requests)))
@@ -35,8 +42,16 @@
                   for ordinal from 1
                   for object = (gethash (getf case :id) table)
                   for behaviour = (gethash (getf case :behaviour) (catalog-behaviours catalog))
-                  do (format s "~A	~A	~D	~A	~A	~(~A~)	~{~A~^,~}	~:[nil~;t~]	~{~A~^;~}	~A~%"
+                  do (when (and presses-out (string= subject-id "ghostty")
+                                (campaign-press-p (list (ttest-case-setup object) (ttest-case-steps object))))
+                       (push (list subject-id standard (getf case :id) (getf case :behaviour)) presses))
+                     (format s "~A	~A	~D	~A	~A	~(~A~)	~{~A~^,~}	~:[nil~;t~]	~{~A~^;~}	~A~%"
                              subject-id standard ordinal (getf case :id) (getf case :behaviour)
                              (behaviour-status behaviour)
                              (campaign-glyph-kinds (list (ttest-case-setup object) (ttest-case-steps object)))
-                             (campaign-animated-p object) (getf case :assumes) (getf case :source-hash)))))))))
+                             (campaign-animated-p object) (getf case :assumes) (getf case :source-hash)))))))
+    (when presses-out
+      (with-open-file (s presses-out :direction :output :if-exists :supersede)
+        (format s "subject	standard	case	behaviour~%")
+        (dolist (press (nreverse presses))
+          (apply #'format s "~A	~A	~A	~A~%" press))))))

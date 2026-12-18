@@ -52,6 +52,13 @@ for std, tag in (("ecma-48", "e"), ("dec-vt102", "s")):
                     route_absent.add(r["case"])
                     route_excl.append((s, std, r["behaviour"], "1", "route-absent",
                                        "foot (Wayland) has no admitted animation capture"))
+        elif (s, std) == ("ghostty", "dec-vt102"):
+            for name in ("decckm-selects-cursor-encoding", "deckpam-selects-application-keypad",
+                         "deckpnm-restores-numeric-keypad"):
+                b = f"dec-vt100/keyboard/{name}"
+                route_absent.update(fam[b])
+                route_excl.append((s, std, b, str(len(fam[b])), "route-absent",
+                                   "Ghostty (GTK4/XI2) selects no core key events; X11 RECORD cannot prove press delivery"))
         for i, p in enumerate(parts, 1):
             out.append((f"core/{tag}{i}-{s}", s, std, "nil", "t",
                         ";".join(case for case in p if case not in route_absent)))

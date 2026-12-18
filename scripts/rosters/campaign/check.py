@@ -23,6 +23,8 @@ PLANNING_RATE = 7
 CPR = "ecma-48/reports/cpr-reply"
 CPR_SUBJECTS = {"alacritty", "foot", "ghostty", "kitty", "wezterm"}
 FOOT_ANIMATION_REASON = "foot (Wayland) has no admitted animation capture"
+GHOSTTY_PRESS_REASON = "Ghostty (GTK4/XI2) selects no core key events; X11 RECORD cannot prove press delivery"
+PRE_A62_PLAN = "cc691e49b23b056cf63619e5681d020751f2f3ce:scripts/rosters/campaign/plan.tsv"
 METRICS = ("roots", "prerequisites", "instances", "behaviours", "draft_roots", "animated")
 GEN_FIELDS = (
     "generation branch purpose route subject adapter standard level cap draft profile epoch "
@@ -57,11 +59,31 @@ def watchdog(instances, animated, rate):
     return max(1800, ceil(Fraction(3, 2) * instances * rate)) + ROLES * ENCODE_ALLOWANCE * animated
 
 
+def check_plan_delta(previous, current, presses):
+    generation = "core/s2-ghostty"
+    removed = [r for r in previous if r["generation"] == generation and r["case"] in presses]
+    require(len(removed) == 6 and {r["case"] for r in removed} == presses and
+            all(r["role"] == "root" for r in removed), "A62 must remove six s2-ghostty roots")
+    expected = []
+    ordinal = 0
+    for row in previous:
+        if row["generation"] == generation:
+            if row["case"] in presses:
+                continue
+            ordinal += 1
+            row = dict(row, ordinal=str(ordinal))
+        expected.append(row)
+    require(current == expected, "unexpected A62 plan change outside the six deletions and s2-ghostty ordinals")
+
+
 def validate(data):
     scopes = unique(data["scopes-request"], scope, "scope")
     cases = defaultdict(list)
     exclusions = defaultdict(list)
     plans = defaultdict(list)
+    presses = defaultdict(set)
+    for row in data["presses"]:
+        presses[scope(row)].add(row["case"])
     for row in data["cases"]:
         cases[scope(row)].append(row)
     for row in data["exclusions"]:
@@ -95,8 +117,15 @@ def validate(data):
             families[row["behaviour"]].add(case_id)
         excluded = unique(exclusions[key], lambda r: r["behaviour"], "exclusion")
         animation_exclusions = set()
+        press_exclusions = set()
         for behaviour, row in list(excluded.items()):
-            if row["class"] == "route-absent":
+            if row["class"] == "route-absent" and row["reason"] == GHOSTTY_PRESS_REASON:
+                members = families[behaviour]
+                require(key == ("ghostty", "dec-vt102") and row["cases"] == "2" and
+                        members == {f"{behaviour}#scored", f"{behaviour}#demo"} and members <= presses[key],
+                        f"invalid press exclusion: {key} {behaviour}")
+                press_exclusions.update(members)
+            elif row["class"] == "route-absent":
                 demo = f"{behaviour}#demo"
                 require(subject == "foot" and row["cases"] == "1" and row["reason"] == FOOT_ANIMATION_REASON
                         and demo in families.get(behaviour, ()) and case_index[demo]["animated"] == "t"
@@ -117,6 +146,8 @@ def validate(data):
         if subject == "foot":
             require(animation_exclusions == {case for case, row in case_index.items() if row["animated"] == "t"},
                     f"missing animation exclusion: {key}")
+        if subject == "ghostty":
+            require(press_exclusions == presses[key], f"missing press exclusion: {key}")
         if standard == "dec-vt102" and subject in CPR_SUBJECTS:
             cpr_selection = selections.get((*key, CPR))
             require(cpr_selection and cpr_selection["profile"] == "m4-glyph",
@@ -166,6 +197,7 @@ def validate(data):
             summaries[generation] = (part, subject, generation_row(requests[generation], planned, case_index))
         require(prior | excluded.keys() == families.keys(), f"scope coverage differs: {key}")
     check_totals(summaries, data["expected"])
+    check_plan_delta(data["previous-plan"], data["plan"], presses[("ghostty", "dec-vt102")])
     return [summaries[generation][2] for generation in requests]
 
 
@@ -274,9 +306,30 @@ def planted(data):
         next(r for r in copy["expected"] if r["part"] == "campaign")["instances"] = "0"
 
     def missing_animation(copy):
-        copy["exclusions"].remove(next(r for r in copy["exclusions"] if r["class"] == "route-absent"))
+        copy["exclusions"].remove(next(r for r in copy["exclusions"] if r["reason"] == FOOT_ANIMATION_REASON))
+
+    def press_exclusion(copy):
+        return next(r for r in copy["exclusions"] if r["reason"] == GHOSTTY_PRESS_REASON)
+
+    def missing_press(copy):
+        copy["exclusions"].remove(press_exclusion(copy))
+
+    def extra_press(copy):
+        copy["exclusions"].append(dict(press_exclusion(copy), behaviour=CPR))
+
+    def wrong_subject_press(copy):
+        copy["exclusions"].append(dict(press_exclusion(copy), subject="alacritty"))
+
+    def unrelated_plan_change(copy):
+        plan = copy["plan"]
+        boundary = next(i for i, row in enumerate(plan) if row["generation"] != plan[0]["generation"])
+        plan[boundary - 1], plan[boundary] = plan[boundary], plan[boundary - 1]
 
     reject("missing animation exclusion", "missing animation exclusion", missing_animation)
+    reject("missing press exclusion", "missing press exclusion", missing_press)
+    reject("extra press exclusion", "invalid press exclusion", extra_press)
+    reject("wrong-subject press exclusion", "invalid press exclusion", wrong_subject_press)
+    reject("unrelated plan change", "unexpected A62 plan change", unrelated_plan_change)
     reject("duplicate root", "duplicate root", duplicate)
     reject("static glyph behaviour", "glyph behaviour in static part", glyph)
     reject("missing prerequisite family", "missing prerequisite family", missing)
@@ -295,7 +348,7 @@ def main():
     require(pin == PIN, f"expected acquisition pin {PIN}, got {pin}")
     require(scratch != HERE, "scratch directory must be separate from the tracked roster")
     for script, script_args in (
-        (HERE / "cases.lisp", [HERE / "scopes-request.tsv", scratch / "cases.tsv"]),
+        (HERE / "cases.lisp", [HERE / "scopes-request.tsv", scratch / "cases.tsv", scratch / "presses.tsv"]),
         (HERE.parent / "wave13/resolve.lisp", ["plan", HERE / "plan-request.tsv", scratch / "plan.tsv"]),
         (HERE / "selections.lisp", [HERE / "scopes-request.tsv", scratch / "selections.tsv"]),
     ):
@@ -305,6 +358,9 @@ def main():
     data = {name: rows(HERE / f"{name}.tsv") for name in
             ("scopes-request", "cases", "plan", "plan-request", "exclusions", "expected")}
     data["selections"] = rows(scratch / "selections.tsv")
+    data["presses"] = rows(scratch / "presses.tsv")
+    previous = subprocess.check_output(["git", "show", PRE_A62_PLAN], cwd=ROOT, text=True)
+    data["previous-plan"] = list(csv.DictReader(previous.splitlines(), delimiter="\t"))
     generation_rows = validate(data)
     target = HERE / "generations.tsv"
     if args.write_generations:
