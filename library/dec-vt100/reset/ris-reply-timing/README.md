@@ -14,7 +14,14 @@ No exemplar has been captured yet; it will come from **Genuine VT100 firmware (e
 
 ## How scored terminals did
 
-No whole-standard score is shown for this behaviour.
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [Alacritty in an isolated X11 window](../../../../results/alacritty/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing) | DEC VT102 (DEC Level 1) | ⏸️ blocked by another check |  |
+| [foot on an isolated Wayland display](../../../../results/foot/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing) | DEC VT102 (DEC Level 1) | ⏸️ blocked by another check |  |
+| [Ghostty GUI in an isolated X11 window](../../../../results/ghostty/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing) | DEC VT102 (DEC Level 1) | ✅ pass | <a href="../../../../results/ghostty/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing"><img src="../../../../results/media/69/694961b4a4c3b6ca69c439035216976e45af0aef3d4ff7b4bb2874752e36c7ad.png" alt="screenshot demo" width="240"></a> |
+| [kitty in an isolated X11 window](../../../../results/kitty/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing) | DEC VT102 (DEC Level 1) | ✅ pass | <a href="../../../../results/kitty/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing"><img src="../../../../results/media/93/93f6bc0150641fd3118de36d055851d3f793b8c19efa03a4e85edfe2e960b50f.png" alt="screenshot demo" width="240"></a> |
+
+Selected cold-run evidence: [alacritty--dec-vt102](../../../../results/matrix/alacritty--dec-vt102.md), [foot--dec-vt102](../../../../results/matrix/foot--dec-vt102.md), [ghostty--dec-vt102](../../../../results/matrix/ghostty--dec-vt102.md), [kitty--dec-vt102](../../../../results/matrix/kitty--dec-vt102.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## How we know
 

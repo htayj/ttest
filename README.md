@@ -12,11 +12,11 @@ Each column is a whole terminal: its own behaviour and what it takes from older 
 
 | terminal | [VT52](library/compare/dec-vt52.md) | [VT100](library/compare/dec-vt100.md) | [VT102](library/compare/dec-vt102.md) | [VT220](library/compare/dec-vt220.md) | [VT320](library/compare/dec-vt320.md) | [VT420](library/compare/dec-vt420.md) | [VT520](library/compare/dec-vt520.md) | xterm, the terminal | urxvt | st | kitty, the terminal |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [Alacritty](#terminal-alacritty) |  |  | [1/1 · 1 of 129](results/alacritty/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
-| [foot](#terminal-foot) |  |  | [1/1 · 1 of 129](results/foot/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
-| [Ghostty](#terminal-ghostty) |  |  | [1/1 · 1 of 129‡](results/ghostty/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
+| [Alacritty](#terminal-alacritty) |  |  | [49/71·](results/alacritty/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
+| [foot](#terminal-foot) |  |  | [58/77·](results/foot/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
+| [Ghostty](#terminal-ghostty) |  |  | [86/102·‡](results/ghostty/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
 | [libghostty-vt](#terminal-ghostty-vt) | [0/8·](results/ghostty-vt/dec-vt52.card.md) | [86/102·](results/ghostty-vt/dec-vt100.card.md) | [99/116·](results/ghostty-vt/dec-vt102.card.md) | [113/144·](results/ghostty-vt/dec-vt220.card.md) | [116/152·](results/ghostty-vt/dec-vt320.card.md) | [131/182·](results/ghostty-vt/dec-vt420.card.md) | [143/198·](results/ghostty-vt/dec-vt520.card.md) |  |  |  |  |
-| [kitty](#terminal-kitty) |  |  | [1/1 · 1 of 129](results/kitty/dec-vt102.card.md) |  |  |  |  |  |  |  | [37/42†·](library/targets/kitty-terminal/kitty.md) |
+| [kitty](#terminal-kitty) |  |  | [59/78·](results/kitty/dec-vt102.card.md) |  |  |  |  |  |  |  | [37/42†·](library/targets/kitty-terminal/kitty.md) |
 | [st](#terminal-st) |  |  |  |  |  |  |  |  |  | [68/78·](results/st/st.card.md) |  |
 | [VT100 (emulated)](#terminal-terminal-simulator-vt100) | [8/8·](results/terminal-simulator-vt100/dec-vt52.card.md) | [70/71·](results/terminal-simulator-vt100/dec-vt100.card.md) |  |  |  |  |  |  |  |  |  |
 | [tmux in xterm](#terminal-tmux-in-xterm) |  |  | [75/90·](results/tmux-in-xterm/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
