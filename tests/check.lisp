@@ -331,6 +331,69 @@
                     lines :test #'string=))
       (is string= json (com.inuoe.jzon:stringify summary)))))
 
+(define-test check-summary-lists-required-unsupported-cases-and-rerun-lines
+  :parent "check"
+  (with-check-dispatch-guard (guard-probes)
+    (let* ((root (t::system-root))
+           (catalog (t::load-catalog root))
+           (failing "xterm/queries/da2-has-three-parameters")
+           (optional "dec-vt520/colour/decac-assigns-normal-text-colours")
+           (required "missing/behaviour/definition")
+           (run (t::make-run :subject "xterm" :standard-id "xterm-queries" :include-draft nil
+                             :results (loop for (id outcome) in (list (list failing :fail) (list optional :unsupported)
+                                                                      (list required :unsupported))
+                                            collect (t::make-result :test-id (concatenate 'string id "#one")
+                                                                    :behaviour-id id :outcome outcome))))
+           (prefix (t::check-rerun-prefix '(:terminal "xterm" :subject "xterm-102" :standard "dec-vt102"
+                                            :program "./build!!dev/xterm" :max-level "3" :timeout "60"
+                                            :baseline "old.json" :case ("x#y")))))
+      (is equal '("scripts/dev-env" "--" "bin/ttest" "check" "--terminal" "xterm" "--standard" "dec-vt102"
+                  "--subject" "xterm-102" "--program" "./build!!dev/xterm" "--max-level" "3")
+          prefix)
+      (multiple-value-bind (summary diff counts)
+          (t::check-summary catalog run nil 0 1 nil nil nil nil prefix)
+        (let* ((json (com.inuoe.jzon:parse (com.inuoe.jzon:stringify summary)))
+               (rows (gethash "results" json))
+               (text (with-output-to-string (stream) (t::check-print-summary summary diff counts root stream)))
+               (lines (uiop:split-string text :separator '(#\Newline)))
+               (rerun (lambda (id) (format nil "scripts/dev-env -- bin/ttest check --terminal xterm --standard dec-vt102 --subject xterm-102 --program './build!!dev/xterm' --max-level 3 --case '~A#one'" id))))
+          (is equalp (vector (concatenate 'string required "#one")) (gethash "to_do" json))
+          (is equal '(t nil t) (map 'list (lambda (row) (gethash "required" row)) rows))
+          (is equal (list (funcall rerun failing) nil (funcall rerun required))
+              (map 'list (lambda (row) (gethash "rerun" row)) rows))
+          (is equal (list (format nil "  fail: ~A#one (standards/xterm/behaviours/identity.lisp)" failing)
+                          (format nil "    rerun: ~A" (funcall rerun failing))
+                          "  to do: 1 required case unsupported (not counted as failures)"
+                          (format nil "  unsupported: ~A#one" required)
+                          (format nil "    rerun: ~A" (funcall rerun required)))
+              (remove-if-not (lambda (line) (or (uiop:string-prefix-p "  fail: " line)
+                                                (uiop:string-prefix-p "  unsupported: " line)
+                                                (uiop:string-prefix-p "  to do: " line)
+                                                (uiop:string-prefix-p "    rerun: " line)))
+                             lines))
+          (false (search optional text))
+          (is equal (list (concatenate 'string failing "#one"))
+              (mapcar (lambda (row) (gethash "test" row)) (getf diff :remaining-failures)))
+          (false (getf diff :regressed)))))
+    (is = 0 guard-probes)))
+
+(define-test check-rerun-words-survive-interactive-bash
+  :parent "check"
+  (is equal "scripts/dev-env -- bin/ttest check --program './build!dev/xterm' --program 'it'\\''s $HOME `x` \"!!\"' --program '' --case 'a/b#one'"
+      (t::check-rerun-line '("scripts/dev-env" "--" "bin/ttest" "check" "--program" "./build!dev/xterm"
+                             "--program" "it's $HOME `x` \"!!\"" "--program" "")
+                           "a/b#one")))
+
+(define-test check-diff-separates-to-do-from-failures
+  :parent "check"
+  (flet ((row (test outcome &optional (required t))
+           (t::check-json-object "test" test "outcome" outcome "required" required)))
+    (let ((diff (t::check-diff (list (row "a#1" "unsupported") (row "a#2" "unsupported" nil) (row "a#3" "fail")
+                                     (row "a#4" "pass"))
+                               nil)))
+      (is equal '("a#1") (mapcar (lambda (r) (gethash "test" r)) (getf diff :to-do)))
+      (is equal '("a#3") (mapcar (lambda (r) (gethash "test" r)) (getf diff :remaining-failures))))))
+
 (define-test check-warm-session-abandons-after-a-leak
   :parent "check"
   (let ((session (make-instance 't::warm-check-session :transport nil)))
