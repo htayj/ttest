@@ -2782,17 +2782,23 @@
                           (when left-out " Left out, because they do not show a terminal as it ships:"))))
      (when left-out (list (list :list left-out))))))
 
-(defun route-gap-blocks (catalog)
-  (let ((rows (route-gap-declarations catalog)))
+(defun route-gap-resolved-p (row cards)
+  (some (lambda (card)
+          (and (equal (getf row :subject) (run-subject (getf card :run)))
+               (find (getf row :behaviour) (getf (getf card :score) :behaviours)
+                     :key (lambda (entry) (getf entry :id)) :test #'equal)))
+        cards))
+
+(defun route-gap-blocks (catalog cards)
+  (let ((rows (remove-if (lambda (row) (route-gap-resolved-p row cards)) (route-gap-declarations catalog))))
     (when rows
       (list (list :heading 2 (inlines "Cannot be run on this route"))
             (list :paragraph (inlines "These behaviours are selected, but the test route cannot check them. They are not terminal failures and count in neither part of passed/total."))
-            (list :table (mapcar #'inlines '("terminal" "behaviour" "why" "ruling"))
+            (list :table (mapcar #'inlines '("terminal" "behaviour" "why"))
                   (loop for row in rows
                         collect (list (inlines (subject-plain-name catalog (getf row :subject)))
                                       (inlines (route-gap-name catalog row) " " (list :sub (list :code (getf row :behaviour))))
-                                      (inlines (getf row :reason))
-                                      (inlines (getf row :ruling)))))))))
+                                      (inlines (getf row :reason)))))))))
 
 (defun gaps-document (catalog cards)
   (multiple-value-bind (gaps measured) (compatibility-gaps catalog cards)
@@ -2815,7 +2821,7 @@
               (list :paragraph
                     (inlines "Behaviours are grouped by the feature they belong to. Each protocol and each terminal's own set of extensions is a group of its own; the formal standards and the DEC terminals built on them form one group, core VT, and the rules for how wide a character is on screen form another.")))
         (when cards (gap-subjects-blocks catalog cards))
-        (route-gap-blocks catalog)
+        (route-gap-blocks catalog cards)
         (if (null gaps)
             (list (list :paragraph (inlines "No two compared terminals disagree on any counted behaviour yet.")))
             (list (list :paragraph

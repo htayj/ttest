@@ -66,14 +66,20 @@ else
   commit=$(git rev-parse --short HEAD)
 fi
 
+if [ -z "${TMPDIR:-}" ]; then
+  TMPDIR="${XDG_STATE_HOME:-$HOME/.local/state}/ttest/tmp"
+  mkdir -p "$TMPDIR"
+  export TMPDIR
+fi
+
 if ! command -v sbcl > /dev/null; then
   exec nix develop --command "$self" "${arguments[@]}"
 fi
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/ttest-pages.XXXXXX")
+work=$(mktemp -d "$TMPDIR/ttest-pages.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 
-python3 -I scripts/evidence.py materialize
+python3 -IB scripts/evidence.py materialize
 TTEST_SITE_COMMIT=$commit bin/ttest site --out "$work/site"
 cat > "$work/site/README.md" <<'EOF'
 # ttest scorecard

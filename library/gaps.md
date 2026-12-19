@@ -17,11 +17,11 @@ Compared: Alacritty, common-term, contour, foot, Ghostty, kitty, rio, rxvt-unico
 
 These behaviours are selected, but the test route cannot check them. They are not terminal failures and count in neither part of passed/total.
 
-| terminal | behaviour | why | ruling |
-|---|---|---|---|
-| Ghostty GUI in an isolated X11 window | [Arrow keys switch their reports](dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) <sub>`dec-vt100/keyboard/decckm-selects-cursor-encoding`</sub> | The X11 test setup can send a key press but cannot confirm that Ghostty received it | A62 |
-| Ghostty GUI in an isolated X11 window | [The keypad can send application reports](dec-vt100/keyboard/deckpam-selects-application-keypad/README.md) <sub>`dec-vt100/keyboard/deckpam-selects-application-keypad`</sub> | The X11 test setup can send a key press but cannot confirm that Ghostty received it | A62 |
-| Ghostty GUI in an isolated X11 window | [The keypad returns to numbers](dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) <sub>`dec-vt100/keyboard/deckpnm-restores-numeric-keypad`</sub> | The X11 test setup can send a key press but cannot confirm that Ghostty received it | A62 |
+| terminal | behaviour | why |
+|---|---|---|
+| Ghostty GUI in an isolated X11 window | [Arrow keys switch their reports](dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) <sub>`dec-vt100/keyboard/decckm-selects-cursor-encoding`</sub> | The X11 test setup can send a key press but cannot confirm that Ghostty received it |
+| Ghostty GUI in an isolated X11 window | [The keypad can send application reports](dec-vt100/keyboard/deckpam-selects-application-keypad/README.md) <sub>`dec-vt100/keyboard/deckpam-selects-application-keypad`</sub> | The X11 test setup can send a key press but cannot confirm that Ghostty received it |
+| Ghostty GUI in an isolated X11 window | [The keypad returns to numbers](dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) <sub>`dec-vt100/keyboard/deckpnm-restores-numeric-keypad`</sub> | The X11 test setup can send a key press but cannot confirm that Ghostty received it |
 
 Disagreements: 113 behaviours in 9 groups.
 

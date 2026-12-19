@@ -576,28 +576,58 @@
         when (and match (equal "pass" outcome) (not (equal "pass" before))) collect id into newly-passing
         when (and (equal "pass" before) (not (equal "pass" outcome))) collect id into regressed
         when (member outcome *check-failing-outcomes* :test #'equal) collect row into remaining-failures
+        when (check-to-do-p row) collect row into to-do
         finally (when (and baseline (not compared))
                   (usage-fail "Baseline shares no cases with this selection"))
                 (return (list :compared compared
                               :omitted (loop for (id) in baseline
                                              unless (member id compared :test #'equal) collect id)
                               :added added :newly-passing newly-passing :regressed regressed
-                              :remaining-failures remaining-failures))))
+                              :remaining-failures remaining-failures :to-do to-do))))
+
+(defun check-to-do-p (row)
+  (and (equal "unsupported" (gethash "outcome" row)) (gethash "required" row t)))
+
+(defun check-rerun-prefix (options)
+  (append (list "scripts/dev-env" "--" "bin/ttest" "check"
+                "--terminal" (getf options :terminal) "--standard" (getf options :standard))
+          (when (getf options :subject) (list "--subject" (getf options :subject)))
+          (when (getf options :program) (list "--program" (getf options :program)))
+          (when (getf options :include-draft) '("--include-draft"))
+          (when (getf options :max-level) (list "--max-level" (getf options :max-level)))
+          (when (getf options :visual) '("--visual"))))
+
+(defun check-shell-word (word)
+  (if (and (plusp (length word))
+           (every (lambda (char) (or (char<= #\a char #\z) (char<= #\A char #\Z) (char<= #\0 char #\9)
+                                     (find char "-_./:=+,@%")))
+                  word))
+      word
+      (with-output-to-string (stream)
+        (write-char #\' stream)
+        (loop for char across word
+              do (if (char= char #\') (write-string "'\\''" stream) (write-char char stream)))
+        (write-char #\' stream))))
+
+(defun check-rerun-line (prefix id)
+  (format nil "~{~A~^ ~}" (mapcar #'check-shell-word (append prefix (list "--case" id)))))
 
 (defun check-result-row (catalog result isolated)
-  (check-json-object "test" (result-test-id result)
-                     "behaviour" (result-behaviour-id result)
-                     "file" (check-behaviour-file catalog (result-behaviour-id result))
-                     "outcome" (check-outcome-name (result-conformance-outcome result))
-                     "launch" (if (member (result-test-id result) isolated :test #'equal) "cold" "warm")
-                     "expected" (check-data-text (result-expected result))
-                     "observed" (check-data-text (result-observed result))
-                     "note" (or (result-note result) 'null)))
+  (let ((behaviour (gethash (result-behaviour-id result) (catalog-behaviours catalog))))
+    (check-json-object "test" (result-test-id result)
+                       "behaviour" (result-behaviour-id result)
+                       "file" (check-behaviour-file catalog (result-behaviour-id result))
+                       "outcome" (check-outcome-name (result-conformance-outcome result))
+                       "required" (if behaviour (eq t (behaviour-required behaviour)) t)
+                       "launch" (if (member (result-test-id result) isolated :test #'equal) "cold" "warm")
+                       "expected" (check-data-text (result-expected result))
+                       "observed" (check-data-text (result-observed result))
+                       "note" (or (result-note result) 'null))))
 
 (defun check-seconds (from to)
   (if (and from to) (/ (round (- to from) 10) 100.0) 'null))
 
-(defun check-summary (catalog run timing started finished baseline-path baseline reasons &optional program)
+(defun check-summary (catalog run timing started finished baseline-path baseline reasons &optional program rerun)
   (let ((store (getf (run-environment run) :package-store)))
     (when (and program store (not (equal store (gethash "store" program))))
       (control-fail "Check run package ~A differs from --program store ~A" store (gethash "store" program))))
@@ -606,6 +636,9 @@
          (diff (check-diff rows baseline))
          (counts (check-json-object)))
     (dolist (row rows) (incf (gethash (gethash "outcome" row) counts 0)))
+    (when rerun
+      (dolist (row (append (getf diff :remaining-failures) (getf diff :to-do)))
+        (setf (gethash "rerun" row) (check-rerun-line rerun (gethash "test" row)))))
     (values
      (apply #'check-json-object
       "schema" 2 "dev" t "subject" (run-subject run) "standard" (run-standard-id run) "run" (run-id run)
@@ -633,9 +666,31 @@
       "newly_passing" (coerce (getf diff :newly-passing) 'vector)
       "regressed" (coerce (getf diff :regressed) 'vector)
       "remaining_failures" (coerce (getf diff :remaining-failures) 'vector)
+      "to_do" (map 'vector (lambda (row) (gethash "test" row)) (getf diff :to-do))
       "results" (coerce rows 'vector)
       (when program (list "program" program)))
      diff counts)))
+
+(defun check-print-rows (rows out stream)
+  (loop for rest on rows
+        for index from 0
+        for row = (first rest)
+        when (= index 10) do (format stream "  ~D more; see ~A~%" (length rest)
+                                    (uiop:native-namestring (merge-pathnames "check.json" out)))
+                             (return)
+        do (let ((file (gethash "file" row)))
+             (format stream "  ~A: ~A~@[ (~A)~]~%" (gethash "outcome" row) (gethash "test" row)
+                     (unless (eq 'null file) file)))
+           (loop for key in '("expected" "observed" "note")
+                 for value = (gethash key row)
+                 when (and (stringp value) (plusp (length value)))
+                   do (let* ((limit 120)
+                             (long (> (length value) limit))
+                             (line (substitute-if-not #\Space #'graphic-char-p
+                                                      (if long (subseq value 0 (1- limit)) value))))
+                        (format stream "    ~A: ~A~:[~;…~]~%" key line long)))
+           (when (gethash "rerun" row)
+             (format stream "    rerun: ~A~%" (gethash "rerun" row)))))
 
 (defun check-print-summary (summary diff counts out stream)
   (let ((cases (gethash "cases" summary)) (timing (gethash "timing" summary)) (program (gethash "program" summary)))
@@ -657,23 +712,10 @@
       (let ((compared (length (getf diff :compared))) (omitted (length (getf diff :omitted))))
         (format stream "  baseline: compared ~D of ~D; ~D baseline cases not run; ~D new~%"
                 compared (+ compared omitted) omitted (length (getf diff :added)))))
-    (loop for rest on (getf diff :remaining-failures)
-          for index from 0
-          for row = (first rest)
-          when (= index 10) do (format stream "  ~D more; see ~A~%" (length rest)
-                                      (uiop:native-namestring (merge-pathnames "check.json" out)))
-                               (return)
-          do (let ((file (gethash "file" row)))
-               (format stream "  ~A: ~A~@[ (~A)~]~%" (gethash "outcome" row) (gethash "test" row)
-                       (unless (eq 'null file) file)))
-             (loop for key in '("expected" "observed" "note")
-                   for value = (gethash key row)
-                   when (and (stringp value) (plusp (length value)))
-                     do (let* ((limit 120)
-                               (long (> (length value) limit))
-                               (line (substitute-if-not #\Space #'graphic-char-p
-                                                        (if long (subseq value 0 (1- limit)) value))))
-                          (format stream "    ~A: ~A~:[~;…~]~%" key line long))))
+    (check-print-rows (getf diff :remaining-failures) out stream)
+    (when (getf diff :to-do)
+      (format stream "  to do: ~D required case~:P unsupported (not counted as failures)~%" (length (getf diff :to-do)))
+      (check-print-rows (getf diff :to-do) out stream))
     (when (getf diff :regressed) (format stream "  regressed: ~{~A~^, ~}~%" (getf diff :regressed)))
     (when (getf diff :newly-passing) (format stream "  newly passing: ~{~A~^, ~}~%" (getf diff :newly-passing)))
     (format stream "scratch: ~A~%" (uiop:native-namestring out))))
@@ -740,7 +782,8 @@
             (unless (typep run 'dev-run) (control-fail "Check output is not marked as a development run"))
             (multiple-value-bind (summary diff counts)
                 (check-summary catalog run timing started finished baseline-path
-                               (and baseline-path (check-baseline-outcomes baseline-path (check-scope run))) reasons program)
+                               (and baseline-path (check-baseline-outcomes baseline-path (check-scope run))) reasons program
+                               (check-rerun-prefix options))
               (with-open-file (stream (merge-pathnames "check.json" out) :direction :output :if-exists :error
                                                                          :external-format :utf-8)
                 (com.inuoe.jzon:stringify summary :stream stream :pretty t))
