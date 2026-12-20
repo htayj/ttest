@@ -1,0 +1,102 @@
+--- a/input.h
++++ b/input.h
+@@ -31,6 +31,8 @@
+ extern const struct wl_touch_listener touch_listener;
+
+ void input_repeat(struct seat *seat, uint32_t key);
++void ttest_escape_repeat_init(void);
++void ttest_escape_repeat_fini(void);
+
+ void get_current_modifiers(const struct seat *seat,
+                            xkb_mod_mask_t *effective,
+--- a/input.c
++++ b/input.c
+@@ -43,6 +43,7 @@
+ #include "xkbcommon-vmod.h"
+ #include "xmalloc.h"
+ #include "xsnprintf.h"
++#include "ttest-escape-repeat.h"
+
+ struct pipe_context {
+     char *text;
+@@ -785,6 +786,7 @@
+     seat->kbd_focus = NULL;
+
+     stop_repeater(seat, -1);
++    ttest_escape_repeat_on_leave();
+     seat->kbd.shift = false;
+     seat->kbd.alt = false;
+     seat->kbd.ctrl = false;
+@@ -1856,7 +1858,9 @@
+              uint32_t time, uint32_t key, uint32_t state)
+ {
+     struct seat *seat = data;
++    ttest_escape_repeat_before_key(seat, key, state);
+     key_press_release(seat, seat->kbd_focus, serial, key + 8, state);
++    ttest_escape_repeat_after_key(key, state);
+ }
+
+ static void
+@@ -1889,6 +1893,7 @@
+     if (seat->kbd.xkb_state != NULL) {
+         xkb_state_update_mask(
+             seat->kbd.xkb_state, mods_depressed, mods_latched, mods_locked, 0, 0, group);
++        ttest_escape_repeat_on_modifiers(mods_depressed, mods_latched, mods_locked, group);
+
+         /* Update state of modifiers we're interested in for e.g mouse events */
+         seat->kbd.shift = seat->kbd.mod_shift != XKB_MOD_INVALID
+@@ -2331,6 +2336,7 @@
+     xassert(seat->kbd_focus != NULL);
+     struct terminal *term = seat->kbd_focus;
+
++    ttest_escape_repeat_on_tick(seat, key);
+     key_press_release(seat, term, seat->kbd.serial, key, XKB_KEY_DOWN);
+ }
+
+--- a/main.c
++++ b/main.c
+@@ -23,6 +23,7 @@
+ #include "config.h"
+ #include "fdm.h"
+ #include "foot-features.h"
++#include "input.h"
+ #include "key-binding.h"
+ #include "macros.h"
+ #include "reaper.h"
+@@ -207,6 +208,7 @@
+     /* Startup notifications; we don't support it, but must ensure we
+      * don't pass this on to programs launched by us */
+     unsetenv("DESKTOP_STARTUP_ID");
++    ttest_escape_repeat_init();
+
+     const char *const prog_name = argc > 0 ? argv[0] : "<nullptr>";
+
+@@ -648,6 +650,9 @@
+     if ((renderer = render_init(fdm, wayl)) == NULL)
+         goto out;
+
++    if (as_server || pty_path != NULL)
++        ttest_escape_repeat_fini();
++
+     if (!as_server && (term = term_init(
+                            &conf, fdm, reaper, wayl, "foot", cwd, token, pty_path,
+                            argc, argv, NULL,
+@@ -704,6 +709,7 @@
+     }
+
+ out:
++    ttest_escape_repeat_fini();
+     free(_cwd);
+     free(custom_cwd);
+     server_destroy(server);
+--- a/meson.build
++++ b/meson.build
+@@ -325,7 +325,7 @@
+   'fdm.c', 'fdm.h',
+   'foot-features.c', 'foot-features.h',
+   'ime.c', 'ime.h',
+-  'input.c', 'input.h',
++  'input.c', 'input.h', 'ttest-escape-repeat.h',
+   'key-binding.c', 'key-binding.h',
+   'main.c',
+   'notify.c', 'notify.h',

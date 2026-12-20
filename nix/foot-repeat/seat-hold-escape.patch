@@ -1,0 +1,81 @@
+--- a/e2e-wayland-seat.c
++++ b/e2e-wayland-seat.c
+@@ -34,6 +34,7 @@
+
+ static const uint32_t button_codes[3] = { BTN_LEFT, BTN_MIDDLE, BTN_RIGHT };
+ static bool held_buttons[3];
++static bool held_escape;
+ static int32_t last_x = -1;
+ static int32_t last_y = -1;
+
+@@ -199,7 +200,17 @@
+ static int release_all_buttons(struct wl_display *display)
+ {
+     int released = 0;
+-    if (!pointer) return 0;
++    if (held_escape && keyboard) {
++        zwp_virtual_keyboard_v1_key(keyboard, now_ms(), KEY_ESC,
++                                    WL_KEYBOARD_KEY_STATE_RELEASED);
++        zwp_virtual_keyboard_v1_modifiers(keyboard, 0, 0, 0, 0);
++        held_escape = false;
++        released++;
++    }
++    if (!pointer) {
++        if (released > 0 && display) wl_display_roundtrip(display);
++        return released;
++    }
+     for (int i = 0; i < 3; i++) {
+         if (held_buttons[i]) {
+             zwlr_virtual_pointer_v1_button(pointer, now_ms(), button_codes[i],
+@@ -324,6 +335,35 @@
+     zwp_virtual_keyboard_v1_modifiers(keyboard, 0, 0, 0, 0);
+     return wl_display_roundtrip(display) >= 0;
+ }
++
++static int hold_escape(struct wl_display *display, uint32_t hold_ms)
++{
++    if (!keyboard || keycode("Escape") != KEY_ESC + 8 || held_escape || held_mask() != 0)
++        return -1;
++    zwp_virtual_keyboard_v1_modifiers(keyboard, 0, 0, 0, 0);
++    zwp_virtual_keyboard_v1_key(keyboard, now_ms(), KEY_ESC, WL_KEYBOARD_KEY_STATE_PRESSED);
++    held_escape = true;
++    if (wl_display_roundtrip(display) < 0) return -2;
++    struct timespec start, now, step;
++    if (clock_gettime(CLOCK_MONOTONIC, &start) != 0) return -2;
++    uint64_t deadline_ns = (uint64_t)start.tv_sec * 1000000000ULL +
++                           (uint64_t)start.tv_nsec + (uint64_t)hold_ms * 1000000ULL;
++    while (!stop_requested) {
++        if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) return -2;
++        uint64_t cur_ns = (uint64_t)now.tv_sec * 1000000000ULL + (uint64_t)now.tv_nsec;
++        if (cur_ns >= deadline_ns) break;
++        uint64_t rem_ns = deadline_ns - cur_ns;
++        if (rem_ns > 20000000ULL) rem_ns = 20000000ULL;
++        step.tv_sec = (time_t)(rem_ns / 1000000000ULL);
++        step.tv_nsec = (long)(rem_ns % 1000000000ULL);
++        nanosleep(&step, NULL);
++    }
++    zwp_virtual_keyboard_v1_key(keyboard, now_ms(), KEY_ESC, WL_KEYBOARD_KEY_STATE_RELEASED);
++    zwp_virtual_keyboard_v1_modifiers(keyboard, 0, 0, 0, 0);
++    held_escape = false;
++    if (wl_display_roundtrip(display) < 0) return -2;
++    return stop_requested ? -2 : 0;
++}
+
+ int main(int argc, char **argv)
+ {
+@@ -413,6 +453,15 @@
+         if (!strncmp(line, "keys ", 5)) {
+             if (!gesture(display, line + 5)) { puts("err invalid-gesture"); fflush(stdout); status = 65; break; }
+             puts("ok");
++        } else if (!strcmp(cmd, "hold-escape") && fields == 2) {
++            uint32_t hold_ms = 0;
++            if (!parse_u32(a1, 700, 2000, &hold_ms)) {
++                puts("err invalid-hold-ms");
++            } else {
++                int rc = hold_escape(display, hold_ms);
++                if (rc == -2) { status = 1; break; }
++                puts(rc == 0 ? "ok" : "err hold-failed");
++            }
+         } else if (!strcmp(cmd, "move") && fields == 3) {
+             uint32_t x = 0, y = 0;
+             if (!parse_u32(a1, 0, expected_w - 1, &x) || !parse_u32(a2, 0, expected_h - 1, &y)) {

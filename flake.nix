@@ -200,6 +200,7 @@
         e2e-glyph-raster = pkgs.callPackage ./nix/e2e-glyph-raster.nix { };
         wcwidth-oracle = pkgs.callPackage ./nix/wcwidth-oracle.nix { };
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+        foot-escape-test = import ./nix/foot-repeat { inherit pkgs; };
         terminal-simulator = pkgs.callPackage ./nix/terminal-simulator.nix { };
         terminal-simulator-flat = pkgs.callPackage ./nix/terminal-simulator.nix { flat = true; };
         mame-ttest = pkgs.callPackage ./nix/mame.nix { };

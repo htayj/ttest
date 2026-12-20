@@ -217,6 +217,22 @@ Some terminals buffer parser replies during synchronized output. For a timed ani
 
 `selection.tsv` lists the planned cases and exclusions. `attempts.tsv` records the final output path for each requested case. With `--split-on-error`, failed batches are retried in smaller groups and a failing session of one case is retried in isolation. A blank output path means the acquisition failed. Inspect the job logs and follow the evidence review and packing procedure before including any new runs in reports.
 
+### Diagnose Foot’s Escape repeat handling on Linux
+
+The optional `foot-escape-test` package builds a separate Foot binary and a private Wayland input helper. It leaves the stock terminal and the development shell unchanged. Use a new scratch directory for each run.
+
+```sh
+scratch=$(mktemp -d)
+nix build .#foot-escape-test --out-link "$scratch/fixture"
+scripts/dev-env -- python3 -IB scripts/e2e-dispatch.py --runners 1 -- \
+  python3 -IB tests/foot-escape-repeat.py --fixture "$scratch/fixture" \
+  --out "$scratch/diagnostic"
+```
+
+The test holds Escape in a private headless Sway session. Before Foot encodes a key, a counter records how many repeats it processes for the requested hold. A separate program in the terminal reads the bytes from its raw PTY without access to the counter. After Foot exits, the runner’s normal Escape hold check compares the recorded bytes with the count for Kitty keyboard flags 1 and 3. A control with flags 0 checks plain Escape bytes. It also checks that an unarmed counter stays silent and that a malformed request closes the channel.
+
+The counter is off by default. It accepts only a single unmodified Escape hold per request and returns only the count over a private socket. The diagnostic prints the trial counts, writes a log under `$scratch/diagnostic` and never creates a conformance recording. The stock Foot matrix still reports the missing independent repeat count.
+
 ## 7. Exit status
 
 | command | 0 | 1 | 2 |
