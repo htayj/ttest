@@ -855,6 +855,14 @@
       (list* :batch-text-reader t job)
       job))
 
+(defun e2e-fail-case (job id instance condition)
+  ;; Keep the failing case available to the batch splitter even if both
+  ;; instances completed and it was comparison of the two that failed.
+  (write-data-forms (list (list :status :error :case id :instance instance
+                               :reason (princ-to-string condition)))
+                    (merge-pathnames "failure.lisp" (getf job :work)))
+  (error condition))
+
 (defun e2e-run-cold-instances (job)
   (let* ((options (getf job :options))
          (catalog (load-catalog (getf job :catalog-root)))
@@ -886,10 +894,7 @@
                        (if (= replay 1) (push shard primary) (push shard repeated))
                        (write-data-forms (list (reverse receipts)) (merge-pathnames "receipts.lisp" (getf job :work))))
                    (error (condition)
-                     (write-data-forms (list (list :status :error :case (getf plan :case)
-                                                  :instance (getf plan :instance) :reason (princ-to-string condition)))
-                                       (merge-pathnames "failure.lisp" (getf job :work)))
-                     (error condition))))))
+                     (e2e-fail-case job (getf plan :case) (getf plan :instance) condition))))))
     (setf primary (nreverse primary) repeated (nreverse repeated))
     (let ((run (aggregate-case-shards primary (mapcar (lambda (case) (getf case :id)) ordered)
                                       :run-id (getf job :run) :environment (run-environment (first primary))
@@ -908,11 +913,15 @@
                                                        :paired-run (getf job :run)))))
           (loop for first in (run-results run) for second in (run-results repeat)
                 for original in primary for replay in repeated for case in ordered
-                do (unless (equal (result-conformance-outcome first) (result-conformance-outcome second))
-                     (control-fail "Cold-start conformance verdicts differ"))
-                   (unless (row-replay-checks-agree-p first second)
-                     (control-fail "Cold-start keyboard measurements differ for ~A" (result-test-id first)))
-                   (e2e-pair-result-evidence first second original replay case run repeat (getf job :out)))
+                do (handler-case
+                       (progn
+                         (unless (equal (result-conformance-outcome first) (result-conformance-outcome second))
+                           (control-fail "Cold-start conformance verdicts differ"))
+                         (unless (row-replay-checks-agree-p first second)
+                           (control-fail "Cold-start keyboard measurements differ for ~A" (result-test-id first)))
+                         (e2e-pair-result-evidence first second original replay case run repeat (getf job :out)))
+                     (error (condition)
+                       (e2e-fail-case job (result-test-id first) (run-id replay) condition))))
           (write-run repeat (merge-pathnames "repeat.lisp" (getf job :work)))))
       (write-run run (merge-pathnames "aggregate.lisp" (getf job :work))))))
 

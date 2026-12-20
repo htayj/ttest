@@ -748,6 +748,36 @@
           (true (search "Selected-case plan does not match" (getf failure :reason))))
         (false (probe-file (merge-pathnames "aggregate.lisp" work)))))))
 
+(define-test e2e-replay-failure-identifies-differing-check
+  :parent e2e-case-isolation
+  (with-capture-directory (work)
+    (let* ((root (fixture-root))
+           (catalog (t::load-catalog root))
+           (subject (t::find-subject catalog "xterm-102"))
+           (id "ecma-48/cursor/cup#positions")
+           (options (list :subject "xterm-102" :standard "dec-vt102" :include-draft t :case (list id)))
+           (job (list :run "job" :adapter :xterm :catalog-root (namestring root) :options options
+                      :pins (t::e2e-catalog-pins catalog subject "dec-vt102" options)
+                      :out (merge-pathnames "run.lisp" work) :replays 2 :work work)))
+      (with-test-function (t::e2e-execute-instance
+                           (lambda (job case plan parent)
+                             (declare (ignore job parent))
+                             (let* ((test (getf case :id)) (instance (getf plan :instance))
+                                    (actual (vector (getf plan :replay)))
+                                    (check (list :row-check '(:bytes 0) :actual actual :outcome :fail))
+                                    (io (when (equal id test) (list (list :direction :control :data check))))
+                                    (result (t::make-result :test-id test :outcome :fail :io io)))
+                               (values (list :case test :instance instance)
+                                       (t::make-run :id instance :results (list result))))))
+        (fail (t::e2e-run-cold-instances job) t::protocol-error))
+      (let ((failure (t::e2e-read-object (merge-pathnames "failure.lisp" work))))
+        (is eq :error (getf failure :status))
+        (is equal id (getf failure :case))
+        (true (uiop:string-prefix-p "job/2/" (getf failure :instance)))
+        (true (search "keyboard measurements differ" (getf failure :reason))))
+      (false (probe-file (merge-pathnames "aggregate.lisp" work)))
+      (false (probe-file (merge-pathnames "repeat.lisp" work))))))
+
 (define-test e2e-selected-shard-identities
   :parent e2e-case-isolation
   (with-results-directory (root)
