@@ -539,6 +539,9 @@
             ((member route '(:grid :grid-attributes))
              (multiple-value-bind (grid problem) (session-read-grid session)
                (cond (problem (values :unobservable nil (cons :grid clauses) problem))
+                     ((and (find :cursor clauses :key #'first) (not (and grid (grid-cursor grid))))
+                      (values :unobservable nil (cons :grid clauses)
+                              "the grid backend has no cursor position"))
                      ((eq route :grid-attributes)
                       (let ((observed (and grid (grid-attribute-clauses grid clauses))))
                         (if observed

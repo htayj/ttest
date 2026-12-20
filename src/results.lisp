@@ -412,7 +412,7 @@
                                       (search "native screen copy cannot show " part)))
                    parts)
              (list :no-attribute-readback note))
-            ((or (recorded *print-relative-cursor-note*)
+            ((or (recorded *print-relative-cursor-note* "the grid backend has no cursor position")
                  (some (lambda (part) (some (lambda (prefix) (uiop:string-prefix-p prefix part))
                                             '("screen print failed: " "screen print refused: "
                                               "screen print cannot read " "screen print has no row ")))

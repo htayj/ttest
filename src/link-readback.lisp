@@ -579,7 +579,7 @@
         (sb-int:character-decoding-error () (grid-readback-fail "invalid UTF-8 cell dump")))
       raw))
 
-(defun kitty-screen-rows (raw)
+(defun kitty-screen-rows (raw &key text-read)
   ;; --add-wrap-markers ends each physical row with CR, and adds LF
   ;; before the next row only for a hard break. --add-cursor protects
   ;; the final blank rows from trailing newline trimming by the kitten.
@@ -609,10 +609,19 @@
             (when (and (< r 23) (< pos start) (char= #\Newline (char raw pos)))
               (incf pos))))
         (unless (= pos start) (grid-readback-fail "extra data after the last kitty screen row"))
-        (values lines (list (coord (+ start 8) middle 24) (coord (1+ middle) end 80)))))))
+        (let ((row (coord (+ start 8) middle 24))
+              (col (coord (1+ middle) end (if text-read 81 80))))
+          ;; Kitty's window.as_text serializes the internal x + 1 even
+          ;; during pending wrap. The full physical row is still readable.
+          ;; Neither column 81 nor a CPR for the next row can establish
+          ;; the cursor's physical cell. Keep that observation absent.
+          (when (and (= col 81) (/= 80 (length (svref lines (1- row)))))
+            (grid-readback-fail "pending wrap without a full kitty screen row"))
+          (values lines (when (<= col 80) (list row col))))))))
 
-(defun parse-kitty-text-dump (raw &optional extra)
-  (multiple-value-bind (lines cursor) (kitty-screen-rows (native-text-characters raw extra))
+(defun parse-kitty-text-dump (raw &optional extra text-read)
+  (multiple-value-bind (lines cursor) (kitty-screen-rows (native-text-characters raw extra)
+                                                        :text-read text-read)
     (let ((rows (make-array 24)))
       (dotimes (r 24)
         (let ((line (svref lines r)) (cells (make-array 80 :initial-element " ")))
@@ -720,7 +729,7 @@
         (ecase terminal
           ((:alacritty :rio :contour :ghostty) (parse-selection-text-dump raw extra terminal))
           ((:st :urxvt) (parse-print-text-dump raw))
-          (:kitty (parse-kitty-text-dump raw extra))
+          (:kitty (parse-kitty-text-dump raw extra (eq phase :read)))
           (:foot (parse-foot-text-dump raw extra))
           (:tmux
            (let ((proof *tmux-text-proof*) (frame nil))
@@ -830,7 +839,8 @@
            (let ((grid (if (native-sgr-observer-p)
                            (native-sgr-dump session :read)
                            (native-text-dump session :read))))
-             (unless (grid-cursor grid) (setf (grid-cursor grid) (list row col)))
+             (unless (or (grid-cursor grid) (eq :kitty (first *selected-text-observer*)))
+               (setf (grid-cursor grid) (list row col)))
              (values grid nil))))
        (when (native-sgr-observer-p) "native screen copy failed: "))))
 

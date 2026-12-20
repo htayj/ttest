@@ -181,6 +181,8 @@ On the VT100 simulator, the runner leaves the serial line quiet for ten seconds 
 
 For plain ASCII grid checks, Kitty and WezTerm can supply their own screen contents through private sockets. Foot can send the visible screen through `pipe-visible` in a private runtime. The packaged common-term observer can copy its cells after a cursor query. Alacritty and Rio can copy a rectangular selection on the private X11 display. The controller verifies that the selection starts empty, acquires a new owner and is released after the read.
 
+Kitty’s plain text copy can report column 81 on an 80-column screen when a character fills the last cell and wrapping is pending. The runner can still check the text if that physical row has all 80 cells. It leaves the cursor position unknown until it can verify the cursor again.
+
 Kitty and WezTerm can also return a formatted copy of the visible screen. Before using it for style assertions, the runner checks the text and attributes of a known pattern, changes only the bold flag on one cell, then verifies a cleared screen. Both readers check bold, underline, blink and reverse video. WezTerm also reports invisible text. Kitty can omit trailing erased cells, so the runner leaves their attributes unknown. Neither reader can establish protection or colour.
 
 When a test offers a checksum check of individual cells and the checksum is unavailable, a calibrated attribute reader can check the same cells. A plain cell in such a check must have the expected character and no style flags. This also applies to the tmux pane reader.
