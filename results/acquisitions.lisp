@@ -7389,3 +7389,6 @@
 ("wezterm-kitty-keyboard/pairs/2026-12-20T105636Z-4f59/run.lisp" :pair :cross-check)
 ("wezterm-kitty-keyboard/pairs/2026-12-20T105805Z-3153/run.lisp" :pair :cross-check)
 ("wezterm-kitty-keyboard/pairs/2026-12-20T105921Z-c7cf/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-20T110034Z-3685/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-20T110348Z-cb49/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-20T110501Z-dce0/run.lisp" :pair :cross-check)
