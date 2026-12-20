@@ -154,7 +154,11 @@
   (is equal '(:ncurses) (t::e2e-terminfo-providers :tmux))
   (is equal '(:foot) (t::e2e-terminfo-providers :foot))
   (is equal '(:ncurses :wezterm) (t::e2e-terminfo-providers :wezterm))
-  (false (t::e2e-terminfo-providers :vt100)))
+  (is equal '(:ncurses) (t::e2e-terminfo-providers :vt100))
+  (is equal '((:ncurses "vt100")) (cdr (assoc :vt100 t::*e2e-keyboard-terminfo*)))
+  (false (t::e2e-terminfo-providers :common-term))
+  (false (t::e2e-keyboard-terminfo-receipt :vt100 "dec-vt100/cursor/cup#demo"))
+  (is eq :unavailable (getf (t::e2e-read-keyboard-terminfo :vt100 "xterm-256color" nil nil) :status)))
 
 (define-test (x11-input shortcut-cleanup)
   (let ((context (t::make-e2e-context)) (calls nil) (proved nil))

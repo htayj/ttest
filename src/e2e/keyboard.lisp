@@ -48,6 +48,8 @@
     (:rio "xterm-rio" "rio") (:contour "contour")
     (:xterm (:ncurses "xterm") (:ncurses "xterm-256color"))
     (:tmux (:ncurses "tmux-256color") (:ncurses "tmux"))
+    ;; The simulator sets TERM=vt100 before starting the PTY child.
+    (:vt100 (:ncurses "vt100"))
     (:urxvt "rxvt-unicode" "rxvt-unicode-256color")
     (:st (:ncurses "st") (:ncurses "st-256color"))))
 
