@@ -2329,13 +2329,19 @@
   :parent runner
   (with-capture-directory (directory)
     (let ((listener (t::make-e2e-listener directory "ready"))
+          (wait #'t::control-wait)
           (*error-output* (make-string-output-stream)))
       (unwind-protect
-           (progn
-             (true (search "ready"
+           ;; Expire the first receive only. A short timeout on the entire
+           ;; connection can expire while writing hello on a busy machine.
+           (with-test-function (t::control-wait
+                                (lambda (fd direction deadline)
+                                  (funcall wait fd direction
+                                           (if (eq direction :input) (t::deadline-after 0) deadline))))
+             (true (search "Control deadline expired [phase ready]"
                            (phase-timeout-message
                             (lambda () (t::open-control (t::e2e-listener-address listener) "ready" '(24 80)
-                                                       :nonce (t::e2e-listener-nonce listener) :timeout 0.02)))))
+                                                       :nonce (t::e2e-listener-nonce listener))))))
              (true (search ":ERROR" (get-output-stream-string *error-output*))))
         (t::close-e2e-listener listener)))))
 
