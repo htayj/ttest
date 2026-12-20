@@ -1451,7 +1451,7 @@
 (defun e2e-x11-policy-sources (adapter)
   (loop for relative in (remove-duplicates
            (append (when (member adapter '(:kitty :wezterm :xterm :st :urxvt :alacritty :rio :tmux :contour :ghostty))
-                     '("src/link-readback.lisp"))
+                     '("src/link-readback.lisp" "src/cursor-readback.lisp"))
                    (when (member adapter '(:kitty :wezterm))
                      '("src/native-sgr.lisp" "src/tmux-pane.lisp"))
                    (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"

@@ -1968,6 +1968,8 @@
                    (when (member (getf probe :native-text) '(:kitty :wezterm))
                      "For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.")
                    (case (getf probe :absolute-cursor)
+                     (:steady
+                      "With origin mode set, ttest locates the cursor on the screen. It first measures how the cursor looks on a blank cell and on A. Two matching frames must show a single cursor, with every other cell matching a plain character from the same terminal. A separate reader checks any requested text.")
                      (:kitty
                       "With origin mode set, ttest checks the absolute position included in kitty’s screen copy. It can then compare a separate cursor report with the position relative to the margins.")
                      (:wezterm

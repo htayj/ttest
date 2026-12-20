@@ -514,11 +514,56 @@
                       (cons (list row col) (svref cells (1- col)))) into styles
           finally (return (checksum-observed-clauses grid styles clauses)))))
 
+(defun expect-cursor-view (view clauses read-other-cells)
+  ;; The text reader (if needed) must leave the screen unchanged.
+  ;; A missing calibration keeps the original, less capable route.
+  (let ((other nil))
+    (multiple-value-bind (position problem)
+        (call-with-native-readback
+         (lambda ()
+           (let ((before (cursor-view-snapshot view :before)))
+             (setf other (multiple-value-list (funcall read-other-cells)))
+             (let ((after (cursor-view-snapshot view :after)))
+               (unless (pixel-images-equal-p before after)
+                 (grid-readback-fail "cursor images disagree across the grid check"))
+               (cursor-view-position (cursor-tiles after (cursor-view-size view))
+                                     (cursor-view-reference view))))))
+      (session-observe-io (cursor-view-session view) :control :data
+                          (list :cursor-grid :read :position position :reason problem) nil)
+      (cond ((and problem (eq (first other) :fail)) (values-list other))
+            (problem (values :unobservable nil (cons :grid clauses) problem))
+            ;; Even an unreadable text cell cannot excuse a demonstrated
+            ;; cursor mismatch. A matching cursor alone cannot pass it.
+            ((and other (not (member (first other) '(:pass :fail))))
+             (let ((expected (assoc :cursor clauses)) (observed (cons :cursor position)))
+               (if (equal expected observed)
+                   (values-list other)
+                   (values :fail (list :grid observed) (list :grid expected)
+                           (fourth other) 2 (sixth other)))))
+            (t (let* ((cells (rest (second other)))
+                      (observed (loop for clause in clauses
+                                      collect (if (eq :cursor (first clause))
+                                                  (cons :cursor position) (pop cells))))
+                      (outcome (if (equal clauses observed) :pass :fail)))
+                 (values outcome (cons :grid observed) (cons :grid clauses) (fourth other) 2 (sixth other))))))))
+
 (defun expect-grid (session arguments env)
   (unless (and arguments (every #'runner-grid-clause-p arguments))
     (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT [:attrs (ATTRIBUTE…) | :attrs-include (ATTRIBUTE…)]) or (:cursor R C) clauses, not ~S"
                arguments))
   (let ((clauses (mapcar (lambda (clause) (resolve-grid-clause clause (env-geometry env))) arguments)))
+    (when (and *cursor-view* (eq session (cursor-view-session *cursor-view*))
+               (not (env-forced-routes env)) (assoc :cursor clauses)
+               (every #'grid-clause-resolved-p clauses))
+      (let ((other (remove :cursor arguments :key #'first)))
+        (cond ((cursor-view-reference *cursor-view*)
+               (return-from expect-grid
+                 (expect-cursor-view *cursor-view* clauses
+                                     (lambda () (if other (expect-grid session other env) (values))))))
+              ((and (not other) (cursor-view-problem *cursor-view*))
+               (return-from expect-grid
+                 (values :no-grid nil nil
+                         (format nil "cursor image calibration failed: ~A" (cursor-view-problem *cursor-view*))))))))
     (multiple-value-bind (route reason skip-outcome) (grid-step-route session clauses env)
       (cond ((and (null route) (intersection '(:grid :checksum :print) (env-forced-routes env)))
              (values :unobservable nil (cons :grid clauses) reason))
@@ -1789,6 +1834,8 @@
                      (setf (getf *glyph-scaled-case-state* :s0-note) (format nil "glyph S0 failed: ~A" condition))))))))
     ;; Calibrate the offered grid first. If it is absent, establish
     ;; the visual baseline only after the calibration screen was cleared.
+    (when (and *cursor-view* (eq session (cursor-view-session *cursor-view*)))
+      (calibrate-cursor-view *cursor-view*))
     (when (and *selected-text-observer* (eq session *selected-text-session*))
       (setf *text-calibration-error* (nth-value 1 (calibrate-native-text session))))
     (when (and group (not (transport-grid (session-transport session)))
@@ -2249,7 +2296,12 @@
            (*selected-link-observer* (selected-link-observer (subject-id subject) (catalog-id standard-id)
                                                             (behaviour-id behaviour) max-level probe environment semantic-config))
            (*selected-link-session* (and *selected-link-observer* session))
+           (*cursor-view* (and (not *selected-link-observer*)
+                               (selected-cursor-view session entry max-level probe environment semantic-config e2e)))
            (*selected-text-observer* (and (not *selected-link-observer*) (getf e2e :source-hash)
+                                          (or (not *cursor-view*)
+                                              (assoc :cell (rest (assoc :expect-grid
+                                                                         (case-steps (first (resolved-tests entry)))))))
                                           (selected-text-observer (subject-id subject) entry max-level probe
                                                                   environment semantic-config)))
            (*selected-text-session* (and *selected-text-observer* session))
@@ -2292,7 +2344,8 @@
         (loop for case in (resolved-tests entry)
               for result = (find (ttest-case-id case) results :key #'result-test-id :test #'equal)
               when result do (check-glyph-demo-picture case result)))
-      (let ((frames (cond (*tmux-text-proof* (nreverse (tmux-text-proof-evidence *tmux-text-proof*)))
+      (let ((frames (cond (*cursor-view* (reverse (cursor-view-frames *cursor-view*)))
+                          (*tmux-text-proof* (nreverse (tmux-text-proof-evidence *tmux-text-proof*)))
                           (*vt100-grid-proof* (vt100-grid-proof-evidence *vt100-grid-proof*)))))
         (when frames
           (let ((result (first results)))
@@ -2302,6 +2355,9 @@
                 :nixpkgs nixpkgs :catalog-rev catalog-rev :max-level max-level
                 :declaration-scopes (declaration-scopes catalog subject (catalog-id standard-id) (list entry))
                 :routes (append (session-routes session probe)
+                                (when (and *cursor-view* (cursor-view-reference *cursor-view*)
+                                           (not (member :grid (session-routes session probe))))
+                                  '(:grid))
                                 (when (some (lambda (result) (and (consp (result-observed result)) (eq :glyph (first (result-observed result))))) results)
                                   '(:glyph))
                                 (when (some (lambda (result) (getf (glyph-scaled-result-observation result) :executed)) results)
@@ -2310,6 +2366,8 @@
                                (when (and *selected-text-observer* (not (native-sgr-observer-p)))
                                  (list :native-text (first *selected-text-observer*)))
                                (when *native-absolute-cursor* (list :absolute-cursor *native-absolute-cursor*))
+                               (when (and *cursor-view* (cursor-view-reference *cursor-view*))
+                                 (list :absolute-cursor :steady))
                                (when *native-sgr-probe* (list :native-sgr *native-sgr-probe*))
                                (when (fourth *selected-text-observer*)
                                  (list :text-graphics (fourth *selected-text-observer*)))

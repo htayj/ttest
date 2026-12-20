@@ -58,7 +58,7 @@
 (defun bitmap-cpu-expected-policy ()
   (multiple-value-bind (terminal font hash) (bitmap-cpu-package)
     (let* ((sources (loop for path in '("src/e2e/bitmap-cpu.lisp" "src/input.lisp" "src/runner.lisp" "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
-                                        "src/e2e/adapters/common-term.lisp" "src/link-readback.lisp"
+                                        "src/e2e/adapters/common-term.lisp" "src/link-readback.lisp" "src/cursor-readback.lisp"
                                         "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                                         "src/e2e/harness.lisp" "src/terminal-adapters.lisp" "src/control.lisp" "src/cli.lisp" "src/pixels.lisp" "src/rgb-placement.lisp"
                                         "src/common-term-engine.lisp"

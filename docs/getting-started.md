@@ -195,6 +195,10 @@ A demo can print the terminal’s cursor answer before copying the screen. The r
 
 Kitty’s plain text copy can report column 81 on an 80-column screen when a character fills the last cell and wrapping is pending. The runner can still check the text if that physical row has all 80 cells. It leaves the cursor position unknown until it can verify the cursor again.
 
+With origin mode enabled, the cursor report can be relative to a scrolling region. For example, when the region starts at row 5, a report of row 3 can refer to row 7 of the screen. The runner checks the report and the physical position separately. Kitty includes the position in its screen copy. For WezTerm, the runner checks that the same pane on the child’s terminal reports the same physical position before and after the copy.
+
+For a limited set of origin mode tests, the runner can also locate a steady cursor in the window. It first records the printable ASCII characters, a fresh marker and the cursor over both a space and the letter A. The cursor must be distinct from every ordinary character. Two stable pictures must then agree across the screen check, with exactly one cursor and a known character in every other cell. The text reader still has to verify any requested characters. The measurement pictures stay with the recording and are excluded from the example images.
+
 Kitty and WezTerm can also return a formatted copy of the visible screen. Before using it for style assertions, the runner checks the text and attributes of a known pattern, changes only the bold flag on one cell, then verifies a cleared screen. Both readers check bold, underline, blink and reverse video. WezTerm also reports invisible text. Kitty can omit trailing erased cells, so the runner leaves their attributes unknown. Neither reader can establish protection or colour.
 
 When a test offers a checksum check of individual cells and the checksum is unavailable, a calibrated attribute reader can check the same cells. A plain cell in such a check must have the expected character and no style flags. This also applies to the tmux pane reader.

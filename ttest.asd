@@ -33,6 +33,7 @@
                              (:file "unicode-width")
                              (:file "glyph")
                              (:file "glyph-scaled")
+                             (:file "cursor-readback")
                              (:file "runner")
                              (:file "rgb-placement")
                              (:file "bell-observation")

@@ -17,7 +17,7 @@
 (defvar *tmux-text-proof* nil)
 (defstruct vt100-grid-proof case-id templates evidence)
 (defvar *vt100-grid-proof* nil)
-(defparameter *vt100-grid-ascii*
+(defparameter *printable-ascii-rows*
   (loop for start in '(33 80)
         collect (coerce (loop for i from start below (+ start 47) collect (code-char i)) 'string)))
 
@@ -908,8 +908,8 @@
                                          (case row (1 "A B") (2 (or extra ""))
                                                (3 (if extra control ""))
                                                (4 (cond (*tmux-text-proof* *tmux-text-joins*)
-                                                        (*vt100-grid-proof* (first *vt100-grid-ascii*)) (t "")))
-                                               (5 (if *vt100-grid-proof* (second *vt100-grid-ascii*) ""))
+                                                        (*vt100-grid-proof* (first *printable-ascii-rows*)) (t "")))
+                                               (5 (if *vt100-grid-proof* (second *printable-ascii-rows*) ""))
                                                (11 (format nil "~79@AR" ""))
                                                (12 (concatenate 'string "   " nonce))
                                                (23 "Z") (24 (if bottom "D" "")) (t ""))
@@ -929,8 +929,8 @@
                     (grid-readback-fail "native screen graphics did not occupy one column each"))
                   (session-send session '(:csi "3;1" #\H) (list :text control)))
                 (when *vt100-grid-proof*
-                  (session-send session '(:csi "4;1" #\H) (list :text (first *vt100-grid-ascii*))
-                                '(:csi "5;1" #\H) (list :text (second *vt100-grid-ascii*))))
+                  (session-send session '(:csi "4;1" #\H) (list :text (first *printable-ascii-rows*))
+                                '(:csi "5;1" #\H) (list :text (second *printable-ascii-rows*))))
                 (when *tmux-text-proof*
                   (session-send session '(:csi "4;1" #\H) (list :text *tmux-text-joins*)))
                 (session-send session '(:csi "11;80" #\H) '(:text "R")
