@@ -1,7 +1,8 @@
 (in-package #:ttest)
 
 (declaim (ftype function native-sgr-case-p native-sgr-observer-p native-sgr-refusal
-                native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes))
+                native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes
+                show-observation-arguments-p))
 
 (defvar *native-sgr-probe* nil)
 (defvar *selected-link-observer* nil)
@@ -449,16 +450,34 @@
       (:row (and (= 3 (length clause)) (readable (third clause))))
       (:cell (and (= 4 (length clause)) (readable (fourth clause)) (= 1 (length (fourth clause))))))))
 
+(defun native-text-vt52-form-p (form)
+  ;; Cursor demos write single ASCII markers between VT52 motions.
+  (let ((value (second form)))
+    (and (stringp value) (print-readable-text-p value)
+         (case (first form)
+           (:esc (or (member value '("A" "B" "C" "D" "H" "I" "J" "K") :test #'equal)
+                     (and (= 3 (length value)) (char= #\Y (char value 0)))))
+           (:text (= 1 (length value)))))))
+
+(defun native-text-decanm-reset-p (form)
+  ;; Reject a switch to VT52 hidden in a list of mode resets. Only
+  ;; the explicit transition below has a verified return to ANSI.
+  (and (eq :csi (first form)) (eql #\l (third form))
+       (stringp (second form)) (uiop:string-prefix-p "?" (second form))
+       (let ((modes (subseq (second form) 1)))
+         (or (not (every (lambda (c) (find c "0123456789;")) modes))
+             (member 2 (parse-params modes))))))
+
 (defun native-text-vt52-restore-p (entry steps)
   ;; Calibrate before the edge's Enter. These tests leave VT52 mode
   ;; themselves and restore the probed conformance level before reading.
   ;; A live CPR is still required at the instant of the screen copy.
   (and (or (not (resolved-context entry))
-           (equal (context-key (resolved-context entry))
-                  '((:mode :decanm :reset) (:csi "?2" #\l) (:esc #\<))))
-       (equal (second (first steps)) '(:esc "<"))
-       (decscl-form-p (third (first steps)))
-       (let ((ansi nil) (restored nil))
+           (and (equal (context-key (resolved-context entry))
+                       '((:mode :decanm :reset) (:csi "?2" #\l) (:esc #\<)))
+                (equal (second (first steps)) '(:esc "<"))
+                (decscl-form-p (third (first steps)))))
+       (let ((ansi (not (resolved-context entry))) (entered nil) (restored nil))
          (labels ((plain (form)
                     ;; Repetition may contain no control that changes modes.
                     (case (first form)
@@ -467,11 +486,12 @@
                       (:repeat (every #'plain (cddr form)))))
                   (sent (form)
                     (cond ((equal form '(:esc "<")) (setf restored nil ansi t))
-                          ((not ansi) (eq :esc (first form)))
-                          ((equal form '(:csi "?2" #\l)) (setf ansi nil restored nil) t)
+                          ((not ansi) (native-text-vt52-form-p form))
+                          ((equal form '(:csi "?2" #\l)) (setf ansi nil restored nil entered t))
                           ((decscl-form-p form) (setf restored t))
                           ((eq :csi (first form))
                            (or (equal form '(:csi "0" #\K))
+                               (equal form '(:csi "" #\C))
                                (and (member (third form) '(#\H #\J))
                                     (text-graphics-control-p form))))
                           (t (plain form)))))
@@ -479,11 +499,11 @@
              (case (first step)
                (:send (every #'sent (rest step)))
                (:expect-cursor ansi)
-               (:expect-grid restored)
+               (:expect-grid (and entered restored))
                (:snapshot t)))))))
 
 (defun native-text-case-p (entry case &optional adapter)
-  (let* ((steps (case-steps case)) (reads 0) (extra (native-text-graphics adapter case))
+  (let* ((steps (case-steps case)) (reads 0) (cursor nil) (extra (native-text-graphics adapter case))
          (vt52 (and (member adapter '(:alacritty :rio :foot :vt100 :common-term :kitty :wezterm))
                     (native-text-vt52-restore-p entry steps))))
     (labels ((printable (form)
@@ -497,8 +517,10 @@
                       (:osc (and (member adapter '(:alacritty :rio :foot :vt100))
                                  (stringp (second form)) (uiop:string-prefix-p "8;" (second form))
                                  (print-readable-text-p (second form))))
-                      ((:csi :esc :c0) (or (not (member adapter '(:st :urxvt :ghostty :contour)))
-                                           (text-graphics-control-p form))))))
+                      ((:csi :esc :c0)
+                       (and (or vt52 (not (native-text-decanm-reset-p form)))
+                            (or (not (member adapter '(:st :urxvt :ghostty :contour)))
+                                (text-graphics-control-p form)))))))
              (eligible (step)
                (case (first step)
                  (:expect-grid (incf reads)
@@ -506,7 +528,14 @@
                  (:via (let ((grid (assoc :grid (rest step))))
                          (and grid (every #'eligible (rest grid)))))
                  (:send (every #'printable (rest step)))
-                 ((:expect-cursor :snapshot) t))))
+                 (:expect-cursor (setf cursor t))
+                 ;; Before the first grid, the only observation this
+                 ;; route can print is a decimal cursor position or the
+                 ;; runner's fixed ASCII text for a missing answer.
+                 (:show-observation
+                  (and cursor (zerop reads) (show-observation-arguments-p (rest step))
+                       (print-readable-text-p (getf (rest step) :label ""))))
+                 (:snapshot t))))
       (and (or vt52 (not (resolved-context entry)))
            ;; These terminals already support checksums. Only use the
            ;; selection for character set tests with a grid alternative
