@@ -1749,6 +1749,7 @@
 (defun perform-case (session case probe required context detection)
   (let* ((geometry (case-geometry case probe))
          (steps (case-steps case))
+         (*case-grid-reader* (prepare-case-grid (session-transport session) session steps probe))
          (group (glyph-case-group steps))
          (clauses (and group (glyph-group-clauses group)))
          (*glyph-calibration* nil) (*glyph-calibration-note* nil)

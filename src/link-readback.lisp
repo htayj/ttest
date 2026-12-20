@@ -37,10 +37,10 @@
     ("tmux-in-xterm" :tmux 1 nil)))
 
 (defparameter *link-pins*
-  '((:xterm "/nix/store/rcy63xy511sbymajzxkgsp0xdriq10nf-xterm-412" "xterm 412, misc.c:do_osc has no OSC 8 selector")
+  `((:xterm "/nix/store/rcy63xy511sbymajzxkgsp0xdriq10nf-xterm-412" "xterm 412, misc.c:do_osc has no OSC 8 selector")
     (:st "/nix/store/swvqp9s1ck4id5zcmnn28cpzwal37pci-st-0.9.3" "st 0.9.3, st.c:strhandle has no OSC 8 selector")
     (:urxvt "/nix/store/bv6cvs80svpwcl02mj6431cz3vrjswwi-rxvt-unicode-9.31" "rxvt-unicode 9.31, src/command.C:process_xterm_seq and src/rxvt.h have no OSC 8 selector")
-    (:tmux "/nix/store/7v8w4qyz2wsr251nkxzbcmhbrwlylg7f-tmux-3.8")
+    (:tmux ,*tmux-pane-store*)
     (:kitty "/nix/store/50lqvkgn9j7akpdd7rcjxnhsg40qmp5x-kitty-0.50.0")
     (:wezterm "/nix/store/z6k7fs0dql3lzyspn532z59fz6fxxr17-wezterm-0-unstable-2026-11-08")))
 

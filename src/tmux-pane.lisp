@@ -147,14 +147,17 @@
         collect pid
         do (setf pid (process-parent-pid pid))))
 
-(defun tmux-pane-info (transport)
+(defun tmux-pane-info (transport &optional physical)
   (let* ((text (string-right-trim '(#\Newline)
                                   (tmux-pane-run transport (list "display-message" "-p" "-t" (tmux-pane-id transport)
-                                                                 *pane-info-format*))))
+                                                                 (if physical
+                                                                     (concatenate 'string *pane-info-format*
+                                                                                  " #{alternate_on} #{history_size}")
+                                                                     *pane-info-format*)))))
          (fields (readback-split text #\Space)))
-    (unless (= 9 (length fields))
-      (grid-readback-fail "tmux answered the pane query with ~D fields instead of 9" (length fields)))
-    (destructuring-bind (pane pane-pid server-pid height width cursor-y cursor-x mode socket) fields
+    (unless (= (if physical 11 9) (length fields))
+      (grid-readback-fail "tmux answered the pane query with ~D fields" (length fields)))
+    (destructuring-bind (pane pane-pid server-pid height width cursor-y cursor-x mode socket &optional alternate history) fields
       (flet ((number (value)
                (or (and (plusp (length value)) (every #'digit-char-p value) (parse-integer value))
                    (grid-readback-fail "tmux answered the pane query with a malformed number ~S" value))))
@@ -174,6 +177,12 @@
             (grid-readback-fail "the answering tmux server listens on ~A, not ~A" socket (tmux-pane-socket transport)))
           (unless (zerop (getf info :mode))
             (grid-readback-fail "the pane is in a mode (copy or view) and does not show the screen"))
+          (when physical
+            ;; capture-pane -R dumps the main grid with its entire history.
+            (unless (and (equal alternate "0") (<= (number history) 256)
+                         (= 80 (getf info :cols)) (= 24 (getf info :rows)))
+              (grid-readback-fail "the main 24 by 80 tmux screen with bounded history is required"))
+            (setf (getf info :history) (number history)))
           info)))))
 
 (defun pane-sgr-number (token)
@@ -271,20 +280,201 @@
       (when open-row (grid-readback-fail "row ~D ends with an open attribute" open-row))
       (values texts styles))))
 
-(defun tmux-verified-capture (transport)
-  (let* ((before (tmux-pane-capture transport))
-         (info (tmux-pane-info transport))
-         (after (tmux-pane-capture transport)))
-    (unless (string= before after)
-      (grid-readback-fail "the screen changed while it was being read"))
-    (values before info)))
+;; A tab in capture-pane -e -N occupies an unspecified number of columns.
+;; Require each such cell and its padding to agree with the pinned tmux
+;; physical grid. Never infer a tab stop from where the test expects it.
 
-(defun tmux-pane-grid-reading (transport)
-  (multiple-value-bind (before info) (tmux-verified-capture transport)
-    (multiple-value-bind (texts styles) (parse-pane-capture before (getf info :rows) (getf info :cols) :untrimmed t)
-      (values (make-grid :rows texts :attributes styles :cursor (getf info :cursor))
-              (list :pane-capture (getf info :pane) :server (getf info :server-pid) :cursor (getf info :cursor)
-                    :bytes (map 'octet-vector #'char-code before))))))
+(defparameter *tmux-raw-plain-tail*
+  " attr=NONE[0] fg=default[8] bg=default[8] us=default[8] link=NONE linkid=NONE")
+
+(defparameter *tmux-raw-line-flags*
+  '("NONE[0] " "WRAPPED[1] " "EXTENDED[2] " "WRAPPED,EXTENDED[3] "))
+
+(defparameter *tmux-raw-max-tab-width* 32)
+
+(defun tmux-raw-uint (text start end)
+  (when (and (< start end)
+             (or (= (1+ start) end) (char/= #\0 (char text start)))
+             (loop for i from start below end
+                   always (<= 48 (char-code (char text i)) 57)))
+    (parse-integer text :start start :end end)))
+
+(defun tmux-raw-split-lines (text label)
+  (unless (and (stringp text) (plusp (length text))
+               (char= #\Newline (char text (1- (length text)))))
+    (grid-readback-fail "~A does not end with a line feed" label))
+  (readback-split (subseq text 0 (1- (length text))) #\Newline))
+
+(defun tmux-raw-check-grid-header (line rows cols history)
+  (let* ((prefix (format nil "G ~Dx~D (~D/" cols rows history))
+         (plen (length prefix))
+         (len (length line)))
+    (unless (and (> len (1+ plen))
+                 (string= line prefix :end1 plen)
+                 (char= #\) (char line (1- len)))
+                 (tmux-raw-uint line plen (1- len)))
+      (grid-readback-fail "tmux -R grid header disagrees with ~Dx~D with ~D history rows" cols rows history))))
+
+(defun tmux-raw-line-cellsize (line yy row cols)
+  (let* ((prefix (format nil "~CL ~D (~D) flags=" #\Tab yy row))
+         (plen (length prefix))
+         (len (length line)))
+    (unless (and (>= len plen) (string= line prefix :end1 plen))
+      (grid-readback-fail "tmux -R line header mismatch at row ~D" (1+ yy)))
+    (let* ((flag (find-if (lambda (candidate)
+                            (let ((after (+ plen (length candidate))))
+                              (and (<= after len)
+                                   (string= line candidate :start1 plen :end1 after))))
+                          *tmux-raw-line-flags*))
+           (pos (and flag (+ plen (length flag))))
+           (slash (and pos (position #\/ line :start pos)))
+           (cellused (and slash (tmux-raw-uint line pos slash)))
+           (cellsize (and slash (tmux-raw-uint line (1+ slash) len))))
+      (unless (and cellused cellsize (<= 0 cellused cellsize cols))
+        (grid-readback-fail "tmux -R line flags or cell bounds invalid at row ~D" (1+ yy)))
+      cellsize)))
+
+(defun tmux-raw-cell-plain-p (line yy xx ch)
+  (let* ((vis (if (char= ch #\\) "\\\\" (string ch)))
+         (none (format nil "~C~CC ~D,~D data=(1,1,~A) flags=NONE[0]~A"
+                       #\Tab #\Tab yy xx vis *tmux-raw-plain-tail*)))
+    (or (string= line none)
+        (and (char= ch #\Space)
+             (string= line (format nil "~C~CC ~D,~D data=(1,1, ) flags=CLEARED[40]~A"
+                                   #\Tab #\Tab yy xx *tmux-raw-plain-tail*))))))
+
+(defun tmux-raw-tab-width (line yy xx max-width)
+  (let* ((prefix (format nil "~C~CC ~D,~D data=(" #\Tab #\Tab yy xx))
+         (plen (length prefix))
+         (len (length line))
+         (comma (and (>= len plen) (string= line prefix :end1 plen)
+                     (position #\, line :start plen)))
+         (width (and comma (tmux-raw-uint line plen comma))))
+    (unless (and width (<= 1 width (min *tmux-raw-max-tab-width* max-width)))
+      (grid-readback-fail "tmux -R row ~D col ~D has invalid tab width" (1+ yy) (1+ xx)))
+    (let ((expected (format nil "~A~D,~D,~A) flags=TAB[80]~A"
+                            prefix width width
+                            (make-string width :initial-element #\Space)
+                            *tmux-raw-plain-tail*)))
+      (unless (string= line expected)
+        (grid-readback-fail "tmux -R row ~D col ~D tab cell disagrees with plain ASCII tab"
+                            (1+ yy) (1+ xx))))
+    width))
+
+(defun tmux-raw-padding-p (line yy xx)
+  (string= line (format nil "~C~CC ~D,~D data=(1,1,!) flags=PADDING[4]~A"
+                        #\Tab #\Tab yy xx *tmux-raw-plain-tail*)))
+
+(defun tmux-raw-default-blank-p (line yy xx)
+  (string= line (format nil "~C~CC ~D,~D data=(1,1, ) flags=NONE[0]~A"
+                        #\Tab #\Tab yy xx *tmux-raw-plain-tail*)))
+
+(defun tmux-visible-raw-grid (raw rows cols history)
+  ;; The server includes scrollback by default. Check its extent against
+  ;; display-message, then discard it without recording its contents.
+  (tmux-raw-check-grid-header (subseq raw 0 (position #\Newline raw)) rows cols history)
+  (let ((start (position #\Newline raw)))
+    (unless start (grid-readback-fail "unterminated tmux grid header"))
+    (let ((first (1+ start)))
+      (dotimes (yy history)
+        (let ((expected (format nil "~CL ~D (-) flags=" #\Tab yy)))
+          (unless (and (<= (+ first (length expected)) (length raw))
+                       (string= expected raw :start2 first :end2 (+ first (length expected))))
+            (grid-readback-fail "tmux scrollback row mismatch")))
+        (dotimes (i (1+ cols))
+          (let ((end (position #\Newline raw :start first)))
+            (unless end (grid-readback-fail "truncated tmux scrollback"))
+            (setf first (1+ end)))))
+      (concatenate 'string (subseq raw 0 (1+ start)) (subseq raw first)))))
+
+(defun tmux-expand-raw-tabs (plain raw rows cols &optional (history 0))
+  (unless (and (stringp plain) (stringp raw)
+               (typep rows '(integer 1)) (typep cols '(integer 1)))
+    (grid-readback-fail "invalid arguments to tmux raw tab verification"))
+  (let* ((plain-lines (tmux-raw-split-lines plain "tmux capture"))
+         (raw-vec (coerce (tmux-raw-split-lines raw "tmux -R capture") 'simple-vector))
+         (expected-raw-lines (+ 1 (* rows (1+ cols)))))
+    (unless (= (length plain-lines) rows)
+      (grid-readback-fail "tmux capture has ~D rows instead of ~D" (length plain-lines) rows))
+    (unless (= (length raw-vec) expected-raw-lines)
+      (grid-readback-fail "tmux -R capture has ~D lines instead of ~D" (length raw-vec) expected-raw-lines))
+    (tmux-raw-check-grid-header (svref raw-vec 0) rows cols history)
+    (with-output-to-string (out)
+      (loop for plain-line in plain-lines
+            for row from 0 below rows
+            for yy = (+ row history)
+            for line-index = (+ 1 (* row (1+ cols)))
+            for cellsize = (tmux-raw-line-cellsize (svref raw-vec line-index) yy row cols)
+            do (let ((xx 0))
+                 (loop for index from 0 below (length plain-line)
+                       for ch = (char plain-line index)
+                       for code = (char-code ch)
+                       do (cond
+                            ((<= 32 code 126)
+                             (unless (< xx cellsize)
+                               (grid-readback-fail "tmux -R row ~D plain capture exceeds cellsize ~D"
+                                                   (1+ yy) cellsize))
+                             (unless (tmux-raw-cell-plain-p (svref raw-vec (+ line-index 1 xx)) yy xx ch)
+                               (grid-readback-fail "tmux -R row ~D col ~D disagrees with plain capture"
+                                                   (1+ yy) (1+ xx)))
+                             (write-char ch out)
+                             (incf xx))
+                            ((= code 9)
+                             (unless (< xx cellsize)
+                               (grid-readback-fail "tmux -R row ~D tab exceeds cellsize ~D"
+                                                   (1+ yy) cellsize))
+                             (let ((width (tmux-raw-tab-width (svref raw-vec (+ line-index 1 xx))
+                                                              yy xx (- cellsize xx))))
+                               (loop for k from 1 below width
+                                     unless (tmux-raw-padding-p (svref raw-vec (+ line-index 1 xx k))
+                                                                yy (+ xx k))
+                                       do (grid-readback-fail "tmux -R row ~D col ~D missing tab padding"
+                                                              (1+ yy) (+ xx k 1)))
+                               (loop repeat width do (write-char #\Space out))
+                               (incf xx width)))
+                            (t (grid-readback-fail "tmux plain capture row ~D holds non-ASCII or control (code ~D)"
+                                                   (1+ yy) code))))
+                 (unless (= xx cellsize)
+                   (grid-readback-fail "tmux -R row ~D consumed ~D columns, expected cellsize ~D"
+                                       (1+ yy) xx cellsize))
+                 (loop for blank from cellsize below cols
+                       unless (tmux-raw-default-blank-p (svref raw-vec (+ line-index 1 blank)) yy blank)
+                         do (grid-readback-fail "tmux -R row ~D col ~D has unexpected cell past cellsize"
+                                                (1+ yy) (1+ blank)))
+                 (write-char #\Newline out))))))
+
+(defvar *case-grid-reader* nil)
+
+(defgeneric prepare-case-grid (transport session steps probe)
+  (:documentation "Return a reader calibrated for the current test, if it needs an extra check."))
+
+(defmethod prepare-case-grid (transport session steps probe)
+  (declare (ignore transport session steps probe))
+  nil)
+
+(defun tmux-verified-capture (transport &optional tabs)
+  (let* ((before (tmux-pane-capture transport))
+         (physical (and tabs (find #\Tab before)))
+         (info (tmux-pane-info transport physical))
+         (raw (when physical
+                (tmux-pane-run transport (list "capture-pane" "-p" "-R" "-t" (tmux-pane-id transport))))))
+    (when (and raw (not (equal info (tmux-pane-info transport t))))
+      (grid-readback-fail "the tmux pane or geometry changed during the tab read"))
+    (unless (string= before (tmux-pane-capture transport))
+      (grid-readback-fail "the screen changed while it was being read"))
+    (values before info raw)))
+
+(defun tmux-pane-grid-reading (transport &optional tabs)
+  (multiple-value-bind (before info raw) (tmux-verified-capture transport tabs)
+    (let* ((rows (getf info :rows)) (cols (getf info :cols))
+           (visible (when raw (tmux-visible-raw-grid raw rows cols (getf info :history))))
+           (expanded (if raw (tmux-expand-raw-tabs before visible rows cols (getf info :history)) before)))
+      (multiple-value-bind (texts styles) (parse-pane-capture expanded rows cols :untrimmed t)
+        (values (make-grid :rows texts :attributes styles :cursor (getf info :cursor))
+                (append (list :pane-capture (getf info :pane) :server (getf info :server-pid)
+                              :cursor (getf info :cursor) :bytes (map 'octet-vector #'char-code before))
+                        (when visible
+                          (list :history (getf info :history) :tab-grid (map 'octet-vector #'char-code visible)))))))))
 
 (defmethod session-grid-reading ((transport tmux-pane-mixin) session)
   (multiple-value-bind (replies seen) (session-query session '())
@@ -292,7 +482,7 @@
     (if (not seen)
         (values nil "tmux capture refused: the sentinel before the capture was not answered")
         (handler-case
-            (multiple-value-bind (grid record) (tmux-pane-grid-reading transport)
+            (multiple-value-bind (grid record) (tmux-pane-grid-reading transport (eq *case-grid-reader* transport))
               (session-observe-io session :control :data record (session-cleaning-p session))
               (values grid nil))
           (grid-readback-error (condition)
@@ -399,3 +589,29 @@
             (list :calibrated :rows (first geometry) :cols (second geometry)
                   :attributes (mapcar #'second *pane-sgr-attributes*)
                   :pane (tmux-pane-id transport) :server (tmux-pane-server-pid transport))))))))
+
+(defparameter *tmux-pane-store* "/nix/store/7v8w4qyz2wsr251nkxzbcmhbrwlylg7f-tmux-3.8")
+
+(defmethod prepare-case-grid ((transport tmux-pane-mixin) session steps probe)
+  ;; The HT tests supply their own tab stops. First challenge the reader
+  ;; with a four-column tab on a clean screen, without altering the stops.
+  (when (and (session-controller session) (pane-calibration probe)
+             (equal '(24 80) (getf probe :geometry))
+             (equal (tmux-pane-program transport) (concatenate 'string *tmux-pane-store* "/bin/tmux"))
+             (find :expect-grid steps :key #'first)
+             (some (lambda (form) (and (eq (first form) :c0) (member :ht (rest form))))
+                   (step-send-forms steps)))
+    (unwind-protect
+         (handler-case
+             (progn
+               (session-send session '(:csi "0" #\m) '(:csi "2" #\J)
+                             '(:csi "2;4" #\H) '(:text ".") '(:c0 :ht) '(:text "T") '(:csi "1;1" #\H))
+               (when (nth-value 1 (session-query session nil))
+                 (multiple-value-bind (grid record) (tmux-pane-grid-reading transport t)
+                   (when (and (getf record :tab-grid) (equal '(1 1) (grid-cursor grid))
+                              (loop for row from 1 to 24 always
+                                    (equal (grid-row-text grid row) (if (= row 2) "   .    T" ""))))
+                     (session-observe-io session :control :data (append record '(:phase :tab-challenge)) nil)
+                     transport))))
+           (grid-readback-error () nil))
+      (session-send session '(:csi "2;1" #\H) '(:csi "2" #\K) '(:csi "1;1" #\H)))))

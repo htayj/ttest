@@ -656,3 +656,175 @@
       (true (some (lambda (s) (search "did not reproduce a known screen" s)) uncalibrated))
       (false (some (lambda (s) (search "(capture-pane)" s)) uncalibrated)))
     (false (some (lambda (s) (search "tmux" s)) (sentences nil)))))
+
+(defun make-raw-cell (yy xx spec)
+  (let ((tail t::*tmux-raw-plain-tail*))
+    (cond
+      ((characterp spec)
+       (let ((vis (if (char= spec #\\) "\\\\" (string spec))))
+         (format nil "~C~CC ~D,~D data=(1,1,~A) flags=NONE[0]~A" #\Tab #\Tab yy xx vis tail)))
+      ((eq spec :cleared)
+       (format nil "~C~CC ~D,~D data=(1,1, ) flags=CLEARED[40]~A" #\Tab #\Tab yy xx tail))
+      ((eq spec :pad)
+       (format nil "~C~CC ~D,~D data=(1,1,!) flags=PADDING[4]~A" #\Tab #\Tab yy xx tail))
+      ((and (consp spec) (eq (first spec) :tab))
+       (let ((w (second spec)))
+         (format nil "~C~CC ~D,~D data=(~D,~D,~A) flags=TAB[80]~A"
+                 #\Tab #\Tab yy xx w w (make-string w :initial-element #\Space) tail)))
+      ((stringp spec) spec)
+      (t (error "Unknown cell spec: ~S" spec)))))
+
+(defun make-raw-grid (rows cols row-specs &key (hsize 0) (hlimit 2000))
+  (with-output-to-string (out)
+    (format out "G ~Dx~D (~D/~D)~%" cols rows hsize hlimit)
+    (loop for spec in row-specs
+          for yy from 0
+          do (destructuring-bind (&key (flags "NONE[0]") (used 0) (size 0) (cells nil) (label yy)) spec
+               (format out "~CL ~D (~A) flags=~A ~D/~D~%" #\Tab yy label flags used size)
+               (loop for xx from 0 below cols
+                     for cell = (if (< xx (length cells)) (nth xx cells) #\Space)
+                     do (write-string (make-raw-cell yy xx cell) out)
+                        (write-char #\Newline out))))))
+
+(defun tab-cells (width)
+  (cons (list :tab width) (loop repeat (1- width) collect :pad)))
+
+(define-test tmux-raw-tabs-verifies-and-expands-plain-ascii
+  :parent runner
+  ;; Row 0: empty (0/0)
+  ;; Row 1: #demo-like row (tab 19 -> "1", tab 19 -> "2", 39 cleared spaces -> "3")
+  ;; Row 2: #never-wraps-like row (74 cleared spaces + tab 5 + 1 cleared space)
+  ;; Row 3: width-1 tab, width-32 max tab, backslash escape, wrapped+extended line flags
+  (let* ((cols 80)
+         (rows 4)
+         (row1-cells (append (tab-cells 19) (list #\1) (tab-cells 19) (list #\2)
+                             (loop repeat 39 collect :cleared) (list #\3)))
+         (row2-cells (append (loop repeat 74 collect :cleared) (tab-cells 5) (list :cleared)))
+         (row3-cells (append (tab-cells 1) (list #\\) (tab-cells 32) (list #\Z)))
+         (plain (format nil "~%~C1~C2~39A3~%~74A~C ~%~C\\~CZ~%"
+                        #\Tab #\Tab "" "" #\Tab #\Tab #\Tab))
+         (raw (make-raw-grid
+               rows cols
+               (list (list :flags "NONE[0]" :used 0 :size 0)
+                     (list :flags "EXTENDED[2]" :used 80 :size 80 :cells row1-cells)
+                     (list :flags "EXTENDED[2]" :used 79 :size 80 :cells row2-cells)
+                     (list :flags "WRAPPED,EXTENDED[3]" :used 35 :size 35 :cells row3-cells))))
+         (expanded (t::tmux-expand-raw-tabs plain raw rows cols))
+         (expected (format nil "~%~19A1~19A2~39A3~%~80A~% \\~32AZ~%" "" "" "" "" "")))
+    (is equal expected expanded)
+    (multiple-value-bind (texts styles) (t::parse-pane-capture expanded rows cols :untrimmed t)
+      (is equal "1" (svref (svref texts 1) 19))
+      (is equal "2" (svref (svref texts 1) 39))
+      (is equal "3" (svref (svref texts 1) 79))
+      (is equal "\\" (svref (svref texts 3) 1))
+      (is equal "Z" (svref (svref texts 3) 34))
+      (is equal '() (svref (svref styles 1) 0)))))
+
+(define-test tmux-raw-tabs-fails-closed-on-malformed-or-rich-content
+  :parent runner
+  (let* ((plain (format nil "~CA~%" #\Tab))
+         (good-cells (append (tab-cells 4) (list #\A)))
+         (good-raw (make-raw-grid 1 10 (list (list :flags "EXTENDED[2]" :used 5 :size 5 :cells good-cells)))))
+    ;; Baseline succeeds
+    (is equal (format nil "    A~%") (t::tmux-expand-raw-tabs plain good-raw 1 10))
+    ;; 1. Nonzero hsize rejected
+    (fail (t::tmux-expand-raw-tabs
+           plain (make-raw-grid 1 10 (list (list :flags "EXTENDED[2]" :used 5 :size 5 :cells good-cells)) :hsize 1)
+           1 10)
+          't::grid-readback-error)
+    ;; 2. Wrong grid dimensions / missing trailing newline
+    (fail (t::tmux-expand-raw-tabs plain (subseq good-raw 0 (1- (length good-raw))) 1 10) 't::grid-readback-error)
+    (fail (t::tmux-expand-raw-tabs (subseq plain 0 (1- (length plain))) good-raw 1 10) 't::grid-readback-error)
+    (fail (t::tmux-expand-raw-tabs plain good-raw 1 11) 't::grid-readback-error)
+    ;; 3. Non-contiguous coordinates (swapped C 0,4 -> C 0,5)
+    (let ((bad-coord (make-raw-grid
+                      1 10 (list (list :flags "EXTENDED[2]" :used 5 :size 5
+                                       :cells (append (tab-cells 4)
+                                                      (list (make-raw-cell 0 5 #\A))))))))
+      (fail (t::tmux-expand-raw-tabs plain bad-coord 1 10) 't::grid-readback-error))
+    ;; 4. Missing tab padding cell (space instead of PADDING[4])
+    (let ((short-pad (make-raw-grid
+                      1 10 (list (list :flags "EXTENDED[2]" :used 5 :size 5
+                                       :cells (list (list :tab 4) :pad :pad #\Space #\A))))))
+      (fail (t::tmux-expand-raw-tabs plain short-pad 1 10) 't::grid-readback-error))
+    ;; 5. Tab width overflow (> 32 or > cellsize - xx) and width 0
+    (let ((zero-tab (make-raw-grid
+                     1 10 (list (list :flags "EXTENDED[2]" :used 2 :size 2
+                                      :cells (list (list :tab 0) #\A))))))
+      (fail (t::tmux-expand-raw-tabs plain zero-tab 1 10) 't::grid-readback-error))
+    (let ((wide-tab (make-raw-grid
+                     1 40 (list (list :flags "EXTENDED[2]" :used 34 :size 34
+                                      :cells (append (tab-cells 33) (list #\A)))))))
+      (fail (t::tmux-expand-raw-tabs plain wide-tab 1 40) 't::grid-readback-error))
+    (let ((past-size (make-raw-grid
+                      1 10 (list (list :flags "EXTENDED[2]" :used 4 :size 4
+                                       :cells (append (tab-cells 5) (list #\A)))))))
+      (fail (t::tmux-expand-raw-tabs (format nil "~C~%" #\Tab) past-size 1 10) 't::grid-readback-error))
+    ;; 6. Plain vs raw disagreement (spaces in plain where raw has TAB, or char mismatch, or extra cell past cellsize)
+    (fail (t::tmux-expand-raw-tabs (format nil "    A~%") good-raw 1 10) 't::grid-readback-error)
+    (fail (t::tmux-expand-raw-tabs (format nil "~CB~%" #\Tab) good-raw 1 10) 't::grid-readback-error)
+    (let ((past-blank (make-raw-grid
+                       1 10 (list (list :flags "EXTENDED[2]" :used 5 :size 5
+                                        :cells (append good-cells (list #\X)))))))
+      (fail (t::tmux-expand-raw-tabs plain past-blank 1 10) 't::grid-readback-error))
+    ;; 7. SGR, ACS (CHARSET), color, hyperlink, wide/combining char, and disallowed line flags all rejected
+    (fail (t::tmux-expand-raw-tabs (format nil "~C[1m~CA~C[0m~%" #\Escape #\Tab #\Escape) good-raw 1 10)
+          't::grid-readback-error)
+    (dolist (bad-cell
+             (list (format nil "~C~CC 0,4 data=(1,1,A) flags=NONE[0] attr=BRIGHT[1] fg=default[8] bg=default[8] us=default[8] link=NONE linkid=NONE" #\Tab #\Tab)
+                   (format nil "~C~CC 0,4 data=(1,1,q) flags=NONE[0] attr=CHARSET[80] fg=default[8] bg=default[8] us=default[8] link=NONE linkid=NONE" #\Tab #\Tab)
+                   (format nil "~C~CC 0,4 data=(1,1,A) flags=NONE[0] attr=NONE[0] fg=red[1] bg=default[8] us=default[8] link=NONE linkid=NONE" #\Tab #\Tab)
+                   (format nil "~C~CC 0,4 data=(1,1,A) flags=NONE[0] attr=NONE[0] fg=default[8] bg=default[8] us=default[8] link=https://x linkid=NONE" #\Tab #\Tab)
+                   (format nil "~C~CC 0,4 data=(2,3,e) flags=NONE[0] attr=NONE[0] fg=default[8] bg=default[8] us=default[8] link=NONE linkid=NONE" #\Tab #\Tab)
+                   (format nil "~C~CC 0,4 data=(1,1,A) flags=CLEARED[40]~A" #\Tab #\Tab t::*tmux-raw-plain-tail*)))
+      (let ((bad-raw (make-raw-grid 1 10 (list (list :flags "EXTENDED[2]" :used 5 :size 5
+                                                     :cells (append (tab-cells 4) (list bad-cell)))))))
+        (fail (t::tmux-expand-raw-tabs plain bad-raw 1 10) 't::grid-readback-error)))
+    (let ((hl-line (make-raw-grid 1 10 (list (list :flags "EXTENDED,HYPERLINK[102]" :used 5 :size 5 :cells good-cells)))))
+      (fail (t::tmux-expand-raw-tabs plain hl-line 1 10) 't::grid-readback-error))))
+
+(define-test tmux-tabs-only-record-visible-rows
+  :parent runner
+  (let* ((with-history
+           (make-raw-grid 1 3 (list (list :label "-" :used 3 :size 3 :cells '(#\O #\L #\D))
+                                     (list :label 0 :flags "EXTENDED[2]" :used 3 :size 3
+                                           :cells '((:tab 2) :pad #\X))) :hsize 1))
+         (original (format nil "~C~CC 0,0 " #\Tab #\Tab))
+         (raw (t::tmux-visible-raw-grid with-history 1 3 1)))
+    (true (search original with-history))
+    (false (search original raw))
+    (is equal (format nil "  X~%") (t::tmux-expand-raw-tabs (format nil "~CX~%" #\Tab) raw 1 3 1))
+    (fail (t::tmux-visible-raw-grid with-history 1 3 0) 't::grid-readback-error)
+    (fail (t::tmux-visible-raw-grid raw 1 3 1) 't::grid-readback-error)
+    (fail (t::tmux-visible-raw-grid (subseq with-history 0 (search original with-history)) 1 3 1)
+          't::grid-readback-error)))
+
+(defclass fake-tab-pane (fake-pane-transport)
+  ((responses :initarg :responses :accessor tab-responses)))
+
+(defmethod t::tmux-pane-run ((transport fake-tab-pane) arguments)
+  (push (list :command arguments) (pane-events transport))
+  (or (pop (tab-responses transport)) (error "unexpected command ~S" arguments)))
+
+(define-test tmux-tabs-verify-active-pane
+  :parent runner
+  (let* ((transport (make-instance 'fake-tab-pane :pane "%0" :owner-pid 4200
+                                   :server-pid 4100 :socket "/run/ns/selected.sock"))
+         (info "%0 4200 4100 24 80 0 0 0 /run/ns/selected.sock 0 1")
+         (tab (format nil "~C~%" #\Tab)))
+    (dolist (suffix '("1 1" "0 257" "0" "0 -1" "0 missing"))
+      (setf (tab-responses transport)
+            (list tab (concatenate 'string "%0 4200 4100 24 80 0 0 0 /run/ns/selected.sock " suffix)))
+      (fail (t::tmux-verified-capture transport t) 't::grid-readback-error)
+      (false (tab-responses transport)))
+    (setf (tab-responses transport) (list tab info "raw" info tab))
+    (multiple-value-bind (capture metadata raw) (t::tmux-verified-capture transport t)
+      (is equal tab capture)
+      (is = 1 (getf metadata :history))
+      (is equal "raw" raw)
+      (true (find '("capture-pane" "-p" "-R" "-t" "%0") (pane-commands transport) :test #'equal)))
+    (setf (tab-responses transport) (list tab info "raw" info "changed"))
+    (fail (t::tmux-verified-capture transport t) 't::grid-readback-error)
+    (setf (tab-responses transport)
+          (list tab info "raw" "%0 4200 4100 24 80 0 0 0 /run/ns/selected.sock 0 2"))
+    (fail (t::tmux-verified-capture transport t) 't::grid-readback-error)))
