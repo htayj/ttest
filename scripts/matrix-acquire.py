@@ -92,8 +92,27 @@ def batch_cases(families, dependencies, limit):
         start = ends[start]
 
 
-def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded=False, upgrade_rows=False):
+def mixed_row_families(by_behaviour, coverage):
+    """Find measured siblings worth replaying under the new capture policy."""
+    refresh = set()
+    for behaviour, members in by_behaviour.items():
+        required = [coverage.get(selection_key(row)) for row in members if row['family']]
+        # An earlier failure may have prevented a complete measurement.
+        # Repeating its siblings cannot repair that gap or a missing row.
+        if not all(r and len(r) == 4 and r[0] == 'executed' for r in required):
+            continue
+        pairs = [measured for _, _, kind, measured in required if kind == 'pair']
+        if (pairs and all(measured == 'yes' for measured in pairs)
+                and any(r[2] in ('session', 'single') for r in required)):
+            refresh.add(behaviour)
+    return refresh
+
+
+def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded=False,
+         upgrade_rows=False, refresh_siblings=False):
     """Route each case independently. A key gap must not drop its siblings."""
+    if refresh_siblings and not upgrade_rows:
+        raise ValueError('Refreshing siblings requires a row upgrade')
     if upgrade_rows and (coverage is None or survey or unrecorded):
         raise ValueError('Row upgrades require verified coverage and two launches')
     cells = defaultdict(list)
@@ -122,6 +141,8 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
         by_behaviour = defaultdict(list)
         for row in members:
             by_behaviour[row['behaviour']].append(row)
+
+        refresh = mixed_row_families(by_behaviour, coverage) if refresh_siblings else set()
 
         def classify(row, needed, stack=()):
             if row['inapplicable']:
@@ -167,7 +188,8 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
                 # Failure at an early step can prevent a complete measurement
                 # for scoring even when both launches exercised the test.
                 needs_pair = (row['family'] and route in ('pair', 'glyph')
-                              and not survey and not unrecorded and capture != ['pair'])
+                              and not survey and not unrecorded
+                              and (capture[:1] != ['pair'] or row['behaviour'] in refresh))
                 if upgrade_rows and not (state == 'executed' and needs_pair):
                     gaps.append((subject, standard, case, 'outside-row-upgrade', run))
                     continue
@@ -225,7 +247,7 @@ def verified_coverage():
             key = selection_key(row)
             if key in index:
                 raise ValueError(f'Duplicate audited selection {key}')
-            index[key] = row['state'], row['run'], row['kind']
+            index[key] = row['state'], row['run'], row['kind'], row['paired_row']
         if reader.wait():
             raise subprocess.CalledProcessError(reader.returncode, args)
     return index
@@ -291,19 +313,24 @@ def main():
     remaining.add_argument('--unrecorded', action='store_true', help='run only cases with missing records or errors')
     remaining.add_argument('--upgrade-rows', action='store_true',
                            help='repeat previously exercised keyboard rows that lack a cold pair')
+    parser.add_argument('--refresh-siblings', action='store_true',
+                        help='with --upgrade-rows, repeat measured siblings under the same capture policy')
     parser.add_argument('--survey', action='store_true',
                         help='allow keyboard rows in single captures, which cannot prove a paired family')
     parser.add_argument('--split-on-error', action='store_true', help='isolate failed batches in new launches')
     parser.add_argument('--limit', type=int, default=64, help='batch size, preserving whole behaviours')
     parser.add_argument('--run', type=Path, metavar='NEW-DIR', help='acquire under a dispatcher lease')
     args = parser.parse_args()
+    if args.refresh_siblings and not args.upgrade_rows:
+        parser.error('--refresh-siblings requires --upgrade-rows')
     if args.upgrade_rows and args.survey:
         parser.error('--upgrade-rows requires two launches and cannot be combined with --survey')
     if args.limit < 1:
         parser.error('--limit must be positive')
     rows = catalogue(list(dict.fromkeys(args.subject)), args.standard)
     coverage = verified_coverage() if args.missing or args.unrecorded or args.upgrade_rows else None
-    jobs, gaps = plan(rows, args.limit, args.distinct, coverage, args.survey, args.unrecorded, args.upgrade_rows)
+    jobs, gaps = plan(rows, args.limit, args.distinct, coverage, args.survey, args.unrecorded,
+                      args.upgrade_rows, args.refresh_siblings)
     if args.route:
         gaps.extend((j.subject, j.standard, c, 'route-filter', j.route)
                     for j in jobs if j.route not in args.route for c in j.cases)

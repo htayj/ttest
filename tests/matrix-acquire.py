@@ -91,6 +91,37 @@ class MatrixTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plan(rows, upgrade_rows=True, **opts)
 
+    def test_refresh_only_the_measured_siblings_of_upgraded_rows(self):
+        rows = [case('old', family='rows'), case('new', family='rows'), case('demo'),
+                case('other', 'another', family='rows')]
+        paired = ('executed', 'old', 'pair', 'yes')
+        warm = ('executed', 'single', 'single', '')
+        coverage = {matrix['selection_key'](row): rec for row, rec in zip(rows, [paired, warm, warm, paired])}
+        opts = dict(coverage=coverage, upgrade_rows=True)
+        self.assertEqual(plan(rows, **opts)[0][0].cases, ('new',))
+        with self.assertRaises(ValueError):
+            plan(rows, coverage=coverage, refresh_siblings=True)
+        opts['refresh_siblings'] = True
+        jobs, gaps = plan(rows, limit=1, **opts)
+        self.assertEqual([(job.route, job.cases) for job in jobs], [('pair', ('old', 'new'))])
+        self.assertEqual([gap[2] for gap in gaps], ['demo', 'other'])
+        coverage[matrix['selection_key'](rows[1])] = paired
+        self.assertEqual(plan(rows, **opts)[0], [])
+        coverage[matrix['selection_key'](rows[1])] = ('executed', 'session', 'session', '')
+        for state, kind in [('unobserved', 'session'), ('prerequisite', 'single'),
+                            ('executed', 'pair'), ('missing', '')]:
+            extra = case('third', family='rows')
+            coverage[matrix['selection_key'](extra)] = (state, 'old', kind, '')
+            self.assertEqual(plan([*rows, extra], **opts)[0][0].cases, ('new',))
+
+    def test_refresh_keeps_shared_families_together(self):
+        rows = [case(name, origin='base', standard=target, family='rows')
+                for target in ['inherited', 'base'] for name in ['old', 'new']]
+        coverage = {matrix['selection_key'](row): (('executed', 'old', 'pair', 'yes')
+                    if row['case'] == 'old' else ('executed', 'new', 'session', '')) for row in rows}
+        jobs, _ = plan(rows, distinct=True, coverage=coverage, upgrade_rows=True, refresh_siblings=True)
+        self.assertEqual([(job.standard, job.cases) for job in jobs], [('base', ('old', 'new'))])
+
     def test_skip_only_current_executions_and_recheck_isolation(self):
         rows = [case('dependency', 'a', isolation='startup'), case('dependent', 'b', assumes='a'),
                 case('untouched', 'c'), case('failure', 'd')]

@@ -163,6 +163,8 @@ The tmux controller uses a private server inside xterm-102. It sends input throu
 
 Use `--upgrade-rows --distinct` to repeat only the keyboard rows already exercised in one launch. This skips missing cases, explicit blockers, and rows that already have two launches. It preserves the full list of prerequisites. The runner and the audit compare the ordered keyboard checks in each replay, including the bytes received before an early failure.
 
+When the adapter or terminal configuration has changed since the earlier pairs, add `--refresh-siblings` to `--upgrade-rows`. A keyboard family can only combine measurements made with the same configuration. This option also repeats the previously paired rows of a family if at least one row needs a second launch, all required rows were executed and every earlier pair has a verified row measurement. It skips the extra launches for families that are already paired or still have gaps.
+
 The planner keeps behaviours intact and in catalogue order. Among the ways to divide them into the fewest batches under `--limit`, it picks boundaries that minimise repeated prerequisite cases. Each batch still runs its own prerequisites. A single behaviour larger than the limit gets a batch of its own.
 
 In the detailed inventory, `kind=pair` identifies a recording from two launches. A case that fails at an early step in both launches has been exercised and needs no further capture for the survey. Its later steps can still lack measurements. The stricter `paired_row` field is `yes` only when both launches provide matching measurements and the required delivery evidence for the entire row. A keyboard family needs this evidence for every required row.
