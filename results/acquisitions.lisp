@@ -7311,3 +7311,7 @@
 ("common-term/pairs/2026-12-20T072804Z-8472/run.lisp" :pair :cross-check)
 ("common-term/pairs/2026-12-20T072823Z-1ac7/run.lisp" :pair :cross-check)
 ("common-term/pairs/2026-12-20T072842Z-e0a2/run.lisp" :pair :cross-check)
+("tmux-in-xterm/pairs/2026-12-20T072901Z-306f/run.lisp" :pair :cross-check)
+("tmux-in-xterm/pairs/2026-12-20T072945Z-7b43/run.lisp" :pair :cross-check)
+("alacritty/references/2026-12-20T073132Z-2858/run.lisp" :single)
+("rio/references/2026-12-20T073148Z-5910/run.lisp" :single)
