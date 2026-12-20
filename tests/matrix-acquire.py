@@ -106,6 +106,26 @@ class MatrixTests(unittest.TestCase):
         self.assertFalse(gaps)
         self.assertEqual([j.standard for j in plan(rows, distinct=True, **options)[0]], ['base'])
 
+    def test_grid_rechecks_keep_cold_launches_for_cases_and_prerequisites(self):
+        rows = [case('paired', 'a'), case('paired-isolated', 'b', isolation='ris'),
+                case('cold', 'c'), case('depends', 'd', assumes='via'),
+                case('via', 'via', assumes='setup'), case('before', 'setup'),
+                case('required', 'e', acquisition='pair'), case('glyph', 'f', acquisition='glyph')]
+        kinds = ['pair', 'pair', 'single', 'session', 'session', 'pair', 'session', 'pair']
+        coverage = {matrix['selection_key'](r): matrix['Coverage'](
+            'executed', 'r', kind, skipped_grid=r['case'] not in ('before', 'via'))
+            for r, kind in zip(rows, kinds)}
+
+        def routes(survey):
+            jobs, gaps = plan(rows, coverage=coverage, recheck_grids=True, survey=survey)
+            self.assertEqual([g[2] for g in gaps], ['via', 'before'])
+            return {c: job.route for job in jobs for c in job.cases}
+
+        self.assertEqual(routes(False), {'paired': 'pair', 'paired-isolated': 'pair', 'cold': 'single',
+                                         'depends': 'pair', 'required': 'pair', 'glyph': 'glyph'})
+        self.assertEqual(routes(True), {'paired': 'session', 'paired-isolated': 'single', 'cold': 'session',
+                                        'depends': 'session', 'required': 'pair', 'glyph': 'glyph'})
+
     def test_upgrade_only_executed_keyboard_rows_without_pairs(self):
         rows = [case('survey', family='rows'), case('isolated', family='rows', isolation='ris'),
                 case('early-failure', family='rows'), case('blocked', family='rows'),

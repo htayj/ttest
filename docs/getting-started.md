@@ -151,7 +151,7 @@ scripts/dev-env -- python3 -IB scripts/e2e-dispatch.py --runners 1 -- \
 
 `--missing` reads the current evidence before scheduling. Failures with execution evidence count as runs. A skipped prerequisite or an unavailable input remains an open case. Use `--unrecorded` to retry only errors and cases without a current record. Both options ask the controller to record unavailable keys, even without `--survey`. The planner keeps the requested number of captures.
 
-A case can pass a cursor check even when its screen check had no reader. The detailed inventory preserves that note in `reason`. After adding a reader, use `--recheck-grids` to select those direct passes for a fresh run. Filter by subject to limit the work to the adapters that changed. Leave off `--distinct` to refresh every target with its own direct record. The planner retains prerequisites and isolation rules. If the reader still cannot check the screen, the case remains eligible for another attempt.
+A case can pass a cursor check even when its screen check had no reader. The detailed inventory preserves that note in `reason`. After adding a reader, use `--recheck-grids` to select those direct passes for a fresh run. Filter by subject to limit the work to the adapters that changed. Leave off `--distinct` to refresh every target with its own direct record. By default, a recheck keeps both launches of a paired case and runs previously isolated cases in fresh terminals. This also applies to prerequisites. Add `--survey` for a faster first look using the adapter’s minimum isolation requirements. If the reader still cannot check the screen, the case remains eligible for another attempt.
 
 ```sh
 scripts/dev-env -- python3 -IB scripts/matrix-acquire.py --subject st --recheck-grids

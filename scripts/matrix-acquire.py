@@ -185,6 +185,12 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
                 return 'blocked', 'no admitted key for ' + row['unmapped_key']
             if row['family'] and not survey and route != 'glyph':
                 route = 'pair'
+            # Rechecking the screen also records the prerequisites. Keep
+            # any fresh launches already used for either, unless surveying.
+            if recheck_grids and not survey and route in ('session', 'single'):
+                prior = coverage_for(coverage, row).kind
+                if prior in ('single', 'pair'):
+                    route = prior
             for dependency in filter(None, row['assumes'].split(',')):
                 if dependency in stack or dependency not in by_behaviour:
                     raise ValueError(f'{subject} {standard} invalid prerequisite {dependency}')
@@ -371,7 +377,7 @@ def main():
     parser.add_argument('--refresh-siblings', action='store_true',
                         help='with --upgrade-rows, repeat measured siblings under the same capture policy')
     parser.add_argument('--survey', action='store_true',
-                        help='allow keyboard rows in single captures, which cannot prove a paired family')
+                        help='allow single keyboard captures and grid rechecks with fewer launches')
     parser.add_argument('--split-on-error', action='store_true', help='isolate failed batches in new launches')
     parser.add_argument('--limit', type=int, default=64, help='batch size, preserving whole behaviours')
     parser.add_argument('--run', type=Path, metavar='NEW-DIR', help='acquire under a dispatcher lease')
