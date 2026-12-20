@@ -2253,6 +2253,10 @@
                                           (selected-text-observer (subject-id subject) entry max-level probe
                                                                   environment semantic-config)))
            (*selected-text-session* (and *selected-text-observer* session))
+           (*native-absolute-cursor*
+             (and (eq :text (third *selected-text-observer*))
+                  (native-absolute-cursor-reader (first *selected-text-observer*)
+                                                 (case-steps (first (resolved-tests entry))))))
            (*text-calibration-error* nil)
            (*native-sgr-probe* nil)
            (*vt100-grid-proof* (when (and (eq :vt100 (first *selected-text-observer*))
@@ -2305,6 +2309,7 @@
                 :probe (append (remove-plist-key probe :da1-control)
                                (when (and *selected-text-observer* (not (native-sgr-observer-p)))
                                  (list :native-text (first *selected-text-observer*)))
+                               (when *native-absolute-cursor* (list :absolute-cursor *native-absolute-cursor*))
                                (when *native-sgr-probe* (list :native-sgr *native-sgr-probe*))
                                (when (fourth *selected-text-observer*)
                                  (list :text-graphics (fourth *selected-text-observer*)))

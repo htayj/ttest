@@ -1813,7 +1813,7 @@
     (t (format nil "found by ~(~A~)" source))))
 
 (defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text
-                                   :native-sgr :text-graphics :policy :max-level))
+                                   :native-sgr :text-graphics :absolute-cursor :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -1943,6 +1943,11 @@
                      "For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.")
                    (when (member (getf probe :native-text) '(:kitty :wezterm))
                      "For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.")
+                   (case (getf probe :absolute-cursor)
+                     (:kitty
+                      "With origin mode set, ttest checks the absolute position included in kitty’s screen copy. It can then compare a separate cursor report with the position relative to the margins.")
+                     (:wezterm
+                      "With origin mode set, ttest checks the absolute cursor coordinates in WezTerm’s pane list. It requires the same position on the same terminal before and after the screen copy. The cursor report is a separate check."))
                    (when (eq (getf probe :native-text) :foot)
                      "For text checks, Foot sends the visible screen through pipe-visible to a private file. Before each test ttest checks a fresh marker, the right edge and the cleared screen. This reader covers 24 rows and cannot verify cell attributes.")
                    (when (eq (getf probe :native-text) :common-term)

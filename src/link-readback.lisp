@@ -11,6 +11,7 @@
 (defvar *selected-link-grid* nil)
 (defvar *selected-text-observer* nil)
 (defvar *selected-text-session* nil)
+(defvar *native-absolute-cursor* nil)
 (defvar *text-calibration-error* nil)
 (defstruct tmux-text-proof case-id cell-size reference evidence)
 (defvar *tmux-text-proof* nil)
@@ -369,9 +370,11 @@
                               (:text '("--add-cursor" "--add-wrap-markers"))
                               (:sgr '("--ansi" "--add-cursor" "--add-wrap-markers"))
                               ((nil) '("--ansi"))))
-                    (append (list (concatenate 'string store "/bin/wezterm") "cli" "--no-auto-start" "get-text"
-                                  "--pane-id" id "--start-line" "0" "--end-line" "23")
-                            (unless (eq (third observer) :text) '("--escapes"))))))
+                    (append (list (concatenate 'string store "/bin/wezterm") "cli" "--no-auto-start")
+                            (if (eq (third observer) :cursor)
+                                '("list" "--format" "json")
+                                (append (list "get-text" "--pane-id" id "--start-line" "0" "--end-line" "23")
+                                        (unless (eq (third observer) :text) '("--escapes"))))))))
       (uiop:with-temporary-file (:pathname out)
         (let ((status (handler-case
                           (nth-value 2 (uiop:run-program (list* "timeout" "-k" "1" "4" argv) :output out
@@ -508,8 +511,20 @@
                (:expect-grid (and entered restored))
                (:snapshot t)))))))
 
+(defun native-absolute-cursor-reader (adapter steps)
+  ;; Only pay for pane metadata when a cursor assertion follows DECOM.
+  ;; Do not infer an absolute position by adding margins to the CPR.
+  (when (member adapter '(:kitty :wezterm))
+    (loop with origin = nil
+          for step in steps
+          when (and (eq :send (first step)) (member '(:csi "?6" #\h) (rest step) :test #'equal))
+            do (setf origin t)
+          when (and origin (eq :expect-grid (first step)) (assoc :cursor (rest step)))
+            return adapter)))
+
 (defun native-text-case-p (entry case &optional adapter)
-  (let* ((steps (case-steps case)) (reads 0) (cursor nil)
+  (let* ((steps (case-steps case)) (reads 0) (cursor nil) (reply nil)
+         (absolute (native-absolute-cursor-reader adapter steps))
          (extra (native-text-graphics adapter case))
          (chart (and (eq adapter :vt100) extra))
          (graphics-only (or chart (member adapter '(:st :urxvt :ghostty :contour))))
@@ -532,16 +547,22 @@
              (eligible (step)
                (case (first step)
                  (:expect-grid (incf reads)
-                               (every (lambda (clause) (native-text-clause-p clause extra)) (rest step)))
+                               (and (not reply)
+                                    (every (lambda (clause) (native-text-clause-p clause extra)) (rest step))))
                  (:via (let ((grid (assoc :grid (rest step))))
-                         (and grid (every #'eligible (rest grid)))))
+                         (and (not reply) grid (every #'eligible (rest grid)))))
                  (:send (every #'printable (rest step)))
                  (:expect-cursor (setf cursor t))
-                 ;; Before the first grid, the only observation this
-                 ;; route can print is a decimal cursor position or the
-                 ;; runner's fixed ASCII text for a missing answer.
+                 ;; A report after the last grid is safe only with an
+                 ;; independent cursor and a fence that never requests CPR.
+                 (:expect-reply
+                  (and absolute (plusp reads) (not reply) (consp (second step))
+                       (eq :csi (caadr step)) (eql #\R (getf (cdadr step) :final))
+                       (setf reply t)))
+                 ;; A displayed answer must never feed a later grid,
+                 ;; except for the runner's printable cursor text.
                  (:show-observation
-                  (and cursor (zerop reads) (show-observation-arguments-p (rest step))
+                  (and (or reply (and cursor (zerop reads))) (show-observation-arguments-p (rest step))
                        (print-readable-text-p (getf (rest step) :label ""))))
                  (:snapshot t))))
       (and (or vt52 (not (resolved-context entry)))
@@ -754,7 +775,48 @@
           do (setf (svref rows row) (map 'simple-vector #'string (subseq raw start (+ start 80)))))
     (make-grid :rows rows)))
 
-(defun native-text-dump (session phase &optional challenge)
+(defun wezterm-tty-matches-p (transport path)
+  ;; The transport opens /dev/tty. Linux TIOCGDEV returns the device
+  ;; number of its underlying terminal, even when stdin was redirected.
+  (when (and (typep transport 'tty-transport)
+             (stringp path) (uiop:string-prefix-p "/dev/pts/" path)
+             (< 9 (length path) 24) (every #'digit-char-p (subseq path 9)))
+    (let ((dev (make-array 1 :element-type '(unsigned-byte 32))))
+      (sb-sys:with-pinned-objects (dev)
+        (and (sb-unix:unix-ioctl (tty-open-fd transport) #x80045432 (sb-sys:vector-sap dev))
+             (= (aref dev 0) (sb-posix:stat-rdev (sb-posix:stat path))))))))
+
+(defun parse-wezterm-cursor (raw id tty-matches-p)
+  ;; The stock CLI subtracts physical_top, not the scrolling margin.
+  ;; Keep just the fields used in the check. Titles, cwd and tty names
+  ;; from the private socket must not become part of a public run.
+  (let* ((panes (handler-case (parse-bounded-json (map 'octet-vector #'char-code raw))
+                  (protocol-error () (grid-readback-fail "invalid WezTerm pane JSON"))))
+         (pane (and (vectorp panes) (= 1 (length panes)) (aref panes 0)))
+         (size (and (hash-table-p pane) (gethash "size" pane))))
+    (unless (and (hash-table-p size) (typep id '(integer 0)) (eql id (gethash "pane_id" pane))
+                 (eq t (gethash "is_active" pane)) (eq nil (gethash "is_zoomed" pane :absent))
+                 (eql 0 (gethash "left_col" pane)) (eql 0 (gethash "top_row" pane))
+                 (eql 24 (gethash "rows" size)) (eql 80 (gethash "cols" size))
+                 (typep (gethash "cursor_x" pane) '(integer 0 79))
+                 (typep (gethash "cursor_y" pane) '(integer 0 23))
+                 (funcall tty-matches-p (gethash "tty_name" pane)))
+      (grid-readback-fail "no unique matching WezTerm pane with a visible screen position"))
+    (list :pane-id id :rows 24 :cols 80 :active t :zoomed nil :offset '(0 0) :tty-matched t
+          :cursor-x (gethash "cursor_x" pane) :cursor-y (gethash "cursor_y" pane))))
+
+(defun wezterm-cursor-receipt (session)
+  (let ((raw (native-link-dump session (list :wezterm (second *selected-text-observer*) :cursor))))
+    (parse-wezterm-cursor raw (parse-integer (uiop:getenv "WEZTERM_PANE"))
+                          (lambda (path) (wezterm-tty-matches-p (session-transport session) path)))))
+
+(defun native-absolute-fence (session)
+  ;; A delayed answer to a DSR 6 here could pass a later authored query.
+  (multiple-value-bind (replies seen) (session-query session nil :sentinel :da1 :all-controls t)
+    (unless (and seen (not replies))
+      (grid-readback-fail "missing or ambiguous DA1 fence for absolute cursor"))))
+
+(defun native-text-copy (session phase &optional challenge)
   (let ((terminal (first *selected-text-observer*))
         (extra (fourth *selected-text-observer*)))
     (flet ((capture ()
@@ -798,6 +860,19 @@
                (parse-requested-text-dump raw request extra)))
           (:wezterm (parse-wezterm-text-dump raw extra)))))))
 
+(defun native-text-dump (session phase &optional challenge)
+  (if (and (eq *native-absolute-cursor* :wezterm) (eq (first *selected-text-observer*) :wezterm))
+      (let* ((before (wezterm-cursor-receipt session))
+             (grid (native-text-copy session phase challenge))
+             (after (wezterm-cursor-receipt session)))
+        (session-observe-io session :control :data
+                            (list :wezterm-cursor phase :before before :after after) nil)
+        (unless (equal before after)
+          (grid-readback-fail "WezTerm cursor changed during screen copy"))
+        (setf (grid-cursor grid) (list (1+ (getf before :cursor-y)) (1+ (getf before :cursor-x))))
+        grid)
+      (native-text-copy session phase challenge)))
+
 (defun call-with-native-readback (read &optional prefix)
   (flet ((wrap (message) (if prefix (concatenate 'string prefix message) message)))
     (handler-case (funcall read)
@@ -820,10 +895,13 @@
                        (t *native-text-plain-control*)))
         (extra (unless *vt100-grid-proof* (fourth *selected-text-observer*))))
     (flet ((check (phase cursor marker)
-             (unless (equal cursor (multiple-value-list (session-cpr session)))
-               (grid-readback-fail "native screen cursor check failed"))
+             (if *native-absolute-cursor*
+                 (native-absolute-fence session)
+                 (unless (equal cursor (multiple-value-list (session-cpr session)))
+                   (grid-readback-fail "native screen cursor check failed")))
              (let ((grid (native-text-dump session phase marker)))
-               (unless (and (or (not (grid-cursor grid)) (equal cursor (grid-cursor grid)))
+               (unless (and (or (and (not *native-absolute-cursor*) (not (grid-cursor grid)))
+                                (equal cursor (grid-cursor grid)))
                             (loop for row from 1 to 24 always
                               (equal (grid-row-text grid row)
                                      (if marker
@@ -881,6 +959,12 @@
   (if *text-calibration-error* (values nil *text-calibration-error*)
       (call-with-native-readback
        (lambda ()
+         (when *native-absolute-cursor*
+           (unless (and (eq *native-absolute-cursor* (first *selected-text-observer*))
+                        (eq :text (third *selected-text-observer*)))
+             (grid-readback-fail "mismatched absolute cursor reader"))
+           (native-absolute-fence session)
+           (return-from native-text-reading (values (native-text-dump session :read) nil)))
          (multiple-value-bind (row col) (session-cpr session)
            (unless (and row col) (grid-readback-fail "native screen copy has no cursor fence"))
            (let ((grid (cond (*vt100-grid-proof* (vt100-grid-frame session (list row col)))
@@ -916,6 +1000,7 @@
               (and (member (first *selected-text-observer*) '(:wezterm :foot :common-term :vt100 :alacritty :rio :tmux :st :urxvt :contour :ghostty))
                    (find :cursor clauses :key #'first)
                    (print-origin-set-p *selected-text-session*)
+                   (not (eq (first *selected-text-observer*) *native-absolute-cursor*))
                    "native text readback cannot establish an absolute cursor in origin mode")))))
   (if (and *selected-link-grid* (selected-link-transport-p transport)
            (not (every (lambda (c) (and (eq :row (first c)) (eql 6 (second c)))) clauses)))

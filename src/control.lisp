@@ -432,7 +432,7 @@
           (t (control-fail "Unknown control message type"))))))
   message)
 
-(defun control-parse-json (octets)
+(defun parse-bounded-json (octets)
   (handler-case
       (let ((text (sb-ext:octets-to-string octets :external-format :utf-8)))
         (com.inuoe.jzon:with-parser (parser text :allow-comments nil :allow-trailing-comma nil)
@@ -448,8 +448,12 @@
                    (when (gethash value (first stack)) (control-fail "Duplicate control JSON key"))
                    (setf (gethash value (first stack)) t)))
                 (when (> (length stack) 16) (control-fail "Control JSON nesting limit"))))))
-        (validate-control-message
-         (com.inuoe.jzon:parse text :allow-comments nil :allow-trailing-comma nil :max-depth 16)))
+        (com.inuoe.jzon:parse text :allow-comments nil :allow-trailing-comma nil :max-depth 16))
+    (protocol-error (condition) (error condition))
+    (error () (control-fail "Invalid UTF-8 or JSON control payload"))))
+
+(defun control-parse-json (octets)
+  (handler-case (validate-control-message (parse-bounded-json octets))
     (protocol-error (condition) (error condition))
     (error () (control-fail "Invalid UTF-8 or JSON control payload"))))
 
