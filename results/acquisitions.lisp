@@ -7525,3 +7525,5 @@
 ("xterm-525/pairs/2026-12-20T192313Z-d760/run.lisp" :pair :cross-check)
 ("xterm-525/pairs/2026-12-20T192743Z-d3fe/run.lisp" :pair :cross-check)
 ("xterm-525/pairs/2026-12-20T193408Z-8adc/run.lisp" :pair :cross-check)
+("ghostty/references/2026-12-20T193653Z-b391/run.lisp" :single)
+("ghostty/references/2026-12-20T193704Z-0ee0/run.lisp" :single)
