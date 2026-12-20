@@ -266,6 +266,7 @@ def includes_cases(path, cases):
 
 
 def execute(job, scratch):
+    """Return the sealed run path, or the location of a possible failure receipt."""
     tag = hashlib.sha256('\n'.join(job.cases).encode()).hexdigest()[:12]
     base = scratch / job.subject / job.standard
     base.mkdir(parents=True, exist_ok=True)
@@ -283,19 +284,43 @@ def execute(job, scratch):
         and includes_cases(out / name, job.cases) for name in files)
     if not valid:
         print(f'Incomplete acquisition in {out}, exit {result.returncode}', file=sys.stderr, flush=True)
+        return None, out / 'work' / 'failure.lisp'
+    return out / 'run.lisp', None
+
+
+def failed_case(job, receipt):
+    """Only the controller's case field can suggest a split, never a log message."""
+    if job.route not in ('single', 'pair', 'glyph') or receipt is None or not receipt.is_file():
         return None
-    return out / 'run.lisp'
+    try:
+        with receipt.open('rb') as stream:
+            header = stream.read(1024)
+        match = re.match(rb'^\(:status :error :case "([^"\\]+)" :instance "', header)
+        name = match[1].decode('ascii') if match else None
+    except (OSError, UnicodeDecodeError):
+        return None
+    # The failed instance might be an implicit prerequisite. Never add
+    # an unrequested root or assume the other instances were successful.
+    return name if name in job.cases else None
 
 
-def acquire(job, scratch, split=False):
+def acquire(job, scratch, split=False, *, isolate=True):
     """Return leaf jobs and their actual output paths. Never keep a partial batch."""
-    run = execute(job, scratch)
+    run, receipt = execute(job, scratch)
     if run or not split or job.route in ('library', 'telnet'):
         yield job, run
     elif len(job.cases) > 1:
-        middle = len(job.cases) // 2
-        for cases in (job.cases[:middle], job.cases[middle:]):
-            yield from acquire(replace(job, cases=cases), scratch, split=True)
+        hit = failed_case(job, receipt) if isolate and len(job.cases) > 2 else None
+        if hit:
+            # Retry every root in a new launch. Bisect if the remaining
+            # batch also fails, to bound work when many cases are broken.
+            rest = tuple(case for case in job.cases if case != hit)
+            yield from acquire(replace(job, cases=rest), scratch, split=True, isolate=False)
+            yield from acquire(replace(job, cases=(hit,)), scratch, split=True)
+        else:
+            middle = len(job.cases) // 2
+            for cases in (job.cases[:middle], job.cases[middle:]):
+                yield from acquire(replace(job, cases=cases), scratch, split=True)
     elif job.route == 'session':
         yield from acquire(replace(job, route='single'), scratch)
     else:

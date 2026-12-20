@@ -1,6 +1,7 @@
 """A partial keyboard or display route must not consume unrelated tests."""
 from pathlib import Path
 import runpy
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -157,7 +158,7 @@ class MatrixTests(unittest.TestCase):
         job = plan([case('first'), case('bad'), case('last')])[0][0]
 
         def simulate(batch, scratch):
-            return scratch / batch.cases[0] if 'bad' not in batch.cases else None
+            return (scratch / batch.cases[0] if 'bad' not in batch.cases else None), None
 
         acquire = matrix['acquire']
         with patch.dict(acquire.__globals__, execute=simulate):
@@ -165,6 +166,67 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual([(j.route, j.cases, path) for j, path in outputs],
                          [('session', ('first',), Path('fresh/first')),
                           ('single', ('bad',), None), ('session', ('last',), Path('fresh/last'))])
+
+    def test_controller_failure_isolates_only_the_named_root(self):
+        acquire = matrix['acquire']
+        roots = tuple(f'k#{i}' for i in range(64))
+        job = matrix['Job']('vt', 'target', 'vt100', 'pair', roots, 'm4-glyph')
+        calls = []
+
+        def simulate(argv, **_):
+            out = Path(argv[argv.index('--out') + 1])
+            cases = tuple(arg for i, arg in enumerate(argv) if argv[i-1] == '--case')
+            calls.append((cases, out))
+            self.assertEqual(argv[argv.index('--repeat-captures') + 1], '2')
+            self.assertEqual(argv[argv.index('--render-profile') + 1], 'm4-glyph')
+            results = ''.join(f'(result :test "{c}" :outcome :fail)\n' for c in cases)
+            out.write_text(results)
+            Path(str(out) + '.complete.lisp').touch()
+            # A completed primary with a failed second launch cannot be kept.
+            if 'k#37' in cases:
+                work = Path(argv[argv.index('--work-dir') + 1])
+                work.mkdir()
+                (work / 'failure.lisp').write_text(
+                    '(:status :error :case "k#37" :instance "run/2/38" :reason "aborted")\n')
+                return subprocess.CompletedProcess(argv, 2)
+            Path(str(out) + '.repeat.lisp').write_text(results)
+            Path(str(out) + '.repeat.lisp.complete.lisp').touch()
+            return subprocess.CompletedProcess(argv, 0)
+
+        with tempfile.TemporaryDirectory() as directory, patch('subprocess.run', simulate), patch('builtins.print'):
+            outputs = list(acquire(job, Path(directory), split=True))
+            self.assertEqual([cases for cases, _ in calls], [roots, roots[:37] + roots[38:], ('k#37',)])
+            self.assertEqual(len({out for _, out in calls}), 3)
+            self.assertEqual([run for _, run in outputs], [calls[1][1], None])
+
+    def test_split_hint_does_not_accept_unrequested_or_ambiguous_names(self):
+        job = matrix['Job']('x', 'target', 'xterm', 'single', ('a', 'b', 'c'), 'm3-static')
+        identify = matrix['failed_case']
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'failure.lisp'
+            self.assertIsNone(identify(job, path))
+            for data in (b'(:status :error :case "dependency" :instance "r/1/3" :reason "b")',
+                         b'(:status :error :case "b"', b'(:status :ok :case "b" :instance "id")',
+                         b'log (:status :error :case "b" :instance "id")',
+                         b'(:status :error :case "\xff" :instance "id")'):
+                path.write_bytes(data)
+                self.assertIsNone(identify(job, path))
+
+    def test_repeated_errors_return_to_bisection(self):
+        acquire = matrix['acquire']
+        job = matrix['Job']('x', 'target', 'xterm', 'glyph', tuple('abcdefg'), 'm3-static')
+        calls = []
+
+        def simulate(batch, scratch):
+            calls.append(batch.cases)
+            receipt = scratch / 'failure.lisp'
+            receipt.write_text(f'(:status :error :case "{batch.cases[0]}" :instance "r/1/1" :reason "lost")')
+            return None, receipt
+
+        with tempfile.TemporaryDirectory() as directory, patch.dict(acquire.__globals__, execute=simulate):
+            outputs = list(acquire(job, Path(directory), split=True))
+            self.assertEqual(calls[:3], [job.cases, tuple('bcdefg'), tuple('bcd')])
+            self.assertCountEqual([batch.cases for batch, run in outputs if not run], [(c,) for c in job.cases])
 
     def test_unmapped_key_does_not_drop_family_or_other_cases(self):
         rows = [case('first', family='rows'), case('absent', family='rows', unmapped_key='f35'),

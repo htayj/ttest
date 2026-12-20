@@ -215,7 +215,7 @@ Before continuing a session after a key press, the controller taps an unmodified
 
 Some terminals buffer parser replies during synchronized output. For a timed animation followed immediately by an explicit release, the controller can record the held frames while waiting for a reply. It requires that reply after release before sending another query. The recording marks the timing as unconfirmed. Static snapshots still require a parser reply before capture.
 
-`selection.tsv` lists the planned cases and exclusions. `attempts.tsv` records the final output path for each requested case. With `--split-on-error`, failed batches are retried in smaller groups and a failing session of one case is retried in isolation. A blank output path means the acquisition failed. Inspect the job logs and follow the evidence review and packing procedure before including any new runs in reports.
+`selection.tsv` lists the planned cases and exclusions. `attempts.tsv` records the final output path for each requested case. With `--split-on-error`, the runner retries every case in a failed batch. When the controller identifies a selected case in a cold launch, the runner retries it separately and keeps the other cases together. If that group also fails or the controller cannot identify the case, the runner halves the group. A failing session of one case gets an isolated retry. A blank output path means the acquisition failed. Inspect the job logs and follow the evidence review and packing procedure before including any new runs in reports.
 
 ### Diagnose Foot’s Escape repeat handling on Linux
 
