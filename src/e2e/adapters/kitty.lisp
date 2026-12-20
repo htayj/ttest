@@ -32,7 +32,7 @@
 
 (defmethod e2e-discover-window ((adapter (eql :kitty)) context) (e2e-x11-discover context))
 (defmethod e2e-text-rectangle ((adapter (eql :kitty)) context probe) (e2e-x11-text-rectangle context probe))
-(defun kitty-shortcut-restore (action)
+(defmethod e2e-shortcut-restore ((adapter (eql :kitty)) action)
   ;; Default kitty_mod shortcuts in kitty.conf. A second window or an
   ;; interactive kitten takes input away from the selected test child.
   (when (e2e-x11-shortcut-p action '(:control :shift))
@@ -43,5 +43,5 @@
       (:delete (values nil "Kitty binds this shortcut to resetting the active terminal")))))
 
 (defmethod e2e-action ((adapter (eql :kitty)) context action)
-  (e2e-x11-shortcut-action adapter context action #'kitty-shortcut-restore))
+  (e2e-x11-shortcut-action adapter context action))
 (defmethod e2e-capture ((adapter (eql :kitty)) context request) (e2e-x11-capture context request))

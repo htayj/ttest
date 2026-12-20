@@ -55,7 +55,7 @@
 (defmethod e2e-discover-window ((adapter (eql :contour)) context)
   (prog1 (e2e-x11-discover context) (e2e-check-confined-terminal context)))
 (defmethod e2e-text-rectangle ((adapter (eql :contour)) context probe) (e2e-x11-text-rectangle context probe))
-(defun contour-shortcut-restore (action)
+(defmethod e2e-shortcut-restore ((adapter (eql :contour)) action)
   ;; Contour 0.8.0.9335 defaults from "contour generate config". Opening
   ;; a second pane launches another copy of the same selected-case child,
   ;; violating the one-child transport and receipt identity.
@@ -71,5 +71,5 @@
            '(:kind :press :key :period :mods (:control :alt) :event :tap)))))
 
 (defmethod e2e-action ((adapter (eql :contour)) context action)
-  (e2e-x11-shortcut-action adapter context action #'contour-shortcut-restore))
+  (e2e-x11-shortcut-action adapter context action))
 (defmethod e2e-capture ((adapter (eql :contour)) context request) (e2e-x11-capture context request))

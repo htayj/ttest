@@ -244,6 +244,9 @@
          (routes (mapcar #'first t::*terminal-adapter-policies*)))
     (is = (length routes) (length (remove-duplicates routes)))
     (is equal nil (set-difference routes (mapcar #'t::matrix-route (t::matrix-subjects catalog))))
+    (loop for spec being the hash-values of t::*e2e-adapters*
+          when (and (eq :pty-child (getf spec :route)) (eq :vt (getf spec :admission-policy)))
+            do (true (member (t::adapter-acquisition (getf spec :name)) '(:session :pair))))
     (dolist (subject (t::matrix-subjects catalog))
       (let* ((route (t::matrix-route subject))
              (mode (t::adapter-acquisition route))

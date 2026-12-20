@@ -85,6 +85,15 @@
 (defgeneric e2e-discover-window (adapter context))
 (defgeneric e2e-text-rectangle (adapter context probe))
 (defgeneric e2e-action (adapter context action))
+(defgeneric e2e-press-problem (adapter action)
+  (:documentation "Return a reason if this keyboard action cannot be delivered."))
+(defgeneric e2e-shortcut-restore (adapter action)
+  (:documentation "Return a local shortcut's undo action and any reason to refuse it."))
+
+(defmethod e2e-shortcut-restore (adapter action)
+  (declare (ignore adapter action))
+  nil)
+
 (defgeneric e2e-adapter-isolation (adapter case)
   (:documentation "Return a reason for giving this case a fresh instance on this adapter."))
 (defgeneric e2e-child-admitted-session (adapter session admission))

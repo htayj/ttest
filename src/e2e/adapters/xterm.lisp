@@ -634,7 +634,7 @@
                              :window (list :id (e2e-x11-window-number context) :pid (e2e-context-value context :pid))
                              copy)))))
 
-(defun e2e-x11-shortcut-action (adapter context action shortcut)
+(defun e2e-x11-shortcut-action (adapter context action)
   ;; Keep the terminal's bindings active while measuring the key. Undo
   ;; local UI changes only after all input assertions finish, before the
   ;; normal keyboard state, focus, geometry and CPR reset checks.
@@ -645,7 +645,7 @@
         (unless (and (eq :ok (getf ack :status)) (getf delivery :proved))
           (control-fail "Could not verify ~A shortcut cleanup" adapter))))
     (setf (e2e-context-value context :shortcut-restores) nil))
-  (multiple-value-bind (restore refusal) (funcall shortcut action)
+  (multiple-value-bind (restore refusal) (e2e-shortcut-restore adapter action)
     (if refusal
         (list :status :unavailable :observed nil :reason refusal)
         (let ((ack (e2e-x11-action adapter context action)))

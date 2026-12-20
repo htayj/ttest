@@ -36,7 +36,7 @@
        (or (e2e-x11-shortcut-p action '(:control))
            (e2e-x11-shortcut-p action '(:control :shift)))))
 
-(defun wezterm-shortcut-restore (action)
+(defmethod e2e-shortcut-restore ((adapter (eql :wezterm)) action)
   (cond ((wezterm-zoom-key-p action)
          '(:kind :press :key :digit-0 :mods (:control) :event :tap))
         ((e2e-x11-shortcut-p action '(:control :shift))
@@ -69,7 +69,7 @@
     (setf (e2e-context-value context :x11-font-change)
           (cons (if (eq :minus (getf action :key)) -1 1)
                 (e2e-context-value context :text-rectangle))))
-  (prog1 (e2e-x11-shortcut-action adapter context action #'wezterm-shortcut-restore)
+  (prog1 (e2e-x11-shortcut-action adapter context action)
     (when (and (eq :finish-case (getf action :kind)) (e2e-context-value context :x11-font-change))
       (wezterm-check-font-reset context))))
 (defmethod e2e-capture ((adapter (eql :wezterm)) context request) (e2e-x11-capture context request))

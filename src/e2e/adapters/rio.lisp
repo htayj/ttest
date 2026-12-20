@@ -65,7 +65,7 @@
   (rio-e2e-park-window context (getf (e2e-x11-discover context :observe-events nil) :id))
   (prog1 (e2e-x11-discover context) (e2e-check-confined-terminal context)))
 (defmethod e2e-text-rectangle ((adapter (eql :rio)) context probe) (e2e-x11-text-rectangle context probe))
-(defun rio-shortcut-restore (action)
+(defmethod e2e-shortcut-restore ((adapter (eql :rio)) action)
   ;; Rio 0.5.28 Linux default bindings (frontends/rioterm/src/bindings).
   (let ((key (getf action :key)))
     (cond ((and (member key '(:minus :equal)) (e2e-x11-shortcut-p action '(:control)))
@@ -76,5 +76,5 @@
              (:comma (values nil "Rio binds this shortcut to opening the configuration editor")))))))
 
 (defmethod e2e-action ((adapter (eql :rio)) context action)
-  (e2e-x11-shortcut-action adapter context action #'rio-shortcut-restore))
+  (e2e-x11-shortcut-action adapter context action))
 (defmethod e2e-capture ((adapter (eql :rio)) context request) (e2e-x11-capture context request))

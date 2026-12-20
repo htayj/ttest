@@ -23,7 +23,7 @@
 
 (defmethod e2e-discover-window ((adapter (eql :ghostty)) context) (e2e-x11-discover context))
 (defmethod e2e-text-rectangle ((adapter (eql :ghostty)) context probe) (e2e-x11-text-rectangle context probe))
-(defun ghostty-shortcut-restore (action)
+(defmethod e2e-shortcut-restore ((adapter (eql :ghostty)) action)
   ;; ghostty +list-keybinds --default, with inspector unbound above.
   (let ((key (getf action :key)))
     (cond ((and (eq key :f4) (e2e-x11-shortcut-p action '(:alt)))
@@ -38,5 +38,5 @@
              ((:f :p :u) '(:kind :press :key :escape :mods nil :event :tap)))))))
 
 (defmethod e2e-action ((adapter (eql :ghostty)) context action)
-  (e2e-x11-shortcut-action adapter context action #'ghostty-shortcut-restore))
+  (e2e-x11-shortcut-action adapter context action))
 (defmethod e2e-capture ((adapter (eql :ghostty)) context request) (e2e-x11-capture context request))

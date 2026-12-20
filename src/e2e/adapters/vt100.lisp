@@ -196,7 +196,7 @@
 (defmethod e2e-text-rectangle ((adapter (eql :vt100)) context probe) (e2e-x11-text-rectangle context probe))
 (defmethod e2e-capture ((adapter (eql :vt100)) context request) (e2e-x11-capture context request))
 
-(defun e2e-vt100-press-problem (action)
+(defmethod e2e-press-problem ((adapter (eql :vt100)) action)
   (or (e2e-vt100-key-problem (getf action :key) (getf action :mods))
       (when (or (not (eq :tap (getf action :event :tap))) (getf action :locks))
         "The VT100 simulator admits taps without keyboard locks")))
@@ -211,7 +211,7 @@
          '(:status :unavailable :observed nil :reason "No calibrated X11 pointer for the VT100 simulator")))
     (:press
      (let ((mods (getf action :mods))
-           (problem (e2e-vt100-press-problem action)))
+           (problem (e2e-press-problem adapter action)))
        (if problem
            (list :status :unavailable :observed nil :reason problem)
            ;; SDL sends its own Escape prefix for Alt or GUI and waits

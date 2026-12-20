@@ -117,6 +117,8 @@ For keyboard cases, the adapter sends the requested action. The test child reads
 
 To add a terminal, first check whether it can use an existing adapter. Several xterm configurations share the same controller. Keep configuration details in the subject and implement any new launch, action, selection and capture methods under `src/e2e/adapters/`. Use `e2e-adapter-isolation` for actions that need a fresh window on just that terminal, such as the tmux prefix.
 
+For keyboard input, define terminal-specific shortcuts with `e2e-shortcut-restore`. Return the cleanup action for a reversible shortcut or a reason the controller cannot safely deliver it. Both planning and live input use that method. An adapter with its own keyboard, such as the VT100 simulator, can specialize `e2e-press-problem` and call it from its input handler. List the terminal’s terminfo entries and their providers in [the keyboard adapter](../src/e2e/keyboard.lisp).
+
 Declare the normal acquisition and supported render profiles in [the adapter policies](../src/terminal-adapters.lisp). The planner, controller and coverage audit use the same declarations. A live probe must still verify each requested observation. A text copy can establish character values, while an assertion about protection or color needs a reader that can identify those attributes. Keep measurements from instrumented builds separate from the stock configuration.
 
 The [adapter contract tests](../tests/views.lisp) check every configuration in the overview. Run `scripts/dev-env -- sbcl --script scripts/matrix-plan.lisp SUBJECT` to inspect its case IDs, isolation reasons, acquisition routes and default profiles without launching a terminal.

@@ -6,26 +6,14 @@
   (declare (ignore adapter key modifiers))
   nil)
 
-(defun e2e-planned-key-problem (adapter key modifiers locks event)
-  (let ((action (list :kind :press :key key :mods modifiers :locks locks :event (or event :tap))))
-    (cond ((eq adapter :foot) (foot-e2e-press-unavailable-reason action))
-          ((eq adapter :vt100) (e2e-vt100-press-problem action))
-          ((not (e2e-extended-key-mapped-p adapter key modifiers))
-           "no admitted stimulus on this adapter")
-          ((and (member event '(:hold-on :hold-off))
-                (not (e2e-escape-hold-p adapter '(:escape-hold t))))
-           "no independent held Escape calibration")
-          (t
-           ;; Ask the same shortcut policy as the live controller. A
-           ;; restorable action is allowed. Only a refusal blocks the key.
-           (nth-value 1
-             (case adapter
-               (:alacritty (alacritty-shortcut-restore action))
-               (:contour (contour-shortcut-restore action))
-               (:ghostty (ghostty-shortcut-restore action))
-               (:kitty (kitty-shortcut-restore action))
-               (:rio (rio-shortcut-restore action))
-               (:wezterm (wezterm-shortcut-restore action))))))))
+(defmethod e2e-press-problem (adapter action)
+  (cond ((not (e2e-extended-key-mapped-p adapter (getf action :key) (getf action :mods)))
+         "no admitted stimulus on this adapter")
+        ((and (member (getf action :event) '(:hold-on :hold-off))
+              (not (e2e-escape-hold-p adapter '(:escape-hold t))))
+         "no independent held Escape calibration")
+        ;; A local shortcut with verified cleanup is still measurable.
+        (t (nth-value 1 (e2e-shortcut-restore adapter action)))))
 
 (defun e2e-key-stimulus-problems (adapter cases)
   (loop for case in cases append
@@ -33,7 +21,8 @@
     ;; Older selections carried only the extended keys and modifiers.
     (loop for (key modifiers locks event) in (or (getf case :key-stimuli)
                                                 (getf case :extended-key-stimuli))
-          for problem = (e2e-planned-key-problem adapter key modifiers locks event)
+          for action = (list :kind :press :key key :mods modifiers :locks locks :event (or event :tap))
+          for problem = (e2e-press-problem adapter action)
           when problem
             collect (list :status :not-executed :case (getf case :id) :adapter adapter
                           :reason problem :key key :modifiers modifiers))))
@@ -61,6 +50,11 @@
     (:tmux (:ncurses "tmux-256color") (:ncurses "tmux"))
     (:urxvt "rxvt-unicode" "rxvt-unicode-256color")
     (:st (:ncurses "st") (:ncurses "st-256color"))))
+
+(defun e2e-terminfo-providers (adapter)
+  (remove-duplicates
+   (loop for spec in (rest (assoc adapter *e2e-keyboard-terminfo*))
+         collect (if (consp spec) (first spec) adapter))))
 
 (defun e2e-terminfo-capability-names ()
   (remove-duplicates
@@ -121,6 +115,6 @@
 (defun e2e-keyboard-terminfo-receipt (adapter case-id &optional previous)
   (when (and (assoc adapter *e2e-keyboard-terminfo*) (uiop:string-prefix-p "kitty-keyboard-protocol/" case-id))
     (e2e-read-keyboard-terminfo adapter (uiop:getenv "TERM") (uiop:getenv "TTEST_TERMINFO_TPUT")
-                               (loop for provider in '(:kitty :alacritty :ghostty :foot :wezterm :rio :contour :urxvt :ncurses)
+                               (loop for provider in (e2e-terminfo-providers adapter)
                                      collect (cons provider (uiop:getenv (format nil "TTEST_TERMINFO_~A" provider))))
                                previous)))

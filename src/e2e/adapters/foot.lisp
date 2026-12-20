@@ -166,11 +166,11 @@
 (defmethod e2e-extended-key-mapped-p ((adapter (eql :foot)) key modifiers)
   (and (foot-e2e-key-name key) (every #'foot-e2e-modifier-name modifiers) t))
 
-(defun foot-e2e-press-unavailable-reason (action)
+(defmethod e2e-press-problem ((adapter (eql :foot)) action)
   (let ((key (getf action :key)) (mods (getf action :mods)))
     (cond ((not (eq (getf action :event :tap) :tap))
            "Persistent keyboard holds and repeat are not admitted")
-          ((not (e2e-extended-key-mapped-p :foot key mods))
+          ((not (e2e-extended-key-mapped-p adapter key mods))
            (format nil "No physical Foot key mapping for ~S with ~S" key mods))
           ((and (eq key :n) (= (length mods) 2) (subsetp '(:control :shift) mods)
                 (null (getf action :locks)))
@@ -321,7 +321,7 @@
     (:press
      (unless (and context (e2e-context-value context :wayland-seat-process))
        (return-from e2e-action '(:status :unavailable :observed nil :reason "No owned Wayland keyboard")))
-     (let ((reason (foot-e2e-press-unavailable-reason action)))
+     (let ((reason (e2e-press-problem adapter action)))
        (when reason
          (return-from e2e-action (list :status :unavailable :observed nil :reason reason))))
      (unless (gethash "focused" (foot-e2e-find-node context))
