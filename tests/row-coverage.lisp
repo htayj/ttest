@@ -103,6 +103,23 @@
     (setf (t::matrix-observation-required-row captured) nil)
     (true (t::matrix-prefer-observation-p survey captured))))
 
+(define-test (row-coverage replay-compares-each-recorded-check)
+  (flet ((sample (bytes &key (outcome :fail) cleanup)
+           (list :direction :control :cleanup cleanup
+                 :data (list :row-check '(:bytes 65) :actual bytes :outcome outcome)))
+         (recording (&rest checks)
+           (t::make-result :outcome :fail :io checks)))
+    (let* ((ok (sample #(65) :outcome :pass))
+           (left (recording ok (sample #(0))))
+           (right (recording ok (sample (vector 0)))))
+      (true (t::matrix-replays-agree-p left right))
+      (false (t::matrix-replays-agree-p left (recording ok (sample #(1)))))
+      (false (t::matrix-replays-agree-p left (recording (sample #(64)) (sample #(0)))))
+      (false (t::matrix-replays-agree-p left (recording ok)))
+      (false (t::matrix-replays-agree-p (recording (sample #())) (recording)))
+      (true (t::matrix-replays-agree-p left (recording ok (sample #(0)) (sample #(42) :cleanup t))))
+      (true (t::matrix-replays-agree-p (recording) (recording))))))
+
 (define-test (row-coverage promotion-and-replacement)
   (with-results-directory (root)
     (let* ((catalog (coverage-fixture-catalog)) (id "a/keys/family") (b (gethash id (t::catalog-behaviours catalog)))

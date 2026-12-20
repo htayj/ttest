@@ -911,6 +911,8 @@
                 for original in primary for replay in repeated for case in ordered
                 do (unless (equal (result-conformance-outcome first) (result-conformance-outcome second))
                      (control-fail "Cold-start conformance verdicts differ"))
+                   (unless (row-replay-checks-agree-p first second)
+                     (control-fail "Cold-start keyboard measurements differ for ~A" (result-test-id first)))
                    (e2e-pair-result-evidence first second original replay case run repeat (getf job :out)))
           (write-run repeat (merge-pathnames "repeat.lisp" (getf job :work)))))
       (write-run run (merge-pathnames "aggregate.lisp" (getf job :work))))))

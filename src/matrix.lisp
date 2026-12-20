@@ -177,6 +177,7 @@
 (defun matrix-replays-agree-p (result peer)
   (and (eq (result-conformance-outcome result) (result-conformance-outcome peer))
        (eq (matrix-result-state result) (matrix-result-state peer))
+       (row-replay-checks-agree-p result peer)
        ;; Scaled glyphs always have unobservable conformance, even when
        ;; their separate, calibrated classification is pass or fail.
        (eq (scaled-class-outcome result) (scaled-class-outcome peer))

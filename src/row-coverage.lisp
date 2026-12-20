@@ -85,6 +85,15 @@
         when (and (eq :control (getf chunk :direction)) (not (getf chunk :cleanup))
                   (consp data) (member (first data) '(:action :row-check))) collect data))
 
+(defun row-replay-checks-agree-p (first second)
+  ;; A multi-step row can fail before its final check. Compare the entire
+  ;; measured prefix, including silent replies and unresolved terminfo
+  ;; expectations. Instance IDs and delivery times belong to each launch.
+  (flet ((checks (result)
+           (loop for event in (row-input-events result)
+                 when (eq (first event) :row-check) collect event)))
+    (equalp (checks first) (checks second))))
+
 (defun row-check-measured-p (step receipt &key kitty-origin terminfo)
   (unless (recognized-plist-p receipt '(:row-check :actual :outcome :timeout-ms :quiet-ms :max-bytes))
     (return-from row-check-measured-p nil))
