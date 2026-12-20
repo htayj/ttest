@@ -105,7 +105,10 @@
 (defun map-acquisitions (root function &key newest-first)
   ;; Keep a single read scope for this traversal even outside the report CLI.
   ;; Otherwise every primary and repeat rechecks the entire bundle tree.
+  ;; The callback consumes each acquisition once. Keep the file checks,
+  ;; but release the full transcripts and policy records after each pair.
   (let* ((*read-memo* (or *read-memo* (make-read-memo)))
+         (*retain-run-snapshots* nil)
          (base (merge-pathnames "results/" root))
          (seen (make-hash-table :test 'equal))
          (entries (acquisition-index root)))

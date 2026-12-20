@@ -1418,9 +1418,13 @@ instance, a reference, or a repeat for keyboard row proofs."
       (when (eq :bundled (results-layout (merge-pathnames "results/" root)))
         (lambda (path) (bundled-markdown-path root path))))))
 
+;; A one-pass traversal can keep file identities, digest checks and
+;; completion manifests without copying every parsed run into the memo.
+(defvar *retain-run-snapshots* t)
+
 (defun read-run (pathname)
   (check-materialized-results-for pathname)
-  (let ((run (if *read-memo*
+  (let ((run (if (and *read-memo* *retain-run-snapshots*)
                  (copy-read-value (memo-file-value (read-memo-runs *read-memo*) pathname
                                                    (lambda () (private-run-snapshot pathname))))
                  (read-unpublished-run pathname))))

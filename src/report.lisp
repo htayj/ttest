@@ -1638,7 +1638,9 @@
 
 (defun audit-matrices (catalog root &optional visit-case)
   (with-read-memo
-    (let ((index (make-matrix-index :catalog catalog :root root)))
+    ;; The survey retains only the observations from each recording.
+    (let ((index (make-matrix-index :catalog catalog :root root))
+          (*retain-run-snapshots* nil))
       (current-result-groups catalog root index)
       (matrix-survey index visit-case))))
 
@@ -1965,7 +1967,9 @@
 
 (defun current-scorecards (catalog root &key history)
   (with-read-memo
-    (let* ((index (make-matrix-index :catalog catalog :root root))
+    ;; Scores hold their own projections of the selected sources.
+    (let* ((*retain-run-snapshots* nil)
+           (index (make-matrix-index :catalog catalog :root root))
            (groups (current-result-groups catalog root index))
            (cards (scorecards-from-groups catalog root groups history))
            (survey (matrix-survey index)))
