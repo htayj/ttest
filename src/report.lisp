@@ -80,8 +80,9 @@
       (dolist (entry (latest-runs catalog root))
         (retain (getf entry :path)))
       (loop for behaviours being the hash-values of (current-result-groups catalog root)
-            do (loop for (nil current) in (current-selections behaviours)
-                     do (retain (getf current :path))))
+            do (loop for (nil current nil cases) in (current-selections behaviours)
+                     do (retain (getf current :path))
+                        (loop for (nil . source) in cases do (retain (getf source :path)))))
       (dolist (record (catalog-verifications catalog))
         (dolist (entry (verification-record-reference record))
           (retain (run-file-for root entry))))
@@ -468,7 +469,7 @@
 
 (defun evidence-links (scored entry)
   (loop for (result . item) in (evidence-items (getf entry :results))
-        for target = (evidence-target (getf scored :directory) item)
+        for target = (evidence-target (getf (or (case-source entry result) scored) :directory) item)
         for label = (format nil "~A ~A"
                             (or (cdr (assoc (getf item :kind) *evidence-labels*)) "capture")
                             (test-slug-text (result-test-id result)))
@@ -1320,28 +1321,16 @@
 
 (defun decided-failures (catalog run repeat ids)
   "IDS whose run outcome is a fail and whose primary and repeat both measured the same failure of a required row."
-  (when repeat
-    (let* ((p (run-e2e run)) (r (run-e2e repeat))
-           (primary-instances (getf p :instances)) (repeat-instances (getf r :instances))
-           (instance-ids (mapcar (lambda (i) (getf i :id)) (append primary-instances repeat-instances))))
-      (when (and (eql 2 (getf p :schema)) (eql 2 (getf r :schema)) (eql 2 (getf p :replays))
-                 (eq t (getf p :admitted)) (eq :verified (getf p :cleanup)) (eq :verified (getf r :cleanup))
-                 (not (getf p :paired-run)) (stringp (run-id run)) (not (equal (run-id run) (run-id repeat)))
-                 (equal (run-id run) (getf r :paired-run)) (getf p :pins) (equal (getf p :pins) (getf r :pins))
-                 (equal (run-subject run) (run-subject repeat)) (equal (run-standard-id run) (run-standard-id repeat))
-                 (equal (getf p :replay-instances) (mapcar (lambda (i) (getf i :id)) repeat-instances))
-                 (equal (mapcar (lambda (i) (getf i :case)) primary-instances)
-                        (mapcar (lambda (i) (getf i :case)) repeat-instances))
-                 (every #'stringp instance-ids) (= (length instance-ids) (length (remove-duplicates instance-ids :test #'equal))))
-        (loop with outcomes = (behaviour-outcomes run)
-              for id in ids
-              for behaviour = (gethash id (catalog-behaviours catalog))
-              when (and (eq :fail (cdr (assoc id outcomes :test #'equal)))
-                        (some (lambda (case)
-                                (let ((failure (measured-row-failure behaviour case run)))
-                                  (and failure (equalp failure (measured-row-failure behaviour case repeat)))))
-                              (behaviour-required-rows behaviour)))
-                collect id)))))
+  (when (and repeat (row-replay-pair-p run repeat))
+    (loop with outcomes = (behaviour-outcomes run)
+          for id in ids
+          for behaviour = (gethash id (catalog-behaviours catalog))
+          when (and (eq :fail (cdr (assoc id outcomes :test #'equal)))
+                    (some (lambda (case)
+                            (let ((failure (measured-row-failure behaviour case run)))
+                              (and failure (equalp failure (measured-row-failure behaviour case repeat)))))
+                          (behaviour-required-rows behaviour)))
+            collect id)))
 
 (defparameter *esc-y-pair-completions*
   '(("2026-12-01T054527Z-93f2" "dec-vt100" "10b05defcfd8fd2d7b4487dd7906d7bf4515aaccc811908a00ee0d7d83eb033f")
@@ -1452,7 +1441,105 @@
                             (and result (print-length-lossy-p result case))))
                         (list run repeat)) collect id))))
 
-(defun result-candidate (root run path &key indexed catalog repeat)
+(defun row-instance-policy (run test)
+  ;; read-run already checked the completion manifest and semantic records.
+  ;; Keep the full environment and terminfo identity for crossing batch boundaries.
+  (let* ((instance (find test (getf (run-e2e run) :instances)
+                         :key (lambda (item) (getf item :case)) :test #'equal))
+         (environment (getf instance :environment))
+         (child (getf instance :e2e))
+         (terminfo (getf child :terminfo)))
+    (when (and (environment-p environment) (equal environment (run-environment run))
+               (equal (getf environment :semantic-config-sha256)
+                      (getf (getf child :semantic-config) :sha256))
+               (or (null terminfo)
+                   (and (eq (getf terminfo :adapter) (getf environment :terminal))
+                        (eql 1 (getf terminfo :schema))
+                        (or (eq :unavailable (getf terminfo :status))
+                            (and (eq :captured (getf terminfo :status))
+                                 (sha256-string-p (getf terminfo :sha256)))))))
+      (list (run-backend run) (run-nixpkgs run) (environment-fingerprint environment)
+            (scope-digest terminfo)))))
+
+(defun paired-row-measurements (target bound primary repeat)
+  ;; This proof is for the current scorecard only. References, ratchets and
+  ;; loans still require their own complete recording.
+  (let* ((entry (first bound)) (behaviour (resolved-behaviour entry))
+         (id (behaviour-id behaviour))
+         (pins (getf (run-e2e primary) :pins)))
+    (when (and repeat (row-replay-pair-p primary repeat)
+               (equal (matrix-target-config target) (getf pins :config))
+               (equal (run-subject primary) (getf pins :subject))
+               (equal (run-standard-id primary) (getf pins :standard))
+               (every (lambda (run)
+                        (and (not (matrix-run-capped-p run)) (equal (matrix-target-version target) (run-version run))
+                             (equal (rest bound) (cdr (assoc id (run-declaration-scopes run) :test #'equal)))))
+                      (list primary repeat)))
+      (loop for case in (resolved-tests entry)
+            for test = (ttest-case-id case)
+            for pin = (gethash test (matrix-target-pins target))
+            for result = (and pin (pinned-run-result primary pin))
+            for peer = (and pin (pinned-run-result repeat pin))
+            when (and result peer (eq (result-conformance-outcome result) (result-conformance-outcome peer)))
+              append
+              (let* ((policy (row-instance-policy primary test))
+                     (instances (loop for run in (list primary repeat)
+                                      collect (getf (find test (getf (run-e2e run) :instances)
+                                                          :key (lambda (i) (getf i :case)) :test #'equal) :id))))
+                (when (and policy (equal policy (row-instance-policy repeat test)))
+                  (cond ((member case (behaviour-required-rows behaviour))
+                         (multiple-value-bind (admitted delivered samples matched)
+                             (required-row-evidence behaviour case primary)
+                           (when (and samples (equalp samples (nth-value 2 (required-row-evidence behaviour case repeat))))
+                             (list (list test policy instances admitted delivered matched)))))
+                        ((demo-case-p case) (list (list test policy instances 0 0 nil))))))))))
+
+(defun candidate-case-coverage (run catalog &optional target repeat)
+  ;; Keep a compact case roster, not the transcripts or image data, while
+  ;; choosing the sources to open for each card.
+  (let ((table (make-id-table))
+        (e2e (run-e2e run)))
+    (when (and target (or (matrix-run-capped-p run) (and repeat (matrix-run-capped-p repeat))))
+      (return-from candidate-case-coverage table))
+    (dolist (result (run-results run) table)
+      (let* ((id (result-behaviour-id result))
+             (test (result-test-id result))
+             (behaviour (gethash id (catalog-behaviours catalog)))
+             (bound (and target (gethash id (matrix-target-scopes target))))
+             (pin (and target (gethash test (matrix-target-pins target))))
+             (rows (and behaviour (behaviour-required-rows behaviour))))
+        (when (and behaviour
+                   (or (not target)
+                       (and bound pin (equal id (getf pin :behaviour))
+                            (not (matrix-obsolete-exclusion-p target (first bound) result))
+                            (case (getf e2e :schema)
+                              (2 (pinned-run-result run pin))
+                              (3 (session-pinned-result run pin))
+                              (otherwise t)))))
+          (let ((record
+                  (or (gethash id table)
+                      (setf (gethash id table)
+                            (list :scope (list (run-version run) (run-backend run) (run-level run)
+                                               (getf (getf e2e :pins) :config)
+                                               (assoc id (run-declaration-scopes run) :test #'equal))
+                                  :rows (mapcar #'ttest-case-id rows)
+                                  :paired (eql 2 (getf e2e :replays))
+                                  :measurements (and rows bound (paired-row-measurements target bound run repeat))
+                                  :expected (when (and bound (not rows))
+                                              (mapcar #'ttest-case-id (resolved-tests (first bound))))
+                                  :cases nil)))))
+            (push (cons test (cond ((assumption-skip-p result) 0)
+                                   ((uncounted-scaled-result-p result) 1)
+                                   ((and (member (result-scored-outcome result) '(:pass :fail :deviant :unsupported))
+                                         (or (glyph-result-observation result) (glyph-scaled-result-observation result))) 3)
+                                   (t 2)))
+                  (getf record :cases))))))))
+
+(defun candidate-coverage (candidate id)
+  (let ((table (getf candidate :case-coverage)))
+    (when table (gethash id table))))
+
+(defun result-candidate (root run path &key indexed catalog repeat target)
   (refuse-dev-run run path)
   (when repeat (refuse-dev-run repeat (sibling-pathname path ".repeat.lisp")))
   (let* ((card (sibling-pathname path ".card.md"))
@@ -1464,7 +1551,8 @@
                    when (and behaviour (behaviour-required-rows behaviour)
                              (not (and (or repeat (setf repeat (read-reference-run (sibling-pathname path ".repeat.lisp"))))
                                        (row-family-pair-p behaviour run repeat :require-match nil)))) collect id))))
-    (list* :reviewed-esc-y (and indexed (reviewed-esc-y-cases run repeat path))
+    (list* :case-coverage (and catalog (candidate-case-coverage run catalog target repeat))
+           :reviewed-esc-y (and indexed (reviewed-esc-y-cases run repeat path))
            :reviewed-print-length (and indexed (reviewed-print-length-cases run repeat path))
            :incomplete-families incomplete
            :decided-failures (and incomplete (decided-failures catalog run repeat incomplete))
@@ -1484,15 +1572,26 @@
              (list :generation (list :generation (or card (root-relative path root))
                                      (run-subject run) (run-id run)))))))
 
-(defun result-candidates (root &optional catalog)
+(defun result-candidates (root &optional catalog visitor matrix)
   (let ((candidates '()))
-    (dolist (path (run-pathnames root))
-      (let ((run (read-loose-report-run path root)))
-        (unless (getf (run-e2e run) :paired-run)
-          (push (result-candidate root run path :catalog catalog) candidates))))
-    (map-acquisitions root (lambda (path run repeat purpose)
-                             (declare (ignore purpose))
-                             (push (result-candidate root run path :indexed t :catalog catalog :repeat repeat) candidates)))
+    (flet ((record (path run &optional repeat indexed)
+             (let* ((target (and matrix (matrix-target-for matrix (run-subject run) (run-standard-id run))))
+                    (item (result-candidate root run path :indexed indexed :catalog catalog :repeat repeat
+                                           :target target)))
+               ;; A historical whole run can still have a labelled direct
+               ;; scorecard. Its level limit excludes it from case merging
+               ;; and the survey, and a capped E2E stand-in is never used.
+               (when (and target (or (run-e2e run) (not (run-level run))))
+                 (setf (getf item :behaviours)
+                       (remove-if-not (lambda (id) (candidate-coverage item id)) (getf item :behaviours))))
+               (when visitor (funcall visitor item run repeat))
+               (push item candidates))))
+      (dolist (path (run-pathnames root))
+        (let ((run (read-loose-report-run path root)))
+          (unless (getf (run-e2e run) :paired-run) (record path run))))
+      (map-acquisitions root (lambda (path run repeat purpose)
+                               (declare (ignore purpose))
+                               (record path run repeat t))))
     (nreverse candidates)))
 
 (defun superseded-results (catalog root)
@@ -1512,10 +1611,22 @@
                              catalog)))
               (setf (gethash (list id (scored-run-key path)) superseded) t))))))))
 
-(defun current-result-groups (catalog root)
+(defun current-result-groups (catalog root &optional matrix)
   (let ((superseded (superseded-results catalog root))
         (groups (make-hash-table :test 'equal)))
-    (dolist (candidate (result-candidates root catalog) groups)
+    (dolist (candidate
+             (if matrix
+                 (call-with-reference-readers
+                  root
+                  (lambda (read-reference hash-file)
+                    (declare (ignore read-reference))
+                    (result-candidates root catalog
+                                       (lambda (candidate run repeat)
+                                         (matrix-record-run matrix run repeat candidate superseded hash-file))
+                                       matrix))
+                  catalog)
+                 (result-candidates root catalog nil (make-matrix-index :catalog catalog :root root)))
+             groups)
       (let* ((run (getf candidate :run))
              (key (list (run-subject run) (run-standard-id run)))
              (behaviours (or (gethash key groups)
@@ -1525,49 +1636,147 @@
             (push (cons candidate (gethash (list id (getf candidate :key)) superseded))
                   (gethash id behaviours))))))))
 
+(defun audit-matrices (catalog root &optional visit-case)
+  (with-read-memo
+    (let ((index (make-matrix-index :catalog catalog :root root)))
+      (current-result-groups catalog root index)
+      (matrix-survey index visit-case))))
+
+(defun current-candidate (id eligible)
+  (let ((preferred
+          (remove-if (lambda (pair)
+                       (or (member id (getf (car pair) :observational-only) :test #'equal)
+                           (and (member id (getf (car pair) :incomplete-families) :test #'equal)
+                                (not (member id (getf (car pair) :decided-failures) :test #'equal)))))
+                     eligible)))
+    (caar (or preferred eligible))))
+
+(defun select-case-sources (id current eligible)
+  ;; The first actual execution wins for each case in newest-first order.
+  ;; A skipped assertion or an uncalibrated glyph observation cannot hide a
+  ;; calibrated result. A new failure and a new correction are both retained.
+  (let ((coverage (candidate-coverage current id)))
+    (when (and coverage (not (getf coverage :rows)))
+      (let ((picked (make-id-table)) (order nil))
+        (loop for (candidate) in eligible
+              for record = (candidate-coverage candidate id)
+              when (and record (equal (getf coverage :scope) (getf record :scope)))
+                do (loop for (test . rank) in (reverse (getf record :cases))
+                         for old = (gethash test picked)
+                         when (or (not old) (> rank (car old)))
+                           do (unless old (push test order))
+                              (setf (gethash test picked) (cons rank candidate))))
+        (loop for test in (nreverse order) collect (cons test (cdr (gethash test picked))))))))
+
+(defun select-row-sources (id eligible)
+  ;; Inspect only the most recent cold pair for each row. A newer unproved
+  ;; row cannot be silently replaced by a convenient old measurement.
+  (let ((rows nil) (picked (make-id-table)) (policy nil) (instances nil)
+        (extras nil) (seen (make-id-table))
+        (admitted 0) (delivered 0) (matched 0))
+    (loop for (candidate) in eligible
+          for record = (candidate-coverage candidate id)
+          when (and (getf record :rows) (getf record :paired))
+            do (unless rows (setf rows (getf record :rows)))
+               (loop for (test) in (getf record :cases)
+                     unless (gethash test seen)
+                       do (setf (gethash test seen) t)
+                          (destructuring-bind (&optional name scope ids a d pass)
+                              (assoc test (getf record :measurements) :test #'equal)
+                            (if (member test rows :test #'equal)
+                                (progn
+                                  (unless (and name (or (null policy) (equal scope policy))
+                                               (not (intersection ids instances :test #'equal)))
+                                    (return-from select-row-sources nil))
+                                  (setf policy scope instances (append ids instances) (gethash test picked) candidate)
+                                  (incf admitted a) (incf delivered d) (when pass (incf matched)))
+                                (when name (push (list test scope candidate) extras))))))
+    (when (and rows (= (length rows) (hash-table-count picked)))
+      (let ((cases (append (loop for test in rows collect (cons test (gethash test picked)))
+                           (loop for (test scope source) in extras
+                                 when (equal scope policy) collect (cons test source)))))
+        (when (rest (remove-duplicates (mapcar #'cdr cases)))
+          (values cases (list :expected (length rows) :admitted admitted
+                              :delivered delivered :matched matched)))))))
+
 (defun current-selections (behaviours)
   (loop for id in (sort (loop for id being the hash-keys of behaviours collect id) #'string<)
         for ordered = (sort (copy-list (gethash id behaviours)) #'newer-scored-p :key #'car)
-        for eligible = (remove-if #'cdr ordered)
-        for current = (car (or (find-if-not (lambda (pair)
-                                              (or (member id (getf (car pair) :observational-only) :test #'equal)
-                                                  (and (member id (getf (car pair) :incomplete-families) :test #'equal)
-                                                       (not (member id (getf (car pair) :decided-failures) :test #'equal)))))
-                                            eligible)
-                               (first eligible)))
-        when current
-          collect (list id current (remove current (mapcar #'car ordered)))))
+        for active = (remove-if #'cdr ordered)
+        ;; Prefer the actual configuration even if the limited run is newer.
+        ;; Keep the latter in the history of this behaviour.
+        for eligible = (or (remove-if (lambda (pair) (run-level (getf (car pair) :run))) active)
+                           active)
+        for current = (current-candidate id eligible)
+        for (rows proof) = (when (getf (candidate-coverage current id) :rows)
+                             (multiple-value-list (select-row-sources id eligible)))
+        for cases = (or rows (select-case-sources id current eligible))
+        for sources = (remove-duplicates (mapcar #'cdr cases))
+        for primary = (if (and cases (not (member current sources))) (cdar cases) current)
+        when primary
+          collect (list id primary (remove-if (lambda (item) (or (eq item primary) (member item sources)))
+                                             (mapcar #'car ordered))
+                        cases proof)))
+
+(defun reviewed-scorecard-result (result candidate)
+  ;; The review receipts cover both halves of a pair. Use the same
+  ;; projection for direct rows, loans and their cold checks, leaving
+  ;; the sealed results available to other readers.
+  (let ((test (result-test-id result)))
+    (cond ((member test (getf candidate :reviewed-print-length) :test #'equal)
+           (let ((view (copy-result result)))
+             (setf (result-conformance view) (list :outcome :unobservable :tier (result-conformance-tier result))
+                   (result-unobservable-reason view)
+                   '(:no-screen-readback "screen print cannot read row 3: the delete request shortened the recorded length below the remaining text; the stored print-route verdict is fail")
+                   (result-observed view) (list :print-row-lossy :source *print-length-source* :measured (result-observed result)))
+             (project-result view)))
+          ((member test (getf candidate :reviewed-esc-y) :test #'equal)
+           (let ((view (copy-result result)))
+             (setf (result-conformance view) (list :outcome :unsupported :tier (result-conformance-tier result))
+                   (result-observed view) (list :esc-y-delivered :source *esc-y-source* :measured (result-observed result)))
+             (project-result view)))
+          (t result))))
 
 (defun load-selected-runs (selected)
   (let ((loaded (make-hash-table :test 'eq)))
-    (loop for (id current) in selected
-          do (push id (gethash current loaded)))
+    (loop for (id current nil cases) in selected
+          do (push id (gethash current loaded))
+             (loop for (nil . source) in cases do (pushnew id (gethash source loaded) :test #'equal)))
     (loop for candidate being the hash-keys of loaded using (hash-value ids)
-          do (let ((run (read-run (getf candidate :path))))
-               (dolist (result (run-results run))
-                 (when (member (result-test-id result) (getf candidate :reviewed-print-length) :test #'equal)
-                   (setf (result-conformance result) (list :outcome :unobservable :tier (result-conformance-tier result))
-                         (result-unobservable-reason result)
-                         '(:no-screen-readback "screen print cannot read row 3: the delete request shortened the recorded length below the remaining text; the stored print-route verdict is fail")
-                         (result-observed result) (list :print-row-lossy :source *print-length-source* :measured (result-observed result)))
-                   (project-result result))
-                 (when (member (result-test-id result) (getf candidate :reviewed-esc-y) :test #'equal)
-                   (setf (result-conformance result) (list :outcome :unsupported :tier (result-conformance-tier result))
-                         (result-observed result) (list :esc-y-delivered :source *esc-y-source* :measured (result-observed result)))
-                   (project-result result)))
+          do (let ((run (scorecard-run-view (read-run (getf candidate :path)) candidate)))
                (setf (run-results run)
                      (remove-if-not (lambda (result) (member (result-behaviour-id result) ids :test #'equal))
                                     (run-results run))
                      (gethash candidate loaded)
                      (list* :run run (remove-plist-key candidate :run)))))
-    (loop for (id current earlier) in selected
-          collect (list id (gethash current loaded) earlier))))
+    (loop for (id current earlier cases proof) in selected
+          for base = (gethash current loaded)
+          for missing = (set-difference (getf (candidate-coverage current id) :expected)
+                                        (mapcar #'car cases) :test #'equal)
+          for partial = (or missing
+                            (some (lambda (case) (not (eq current (cdr case)))) cases)
+                            (and cases (/= (length cases) (length (behaviour-results (getf base :run) id)))))
+          collect
+          (list id (if partial
+                       (list* :case-sources (loop for (test . item) in cases
+                                                  collect (cons test (gethash item loaded)))
+                              :row-coverage proof :missing-cases missing base)
+                       base)
+                earlier))))
+
+(defun behaviour-source-results (id source)
+  (if (getf source :case-sources)
+      (loop for (test . item) in (getf source :case-sources)
+            collect (or (find test (run-results (getf item :run)) :key #'result-test-id :test #'equal)
+                        (error "Missing selected case ~A in ~A" test (getf item :path))))
+      (behaviour-results (getf source :run) id)))
 
 (defun refuse-unpublishable-sources (catalog root selected)
   (loop for (nil current) in selected
-        for run = (getf current :run)
-        do (check-run-backend run catalog)
-           (refuse-stale-engine-run run (getf current :path) root))
+        do (loop for source in (selected-behaviour-sources current)
+                 for run = (getf source :run)
+                 do (check-run-backend run catalog)
+                    (refuse-stale-engine-run run (getf source :path) root)))
   selected)
 
 (defun current-card-path (key)
@@ -1578,12 +1787,13 @@
     (and (= 1 (length distinct)) (first distinct))))
 
 (defun current-score (catalog sources)
-  (let* ((runs (sort (remove-duplicates (mapcar #'cdr sources)) #'newer-scored-p))
+  (let* ((runs (sort (remove-duplicates (loop for (nil . source) in sources append (selected-behaviour-sources source)))
+                     #'newer-scored-p))
          (base (first runs))
          (run (copy-structure (getf base :run))))
     (setf (run-results run)
           (loop for (id . source) in sources
-                append (remove id (run-results (getf source :run)) :key #'result-behaviour-id :test-not #'equal))
+                append (behaviour-source-results id source))
           (run-version run)
           (agreed-value (loop for source in runs collect (run-version (getf source :run)))))
     (let ((score (score-run run catalog :sources sources)))
@@ -1718,18 +1928,18 @@
                      (format nil " The card has ~D recorded outcome~:P in all, including ~D for behaviours outside this standard."
                              (getf coverage :counted) outside))))))))
 
-(defun add-card-coverage (catalog root cards)
-  (let ((cells (persona-cells catalog cards root))
+(defun add-card-coverage (catalog root cards &optional groups)
+  (let ((cells (persona-cells catalog cards root groups))
         (sections (made-of-sections catalog (remove-duplicates
                                              (mapcar (lambda (card) (run-standard-id (getf card :run))) cards)
                                              :test #'string=))))
     (dolist (card cards cards)
       (nconc (getf card :score) (list :coverage-blocks (card-coverage-blocks catalog card cells sections))))))
 
-(defun current-scorecards (catalog root &key history)
+(defun scorecards-from-groups (catalog root groups history)
   (add-card-coverage
    catalog root
-   (sort (loop for key being the hash-keys of (current-result-groups catalog root) using (hash-value behaviours)
+   (sort (loop for key being the hash-keys of groups using (hash-value behaviours)
                for selected = (refuse-unpublishable-sources
                                catalog root (load-selected-runs (current-selections behaviours)))
                for score = (and selected
@@ -1750,7 +1960,19 @@
              (if (string= (run-subject left-run) (run-subject right-run))
                  (< (standard-rank catalog (run-standard-id left-run))
                     (standard-rank catalog (run-standard-id right-run)))
-                 (string< (run-subject left-run) (run-subject right-run))))))))
+                 (string< (run-subject left-run) (run-subject right-run))))))
+   groups))
+
+(defun current-scorecards (catalog root &key history)
+  (with-read-memo
+    (let* ((index (make-matrix-index :catalog catalog :root root))
+           (groups (current-result-groups catalog root index))
+           (cards (scorecards-from-groups catalog root groups history))
+           (survey (matrix-survey index)))
+      ;; Share counts and the names of open cases across the report.
+      (when survey
+        (dolist (card cards) (nconc card (list :matrix-survey survey))))
+      cards)))
 
 (defun unobservable-entry-reasons (entry subject)
   (let ((coverage (getf entry :row-coverage)))
@@ -2295,12 +2517,29 @@
 (defun derived-caption ()
   (inlines *derived-mark* " Put together from this terminal's run of that target and from results it recorded for other targets whose tests are exactly the same, each checked against a direct run of the same test; part of the target may have no result. Open the cell for the count."))
 
-(defun overview-matrix-block (catalog runs &optional cells)
-  (let ((subjects (sort (union (run-subjects runs) (mapcar (lambda (cell) (getf cell :subject)) cells)
-                               :test #'string=)
+(defun matrix-section-id (standard)
+  (concatenate 'string "cases-" standard))
+
+(defun matrix-cell-id (cell)
+  (format nil "~A--~A" (matrix-section-id (getf cell :standard)) (getf cell :subject)))
+
+(defun matrix-case-link (cell)
+  (let ((applicable (matrix-applicable cell)))
+    (list :sub
+          (list :link (list :coverage (matrix-cell-id cell))
+                (if (zerop applicable) "n/a"
+                    (format nil "~D/~D run" (getf cell :executed) applicable))))))
+
+(defun overview-matrix-block (catalog runs &optional cells survey)
+  (let ((subjects (sort (union (run-subjects runs)
+                               (remove-duplicates (loop for cell in (append cells survey) collect (getf cell :subject))
+                                                  :test #'string=) :test #'string=)
                         #'string<))
-        (standards (sort (union (run-standards catalog runs) (mapcar (lambda (cell) (getf cell :persona)) cells)
-                                :test #'string=)
+        (standards (sort (union (run-standards catalog runs)
+                                (remove-duplicates
+                                 (append (loop for cell in cells collect (getf cell :persona))
+                                         (loop for row in survey collect (getf row :standard)))
+                                 :test #'string=) :test #'string=)
                          #'< :key (lambda (id) (standard-rank catalog id))))
         (compared (compare-standard-ids catalog runs)))
     (list :table
@@ -2313,23 +2552,31 @@
                         standards))
           (loop for subject in subjects
                 collect (cons (inlines (list :span (list :title (subject-display-name catalog subject))
-                                             (list :link (format nil "#~A" (subject-anchor subject))
-                                                   (subject-short-name subject)))
+                                             (if (member subject (run-subjects runs) :test #'string=)
+                                                 (list :link (format nil "#~A" (subject-anchor subject))
+                                                       (subject-short-name subject))
+                                                 (subject-short-name subject)))
                                        (overview-subject-suffix catalog runs subject))
                               (mapcar (lambda (standard)
-                                        (let ((scored (find-scored runs subject standard))
-                                              (cell (find-persona-cell cells subject standard)))
-                                          (cond (cell (derived-matrix-cell cell))
-                                                (scored (let ((projection (nth-value 1 (standard-role catalog standard))))
-                                                          (matrix-cell scored projection (coverage-accounting catalog scored projection :provisional)))))))
+                                        (let* ((scored (find-scored runs subject standard))
+                                               (cell (find-persona-cell cells subject standard))
+                                               (counts (matrix-survey-for survey subject standard))
+                                               (score (cond (cell (derived-matrix-cell cell))
+                                                            (scored
+                                                             (let ((projection (nth-value 1 (standard-role catalog standard))))
+                                                               (matrix-cell scored projection
+                                                                            (coverage-accounting catalog scored projection :provisional)))))))
+                                          (cond (counts (inlines score (when score '(:br)) (matrix-case-link counts)))
+                                                (score score)
+                                                (survey (inlines '(:sub "n/a"))))))
                                       standards)))
           :class "matrix" :row-headers t)))
 
-(defun overview-table-blocks (catalog runs heading intro legend &optional cells)
-  (when (or runs cells)
+(defun overview-table-blocks (catalog runs heading intro legend &optional cells survey)
+  (when (or runs cells survey)
     (append (list (list :heading 3 (inlines heading))
                   (list :paragraph intro)
-                  (overview-matrix-block catalog runs cells)
+                  (overview-matrix-block catalog runs cells survey)
                   (list :paragraph (inlines legend)))
             (when cells (list (list :paragraph (derived-caption)))))))
 
@@ -2345,7 +2592,8 @@
 (defun overview-matrix-blocks (catalog runs repository)
   (if (null runs)
       (list (list :paragraph (inlines "No runs have been recorded yet.")))
-      (let ((cells (persona-cells catalog runs)))
+      (let ((cells (persona-cells catalog runs))
+            (survey (getf (first runs) :matrix-survey)))
         (append
          (list (list :paragraph
                      (inlines "Scores are "
@@ -2364,6 +2612,11 @@
                               " The first table asks whether a terminal can stand in for another, whole terminal; the second asks which standards and protocols it follows."
                               (unless repository
                                 " Hover a score for details or a column for the full name."))))
+         (when survey
+           (list (list :paragraph
+                       (inlines "The " '(:strong "run") " line counts individual cases executed out of all applicable cases. It includes failures and exact matches from other targets on the same terminal. Open a run count for its breakdown or see "
+                                '(:link (:coverage "case-coverage") "totals for both matrices")
+                                ". A missing score means there is no scorecard for this comparison. “n/a” marks an incompatible route or a target with no applicable cases."))))
          (overview-table-blocks
           catalog (role-runs catalog runs :compatibility)
           "Can it stand in for these terminals?"
@@ -2371,13 +2624,14 @@
                    '(:link (:coverage) "test coverage")
                    " page says how much of each target that is."
                    (persona-columns-text catalog runs cells))
-          "A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that terminal."
-          cells)
+          "A dash (—) means no result counts toward a score yet."
+          cells (loop for row in survey when (eq :compatibility (standard-role catalog (getf row :standard))) collect row))
          (overview-table-blocks
           catalog (role-runs catalog runs :standards)
           "Which standards does it follow?"
           (inlines "Each column is one document or protocol, and counts only what that document defines. “xterm own” and “kitty own” are the control functions, modes and protocols xterm and kitty define themselves.")
-          "A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that standard.")
+          "A dash (—) means no result counts toward a score yet."
+          nil (loop for row in survey when (eq :standards (standard-role catalog (getf row :standard))) collect row))
          (list (list :paragraph
                      (inlines "Click a score for the full scorecard, with a picture of every demo. How much of each target ttest can measure yet is on the "
                               '(:link (:coverage) "test coverage")
@@ -2628,7 +2882,7 @@
           append (list* (list :heading 2 (inlines heading))
                         (list :paragraph (inlines explanation))
                         (list :table
-                              (mapcar #'inlines '("terminal" "scorecard" "selected" "do not apply" "never run"
+                              (mapcar #'inlines '("terminal" "scorecard" "selected" "do not apply" "no scorecard result"
                                                   "could not be decided" "measured" "passed" "verified only"))
                               (append
                                (loop for scored in group
@@ -2684,6 +2938,125 @@
             (list :paragraph (inlines "These checks flag assertions to read, not verdicts. A recorded pass is a lead; only a current witness covering the assertion can support an observation. A row stays on the list after review so the reason it was checked remains visible."))
             (list :table (mapcar #'inlines '("behaviour" "in" "why flagged" "review state")) rows)))))
 
+(defun matrix-open-id (row state)
+  (format nil "~A--~(~A~)" (matrix-cell-id row) state))
+
+(defun matrix-open-link (row state)
+  (let ((n (getf row state)))
+    (if (plusp n)
+        (inlines (list :link (list :coverage (matrix-open-id row state)) (princ-to-string n)))
+        (verbatim "0"))))
+
+(defun matrix-open-items (row)
+  (let ((items nil))
+    (dolist (state *matrix-open-states* (nreverse items))
+      (let ((groups nil) (n 0))
+        (loop for (kind test reason) in (getf row :open-cases) when (eq kind state)
+              do (incf n)
+                 (let* ((text (census-field reason))
+                        (group (assoc text groups :test #'equal)))
+                   (if group (push test (cdr group)) (push (list text test) groups))))
+        (unless (= n (getf row state))
+          (error "Open case list does not match ~A" (matrix-open-id row state)))
+        (when groups
+          (push
+           (inlines
+            (list :anchor (matrix-open-id row state))
+            (list :link (list :coverage (matrix-cell-id row)) (subject-short-name (getf row :subject)))
+            " · "
+            (list :strong (ecase state
+                            (:prerequisite "Unmet prerequisite") (:unobserved "Unconfirmed stimulus")
+                            (:missing "No current record") (:error "Harness error")))
+            (format nil " (~D)" n)
+            (loop for (reason . tests) in (nreverse groups)
+                  append (inlines '(:br)
+                                  (unless (equal reason "") (inlines reason '(:br)))
+                                  (join-inlines (loop for test in (reverse tests) collect (list :code test)) ", "))))
+           items))))))
+
+(defun matrix-count-fraction (n total)
+  (if (zerop total) (inlines "n/a") (verbatim "~D/~D" n total)))
+
+(defun matrix-summary-table (catalog survey)
+  (flet ((summary (name rows)
+           (multiple-value-bind (applicable complete recorded excluded) (matrix-comparison-counts rows)
+             (list* (inlines name)
+                    (matrix-count-fraction (loop for row in rows sum (getf row :executed))
+                                           (loop for row in rows sum (matrix-applicable row)))
+                    (matrix-count-fraction complete applicable)
+                    (matrix-count-fraction recorded applicable)
+                    (verbatim "~D" excluded)
+                    (loop for key in '(:shared :prerequisite :unobserved :missing :error)
+                          collect (verbatim "~D" (loop for row in rows sum (getf row key))))))))
+    (let ((groups (loop for (role name) in *coverage-groups*
+                        for rows = (loop for row in survey
+                                         when (eq role (standard-role catalog (getf row :standard)))
+                                           collect row)
+                        when rows collect (summary name rows))))
+      (list :table
+            (mapcar #'inlines '("Matrix" "Cases run / applicable" "Comparisons fully run"
+                                "Comparisons fully recorded" "Comparisons with no applicable cases" "Shared" "Prerequisite"
+                                "Unconfirmed" "Missing" "Errors"))
+            (if (rest groups) (append groups (list (summary "Both matrices" survey))) groups)
+            :align '(:left :right :right :right :right :right :right :right :right :right)
+            :row-headers t))))
+
+(defun matrix-coverage-blocks (catalog survey)
+  (when survey
+    (let ((targets (sort (remove-duplicates (mapcar (lambda (cell) (getf cell :standard)) survey)
+                                           :test #'equal)
+                         #'< :key (lambda (id) (standard-rank catalog id)))))
+      (append
+       (list
+        (list :heading 2 (inlines "Case coverage across both matrices") :id "case-coverage")
+        (list :paragraph
+              (inlines "A comparison covers one terminal and one target. "
+                       '(:em "Fully run") " means every applicable case ran. "
+                       '(:em "Fully recorded") " also includes comparisons where the only open cases have a recorded prerequisite or input blocker. Both fractions exclude comparisons with no applicable cases."))
+        (matrix-summary-table catalog survey)
+        (list :paragraph
+              (inlines "Each row includes drafts and disputed tests. The run count includes a shared case only when the same terminal configuration ran identical steps with the same setup, overrides and prerequisites. A level limit or a change in the test prevents reuse. Shared cases add no reference votes."))
+        (list :paragraph
+              (inlines "The columns from Passed through Visual add up to the run count. Failed includes deviations. Unobservable means the test ran but could not decide conformance. Refused means a policy prevented the operation. Visual covers image comparisons and pictures awaiting review."))
+        (list :paragraph
+              (inlines "The remaining applicable cases lacked a prerequisite or a confirmed stimulus, have no current record (Missing), or encountered an error. Follow a count in those columns to see the case names and recorded reasons. N/A includes both configuration exclusions and inapplicability detected at run time."))
+        (list :paragraph
+              (join-inlines
+               (loop for id in targets
+                     collect (list :link (list :coverage (matrix-section-id id)) (standard-short-name id)))
+               " · ")))
+       (loop for id in targets
+             for rows = (loop for row in survey when (equal id (getf row :standard)) collect row)
+             for items = (loop for row in rows append (matrix-open-items row))
+             append
+             (list*
+              (list :heading 3 (inlines (standard-display-name catalog id)) :id (matrix-section-id id))
+              (list :table
+                    (cons (inlines "Terminal (" (standard-short-name id) ")")
+                          (mapcar #'inlines '("Run / applicable" "Shared" "Passed" "Failed"
+                                             "Unsupported" "Unobservable" "Refused" "Visual"
+                                             "Prerequisite" "Unconfirmed" "Missing" "Errors" "N/A")))
+                    (loop for row in rows
+                          collect
+                          (list (inlines (list :anchor (matrix-cell-id row))
+                                         (subject-short-name (getf row :subject)))
+                                (matrix-count-fraction (getf row :executed) (matrix-applicable row))
+                                (verbatim "~D" (getf row :shared))
+                                (verbatim "~D" (getf row :passed))
+                                (verbatim "~D" (getf row :failed))
+                                (verbatim "~D" (getf row :unsupported))
+                                (verbatim "~D" (getf row :unobservable))
+                                (verbatim "~D" (getf row :refused))
+                                (verbatim "~D" (getf row :visual))
+                                (matrix-open-link row :prerequisite)
+                                (matrix-open-link row :unobserved)
+                                (matrix-open-link row :missing)
+                                (matrix-open-link row :error)
+                                (verbatim "~D" (+ (getf row :not-applicable) (getf row :inapplicable)))))
+                    :class "case-coverage" :row-headers t)
+              (when items
+                (list (list :about (inlines "Open cases for " (standard-short-name id)) items)))))))))
+
 (defun coverage-document (catalog runs &optional (root (catalog-root catalog)))
   (make-document
    :title "Test coverage"
@@ -2707,13 +3080,15 @@
                          ". “Not yet audited” means nobody has checked whether a document, the original or a test suite supports the rule; it is not a finding against it."))
           (verification-freshness-block)
           (list :paragraph
-                (inlines "Each scorecard uses the newest result recorded for each behaviour on that terminal, whichever test run it came from."))
+                (inlines "Each scorecard uses current case results. A partial rerun replaces only the cases it covers."
+                         (when (getf (first runs) :matrix-survey)
+                           (inlines " See " '(:link (:coverage "case-coverage") "case coverage across both matrices") "."))))
           (list :paragraph
-                (inlines "Each row is one cell of the overview, counted the same way. "
-                         '(:em "Selected") " is every behaviour the catalogue gives that target on that terminal (verified, provisional, awaiting re-verification or draft), whether or not it has been run. Of those, "
-                         '(:em "do not apply") " are left out of every share; "
-                         '(:em "never run") " have no result yet, excluding behaviours listed as unable to run on that route; "
-                         '(:em "could not be decided") " were run but could not be observed, need a person, or hit an error. "
+                (inlines "Each scorecard row counts behaviours for one terminal and target. "
+                         '(:em "Selected") " includes every behaviour the catalogue assigns to that comparison, including drafts. "
+                         '(:em "Do not apply") " counts exclusions from the denominator. "
+                         '(:em "No scorecard result") " counts behaviours without an eligible result on this card. Cases may already have run under another target or lack the independent captures needed for a score. "
+                         '(:em "Could not be decided") " covers inconclusive results, including observations that need human review and errors. "
                          '(:em "Measured") " counts the behaviours that gave a definite answer, out of those that apply. "
                          '(:em "Passed") " is the score on the overview. "
                          '(:em "Verified only") " repeats the measured and passed counts for verified behaviours alone."))
@@ -2726,6 +3101,7 @@
     (if (null runs)
         (list (list :paragraph (inlines "No runs have been recorded yet.")))
         (coverage-group-blocks catalog runs))
+    (matrix-coverage-blocks catalog (getf (first runs) :matrix-survey))
     (basis-audit-blocks catalog root)
     (basis-findings-blocks catalog root))))
 

@@ -1,49 +1,31 @@
 (in-package #:ttest)
 
-(defparameter *e2e-x11-key-symbols*
-  (append
-   (loop for char across "abcdefghijklmnopqrstuvwxyz"
-         collect (list (intern (string (char-upcase char)) :keyword) (string char)))
-   (loop for digit from 0 to 9
-         collect (list (intern (format nil "DIGIT-~D" digit) :keyword) (princ-to-string digit)))
-   '((:space "space") (:grave "grave") (:minus "minus") (:equal "equal") (:bracket-left "bracketleft")
-     (:bracket-right "bracketright") (:backslash "backslash") (:semicolon "semicolon")
-     (:apostrophe "apostrophe") (:comma "comma") (:period "period") (:slash "slash")
-     (:escape "Escape") (:enter "Return") (:tab "Tab") (:backspace "BackSpace") (:insert "Insert")
-     (:delete "Delete") (:page-up "Prior") (:page-down "Next") (:up "Up") (:down "Down") (:right "Right")
-     (:left "Left") (:home "Home") (:end "End") (:caps-lock "Caps_Lock") (:scroll-lock "Scroll_Lock")
-     (:num-lock "Num_Lock") (:print-screen "Print") (:pause "Pause") (:menu "Menu"))
-   (loop for n from 1 to 12 collect (list (intern (format nil "F~D" n) :keyword) (format nil "F~D" n)))
-   (loop for n from 0 to 9
-         for base in '("KP_Insert" "KP_End" "KP_Down" "KP_Next" "KP_Left" "KP_Begin" "KP_Right" "KP_Home" "KP_Up" "KP_Prior")
-         collect (list (intern (format nil "KP-~D" n) :keyword) base (format nil "KP_~D" n)))
-   '((:kp-decimal "KP_Delete" "KP_Decimal") (:kp-divide "KP_Divide") (:kp-multiply "KP_Multiply")
-     (:kp-subtract "KP_Subtract") (:kp-add "KP_Add") (:kp-enter "KP_Enter") (:kp-equal "KP_Equal")
-     (:shift-left "Shift_L") (:shift-right "Shift_R") (:control-left "Control_L") (:control-right "Control_R")
-     (:alt-left "Alt_L") (:alt-right "Alt_R") (:super-left "Super_L") (:super-right "Super_R")
-     (:hyper-right "Hyper_R") (:meta-right "Meta_R")
-     (:iso-level3-shift "ISO_Level3_Shift") (:iso-level5-shift "ISO_Level5_Shift")
-     (:media-play "XF86AudioPlay") (:media-pause "XF86AudioPause") (:media-stop "XF86AudioStop")
-     (:media-track-next "XF86AudioNext") (:media-track-previous "XF86AudioPrev")
-     (:media-record "XF86AudioRecord") (:media-rewind "XF86AudioRewind")
-     (:media-fast-forward "XF86AudioForward") (:lower-volume "XF86AudioLowerVolume")
-     (:raise-volume "XF86AudioRaiseVolume") (:mute-volume "XF86AudioMute"))))
+(defparameter *e2e-x11-extended-fixture-keys*
+  (append (loop for n from 13 to 35 collect (intern (format nil "F~D" n) :keyword))
+          '(:kp-separator :hyper-left :meta-left :media-play-pause)))
+
+(defun e2e-x11-extended-fixture-key-p (key)
+  (and (member key *e2e-x11-extended-fixture-keys*) t))
+
+(defparameter *e2e-x11-baseline-setxkbmap-argv*
+  '("setxkbmap" "-layout" "us" "-option" "" "-option" "srvrkeys:none"))
 
 (defparameter *e2e-x11-keyboard-fixtures*
   '((:hyper-meta :keymap "hyper-meta.xkb")
+    (:extended-keys :keymap "extended-keys.xkb")
     (:second-group :keymap "second-group.xkb" :locked-group 1)
     (:autorepeat :repeat (:key :escape :delay 250 :interval 50))
     (:multi-codepoint
      :gap "An X11 key event carries one keysym and XKB keymaps cannot bind a string; committing several code points from one key needs an input method or compose sequence, which is more than one key event")))
 
 (defun e2e-x11-key-designation (key)
-  (cdr (assoc key *e2e-x11-key-symbols*)))
+  (cdr (assoc key *control-xkb-key-symbols*)))
 
 (defmethod e2e-extended-key-mapped-p ((adapter symbol) key modifiers)
   (let ((registration (gethash adapter *e2e-adapters*)))
     (and registration (eq :x11 (getf registration :display)) (not (eq adapter :vt100))
          (e2e-x11-key-designation key)
-         (every (lambda (mod) (assoc mod *e2e-x11-chord-keys*)) modifiers)
+         (every (lambda (mod) (assoc mod *control-xkb-chord-keys*)) modifiers)
          t)))
 
 (defun e2e-x11-owner (context)
@@ -148,7 +130,7 @@
 
 (defun e2e-x11-chord-calibration (context mod)
   (let ((reasons nil))
-    (dolist (key (cdr (assoc mod *e2e-x11-chord-keys*))
+    (dolist (key (cdr (assoc mod *control-xkb-chord-keys*))
                  (values nil (format nil "no key carries ~(~A~) under the active keyboard policy (~{~A~^; ~})"
                                      mod (reverse reasons))))
       (multiple-value-bind (record reason) (e2e-x11-calibration context key)
@@ -247,13 +229,32 @@
 (defun e2e-x11-delivered-state (delivered device key)
   (getf (if (eq :xi2-header (getf delivered :route)) device delivered) key))
 
+(defun e2e-x11-route-number (row)
+  (ecase (getf row :route) (:core 0) (:xi2 1) (:xi2-header 2)))
+
+(defun e2e-x11-delivery-state-p (delivered device expected)
+  (let ((sample (getf expected :core-compat)) (state (getf expected :state)) (group (getf expected :group)))
+    (if sample
+        (and (eq :core (getf delivered :route)) (eql 0 (getf delivered :group))
+             (eql (getf delivered :state) (input-core-compat-state sample state group))
+             (integerp (getf delivered :state)))
+        (and (eql (e2e-x11-delivered-state delivered device :state) state)
+             (eql (e2e-x11-delivered-state delivered device :group) group)))))
+
 (defun e2e-x11-match-delivery (records injected window &key repeat-keycode)
   (let ((devices (remove :device records :key #'first :test-not #'eq))
         (delivered (mapcar #'rest (remove :delivered records :key #'first :test-not #'eq)))
+        (compat (getf (first injected) :core-compat))
         (pending injected) (bound nil) (repeats 0) (unexpected 0) (held nil))
     (dolist (device devices)
       (let* ((plist (rest device)) (code (getf plist :keycode)) (event (getf plist :event)) (next (first pending)))
         (cond ((and next (eql code (getf next :keycode)) (eq event (getf next :event)))
+               ;; Check the raw XKB device state even on the releases that
+               ;; the core-only window did not select.
+               (when (and compat
+                          (not (and (eql (getf plist :state) (getf next :state))
+                                    (eql (getf plist :group) (getf next :group)))))
+                 (incf unexpected))
                (push (cons (pop pending) plist) bound)
                (if (eq event :down) (push code held) (setf held (remove code held))))
               ((and repeat-keycode (eql code repeat-keycode) (eq event :down) (member code held))
@@ -267,9 +268,7 @@
                    for matches = (e2e-x11-occurrence-deliveries delivered identity (count identity seen :test #'equal))
                    for terminal = (remove-if-not (lambda (d) (eql window (getf d :top))) matches)
                    for elsewhere = (remove-if (lambda (d) (eql window (getf d :top))) matches)
-                   for state-ok = (every (lambda (d) (and (eql (e2e-x11-delivered-state d device :state) (getf expected :state))
-                                                          (eql (e2e-x11-delivered-state d device :group) (getf expected :group))))
-                                         terminal)
+                   for state-ok = (every (lambda (d) (e2e-x11-delivery-state-p d device expected)) terminal)
                    for ok = (and terminal (null elsewhere) state-ok
                                  (every (lambda (d) (and (not (getf d :synthetic)) (integerp (getf d :client))
                                                          (eql (getf d :owner-client) (getf d :client)))) terminal))
@@ -279,7 +278,7 @@
                         (push d matched)
                         (push (vector index (getf d :top) (getf d :window) (e2e-x11-delivered-state d device :state)
                                       (e2e-x11-delivered-state d device :group)
-                                      (case (getf d :route) (:xi2 1) (:xi2-header 2) (t 0)) (getf d :time))
+                                      (e2e-x11-route-number d) (getf d :time))
                               deliveries))
                    collect (vector (getf device :keycode) (if (eq :down (getf device :event)) 1 0)
                                    (getf device :time) (if ok 1 0) (getf expected :state) (getf expected :group))
@@ -293,22 +292,33 @@
                                                  bound)))
                         delivered)))
       (incf unexpected (length (set-difference delivered matched :test #'eq)))
-      (list :window window
-            :proved (and (null pending) (zerop unexpected) (= (length rows) (length injected)) (every #'identity rows)
+      (list* :window window
+            :proved (and (not compat) (null pending) (zerop unexpected) (= (length rows) (length injected)) (every #'identity rows)
                          (consp deliveries)
                          t)
             :complete (null pending) :unexpected unexpected :repeats repeats :repeat-deliveries repeat-deliveries
-            :events (coerce events 'vector) :deliveries (coerce (nreverse deliveries) 'vector)))))
+            :events (coerce events 'vector) :deliveries (coerce (nreverse deliveries) 'vector)
+            (when compat (list :core-compat (map 'vector (lambda (step) (getf step :core-compat)) injected)))))))
 
-(defun e2e-x11-delivery (context mark injected window &key (timeout 2) repeat-keycode)
+(defun e2e-x11-delivery-ready-p (result expected-deliveries)
+  (and (getf result :complete)
+       (ecase expected-deliveries
+         (:all
+          (loop for i below (length (getf result :events))
+                always (find i (getf result :deliveries) :key (lambda (row) (aref row 0)))))
+         (:press-only
+          (loop for event across (getf result :events) for i from 0
+                always (or (zerop (aref event 1))
+                           (find i (getf result :deliveries) :key (lambda (row) (aref row 0))))))
+         (:none t))))
+
+(defun e2e-x11-delivery (context mark injected window &key (timeout 2) repeat-keycode (expected-deliveries :all))
   (let ((deadline (deadline-after timeout)) (result nil))
     (loop
       (let* ((records (coerce (subseq (e2e-x11-record-pump context) mark) 'list)))
         (setf result (e2e-x11-match-delivery records injected window :repeat-keycode repeat-keycode))
-        (when (and (getf result :complete)
-                   (loop for i below (length (getf result :events))
-                         always (find i (getf result :deliveries) :key (lambda (row) (aref row 0)))))
-          (sleep 0.05)
+        (when (e2e-x11-delivery-ready-p result expected-deliveries)
+          (sleep (if (eq expected-deliveries :none) 0.1 0.05))
           (return (e2e-x11-match-delivery (coerce (subseq (e2e-x11-record-pump context) mark) 'list)
                                           injected window :repeat-keycode repeat-keycode)))
         (unless (plusp (seconds-until deadline)) (return result))
@@ -330,10 +340,21 @@
         (and (integerp id) id)
         (control-fail "No X11 window number for delivery matching"))))
 
+(defun e2e-x11-core-compat (context state group)
+  (let* ((reply (e2e-x11-request-form context '("xkb-core-compat")))
+         (keys '(:group :locked-group :mods :mask :compat-state))
+         (sample (map 'vector (lambda (key) (getf reply key)) keys)))
+    (unless (and (recognized-plist-p reply keys) (input-core-compat-state sample state group))
+      (control-fail "Cannot establish the core client's locked XKB group: ~S" reply))
+    sample))
+
 (defun e2e-x11-inject (context events &key (window (e2e-x11-window-number context)))
   (let* ((state (e2e-x11-xkb-state context))
          (locked (getf state :locked-mods))
          (group (getf state :group))
+         (compat (and (eq :core-press-only (e2e-context-value context :x11-key-selection))
+                      (eq :second-group (e2e-x11-active-fixture context))
+                      (not (e2e-context-value context :xinput-owner))))
          (mark (e2e-x11-record-mark context))
          (taps (make-hash-table)) (held-keys nil)
          (initial-mask (logior (getf state :base-mods) (getf state :latched-mods)))
@@ -348,7 +369,14 @@
           (push (list :keycode keycode :event event :group group
                       :state (reduce #'logior held-keys :key #'cdr :initial-value (logior initial-mask locked)))
                 injected)
+          (when compat
+            (setf (getf (first injected) :core-compat)
+                  (e2e-x11-core-compat context (getf (first injected) :state) group)))
           (e2e-x11-keycode-device context keycode (eq event :down))
+          ;; A scanned hardware keyboard must see the whole chord at once.
+          ;; Keep one injection and one passive proof covering down AND up.
+          (when (and *e2e-x11-tap-hold-ms* (eq role :key) (eq event :down))
+            (sleep (/ *e2e-x11-tap-hold-ms* 1000)))
           (if (eq event :down)
               (pushnew (cons keycode (getf record :modmap)) held-keys :key #'car)
               (if (assoc keycode held-keys)
@@ -378,19 +406,45 @@
         :action-key (control-enum-name (getf action :key))))
 
 (defun e2e-x11-press (context action)
+  ;; Sending a key we cannot passively prove would leave unread bytes on the
+  ;; PTY when :expect-input is skipped. The calibration receiver has its own
+  ;; window and core event selection.
+  (when (and (not *e2e-preflight-ascii*)
+             (eq :none (e2e-context-value context :x11-key-selection)))
+    (return-from e2e-x11-press
+      '(:status :unavailable :observed nil
+        :reason "No passive delivery proof for the focused terminal")))
   (when (member (getf action :event) '(:hold-on :hold-off))
     (return-from e2e-x11-press
-      (if (getf (e2e-ready-capabilities context) :escape-hold) (e2e-x11-held-escape context action)
-          '(:status :unavailable :observed nil :reason "No independent held Escape calibration"))))
+      (let ((target (e2e-context-value context :x11-hold-target)))
+        (if (and target (getf (e2e-ready-capabilities context) :escape-hold))
+            (e2e-x11-held-escape context action :paired :auto :target target)
+            '(:status :unavailable :observed nil :reason "No independent held Escape calibration")))))
   (when (eq (getf action :event) :repeat)
     (return-from e2e-x11-press '(:status :unavailable :observed nil :reason "Server repeats are observable during a verified hold; no terminal repeat action or PTY report has been admitted")))
+  (when (and (e2e-x11-extended-fixture-key-p (getf action :key))
+             (null (e2e-context-value context :xinput-owner))
+             (null (e2e-x11-active-fixture context))
+             (e2e-context-value (e2e-x11-owner context) :x11-keyboard-baseline)
+             (null (e2e-context-value context :x11-held-keys)))
+    (let ((ack (e2e-x11-install-fixture context :extended-keys)))
+      (unless (eq :ok (getf ack :status))
+        (return-from e2e-x11-press ack))))
   (multiple-value-bind (events roles) (e2e-x11-action-events context action)
     (unless events (return-from e2e-x11-press (list :status :unavailable :observed nil :reason roles)))
     (let ((completed nil))
       (unwind-protect
            (multiple-value-bind (mark injected lock-proofs window) (e2e-x11-inject context events)
-             (let ((delivery (e2e-x11-delivery context mark injected window
-                                               :repeat-keycode (e2e-x11-repeat-keycode context))))
+             (let ((delivery (e2e-x11-delivery
+                              context mark injected window
+                              :repeat-keycode (e2e-x11-repeat-keycode context)
+                              :expected-deliveries
+                              (if (e2e-context-value context :xinput-owner)
+                                  :all
+                                  (case (e2e-context-value (e2e-x11-owner context) :x11-key-selection)
+                                    (:core-press-only :press-only)
+                                    (:none :none)
+                                    (t :all))))))
                (setf completed t)
                (list :status :ok
                      :observed (list :focus (e2e-x11-focused-p context)
@@ -445,9 +499,17 @@
 (defun e2e-x11-xkb-command (context arguments)
   (let ((root (e2e-x11-request context '("xkb-root"))))
     (unless (and root (probe-file root)) (control-fail "Missing pinned XKB data root"))
-    (e2e-x11-command (append (list "xkbcomp" "-w" "0" "-I" (format nil "-I~A" (namestring (merge-pathnames "scripts/xkb/" (system-root))))
-                                   (format nil "-I~A" root))
-                             arguments))))
+    (multiple-value-bind (output errors status)
+        (e2e-x11-command
+         (append (list "xkbcomp" "-w" "0" "-I"
+                       (format nil "-I~A" (namestring (merge-pathnames "scripts/xkb/" (system-root))))
+                       (format nil "-I~A" root))
+                 arguments)
+         :ignore-error-status t)
+      (unless (eql status 0)
+        (control-fail "Could not install XKB fixture (exit ~D): ~A" status
+                      (subseq errors 0 (min 640 (length errors)))))
+      output)))
 
 (defun e2e-x11-verify-fixture (context name definition state)
   (let ((baseline (e2e-context-value (e2e-x11-owner context) :x11-keyboard-baseline)))
@@ -459,6 +521,16 @@
              for record = (e2e-x11-calibration context key)
              unless (and record (eql mask (getf record :modmap)))
                do (control-fail "Keyboard fixture hyper-meta did not give ~(~A~) modifier ~D" key mask)))
+      (:extended-keys
+       (loop for (key mask) in '((:hyper-left 32) (:meta-left 128) (:super-left 64) (:alt-left 8))
+             for record = (e2e-x11-calibration context key)
+             unless (and record (eql mask (getf record :modmap)))
+               do (control-fail "Keyboard fixture extended-keys did not give ~(~A~) modifier ~D" key mask))
+       (dolist (key *e2e-x11-extended-fixture-keys*)
+         (multiple-value-bind (record reason) (e2e-x11-calibration context key)
+           (unless (and record (= 1 (length (getf record :candidates))))
+             (control-fail "Keyboard fixture extended-keys did not uniquely calibrate ~(~A~)~@[: ~A~]"
+                           key reason)))))
       (:second-group
        (unless (and (eql (getf definition :locked-group) (getf state :locked-group)) (= 2 (length (getf state :groups))))
          (control-fail "Keyboard fixture second-group did not lock the second layout group")))
@@ -519,7 +591,7 @@
     (when fixture
       (let ((definition (e2e-x11-fixture-definition (first fixture))))
         (when (getf definition :keymap)
-          (e2e-x11-command '("setxkbmap" "-layout" "us" "-option" "")))
+          (e2e-x11-command *e2e-x11-baseline-setxkbmap-argv*))
         (e2e-x11-mutate context "repeat-set" (if (getf baseline :repeat-keys) 1 0) (getf baseline :repeat-delay)
                         (getf baseline :repeat-interval) (getf baseline :per-key-repeat))
         (e2e-x11-mutate context "restore-locks" (getf baseline :locked-mods) (getf baseline :locked-group))
@@ -531,12 +603,36 @@
         (push (list :fixture (first fixture) :restored t) (e2e-context-value owner :x11-fixture-log))))
     t))
 
-(defun e2e-x11-held-count (requests records code target repeatp paired)
+(defun e2e-x11-hold-target (proof records)
+  ;; With focus on the top-level X window, the pointer may move delivery
+  ;; into a child such as xterm's text pane after the Shift probe. Bind the
+  ;; entire hold to the probed client, top level and event route.
+  (let* ((targets (loop for (kind . row) in records when (eq kind :delivered)
+                        collect (list (getf row :top) (e2e-x11-route-number row) (getf row :client))))
+         (target (first targets)))
+    (and (eq t (getf proof :proved)) (integerp (third target))
+         (eql (getf proof :window) (first target))
+         (= (length (getf proof :deliveries)) (length targets))
+         (every (lambda (other) (equal target other)) targets)
+         target)))
+
+(defun e2e-x11-held-count (requests records code target repeatp paired
+                           &optional destination)
   (let* ((devices (loop for (kind . row) in records when (eq kind :device) collect row))
          (delivered (loop for (kind . row) in records when (eq kind :delivered) collect row))
-         (count (- (length devices) 2)))
+         (count (- (length devices) 2))
+         (window (if destination (getf (first delivered) :window) target))
+         (route (if destination (second destination) 0))
+         ;; With XKB detectable autorepeat a client sees only the presses.
+         ;; Other core clients receive a matching release before EACH repeat.
+         ;; Choose one pattern for the entire stream and verify every event.
+         (paired (if (eq paired :auto)
+                     (and (eql 0 route) (> (length delivered) (length devices)))
+                     paired)))
     (when (and (= 2 (length requests)) (equal (mapcar #'second requests) '(:down :up))
                (every (lambda (r) (= code (first r))) requests)
+               (typep window '(integer 1))
+               (or (not destination) (and (eql target (first destination)) (integerp (third destination))))
                (<= 7/10 (/ (- (third (second requests)) (third (first requests))) internal-time-units-per-second) 2)
                (= (length records) (+ (length devices) (length delivered)))
                (if repeatp (<= 1 count 40) (zerop count))
@@ -544,18 +640,26 @@
                (loop for (row . tail) on devices always
                  (and (or (null tail) (< (getf row :time) (getf (first tail) :time)))
                       (eq (if tail :down :up) (getf row :event))))
-               (every (lambda (r) (and (= code (getf r :keycode)) (= 0 (getf r :state) (getf r :group))))
-                      (append devices delivered))
-               (every (lambda (d) (and (= target (getf d :top) (getf d :window))
-                                       (= (getf d :client) (getf d :owner-client))
-                                       (eq :core (getf d :route)) (not (getf d :synthetic)))) delivered)
+               (every (lambda (r) (and (= code (getf r :keycode)) (= 0 (getf r :state) (getf r :group)))) devices)
+               (loop for d in delivered
+                     for device = (find (getf d :time) devices :key (lambda (r) (getf r :time)))
+                     always (and device (eql code (getf d :keycode))
+                                 (eql target (getf d :top)) (eql window (getf d :window))
+                                 (integerp (getf d :client)) (eql (getf d :client) (getf d :owner-client))
+                                 (or (not destination) (eql (third destination) (getf d :client)))
+                                 (eql (getf d :client) (getf (first delivered) :client))
+                                 (not (getf d :synthetic))
+                                 (member (getf d :route) '(:core :xi2 :xi2-header))
+                                 (eql route (e2e-x11-route-number d))
+                                 (eql 0 (e2e-x11-delivered-state d device :state))
+                                 (eql 0 (e2e-x11-delivered-state d device :group))))
                (equal (loop for d in delivered collect (list (getf d :event) (getf d :time)))
                       (loop for d in devices for i from 0 for time = (getf d :time)
                             when (and paired (<= 1 i count)) collect (list :up time)
                             collect (list (getf d :event) time))))
       count)))
 
-(defun e2e-x11-held-escape (context action &key paired)
+(defun e2e-x11-held-escape (context action &key paired target)
   (let* ((repeatp (eq (getf action :event) :hold-on)) (window (e2e-x11-window-number context))
          (baseline (e2e-context-value (e2e-x11-owner context) :x11-keyboard-baseline)) (fixture nil))
     (unless (and baseline (equal baseline (e2e-x11-keyboard-state context)) (e2e-x11-focused-p context)
@@ -583,7 +687,7 @@
                                                             (= window (getf (rest r) :top)))) rows)))) 2)
                (sleep 0.05)
                (let* ((records (coerce (subseq (e2e-x11-record-pump context) mark) 'list))
-                      (count (e2e-x11-held-count requests records code window repeatp paired))
+                      (count (e2e-x11-held-count requests records code window repeatp paired target))
                       (device (loop for (kind . r) in records when (eq kind :device) collect r))
                       (delivered (loop for (kind . r) in records when (eq kind :delivered) collect r)))
                  (unless (and count (e2e-x11-focused-p context))
@@ -598,14 +702,16 @@
                                                                                                (getf r :time) 1 0 0)) device)
                                                      :deliveries (map 'vector (lambda (r) (vector (position (getf r :time) device
                                                                                                             :key (lambda (d) (getf d :time)))
-                                                                                                  window window 0 0 0 (getf r :time))) delivered)))))))))
+                                                                                                  window (getf r :window) 0 0
+                                                                                                  (e2e-x11-route-number r)
+                                                                                                  (getf r :time))) delivered)))))))))
       (when repeatp (e2e-x11-restore-fixture context)))))
 
 (defun e2e-x11-case-keys (context)
   (remove-duplicates
    (loop for (key mods locks) in (e2e-context-value (e2e-x11-owner context) :x11-case-stimuli)
          append (append (list key) locks
-                        (loop for mod in mods append (cdr (assoc mod *e2e-x11-chord-keys*)))))
+                        (loop for mod in mods append (cdr (assoc mod *control-xkb-chord-keys*)))))
    :from-end t))
 
 (defun e2e-x11-calibrate-case-keys (receiver log)
@@ -643,11 +749,14 @@
           ((equal reply "none") :none)
           (t (control-fail "Could not read the terminal's core key selection")))))
 
-(defun e2e-x11-terminal-probe-accepted-p (selection delivery &optional adapter)
-  (case selection
-    (:core (eq t (getf delivery :proved)))
-    (:none (and (eq adapter :ghostty) (eq t (getf delivery :complete)) (eql 0 (getf delivery :unexpected))
-                (zerop (length (getf delivery :deliveries)))))))
+(defun e2e-x11-proved-key-selection (selection delivery)
+  (when (eq t (getf delivery :proved))
+    (case selection
+      (:core :core)
+      (:none (let ((rows (getf delivery :deliveries)))
+               (when (and (vectorp rows) (plusp (length rows))
+                          (every (lambda (row) (member (aref row 5) '(1 2))) rows))
+                 :xi2))))))
 
 (defun e2e-x11-delivery-proof (context receiver action)
   (let* ((terminal (e2e-x11-window-number context))
@@ -660,23 +769,28 @@
                             (princ-to-string (if (eq target :terminal) terminal (e2e-x11-window-number receiver))))
                (control-fail "Delivery probe focus is not on the ~(~A~)" target))
              (multiple-value-bind (mark injected) (e2e-x11-inject receiver events :window terminal)
-               (let ((delivery (e2e-x11-delivery receiver mark injected terminal :timeout (if (eq target :terminal) 2 0.5))))
+               (let ((delivery (e2e-x11-delivery
+                                receiver mark injected terminal
+                                :timeout (if (eq target :terminal) 2 0.5)
+                                :expected-deliveries :all)))
+                 (when (and (eq target :terminal) (e2e-context-value context :escape-hold))
+                   (setf (e2e-context-value context :x11-hold-target)
+                         (e2e-x11-hold-target delivery
+                                              (coerce (subseq (e2e-x11-record-pump receiver) mark) 'list))))
                  (list :focus target :delivery delivery)))))
       (let ((positive (probe :terminal)))
         (funcall action '(:kind :focus :target :terminal))
         (let ((negative (probe :receiver)))
           (funcall action '(:kind :focus :target :sink))
-          (let ((delivery (getf positive :delivery)))
-            (unless (e2e-x11-terminal-probe-accepted-p selection delivery
-                                                         (when (e2e-context-value context :render-policy)
-                                                           (getf (e2e-policy-data context) :terminal)))
-              (control-fail "Control key delivery to the terminal was not passively proved: ~S" positive)))
-          (let ((delivery (getf negative :delivery)))
-            (unless (and (getf delivery :complete) (not (getf delivery :proved))
-                         (zerop (getf delivery :unexpected))
-                         (loop for index below 2 always (find index (getf delivery :deliveries) :key (lambda (row) (aref row 0))))
-                         (every (lambda (row) (eql (e2e-x11-window-number receiver) (aref row 1))) (getf delivery :deliveries)))
-              (control-fail "A stimulus with focus elsewhere produced a terminal delivery record: ~S" negative)))
-          (setf (e2e-context-value (e2e-x11-owner context) :x11-key-selection) selection)
-          (list :delivery-proof (list :control-key :shift-left :keycode (getf shift :keycode) :key-selection selection
-                                      :terminal positive :wrong-window negative)))))))
+          (let ((proved-selection (e2e-x11-proved-key-selection selection (getf positive :delivery))))
+            (unless proved-selection
+              (control-fail "Control key delivery to the terminal was not passively proved: ~S" positive))
+            (let ((delivery (getf negative :delivery)))
+              (unless (and (getf delivery :complete) (not (getf delivery :proved))
+                           (zerop (getf delivery :unexpected))
+                           (loop for index below 2 always (find index (getf delivery :deliveries) :key (lambda (row) (aref row 0))))
+                           (every (lambda (row) (eql (e2e-x11-window-number receiver) (aref row 1))) (getf delivery :deliveries)))
+                (control-fail "A stimulus with focus elsewhere produced a terminal delivery record: ~S" negative)))
+            (setf (e2e-context-value (e2e-x11-owner context) :x11-key-selection) proved-selection)
+            (list :delivery-proof (list :control-key :shift-left :keycode (getf shift :keycode) :key-selection proved-selection
+                                        :terminal positive :wrong-window negative))))))))

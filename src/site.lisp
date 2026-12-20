@@ -237,8 +237,10 @@ table.matrix { width: auto; border-collapse: separate; border-spacing: 0; font-s
   white-space: nowrap;
   line-height: 1.2;
 }
-.matrix td { height: 1px; text-align: center; }
-.matrix .score { display: flex; height: 100%; min-width: 3.5rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.matrix td { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.matrix td > br { display: none; }
+.matrix td > small { display: block; padding: 0.15rem 0.4rem; }
+.matrix .score { display: flex; min-width: 3.5rem; }
 .matrix .score a, .matrix .score a:visited {
   flex: 1;
   display: flex;
@@ -276,6 +278,17 @@ table.matrix { width: auto; border-collapse: separate; border-spacing: 0; font-s
 .part-8 { --measured: 80%; }
 .part-9 { --measured: 90%; }
 .matrix .count { display: block; min-width: 2.5rem; padding: 0.3rem 0.4rem; font-variant-numeric: tabular-nums; }
+.case-coverage-wrap { max-height: min(76vh, 44rem); }
+.case-coverage { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.case-coverage thead th { position: sticky; top: 0; z-index: 2; }
+.case-coverage tbody th { position: sticky; left: 0; background: var(--bg); min-width: 7rem; }
+.case-coverage thead th:first-child { left: 0; z-index: 3; }
+.case-coverage td { text-align: right; vertical-align: middle; }
+.case-coverage a:target { scroll-margin-top: 6rem; }
+.case-coverage tr:has(:target) > * { background: var(--code-bg); box-shadow: inset 0 -2px var(--focus); }
+.case-coverage-wrap + details li { margin-block: 0.75rem; }
+.case-coverage-wrap + details li a:target { scroll-margin-top: 1.5rem; }
+.case-coverage-wrap + details li:has(:target) { background: var(--code-bg); outline: 2px solid var(--focus); }
 table.made-of th.num { white-space: normal; width: 4.5rem; }
 table.made-of td:first-child { min-width: 10rem; }
 table.gaps td:first-child { width: 50%; }
@@ -363,6 +376,8 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
   figure, table { break-inside: avoid; }
   .matrix-wrap { max-height: none; overflow: visible; }
   .matrix thead th, .matrix tbody th { position: static; }
+  .case-coverage-wrap { max-height: none; overflow: visible; }
+  .case-coverage thead th, .case-coverage tbody th { position: static; }
   a { color: inherit; }
 }
 ")

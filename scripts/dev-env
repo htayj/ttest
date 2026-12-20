@@ -13,7 +13,7 @@ shell_inputs() {
     printf '%s\n' flake.nix flake.lock
     printf '%s\n' tests/supervisor-stop-barrier.c scripts/check-common-term-pin.sh scripts/e2e-dispatch.py
     ls scripts/*.c
-    find nix -type f
+    find nix scripts/xkb -type f
   ) | LC_ALL=C sort -u
 }
 

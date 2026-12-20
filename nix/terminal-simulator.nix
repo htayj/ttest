@@ -34,6 +34,18 @@ stdenv.mkDerivation {
       --replace-fail \
       'LOG (PTY, "End of file or error from pty.");' \
       'LOG (PTY, "End of file or error from pty."); _exit (0);'
+  '' + lib.optionalString flat ''
+    cp ${./vt100-text.h} vt100/ttest-text.h
+    substituteInPlace vt100/video.c \
+      --replace-fail '#include "vt100.h"' '#include "vt100.h"
+    #include "ttest-text.h"' \
+      --replace-fail 'register_port (0xA2, video_a2_in, video_a2_out);' \
+        'text_init (); register_port (0xA2, video_a2_in, video_a2_out);' \
+      --replace-fail 'for (i = 0; i < 27; i++)' \
+        'text_begin (columns, hertz, offset_counter); for (i = 0; i < 27; i++)' \
+      --replace-fail 'draw_line (offset_counter, line_attr & 0xE0, n - skip, line_buffer);' \
+        '{ text_line (n - skip, line_attr, line_buffer); draw_line (offset_counter, line_attr & 0xE0, n - skip, line_buffer); }' \
+      --replace-fail 'sdl_refresh (&draw_data);' 'text_end (); sdl_refresh (&draw_data);'
   '';
 
   buildPhase = ''

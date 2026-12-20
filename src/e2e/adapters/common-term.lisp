@@ -36,7 +36,12 @@
                                :paste :shift-insert)))
       (setf (getf spec :env)
             (append (getf spec :env) (list (cons "LISPTERM_FONT_EVIDENCE" (namestring evidence))
-                                           (cons "TTEST_COMMON_TERM_LINK_DUMP" (if (link-observer-argv-p runner-argv) "1" "0")))))
+                                           (cons "TTEST_COMMON_TERM_LINK_DUMP"
+                                                 (cond ((eq :feed-done (getf (getf (e2e-policy-data context) :terminal-flags)
+                                                                            :text-reader))
+                                                        "text")
+                                                       ((link-observer-argv-p runner-argv) "1")
+                                                       (t "0"))))))
       spec)))
 
 (defun common-term-xres-pid (context id)
@@ -99,7 +104,9 @@
              (unless (equal (e2e-x11-request context '("focus-get")) (princ-to-string target))
                (control-fail "Shift_L probe focus is not on window ~D" target))
              (multiple-value-bind (mark injected) (e2e-x11-inject receiver events :window target)
-               (e2e-x11-delivery receiver mark injected target))))
+               (e2e-x11-delivery receiver mark injected target
+                                 :expected-deliveries (if (and (= target terminal) (= 1 (logand mask 3)))
+                                                          :press-only :all)))))
       (let ((positive (probe terminal)))
         (funcall action '(:kind :focus :target :terminal))
         (let ((control (probe sink)))

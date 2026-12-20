@@ -524,6 +524,46 @@ at the direct run's policy that measured the lent tests."
     (false (measured-cell catalog :check-repeat-config "another-configuration"))
     (false (measured-cell catalog :check-generation nil))))
 
+(define-test (loans checks-use-the-lent-render-profile)
+  (let* ((catalog (loan-catalog))
+         (subject (t::find-subject catalog "term"))
+         (target (t::bound-resolution catalog subject "persona"))
+         (glyph (loan-environment "policy-a")))
+    (setf (getf glyph :render-profile) :m4-glyph)
+    (multiple-value-bind (entries cards)
+        (verified-world catalog :measured-outcome :unobservable :measured-policy glyph)
+      (declare (ignore cards))
+      (let* ((plain (lent catalog (list (second entries)) "base/test/plain"))
+             (first (third (second entries)))
+             (second (third (third entries)))
+             (policies (mapcar #'t::measurement-policy (list first second))))
+        (false (equal (first policies) (second policies)))
+        (multiple-value-bind (groups read) (loan-world entries)
+          (let ((direct (t::direct-measurements catalog subject "persona" groups policies :read read)))
+            (is eq :agrees (t::loan-verification plain target direct))
+            (setf (t::run-max-level first) 1)
+            (is eq :no-direct-measurement
+                (t::loan-verification plain target
+                                      (t::direct-measurements catalog subject "persona" groups policies :read read)))))))))
+
+(define-test (loans review-applies-to-both-captures-without-mutating-the-source)
+  (let* ((catalog (loan-catalog))
+         (subject (t::find-subject catalog "term"))
+         (target (t::bound-resolution catalog subject "persona")))
+    (multiple-value-bind (run repeat)
+        (pair catalog "hw" "2026-11-22T000000Z-dddd" '(("base/test/plain" :fail)))
+      (loop for (key expected) in '((:reviewed-esc-y :unsupported) (:reviewed-print-length :unobservable))
+            for entries = (list (list "hw" "/f/a.lisp" run :generation t :repeat repeat
+                                      :options (list key (list (t::result-test-id (first (t::run-results run)))))))
+            for loan = (lent catalog entries "base/test/plain")
+            do (is eq expected (t::result-outcome (first (t::loan-results loan))))
+               (multiple-value-bind (groups read) (loan-world entries)
+                 (let ((checks (t::direct-measurements catalog subject "persona" groups
+                                                       (list (t::measurement-policy run)) :read read)))
+                   (is eq :agrees (t::loan-verification loan target checks))))
+               (dolist (source (list run repeat))
+                 (is eq :fail (t::result-outcome (first (t::run-results source)))))))))
+
 (define-test (loans undeclared-binding-refuses-a-confirmed-cell)
   (flet ((cell (bindings)
            (let* ((subject (t::make-subject :id "term" :program "term" :version "1"

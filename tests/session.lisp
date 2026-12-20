@@ -249,6 +249,8 @@
       (is equal '(1 1) (multiple-value-list (t::session-cpr session)))
       (false (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[!p" #\Esc))))
       (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~C<" #\Esc))))
+      (true (contains-octets-p (sent-octets session)
+                               (session-ascii (format nil "~C[1;1H~C~C[2J" #\Esc #\Return #\Esc))))
       (multiple-value-bind (ok detail) (t::session-reset session '(:geometry (25 80) :da1-pp 64))
         (false ok)
         (true (stringp detail)))
@@ -665,6 +667,36 @@
       (t::session-send session '(:csi "80$" #\|))
       (t::session-finish-geometry session)
       (is = 6 (length *geometry-events*)))))
+
+(defclass geometry-sampling-tty (t::tty-transport)
+  ((samples :initarg :samples :accessor geometry-samples)))
+
+(defmethod t::transport-dimensions ((transport geometry-sampling-tty))
+  (let ((samples (geometry-samples transport)))
+    (when (rest samples) (pop (geometry-samples transport)))
+    (list :rows 24 :cols (first samples))))
+
+(define-test asynchronous-tty-geometry
+  :parent session
+  ;; A delayed resize, an ignored resize, and a resize followed by a
+  ;; restore. Only the final stable size goes to the independent observer.
+  (dolist (sizes '((80 132) (80) (80 132 80)))
+    (let* ((*geometry-events* nil)
+           (transport (make-instance 'geometry-sampling-tty :samples sizes :quiet-period 0.02))
+           (session (make-instance 't::session :transport transport :controller :session-fixture)))
+      (setf (t::session-geometry-token session) :token)
+      (t::session-finish-geometry session)
+      (is equal (list (list :end :token (list 24 (car (last sizes))))) *geometry-events*)
+      (false (t::session-geometry-token session))
+      (is = 1 (t::session-geometry-epoch session))))
+  (let* ((*geometry-events* nil)
+         (transport (make-instance 'geometry-sampling-tty :samples '(80 132) :quiet-limit 0.02))
+         (session (make-instance 't::session :transport transport :controller :session-fixture)))
+    (setf (t::session-geometry-token session) :token)
+    (fail (t::session-finish-geometry session) t::protocol-error)
+    (false *geometry-events*)
+    (is eq :token (t::session-geometry-token session))
+    (is = 0 (t::session-geometry-epoch session))))
 
 (define-test restore-geometry-processing-fence
   :parent session

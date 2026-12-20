@@ -74,7 +74,7 @@
 
 (defun make-scope-reader (current root hash-file)
   (let ((archives (portable-scope-files root)) (declarations (make-id-table))
-        (snapshots (make-id-table)) (runs (make-hash-table)) (scopes (make-id-table)))
+        (snapshots (make-id-table)) (runs (make-hash-table :weakness :key)) (scopes (make-id-table)))
     (labels ((source-file (path digest)
                (or (gethash digest archives)
                    (and (e2e-safe-relative-path-p path)

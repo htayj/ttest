@@ -109,6 +109,82 @@ The run scripts write each run to scratch, never under `results/`:
 
 `bin/ttest run` without `--out` prints its destination to standard error and writes to `$TTEST_RUN_DIR/SUBJECT/RUN-ID.lisp` or, by default, `${XDG_STATE_HOME:-~/.local/state}/ttest/runs/SUBJECT/RUN-ID.lisp`. The default destination must be outside the checkout's `results/`. To keep a run in the repository on purpose, use `--out results/SUBJECT/RUN-ID.lisp` and pack it before running another reader. Follow the procedures under "Regenerating these pages" in `README.md`: exemplar import from scratch, storing a loose run, and pairs and references are three separate procedures.
 
+### Run or audit the overview matrices
+
+The planner starts with the terminal configurations and targets in both overview tables. It includes draft cases. On x86-64 Linux, `scripts/dev-env` supplies the flat VT100 simulator and both pinned Telnet clients. The Telnet tests run on loopback in a private network namespace.
+
+Use the first command below to see every scheduled batch, and the second to get a tab-separated inventory with one row per case per comparison. The inventory requires a materialized evidence tree.
+
+In the overview, follow the **run** count to see the breakdown for that terminal and target. Each nonzero prerequisite, unconfirmed input, missing record or error count links to its case IDs and any recorded reasons. Comparisons with no applicable cases appear as **n/a** and are excluded from the completion fractions. Coverage excludes level-limited runs. A historical whole run with a level limit can still appear on a direct scorecard when it is the only source for a behaviour.
+
+```sh
+scripts/dev-env -- python3 -IB scripts/matrix-acquire.py
+scripts/dev-env -- sbcl --dynamic-space-size 6200 --script scripts/matrix-coverage.lisp > coverage.tsv
+```
+
+Add `--summary` to get one row per terminal and target. The detailed inventory includes the source run and any recorded reason. Add `--open-only` to list just the cases that still need attention, or combine it with `--summary` to list incomplete comparisons. The totals and exit status always cover both matrices. Both forms support two checks.
+
+- `--require-complete` exits with status 1 when any applicable case lacks an execution. An unsupported feature counts as tested when the terminal's recorded response establishes its absence. A delivered key without a terminfo comparison counts as exercised and remains unobservable.
+- `--require-recorded` checks for missing records and harness errors. It accepts explicit reports of an unmet prerequisite or an unavailable stimulus. Those cases remain open in the execution count.
+
+To collect missing cases on one terminal, choose a new directory outside the checkout. Remove the subject and standard filters to cover the full roster.
+
+```sh
+scripts/dev-env -- python3 -IB scripts/e2e-dispatch.py --runners 1 -- \
+  python3 -IB scripts/matrix-acquire.py --subject xterm-102 --standard ecma-48 \
+  --missing --distinct --survey --split-on-error --run "$HOME/.local/state/ttest-runs/matrix-ecma"
+```
+
+`--missing` reads the current evidence before scheduling. Failures with execution evidence count as runs. A skipped prerequisite or an unavailable input remains an open case. Use `--unrecorded` to retry only errors and cases without a current record. Both options ask the controller to record unavailable keys, even without `--survey`. The planner keeps the requested number of captures.
+
+`--distinct` schedules the same test once per configuration when the case source, setup, overrides and prerequisites match, preferring the target that defines the test. The report checks the completed evidence again before sharing any execution. Whole-standard library runs remain separate for each target.
+
+When a runtime probe finds a case inapplicable, each target needs its own record for that case and any tests that depend on it. After importing the first batch, run the audit again. On the next `--distinct --unrecorded` pass the planner schedules the outstanding cases separately on each remaining target in that group.
+
+The tmux controller uses a private server inside xterm-102. It sends input through the same X11 route used by the other desktop terminals and isolates prefix keys. Only runs with verified admission and cleanup in that configuration count toward tmux coverage. Older recordings made with an unmanaged tmux session lack the necessary evidence.
+
+`ttest e2e --session` admits one fresh terminal and records the ordered tests that ran in it. Each test gets its normal reset and input cleanup. The planner selects separate launches for tests that depend on initial state, mode changes requiring isolation, geometry or glyph calibration. Sessions never provide a reference vote.
+
+`--survey` allows keyboard rows in a single capture and records keys the controller cannot send as unavailable. Run `--missing` without `--survey` to collect two independent captures for required keyboard rows that have only a survey recording.
+
+In the detailed inventory, `kind=pair` identifies a recording from two launches. A case that fails at an early step in both launches has been exercised and needs no further capture for the survey. Its later steps can still lack measurements. The stricter `paired_row` field is `yes` only when both launches provide matching measurements and the required delivery evidence for the entire row. A keyboard family needs this evidence for every required row.
+
+For keys whose expected bytes depend on terminfo, the runner uses the child terminal's `TERM` and a pinned provider. For example, both rxvt-unicode entries come from the packaged terminal. The receipt identifies the entry, its digest, the reader and the capabilities it found. When a chord has no matching capability, the recorded input still documents what the terminal sent.
+
+Foot uses a virtual keyboard and pointer inside the private headless compositor. An independent receiver checks the key sequence, modifier and lock states, layout switch and pointer events. The check establishes the input route. It cannot establish passive delivery of each key to Foot. On X11 the controller also verifies delivery at the receiving client.
+
+Foot generates repeated keys inside the client. The controller cannot independently count those repeats from a Wayland key press and release, so the Escape hold checks remain unavailable there. The pinned keyboard maps also lack a normal reverse playback key. Sending Rewind would exercise a different protocol code.
+
+A silent startup probe for one setting does not establish how a terminal answers requests for other settings. A direct mode, status or presentation report test can still send its own request on a session with cursor and reply support. Level limits and control-string restrictions still apply. The pinned builds of Alacritty, st and rxvt-unicode identify as level 1 but can consume a complete device control string. Uncapped E2E runs on those builds can send a direct status request. Silence on that request is recorded as unobservable. Tests with a choice of routes keep using the calibrated routes.
+
+Original VT100 firmware can print the payload of a status request. The planner gives each such direct test a fresh instance of the pinned simulator. Only the catalog’s reviewed printable DECRQSS selectors are allowed there. A silent response stays unobservable. The runner never advertises general device control string support on that basis.
+
+On the VT100 simulator, the runner leaves the serial line quiet for ten seconds after a full reset (RIS) before asking for device attributes. The VT100 User Guide, section 3.2, specifies this delay for hosts that do not wait for XON. A query sent during self-test can lose its first bytes and leave text on the reset screen. The separate RIS timing diagnostic sends its own requests on the schedule in the test.
+
+For plain ASCII grid checks, Kitty and WezTerm can supply their own screen contents through private sockets. Foot can send the visible screen through `pipe-visible` in a private runtime. The packaged common-term observer can copy its cells after a cursor query. Alacritty and Rio can copy a rectangular selection on the private X11 display. The controller verifies that the selection starts empty, acquires a new owner and is released after the read.
+
+Some character set tests allow a grid check. On these terminals, the runner first writes `┘┐┌└┼─├┤┴┬│£` as literal UTF-8, checks the cursor advance and reads back the characters alongside ordinary ASCII. This verifies the reader independently of the designation and shift sequences under test. The grid records the characters in the cells. Tests of their appearance still need a calibrated picture.
+
+For st and rxvt-unicode the reader uses the terminal’s screen print. It verifies the line-drawing characters, the pound sign and `↑↓→` alongside the ASCII controls, including `ABC`. Each print must have its own start and end markers and exactly 24 physical lines. Only character set tests that send printable ASCII and a limited set of controls can use this reader. The ordinary screen print route keeps its ASCII restriction because a print can lose combining characters.
+
+For tmux, the same check uses two matching `capture-pane -e -N` copies from the calibrated private pane. For each cell with the alternate character set flag, the reader checks the pinned tmux mapping against a stable capture of the xterm window. The cell must match a unique reference drawn with literal UTF-8 before the test. The recording retains the reference and measurement images. The reader leaves unflagged ASCII unchanged. For hyperlink checks the pane must reproduce the fresh marker and its link before the runner will use the cell metadata.
+
+The flat VT100 simulator has an optional reader for the character rows passed to its video renderer. The controller enables it only in the pinned build, using a private runtime directory. A read follows a cursor report and requires two identical refreshes with the same request ID. The reader ignores the cursor and attribute bit and refuses scrolling, double-size lines, graphics and nonstandard geometry. Tests that offer a glyph comparison use it even when they expect ASCII, since the firmware might leave graphics on the screen. When a read returns only the current request ID, the runner allows time for scrolling to finish, requests one fresh read and keeps both replies. A cursor report relative to the margins cannot establish an absolute screen position. The simulator's firmware and serial port still handle the test bytes.
+
+Before each eligible test the runner checks a fresh marker, the rightmost column and a cleared screen. The recording includes the raw copies. These readers cover only the visible 24 rows and 80 columns. Tests that need cell attributes, a different geometry or a different character repertoire still require a suitable observer.
+
+During a resize the controller checks the terminal window against the PTY size. In urxvt the text occupies a separate child window. The controller tracks that same window from startup, allowing a gap smaller than one cell below its last complete row. The cursor reply used to grade the test comes from the terminal.
+
+For glyph tests the planner requests the calibrated capture profile where available. Some terminals can receive the complete drawing sequence but lack an approved raster comparison. Those tests can be exercised and still have an unobservable result. The run count measures execution. It does not establish that the picture was correct.
+
+Some keyboard shortcuts affect the terminal window itself. Alacritty opens search on Ctrl+Shift+F and changes font size on Ctrl+=. WezTerm opens Quick Select on Ctrl+Shift+Space. The controller leaves these bindings in effect during each test. During cleanup it dismisses local overlays or resets the font and verifies the original geometry. Shortcuts that would launch another terminal or remove the measured window from view can be unavailable on that configuration.
+
+Before continuing a session after a key press, the controller taps an unmodified `a` and checks that the application receives exactly byte 97. A search field or input method can intercept keys even when the terminal still answers cursor reports. The check is recorded separately from the test transcript. If it fails, the session stops and the batch must be rerun in smaller groups or isolated launches.
+
+Some terminals buffer parser replies during synchronized output. For a timed animation followed immediately by an explicit release, the controller can record the held frames while waiting for a reply. It requires that reply after release before sending another query. The recording marks the timing as unconfirmed. Static snapshots still require a parser reply before capture.
+
+`selection.tsv` lists the planned cases and exclusions. `attempts.tsv` records the final output path for each requested case. With `--split-on-error`, failed batches are retried in smaller groups and a failing session of one case is retried in isolation. A blank output path means the acquisition failed. Inspect the job logs and follow the evidence review and packing procedure before including any new runs in reports.
+
 ## 7. Exit status
 
 | command | 0 | 1 | 2 |

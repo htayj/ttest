@@ -68,22 +68,53 @@
     (is equal nil (kitty-allowed :end :cursor-mode t :origin nil :terminfo receipt))
     (is equal "kend" (getf (t::kitty-key-event :end :cursor-mode t :origin nil :terminfo receipt) :terminfo))))
 
+(define-test terminfo-reuse-requires-identical-immutable-inputs
+  (let* ((file "/nix/store/fixture/share/terminfo/x/xterm")
+         (tput "/nix/store/fixture/bin/tput")
+         (digest (make-string 64 :initial-element #\a))
+         (receipt (list :schema 1 :adapter :xterm :term "xterm" :status :captured :provider :ncurses
+                        :entry file :sha256 digest :tput tput)))
+    (flet ((matches (record)
+             (t::e2e-same-terminfo-p record :xterm "xterm" :ncurses file digest tput)))
+      (true (matches receipt))
+      (false (matches nil))
+      (loop for (field value) in '((:schema 2) (:adapter :st) (:provider :xterm) (:status :unavailable)
+                                   (:term "vt100") (:entry "local") (:sha256 "changed") (:tput "tput"))
+            for changed = (copy-list receipt)
+            do (setf (getf changed field) value)
+               (false (matches changed))))
+    (setf (getf receipt :entry) "/tmp/terminfo/x/xterm")
+    (false (t::e2e-same-terminfo-p receipt :xterm "xterm" :ncurses (getf receipt :entry) digest tput))))
+
+(define-test keyboard-gaps-are-local-to-their-case
+  (with-results-directory (root)
+    (let* ((cases '((:id "old" :key-stimuli ((:a nil)))
+                    (:id "new" :extended-key-stimuli ((:media-reverse nil)))))
+           (gaps (t::e2e-check-key-stimuli :xterm cases root :record-gaps t)))
+      (is equal '("new") (mapcar (lambda (row) (getf row :case)) gaps))
+      (is equal gaps (t::read-data-file (merge-pathnames "unavailable-stimuli.lisp" root)))
+      (false (probe-file (merge-pathnames "status.lisp" root)))
+      (is eq :unavailable (getf (t::e2e-x11-press (t::make-e2e-context :values (t::make-id-table))
+                                                   '(:kind :press :key :media-reverse)) :status))
+      (is eq :unavailable (getf (t::e2e-action :vt100 nil '(:kind :press :key :media-reverse)) :status))
+      (fail (t::e2e-check-key-stimuli :xterm cases root) t::protocol-error))))
+
 (define-test kitty-keyboard-unmapped-stimulus-planning
   (let* ((catalog (catalog-of
                    (standard-form :foo)
                    (behaviour-form "foo/keyboard/one" :tests
                                    '((test :slug :new :kind :input :steps
-                                           ((:input (:press :f35) (:expect-input (:bytes 27)))))
+                                           ((:input (:press :media-reverse) (:expect-input (:bytes 27)))))
                                       (test :slug :old :kind :input :steps
                                            ((:input (:press :f3) (:expect-input (:bytes 27)))))))))
          (cases (t::e2e-resolve-cases catalog "foo" :include-draft t))
          (new (find "foo/keyboard/one#new" cases :key (lambda (case) (getf case :id)) :test #'equal))
          (old (find "foo/keyboard/one#old" cases :key (lambda (case) (getf case :id)) :test #'equal)))
-    (is equal '((:f35 nil)) (getf new :extended-key-stimuli))
+    (is equal '((:media-reverse nil)) (getf new :extended-key-stimuli))
     (is equal nil (getf old :extended-key-stimuli))
     (is equal nil (t::e2e-key-stimulus-problems :kitty (list old)))
     (is equal '((:status :not-executed :case "foo/keyboard/one#new" :adapter :kitty
-                 :reason "no admitted stimulus on this adapter" :key :f35 :modifiers nil))
+                 :reason "no admitted stimulus on this adapter" :key :media-reverse :modifiers nil))
         (t::e2e-key-stimulus-problems :kitty (list new)))
     (is equal nil (t::input-action-problem '(:press :meta-right :mods (:hyper))))
     (isnt equal nil (t::input-action-problem '(:mouse :move :at (:cell 1 1) :mods (:hyper))))
@@ -115,6 +146,9 @@
     (is equal '((27 91 53 55 52 48 51 59 53 117)) (kitty-allowed :kp-4 :modifiers '(:control)))))
 
 (define-test kitty-keyboard-receipt-failures
+  (is equal '("rxvt-unicode" "rxvt-unicode-256color")
+      (cdr (assoc :urxvt t::*e2e-keyboard-terminfo*)))
+  (is eq :unavailable (getf (t::e2e-read-keyboard-terminfo :urxvt "xterm-256color" nil nil) :status))
   (is equal nil (t::e2e-terminfo-capability-result "kBEG3" "" (format nil "tput: unknown terminfo capability 'kBEG3'~%") 4))
   (fail (t::e2e-terminfo-capability-result "kBEG3" "" "other failure" 4) t::protocol-error)
   (is equal nil (kitty-allowed :backspace :origin nil :terminfo '(:status :unavailable :capabilities (("kbs" 8)))))

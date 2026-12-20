@@ -271,12 +271,16 @@
       (when open-row (grid-readback-fail "row ~D ends with an open attribute" open-row))
       (values texts styles))))
 
-(defun tmux-pane-grid-reading (transport)
+(defun tmux-verified-capture (transport)
   (let* ((before (tmux-pane-capture transport))
          (info (tmux-pane-info transport))
          (after (tmux-pane-capture transport)))
     (unless (string= before after)
       (grid-readback-fail "the screen changed while it was being read"))
+    (values before info)))
+
+(defun tmux-pane-grid-reading (transport)
+  (multiple-value-bind (before info) (tmux-verified-capture transport)
     (multiple-value-bind (texts styles) (parse-pane-capture before (getf info :rows) (getf info :cols) :untrimmed t)
       (values (make-grid :rows texts :attributes styles :cursor (getf info :cursor))
               (list :pane-capture (getf info :pane) :server (getf info :server-pid) :cursor (getf info :cursor)

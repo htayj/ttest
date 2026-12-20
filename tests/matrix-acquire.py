@@ -1,0 +1,214 @@
+"""A partial keyboard or display route must not consume unrelated tests."""
+from pathlib import Path
+import runpy
+import tempfile
+import unittest
+from unittest.mock import patch
+
+matrix = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'scripts/matrix-acquire.py'))
+plan = matrix['plan']
+
+
+def case(name, behaviour='family', **overrides):
+    row = dict(subject='xterm-102', adapter='xterm', standard='target', behaviour=behaviour,
+               case=name, group='scope', source='source', inapplicable='', unmapped_key='',
+               isolation='', visual='', family='', assumes='')
+    row.update(overrides)
+    return row
+
+
+class MatrixTests(unittest.TestCase):
+    def test_only_unrecorded_does_not_retry_blockers(self):
+        states = ('unobserved', 'prerequisite', 'missing', 'error')
+        rows = [case(state) for state in states]
+        coverage = {matrix['selection_key'](r): (r['case'], 'run') for r in rows}
+        jobs, gaps = plan(rows, coverage=coverage, unrecorded=True)
+        self.assertEqual(jobs[0].cases, ('missing', 'error'))
+        self.assertEqual([gap[3] for gap in gaps], ['unobserved', 'prerequisite'])
+
+    def test_shared_selections_prefer_the_defining_standard(self):
+        profile = case('x', standard='profile', origin='base')
+        base = dict(profile, standard='base')
+        jobs, gaps = plan([profile, base], distinct=True)
+        self.assertEqual([j.standard for j in jobs], ['base'])
+        self.assertEqual(gaps[0][3:], ('shared-selection', 'base'))
+        jobs, _ = plan([profile], distinct=True)
+        self.assertEqual([j.standard for j in jobs], ['profile'])
+        jobs, _ = plan([profile, dict(base, inapplicable='level')], distinct=True)
+        self.assertEqual([j.standard for j in jobs], ['profile'])
+        jobs, _ = plan([dict(r, adapter='ghostty-vt') for r in [profile, base]], distinct=True)
+        self.assertEqual([j.standard for j in jobs], ['profile', 'base'])
+
+    def test_success_requires_all_selected_ids_once(self):
+        check = matrix['includes_cases']
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'run.lisp'
+            row = '(result :test "a#demo" :outcome :fail)\n'
+            path.write_text('(run :id "test")\n' + row)
+            self.assertFalse(check(path, ('a#demo', 'b#test')))
+            self.assertTrue(check(path, ('a#demo',)))
+            path.write_text(row + row)
+            self.assertFalse(check(path, ('a#demo',)))
+            path.write_text('(result :test "extra" :outcome :pass)\n' + row)
+            self.assertTrue(check(path, ('a#demo',)))
+
+    def test_skip_only_current_executions_and_recheck_isolation(self):
+        rows = [case('dependency', 'a', isolation='startup'), case('dependent', 'b', assumes='a'),
+                case('untouched', 'c'), case('failure', 'd')]
+        coverage = {matrix['selection_key'](r): (state, 'run1') for r, state in zip(
+            rows, ['executed', 'prerequisite', 'unobserved', 'executed'])}
+        jobs, excluded = plan(rows, coverage=coverage)
+        self.assertEqual([(job.route, job.cases) for job in jobs],
+                         [('single', ('dependent',)), ('session', ('untouched',))])
+        self.assertEqual([row[2:] for row in excluded],
+                         [('dependency', 'already-run', 'run1'), ('failure', 'already-run', 'run1')])
+        for key in ('source', 'group', 'subject', 'standard'):
+            with self.assertRaisesRegex(ValueError, 'selections differ'):
+                plan([dict(rows[0], **{key: 'changed'})], coverage=coverage)
+
+    def test_survey_never_claims_a_pair(self):
+        jobs, _ = plan([case('normal', family='rows'), case('isolated', family='rows', isolation='ris'),
+                        case('locked', adapter='common-term', family='rows')], survey=True)
+        self.assertEqual([j.route for j in jobs], ['session', 'single', 'pair'])
+
+    def test_survey_does_not_suppress_a_requested_keyboard_pair(self):
+        rows = [case('surveyed', family='rows'), case('proved', family='rows'),
+                case('normal'), case('library', adapter='ghostty-vt', family='rows'),
+                case('failed-before-last-step', family='rows'), case('isolated', family='rows')]
+        coverage = {matrix['selection_key'](row): ('executed', 'run', kind)
+                    for row, kind in zip(rows, ['session', 'pair', 'single', 'standard', 'pair', 'single'])}
+        jobs, gaps = plan(rows, coverage=coverage)
+        self.assertEqual([(j.route, j.cases) for j in jobs], [('pair', ('surveyed', 'isolated'))])
+        self.assertEqual(len(gaps), 4)
+        for opts in ({'survey': True}, {'unrecorded': True}):
+            self.assertFalse(plan(rows, coverage=coverage, **opts)[0])
+
+    def test_recover_failed_batch_with_fresh_outputs(self):
+        job = plan([case('first'), case('bad'), case('last')])[0][0]
+
+        def simulate(batch, scratch):
+            return scratch / batch.cases[0] if 'bad' not in batch.cases else None
+
+        acquire = matrix['acquire']
+        with patch.dict(acquire.__globals__, execute=simulate):
+            outputs = list(acquire(job, Path('fresh'), split=True))
+        self.assertEqual([(j.route, j.cases, path) for j, path in outputs],
+                         [('session', ('first',), Path('fresh/first')),
+                          ('single', ('bad',), None), ('session', ('last',), Path('fresh/last'))])
+
+    def test_unmapped_key_does_not_drop_family_or_other_cases(self):
+        rows = [case('first', family='rows'), case('absent', family='rows', unmapped_key='f35'),
+                case('last', family='rows'), case('other', 'text'), case('reset', 'sensitive', isolation='ris')]
+        jobs, gaps = plan(rows, limit=1)
+        self.assertEqual([(job.route, job.cases) for job in jobs],
+                         [('pair', ('first', 'last')), ('session', ('other',)), ('single', ('reset',))])
+        self.assertEqual([r[2:4] for r in gaps], [('absent', 'blocked')])
+        survey, _ = plan(rows, survey=True)
+        self.assertIn('absent', [item for job in survey for item in job.cases])
+
+    def test_unrecorded_collects_stimulus_gaps_without_losing_pairs(self):
+        rows = [case('first', 'a', family='rows'), case('absent', 'a', family='rows', unmapped_key='f35'),
+                case('dependent', 'b', assumes='a'), case('other', 'c')]
+        coverage = {matrix['selection_key'](r): ('missing', '', '') for r in rows}
+        for unrecorded in (False, True):
+            jobs, gaps = plan(rows, coverage=coverage, unrecorded=unrecorded)
+            self.assertEqual([(j.route, j.cases) for j in jobs],
+                             [('pair', ('first', 'absent', 'dependent')), ('session', ('other',))])
+            self.assertFalse(gaps)
+        coverage[matrix['selection_key'](rows[1])] = ('unobserved', 'attempt', 'pair')
+        jobs, gaps = plan(rows, coverage=coverage, unrecorded=True)
+        self.assertEqual(jobs[0].cases, ('first', 'dependent'))
+        self.assertEqual(gaps[0][3], 'unobserved')
+        self.assertEqual(plan(rows, coverage=coverage)[0][0].cases, ('first', 'absent', 'dependent'))
+
+    def test_prerequisite_constraints_are_transitive(self):
+        rows = [case('first', 'a', isolation='startup'), case('second', 'b', assumes='a'),
+                case('third', 'c', assumes='b'), case('excluded', 'd', inapplicable='input encoding'),
+                case('dependent', 'e', assumes='d')]
+        jobs, gaps = plan(rows)
+        self.assertEqual([(job.route, job.cases) for job in jobs],
+                         [('single', ('first', 'second', 'third'))])
+        self.assertEqual([r[2:4] for r in gaps], [('excluded', 'inapplicable'), ('dependent', 'blocked')])
+        with self.assertRaises(ValueError):
+            plan([case('one', 'a', assumes='b'), case('two', 'b', assumes='a')])
+
+    def test_sharing_is_explicit_and_never_spans_subjects_or_contexts(self):
+        rows = [case('x'), case('x', standard='second'), case('x', standard='third', group='under VT52'),
+                case('x', subject='xterm-220'), case('x', standard='fourth', source='changed')]
+        self.assertEqual(len(plan(rows)[0]), len(rows))
+        jobs, gaps = plan(rows, distinct=True)
+        self.assertEqual(len(jobs), 4)
+        self.assertEqual(gaps, [('xterm-102', 'second', 'x', 'shared-selection', 'target')])
+
+    def test_tmux_uses_real_input_and_isolates_the_prefix(self):
+        rows = [case('key'), case('ctrl-b', isolation='tmux-prefix'),
+                case('picture', visual='glyph', isolation='glyph'), case('key', standard='other')]
+        jobs, gaps = plan([dict(row, adapter='tmux', subject='tmux-in-xterm') for row in rows],
+                          distinct=True, survey=True)
+        self.assertEqual([(j.route, j.cases) for j in jobs],
+                         [('session', ('key',)), ('single', ('ctrl-b', 'picture'))])
+        self.assertEqual(gaps[0][3], 'shared-selection')
+        for job in jobs:
+            argv = job.arguments(Path('/tmp/never-launched'))
+            self.assertEqual(argv[argv.index('--terminal') + 1], 'tmux')
+            self.assertNotIn('m4-glyph', argv)
+
+    def test_dynamic_exclusion_is_distinct_from_an_execution(self):
+        row = case('runtime')
+        jobs, gaps = plan([row], coverage={matrix['selection_key'](row): ('not-applicable', 'run')})
+        self.assertFalse(jobs)
+        self.assertEqual(gaps[0][3:], ('not-applicable', 'run'))
+
+    def test_runtime_probes_must_cover_each_remaining_target(self):
+        known = case('runtime', standard='base')
+        rows = [dict(known, standard=s) for s in ('first', 'second')]
+        coverage = {matrix['selection_key'](r): ('missing', '') for r in rows}
+        coverage[matrix['selection_key'](known)] = ('not-applicable', 'probe')
+        for selected in (rows, [*rows, known]):
+            jobs, gaps = plan(selected, coverage=coverage, unrecorded=True, distinct=True)
+            self.assertEqual([j.standard for j in jobs], ['first', 'second'])
+            self.assertFalse(any(g[3] == 'shared-selection' for g in gaps))
+        other = [dict(r, group='different') for r in rows]
+        coverage.update({matrix['selection_key'](r): ('missing', '') for r in other})
+        jobs, gaps = plan(other, coverage=coverage, unrecorded=True, distinct=True)
+        self.assertEqual([j.standard for j in jobs], ['first'])
+        self.assertEqual(gaps[0][3], 'shared-selection')
+
+    def test_target_specific_probes_propagate_to_dependents(self):
+        base = [case('check', 'a'), case('second', 'b', assumes='a'),
+                case('third', 'c', assumes='b'), case('independent', 'd')]
+        rows = [dict(row, standard=target) for target in ('first', 'second') for row in reversed(base)]
+        coverage = {matrix['selection_key'](r): ('missing', '') for r in rows}
+        coverage[matrix['selection_key'](base[0])] = ('not-applicable', 'probe')
+        jobs, gaps = plan(rows, coverage=coverage, unrecorded=True, distinct=True)
+        self.assertEqual([j.cases for j in jobs], [('independent', 'third', 'second', 'check'),
+                                                   ('third', 'second', 'check')])
+        self.assertEqual([r[2:4] for r in gaps], [('independent', 'shared-selection')])
+
+    def test_foot_animation_is_planned(self):
+        jobs, gaps = plan([case('still', adapter='foot'), case('movie', adapter='foot', visual='animation')])
+        self.assertEqual(jobs[0].cases, ('still', 'movie'))
+        self.assertEqual(gaps, [])
+
+    def test_common_term_always_uses_cold_pairs(self):
+        jobs, _ = plan([case('text', adapter='common-term'), case('boot', adapter='common-term', isolation='ris')])
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(jobs[0].route, 'pair')
+        self.assertNotIn('--session', jobs[0].arguments(Path('/tmp/never-launched')))
+
+    def test_profile_and_isolation(self):
+        jobs, _ = plan([case('normal'), case('shape', 'drawing', visual='glyph'),
+                        case('dependent', 'other', assumes='drawing'),
+                        case('firmware', adapter='vt100'), case('cold', adapter='vt100', isolation='ris'),
+                        case('cpu', adapter='common-term', visual='glyph')])
+        self.assertEqual([(job.route, job.cases) for job in jobs],
+                         [('session', ('normal',)), ('glyph', ('shape', 'dependent')),
+                          ('session', ('firmware',)), ('single', ('cold',)), ('pair', ('cpu',))])
+        for job in jobs:
+            argv = job.arguments(Path('/tmp/never-launched'))
+            self.assertEqual('m4-glyph' in argv, job.route == 'glyph' or job.adapter == 'vt100')
+            self.assertEqual('--session' in argv, job.route == 'session')
+
+
+if __name__ == '__main__':
+    unittest.main()

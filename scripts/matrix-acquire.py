@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Plan and run the overview comparisons. All output stays in scratch."""
+import argparse
+import csv
+from collections import defaultdict
+from dataclasses import dataclass, replace
+import hashlib
+import io
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@dataclass(frozen=True)
+class Job:
+    subject: str
+    standard: str
+    adapter: str
+    route: str
+    cases: tuple
+
+    def arguments(self, out):
+        base = ['bin/ttest', 'e2e', '--subject', self.subject, '--terminal', self.adapter,
+                '--standard', self.standard, '--include-draft', '--out', str(out / 'run.lisp'),
+                '--work-dir', str(out / 'work'), '--watchdog', '3600', '--timeout', '3600']
+        if self.adapter == 'vt100' or self.route == 'glyph':
+            base.extend(['--render-profile', 'm4-glyph'])
+        if self.route == 'session':
+            base.append('--session')
+        elif self.route == 'single':
+            base.extend(['--repeat-captures', '1'])
+        elif self.route == 'telnet':
+            base = ['ttest-e2e-netns', '--', *base]
+        elif self.route == 'library':
+            return ['bin/ttest', 'run', '--subject', self.subject, '--backend', self.adapter, '--standard', self.standard,
+                    '--include-draft', '--out', str(out / 'run.lisp')]
+        elif self.route in ('pair', 'glyph'):
+            base.extend(['--repeat-captures', '2'])
+        else:
+            raise ValueError(f'Unknown route {self.route}')
+        for case in self.cases:
+            base.extend(['--case', case])
+        return base
+
+
+def selection_key(row):
+    return tuple(row[k] for k in ('subject', 'standard', 'case', 'source', 'group'))
+
+
+def shared_key(row):
+    return row['subject'], row['case'], row['source'], row['group']
+
+
+def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded=False):
+    """Route each case independently. A key gap must not drop its siblings."""
+    cells = defaultdict(list)
+    for row in rows:
+        cells[row['subject'], row['standard'], row['adapter']].append(row)
+    jobs, gaps, owners = [], [], {}
+    # A runtime applicability probe applies only to the target that ran
+    # it. When one target has already returned N/A, probe every outstanding
+    # target in the same group, including when --standard filters the plan.
+    local_probes = {
+        (subject, case, source, group)
+        for (subject, _, case, source, group), receipt in (coverage or {}).items()
+        if receipt[0] == 'not-applicable'
+    } if distinct else set()
+    planned = []
+    for (subject, standard, adapter), members in cells.items():
+        by_behaviour = defaultdict(list)
+        for row in members:
+            by_behaviour[row['behaviour']].append(row)
+
+        def classify(row, stack=()):
+            if row['inapplicable']:
+                return 'inapplicable', row['inapplicable']
+            if adapter == 'ghostty-vt':
+                return 'library', ''
+            if standard == 'telnet-nvt':
+                return 'telnet', ''
+            # Survey and both evidence-based retry modes need a controller
+            # receipt for unavailable keys. Keep the requested replay count.
+            if row['unmapped_key'] and not survey and coverage is None:
+                return 'blocked', 'no admitted key for ' + row['unmapped_key']
+            route = 'session'
+            if row['isolation']:
+                route = 'single'
+            if adapter == 'common-term' or (row['family'] and not survey):
+                route = 'pair'
+            if row['visual'] == 'glyph' and adapter not in ('common-term', 'rio', 'contour', 'tmux'):
+                route = 'glyph'
+            for dependency in filter(None, row['assumes'].split(',')):
+                if dependency in stack or dependency not in by_behaviour:
+                    raise ValueError(f'{subject} {standard} invalid prerequisite {dependency}')
+                for case in by_behaviour[dependency]:
+                    required, reason = classify(case, (*stack, dependency))
+                    if shared_key(case) in local_probes:
+                        local_probes.add(shared_key(row))
+                    if required in ('inapplicable', 'blocked'):
+                        return 'blocked', f'{dependency} requires {reason}'
+                    if (required == 'glyph' or required == 'pair' and route != 'glyph'
+                            or required == 'single' and route == 'session'):
+                        route = required
+            return route, ''
+
+        for row in members:
+            route, reason = classify(row)
+            case = row['case']
+            if coverage is not None:
+                # Keep the full roster for dependency and isolation checks,
+                # even when all cases of a prerequisite have already run.
+                key = selection_key(row)
+                if key not in coverage:
+                    raise ValueError(f'Catalogue and evidence selections differ at {key}')
+                state, run, *capture = coverage[key]
+                # The audit only admits a pair after checking both launches.
+                # Failure at an early step can prevent a complete measurement
+                # for scoring even when both launches exercised the test.
+                needs_pair = (row['family'] and route in ('pair', 'glyph')
+                              and not survey and not unrecorded and capture != ['pair'])
+                if state == 'not-applicable' or (state == 'executed' and not needs_pair):
+                    gaps.append((subject, standard, case, 'already-run' if state == 'executed' else state, run))
+                    continue
+                if unrecorded and state in ('unobserved', 'prerequisite'):
+                    gaps.append((subject, standard, case, state, run))
+                    continue
+            if reason:
+                gaps.append((subject, standard, case, route, reason))
+                continue
+            key = shared_key(row)
+            # Prefer the defining target over a profile that inherits this
+            # test. Pick from the actual candidates after applying filters.
+            if key not in owners or standard == row.get('origin'):
+                owners[key] = standard
+            planned.append((row, route, key))
+
+    batches = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    for row, route, key in planned:
+        subject, standard, case = row['subject'], row['standard'], row['case']
+        # Sharing optimises scheduling only. The report rechecks the sealed
+        # evidence and the complete resolution before counting a case.
+        if distinct and owners[key] != standard and route != 'library' and key not in local_probes:
+            gaps.append((subject, standard, case, 'shared-selection', owners[key]))
+            continue
+        batches[subject, standard, row['adapter']][route][row['behaviour']].append(case)
+    for (subject, standard, adapter), groups in batches.items():
+        for route, families in groups.items():
+            batch = []
+            for family in families.values():
+                if (route not in ('library', 'telnet') and batch
+                        and len(batch) + len(family) > limit):
+                    jobs.append(Job(subject, standard, adapter, route, tuple(batch)))
+                    batch = []
+                batch.extend(family)
+            if batch:
+                jobs.append(Job(subject, standard, adapter, route, tuple(batch)))
+    return jobs, gaps
+
+
+def catalogue(subjects, standards):
+    text = subprocess.check_output(['sbcl', '--script', 'scripts/matrix-plan.lisp', *subjects],
+                                   cwd=ROOT, text=True)
+    rows = list(csv.DictReader(io.StringIO(text), delimiter='\t', quoting=csv.QUOTE_NONE))
+    unknown = set(standards) - {row['standard'] for row in rows}
+    if unknown:
+        raise ValueError(f'No selected matrix cell for {sorted(unknown)}')
+    return [r for r in rows if not standards or r['standard'] in standards]
+
+
+def verified_coverage():
+    """Only the normal report reader decides what can be reused."""
+    args = ['sbcl', '--dynamic-space-size', '6200', '--script', 'scripts/matrix-coverage.lisp']
+    index = {}
+    with subprocess.Popen(args, cwd=ROOT, text=True, stdout=subprocess.PIPE) as reader:
+        for row in csv.DictReader(reader.stdout, delimiter='\t', quoting=csv.QUOTE_NONE):
+            key = selection_key(row)
+            if key in index:
+                raise ValueError(f'Duplicate audited selection {key}')
+            index[key] = row['state'], row['run'], row['kind']
+        if reader.wait():
+            raise subprocess.CalledProcessError(reader.returncode, args)
+    return index
+
+
+def includes_cases(path, cases):
+    """Check the runner wrote the requested rows, allowing added prerequisites.
+
+    The runner verifies its own seal. This checks selection completeness,
+    independently of the status code or a test's outcome.
+    """
+    with path.open(encoding='utf-8') as stream:
+        ids = [match[1] for line in stream
+               if (match := re.match(r'^\(result :test "([^"]+)" ', line))]
+    return len(ids) == len(set(ids)) and set(cases).issubset(ids)
+
+
+def execute(job, scratch):
+    tag = hashlib.sha256('\n'.join(job.cases).encode()).hexdigest()[:12]
+    base = scratch / job.subject / job.standard
+    base.mkdir(parents=True, exist_ok=True)
+    out = Path(tempfile.mkdtemp(dir=base, prefix=f'{job.route}-{tag}-'))
+    print(f'{job.subject} {job.standard} {job.route} {len(job.cases)} {out}', flush=True)
+    (out / 'cases').write_text('\n'.join(job.cases) + '\n')
+    with (out / 'log').open('wb') as stream:
+        result = subprocess.run(job.arguments(out), cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT)
+    files = ['run.lisp']
+    if job.route in ('pair', 'glyph', 'telnet'):
+        files.append('run.lisp.repeat.lisp')
+    valid = result.returncode == 0 and all(
+        (out / name).is_file()
+        and (job.route == 'library' or (out / (name + '.complete.lisp')).is_file())
+        and includes_cases(out / name, job.cases) for name in files)
+    if not valid:
+        print(f'Incomplete acquisition in {out}, exit {result.returncode}', file=sys.stderr, flush=True)
+        return None
+    return out / 'run.lisp'
+
+
+def acquire(job, scratch, split=False):
+    """Return leaf jobs and their actual output paths. Never keep a partial batch."""
+    run = execute(job, scratch)
+    if run or not split or job.route in ('library', 'telnet'):
+        yield job, run
+    elif len(job.cases) > 1:
+        middle = len(job.cases) // 2
+        for cases in (job.cases[:middle], job.cases[middle:]):
+            yield from acquire(replace(job, cases=cases), scratch, split=True)
+    elif job.route == 'session':
+        yield from acquire(replace(job, route='single'), scratch)
+    else:
+        yield job, None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--subject', action='append', default=[])
+    parser.add_argument('--standard', action='append', default=[])
+    parser.add_argument('--route', action='append', choices=('session', 'single', 'pair', 'glyph', 'telnet', 'library'))
+    parser.add_argument('--distinct', action='store_true', help='schedule matching resolutions once per subject')
+    remaining = parser.add_mutually_exclusive_group()
+    remaining.add_argument('--missing', action='store_true', help='retry open cases including recorded blockers')
+    remaining.add_argument('--unrecorded', action='store_true', help='run only cases with missing records or errors')
+    parser.add_argument('--survey', action='store_true',
+                        help='allow keyboard rows in single captures, which cannot prove a paired family')
+    parser.add_argument('--split-on-error', action='store_true', help='isolate failed batches in new launches')
+    parser.add_argument('--limit', type=int, default=64, help='batch size, preserving whole behaviours')
+    parser.add_argument('--run', type=Path, metavar='NEW-DIR', help='acquire under a dispatcher lease')
+    args = parser.parse_args()
+    if args.limit < 1:
+        parser.error('--limit must be positive')
+    rows = catalogue(list(dict.fromkeys(args.subject)), args.standard)
+    coverage = verified_coverage() if args.missing or args.unrecorded else None
+    jobs, gaps = plan(rows, args.limit, args.distinct, coverage, args.survey, args.unrecorded)
+    if args.route:
+        gaps.extend((j.subject, j.standard, c, 'route-filter', j.route)
+                    for j in jobs if j.route not in args.route for c in j.cases)
+        jobs = [j for j in jobs if j.route in args.route]
+    if args.run:
+        out = args.run.resolve()
+        if 'results' in out.parts or out.is_relative_to(ROOT):
+            parser.error('choose a scratch directory outside the repository and results')
+        if any(j.route != 'library' for j in jobs):
+            subprocess.run([sys.executable, '-IB', 'scripts/e2e-dispatch.py', '--check'], cwd=ROOT, check=True)
+        out.mkdir(mode=0o700, parents=True)
+        with (out / 'selection.tsv').open('w') as stream:
+            writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
+            writer.writerow(['subject', 'standard', 'case', 'state', 'reason'])
+            writer.writerows(gaps)
+            for job in jobs:
+                writer.writerows((job.subject, job.standard, c, job.route, '') for c in job.cases)
+        failures = 0
+        with (out / 'attempts.tsv').open('w') as stream:
+            writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
+            writer.writerow(['subject', 'standard', 'case', 'route', 'run'])
+            for batch in jobs:
+                for job, run in acquire(batch, out, args.split_on_error):
+                    failures += run is None
+                    writer.writerows((job.subject, job.standard, case, job.route, run) for case in job.cases)
+                    stream.flush()
+        print(f'{len(jobs)} planned jobs, {failures} incomplete. See {out / "selection.tsv"} for exclusions.')
+        return int(bool(failures))
+    for job in jobs:
+        print(job.subject, job.standard, job.route, len(job.cases), sep='\t')
+    print(f'{len(jobs)} jobs for {sum(len(j.cases) for j in jobs)} cases', file=sys.stderr)
+    for state in sorted({row[3] for row in gaps}):
+        print(f'{sum(row[3] == state for row in gaps)} {state}', file=sys.stderr)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

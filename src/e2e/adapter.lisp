@@ -56,6 +56,16 @@
 (defun e2e-adapter-route (adapter)
   (getf (find-e2e-adapter adapter) :route :pty-child))
 
+(defun e2e-escape-hold-p (adapter plan)
+  ;; Only the X11 VT controller measures server repeats and release at
+  ;; the receiving client. Common-Term selects presses only. The VT100
+  ;; simulator uses its own timed keyboard interface.
+  (let ((spec (gethash adapter *e2e-adapters*)))
+    (and (getf plan :escape-hold)
+         (eq :x11 (getf spec :display)) (eq :pty-child (getf spec :route))
+         (eq :vt (getf spec :admission-policy))
+         (not (member adapter '(:common-term :vt100))))))
+
 (defun find-e2e-adapter (name)
   (or (gethash name *e2e-adapters*) (control-fail "Unknown E2E adapter ~S" name)))
 

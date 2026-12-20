@@ -221,6 +221,7 @@ static XkbDescPtr keyboard(Display *d) {
     XkbDescPtr xkb = XkbGetMap(d, XkbAllClientInfoMask | XkbAllServerInfoMask, XkbUseCoreKbd);
     if (!xkb) return NULL;
     if (XkbGetControls(d, XkbAllControlsMask, xkb) != Success ||
+        XkbGetCompatMap(d, XkbGroupCompatMask, xkb) != Success || !xkb->compat ||
         XkbGetNames(d, XkbGroupNamesMask | XkbKeyTypeNamesMask, xkb) != Success) {
         XkbFreeKeyboard(xkb, XkbAllComponentsMask, True);
         return NULL;
@@ -250,6 +251,33 @@ static int key_selection(Display *d, Window top, long *mask) {
         if (children) XFree(children);
     }
     return 1;
+}
+
+/* The borderless urxvt configuration has a single visible VT subwindow.
+ * Obtain its actual extent, including when it stops short of the client. */
+static int text_child(Display *d, Window top) {
+    Window root, parent, *children = NULL, child = None;
+    unsigned int count;
+    XWindowAttributes outer, inner;
+    if (!XGetWindowAttributes(d, top, &outer) || outer.map_state != IsViewable ||
+        !XQueryTree(d, top, &root, &parent, &children, &count)) return 0;
+    int width = 0, height = 0;
+    for (unsigned int i = 0; i < count; i++) {
+        if (!XGetWindowAttributes(d, children[i], &inner)) goto fail;
+        if (inner.map_state != IsViewable) continue;
+        if (child != None || inner.class != InputOutput || inner.border_width || inner.x || inner.y) goto fail;
+        child = children[i];
+        width = inner.width;
+        height = inner.height;
+    }
+    if (child == None) goto fail;
+    printf("(:id %lu :width %d :height %d :client-width %d :client-height %d)\n",
+           child, width, height, outer.width, outer.height);
+    XFree(children);
+    return 1;
+fail:
+    if (children) XFree(children);
+    return 0;
 }
 
 static unsigned int num_lock_mask(Display *d) {
@@ -295,7 +323,10 @@ static int keyboard_digest(Display *d) {
         for (int i = 0; i < actions; i++) append(&b, &XkbKeyActionsPtr(xkb, kc)[i], sizeof(XkbAction));
     }
     for (int v = 0; v < XkbNumVirtualMods; v++) append_u32(&b, xkb->server->vmods[v]);
-    for (int g = 0; g < XkbNumKbdGroups; g++) append_atom(&b, d, xkb->names->groups[g]);
+    for (int g = 0; g < XkbNumKbdGroups; g++) {
+        append_atom(&b, d, xkb->names->groups[g]);
+        append_u32(&b, xkb->compat->groups[g].mask);
+    }
     XkbControlsPtr c = xkb->ctrls;
     append_u32(&b, c->enabled_ctrls);
     append_u32(&b, c->repeat_delay);
@@ -423,6 +454,8 @@ static int command(Display *d, xdo_t *xdo, char **v, int n, const char *path, Wi
         id = number(v[1], UINT_MAX);
         if (xdo_get_window_location(xdo, id, &x, &y, NULL) || xdo_get_window_size(xdo, id, &w, &h)) return 0;
         printf("%d %d %u %u\n", x, y, w, h);
+    } else if (!strcmp(op, "text-child") && n == 2) {
+        if (!text_child(d, number(v[1], UINT_MAX))) return 0;
     } else if (!strcmp(op, "focus-get") && n == 1) {
         if (xdo_get_focused_window_sane(xdo, &id)) return 0;
         printf("%lu\n", id);
@@ -440,6 +473,14 @@ static int command(Display *d, xdo_t *xdo, char **v, int n, const char *path, Wi
                " :latched-group %u :locked-group %u :num-lock-mask %u)\n",
                state.mods, state.base_mods, state.latched_mods, state.locked_mods, state.group,
                state.base_group, state.latched_group, state.locked_group, num_lock_mask(d));
+    } else if (!strcmp(op, "xkb-core-compat") && n == 1) {
+        XkbStateRec state;
+        if (XkbGetState(d, XkbUseCoreKbd, &state) != Success || state.group >= XkbNumKbdGroups) return 0;
+        XkbDescPtr xkb = keyboard(d);
+        if (!xkb) return 0;
+        printf("(:group %u :locked-group %u :mods %u :mask %u :compat-state %u)\n",
+               state.group, state.locked_group, state.mods, xkb->compat->groups[state.group].mask, state.compat_state);
+        XkbFreeKeyboard(xkb, XkbAllComponentsMask, True);
     } else if (!strcmp(op, "xkb-root") && n == 1) {
         puts(TTEST_XKB_ROOT);
     } else if (!strcmp(op, "key-selection") && n == 2) {

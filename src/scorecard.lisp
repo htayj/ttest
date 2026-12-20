@@ -165,6 +165,14 @@
 (defun wire-level (probe)
   (or (getf probe :level) (da1-pp-level (getf probe :da1-pp))))
 
+(defun selected-behaviour-sources (source)
+  (if (getf source :case-sources)
+      (remove-duplicates (mapcar #'cdr (getf source :case-sources)) :from-end t)
+      (list source)))
+
+(defun case-source (entry result)
+  (cdr (assoc (result-test-id result) (getf (getf entry :source) :case-sources) :test #'equal)))
+
 (defun scored-behaviours (run catalog &optional deltas sources)
   (let* ((overridden (overriding-standards catalog (run-standard-id run)))
          (outcomes (behaviour-outcomes run))
@@ -175,8 +183,10 @@
                  for overridden-in = (cdr (assoc id overridden :test #'string=))
                  for source = (cdr (assoc id sources :test #'equal))
                  for coverage = (when (and behaviour (behaviour-required-rows behaviour))
-                                  (row-family-coverage behaviour (or (getf source :run) run)))
-                 for partial = (and coverage (member id (getf source :incomplete-families) :test #'equal))
+                                  (or (getf source :row-coverage)
+                                      (row-family-coverage behaviour (or (getf source :run) run))))
+                 for partial = (and coverage (not (getf source :row-coverage))
+                                    (member id (getf source :incomplete-families) :test #'equal))
                  for (status recorded) = (when behaviour (multiple-value-list (effective-status catalog behaviour overridden-in)))
                  collect (list* :id id
                                 :home (and behaviour (behaviour-home behaviour))
@@ -185,8 +195,12 @@
                                 :row (or overridden-in (and behaviour (behaviour-home behaviour)))
                                 :status (or status :unknown) :recorded-status recorded
                                 :required (if behaviour (behaviour-required behaviour) t)
-                                :outcome (if (and coverage (eq :pass outcome)
-                                                  (or partial (< (getf coverage :matched) (getf coverage :expected)))) :unobservable outcome)
+                                :outcome (if (and (eq :pass outcome)
+                                                  (or (getf source :missing-cases)
+                                                      (and coverage (or partial (< (getf coverage :matched)
+                                                                                   (getf coverage :expected))))))
+                                             :unobservable outcome)
+                                :missing-cases (getf source :missing-cases)
                                 :scaled-class (combined-outcome (remove nil (mapcar #'scaled-class-outcome (behaviour-results run id))))
                                 :visual (combined-visual-outcome
                                          (loop for result in (behaviour-results run id)
@@ -374,7 +388,8 @@
                      probe))))
 
 (defun entry-uncounted-reason (entry)
-  (cond ((and (getf entry :partial-family) (not (getf entry :decided-failure))) :partial-family)
+  (cond ((and (getf entry :missing-cases) (not (eq :fail (getf entry :outcome)))) :partial-family)
+        ((and (getf entry :partial-family) (not (getf entry :decided-failure))) :partial-family)
         ((every #'uncounted-scaled-result-p (getf entry :results)) :observation)
         ((not (member (getf entry :status) (score-set-statuses :provisional))) :status)))
 
@@ -948,6 +963,7 @@
                               (t "the terminal could not report the setting this test checks")))
       (:no-link-readback "the test could not read the link attached to the cell")
       (:stimulus-undelivered "the test could not confirm delivery of the input this check needs")
+      (:no-terminfo "the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord")
       (:rows-incomplete "not all required rows were checked")
       (:no-approved-comparison "The picture has not been compared with an approved picture for this terminal.")
       (:reply-silent "the terminal did not answer a question the test needed to check this")
@@ -1457,6 +1473,8 @@
 (defun run-kind-text (info directory)
   (let ((paired (getf (getf info :e2e) :paired-run)))
     (cond (paired (format nil "cold repeat of run ~A" paired))
+          ((eq :session (getf (getf info :e2e) :mode)) "single session with resets between cases")
+          ((eql 1 (getf (getf info :e2e) :replays)) "single cold capture")
           ((search "/pairs/" directory) "primary cold run of a paired acquisition")
           ((search "/references/" directory) "reference run")
           (t "whole run"))))
@@ -1635,8 +1653,22 @@
        (list (list :paragraph (inlines (getf entry :explain)))))
      (when (getf entry :you-should-see)
        (list (list :paragraph (inlines '(:strong "What you should see:") " " (getf entry :you-should-see)))))
-     (evidence-blocks results (format nil "~A on ~A" (entry-title entry) subject-title)
-                      card-directory directory (drawn-evidence-caption info))
+     (let* ((source (getf entry :source))
+            (sources (selected-behaviour-sources source))
+            (caption (format nil "~A on ~A" (entry-title entry) subject-title)))
+       (if (getf source :case-sources)
+           (loop for item in sources
+                 for subset = (remove-if-not (lambda (r) (eq item (case-source entry r))) results)
+                 append (evidence-blocks subset caption (uiop:pathname-directory-pathname (getf item :path))
+                                         (getf item :directory) (drawn-evidence-caption info)))
+           (evidence-blocks results caption card-directory directory (drawn-evidence-caption info))))
+     (when (getf entry :missing-cases)
+       (list (list :paragraph
+                   (inlines (format nil "~D required case~:P still lack a current result. "
+                                    (length (getf entry :missing-cases)))
+                            (if (eq :fail (getf entry :outcome))
+                                "A measured failure already settles this rule."
+                                "This partial selection cannot establish a pass.")))))
      (let ((notes (loop for result in results
                         for note = (cdr (assoc (result-test-id result) (getf entry :row-notes) :test #'equal))
                         when note collect (list result (inlines note)))))
@@ -1754,7 +1786,8 @@
     ((nil) nil)
     (t (format nil "found by ~(~A~)" source))))
 
-(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :policy :max-level))
+(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text
+                                   :text-graphics :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -1806,10 +1839,13 @@
 (defun alternate-screen-readback-p (probe)
   (or (some (lambda (value) (or (eq value :calibrated) (calibrated-p value)))
             (list (getf probe :print) (getf probe :pane)))
-      (and (native-dump-route-sentence (getf probe :native-dump)) t)))
+      (and (or (native-dump-route-sentence (getf probe :native-dump))
+               (member (getf probe :native-text) '(:kitty :wezterm :foot :common-term :vt100 :alacritty :rio :tmux))) t)))
 
-(defun print-route-sentence (print)
-  (cond ((calibrated-p print)
+(defun print-route-sentence (print &optional graphics)
+  (cond ((and (calibrated-p print) graphics)
+         "The terminal prints its screen into a private file when asked (Media Copy). After checking a known screen and a one-cell change, ttest checks a fresh marker, the right edge and the cleared screen. For character set tests it also verifies eleven line-drawing characters, the pound sign and three arrows against literal UTF-8 and plain ASCII. This reader requires 24 rows of single-column characters and cannot verify attributes.")
+        ((calibrated-p print)
          (format nil "The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints~:[~;, with bold, underline, blink, reverse and invisible~]. A print shows printable ASCII only; blank cells, colour and protection do not appear in it."
                  (getf (rest print) :attributes)))
         ((and (consp print) (eq (first print) :uncalibrated))
@@ -1817,7 +1853,7 @@
 
 (defun pane-route-sentence (pane)
   (cond ((calibrated-p pane)
-         "tmux keeps its own copy of the screen, and ttest read that copy out of band (capture-pane) after the terminal had answered a query that came after everything the test had written. On this instance ttest drew a known screen and checked that the capture reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents and the bold, underline, blink, reverse and invisible attributes were read from tmux's model, not from what xterm drew. A capture was used only when every character in it was printable ASCII, so other characters were not read this way; colours in the capture were ignored, and tmux keeps no record of protected cells.")
+         "tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.")
         ((and (consp pane) (eq (first pane) :uncalibrated))
          "tmux's own capture of the screen did not reproduce a known screen on this instance, so screen contents were not read from it.")))
 
@@ -1834,6 +1870,7 @@
 
 (defun native-dump-route-sentence (terminal)
   (let ((how (case terminal
+               (:tmux "two matching capture-pane copies from the calibrated private tmux server")
                (:kitty "kitty's remote-control command get-text, on a private socket of this instance")
                (:wezterm "WezTerm's command cli get-text, on the private socket of this instance")
                (:common-term "an observer in the packaged common-term that writes the cells of its running window to a private file"))))
@@ -1859,9 +1896,26 @@
                      (checksum-route-sentence (getf probe :decrqcra) max-level
                                               (and (eq :tty (getf score :backend))
                                                    (alternate-screen-readback-p probe))))
-                   (print-route-sentence (getf probe :print))
+                   (print-route-sentence (getf probe :print)
+                                         (and (member (getf probe :native-text) '(:st :urxvt))
+                                              (equal (getf probe :text-graphics) *print-text-graphics*)))
                    (pane-route-sentence (getf probe :pane))
                    (native-dump-route-sentence (getf probe :native-dump))
+                   (when (member (getf probe :native-text) '(:alacritty :rio))
+                     "For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.")
+                   (when (member (getf probe :native-text) '(:kitty :wezterm))
+                     "For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.")
+                   (when (eq (getf probe :native-text) :foot)
+                     "For text checks, Foot sends the visible screen through pipe-visible to a private file. Before each test ttest checks a fresh marker, the right edge and the cleared screen. This reader covers 24 rows and cannot verify cell attributes.")
+                   (when (eq (getf probe :native-text) :common-term)
+                     "For plain text checks, an observer in the packaged common-term copies 24 rows from its running window after a cursor query. Each copy answers a fresh request in a private directory. Before each test ttest checks a marker, the right edge and the cleared screen. This reader cannot verify cell attributes.")
+                   (when (eq (getf probe :native-text) :tmux)
+                     "For character set checks, ttest reads two matching copies of the tmux pane. For each cell marked as using the alternate character set, the host window must also show an exact pixel match to an independently drawn literal character.")
+                   (when (and (member (getf probe :native-text) '(:alacritty :rio :kitty :wezterm :foot :common-term :tmux))
+                              (equal (getf probe :text-graphics) *native-text-graphics*))
+                     "The reader accepts printable ASCII. For character set tests that allow a grid check, it can also read eleven line-drawing characters and the pound sign after verifying their values and widths with literal UTF-8.")
+                   (when (eq (getf probe :native-text) :vt100)
+                     "For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.")
                    (glyph-route-sentence score)
                    (and max-level
                         (format nil "This run was limited to what a genuine DEC Level ~D terminal can answer (--max-level ~D), whatever this terminal answers beyond that."
@@ -1901,6 +1955,7 @@
     (:print . "screen print (Media Copy)")
     (:pane . "tmux pane capture (capture-pane)")
     (:native-dump . "terminal's own screen copy")
+    (:native-text . "terminal's own plain text copy")
     (:policy . "xterm policy (OSC 60/61)")
     (:max-level . "level limit (--max-level)")))
 
@@ -1971,10 +2026,11 @@
 (defun composite-runs-blocks (score)
   (let ((sources (getf score :sources))
         (behaviours (getf score :behaviours)))
-    (flet ((supplied (source) (remove-if-not (lambda (entry) (eq source (getf entry :source))) behaviours)))
+    (flet ((supplied (source)
+             (remove-if-not (lambda (entry) (member source (selected-behaviour-sources (getf entry :source)))) behaviours)))
       (list (list :heading 3 (inlines "Where these results come from"))
             (list :paragraph
-                  (inlines "This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture."))
+                  (inlines "Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below."))
             (list :about (inlines "About these captures")
                   (loop for source in sources
                         for entries = (supplied source)

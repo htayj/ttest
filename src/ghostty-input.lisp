@@ -238,15 +238,19 @@
 (defun ghostty-key-code (key)
   (cdr (assoc key *ghostty-key-codes*)))
 
-(defun ghostty-action-inexpressible (action)
+(defun ghostty-action-inexpressible (action &optional transport)
   (case (getf action :kind)
     (:keyboard-fixture
-     (format nil "The pinned libghostty-vt key API (~A) takes layout, keymap and repeat from its caller; no ~(~A~) fixture is defined on the library route"
-             (subseq *ghostty-header-revision* 0 8) (getf action :name)))
+     (unless (eq :second-group (getf action :name))
+       (format nil "The pinned libghostty-vt key API (~A) takes layout, keymap and repeat from its caller; no ~(~A~) fixture is defined on the library route"
+               (subseq *ghostty-header-revision* 0 8) (getf action :name))))
     (:press
      (let ((key (getf action :key))
            (extra (remove-if-not (lambda (mod) (member mod '(:hyper :meta))) (getf action :mods))))
-       (cond ((not (ghostty-key-code key))
+       (cond ((and transport (ghostty-vt-second-group transport)
+                   (not (member key '(:y :z))))
+              "The library's German layout fixture maps only the US Y and Z positions")
+             ((not (ghostty-key-code key))
               (format nil "No GhosttyKey for ~(~A~) in the pinned libghostty-vt header (~A)"
                       key (subseq *ghostty-header-revision* 0 8)))
              ((member key '(:caps-lock :num-lock))
@@ -257,8 +261,7 @@
                       (subseq *ghostty-header-revision* 0 8) extra)))))))
 
 (defmethod transport-action-unavailable-reason ((transport ghostty-vt-transport) action)
-  (declare (ignore transport))
-  (ghostty-action-inexpressible action))
+  (ghostty-action-inexpressible action transport))
 
 (defun ghostty-mod-mask (mods)
   (loop for (mod . bit) in *ghostty-mod-bits* when (member mod mods) sum bit))
@@ -300,7 +303,13 @@
     (multiple-value-bind (text unshifted consumed)
         (if explicit-text
             (values-list explicit-text)
-            (ghostty-key-text key (logbitp 0 mask) (member :caps-lock locks)))
+            ;; The library caller supplies the text and unshifted codepoint.
+            ;; Keep the physical GhosttyKey above unchanged. The encoder
+            ;; decides which alternate codes to emit from those two inputs.
+            (ghostty-key-text (if (ghostty-vt-second-group transport)
+                                  (case key (:y :z) (:z :y) (otherwise key))
+                                  key)
+                              (logbitp 0 mask) (member :caps-lock locks)))
       (with-ghostty-handle (encoder %ghostty-key-encoder-new %ghostty-key-encoder-free
                                     "creating a key encoder")
         (with-ghostty-handle (event %ghostty-key-event-new %ghostty-key-event-free
@@ -451,9 +460,9 @@
 
 (defmethod transport-inject ((transport ghostty-vt-transport) action)
   (let* ((kind (getf action :kind))
-         (capability (case kind (:press :key) (:mouse :mouse) (:paste :paste)
+         (capability (case kind ((:press :keyboard-fixture) :key) (:mouse :mouse) (:paste :paste)
                           (:focus :focus) (:resize :resize))))
-    (let ((reason (ghostty-action-inexpressible action)))
+    (let ((reason (ghostty-action-inexpressible action transport)))
       (when reason
         (return-from transport-inject
           (list :status :unavailable :observed '(:input-source :library-api) :reason reason))))
@@ -466,6 +475,10 @@
         (progn
           (ghostty-open-terminal transport)
           (case kind
+            (:keyboard-fixture
+             (when (or (ghostty-vt-held-keys transport) (ghostty-vt-second-group transport))
+               (transport-failure "Cannot change the library layout with a held key or active fixture"))
+             (setf (ghostty-vt-second-group transport) t))
             (:press (ghostty-inject-key transport action))
             (:mouse (ghostty-inject-mouse transport action))
             (:paste (ghostty-inject-paste transport (getf action :text)))
@@ -491,7 +504,8 @@
                         (ghostty-inject-key-event transport key mods 0)))
              (dolist (button (ghostty-vt-held-buttons transport))
                (ghostty-inject-mouse-event transport '(:at (:cell 1 1)) 1 button))
-             (setf (ghostty-vt-held-keys transport) nil (ghostty-vt-held-buttons transport) nil))
+             (setf (ghostty-vt-held-keys transport) nil (ghostty-vt-held-buttons transport) nil
+                   (ghostty-vt-second-group transport) nil))
             (:finish-case (ghostty-restore-case transport))
             (:finish-input nil)
             (otherwise (return-from transport-inject
@@ -500,6 +514,8 @@
           (list :status :ok
                 :observed (append (list :input-source :library-api
                                         :integration "encoder + terminal mode integration")
+                                  (when (ghostty-vt-second-group transport)
+                                    '(:fixture :second-group :layout :de))
                                   (when (member kind '(:resize :finish-case))
                                     (transport-dimensions transport)))))
       (error (condition)
@@ -526,6 +542,7 @@
     (%ghostty-mouse-encoder-free (ghostty-vt-mouse-encoder transport))
     (setf (ghostty-vt-mouse-encoder transport) nil))
   (setf (ghostty-vt-held-keys transport) nil (ghostty-vt-held-buttons transport) nil
+        (ghostty-vt-second-group transport) nil
         (ghostty-vt-focused transport) t (ghostty-vt-replies-reversed transport) nil))
 
 (defun ghostty-cell-link-text (ref)

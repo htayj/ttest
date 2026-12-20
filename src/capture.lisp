@@ -400,15 +400,40 @@
                                                                      *glyph-environment*))))
       animation))
 
-(defun take-snapshot (session test-id &key name video animation (settle :stable) (nonblank t) region)
+(defun finish-deferred-snapshot (session)
+  ;; A synchronized-output implementation can buffer the parser reply
+  ;; itself. Require that exact reply after DECRST, before any new query.
+  (let ((deadline (deadline-after (session-timeout session))))
+    (unless (= 1 (length (session-outstanding session)))
+      (protocol-fail "Missing or ambiguous delayed snapshot barrier"))
+    (loop
+      (multiple-value-bind (other seen) (take-through-sentinel session)
+        (when seen
+          (unless (and (null other) (null (session-pending session))
+                       (input-parser-complete-p (session-decoder session)))
+            (protocol-fail "Unexpected input around delayed snapshot barrier"))
+          (return t)))
+      (unless (and (plusp (seconds-until deadline))
+                   (session-receive session (seconds-until deadline)))
+        (protocol-fail "No snapshot barrier reply after synchronized output release")))))
+
+(defun take-snapshot (session test-id &key name video animation (settle :stable) (nonblank t) region
+                                      release-next)
   (when (and (session-controller session) (or region (not nonblank)))
     (return-from take-snapshot
       (values nil "capture unavailable: controller does not yet negotiate regional or deliberately blank acquisition")))
   (let ((capture (session-capture session)))
     (if (not (and capture (capture-run-file capture) test-id))
         (values nil "snapshot skipped: no capture configured")
-        (let ((flushed (nth-value 1 (session-query session '()))))
-          (when (and (session-controller session) (not flushed))
+        (let* ((timed-hold (and release-next animation (eq settle :immediate)
+                                (session-controller session) (member 2026 (session-input-modes session))
+                                (null (session-geometry-token session)) (null (session-outstanding session))))
+               (reply (multiple-value-list (session-query session '())))
+               (flushed (second reply))
+               (deferred (and timed-hold (not flushed) (null (first reply))
+                              (= 1 (length (session-outstanding session)))
+                              (input-parser-complete-p (session-decoder session)))))
+          (when (and (session-controller session) (not flushed) (not deferred))
             (return-from take-snapshot (values nil "capture failed: terminal parser barrier was not answered")))
           (multiple-value-bind (evidence note)
               (handler-case (capture-screen session capture (evidence-stem test-id name) video
@@ -416,10 +441,11 @@
                 (error (condition)
                   (values nil (format nil "capture failed: ~A" condition))))
             (values evidence
-                    (if flushed
-                        note
-                        (format nil "the terminal did not answer before the snapshot~@[; ~A~]"
-                                note))))))))
+                    (cond (flushed note)
+                          (deferred
+                           (format nil "Sampled before parser acknowledgement. Frame timing is unconfirmed.~@[ ~A~]" note))
+                          (t (format nil "the terminal did not answer before the snapshot~@[; ~A~]" note)))
+                    deferred))))))
 
 (defun spelled-character (character)
   (let ((code (char-code character)))

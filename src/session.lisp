@@ -16,6 +16,8 @@
     (:csi "0" #\m)
     (:csi "?7" #\h)
     (:csi "1;1" #\H)
+    ;; A VT100 can retain pending wrap across cursor addressing.
+    (:c0 :cr)
     (:csi "2" #\J)))
 
 (defun make-transcript ()
@@ -200,12 +202,32 @@
     (or (getf (getf ack :observed) :geometry-epoch)
         (protocol-fail "geometry reconciliation returned no epoch"))))
 
+(defun session-geometry-dimensions (session)
+  ;; A terminal may answer the processing fence before its GUI updates
+  ;; TIOCGWINSZ. Keep the geometry token open while that update settles.
+  ;; Preserve the original reply and allow a terminal to ignore a resize.
+  ;; The host still measures the window and checks the closing fence.
+  (let* ((transport (session-transport session))
+         (size (transport-dimensions transport)))
+    (when (typep transport 'tty-transport)
+      (loop with deadline = (deadline-after (tty-transport-quiet-limit transport))
+            with quiet = (tty-transport-quiet-period transport)
+            with stable = (deadline-after quiet)
+            do (when *control-input-pump* (funcall *control-input-pump*))
+               (sleep (min 0.01 (seconds-until stable) (seconds-until deadline)))
+               (let ((next (transport-dimensions transport)))
+                 (unless (plusp (seconds-until deadline))
+                   (protocol-fail "Independent tty geometry did not settle"))
+                 (cond ((not (equal size next))
+                        (setf size next stable (deadline-after quiet)))
+                       ((zerop (seconds-until stable)) (return))))))
+    (when size (list (getf size :rows) (getf size :cols)))))
+
 (defun session-finish-geometry (session)
   (when (session-geometry-token session)
     (let ((epoch (controller-geometry-end
                   (session-controller session) session (session-geometry-token session)
-                  (let ((dimensions (transport-dimensions (session-transport session))))
-                    (when dimensions (list (getf dimensions :rows) (getf dimensions :cols)))))))
+                  (session-geometry-dimensions session))))
       (setf (session-geometry-epoch session) epoch
             (session-geometry-token session) nil))))
 

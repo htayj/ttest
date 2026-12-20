@@ -139,8 +139,9 @@ int main(int argc, char **argv) {
     setvbuf(stdout, NULL, _IOLBF, 0);
     control = XOpenDisplay(NULL);
     Display *devices = XOpenDisplay(NULL);
-    Display *deliveries = XOpenDisplay(NULL);
-    if (!control || !devices || !deliveries) return 69;
+    Display *core_deliveries = XOpenDisplay(NULL);
+    Display *xi_deliveries = XOpenDisplay(NULL);
+    if (!control || !devices || !core_deliveries || !xi_deliveries) return 69;
     int major, minor, event, error;
     if (!XRecordQueryVersion(control, &major, &minor)) return 69;
     if (!XQueryExtension(control, "XInputExtension", &xi_opcode, &event, &error)) xi_opcode = -1;
@@ -155,30 +156,41 @@ int main(int argc, char **argv) {
     core_range->delivered_events.last = KeyRelease;
     generic_range->delivered_events.first = GenericEvent;
     generic_range->delivered_events.last = GenericEvent;
-    XRecordRange *delivered[2] = {core_range, generic_range};
+    /* xorg-server RecordCreateSet picks BitVector when nintervals > 1 and max <= 255,
+       whose LP64 BitVectorIsMemberOfSet truncates (1UL << 35) to 32-bit int 0 and drops
+       GenericEvent (35). Single-range contexts force IntervalList and preserve XI2 headers. */
     XRecordContext device_context = XRecordCreateContext(control, 0, &clients, 1, &device_range, 1);
-    XRecordContext delivered_context = XRecordCreateContext(control, 0, &clients, 1, delivered, 2);
-    if (!device_context || !delivered_context) return 70;
+    XRecordContext core_context = XRecordCreateContext(control, 0, &clients, 1, &core_range, 1);
+    XRecordContext xi_context = XRecordCreateContext(control, 0, &clients, 1, &generic_range, 1);
+    if (!device_context || !core_context || !xi_context) return 70;
     XSync(control, False);
     if (!XRecordEnableContextAsync(devices, device_context, device_event, NULL) ||
-        !XRecordEnableContextAsync(deliveries, delivered_context, delivered_event, NULL)) return 70;
+        !XRecordEnableContextAsync(core_deliveries, core_context, delivered_event, NULL) ||
+        !XRecordEnableContextAsync(xi_deliveries, xi_context, delivered_event, NULL)) return 70;
     long long deadline = monotonic_ms() + lifetime * 1000;
     int announced = 0;
     while (!stop && !failed && monotonic_ms() < deadline) {
         XRecordProcessReplies(devices);
-        XRecordProcessReplies(deliveries);
-        if (!announced && started == 2) {
+        XRecordProcessReplies(core_deliveries);
+        XRecordProcessReplies(xi_deliveries);
+        if (!announced && started == 3) {
             printf("(:ready :record (%d %d) :xi-opcode %d)\n", major, minor, xi_opcode);
             announced = 1;
         }
-        struct pollfd fds[2] = {{ConnectionNumber(devices), POLLIN, 0}, {ConnectionNumber(deliveries), POLLIN, 0}};
-        if (poll(fds, 2, 50) < 0 && errno != EINTR) break;
-        if ((fds[0].revents | fds[1].revents) & (POLLERR | POLLHUP)) break;
+        struct pollfd fds[3] = {
+            {ConnectionNumber(devices), POLLIN, 0},
+            {ConnectionNumber(core_deliveries), POLLIN, 0},
+            {ConnectionNumber(xi_deliveries), POLLIN, 0},
+        };
+        if (poll(fds, 3, 50) < 0 && errno != EINTR) break;
+        if ((fds[0].revents | fds[1].revents | fds[2].revents) & (POLLERR | POLLHUP)) break;
     }
     XRecordDisableContext(control, device_context);
-    XRecordDisableContext(control, delivered_context);
+    XRecordDisableContext(control, core_context);
+    XRecordDisableContext(control, xi_context);
     XRecordFreeContext(control, device_context);
-    XRecordFreeContext(control, delivered_context);
+    XRecordFreeContext(control, core_context);
+    XRecordFreeContext(control, xi_context);
     XSync(control, False);
     if (failed) puts("(:error :reason \"unexpected record data\")");
     return failed ? 70 : 0;

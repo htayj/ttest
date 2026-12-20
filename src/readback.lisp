@@ -935,7 +935,9 @@
           ((or (glyph-scoring-subject-p subject) (member subject '("st" "urxvt") :test #'equal))
            (glyph-admission-oracles (getf environment :reference-encoding) agrees (getf environment :color-class) box
                                     :require-raster-p t))
-          ((and (eq box :builtin) (member subject '("kitty" "ghostty" "alacritty" "foot" "wezterm") :test #'equal))
+          ((and (eq box :builtin)
+                (member subject '("kitty" "ghostty" "alacritty" "foot" "wezterm" "wezterm-kitty-keyboard")
+                        :test #'equal))
            (glyph-admission-oracles (getf environment :reference-encoding) nil (getf environment :color-class) box)))))
 
 (defun glyph-ready-environment-p (session geometry environment)

@@ -199,6 +199,10 @@
   (let ((op (gethash "op" message)))
     (cond
       ((equal op "inject") (e2e-action adapter context (e2e-decode-action (gethash "action" message))))
+      ((equal op "screen-selection")
+       (unless (and (member adapter '(:alacritty :rio)) (e2e-context-value context :native-text))
+         (control-fail "No selection reader for this launch"))
+       (e2e-action adapter context '(:kind :screen-selection)))
       ((equal op "focus") (e2e-action adapter context (list :kind :focus :target (if (equal (gethash "target" message) "sink") :sink :terminal))))
       ((equal op "resize") (e2e-action adapter context (list :kind :resize :rows (gethash "rows" message) :cols (gethash "cols" message))))
       ((equal op "screenshot")
@@ -243,6 +247,7 @@
 (defun e2e-control-operation-capability (message)
   (let ((op (gethash "op" message)))
     (cond ((equal op "inject") (input-action-capability (e2e-decode-action (gethash "action" message))))
+          ((equal op "screen-selection") :mouse-pixel)
           ((equal op "screenshot") :screenshot)
           ((equal op "focus") :focus)
           ((equal op "resize") :resize)
@@ -250,9 +255,10 @@
 
 (defun e2e-control-request-limit (message)
   (let ((animation (gethash "animation" message)))
-    (+ 5 (if (hash-table-p animation)
-             (animation-capture-budget-seconds (gethash "frames" animation) (gethash "interval_ms" animation))
-             0))))
+    (cond ((equal "screen-selection" (gethash "op" message)) *screen-selection-limit-seconds*)
+          ((hash-table-p animation)
+           (+ 5 (animation-capture-budget-seconds (gethash "frames" animation) (gethash "interval_ms" animation))))
+          (t 5))))
 
 (defun e2e-serve-control (controller adapter context &key (timeout 1800) finished-validator)
   (let ((deadline (deadline-after timeout)) (finished nil)

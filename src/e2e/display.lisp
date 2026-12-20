@@ -40,6 +40,27 @@
           (when cleanup-root (list "--cleanup-root" (namestring cleanup-root)))
           '("--") command))
 
+(defun e2e-process-session (pid)
+  (handler-case
+      (let* ((text (uiop:read-file-string (format nil "/proc/~D/stat" pid)))
+             (fields (uiop:split-string (subseq text (+ 2 (position #\) text :from-end t)))
+                                       :separator " ")))
+        (parse-integer (fourth fields)))
+    (file-error () nil)))
+
+(defun e2e-supervised-primary-child (supervisor-pid children)
+  (cond ((= 1 (length children)) (first children))
+        ((> (length children) 1)
+         ;; A subreaper supervisor can adopt a daemonized grandchild (such as a
+         ;; private tmux server after setsid) before PID admission polls. The
+         ;; directly forked child stays in the supervisor's session.
+         (let* ((session (e2e-process-session supervisor-pid))
+                (matched (and session
+                              (remove-if-not (lambda (child)
+                                               (eql session (e2e-process-session (getf child :pid))))
+                                             children))))
+           (when (= 1 (length matched)) (first matched))))))
+
 (defun e2e-launch-owned-program (command &rest options &key context cleanup-root &allow-other-keys)
   (let* ((arguments (copy-list options))
          (unused (progn (remf arguments :context) (remf arguments :cleanup-root)))
@@ -52,8 +73,11 @@
             (e2e-context-value context :supervisor-pid) (uiop:process-info-pid process))
       (loop with deadline = (deadline-after 5)
             for children = (e2e-process-children (gethash process *e2e-supervised-processes*))
-            when (= 1 (length children))
-              do (setf (e2e-context-value context :pid) (getf (first children) :pid)) (return)
+            for primary = (if (e2e-context-value context :tmux-socket)
+                              (e2e-supervised-primary-child (uiop:process-info-pid process) children)
+                              (and (= 1 (length children)) (first children)))
+            when primary
+              do (setf (e2e-context-value context :pid) (getf primary :pid)) (return)
             do (unless (and (uiop:process-alive-p process) (plusp (seconds-until deadline)))
                  (e2e-stop-process process)
                  (control-fail "Owned program exited before PID admission"))
@@ -194,6 +218,8 @@
          (control-fail "Unattributed or synthetic X geometry event"))
        (setf (e2e-context-value context :xgeometry-sequence) (getf record :sequence))
        (let ((observation (e2e-x11-size-observation context (getf record :width) (getf record :height))))
+         (when (getf observation :text-child)
+           (nconc record (list :text-child (getf observation :text-child))))
          (e2e-observe-geometry context (getf observation :geometry)
                                (getf observation :rectangle) (getf observation :client)))))
     record))

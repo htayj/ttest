@@ -1,4 +1,5 @@
 #define _GNU_SOURCE
+#include <linux/input-event-codes.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,6 +15,7 @@ static struct wl_shm *shm;
 static struct xdg_wm_base *shell;
 static struct wl_surface *surface;
 static struct wl_keyboard *keyboard;
+static struct wl_pointer *pointer;
 static struct wl_buffer *buffer;
 static int32_t requested_width = 64, requested_height = 64;
 static struct xkb_context *xkb;
@@ -50,8 +52,43 @@ static void modifiers(void *data, struct wl_keyboard *object, uint32_t serial, u
 static void repeat(void *data, struct wl_keyboard *object, int32_t rate, int32_t delay)
 { (void)data; (void)object; (void)rate; (void)delay; }
 static const struct wl_keyboard_listener keys = {keymap, enter, leave, key, modifiers, repeat};
+static void pointer_enter(void *data, struct wl_pointer *object, uint32_t serial,
+                          struct wl_surface *target, wl_fixed_t sx, wl_fixed_t sy)
+{ (void)data; (void)object; (void)serial; (void)target; printf("pointer enter %d %d\n", wl_fixed_to_int(sx), wl_fixed_to_int(sy)); fflush(stdout); }
+static void pointer_leave(void *data, struct wl_pointer *object, uint32_t serial, struct wl_surface *target)
+{ (void)data; (void)object; (void)serial; (void)target; puts("pointer leave"); fflush(stdout); }
+static void pointer_motion(void *data, struct wl_pointer *object, uint32_t time, wl_fixed_t sx, wl_fixed_t sy)
+{ (void)data; (void)object; (void)time; printf("pointer motion %d %d\n", wl_fixed_to_int(sx), wl_fixed_to_int(sy)); fflush(stdout); }
+static void pointer_button(void *data, struct wl_pointer *object, uint32_t serial, uint32_t time, uint32_t button, uint32_t state_val)
+{
+    (void)data; (void)object; (void)serial; (void)time;
+    const char *name = button == BTN_LEFT ? "left" : button == BTN_MIDDLE ? "middle" : button == BTN_RIGHT ? "right" : NULL;
+    if (name) printf("pointer button %s %u\n", name, state_val);
+    else printf("pointer button %u %u\n", button, state_val);
+    fflush(stdout);
+}
+static void pointer_axis(void *data, struct wl_pointer *object, uint32_t time, uint32_t axis, wl_fixed_t value)
+{ (void)data; (void)object; (void)time; (void)axis; (void)value; }
+static void pointer_frame(void *data, struct wl_pointer *object)
+{ (void)data; (void)object; puts("pointer frame"); fflush(stdout); }
+static void pointer_axis_source(void *data, struct wl_pointer *object, uint32_t source)
+{ (void)data; (void)object; (void)source; }
+static void pointer_axis_stop(void *data, struct wl_pointer *object, uint32_t time, uint32_t axis)
+{ (void)data; (void)object; (void)time; (void)axis; }
+static void pointer_axis_discrete(void *data, struct wl_pointer *object, uint32_t axis, int32_t discrete)
+{ (void)data; (void)object; (void)axis; (void)discrete; }
+static const struct wl_pointer_listener pointers = {
+    .enter = pointer_enter, .leave = pointer_leave, .motion = pointer_motion,
+    .button = pointer_button, .axis = pointer_axis, .frame = pointer_frame,
+    .axis_source = pointer_axis_source, .axis_stop = pointer_axis_stop,
+    .axis_discrete = pointer_axis_discrete
+};
 static void capabilities(void *data, struct wl_seat *seat, uint32_t caps)
-{ (void)data; if ((caps & WL_SEAT_CAPABILITY_KEYBOARD) && !keyboard) { keyboard = wl_seat_get_keyboard(seat); wl_keyboard_add_listener(keyboard, &keys, NULL); } }
+{
+    (void)data;
+    if ((caps & WL_SEAT_CAPABILITY_KEYBOARD) && !keyboard) { keyboard = wl_seat_get_keyboard(seat); wl_keyboard_add_listener(keyboard, &keys, NULL); }
+    if ((caps & WL_SEAT_CAPABILITY_POINTER) && !pointer) { pointer = wl_seat_get_pointer(seat); wl_pointer_add_listener(pointer, &pointers, NULL); }
+}
 static void seat_name(void *data, struct wl_seat *seat, const char *name)
 { (void)data; (void)seat; (void)name; }
 static const struct wl_seat_listener seats = {capabilities, seat_name};

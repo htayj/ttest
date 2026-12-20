@@ -1,11 +1,11 @@
 (defpackage #:ttest-common-term-dump (:use #:cl))
 (in-package #:ttest-common-term-dump)
 
-(defun ascii-cell (cell)
+(defun single-cell-character (cell &optional extra)
   (let ((c (common-term.engine:cell-character cell)))
     (unless (and (= 1 (common-term.engine:cell-width cell)) (null (nerimux/terminal:cell-combining cell))
-                 (characterp c) (<= 32 (char-code c) 126))
-      (error "Cell outside the ASCII dump repertoire"))
+                 (characterp c) (or (<= 32 (char-code c) 126) (find c extra)))
+      (error "Cell outside the dump repertoire"))
     c))
 
 (defun dump-screen (screen)
@@ -20,12 +20,48 @@
                 (error "Unrepresentable link target"))
               (format out "~C]8;;~A~C\\" #\Escape (or link "") #\Escape)
               (setf previous link))
-            (write-char (ascii-cell cell) out)))
+            (write-char (single-cell-character cell) out)))
         (when previous (format out "~C]8;;~C\\" #\Escape #\Escape))
         (terpri out)))))
 
+(defun text-snapshot (screen)
+  ;; A fixed-width copy includes empty rows and the bottom right cell.
+  ;; Refuse the whole read if even one cell cannot be represented.
+  (when (and (= 24 (common-term.engine:rows screen)) (= 80 (common-term.engine:columns screen)))
+    (with-output-to-string (out)
+      (dotimes (row 24)
+        (dotimes (column 80)
+          ;; Read the character already stored by the engine. Do not
+          ;; translate ASCII according to the test's character set.
+          (write-char (single-cell-character (common-term.engine:cell-at screen row column)
+                                             "┘┐┌└┼─├┤┴┬│£") out))
+        (terpri out)))))
+
+(defun text-request-hook (root)
+  (let ((request (merge-pathnames "text.request" root))
+        (part (merge-pathnames "text.screen.part" root))
+        (ready (merge-pathnames "text.screen" root)))
+    (when (some #'probe-file (list request part ready (merge-pathnames "text.request.part" root)))
+      (error "The live text observer needs an unused runtime"))
+    (lambda (stage ns &rest data)
+      (declare (ignore ns))
+      (when (and (eq stage :feed-done) (probe-file request))
+        (let ((nonce (with-open-file (in request :external-format :latin-1)
+                       (when (= 17 (file-length in)) (read-line in nil)))))
+          (unless (and (stringp nonce) (= 16 (length nonce)) (every (lambda (c) (digit-char-p c 16)) nonce)
+                       (not (probe-file ready)))
+            (error "Invalid or overlapping text request"))
+          ;; The observer never modifies the engine or emits terminal input.
+          ;; An unrepresentable screen returns just this request's nonce.
+          (let ((text (ignore-errors (text-snapshot (getf data :screen)))))
+            (with-open-file (out part :direction :output :if-exists :error :external-format :utf-8)
+              (write-line nonce out)
+              (when text (write-string text out)))
+            (delete-file request)
+            (sb-posix:rename (uiop:native-namestring part) (uiop:native-namestring ready))))))))
+
 (defun enable-dump ()
-  (when (equal "1" (uiop:getenv "TTEST_COMMON_TERM_LINK_DUMP"))
+  (when (member (uiop:getenv "TTEST_COMMON_TERM_LINK_DUMP") '("1" "text") :test #'equal)
     (let* ((root (uiop:ensure-directory-pathname (uiop:getenv "XDG_RUNTIME_DIR")))
            (stat (sb-posix:stat (namestring root)))
            (path (merge-pathnames "osc8-screen" root))
@@ -34,6 +70,8 @@
                    (zerop (logand #o077 (sb-posix:stat-mode stat))) (not (probe-file path)) (not (probe-file part))
                    (null common-term.trace:*trace*))
         (error "The live screen observer requires a fresh private runtime"))
+      (when (equal "text" (uiop:getenv "TTEST_COMMON_TERM_LINK_DUMP"))
+        (return-from enable-dump (setf common-term.trace:*trace* (text-request-hook root))))
       (setf common-term.trace:*trace*
             (lambda (stage ns &rest data)
               (declare (ignore ns))

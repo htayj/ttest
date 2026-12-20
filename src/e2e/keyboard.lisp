@@ -6,21 +6,47 @@
   (declare (ignore adapter key modifiers))
   nil)
 
+(defun e2e-planned-key-problem (adapter key modifiers locks event)
+  (let ((action (list :kind :press :key key :mods modifiers :locks locks :event (or event :tap))))
+    (cond ((eq adapter :foot) (foot-e2e-press-unavailable-reason action))
+          ((eq adapter :vt100) (e2e-vt100-press-problem action))
+          ((not (e2e-extended-key-mapped-p adapter key modifiers))
+           "no admitted stimulus on this adapter")
+          ((and (member event '(:hold-on :hold-off))
+                (not (e2e-escape-hold-p adapter '(:escape-hold t))))
+           "no independent held Escape calibration")
+          (t
+           ;; Ask the same shortcut policy as the live controller. A
+           ;; restorable action is allowed. Only a refusal blocks the key.
+           (nth-value 1
+             (case adapter
+               (:alacritty (alacritty-shortcut-restore action))
+               (:contour (contour-shortcut-restore action))
+               (:ghostty (ghostty-shortcut-restore action))
+               (:kitty (kitty-shortcut-restore action))
+               (:rio (rio-shortcut-restore action))
+               (:wezterm (wezterm-shortcut-restore action))))))))
+
 (defun e2e-key-stimulus-problems (adapter cases)
   (loop for case in cases append
-    (loop for (key modifiers) in (remove-duplicates
-                                  (append (getf case :extended-key-stimuli)
-                                          (when (and (not (eq adapter :vt100))
-                                                     (eq :x11 (getf (gethash adapter *e2e-adapters*) :display)))
-                                            (loop for (key mods) in (getf case :key-stimuli) collect (list key mods))))
-                                  :test #'equal)
-          unless (e2e-extended-key-mapped-p adapter key modifiers)
+    ;; Current selectors include every key with its lock state and event.
+    ;; Older selections carried only the extended keys and modifiers.
+    (loop for (key modifiers locks event) in (or (getf case :key-stimuli)
+                                                (getf case :extended-key-stimuli))
+          for problem = (e2e-planned-key-problem adapter key modifiers locks event)
+          when problem
             collect (list :status :not-executed :case (getf case :id) :adapter adapter
-                          :reason "no admitted stimulus on this adapter" :key key :modifiers modifiers))))
+                          :reason problem :key key :modifiers modifiers))))
 
-(defun e2e-check-key-stimuli (adapter cases work)
+(defun e2e-check-key-stimuli (adapter cases work &key record-gaps)
   (let ((problems (e2e-key-stimulus-problems adapter cases)))
     (when problems
+      ;; VT adapters report :unavailable at the action itself. Preserve
+      ;; that real result and the rest of the selection in an acquisition.
+      ;; A warm check that needs the complete stimulus set still refuses it.
+      (when (and record-gaps (eq :vt (getf (find-e2e-adapter adapter) :admission-policy)))
+        (write-data-forms problems (merge-pathnames "unavailable-stimuli.lisp" work) :if-exists :error)
+        (return-from e2e-check-key-stimuli problems))
       (write-data-forms (list (list :status :not-executed :stimuli problems))
                         (merge-pathnames "status.lisp" work) :if-exists :error)
       (control-fail "~A: ~S for ~A (~S)" (getf (first problems) :reason) (getf (first problems) :key)
@@ -30,7 +56,11 @@
   '((:kitty "xterm-kitty") (:alacritty "alacritty" "alacritty-direct")
     (:ghostty "xterm-ghostty" (:ncurses "xterm-256color"))
     (:foot "foot" "foot-direct") (:wezterm (:ncurses "xterm-256color") "wezterm")
-    (:rio "xterm-rio" "rio") (:contour "contour")))
+    (:rio "xterm-rio" "rio") (:contour "contour")
+    (:xterm (:ncurses "xterm") (:ncurses "xterm-256color"))
+    (:tmux (:ncurses "tmux-256color") (:ncurses "tmux"))
+    (:urxvt "rxvt-unicode" "rxvt-unicode-256color")
+    (:st (:ncurses "st") (:ncurses "st-256color"))))
 
 (defun e2e-terminfo-capability-names ()
   (remove-duplicates
@@ -54,7 +84,17 @@
                         :output :string :error-output :string :external-format :latin-1 :ignore-error-status t)
     (e2e-terminfo-capability-result capability output errors status)))
 
-(defun e2e-read-keyboard-terminfo (adapter term tput roots)
+(defun e2e-same-terminfo-p (previous adapter term provider file digest tput)
+  ;; Only a receipt from an earlier child of this replay can reach here.
+  ;; The lookup table is a property of the immutable entry and reader.
+  (and (eql 1 (getf previous :schema)) (eq :captured (getf previous :status))
+       (eq adapter (getf previous :adapter)) (equal term (getf previous :term))
+       (eq provider (getf previous :provider))
+       (uiop:string-prefix-p "/nix/store/" file) (uiop:string-prefix-p "/nix/store/" tput)
+       (equal file (getf previous :entry)) (equal digest (getf previous :sha256))
+       (equal tput (getf previous :tput))))
+
+(defun e2e-read-keyboard-terminfo (adapter term tput roots &optional previous)
   (let* ((entry (find term (cdr (assoc adapter *e2e-keyboard-terminfo*))
                       :key (lambda (entry) (if (consp entry) (second entry) entry)) :test #'equal))
          (provider (if (consp entry) (first entry) adapter))
@@ -67,16 +107,20 @@
       (return-from e2e-read-keyboard-terminfo
         (list :schema 1 :adapter adapter :term term :status :unavailable
               :reason "No pinned terminfo entry for the terminal's TERM")))
-    (let ((digest (e2e-sha256-file file))
-          (capabilities (remove nil (mapcar (lambda (cap) (e2e-read-terminfo-capability tput root term cap))
-                                             (e2e-terminfo-capability-names)))))
+    (let* ((digest (e2e-sha256-file file))
+           (path (namestring (truename file))) (reader (namestring (truename tput)))
+           (capabilities
+             (if (e2e-same-terminfo-p previous adapter term provider path digest reader)
+                 (getf previous :capabilities)
+                 (remove nil (mapcar (lambda (cap) (e2e-read-terminfo-capability tput root term cap))
+                                     (e2e-terminfo-capability-names))))))
       (unless (equal digest (e2e-sha256-file file)) (control-fail "Terminfo entry changed during capture"))
       (list :schema 1 :adapter adapter :term term :status :captured :provider provider
-            :entry (namestring (truename file)) :sha256 digest :tput (namestring (truename tput))
-            :capabilities capabilities))))
+            :entry path :sha256 digest :tput reader :capabilities capabilities))))
 
-(defun e2e-keyboard-terminfo-receipt (adapter case-id)
+(defun e2e-keyboard-terminfo-receipt (adapter case-id &optional previous)
   (when (and (assoc adapter *e2e-keyboard-terminfo*) (uiop:string-prefix-p "kitty-keyboard-protocol/" case-id))
     (e2e-read-keyboard-terminfo adapter (uiop:getenv "TERM") (uiop:getenv "TTEST_TERMINFO_TPUT")
-                               (loop for provider in '(:kitty :alacritty :ghostty :foot :wezterm :rio :contour :ncurses)
-                                     collect (cons provider (uiop:getenv (format nil "TTEST_TERMINFO_~A" provider)))))))
+                               (loop for provider in '(:kitty :alacritty :ghostty :foot :wezterm :rio :contour :urxvt :ncurses)
+                                     collect (cons provider (uiop:getenv (format nil "TTEST_TERMINFO_~A" provider))))
+                               previous)))

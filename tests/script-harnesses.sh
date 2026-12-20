@@ -9,6 +9,8 @@ python3 -IB "$root/tests/cadr-canary-generation.py" unit
 python3 -IB "$root/tests/cadr-gate.py"
 python3 -IB "$root/tests/e2e-legacy.py"
 python3 -IB "$root/tests/e2e-dispatch-io-gate.py"
+python3 -IB "$root/tests/matrix-acquire.py"
+python3 -IB "$root/tests/foot-text.py"
 python3 -IB "$root/tests/evidence.py"
 python3 -IB "$root/tests/serve-pilot.py"
 python3 -IB "$root/tests/serve-client-launcher.py"
@@ -22,6 +24,9 @@ export XDG_STATE_HOME="$work/state"
 unset TTEST_RUN_DIR
 mkdir -p "$work/scripts" "$work/subjects" "$work/bin" "$work/mocks"
 if [[ $(uname -s) == Linux ]]; then
+    mkdir "$work/vt100-text"
+    cc -Wall -Wextra -Werror -O2 "$root/tests/vt100-text.c" -o "$work/vt100-text/check"
+    (cd "$work/vt100-text" && ./check)
     python3 -IB "$root/tests/netns-contract.py" self-test
     python3 -IB "$root/tests/genera-vault-canary.py" self-test
     python3 -IB "$root/tests/genera-tap-canary.py" pure
@@ -356,12 +361,13 @@ fi
 )
 
 dev_root="$work/dev env root"
-mkdir -p "$dev_root/scripts" "$dev_root/nix" "$dev_root/tests" "$dev_root/results" "$work/dev-env-bin"
+mkdir -p "$dev_root/scripts/xkb/symbols" "$dev_root/nix" "$dev_root/tests" "$dev_root/results" "$work/dev-env-bin"
 cp "$root/scripts/dev-env" "$dev_root/scripts/dev-env"
 printf '{ }\n' >"$dev_root/flake.nix"
 printf '{}\n' >"$dev_root/flake.lock"
 printf '{ }\n' >"$dev_root/nix/one.nix"
 printf 'int main(void){return 0;}\n' >"$dev_root/scripts/e2e-xinput.c"
+printf 'fixture\n' >"$dev_root/scripts/xkb/symbols/ttest"
 printf '#!/bin/sh\n' >"$dev_root/scripts/check-common-term-pin.sh"
 printf 'pass\n' >"$dev_root/scripts/e2e-dispatch.py"
 printf 'int x;\n' >"$dev_root/tests/supervisor-stop-barrier.c"
@@ -379,6 +385,7 @@ url=${url%#default}
 case "$url" in *[!A-Za-z0-9/._~%-]*) exit 67 ;; esac
 flake=$(printf '%b' "${url//%/\\x}")
 [ -f "$flake/flake.nix" ] && [ -f "$flake/nix/one.nix" ] && [ -f "$flake/scripts/e2e-dispatch.py" ] &&
+  [ -f "$flake/scripts/xkb/symbols/ttest" ] &&
   [ ! -e "$flake/results" ] || exit 66
 [ -z "${DEV_ENV_NIX_FAIL:-}" ] || exit 9
 generation=1
@@ -443,6 +450,9 @@ printf 'int x;\n' >"$dev_root/tests/supervisor-stop-barrier.c"
 printf 'fail\n' >"$dev_root/scripts/e2e-dispatch.py"
 [ "$(dev_env --print-key)" != "$key" ]
 printf 'pass\n' >"$dev_root/scripts/e2e-dispatch.py"
+printf 'changed\n' >"$dev_root/scripts/xkb/symbols/ttest"
+[ "$(dev_env --print-key)" != "$key" ]
+printf 'fixture\n' >"$dev_root/scripts/xkb/symbols/ttest"
 printf 'changed\n' >"$dev_root/results/run.lisp"
 [ "$(dev_env --print-key)" = "$key" ]
 printf 'garbage\n' >"$cache/env.sh"

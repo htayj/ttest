@@ -55,5 +55,21 @@
 (defmethod e2e-discover-window ((adapter (eql :contour)) context)
   (prog1 (e2e-x11-discover context) (e2e-check-confined-terminal context)))
 (defmethod e2e-text-rectangle ((adapter (eql :contour)) context probe) (e2e-x11-text-rectangle context probe))
-(defmethod e2e-action ((adapter (eql :contour)) context action) (e2e-x11-action adapter context action))
+(defun contour-shortcut-restore (action)
+  ;; Contour 0.8.0.9335 defaults from "contour generate config". Opening
+  ;; a second pane launches another copy of the same selected-case child,
+  ;; violating the one-child transport and receipt identity.
+  (let ((key (getf action :key)))
+    (cond ((e2e-x11-shortcut-p action '(:control :shift))
+           (case key
+             (:space '(:kind :press :key :i :mods nil :event :tap))
+             (:u '(:kind :press :key :escape :mods nil :event :tap)) ; hint mode
+             (:minus '(:kind :press :key :digit-0 :mods (:control) :event :tap))
+             ((:q :x) (values nil "Contour binds this shortcut to closing the measured pane or application"))
+             ((:e :o :n :t) (values nil "Contour binds this shortcut to launching another terminal child"))))
+          ((and (eq key :period) (e2e-x11-shortcut-p action '(:control :alt)))
+           '(:kind :press :key :period :mods (:control :alt) :event :tap)))))
+
+(defmethod e2e-action ((adapter (eql :contour)) context action)
+  (e2e-x11-shortcut-action adapter context action #'contour-shortcut-restore))
 (defmethod e2e-capture ((adapter (eql :contour)) context request) (e2e-x11-capture context request))

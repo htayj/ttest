@@ -4,9 +4,9 @@
   '("000000" "cd0000" "00cd00" "cdcd00" "0000ee" "cd00cd" "00cdcd" "e5e5e5"
     "7f7f7f" "ff0000" "00ff00" "ffff00" "5c5cff" "ff00ff" "00ffff" "ffffff"))
 
-(defun e2e-x11-command (argv &key (ignore-error-status nil))
+(defun e2e-x11-command (argv &key (ignore-error-status nil) (external-format :default))
   (uiop:run-program (e2e-supervised-command (append '("timeout" "5") argv)) :output :string :error-output :string
-                    :ignore-error-status ignore-error-status))
+                    :external-format external-format :ignore-error-status ignore-error-status))
 
 (defun e2e-primary-drain (stream buffer &optional (limit 1024))
   (when stream
@@ -311,28 +311,67 @@
   (let* ((inset (e2e-context-value context :x11-inset 0))
          (spare (e2e-context-value context :x11-spare 0))
          (old (e2e-context-value context :text-rectangle))
+         (zoom (e2e-context-value context :x11-font-change))
          (rows (first (or geometry (e2e-context-value context :geometry) '(24 80))))
          (cols (second (or geometry (e2e-context-value context :geometry) '(24 80))))
          (text-width (- width (* 2 inset) spare))
          (top (e2e-context-value context :x11-top 0))
          (text-height (- height (* 2 inset) spare top))
-         (cw (if old (getf old :cell-width) (/ text-width cols)))
-         (ch (if old (getf old :cell-height) (/ text-height rows))))
+         (cw (if (and old (not zoom)) (getf old :cell-width) (/ text-width cols)))
+         (ch (if (and old (not zoom)) (getf old :cell-height) (/ text-height rows))))
+    ;; A terminal that resizes around the same grid on a font shortcut
+    ;; may adjust its cell metrics by one step in the requested direction.
+    (when zoom
+      (let ((direction (car zoom)) (origin (cdr zoom)))
+        (unless (and (integerp cw) (integerp ch)
+                     (<= 0 (* direction (- cw (getf origin :cell-width))) 2)
+                     (<= 0 (* direction (- ch (getf origin :cell-height))) 4))
+          (control-fail "Unexpected X11 client size during font adjustment: ~Dx~D" width height))))
     (unless (and (integerp cw) (integerp ch) (plusp cw) (plusp ch)
                  (zerop (mod text-width cw)) (zerop (mod text-height ch)))
       (control-fail "Nonintegral X11 text grid"))
     (list :x inset :y (+ inset top) :width text-width :height text-height :cell-width cw :cell-height ch)))
 
-(defun e2e-x11-size-observation (context width height)
-  (let* ((rect (e2e-x11-rectangle context width height))
+(defun e2e-x11-text-child (context width height &optional (cell-height 1))
+  ;; Require a full client at startup. During a resize only the same
+  ;; borderless child may leave less than a cell below its last row.
+  (let ((parent (getf (e2e-context-value context :window) :id))
+        (id (e2e-context-value context :x11-text-child))
+        (deadline (deadline-after 0.25)))
+    (loop for child = (e2e-x11-request-form context (list "text-child" parent))
+          do (unless (and (recognized-plist-p child '(:id :width :height :client-width :client-height))
+                          (typep (getf child :id) '(integer 1))
+                          (or (null id) (eql id (getf child :id)))
+                          (eql width (getf child :client-width))
+                          (eql height (getf child :client-height))
+                          (typep (getf child :width) '(integer 1))
+                          (typep (getf child :height) '(integer 1)))
+               (control-fail "X11 text child disagrees with its client or startup identity"))
+             (when (and (= width (getf child :width))
+                        (<= 0 (- height (getf child :height)) (1- cell-height)))
+               (return child))
+             ;; The terminal sees the parent ConfigureNotify before it
+             ;; resizes the child, particularly on external restoration.
+             (unless (and id (e2e-context-value context :geometry-token) (plusp (seconds-until deadline)))
+               (control-fail "X11 text child did not settle inside its client"))
+             (sleep 0.005))))
+
+(defun e2e-x11-size-observation (context width height &key live)
+  (let* ((ch (getf (e2e-context-value context :text-rectangle) :cell-height))
+         (child (and (e2e-context-value context :x11-text-child)
+                     (or live (and (e2e-context-value context :geometry-token)
+                                   (not (zerop (mod height ch)))))
+                     (e2e-x11-text-child context width height ch)))
+         (rect (e2e-x11-rectangle context width (if child (getf child :height) height)))
          (geometry (list (/ (getf rect :height) (getf rect :cell-height))
                          (/ (getf rect :width) (getf rect :cell-width)))))
-    (list :geometry geometry :rectangle rect :client (list 0 0 width height))))
+    (list* :geometry geometry :rectangle rect :client (list 0 0 width height)
+           (when child (list :text-child child)))))
 
 (defun e2e-x11-measure-geometry (adapter context)
   (declare (ignore adapter))
   (let* ((id (e2e-x11-check-window context)) (g (e2e-x11-window-geometry context id)))
-    (e2e-x11-size-observation context (third g) (fourth g))))
+    (e2e-x11-size-observation context (third g) (fourth g) :live t)))
 
 (defun e2e-x11-observe-events (context)
   (let ((process (e2e-context-value context :x11-events)))
@@ -460,6 +499,9 @@
         (setf (e2e-context-value context :pending-lock-restore) pending
               (e2e-context-value context :x11-lock-restoration) (list :before before :after after))))))
 
+;; Bound by adapters whose keyboard is scanned by firmware.
+(defvar *e2e-x11-tap-hold-ms* nil)
+
 (defun e2e-x11-action (adapter context action)
   (when (member (getf action :kind) '(:press :mouse :paste :focus :resize :keyboard-fixture))
     (incf (e2e-context-value (e2e-x11-owner context) :x11-action-ordinal 0)))
@@ -472,12 +514,153 @@
       (ignore-errors (e2e-x11-release-all context))
       (list :status :error :observed nil :reason (princ-to-string condition)))))
 
+(defun e2e-x11-shortcut-p (action modifiers)
+  (and (eq :press (getf action :kind)) (eq :tap (getf action :event))
+       (null (getf action :locks))
+       (= (length modifiers) (length (getf action :mods)))
+       (subsetp modifiers (getf action :mods))))
+
+(defun e2e-x11-claim-selection (context selection)
+  ;; The private display has no clipboard manager. Require a change
+  ;; of ownership on every read, even when selecting an empty screen.
+  (let* ((name (control-enum-name selection))
+         (marker (print-nonce))
+         (deadline (deadline-after 1))
+         (owner (e2e-launch-owned-program (list "xclip" "-quiet" "-selection" name "-in")
+                                          :input :stream :output nil :error-output :stream)))
+    (setf (e2e-context-value context :x11-clipboard) owner)
+    (write-string marker (uiop:process-info-input owner))
+    (close (uiop:process-info-input owner))
+    (loop for reply = (e2e-primary-command (list "xclip" "-selection" name "-out") deadline owner)
+          until (and (eql 0 (getf reply :status)) (equal marker (getf reply :stdout)))
+          do (unless (and (uiop:process-alive-p owner) (plusp (seconds-until deadline)))
+               (control-fail "Could not acquire the screen selection")))
+    (let ((id (getf (e2e-x11-input-state) selection)))
+      (unless (and (plusp id) (uiop:process-alive-p owner)) (control-fail "Lost screen selection marker"))
+      id)))
+
+(defun e2e-x11-selection-click (context)
+  ;; Alacritty 0.17 and Rio 0.5 classify presses less than 400 and
+  ;; 300 ms apart, respectively, as multi-clicks even across the window.
+  ;; They use application dispatch times. Leave room for X11 and render
+  ;; latency or a Ctrl+double-click can silently skip block selection.
+  (let ((after (e2e-context-value context :selection-click-after)))
+    (when after (sleep (seconds-until after))))
+  (e2e-x11-device context :button "1" t)
+  (setf (e2e-context-value context :selection-click-after) (deadline-after 0.55)))
+
+(defun e2e-x11-selection-control (context event)
+  ;; Control release must reach the client before marking the start of
+  ;; Copy. XRecord reports device and delivery events on separate streams.
+  (let* ((ack (e2e-x11-press context (list :kind :press :key :control-left :event event)))
+         (observed (getf ack :observed)))
+    (unless (and (eq :ok (getf ack :status)) (getf observed :focus)
+                 (getf (getf observed :delivery) :proved))
+      (control-fail "Could not verify Control ~A during screen selection" event))))
+
+(defun e2e-x11-select-rectangle (context rect)
+  ;; Ctrl+drag selects physical cells, including empty rows. An ordinary
+  ;; drag joins wrapped lines and can discard the bottom of the screen.
+  (e2e-x11-mouse-position context '(:pixel 1 5))
+  (unwind-protect
+       (progn
+         (e2e-x11-selection-control context :down)
+         (e2e-x11-selection-click context)
+         (unwind-protect
+              (progn
+                (sleep 0.05)
+                (e2e-x11-mouse-position context '(:cell 12 40))
+                (sleep 0.05)
+                (e2e-x11-mouse-position context (list :pixel (- (getf rect :width) 2)
+                                                     (- (getf rect :height) 5)))
+                (sleep 0.05))
+           (e2e-x11-device context :button "1" nil)))
+    (e2e-x11-selection-control context :up)))
+
+(defun e2e-x11-screen-selection (adapter context)
+  (let* ((caps (e2e-context-value context :admitted-capabilities))
+         (selection :clipboard)
+         (rect (e2e-context-value context :text-rectangle))
+         (copy nil) (raw nil) (marker nil))
+    (unless (and (member adapter '(:alacritty :rio))
+                 (e2e-context-value context :admitted) (e2e-context-value context :native-text)
+                 (native-text-profile-p adapter (e2e-context-value context :render-profile))
+                 (getf caps :key) (getf caps :mouse-pixel)
+                 (not (e2e-context-value context :xinput-owner))
+                 (not (e2e-x11-active-fixture context)))
+      (control-fail "No admitted rectangular text selection"))
+    (flet ((check-window ()
+             (let ((measurement (e2e-x11-measure-geometry adapter context)))
+               (unless (and (equal '(24 80) (getf measurement :geometry))
+                            (equal rect (getf measurement :rectangle)) (e2e-x11-focused-p context))
+                 (control-fail "Window changed during screen selection")))))
+      (check-window)
+      (e2e-x11-assert-input-released)
+      (unwind-protect
+           (progn
+             (setf marker (e2e-x11-claim-selection context selection))
+             (e2e-x11-select-rectangle context rect)
+             ;; PRIMARY need not change when the selected rows are blank.
+             ;; Use the explicit Copy binding and prove its delivery.
+             (let ((ack (e2e-x11-action adapter context '(:kind :press :key :c :mods (:control :shift) :event :tap))))
+               (setf copy (getf ack :observed))
+               (unless (and (eq :ok (getf ack :status)) (getf copy :focus) (getf (getf copy :delivery) :proved))
+                 (control-fail "Could not prove delivery of Copy to ~A" adapter)))
+             (let* ((owner (e2e-calibration-wait
+                            (lambda () (let ((id (getf (e2e-x11-input-state) selection)))
+                                         (and (plusp id) (/= id marker) id))) 1))
+                    ;; Preserve the exact bytes. Only the calibrated
+                    ;; reader can decode the admitted UTF-8 repertoire.
+                    (text (e2e-x11-command (list "xclip" "-selection" (control-enum-name selection) "-out")
+                                           :external-format :latin-1)))
+               (unless (= owner (getf (e2e-x11-input-state) selection))
+                 (control-fail "Selection owner changed during screen copy"))
+               (setf raw (map 'octet-vector #'char-code text))))
+        (e2e-x11-release-clipboard context)
+        (check-window)
+        ;; Dismiss the highlight before the test continues or takes a picture.
+        (e2e-x11-mouse-position context '(:cell 12 40))
+        (e2e-x11-selection-click context)
+        (e2e-x11-device context :button "1" nil)
+        ;; The terminal may own both selections after copying to CLIPBOARD.
+        (dolist (key '(:primary :clipboard))
+          (when (plusp (getf (e2e-x11-input-state) key))
+            (unwind-protect (e2e-x11-claim-selection context key)
+              (e2e-x11-release-clipboard context))))
+        (e2e-x11-assert-input-released))
+      (check-window)
+      (list :status :ok
+            :observed (list* :selection selection :released t :bytes raw
+                             :window (list :id (e2e-x11-window-number context) :pid (e2e-context-value context :pid))
+                             copy)))))
+
+(defun e2e-x11-shortcut-action (adapter context action shortcut)
+  ;; Keep the terminal's bindings active while measuring the key. Undo
+  ;; local UI changes only after all input assertions finish, before the
+  ;; normal keyboard state, focus, geometry and CPR reset checks.
+  (when (eq :finish-case (getf action :kind))
+    (dolist (restore (e2e-context-value context :shortcut-restores))
+      (let* ((ack (e2e-x11-action adapter context restore))
+             (delivery (getf (getf ack :observed) :delivery)))
+        (unless (and (eq :ok (getf ack :status)) (getf delivery :proved))
+          (control-fail "Could not verify ~A shortcut cleanup" adapter))))
+    (setf (e2e-context-value context :shortcut-restores) nil))
+  (multiple-value-bind (restore refusal) (funcall shortcut action)
+    (if refusal
+        (list :status :unavailable :observed nil :reason refusal)
+        (let ((ack (e2e-x11-action adapter context action)))
+          (when (and restore (eq :ok (getf ack :status))
+                     (getf (getf (getf ack :observed) :delivery) :proved))
+            (pushnew restore (e2e-context-value context :shortcut-restores) :test #'equal))
+          ack))))
+
 (defun e2e-x11-perform-action (adapter context action)
-  (declare (ignore adapter))
   (handler-case
       (let ((kind (getf action :kind)))
         (e2e-x11-check-window context)
         (case kind
+          (:screen-selection
+           (return-from e2e-x11-perform-action (e2e-x11-screen-selection adapter context)))
           (:release-all (e2e-x11-release-all context))
           (:finish-input (e2e-x11-release-clipboard context))
           (:finish-case
@@ -549,69 +732,12 @@
       (ignore-errors (e2e-x11-release-all context))
       (list :status :error :observed nil :reason (princ-to-string condition)))))
 
-(defun e2e-animation-data (path)
-  (with-open-file (stream path)
-    (let ((*read-eval* nil))
-      (prog1 (read stream)
-        (unless (eq :eof (read stream nil :eof)) (control-fail "Extra animation metadata"))))))
-
-(defun e2e-animation-helper-timeout (animation)
-  (+ 4 (animation-capture-budget-seconds (getf animation :frames) (getf animation :interval-ms))))
-
 (defun e2e-x11-animation (context request)
-  (let* ((start (get-internal-real-time))
-         (epoch (e2e-context-value context :geometry-epoch 0))
-         (animation (copy-list (getf request :animation)))
-         (name (e2e-x11-safe-name (getf request :name)))
-         (relative (format nil "captures/~A.gif" name))
-         (poster (format nil "captures/~A-poster.png" name))
-         (path (merge-pathnames relative (e2e-context-value context :work-directory)))
-         (stem (namestring (make-pathname :type nil :defaults path)))
-         (rect (copy-list (e2e-context-value context :text-rectangle)))
-         (crop (list (getf rect :x) (getf rect :y) (getf rect :width) (getf rect :height)))
-         (id nil))
-    (setf (getf animation :region) (coerce (getf animation :region) 'list))
-    (unless (and (animation-options-p animation) (eql epoch (getf request :geometry-epoch)))
-      (control-fail "Invalid animation request or stale geometry epoch"))
-    (setf id (e2e-x11-check-window context))
-    (unless (and (= epoch (e2e-context-value context :geometry-epoch 0))
-                 (equal rect (e2e-context-value context :text-rectangle)))
-      (control-fail "Geometry changed before animation"))
-    (ensure-directories-exist path)
-    (multiple-value-bind (output errors status)
-        (uiop:run-program
-         (e2e-supervised-command
-          (append (list "timeout" (format nil "~,3F" (e2e-animation-helper-timeout animation))
-                        "bash" (namestring (merge-pathnames "scripts/capture-animation.sh" (system-root)))
-                        "--admitted" "--window" id "--crop" (format nil "~{~D~^,~}" crop)
-                        "--epoch" (princ-to-string epoch)
-                        "--encode-limit" (princ-to-string *e2e-animation-encode-limit-seconds*))
-                  (rest (capture-command-arguments nil stem animation))))
-         :output :string :error-output :string :ignore-error-status t)
-      (declare (ignore output))
-      (unless (zerop status) (control-fail "Animation helper exited ~D: ~A" status errors)))
-    (e2e-x11-check-window context)
-    (unless (and (= epoch (e2e-context-value context :geometry-epoch 0))
-                 (equal rect (e2e-context-value context :text-rectangle)))
-      (control-fail "Geometry changed during animation"))
-    (let* ((analysis (e2e-animation-data (concatenate 'string stem ".animation.lisp")))
-           (times (e2e-animation-data (concatenate 'string stem ".timestamps.lisp")))
-           (capture (list :elapsed-ms (round (* 1000 (/ (- (get-internal-real-time) start)
-                                                        internal-time-units-per-second)))
-                          :retry-count 0 :crop crop :geometry-epoch epoch :timestamps-ms times)))
-      (unless (and (animation-analysis-p analysis) (capture-metadata-p capture)
-                   (= (length times) (getf animation :frames))
-                   (every #'< times (rest times))
-                   (= (- (car (last times)) (first times)) (getf analysis :duration-ms))
-                   (loop for key in '(:frames :interval-ms :period-ms :region)
-                         always (equal (getf animation key) (getf analysis key))))
-        (control-fail "Invalid acquired animation metadata"))
-      (dolist (file (list relative poster))
-        (e2e-owned-file (e2e-context-value context :work-directory) file))
-      (e2e-register-capture-file context relative)
-      (e2e-register-capture-file context poster)
-      (list :path relative :poster poster :crop crop :geometry-epoch epoch
-            :sha256 (e2e-sha256-file path) :animation analysis :capture capture))))
+  (e2e-admitted-animation context request
+                          (lambda (crop)
+                            (declare (ignore crop))
+                            (list "--window" (e2e-x11-check-window context)))
+                          (lambda () (e2e-x11-check-window context))))
 
 (defun e2e-x11-capture-frame (context id crop deadline)
   (let ((digest (e2e-x11-request context (list* "capture" id crop) deadline)))
@@ -1257,7 +1383,7 @@
 (defun e2e-x11-render-profile-p (adapter profile)
   (case profile
     (:m3-static t)
-    (:m4-glyph (not (member adapter '(:rio :contour))))
+    (:m4-glyph (not (member adapter '(:rio :contour :tmux))))
     (:m3-blink (eq adapter :xterm))))
 
 (defun e2e-glyph-profile-p (context)
@@ -1315,7 +1441,8 @@
 
 (defun e2e-x11-policy-sources (adapter)
   (loop for relative in (remove-duplicates
-           (append (when (member adapter '(:kitty :wezterm :xterm :st :urxvt)) '("src/link-readback.lisp"))
+           (append (when (member adapter '(:kitty :wezterm :xterm :st :urxvt :alacritty :rio :tmux))
+                     '("src/link-readback.lisp"))
                    (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
                  "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                  "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
@@ -1324,7 +1451,8 @@
                  "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"
                  "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
                  "src/e2e/x11-input.lisp" "scripts/e2e-xrecord.c" "scripts/xkb/symbols/ttest"
-                 "scripts/xkb/keymap/hyper-meta.xkb" "scripts/xkb/keymap/second-group.xkb"
+                 "scripts/xkb/keymap/hyper-meta.xkb" "scripts/xkb/keymap/extended-keys.xkb"
+                 "scripts/xkb/keymap/second-group.xkb"
                  "scripts/capture-animation.sh")) :test #'equal)
         collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
 
@@ -1472,7 +1600,7 @@
            (policy (when (e2e-context-value context :render-policy) (e2e-policy-data context)))
            (revision (if policy (getf policy :adapter-rev) (canonical-fingerprint sources)))
            (helpers (mapcar #'e2e-display-helper-pin
-                            (if wayland '("wtype" "wl-copy" "wl-paste" "grim" "swaymsg" "fc-list" "bash")
+                            (if wayland '("ttest-e2e-wayland-seat" "wl-copy" "wl-paste" "grim" "swaymsg" "fc-list" "bash")
                                 '("xdotool" "xclip" "import" "fc-list" "ttest-e2e-xevent" "bash"))))
            (palette (e2e-context-value context :observed-palette))
            (semantic (or policy (list :schema 1 :terminal adapter :adapter-rev revision :template-rev revision
@@ -1649,7 +1777,8 @@
            (unless (zerop (getf record :terminal-exit))
              (push "Terminal exited nonzero after successful calibration child" (getf record :limitations))))
       (unwind-protect (e2e-x11-stop context)
-        (when process (e2e-stop-process process))))
+        (unwind-protect (when process (e2e-stop-process process))
+          (e2e-cleanup-adapter adapter context))))
     (setf (getf record :cleanup) :verified)
     (write-data-forms (list record) (merge-pathnames "admission.lisp" work) :if-exists :error)
     record))

@@ -5,7 +5,8 @@
 (defmethod e2e-build-route-policy :before ((display (eql :x11)) (adapter (eql :kitty)) subject context job)
   (declare (ignore subject))
   (setf (e2e-context-value context :native-readback)
-        (link-readback-standard-p (getf (getf job :options) :standard))))
+        (or (e2e-context-value context :native-text)
+            (link-readback-standard-p (getf (getf job :options) :standard)))))
 
 (defmethod e2e-launch-spec ((adapter (eql :kitty)) subject context runner-argv)
   (declare (ignore subject))
@@ -31,5 +32,16 @@
 
 (defmethod e2e-discover-window ((adapter (eql :kitty)) context) (e2e-x11-discover context))
 (defmethod e2e-text-rectangle ((adapter (eql :kitty)) context probe) (e2e-x11-text-rectangle context probe))
-(defmethod e2e-action ((adapter (eql :kitty)) context action) (e2e-x11-action adapter context action))
+(defun kitty-shortcut-restore (action)
+  ;; Default kitty_mod shortcuts in kitty.conf. A second window or an
+  ;; interactive kitten takes input away from the selected test child.
+  (when (e2e-x11-shortcut-p action '(:control :shift))
+    (case (getf action :key)
+      ((:minus :equal) '(:kind :press :key :backspace :mods (:control :shift) :event :tap))
+      ((:enter :escape :t :n :f2) (values nil "Kitty binds this shortcut to launching a new window, tab or editor"))
+      (:w (values nil "Kitty binds this shortcut to closing the measured window"))
+      (:delete (values nil "Kitty binds this shortcut to resetting the active terminal")))))
+
+(defmethod e2e-action ((adapter (eql :kitty)) context action)
+  (e2e-x11-shortcut-action adapter context action #'kitty-shortcut-restore))
 (defmethod e2e-capture ((adapter (eql :kitty)) context request) (e2e-x11-capture context request))

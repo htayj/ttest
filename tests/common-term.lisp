@@ -86,6 +86,25 @@ common-term, a Common Lisp terminal, running on a private display with its built
         (is equal "0" (observer "ecma-48" "osc8-hyperlinks/cells/overwrite-clears-link#demo"))
         (is equal "0" (observer "osc8-hyperlinks" "ecma-48/reports/cpr-reply#answered"))))))
 
+(define-test common-term-text-policy
+  :parent common-term-adapter
+  (let* ((job '(:adapter :common-term))
+         (mixed '((:id "prerequisite") (:id "test" :native-text t))))
+    (true (getf (t::e2e-cold-job-policy job mixed) :batch-text-reader))
+    (is eq job (t::e2e-cold-job-policy job (list (first mixed))))
+    (false (getf job :batch-text-reader))
+    (false (getf (t::e2e-cold-job-policy '(:adapter :kitty) mixed) :batch-text-reader)))
+  (with-common-term-context (context work)
+    (setf (t::e2e-context-value context :native-text) t)
+    (t::e2e-build-x11-policy :common-term nil context)
+    (let* ((data (t::e2e-validate-x11-policy :common-term nil context))
+           (spec (t::e2e-launch-spec :common-term nil context '("runner"))))
+      (is eq :feed-done (getf (getf data :terminal-flags) :text-reader))
+      (is equal "┘┐┌└┼─├┤┴┬│£" (getf (getf data :terminal-flags) :text-graphics))
+      (is equal "text" (cdr (assoc "TTEST_COMMON_TERM_LINK_DUMP" (getf spec :env) :test #'equal)))
+      (setf (t::e2e-context-value context :native-text) nil)
+      (fail (t::e2e-validate-x11-policy :common-term nil context) t::protocol-error))))
+
 (define-test common-term-launch-refusals
   :parent common-term-adapter
   (dolist (display '(nil "" ":" "host:3" ":3.0" "/tmp/x"))
@@ -262,14 +281,19 @@ common-term, a Common Lisp terminal, running on a private display with its built
           (t::run-e2e run) e2e)
     run))
 
-(defun gate-role-policies (run role directory store)
-  (let* ((policy (t::canonical-semantic-config
+(defun gate-role-policies (catalog run role directory store)
+  (let* ((scopes (t::bound-resolution catalog (t::find-subject catalog (t::run-subject run))
+                                     (t::run-standard-id run)))
+         (policy (t::canonical-semantic-config
                   (list :render-policy
                         (list :class :bitmap-cpu :terminal-package
                               (list :file (format nil "~A/bin/common-term" store) :package (subseq store 44)
                                     :program "common-term" :sha256 (make-string 64 :initial-element #\d) :store store)))))
          (environment (t::run-environment run))
          (instances (loop for result in (t::run-results run) for ordinal from 1
+                          for entry = (first (gethash (t::result-behaviour-id result) scopes))
+                          for pin = (find (t::result-test-id result) (t::resolved-case-pins entry)
+                                          :test #'equal :key (lambda (case) (getf case :id)))
                           for id = (format nil "~A/~D/~D" *gate-run-id* role ordinal)
                           for path = (format nil "run.lisp.evidence/~A/semantic-config.lisp" id)
                           for file = (merge-pathnames path directory)
@@ -277,7 +301,8 @@ common-term, a Common Lisp terminal, running on a private display with its built
                                               (list :instance id :path path :sha256
                                                     (t::semantic-config-fingerprint (first (t::read-data-file file)))))
                           collect (list :id id :case (t::result-test-id result) :environment environment
-                                        :e2e (list :semantic-config record))))
+                                        :e2e (list :semantic-config record :aggregate *gate-run-id* :replay role
+                                                   :source-hash (getf pin :source-hash)))))
          (records (mapcar (lambda (i) (getf (getf i :e2e) :semantic-config)) instances)))
     (setf (getf environment :semantic-config-sha256) (getf (first records) :sha256)
           (getf (t::run-e2e run) :instances) instances
@@ -295,8 +320,8 @@ common-term, a Common Lisp terminal, running on a private display with its built
          (repeat (gate-run catalog (format nil "~A-repeat" id) :version version :store repeat-store
                                    :e2e (list :schema schema :cleanup :verified :paired-run id)))
          (ids (mapcar #'t::result-test-id (t::run-results run)))
-         (files (gate-role-policies run 1 directory policy-store))
-         (repeat-files (cons "run.lisp.repeat.lisp" (gate-role-policies repeat 2 directory repeat-store))))
+         (files (gate-role-policies catalog run 1 directory policy-store))
+         (repeat-files (cons "run.lisp.repeat.lisp" (gate-role-policies catalog repeat 2 directory repeat-store))))
     (gate-lock root)
     (t::write-run repeat repeat-path)
     (t::e2e-write-completion repeat-path (t::run-id repeat) ids repeat-files)

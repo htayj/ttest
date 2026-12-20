@@ -805,7 +805,7 @@
 
 (defparameter *input-step-kinds* '(:press :paste :mouse :focus :resize :keyboard-fixture :expect-input))
 
-(defparameter *input-keyboard-fixtures* '(:hyper-meta :second-group :autorepeat :multi-codepoint))
+(defparameter *input-keyboard-fixtures* '(:hyper-meta :second-group :autorepeat :multi-codepoint :extended-keys))
 
 (defparameter *original-input-keys*
   (append (loop for code from (char-code #\A) to (char-code #\Z)

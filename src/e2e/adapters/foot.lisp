@@ -20,7 +20,7 @@
         :pad '(0 0) :resize-by-cells t :decorations nil :cursor-blink nil
         :foreground "ffffff" :background "000000" :palette (copy-list *foot-e2e-palette*)
         :keyboard-layout "us" :repeat nil :paste :shift-insert-primary
-        :renderer :pixman :mouse nil))
+        :renderer :pixman :mouse :virtual-pointer))
 
 (defun foot-e2e-build-policy (context)
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
@@ -32,8 +32,10 @@
     (let* ((sources (loop for relative in '("src/e2e/adapter.lisp" "src/e2e/wayland.lisp"
                                            "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                                            "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
-                                           "src/e2e/adapters/foot.lisp" "scripts/e2e-wayland-receiver.c"
-                                           "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py")
+                                           "src/e2e/adapters/foot.lisp" "src/link-readback.lisp" "scripts/e2e-wayland-receiver.c"
+                                           "scripts/e2e-wayland-seat.c" "scripts/e2e-foot-text.py" "scripts/xkb/symbols/ttest"
+                                           "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"
+                                           "scripts/capture-animation.sh")
                           collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
            (revision (canonical-fingerprint sources))
            (data (list :schema 1 :terminal :foot :adapter-rev revision :template-rev revision
@@ -42,16 +44,20 @@
                        :foreground "ffffff" :background "000000" :palette (copy-list *foot-e2e-palette*)
                        :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us"
                        :render-profile (e2e-context-value context :render-profile :m3-static)
-                       :terminal-flags '(:standalone t :pad (0 0) :resize-by-cells t :decorations nil :cursor-blink nil :dpi-aware nil)
+                       :terminal-flags (append '(:standalone t :pad (0 0) :resize-by-cells t :decorations nil :cursor-blink nil :dpi-aware nil)
+                                               (when (e2e-context-value context :native-text)
+                                                 '(:text-reader :pipe-visible)))
                        :render-policy (list :font-family "DejaVu Sans Mono" :sources sources :renderer :pixman
                                             :terminal-package (e2e-program-pin "foot")
                                             :display '(:server :sway :backend :headless :screen (1920 1200) :scale 1 :xwayland nil)
                                             :environment '(:scope :owned :operator-display nil :operator-bus nil))
-                       :input-policy '(:paste :shift-insert-primary :repeat nil :holds nil :pointer nil :layout :us)
+                       :input-policy '(:paste :shift-insert-primary :repeat nil :holds nil :keyboard :virtual-keyboard
+                                       :fixtures (:hyper-meta :second-group :extended-keys) :pointer :virtual-pointer :layout :us)
                        :printer-policy '(:enabled nil) :printer-helper nil
                        :helper-pins (mapcar #'e2e-program-pin
-                                           '("sway" "swaymsg" "wtype" "wl-copy" "wl-paste" "grim" "fc-list" "bash"
-                                             "ttest-e2e-supervisor" "ttest-e2e-wayland-receiver")))))
+                                           '("sway" "swaymsg" "wl-copy" "wl-paste" "grim" "magick" "python3"
+                                             "fc-list" "bash" "ttest-e2e-supervisor" "ttest-e2e-wayland-receiver"
+                                             "ttest-e2e-wayland-seat")))))
       (setf data (e2e-portable-policy-data (e2e-pin-glyph-profile data context))
             (e2e-context-value context :render-policy)
             (%make-e2e-render-policy (copy-tree data) (semantic-config-fingerprint data)))
@@ -73,7 +79,15 @@
               (second geometry) (first geometry)
               (e2e-policy-value context :foreground "ffffff") (e2e-policy-value context :background "000000"))
       (loop for color in (e2e-policy-value context :palette *foot-e2e-palette*) for index from 0
-            do (format stream "~A~D=~A~%" (if (< index 8) "regular" "bright") (mod index 8) color)))
+            do (format stream "~A~D=~A~%" (if (< index 8) "regular" "bright") (mod index 8) color))
+      (when (e2e-context-value context :native-text)
+        (let* ((pin (find "python3" (getf (e2e-policy-data context) :helper-pins)
+                          :key (lambda (item) (getf item :program)) :test #'equal))
+               (helper (namestring (merge-pathnames "scripts/e2e-foot-text.py" (system-root)))))
+          (unless (and pin (not (find-if (lambda (c) (or (< (char-code c) 32) (find c "\"\\[]"))) helper)))
+            (control-fail "Foot visible text helper path unavailable"))
+          (format stream "~%[key-bindings]~%pipe-visible=[~A -IB \"~A\"] Control+Shift+F35~%"
+                  (getf pin :file) helper))))
     (setf (e2e-context-value context :foot-semantic-config) (foot-e2e-semantic-config)
           (e2e-context-value context :measure-geometry) #'foot-e2e-measure-geometry)
     (list :argv (append (list "foot" (format nil "--config=~A" config)
@@ -117,7 +131,18 @@
   (let* ((window (e2e-discover-window adapter context))
          (client (getf window :client))
          (metrics (e2e-context-value context :text-rectangle))
-         (cw (getf metrics :cell-width)) (ch (getf metrics :cell-height)))
+         (cw (getf metrics :cell-width)) (ch (getf metrics :cell-height))
+         (original (e2e-context-value context :foot-zoom-origin)))
+    ;; With resize-by-cells, a local font shortcut resizes the client
+    ;; around the existing grid. Accept only integral, one-step font
+    ;; changes during this input case. Reset and recheck before reuse.
+    (when original
+      (destructuring-bind (rows cols) (e2e-context-value context :geometry)
+        (setf cw (/ (third client) cols) ch (/ (fourth client) rows))
+        (unless (and (integerp cw) (integerp ch)
+                     (<= (abs (- cw (getf original :cell-width))) 1)
+                     (<= (abs (- ch (getf original :cell-height))) 2))
+          (control-fail "Unexpected Foot client size during font adjustment"))))
     (unless (and cw ch (zerop (mod (third client) cw)) (zerop (mod (fourth client) ch)))
       (control-fail "Foot measured geometry is not cell aligned"))
     (list :geometry (list (/ (fourth client) ch) (/ (third client) cw))
@@ -125,37 +150,153 @@
                            :cell-width cw :cell-height ch) :client client)))
 
 (defun foot-e2e-key-name (key)
-  (or (cdr (assoc key '((:enter . "Return") (:escape . "Escape") (:backspace . "BackSpace")
-                        (:page-up . "Prior") (:page-down . "Next") (:space . "space")
-                        (:shift-left . "Shift_L") (:control-left . "Control_L")
-                        (:alt-left . "Alt_L") (:super-left . "Super_L")
-                        (:kp-enter . "KP_Enter") (:kp-add . "KP_Add") (:kp-subtract . "KP_Subtract")
-                        (:kp-multiply . "KP_Multiply") (:kp-divide . "KP_Divide") (:kp-decimal . "KP_Decimal"))))
-      (let ((name (string-downcase (symbol-name key))))
-        (cond ((and (= (length name) 1) (alpha-char-p (char name 0))) name)
-              ((and (= (length name) 7) (equal (subseq name 0 6) "digit-")) (subseq name 6))
-              ((and (= (length name) 4) (equal (subseq name 0 3) "kp-"))
-               (concatenate 'string "KP_" (subseq name 3)))
-              ((member key '(:up :down :left :right :home :end :insert :delete :tab))
-               (string-capitalize name))
-              ((and (char= (char name 0) #\f) (ignore-errors (<= 1 (parse-integer name :start 1) 24)))
-               (string-upcase name))
-              (t (control-fail "Unrecognized foot key"))))))
+  (or (second (assoc key *control-xkb-key-symbols*))
+      ;; The navigation names designate the same physical keypad keys
+      ;; with Num Lock off.
+      (cdr (assoc key '((:kp-up . "KP_Up") (:kp-down . "KP_Down")
+                        (:kp-left . "KP_Left") (:kp-right . "KP_Right")
+                        (:kp-page-up . "KP_Prior") (:kp-page-down . "KP_Next")
+                        (:kp-home . "KP_Home") (:kp-end . "KP_End")
+                        (:kp-insert . "KP_Insert") (:kp-delete . "KP_Delete")
+                        (:kp-begin . "KP_Begin"))))))
 
-(defun foot-e2e-type (context key mods)
-  (let ((modifiers (mapcar (lambda (mod) (or (cdr (assoc mod '((:control . "ctrl") (:shift . "shift")
-                                                                (:alt . "alt") (:super . "logo"))))
-                                            (control-fail "Unknown modifier"))) mods)))
-    (e2e-wayland-run context
-      (append '("wtype" "-s" "30") (loop for mod in modifiers append (list "-M" mod))
-              (list "-k" (foot-e2e-key-name key))
-              (loop for mod in (reverse modifiers) append (list "-m" mod))
-              '("-s" "30")))))
+(defun foot-e2e-modifier-name (mod)
+  (foot-e2e-key-name (second (assoc mod *control-xkb-chord-keys*))))
+
+(defmethod e2e-extended-key-mapped-p ((adapter (eql :foot)) key modifiers)
+  (and (foot-e2e-key-name key) (every #'foot-e2e-modifier-name modifiers) t))
+
+(defun foot-e2e-press-unavailable-reason (action)
+  (let ((key (getf action :key)) (mods (getf action :mods)))
+    (cond ((not (eq (getf action :event :tap) :tap))
+           "Persistent keyboard holds and repeat are not admitted")
+          ((not (e2e-extended-key-mapped-p :foot key mods))
+           (format nil "No physical Foot key mapping for ~S with ~S" key mods))
+          ((and (eq key :n) (= (length mods) 2) (subsetp '(:control :shift) mods)
+                (null (getf action :locks)))
+           "Foot binds this shortcut to spawning another terminal")
+          ((member (foot-e2e-key-name key) (mapcar #'foot-e2e-modifier-name mods) :test #'equal)
+           "A key cannot be pressed while already held")
+          ((not (subsetp (getf action :locks) '(:caps-lock :num-lock)))
+           "Only Caps Lock and Num Lock are supported"))))
+
+(defun foot-e2e-key-gesture (key mods locks fixture)
+  ;; The seat validates every transition before injecting any event.
+  (let ((events nil))
+    (flet ((emit (sign name)
+             (unless name (control-fail "No XKB mapping for a Foot gesture"))
+             (push (concatenate 'string sign name) events)))
+      (dolist (lock locks)
+        (emit "+" (foot-e2e-key-name lock)) (emit "-" (foot-e2e-key-name lock)))
+      (dolist (mod mods) (emit "+" (foot-e2e-modifier-name mod)))
+      (emit "+" (foot-e2e-key-name key)) (emit "-" (foot-e2e-key-name key))
+      (dolist (mod (reverse mods)) (emit "-" (foot-e2e-modifier-name mod)))
+      (dolist (lock (reverse locks))
+        (emit "+" (foot-e2e-key-name lock)) (emit "-" (foot-e2e-key-name lock))))
+    (list* "keys" (if (eq fixture :second-group) 1 0) (nreverse events))))
+
+(defun foot-e2e-type (context key mods &optional locks (fixture (e2e-context-value context :foot-fixture)))
+  (let ((reply (e2e-wayland-seat-request context (foot-e2e-key-gesture key mods locks fixture))))
+    (unless (equal "ok" reply) (control-fail "Invalid Wayland keyboard reply: ~S" reply))))
+
+(defun foot-e2e-note-shortcut (context action)
+  (let ((key (getf action :key)) (mods (getf action :mods)))
+    (unless (or (getf action :locks) (e2e-context-value context :foot-fixture))
+      (cond ((and (equal mods '(:control)) (member key '(:equal :minus :kp-add :kp-subtract)))
+             (unless (e2e-context-value context :foot-zoom-origin)
+               (setf (e2e-context-value context :foot-zoom-origin)
+                     (e2e-context-value context :text-rectangle))))
+            ((and (member key '(:r :u)) (= 2 (length mods)) (subsetp '(:control :shift) mods))
+             (setf (e2e-context-value context :foot-local-mode) t))))))
+
+(defun foot-e2e-restore-shortcuts (context)
+  ;; A consumed shortcut must remain observable throughout the input
+  ;; assertion. Only perform cleanup when the child finishes the case.
+  (when (e2e-context-value context :foot-local-mode)
+    (foot-e2e-type context :escape nil)
+    (setf (e2e-context-value context :foot-local-mode) nil))
+  (let ((original (e2e-context-value context :foot-zoom-origin)))
+    (when original
+      (foot-e2e-type context :digit-0 '(:control))
+      (let ((deadline (deadline-after 2)))
+        (loop for measurement = (foot-e2e-measure-geometry :foot context)
+              until (equal (getf measurement :rectangle) original)
+              do (unless (plusp (seconds-until deadline)) (control-fail "Foot did not restore the font size"))
+                 (sleep 0.02)))
+      (setf (e2e-context-value context :text-rectangle) original
+            (e2e-context-value context :foot-zoom-origin) nil))))
 
 (defun foot-e2e-release-clipboard (context)
   (let ((process (e2e-context-value context :foot-clipboard)))
     (when process (e2e-stop-process process))
     (setf (e2e-context-value context :foot-clipboard) nil)))
+
+(defun foot-e2e-mouse-target (adapter context at)
+  (let* ((rect (e2e-context-value context :text-rectangle))
+         (cw (getf rect :cell-width)) (ch (getf rect :cell-height))
+         (width (getf rect :width)) (height (getf rect :height))
+         (kind (and (consp at) (first at)))
+         (lx (case kind
+               (:cell (and cw (integerp (third at)) (+ (* (1- (third at)) cw) (floor cw 2))))
+               (:pixel (and (integerp (second at)) (second at)))))
+         (ly (case kind
+               (:cell (and ch (integerp (second at)) (+ (* (1- (second at)) ch) (floor ch 2))))
+               (:pixel (and (integerp (third at)) (third at))))))
+    (unless (and (integerp lx) (integerp ly) (<= 0 lx) (< lx width) (<= 0 ly) (< ly height))
+      (control-fail "Foot mouse coordinate outside text: ~S" at))
+    (let* ((window (e2e-discover-window adapter context))
+           (crop (foot-e2e-capture-metadata-crop window))
+           (global (getf window :global))
+           (gx (+ (first global) lx))
+           (gy (+ (second global) ly)))
+      (unless (and (eql 1 (getf window :scale)) (getf window :mapped)
+                   (equal crop (list (getf rect :x) (getf rect :y) width height))
+                   (<= 0 gx) (< gx 1920) (<= 0 gy) (< gy 1200))
+        (control-fail "Foot window geometry invalid for pointer target"))
+      (values gx gy window))))
+
+(defun foot-e2e-mouse (adapter context action)
+  (unless (and context (e2e-context-value context :wayland-seat-process))
+    (return-from foot-e2e-mouse
+      '(:status :unavailable :observed nil :reason "No owned Wayland pointer")))
+  (when (getf action :mods)
+    (return-from foot-e2e-mouse
+      '(:status :unavailable :observed nil
+        :reason "Foot pointer actions with keyboard modifiers are not admitted")))
+  (handler-case
+      (let ((node (foot-e2e-find-node context)))
+        (unless (gethash "focused" node)
+          (return-from foot-e2e-mouse '(:status :error :observed nil :reason "Foot is not focused")))
+        (multiple-value-bind (gx gy window)
+            (foot-e2e-mouse-target adapter context (getf action :at))
+          (let ((event (getf action :event))
+                (button (getf action :button)))
+            (e2e-wayland-pointer-move context gx gy)
+            (case event
+              (:move nil)
+              (:down (e2e-wayland-pointer-button context button t))
+              (:up (e2e-wayland-pointer-button context button nil))
+              (:click
+               (e2e-wayland-pointer-button context button t)
+               (e2e-wayland-pointer-button context button nil))
+              ((:wheel-up :wheel-down) (e2e-wayland-pointer-wheel context event))
+              (otherwise (control-fail "Unsupported Foot pointer event: ~S" event)))
+            (let ((after (e2e-discover-window adapter context))
+                  (state (e2e-wayland-pointer-state context)))
+              (unless (and (gethash "focused" (foot-e2e-find-node context))
+                           (loop for key in '(:id :pid :scale :mapped :global :client)
+                                 always (equal (getf window key) (getf after key)))
+                           (eql gx (getf state :x)) (eql gy (getf state :y))
+                           (eql (getf state :held-mask)
+                                (loop for held in (e2e-context-value context :wayland-held-buttons)
+                                      sum (ecase held (:left 1) (:middle 2) (:right 4)))))
+                (control-fail "Foot window, focus, or pointer state changed during pointer action"))
+              ;; The helper reports its own state, not the client's receipt.
+              ;; The terminal response is read separately from the PTY.
+              '(:status :ok :observed (:focus t))))))
+    (error (condition)
+      (ignore-errors (e2e-wayland-pointer-release-all context))
+      (list :status :error :observed nil :reason (princ-to-string condition)))))
 
 (defmethod e2e-action ((adapter (eql :foot)) context action)
   (case (getf action :kind)
@@ -163,20 +304,32 @@
      (foot-e2e-release-clipboard context)
      '(:status :ok :observed nil))
     (:release-all
+     (setf (e2e-context-value context :foot-fixture) nil)
+     (e2e-wayland-pointer-release-all context)
      (foot-e2e-release-clipboard context)
      (e2e-stop-process (e2e-context-value context :foot-focus-sink-process))
      (setf (e2e-context-value context :foot-focus-sink-process) nil)
      '(:status :ok :observed nil))
     (:keyboard-fixture
-     '(:status :unavailable :observed nil :reason "Keyboard fixtures have no admitted Foot route"))
+     (let ((fixture (getf action :name)))
+       (unless (and context (e2e-context-value context :wayland-seat-process)
+                    (member fixture '(:second-group :hyper-meta :extended-keys)))
+         (return-from e2e-action
+           '(:status :unavailable :observed nil :reason "No admitted Foot keyboard fixture")))
+       (setf (e2e-context-value context :foot-fixture) fixture)
+       '(:status :ok :observed nil)))
     (:press
-     (when (getf action :locks)
-       (return-from e2e-action '(:status :unavailable :observed nil :reason "Foot has no admitted compound lock action")))
+     (unless (and context (e2e-context-value context :wayland-seat-process))
+       (return-from e2e-action '(:status :unavailable :observed nil :reason "No owned Wayland keyboard")))
+     (let ((reason (foot-e2e-press-unavailable-reason action)))
+       (when reason
+         (return-from e2e-action (list :status :unavailable :observed nil :reason reason))))
      (unless (gethash "focused" (foot-e2e-find-node context))
        (return-from e2e-action '(:status :error :observed nil :reason "Foot is not focused")))
-     (unless (eq (getf action :event :tap) :tap)
-       (return-from e2e-action '(:status :unavailable :observed nil :reason "Persistent keyboard holds and repeat are not admitted")))
-     (foot-e2e-type context (getf action :key) (getf action :mods))
+     (foot-e2e-type context (getf action :key) (getf action :mods) (getf action :locks))
+     (foot-e2e-note-shortcut context action)
+     (unless (gethash "focused" (foot-e2e-find-node context))
+       (control-fail "Foot lost focus during keyboard input"))
      '(:status :ok :observed (:focus t)))
     (:paste
      (unless (eq (getf action :selection :primary) :primary)
@@ -198,13 +351,15 @@
     (:focus
      (let* ((target (getf action :target))
             (node (if (eq target :terminal) (foot-e2e-find-node context)
-                      (let* ((sink (e2e-context-value context :foot-focus-sink))
-                             (candidate (and sink (find sink (e2e-wayland-tree context)
-                                                        :key (lambda (n) (gethash "id" n))))))
-                        (or (and candidate
-                                 (eql (gethash "pid" candidate) (e2e-context-value context :foot-focus-sink-pid))
-                                 candidate)
-                            (control-fail "Owned focus sink is unavailable"))))))
+                      (let ((sink (e2e-context-value context :foot-focus-sink)))
+                        (unless sink
+                          (return-from e2e-action '(:status :unavailable :observed nil :reason "No admitted owned focus sink")))
+                        (let ((candidate (find sink (e2e-wayland-tree context)
+                                               :key (lambda (n) (gethash "id" n)))))
+                          (or (and candidate
+                                   (eql (gethash "pid" candidate) (e2e-context-value context :foot-focus-sink-pid))
+                                   candidate)
+                              (control-fail "Owned focus sink is unavailable")))))))
        (e2e-wayland-sway context (format nil "[con_id=~D] focus" (gethash "id" node)))
        (unless (gethash "focused" (find (gethash "id" node) (e2e-wayland-tree context)
                                         :key (lambda (n) (gethash "id" n))))
@@ -234,13 +389,18 @@
                          (sleep 0.02))))
          (when (equal token (getf (e2e-context-value context :geometry-token) :token))
            (setf (e2e-context-value context :geometry-token) nil)))))
+    (:mouse
+     (foot-e2e-mouse adapter context action))
     (:finish-case
+     (setf (e2e-context-value context :foot-fixture) nil)
+     (foot-e2e-restore-shortcuts context)
+     (e2e-wayland-pointer-release-all context)
      (foot-e2e-release-clipboard context)
      (let ((startup-geometry (e2e-context-value context :startup-geometry)))
        (when (and startup-geometry (not (equal (e2e-context-value context :geometry) startup-geometry)))
          (e2e-action adapter context (list :kind :resize :rows (first startup-geometry) :cols (second startup-geometry)))))
      (e2e-action adapter context '(:kind :focus :target :terminal)))
-    (otherwise '(:status :unavailable :observed nil :reason "Foot pointer/other action observation channel is unavailable"))))
+    (otherwise '(:status :unavailable :observed nil :reason "Foot action observation channel is unavailable"))))
 
 (defun foot-e2e-capture-metadata-crop (window)
   (let ((global (getf window :global)) (client (getf window :client)))
@@ -248,8 +408,36 @@
       (control-fail "Foot capture is not the measured whole client"))
     client))
 
+(defun foot-e2e-animation (adapter context request)
+  (let (window events-before)
+    (e2e-admitted-animation
+     context request
+     (lambda (crop)
+       (unless (assoc "WAYLAND_DISPLAY" (e2e-context-value context :wayland-environment) :test #'equal)
+         (control-fail "Foot animation requires an owned Wayland display"))
+       (setf window (e2e-discover-window adapter context))
+       (unless (and (eql 1 (getf window :scale)) (getf window :mapped)
+                    (equal crop (foot-e2e-capture-metadata-crop window)))
+         (control-fail "Foot geometry changed before animation"))
+       (when (e2e-context-value context :wayland-event-process)
+         (setf events-before (length (e2e-wayland-observe-events context :measure nil))))
+       (list "--geometry" (format nil "~{~D~^,~}" (getf window :global))))
+     (lambda ()
+       (let ((after (e2e-discover-window adapter context)))
+         (unless (loop for key in '(:id :pid :scale :mapped :global :client)
+                       always (equal (getf window key) (getf after key)))
+           (control-fail "Foot window or geometry changed during animation")))
+       (when events-before
+         (let ((events (e2e-wayland-observe-events context :measure nil)))
+           (unless (and (<= events-before (length events))
+                        (every (lambda (event) (equal (getf event :change) "title"))
+                               (nthcdr events-before events)))
+             (control-fail "Owned compositor state changed during Foot animation")))))
+     (lambda (command) (e2e-wayland-command context command)))))
+
 (defmethod e2e-capture ((adapter (eql :foot)) context request)
-  (when (getf request :animation) (control-fail "Foot animation acquisition is not admitted"))
+  (when (getf request :animation)
+    (return-from e2e-capture (foot-e2e-animation adapter context request)))
   (let* ((name (getf request :name))
          (relative (and (stringp name) (plusp (length name))
                         (every (lambda (char) (or (alphanumericp char) (find char "-_"))) name)
@@ -335,7 +523,7 @@
                     (list :native (e2e-context-value context :wayland-geometry-proof)
                           :sway-events (reverse (e2e-context-value context :wayland-events))
                           :attribution :sampled :continuous-server-fence nil))
-              (push "Pointer and persistent key holds/repeat remain unavailable" (getf record :limitations))
+              (push "Persistent key holds/repeat and modifier-chorded pointer gestures remain unavailable" (getf record :limitations))
               (e2e-calibration-wait (lambda () (not (uiop:process-alive-p process))))
               (setf (getf record :terminal-exit) (uiop:wait-process process)
                     (getf record :child-exit) (parse-integer (string-trim '(#\Newline)

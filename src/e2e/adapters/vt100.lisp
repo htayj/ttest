@@ -7,10 +7,37 @@
 (defparameter *e2e-vt100-template*
   '(:simulator :terminal-simulator-flat :firmware ("23-061E2-00" "23-032E2-00" "23-033E2-00" "23-034E2-00")
     :character-rom "23-018E2-00" :avo nil :presentation :flat-nearest-neighbour :inset (5 5 5 5)
-    :cursor :firmware-blink :nvr :fresh-per-instance :flow-control :tty-ixon :line-rate 9600))
+    :cursor :firmware-blink :nvr :fresh-per-instance :flow-control :tty-ixon :line-rate 9600
+    :vt100-xonxoff "1"))
 
 (defparameter *e2e-vt100-input-policy*
-  '(:paste nil :repeat nil :layout :us :caps-lock nil :num-lock nil :tap-hold-ms 100))
+  '(:focus :x11 :mouse :x11 :paste nil :repeat nil :layout :us :caps-lock nil :num-lock nil
+    :tap-hold-ms 100 :altmode-ms 50))
+
+(defun e2e-vt100-flags (context)
+  (append (copy-tree *e2e-vt100-template*)
+          (when (e2e-context-value context :native-text) '(:text-reader :video-line))))
+
+;; terminal-simulator 0fe6abf, vt100/keyboard.c:keymap and common/sdl.c:special_key.
+;; F7 is Line Feed, F9 enters SET-UP and F11 is handled by the simulator
+;; (Ctrl+F11 exits it). Scroll Lock toggles NO SCROLL. Never send these
+;; as ordinary function keys. XON/XOFF are consumed by the admitted tty.
+(defun e2e-vt100-key-problem (key mods)
+  (cond ((not (subsetp mods '(:shift :control :alt :super)))
+         "The VT100 simulator has no mapping for this modifier")
+        ((and (member key '(:s :q)) (member :control mods))
+         "The VT100 serial line reserves Ctrl+S and Ctrl+Q for flow control")
+        ((not (or (assoc key *kitty-us-text-keys*)
+                  (member key '(:space :backspace :tab :enter :escape :delete
+                                :left :right :up :down :f1 :f2 :f3 :f4
+                                :kp-0 :kp-1 :kp-2 :kp-3 :kp-4 :kp-5 :kp-6 :kp-7 :kp-8 :kp-9
+                                :kp-enter :kp-decimal :kp-subtract
+                                :shift-left :shift-right :control-left :control-right
+                                :alt-left :alt-right :super-left :super-right))))
+         "No corresponding key on the admitted VT100 simulator keyboard")))
+
+(defmethod e2e-extended-key-mapped-p ((adapter (eql :vt100)) key modifiers)
+  (and (null (e2e-vt100-key-problem key modifiers)) (not (null (e2e-x11-key-designation key)))))
 
 (defun e2e-vt100-binary ()
   (let* ((path (or (uiop:getenv "TTEST_E2E_VT100")
@@ -36,10 +63,12 @@
                           "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                           "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp" "src/vt100-chart.lisp"
                           "goldens/vt100-chart/chart.lisp" "nix/terminal-simulator-flat.shader"
+                          "nix/terminal-simulator.nix" "nix/vt100-text.h" "src/link-readback.lisp"
                           "scripts/e2e-display.sh" "scripts/e2e-bus.sh" "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"
                           "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
                           "src/e2e/x11-input.lisp" "scripts/e2e-xrecord.c" "scripts/xkb/symbols/ttest"
-                          "scripts/xkb/keymap/hyper-meta.xkb" "scripts/xkb/keymap/second-group.xkb")
+                          "scripts/xkb/keymap/hyper-meta.xkb" "scripts/xkb/keymap/extended-keys.xkb"
+                          "scripts/xkb/keymap/second-group.xkb")
         collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
 
 (defun e2e-vt100-render-policy (pin shader)
@@ -69,7 +98,7 @@
                        :font-files (list (list "vt100" (getf pin :sha256))) :font-faces '("23-018E2-00")
                        :font-features '(:package-defaults t) :font-size 10 :dpi 96 :scale 1 :palette nil
                        :foreground "bdbdbd" :background "000000" :geometry '(24 80) :locale "C.UTF-8"
-                       :keyboard-layout "us" :render-profile :m4-glyph :terminal-flags (copy-tree *e2e-vt100-template*)
+                       :keyboard-layout "us" :render-profile :m4-glyph :terminal-flags (e2e-vt100-flags context)
                        :render-policy render :input-policy (copy-list *e2e-vt100-input-policy*)
                        :printer-policy '(:enabled nil) :printer-helper nil :helper-pins helpers
                        :glyph-profile-sha256 (vt100-glyph-profile-sha256 (e2e-vt100-chart-fingerprint) shader))))
@@ -87,7 +116,7 @@
                    (every (lambda (field) (member field data))
                           (set-difference *semantic-config-fields* *semantic-transient-fields*))
                    (sha256-string-p (getf data :adapter-rev)) (equal (getf data :adapter-rev) (getf data :template-rev))
-                   (equal (getf data :terminal-flags) *e2e-vt100-template*)
+                   (equal (getf data :terminal-flags) (e2e-vt100-flags context))
                    (equal (getf data :input-policy) *e2e-vt100-input-policy*)
                    (equal (getf data :font-files) (list (list "vt100" (getf current :sha256))))
                    (equal (getf data :font-faces) '("23-018E2-00")) (equal (getf data :font-features) '(:package-defaults t))
@@ -122,7 +151,11 @@
     (ensure-directories-exist state)
     (setf (getf spec :env)
           (append (getf spec :env)
+                  (when (eq :video-line (getf (e2e-policy-value context :terminal-flags nil) :text-reader))
+                    (list (cons "TTEST_VT100_TEXT" "1")))
                   (list (cons "SDL_VIDEODRIVER" "x11") (cons "SDL_VIDEO_X11_WINDOW_VISUALID" (e2e-vt100-root-visual)) (cons "SDL_AUDIODRIVER" "dummy")
+                        ;; Keep firmware flow control during the child's tty transitions.
+                        (cons "VT100_XONXOFF" (getf (e2e-policy-value context :terminal-flags nil) :vt100-xonxoff))
                         (cons "XDG_STATE_HOME" (namestring state))
                         (cons "SDL_VIDEO_X11_WMCLASS" (e2e-x11-safe-name (e2e-context-value context :window-class))))))
     spec))
@@ -159,19 +192,31 @@
 (defmethod e2e-text-rectangle ((adapter (eql :vt100)) context probe) (e2e-x11-text-rectangle context probe))
 (defmethod e2e-capture ((adapter (eql :vt100)) context request) (e2e-x11-capture context request))
 
+(defun e2e-vt100-press-problem (action)
+  (or (e2e-vt100-key-problem (getf action :key) (getf action :mods))
+      (when (or (not (eq :tap (getf action :event :tap))) (getf action :locks))
+        "The VT100 simulator admits taps without keyboard locks")))
+
 (defmethod e2e-action ((adapter (eql :vt100)) context action)
   (case (getf action :kind)
-    ((:mouse :paste :resize :keyboard-fixture)
+    ((:paste :resize :keyboard-fixture)
      '(:status :unavailable :observed nil :reason "The VT100 simulator has no admitted route for this action"))
+    (:mouse
+     (if (and context (getf (e2e-ready-capabilities context) (input-action-capability action)))
+         (e2e-x11-action adapter context action)
+         '(:status :unavailable :observed nil :reason "No calibrated X11 pointer for the VT100 simulator")))
     (:press
-     (if (and (eq :tap (getf action :event :tap)) (null (getf action :mods)) (null (getf action :locks)))
-         (let* ((base (remove-plist-key action :event))
-                (down (e2e-x11-action adapter context (list* :event :down base))))
-           (if (eq :ok (getf down :status))
-               (progn (sleep (/ (getf *e2e-vt100-input-policy* :tap-hold-ms) 1000))
-                      (e2e-x11-action adapter context (list* :event :up base)))
-               down))
-         '(:status :unavailable :observed nil :reason "Only unmodified taps are admitted on the VT100 simulator")))
+     (let ((mods (getf action :mods))
+           (problem (e2e-vt100-press-problem action)))
+       (if problem
+           (list :status :unavailable :observed nil :reason problem)
+           ;; SDL sends its own Escape prefix for Alt or GUI and waits
+           ;; 50 ms before reporting the main key to the firmware.
+           (let ((*e2e-x11-tap-hold-ms*
+                   (+ (getf *e2e-vt100-input-policy* :tap-hold-ms)
+                      (if (intersection mods '(:alt :super))
+                          (getf *e2e-vt100-input-policy* :altmode-ms) 0))))
+             (e2e-x11-action adapter context action)))))
     (otherwise (e2e-x11-action adapter context action))))
 
 (defun e2e-vt100-colors ()

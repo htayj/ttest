@@ -103,9 +103,12 @@
         (and (equal left-id right-id) (string> left-path right-path)))))
 
 (defun map-acquisitions (root function &key newest-first)
-  (let ((base (merge-pathnames "results/" root))
-        (seen (make-hash-table :test 'equal))
-        (entries (acquisition-index root)))
+  ;; Keep a single read scope for this traversal even outside the report CLI.
+  ;; Otherwise every primary and repeat rechecks the entire bundle tree.
+  (let* ((*read-memo* (or *read-memo* (make-read-memo)))
+         (base (merge-pathnames "results/" root))
+         (seen (make-hash-table :test 'equal))
+         (entries (acquisition-index root)))
     (loop for entry in (if newest-first (stable-sort entries #'newer-acquisition-entry-p) entries)
           for (relative kind purpose) = entry
           for parts = (split-path relative)

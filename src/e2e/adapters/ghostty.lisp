@@ -23,5 +23,20 @@
 
 (defmethod e2e-discover-window ((adapter (eql :ghostty)) context) (e2e-x11-discover context))
 (defmethod e2e-text-rectangle ((adapter (eql :ghostty)) context probe) (e2e-x11-text-rectangle context probe))
-(defmethod e2e-action ((adapter (eql :ghostty)) context action) (e2e-x11-action adapter context action))
+(defun ghostty-shortcut-restore (action)
+  ;; ghostty +list-keybinds --default, with inspector unbound above.
+  (let ((key (getf action :key)))
+    (cond ((and (eq key :f4) (e2e-x11-shortcut-p action '(:alt)))
+           (values nil "Ghostty binds Alt+F4 to closing the measured window"))
+          ((and (member key '(:minus :equal)) (e2e-x11-shortcut-p action '(:control)))
+           '(:kind :press :key :digit-0 :mods (:control) :event :tap))
+          ((e2e-x11-shortcut-p action '(:control :shift))
+           (case key
+             ((:e :n :o :t) (values nil "Ghostty binds this shortcut to launching another terminal child"))
+             ((:q :w) (values nil "Ghostty binds this shortcut to closing the measured terminal"))
+             ;; Dismiss search, the command palette or GTK Unicode input.
+             ((:f :p :u) '(:kind :press :key :escape :mods nil :event :tap)))))))
+
+(defmethod e2e-action ((adapter (eql :ghostty)) context action)
+  (e2e-x11-shortcut-action adapter context action #'ghostty-shortcut-restore))
 (defmethod e2e-capture ((adapter (eql :ghostty)) context request) (e2e-x11-capture context request))

@@ -98,6 +98,7 @@
             (pkgs.callPackage ./nix/e2e-xrecord.nix { })
             (pkgs.callPackage ./nix/e2e-xres.nix { })
             (pkgs.callPackage ./nix/e2e-wayland-receiver.nix { })
+            (pkgs.callPackage ./nix/e2e-wayland-seat.nix { })
             pkgs.xterm
             pkgs.kitty
             pkgs.ghostty
@@ -140,6 +141,12 @@
             pkgs.libghostty-vt
           ] ++ pkgs.lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
             (commonTerm pkgs)
+            # Keep the reviewed clients in the shell closure without
+            # replacing unrelated host utilities from inetutils.
+            (pkgs.linkFarm "ttest-telnet-clients" [
+              { name = "bin/plink"; path = "${pkgs.putty}/bin/plink"; }
+              { name = "bin/telnet"; path = "${pkgs.inetutils}/bin/telnet"; }
+            ])
           ];
 
           TTEST_TERMINFO_TPUT = "${pkgs.lib.getBin pkgs.ncurses}/bin/tput";
@@ -151,6 +158,7 @@
           TTEST_TERMINFO_WEZTERM = "${pkgs.wezterm.terminfo}/share/terminfo";
           TTEST_TERMINFO_RIO = "${pkgs.rio.terminfo}/share/terminfo";
           TTEST_TERMINFO_CONTOUR = "${pkgs.contour.terminfo}/share/terminfo";
+          TTEST_TERMINFO_URXVT = "${pkgs.rxvt-unicode-unwrapped.terminfo}/share/terminfo";
           TTEST_E2E_FONT_DIR = "${e2eFonts pkgs}/fonts";
           TTEST_E2E_GLYPH_FONTCONFIG = "${e2eGlyphFonts pkgs}/fonts-glyph.conf";
           TTEST_E2E_FONTCONFIG = "${e2eFonts pkgs}/fonts.conf";
@@ -158,7 +166,10 @@
           shellHook = ''
             export CL_SOURCE_REGISTRY="$PWD/"
           '';
-        } // ghosttyVtEnv pkgs // commonTermEngineEnv pkgs // bellEnv pkgs);
+        } // ghosttyVtEnv pkgs // commonTermEngineEnv pkgs // bellEnv pkgs
+          // pkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+            TTEST_E2E_VT100 = "${self.packages.x86_64-linux.terminal-simulator-flat}/bin/vt100";
+          });
       } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
         linux-vt-kernel = pkgs.mkShell {
           packages = with pkgs; [ bc bison flex gnumake gnutar gawk gzip jq perl pkg-config xz ];
@@ -218,7 +229,9 @@
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 pkgs.fontconfig pkgs.util-linux
                 pkgs.gitMinimal pkgs.zstd (pkgs.callPackage ./nix/e2e-glyph-raster.nix { }) ]
                 ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+                  pkgs.stdenv.cc
                   (pkgs.callPackage ./nix/e2e-supervisor.nix { })
+                  (pkgs.callPackage ./nix/e2e-wayland-seat.nix { })
                   (gatedSupervisor pkgs)
                 ];
               src = pkgs.lib.fileset.toSource {
@@ -237,6 +250,8 @@
                   ./nix/common-term-link-dump.lisp
                   ./nix/e2e-netns.nix
                   ./nix/terminal-simulator-flat.shader
+                  ./nix/terminal-simulator.nix
+                  ./nix/vt100-text.h
                   ./src
                   ./tests
                   ./standards

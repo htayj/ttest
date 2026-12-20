@@ -19,7 +19,7 @@
 
 (defun bitmap-cpu-locked-program-pin ()
   (let* ((store (bitmap-cpu-locked-output))
-         (pin (e2e-program-pin "common-term")))
+         (pin (e2e-display-helper-pin "common-term")))
     (unless (and (equal store (getf pin :store)) (equal (format nil "~A/bin/common-term" store) (getf pin :file)))
       (control-fail "PATH does not resolve common-term to the locked flake output ~A" store))
     pin))
@@ -66,6 +66,7 @@
                                         "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py" "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c"
                                         "scripts/e2e-xinput.c" "src/e2e/x11-input.lisp" "scripts/e2e-xrecord.c"
                                         "scripts/xkb/symbols/ttest" "scripts/xkb/keymap/hyper-meta.xkb"
+                                        "scripts/xkb/keymap/extended-keys.xkb"
                                         "scripts/xkb/keymap/second-group.xkb" "scripts/e2e-xres.c" "scripts/capture-animation.sh")
                           collect (list path (media-sha256 (merge-pathnames path (system-root))))))
            (helpers (mapcar #'e2e-display-helper-pin '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
@@ -90,11 +91,19 @@
     (setf (e2e-context-value context :font-evidence-id)
           (or (bitmap-cpu-directory-id dir) (control-fail "Missing bitmap evidence directory")))))
 
+(defun bitmap-cpu-instance-policy (context)
+  (multiple-value-bind (data font) (bitmap-cpu-expected-policy)
+    (when (e2e-context-value context :native-text)
+      (setf (getf data :terminal-flags) (append (getf data :terminal-flags)
+                                               (list :text-reader :feed-done
+                                                     :text-graphics *native-text-graphics*))))
+    (values data font)))
+
 (defmethod e2e-build-x11-policy ((adapter (eql :common-term)) subject context)
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy)
             (not (eq :m3-static (e2e-context-value context :render-profile :m3-static))))
     (control-fail "Bitmap/CPU policy must precede static rendering"))
-  (let ((data (bitmap-cpu-expected-policy)))
+  (let ((data (bitmap-cpu-instance-policy context)))
     (bitmap-cpu-prepare-evidence context)
     (write-data-forms (list (canonical-semantic-config data))
                       (merge-pathnames "render-policy.lisp" (e2e-context-value context :work-directory)) :if-exists :error)
@@ -102,7 +111,7 @@
           (%make-e2e-render-policy data (semantic-config-fingerprint data)))))
 
 (defmethod e2e-validate-x11-policy ((adapter (eql :common-term)) subject context)
-  (multiple-value-bind (expected font) (bitmap-cpu-expected-policy)
+  (multiple-value-bind (expected font) (bitmap-cpu-instance-policy context)
     (unless (and (eq :m3-static (e2e-context-value context :render-profile :m3-static))
                  (equal (canonical-semantic-config expected) (canonical-semantic-config (e2e-policy-data context))))
       (control-fail "Unsupported bitmap/CPU policy"))

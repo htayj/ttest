@@ -2,6 +2,59 @@
 
 (define-test "results")
 
+(define-test session-evidence-is-not-a-cold-pair
+  :parent "results"
+  (let* ((hash (make-string 64 :initial-element #\a))
+         (pin (list :id "a/b/c#one" :behaviour "a/b/c" :source-hash hash))
+         (rows (loop for id in '("a/b/c#one" "a/b/c#two") collect (list id "a/b/c" hash)))
+         (env (list :terminal :xterm :render-profile :m3-static))
+         (child (list :aggregate "run" :replay 1 :session-cases rows))
+         (instance (list :id "run/1/1" :environment env :e2e child))
+         (header (list :schema 3 :mode :session :replays 1 :admitted t :cleanup :verified
+                       :pins (list :subject "xterm" :standard "a") :instances (list instance)))
+         (results (loop for (id behaviour) in rows
+                        collect (t::make-result :test-id id :behaviour-id behaviour :subject "xterm"
+                                                :run-id "run" :outcome :pass)))
+         (run (t::make-run :id "run" :subject "xterm" :standard-id "a" :environment env
+                           :e2e header :results results)))
+    (t::validate-session-roster run)
+    (is eq (first results) (t::session-pinned-result run pin))
+    (false (t::pinned-run-result run pin))
+    ;; Historical sessions lack the field. Once supplied, the receipts
+    ;; must cover every intermediate keyboard case in roster order.
+    (setf (t::result-io (first results))
+          '((:direction :control :ms 0 :data (:action (:kind :press :key :f)))))
+    (t::validate-session-roster run)
+    (let ((instance-with-checks (list* :session-key-checks nil child)))
+      (setf (getf instance :e2e) instance-with-checks)
+      (fail (t::validate-session-roster run) t::protocol-error)
+      (setf (getf instance-with-checks :session-key-checks)
+            '((:after "a/b/c#two" :key :a :actual #(97))))
+      (fail (t::validate-session-roster run) t::protocol-error)
+      (setf (getf instance-with-checks :session-key-checks)
+            '((:after "a/b/c#one" :key :a :actual #(97))))
+      (t::validate-session-roster run))
+    (setf (getf instance :e2e) child (t::result-io (first results)) nil)
+    (let ((known (t::make-known :subject "xterm")))
+      (false (t::compare-known run known))
+      (setf (t::run-results run) (rest results))
+      (is equal '(("a/b/c#one" :pass :missing)) (t::compare-known run known))
+      (setf (t::run-results run) results))
+    (false (t::session-pinned-result run (list* :source-hash (make-string 64 :initial-element #\b) pin)))
+    (loop for (field value) in '((:schema 2) (:mode :cold) (:replays 2) (:admitted nil)
+                                 (:cleanup :failed) (:paired-run "other") (:replay-instances ("other/2/1")))
+          for changed = (copy-tree header)
+          do (setf (getf changed field) value (t::run-e2e run) changed)
+             (fail (t::validate-session-roster run) t::protocol-error))
+    (setf (t::run-e2e run) header)
+    (dolist (invalid (list (rest rows) (reverse rows) (list (first rows) (first rows))))
+      (setf (getf child :session-cases) invalid)
+      (fail (t::validate-session-roster run) t::protocol-error))
+    (setf (getf child :session-cases) rows (getf env :render-profile) :m4-glyph)
+    (fail (t::validate-session-roster run) t::protocol-error)
+    (setf (getf env :render-profile) :m3-static (t::result-leaked (second results)) t)
+    (fail (t::validate-session-roster run) t::protocol-error)))
+
 (defun results-scratch-directory ()
   (uiop:ensure-directory-pathname
    (merge-pathnames (format nil "ttest-results-~36R" (random (expt 36 8) (make-random-state t)))
@@ -109,6 +162,35 @@
 (defun results-known (&rest entries)
   (t::make-known :subject "tmux-in-xterm" :version "3.8"
                  :entries (mapcar (lambda (entry) (apply #'t::make-known-entry entry)) entries)))
+
+(define-test composite-known-uses-only-the-selected-case-sources
+  :parent "results"
+  (with-results-directory (root)
+    (let* ((first (results-sample-run))
+           (second (results-sample-run))
+           (card (results-sample-run))
+           (a (first (t::run-results first)))
+           (b (second (t::run-results first)))
+           (replacement (first (t::run-results second)))
+           (known (results-known '(:test-id "a/g/one#b" :outcome :fail)
+                                 '(:test-id "a/g/one#absent" :outcome :unsupported))))
+      (setf (t::run-id second) "2026-11-15T201506Z-aaaa"
+            (t::run-results first) (list a b)
+            (t::run-results second) (list replacement)
+            (t::run-results card) (list replacement b)
+            (t::result-run-id replacement) (t::run-id second)
+            (t::result-outcome replacement) :pass)
+      (loop for result in (list a b replacement) for suffix in '("a" "b" "a")
+            do (setf (t::result-behaviour-id result) "a/g/one"
+                     (t::result-test-id result) (concatenate 'string "a/g/one#" suffix)
+                     (t::result-evidence result) nil))
+      (let* ((sources (loop for run in (list first second) for name in '("first.lisp" "second.lisp")
+                            for path = (merge-pathnames name root)
+                            do (t::write-run run path)
+                            collect (list :path path :run run)))
+             (score (list :sources sources :composite-run card)))
+        (is equal '(("a/g/one#absent" :unsupported :missing))
+            (getf (t::composite-known-comparison score nil known) :known-mismatches))))))
 
 (define-test run-file-rejects-foreign-results
   :parent "results"
@@ -836,7 +918,8 @@
 (define-test bundled-results-refuse-stale-or-partial-materialization
   :parent "results"
   (with-results-directory (root)
-    (let* ((results (merge-pathnames "results/" root))
+    (let* ((t::*markdown-bundle-root* root)
+           (results (merge-pathnames "results/" root))
            (run (results-sample-run))
            (path (merge-pathnames "alpha/run.lisp" results))
            (picture (merge-pathnames "alpha/run.lisp.evidence/dec-vt100/wrap/decawm-pending-wrap--advance.png" results))

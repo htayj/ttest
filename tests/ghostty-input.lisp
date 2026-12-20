@@ -541,6 +541,24 @@
                                                          :locks (:caps-lock))) :status))
     (is eq nil (t::ghostty-vt-held-keys transport))))
 
+(define-test ghostty-input-second-group
+  :parent ghostty-input
+  (with-ghostty-transport (transport)
+    (let* ((ctrl-y '(:key :y :mods (:control) :event :tap))
+           (fixture '(:kind :keyboard-fixture :name :second-group))
+           (us (ghostty-key-bytes transport 5 ctrl-y)))
+      (false (t::transport-action-unavailable-reason transport fixture))
+      (let ((ack (t::transport-inject transport fixture)))
+        (is eq :ok (getf ack :status))
+        (is eq :de (getf (getf ack :observed) :layout)))
+      (is equal (csi-bytes "[122::121;5u") (ghostty-key-bytes transport 5 ctrl-y))
+      (is equal (csi-bytes "[121::122;5u")
+          (ghostty-key-bytes transport 5 '(:key :z :mods (:control) :event :tap)))
+      (is eq :unavailable (getf (t::transport-inject transport '(:kind :press :key :minus)) :status))
+      (is eq :ok (getf (t::transport-inject transport '(:kind :finish-case)) :status))
+      (false (t::ghostty-vt-second-group transport))
+      (is equal us (ghostty-key-bytes transport 5 ctrl-y)))))
+
 (define-test ghostty-input-inexpressible-events-are-unobservable
   :parent ghostty-input
   (with-ghostty-transport (transport)
@@ -556,7 +574,7 @@
                             (loop for n from 26 to 35
                                   collect (list :kind :press :key (intern (format nil "F~D" n) :keyword)
                                                 :mods () :event :tap))
-                            (loop for name in t::*input-keyboard-fixtures*
+                            (loop for name in t::*input-keyboard-fixtures* unless (eq name :second-group)
                                   collect (list :kind :keyboard-fixture :name name))))
       (let ((reason (t::transport-action-unavailable-reason transport action))
             (ack (t::transport-inject transport action)))

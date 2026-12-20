@@ -2,7 +2,7 @@
 
 (defun e2e-admission-generation (adapter root)
   (let* ((catalog (load-catalog (system-root)))
-         (subject (find-subject catalog (string-downcase (symbol-name adapter))))
+         (subject (find-subject catalog (if (eq adapter :tmux) "tmux-in-xterm" (string-downcase (symbol-name adapter)))))
          (options (list :subject (subject-id subject) :standard "ecma-48" :case '("ecma-48/reports/cpr-reply#answered")))
          (job (list :schema 1 :run (make-run-id) :adapter adapter :catalog-root (namestring (system-root))
                     :options options :pins (e2e-catalog-pins catalog subject "ecma-48" options)
@@ -232,6 +232,17 @@
 (defun e2e-preflight-host (controller adapter context plan)
   (admission-host (getf (find-e2e-adapter adapter) :admission-policy) controller adapter context plan))
 
+(defvar *e2e-preflight-ascii* nil)
+
+(defun e2e-vt100-input-proofs (proofs)
+  ;; The simulator is an owned X11 window. The independent receiver
+  ;; measures focus, pointer coordinates and buttons on this display.
+  ;; Its successful paste and resize say nothing about the fixed SDL
+  ;; terminal, which has no paste gesture or external resize contract.
+  (loop for key in '(:key :focus :mouse :mouse-pixel)
+        for evidence = (getf proofs key)
+        when evidence append (list key evidence)))
+
 (defmethod admission-host ((policy (eql :vt)) controller adapter context plan)
   (let* ((deadline (deadline-after 90)) (vt100 (eq adapter :vt100))
          (independent (or (e2e-context-value context :independent-input)
@@ -253,7 +264,11 @@
                    (e2e-pump-geometry context)
                    (cond
                      ((equal stage "geometry") (setf geometry (e2e-preflight-geometry adapter context data '(24 80) :startup t)))
-                     ((equal stage "ascii") (action '(:kind :press :key :a :mods () :event :tap)))
+                     ((equal stage "ascii")
+                      ;; The preflight child reads and checks the exact PTY
+                      ;; byte itself, even on clients without core X11 events.
+                      (let ((*e2e-preflight-ascii* t))
+                        (action '(:kind :press :key :a :mods () :event :tap))))
                      ((equal stage "paste")
                       (unless vt100 (action '(:kind :paste :text "calibration-primary" :selection :primary))))
                      ((member stage '("ascii-result" "paste-result") :test #'equal)
@@ -301,7 +316,7 @@
                                                    ((>= (count :configure records :key (lambda (r) (getf r :type))) 2)
                                                     records)
                                                    (t (control-fail "Preflight has no native geometry transitions"))))))))
-                        (when vt100 (setf proofs (list :key (getf proofs :key))))
+                        (when vt100 (setf proofs (e2e-vt100-input-proofs proofs)))
                         (setf (getf proofs :screenshot) images
                               (getf proofs :printer) (e2e-context-value context :printer-proof))
                         (multiple-value-bind (environment semantic raw) (e2e-observed-environment adapter context)

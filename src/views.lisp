@@ -18,6 +18,70 @@
          (otherwise (values :unclassified nil))))
       (otherwise (values :unclassified nil)))))
 
+;; The published VT comparisons are a product of these targets and the
+;; configurations on the corresponding routes. Never infer either axis from
+;; the files that happened to be acquired, or from a subject's claims.
+(defparameter *matrix-terminal-targets*
+  '("ecma-48" "ecma-35" "dec-vt52" "dec-vt100" "dec-vt102" "dec-vt220"
+    "dec-vt320" "dec-vt420" "dec-vt520" "xterm" "xterm-terminal" "xterm-mouse"
+    "xterm-modified-keys" "bracketed-paste" "osc-52-clipboard" "xterm-color-control"
+    "xterm-extended-sgr-color" "xterm-alt-screen" "xterm-title" "xterm-queries"
+    "xterm-winops" "rxvt-unicode" "st" "kitty" "kitty-terminal"
+    "kitty-keyboard-protocol" "kitty-graphics-protocol" "synchronized-output-2026"
+    "in-band-resize-2048" "osc8-hyperlinks" "wcwidth-spec" "terminal-unicode-core"))
+
+(defun matrix-route (subject)
+  (let* ((config (subject-config subject))
+         (adapter (getf config :e2e-adapter)))
+    (case (getf config :backend :tty)
+      (:tty (cond ((member adapter '(:alacritty :common-term :contour :foot :ghostty
+                                      :kitty :rio :st :urxvt :wezterm :xterm)) adapter)
+                  ((eq (getf config :grid-observer) :tmux-capture-pane) :tmux)
+                  ((equal (subject-program subject) "xterm") :xterm)
+                  ((equal (subject-program subject) "vt100") :vt100)))
+      (:ghostty-vt :ghostty-vt)
+      (:serve (when (eq :telnet (getf config :serve-protocol)) :telnet)))))
+
+(defun matrix-subjects (catalog)
+  (sort (loop for subject being the hash-values of (catalog-subjects catalog)
+              when (matrix-route subject) collect subject)
+        #'string< :key #'subject-id))
+
+(defun matrix-targets (subject)
+  (case (matrix-route subject)
+    ((nil) nil)
+    (:telnet '("telnet-nvt"))
+    (otherwise *matrix-terminal-targets*)))
+
+(defun matrix-run-capped-p (run)
+  ;; A stand-in may deliberately mask higher-level replies for a DEC
+  ;; reference. The overview describes the configured terminal itself.
+  (or (run-level run) (getf (getf (run-e2e run) :pins) :max-level)))
+
+(defun projected-behaviour-p (entry standard-id projection)
+  (ecase projection
+    ((:direct :closure) t)
+    (:own (equal standard-id (or (resolved-overridden-in entry)
+                                 (behaviour-home (resolved-behaviour entry)))))))
+
+(defun matrix-entries (catalog subject standard-id)
+  "All executable rows in one overview cell, including disputed cases for testing."
+  (let ((projection (nth-value 1 (standard-role catalog standard-id))))
+    (loop for entry in (effective-behaviours catalog standard-id
+                                            :bindings (subject-claim-bindings subject standard-id))
+          when (and (projected-behaviour-p entry standard-id projection)
+                    (runnable-p (resolved-behaviour entry) t))
+            collect entry)))
+
+(defun matrix-inapplicable-reason (entry subject version)
+  (let ((behaviour (resolved-behaviour entry)))
+    (or (subject-applicability-note entry subject version)
+        (when (below-min-version-p behaviour version)
+          (format nil "requires version ~A or newer" (behaviour-min-version behaviour)))
+        (when (and (eq :telnet (matrix-route subject))
+                   (not (equal "telnet-nvt" (behaviour-home behaviour))))
+          "transport client has no terminal display"))))
+
 (defun projected-score-row (score set projection)
   (let ((rows (getf score set)))
     (ecase projection
@@ -31,9 +95,7 @@
     (loop for resolved in (effective-behaviours catalog id :bindings (subject-claim-bindings subject id))
           for behaviour = (resolved-behaviour resolved)
           for override = (resolved-overridden-in resolved)
-          when (and (ecase projection
-                      ((:direct :closure) t)
-                      (:own (equal id (or override (behaviour-home behaviour)))))
+          when (and (projected-behaviour-p resolved id projection)
                     (member (effective-status catalog behaviour override) statuses))
             collect resolved)))
 
@@ -216,7 +278,7 @@
 (defparameter *derived-mark* "†")
 
 (defstruct loan
-  persona subject behaviour source-standard path candidate outcome required status overridden-in
+  persona subject behaviour source-standard path candidate render-profile outcome required status overridden-in
   results disagreeing unobservable-state)
 
 (defun persona-default-p (persona-id subject-id)
@@ -251,6 +313,20 @@
 (defun resolved-context-key (entry)
   (let ((context (resolved-context entry)))
     (and context (list (edge-under context) (edge-enter context) (edge-exit context)))))
+
+(defun matrix-case-group (entry scopes memo)
+  ;; A case hash alone misses target-specific setup (such as VT52 mode),
+  ;; overrides and changes in the set of tests for an assumed behaviour.
+  (let* ((behaviour (resolved-behaviour entry))
+         (id (behaviour-id behaviour)))
+    (or (gethash id memo)
+        (setf (gethash id memo)
+              (scope-digest
+               (list (resolved-case-pins entry) (resolved-context-key entry)
+                     (third (gethash id scopes))
+                     (loop for dependency in (behaviour-assumes behaviour)
+                           for dep = (first (gethash dependency scopes))
+                           collect (and dep (matrix-case-group dep scopes memo)))))))))
 
 (defun same-test-p (id target source &optional seen)
   (let ((here (gethash id target)) (there (gethash id source)))
@@ -295,6 +371,29 @@
     (find id (scored-behaviours view catalog nil (list (cons id (list* :run run (remove-plist-key candidate :run)))))
           :key (lambda (entry) (getf entry :id)) :test #'equal)))
 
+(defun scorecard-run-view (run candidate)
+  ;; After read-run has checked the completion seal, keep only the receipt
+  ;; fields used by scorecards, row evidence and the loan checks. Thousands
+  ;; of one-case sources can otherwise retain thousands of complete copies
+  ;; of the catalog, source inventory and display admission records.
+  (let ((view (copy-run run))
+        (e2e (run-e2e run)))
+    (when (or (getf candidate :reviewed-print-length) (getf candidate :reviewed-esc-y))
+      (setf (run-results view)
+            (mapcar (lambda (result) (reviewed-scorecard-result result candidate)) (run-results run))))
+    (flet ((fields (plist keys)
+             (loop for (k v) on plist by #'cddr when (member k keys) append (list k v))))
+      (when e2e
+        (setf (run-e2e view)
+              (append (fields e2e '(:schema :mode :replays :paired-run :admitted :cleanup))
+                      (list :pins (fields (getf e2e :pins) '(:subject :standard :config :max-level :include-draft))
+                            :instances
+                            (loop for instance in (getf e2e :instances)
+                                  collect (list :case (getf instance :case) :id (getf instance :id)
+                                                :e2e (fields (getf instance :e2e)
+                                                             '(:aggregate :replay :source-hash :terminfo)))))))))
+    view))
+
 (defun persona-loans (catalog subject persona-id groups &key skip (read #'read-run))
   "Loans for every target behaviour of PERSONA-ID not in SKIP, from SUBJECT's other result groups.
 Returns the loans and, per behaviour, the refusals of the candidates that could not lend."
@@ -310,7 +409,9 @@ Returns the loans and, per behaviour, the refusals of the candidates that could 
            (run-of (candidate)
              (let ((path (getf candidate :key)))
                (multiple-value-bind (run found) (gethash path runs)
-                 (if found run (setf (gethash path runs) (ignore-errors (funcall read (getf candidate :path)))))))))
+                 (if found run
+                     (setf (gethash path runs)
+                           (ignore-errors (scorecard-run-view (funcall read (getf candidate :path)) candidate))))))))
       (loop for entry in (effective-behaviours catalog persona-id
                                                :bindings (subject-claim-bindings subject persona-id))
             for behaviour = (resolved-behaviour entry)
@@ -335,6 +436,7 @@ Returns the loans and, per behaviour, the refusals of the candidates that could 
                          (push (make-loan :persona persona-id :subject subject-id :behaviour id
                                           :source-standard standard-id :path (getf candidate :path)
                                           :candidate candidate :outcome (first outcomes)
+                                          :render-profile (getf (run-environment run) :render-profile)
                                           :unobservable-state (unless (entry-uncounted-reason (first scored))
                                                                 (getf (first scored) :unobservable-state))
                                           :required (behaviour-required behaviour)
@@ -350,10 +452,10 @@ Returns the loans and, per behaviour, the refusals of the candidates that could 
 
 (defun measurement-policy (run)
   (let ((environment (run-environment run)))
-    (list (getf environment :adapter-rev) (getf environment :version))))
+    (list (getf environment :adapter-rev) (getf environment :version) (getf environment :render-profile))))
 
 (defun direct-measurements (catalog subject persona-id groups policies &key (read #'read-run))
-  "Case id -> (path primary-outcome repeat-outcome) for every sealed pair of SUBJECT that ran today's
+  "Case id and render profile -> (path primary-outcome repeat-outcome) for every sealed pair of SUBJECT that ran today's
 case of PERSONA-ID at one of POLICIES and today's subject configuration."
   (let ((index (make-hash-table :test 'equal))
         (seen (make-hash-table :test 'equal))
@@ -372,7 +474,9 @@ case of PERSONA-ID at one of POLICIES and today's subject configuration."
                                   do (setf (gethash (getf candidate :key) seen) t)
                                      (let* ((run (ignore-errors (funcall read path)))
                                             (repeat (and run (ignore-errors (funcall read (sibling-pathname path ".repeat.lisp"))))))
-                                       (when (and repeat
+                                       (when (and repeat (not (matrix-run-capped-p run))
+                                                  (not (matrix-run-capped-p repeat))
+                                                  (equal (measurement-policy run) (measurement-policy repeat))
                                                   (member (measurement-policy run) policies :test #'equal)
                                                   (equal (getf (getf (run-e2e run) :pins) :config) config-pin)
                                                   (equal (getf (getf (run-e2e repeat) :pins) :config) config-pin))
@@ -380,8 +484,11 @@ case of PERSONA-ID at one of POLICIES and today's subject configuration."
                                            (let ((primary (pinned-run-result run case))
                                                  (again (pinned-run-result repeat case)))
                                              (when (and primary again)
-                                               (push (list path (result-outcome primary) (result-outcome again))
-                                                     (gethash (getf case :id) index)))))))))))
+                                               (push (list path
+                                                           (result-outcome (reviewed-scorecard-result primary candidate))
+                                                           (result-outcome (reviewed-scorecard-result again candidate)))
+                                                     (gethash (list (getf case :id) (getf (run-environment run) :render-profile))
+                                                              index)))))))))))
     index))
 
 (defun loan-verification (loan target measurements)
@@ -390,7 +497,7 @@ case of PERSONA-ID at one of POLICIES and today's subject configuration."
     (dolist (case (resolved-case-pins (first (gethash (loan-behaviour loan) target))))
       (let* ((id (getf case :id))
              (lent (find id (loan-results loan) :key #'result-test-id :test #'equal))
-             (direct (gethash id measurements)))
+             (direct (gethash (list id (loan-render-profile loan)) measurements)))
         (cond ((or (null lent) (null direct)) (push id missing))
               (t (loop for (path primary again) in direct
                        do (pushnew (namestring path) checked :test #'string=)
@@ -479,9 +586,8 @@ case of PERSONA-ID at one of POLICIES and today's subject configuration."
                   :accounting (loop for (set nil statuses) in *score-sets*
                                     append (list set (derived-accounting selected entries withheld statuses))))))))))
 
-(defun compute-persona-cells (catalog root cards &key (read #'read-run))
-  (let ((groups nil))
-    (loop for (persona . plist) in *persona-subjects*
+(defun compute-persona-cells (catalog root cards &key (read #'read-run) groups)
+  (loop for (persona . plist) in *persona-subjects*
           when (gethash persona (catalog-standards catalog))
             append (loop for subject-id in (getf plist :default)
                          for subject = (gethash subject-id (catalog-subjects catalog))
@@ -489,18 +595,18 @@ case of PERSONA-ID at one of POLICIES and today's subject configuration."
                                          (persona-cell catalog subject persona cards
                                                        (or groups (setf groups (current-result-groups catalog root)))
                                                        :read read))
-                         when cell collect cell))))
+                         when cell collect cell)))
 
 (defvar *persona-cells-memo* (make-hash-table :test 'eq :weakness :key))
 
-(defun persona-cells (catalog cards &optional (root (catalog-root catalog)))
+(defun persona-cells (catalog cards &optional (root (catalog-root catalog)) groups)
   (when root
     (let* ((key (namestring root))
            (memo (gethash catalog *persona-cells-memo*)))
       (if (and memo (equal (first memo) key) (eq (second memo) cards))
           (third memo)
           (third (setf (gethash catalog *persona-cells-memo*)
-                       (list key cards (compute-persona-cells catalog root cards))))))))
+                       (list key cards (compute-persona-cells catalog root cards :groups groups))))))))
 
 (defparameter *configured-subject-settings* '(:identity-standard :xrm :wezterm-config))
 

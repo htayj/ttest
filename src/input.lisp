@@ -140,19 +140,40 @@
 
 (defvar *press-only-observation* nil)
 
+(defun input-core-compat-state (sample state group)
+  ;; A core-only X client sees the locked layout as a compatibility
+  ;; modifier. Require both the server's map and its live state immediately
+  ;; before this event. A physically held copy of that modifier is ambiguous.
+  (when (and (vectorp sample) (= 5 (length sample)))
+    (let ((mask (aref sample 3)))
+      (and (eql 1 group) (eql group (aref sample 0)) (eql group (aref sample 1))
+           (typep state '(unsigned-byte 8)) (eql state (aref sample 2))
+           (typep mask '(integer 1 255)) (zerop (logand state mask))
+           (eql (logior state mask) (aref sample 4))
+           (aref sample 4)))))
+
 (defun input-press-only-events-p (observed)
   (let* ((stimulus (getf observed :stimulus)) (delivery (getf observed :delivery))
          (expected (getf stimulus :events)) (events (getf delivery :events))
+         (compat (getf delivery :core-compat))
          (rows (getf delivery :deliveries)) (window (getf delivery :window)))
     (and (eq t (getf observed :focus)) (eq t (getf delivery :complete)) (eql 0 (getf delivery :unexpected))
          (plusp (length expected)) (= (length expected) (length events)) (typep window '(integer 1))
+         (or (null compat)
+             (and (equal "second-group" (getf stimulus :fixture)) (not (getf delivery :proved))
+                  (vectorp compat) (= (length compat) (length events))
+                  (loop for sample across compat for event across events
+                        always (and (input-core-compat-state sample (aref event 4) (aref event 5))
+                                    (= (aref sample 3) (aref (aref compat 0) 3))))))
          (= (length rows) (count 1 events :key (lambda (row) (aref row 1))))
          (loop for want across expected for event across events for i from 0
                for down = (aref event 1) for row = (find i rows :key (lambda (r) (aref r 0))) always
                (and (= (aref want 0) (aref event 0)) (= (aref want 1) down (aref event 3))
                     (if (= 1 down)
                         (and row (= window (aref row 1) (aref row 2)) (= 0 (aref row 5))
-                             (= (aref event 2) (aref row 6)) (= (aref event 4) (aref row 3)) (= (aref event 5) (aref row 4)))
+                             (= (aref event 2) (aref row 6))
+                             (= (if compat (aref (aref compat i) 4) (aref event 4)) (aref row 3))
+                             (= (if compat 0 (aref event 5)) (aref row 4)))
                         (not row)))))))
 
 (defun input-verified-key-ack (ack)

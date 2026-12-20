@@ -301,7 +301,7 @@
 (defparameter *unobservable-classes*
   '((:no-screen-readback . :grid) (:no-attribute-readback . :attr)
     (:no-glyph-observer . :glyph) (:no-report-route . :mode) (:no-link-readback . :link)
-    (:stimulus-undelivered . :key) (:rows-incomplete . :rows)
+    (:stimulus-undelivered . :key) (:no-terminfo . :terminfo) (:rows-incomplete . :rows)
     (:no-approved-comparison . :visual) (:reply-silent . :silent)
     (:blocked-by-prerequisite . :prereq) (:by-design . :design)))
 
@@ -345,6 +345,17 @@
 
 (defun printer-form-detail-p (detail)
   (and (stringp detail) (uiop:string-prefix-p "printer byte form " detail)))
+
+(defun terminfo-comparison-missing-p (result)
+  ;; Earlier records called a missing expectation an undelivered key, even
+  ;; when the controller acknowledged the press and we recorded its bytes.
+  (let ((input (result-observed result)))
+    (and (consp input) (eq :input (first input))
+         (equal (getf (cdr input) :reason) "No pinned terminfo bytes for this key chord")
+         (vectorp (getf (cdr input) :actual))
+         (let ((actions (getf (cdr input) :actions)))
+           (and (some (lambda (item) (eq :press (getf (getf item :action) :kind))) actions)
+                (every (lambda (item) (eq :ok (getf (getf item :ack) :status))) actions))))))
 
 (defun legacy-unobservable-reason (result &optional (subject (result-subject result)))
   (let* ((note (or (result-note result) ""))
@@ -419,7 +430,10 @@
 
 (defun effective-unobservable-reason (result &optional (subject (result-subject result)))
   (let ((reason (result-unobservable-reason result)))
-    (cond ((and (eq :no-approved-comparison (first reason)) (equal subject "ghostty-vt")
+    (cond ((and (member (first reason) '(nil :stimulus-undelivered))
+                (terminfo-comparison-missing-p result))
+           (list :no-terminfo (getf (cdr (result-observed result)) :reason)))
+          ((and (eq :no-approved-comparison (first reason)) (equal subject "ghostty-vt")
                 (rgb-placement-case-p (result-test-id result)) (rgb-placement-expected-p result)
                 (null (result-observed result)))
            *library-display-reason*)
@@ -596,6 +610,10 @@
           ((rgb-placement-result-p result)
            (let ((stem (file-name-safe (evidence-stem (result-test-id result) "rgb-blocks"))))
              (remove stem (result-evidence result) :key (lambda (item) (pathname-name (getf item :path))) :test-not #'equal)))
+          ((equal "tmux-in-xterm" (result-subject result))
+           (let ((prefix (file-name-safe (evidence-stem (result-test-id result) "tmux-text-"))))
+             (remove-if (lambda (item) (uiop:string-prefix-p prefix (pathname-name (getf item :path))))
+                        (result-evidence result))))
           (t (result-evidence result)))))
 
 (defun glyph-gates-p (gates allowed)
@@ -1079,13 +1097,94 @@
                  (result-test-id result) subject (and subject run-id) run-id (run-id run) (run-subject run)))
     result))
 
+(defun session-run-p (run)
+  (eql 3 (getf (run-e2e run) :schema)))
+
+(defun standard-session-profile (adapter)
+  ;; The simulator's only admitted capture configuration uses its flat
+  ;; firmware display. Individual glyph checks still need a fresh launch.
+  (if (eq adapter :vt100) :m4-glyph :m3-static))
+
+(defun session-key-input-p (result)
+  (loop for chunk in (result-io result)
+        for data = (getf chunk :data)
+        thereis (and (eq :control (getf chunk :direction)) (not (getf chunk :cleanup))
+                     (consp data) (eq :action (first data)) (consp (second data))
+                     (eq :press (getf (second data) :kind)))))
+
+(defun session-key-checks-p (results checks)
+  ;; Only the last test can leave the keyboard in a local UI mode
+  ;; without compromising a subsequent test on the same terminal.
+  (and (proper-list-p checks)
+       (loop for (result . more) on results
+             when (and more (session-key-input-p result))
+               do (let ((check (pop checks)))
+                    (unless (and (recognized-plist-p check '(:after :key :actual))
+                                 (equal (getf check :after) (result-test-id result))
+                                 (eq (getf check :key) :a)
+                                 (typep (getf check :actual) '(vector * 1))
+                                 (eql (aref (getf check :actual) 0) 97))
+                      (return nil)))
+             finally (return (null checks)))))
+
+(defun validate-session-roster (run)
+  (let* ((e2e (run-e2e run)) (pins (getf e2e :pins))
+         (instance (first (getf e2e :instances))) (child (getf instance :e2e))
+         (adapter (getf (run-environment run) :terminal))
+         (cases (getf child :session-cases)) (results (run-results run)))
+    (unless (and (session-run-p run) (eq :session (getf e2e :mode))
+                 (eql 1 (getf e2e :replays)) (not (getf e2e :paired-run))
+                 (not (getf e2e :replay-instances)) (not (getf instance :case))
+                 (eq t (getf e2e :admitted)) (eq :verified (getf e2e :cleanup))
+                 (equal (run-subject run) (getf pins :subject))
+                 (equal (run-standard-id run) (getf pins :standard))
+                 (equal (run-environment run) (getf instance :environment))
+                 (equal (getf instance :id) (format nil "~A/1/1" (run-id run)))
+                 (eql 1 (length (getf e2e :instances)))
+                 adapter (not (eq :common-term adapter))
+                 (eql (eq :vt100 adapter) (equal "terminal-simulator-vt100" (run-subject run)))
+                 (eq (standard-session-profile adapter) (getf (run-environment run) :render-profile))
+                 (equal (run-id run) (getf child :aggregate)) (eql 1 (getf child :replay))
+                 (or (not (member :session-key-checks child))
+                     (session-key-checks-p results (getf child :session-key-checks)))
+                 cases (proper-list-p cases) (= (length results) (length cases))
+                 (every (lambda (row) (and (proper-list-p row) (= 3 (length row))
+                                           (sha256-string-p (third row)))) cases)
+                 (= (length cases) (length (remove-duplicates cases :key #'first :test #'equal)))
+                 (loop for (test behaviour) in cases for result in results
+                       always (and (equal test (result-test-id result))
+                                   (equal behaviour (result-behaviour-id result))
+                                   (equal (run-id run) (result-run-id result))
+                                   (equal (run-subject run) (result-subject result))
+                                   (not (result-leaked result))
+                                   (not (eq :error (result-conformance-outcome result))))))
+      (control-fail "Invalid standard session roster or admission"))))
+
+(defun session-pinned-result (run case)
+  "Look up a case on a validated session. This does not establish a cold
+instance, a reference, or a repeat for keyboard row proofs."
+  (when (session-run-p run)
+    (let* ((instance (first (getf (run-e2e run) :instances)))
+           (rows (getf (getf instance :e2e) :session-cases))
+           (id (getf case :id))
+           (behaviour (getf case :behaviour))
+           (position (position id rows :key #'first :test #'equal))
+           (result (and position (nth position (run-results run)))))
+      (when (and result (equal (nth position rows) (list id behaviour (getf case :source-hash)))
+                 (equal (result-test-id result) id) (equal (result-behaviour-id result) behaviour)
+                 (equal (result-subject result) (run-subject run))
+                 (equal (result-run-id result) (run-id run)))
+        result))))
+
 (defun validate-run-semantic-policies (pathname run &optional manifest)
-  (when (eql 2 (getf (run-e2e run) :schema))
+  (when (session-run-p run) (validate-session-roster run))
+  (when (member (getf (run-e2e run) :schema) '(2 3))
     (let ((records (getf (run-e2e run) :semantic-configs))
           (instances (getf (run-e2e run) :instances))
           (root (uiop:pathname-directory-pathname pathname)))
       (unless (and (proper-list-p records) records
-                   (= (length records) (length instances) (length (run-results run)))
+                   (= (length records) (length instances)
+                      (if (session-run-p run) 1 (length (run-results run))))
                    (= (length records) (length (remove-duplicates records :key (lambda (r) (getf r :instance)) :test #'equal))))
         (control-fail "Missing or duplicate per-instance semantic policies"))
       (dolist (record records)
@@ -1135,7 +1234,7 @@
                    (equal (sort (copy-list (getf manifest :results)) #'string<)
                           (sort (copy-list ids) #'string<)))
         (control-fail "Completion manifest does not identify the run and its results"))
-      (when (and (eql 2 (getf (run-e2e run) :schema)) (glyph-scaled-fixture-run-p run))
+      (when (and (member (getf (run-e2e run) :schema) '(2 3)) (glyph-scaled-fixture-run-p run))
         (control-fail "Delivery-mutation fixture runs cannot be published"))
       (dolist (result (run-results run))
         (let ((glyph (glyph-family-observation result)))
@@ -1410,7 +1509,10 @@
          when (eq :input (first step)) append
            (loop for action in (rest step)
                  when (eq :press (first action))
-                   collect (list (second action) (getf (cddr action) :mods) (getf (cddr action) :locks))))
+                   collect (let ((options (cddr action)))
+                             (list* (second action) (getf options :mods) (getf options :locks)
+                                    (unless (eq :tap (getf options :event :tap))
+                                      (list (getf options :event)))))))
    :test #'equal :from-end t))
 
 (defun e2e-resolve-cases (catalog standard-id &key include-draft max-level subject selected)
@@ -1457,13 +1559,16 @@
                                      :assumes (loop for id in (behaviour-assumes behaviour)
                                                     append (or (gethash id by-behaviour)
                                                                (control-fail "Selected prerequisite ~A is unavailable" id)))
-                                     (append (when (loop for step in (ttest-case-steps case) thereis
-                                                   (and (eq (first step) :input)
-                                                        (loop for act in (rest step) thereis
-                                                          (and (eq :press (first act))
-                                                               (member (getf (cddr act) :event) '(:hold-on :hold-off))))))
+                                     (append (when (some (lambda (key) (member (fourth key) '(:hold-on :hold-off))) keys)
                                                (list :escape-hold t))
                                              (when stimuli (list :extended-key-stimuli stimuli))
+                                             (when (and subject (not max-level))
+                                               (let ((adapter (if (equal "terminal-simulator-vt100" (subject-id subject))
+                                                                  :vt100 (getf (subject-config subject) :e2e-adapter))))
+                                                 (when (and (member adapter '(:vt100 :kitty :wezterm :foot :common-term
+                                                                              :alacritty :rio))
+                                                            (native-text-case-p entry case adapter))
+                                                   (list :native-text t))))
                                              (when keys (list :key-stimuli keys))))))))
 
 (defun assumption-skip-p (result)
@@ -1552,6 +1657,12 @@
                       (setf (gethash id blocked) (mapcar #'result-test-id causes))))))))
     blocked))
 
+(defun recorded-case-ids (run)
+  (let ((instances (getf (run-e2e run) :instances)))
+    (if (session-run-p run)
+        (mapcar #'first (getf (getf (first instances) :e2e) :session-cases))
+        (mapcar (lambda (i) (getf i :case)) instances))))
+
 (defun compare-known (run known &optional catalog)
   (unless (equal (run-subject run) (known-subject known))
     (error 'ttest-error
@@ -1563,7 +1674,7 @@
           for expected = (if entry (known-entry-outcome entry) :pass) for causes = (gethash id proofs)
           do (cond (causes (push (cons id causes) blocked)
                            (when entry (push (list id expected :prerequisite-blocked) mismatches)))
-                   ((and (eql 2 (getf (run-e2e run) :schema)) (assumption-skip-p result))
+                   ((and (member (getf (run-e2e run) :schema) '(2 3)) (assumption-skip-p result))
                     (push (list id expected (if (eq expected :unobservable) :unproven-assumption :unobservable)) mismatches))
                    ((and entry (null outcome))
                     (push (list id expected :no-conformance) mismatches))
@@ -1572,7 +1683,7 @@
                          (not (eq expected outcome)))
                     (push (list id expected outcome) mismatches))))
     (loop for id in (remove-duplicates (append (mapcar #'known-entry-test-id (known-entries known))
-                                               (mapcar (lambda (i) (getf i :case)) (getf (run-e2e run) :instances)))
+                                               (recorded-case-ids run))
                                        :test #'equal :from-end t)
           unless (find id (run-results run) :key #'result-test-id :test #'equal)
             do (let ((entry (find-known-entry known id)))
@@ -1589,7 +1700,7 @@
                   for unchanged = (and earlier (eq outcome (known-entry-outcome earlier)))
                   when (and outcome (not (eq outcome :pass))
                             (or unchanged (not (glyph-result-observation result)))
-                            (not (and (eql 2 (getf (run-e2e run) :schema)) (assumption-skip-p result)))
+                            (not (and (member (getf (run-e2e run) :schema) '(2 3)) (assumption-skip-p result)))
                             (or (member outcome '(:fail :deviant :unsupported))
                                 (and unchanged earlier)
                                 (eq :legacy (result-conformance result))))

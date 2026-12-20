@@ -136,6 +136,7 @@
    (cell-height :initarg :cell-height :initform 19 :reader ghostty-vt-cell-height)
    (mouse-encoder :initform nil :accessor ghostty-vt-mouse-encoder)
    (held-keys :initform nil :accessor ghostty-vt-held-keys)
+   (second-group :initform nil :accessor ghostty-vt-second-group)
    (held-buttons :initform nil :accessor ghostty-vt-held-buttons)
    (focused :initform t :accessor ghostty-vt-focused)
    (terminal :initform nil :accessor ghostty-vt-terminal)

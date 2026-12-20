@@ -2,6 +2,30 @@
 
 (define-test "report")
 
+(define-test matrix-open-case-links
+  :parent "report"
+  (let* ((row '(:subject "xterm-102" :standard "ecma-48"
+                :missing 1 :prerequisite 2 :unobserved 1 :error 0
+                :open-cases ((:prerequisite "test#a" "assumes cursor motion")
+                             (:missing "test#b" nil)
+                             (:unobserved "test#c" "key <unknown>")
+                             (:prerequisite "test#d" "assumes cursor motion"))))
+         (items (t::matrix-open-items row)))
+    (is = 3 (length items))
+    (is equal (t::verbatim "0") (t::matrix-open-link row :error))
+    (dolist (state '(:prerequisite :unobserved :missing))
+      (let* ((link (first (t::matrix-open-link row state)))
+             (target (t::matrix-open-id row state)))
+        (is equal (list :coverage target) (second link))
+        (is equal (princ-to-string (getf row state)) (third link))
+        (is = 1 (count (list :anchor target) items :key #'first :test #'equal))))
+    (let ((all (apply #'append items)))
+      (is = 1 (count "assumes cursor motion" all :test #'equal))
+      (is = 1 (count "key <unknown>" all :test #'equal))
+      (dolist (id '("test#a" "test#b" "test#c" "test#d"))
+        (is = 1 (count (list :code id) all :test #'equal))))
+    (fail (t::matrix-open-items (list* :missing 2 row)))))
+
 (defun report-catalog ()
   (let ((catalog (scorecard-fixture-text (fixture-catalog))))
     (setf (t::behaviour-exemplar (t::find-behaviour catalog "ecma-48/cursor/cup"))
@@ -46,6 +70,85 @@
 
 (defun report-page (pages path)
   (cdr (assoc path pages :test #'string=)))
+
+(define-test narrower-followup
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((id "a/group/thing")
+           (catalog (catalog-of (standard-form :a)
+                                (behaviour-form id :tests
+                                  '((test :slug :one :kind :cursor :steps ((:expect-cursor 1 1)))
+                                    (test :slug :two :kind :cursor :steps ((:expect-cursor 2 2))))))))
+      (flet ((candidate (name cases &optional (outcome :pass) (version "1"))
+               (let ((run (t::make-run
+                           :id name :subject "term" :version version :standard-id "a"
+                           :results (loop for slug in cases
+                                          collect (t::make-result :test-id (format nil "~A#~A" id slug)
+                                                                  :behaviour-id id :outcome outcome
+                                                                  :subject "term" :run-id name)))))
+                 (t::result-candidate root run (report-save-run root run name) :catalog catalog)))
+             (selected (&rest pairs)
+               (let ((groups (t::make-id-table)))
+                 (setf (gethash id groups) pairs)
+                 (second (first (t::load-selected-runs (t::current-selections groups)))))))
+        (let* ((full (candidate "1" '("one" "two")))
+               (part (candidate "2" '("two")))
+               (failure (candidate "3" '("one") :fail))
+               (changed (candidate "4" '("two") :pass "2"))
+               (fixed (candidate "5" '("one")))
+               (demo (candidate "6" '("demo")))
+               (sources (selected (list part) (list full)))
+               (split (selected (list part) (list failure) (list demo))))
+          (is equal '("2" "1") (mapcar #'t::result-run-id (t::behaviour-source-results id sources)))
+          (is equal '("2") (mapcar #'t::result-run-id
+                                   (t::behaviour-source-results id (selected (list part) (cons full t)))))
+          (is equal '("4") (mapcar #'t::result-run-id
+                                   (t::behaviour-source-results id (selected (list full) (list changed)))))
+          (is eq :fail (t::combined-scored-outcome (t::behaviour-source-results id split)))
+          (is eq :fail (getf (first (getf (t::current-score catalog (list (cons id split))) :behaviours)) :outcome))
+          (is eq :pass (t::combined-scored-outcome
+                         (t::behaviour-source-results id (selected (list part) (list failure) (list fixed))))))))))
+
+(define-test overview-uncapped-cases
+  :parent "report"
+  (let* ((catalog (t::load-catalog))
+         (index (t::make-matrix-index :catalog catalog :root (t::system-root)))
+         (target (t::matrix-target-for index "xterm-102" "ecma-48"))
+         (id "ecma-48/controls/bs-moves-back-one-position")
+         (case (format nil "~A#interior" id))
+         (demo (format nil "~A#demo" id))
+         (result (t::make-result :behaviour-id id :test-id case :outcome :pass))
+         (run (t::make-run :subject "xterm-102" :standard-id "ecma-48" :results (list result))))
+    (flet ((coverage (&optional repeat)
+             (gethash id (t::candidate-case-coverage run catalog target repeat))))
+      (is equal (list case demo) (getf (coverage) :expected))
+      (is equal (list (cons case 2)) (getf (coverage) :cases))
+      (setf (t::run-max-level run) 2)
+      (false (coverage))
+      (true (gethash id (t::candidate-case-coverage run catalog)))
+      (setf (t::run-max-level run) nil (t::run-probe run) '(:max-level 2))
+      (false (coverage))
+      (setf (t::run-probe run) nil (t::run-e2e run) '(:pins (:max-level 2)))
+      (false (coverage))
+      (setf (t::run-e2e run) nil)
+      (false (coverage (t::make-run :max-level 2)))
+      (false (coverage (t::make-run :e2e '(:pins (:max-level 2)))))
+      (true (coverage)))))
+
+(define-test limited-scorecard-history
+  :parent "report"
+  (let* ((groups (t::make-id-table))
+         (id "a/group/thing")
+         (actual (list :run (t::make-run :id "1")))
+         (limited (list :run (t::make-run :id "2" :probe '(:max-level 2)))))
+    (setf (gethash id groups) (list (list limited) (list actual)))
+    (let ((row (first (t::current-selections groups))))
+      (is eq actual (second row))
+      (is equal (list limited) (third row)))
+    (setf (gethash id groups) (list (list limited)))
+    (is eq limited (second (first (t::current-selections groups))))
+    (setf (gethash id groups) (list (cons limited t)))
+    (false (t::current-selections groups))))
 
 (defun esc-y-event (direction octets &optional cleanup)
   (list :direction direction :ms 1 :octets octets :cleanup cleanup))
@@ -313,6 +416,30 @@
             (mapcar (lambda (entry) (getf entry :card)) scored))
         (is equal "results/xterm-102/" (getf (second scored) :directory))))))
 
+(define-test matrix-summary-counts
+  :parent "report"
+  (let* ((rows '((:standard "dec-vt102" :selected 5 :inapplicable 1 :not-applicable 1
+                  :executed 3 :shared 2 :passed 1 :failed 1 :unsupported 1 :unobservable 0
+                  :refused 0 :visual 0 :prerequisite 0 :unobserved 0 :missing 0 :error 0)
+                 (:standard "ecma-48" :selected 4 :inapplicable 0 :not-applicable 0
+                  :executed 2 :shared 0 :passed 2 :failed 0 :unsupported 0 :unobservable 0
+                  :refused 0 :visual 0 :prerequisite 1 :unobserved 1 :missing 0 :error 0)
+                 (:standard "ecma-48" :selected 3 :inapplicable 0 :not-applicable 0
+                  :executed 1 :shared 1 :passed 0 :failed 0 :unsupported 0 :unobservable 1
+                  :refused 0 :visual 0 :prerequisite 0 :unobserved 0 :missing 1 :error 1)
+                 (:standard "ecma-48" :selected 4 :inapplicable 3 :not-applicable 1
+                  :executed 0 :shared 0 :passed 0 :failed 0 :unsupported 0 :unobservable 0
+                  :refused 0 :visual 0 :prerequisite 0 :unobserved 0 :missing 0 :error 0)))
+         (table (t::matrix-summary-table (report-catalog) rows))
+         (page (t::render-markdown (t::make-document :title "Coverage" :blocks (list table))
+                                   '("library"))))
+    (is equal '(3 1 2 1) (multiple-value-list (t::matrix-comparison-counts rows)))
+    (is equal '(0 0 0 1) (multiple-value-list (t::matrix-comparison-counts (last rows))))
+    (is equal (t::inlines "n/a") (t::matrix-count-fraction 0 0))
+    (true (search "| Compatibility targets | 3/3 | 1/1 | 1/1 | 0 | 2 | 0 | 0 | 0 | 0 |" page))
+    (true (search "| Standards | 3/7 | 0/2 | 1/2 | 1 | 1 | 1 | 1 | 1 | 1 |" page))
+    (true (search "| Both matrices | 6/10 | 1/3 | 2/3 | 1 | 3 | 1 | 1 | 1 | 1 |" page))))
+
 (define-test readme-matrix
   :parent "report"
   (with-results-directory (root)
@@ -320,15 +447,19 @@
            (readme (t::readme-text catalog (report-fixture-root root catalog))))
       (true (search "# ttest" readme))
       (true (search "ttest is a terminal conformance suite" readme))
-      (true (search "| terminal | [VT102](library/compare/dec-vt102.md) |" readme))
-      (true (search "| [xterm VT102](#terminal-xterm-102) | [10/10](results/xterm-102/dec-vt102.card.md) |" readme))
-      (true (search "| [tmux in xterm](#terminal-tmux-in-xterm) | [6/9·](results/tmux-in-xterm/dec-vt102.card.md) |" readme))
+      (true (search "| terminal | VT52 | VT100 | [VT102](library/compare/dec-vt102.md) |" readme))
+      ;; A fixture score without pinned execution evidence cannot populate
+      ;; the case survey, even when every behaviour on the card passed.
+      (true (search "[10/10](results/xterm-102/dec-vt102.card.md)<br><sub>[0/34 run](library/coverage.md#cases-dec-vt102--xterm-102)</sub>" readme))
+      (true (search "[6/9·](results/tmux-in-xterm/dec-vt102.card.md)" readme))
       (true (scorecard-before-p readme "| [tmux in xterm]" "| [xterm VT102]"))
       (true (search "Scores are **passed/total** for behaviours with a definite result, including drafts and rules awaiting re-verification. A dot (·) after a score means part of that target has no definite result yet. Where less than a tenth of the target has a definite result, the dot is followed by how many behaviours that apply gave one, out of how many apply. The first table asks" readme))
       (false (search "line under the score" readme))
       (true (search "### Can it stand in for these terminals?" readme))
-      (true (search "A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that terminal." readme))
-      (false (search "### Which standards does it follow?" readme))
+      (true (search "A dash (—) means no result counts toward a score yet." readme))
+      (true (search "### Which standards does it follow?" readme))
+      (true (search "0/14 run](library/coverage.md#cases-ecma-48--xterm-102)" readme))
+      (true (search "[totals for both matrices](library/coverage.md#case-coverage)" readme))
       (false (search "Hover a score" readme))
       (true (search "[Test coverage](library/coverage.md)" readme))
       (true (search "## The terminals" readme))
@@ -583,7 +714,7 @@
              (readme (t::readme-text catalog root cards))
              (compatibility (search "### Can it stand in for these terminals?" readme))
              (standards (search "### Which standards does it follow?" readme))
-             (vt102 (search "| terminal | [VT102](library/compare/dec-vt102.md) |" readme))
+             (vt102 (search "| [VT102](library/compare/dec-vt102.md) |" readme))
              (ecma (search "| terminal | [ECMA-48](library/compare/ecma-48.md) |" readme)))
         (true (and compatibility standards vt102 ecma))
         (true (< compatibility vt102 standards ecma))
@@ -591,15 +722,16 @@
         (true (search "Each column is a whole terminal: its own behaviour and what it takes from older terminals and standards." readme))
         (true (search "xterm and kitty have no column here yet. For xterm, see VT420 in this table and “xterm own” below." readme))
         (true (search "Each column is one document or protocol, and counts only what that document defines." readme))
-        (let ((terminal-legend (search "a blank cell means it has not been run against that terminal." readme))
-              (standard-legend (search "a blank cell means it has not been run against that standard." readme)))
+        (let ((terminal-legend (search "A dash (—)" readme))
+              (standard-legend (search "A dash (—)" readme :from-end t)))
           (true (and terminal-legend standard-legend))
           (true (< vt102 terminal-legend standards ecma standard-legend)))
+        (true (search "| libghostty-vt |" (subseq readme vt102 standards)))
         (false (search "(#terminal-ghostty-vt)" (subseq readme vt102 standards)))
         (true (search "(#terminal-ghostty-vt)" (subseq readme ecma)))
         (true (search "[xterm VT102](#terminal-xterm-102) | [" (subseq readme ecma)))
         (true (search "(results/xterm-102/ecma-48.card.md)" readme))
-        (dolist (absent '("verified only" "never run" "could not be decided" "do not apply"))
+        (dolist (absent '("verified only" "no scorecard result" "could not be decided" "do not apply"))
           (false (search absent readme) "the overview should not carry the coverage column ~S" absent))
         (let ((cells (loop for scored in cards
                            for run = (getf scored :run)
@@ -626,10 +758,11 @@
         (true (search "deviates in a documented way, or shows that a required feature is missing" coverage))
         (true (search "Catalogue behaviours (each counted once): " coverage))
         (true (search "Its measured outcome still counts" coverage))
-        (true (search "Each scorecard uses the newest result recorded for each behaviour on that terminal" coverage))
+        (true (search "A partial rerun replaces only the cases it covers" coverage))
         (true (search "## Compatibility targets" coverage))
         (false (search "## Standards" coverage))
-        (true (search "| terminal | scorecard | selected | do not apply | never run | could not be decided | measured | passed | verified only |" coverage))
+        (true (search "| terminal | scorecard | selected | do not apply | no scorecard result | could not be decided | measured | passed | verified only |" coverage))
+        (true (search "Cases may already have run under another target" coverage))
         (dolist (scored cards)
           (loop for (set nil statuses) in t::*score-sets*
                 for row = (t::projected-score-row (getf scored :score) set :closure)

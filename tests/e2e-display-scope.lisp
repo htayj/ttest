@@ -118,7 +118,7 @@
          (keyboard (first (cdr (gethash :keymap (e2e-context-value scope :pins))))))
     (e2e-x11-command '("setxkbmap" "-layout" "us" "-option" "caps:escape"))
     (unwind-protect (scope-rejection "pin changed: :keymap" #'e2e-verify-display-scope)
-      (e2e-x11-command '("setxkbmap" "-layout" "us" "-option" ""))
+      (e2e-x11-command *e2e-x11-baseline-setxkbmap-argv*)
       (e2e-x11-mutate scope "repeat-set" (if (getf keyboard :repeat-keys) 1 0) (getf keyboard :repeat-delay)
                       (getf keyboard :repeat-interval) (getf keyboard :per-key-repeat)))
     (e2e-verify-display-scope)

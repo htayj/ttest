@@ -29,7 +29,13 @@
                         '("-e") runner-argv)))
 
 (defmethod e2e-discover-window ((adapter (eql :urxvt)) context) (e2e-x11-discover context))
-(defmethod e2e-text-rectangle ((adapter (eql :urxvt)) context probe) (e2e-x11-text-rectangle context probe))
+(defmethod e2e-text-rectangle ((adapter (eql :urxvt)) context probe)
+  ;; rxvt_term::window_calc keeps the VT window at a whole number of
+  ;; cells even when the outer window grows to the full display height.
+  (let* ((rect (e2e-x11-text-rectangle context probe))
+         (child (e2e-x11-text-child context (getf rect :width) (getf rect :height))))
+    (setf (e2e-context-value context :x11-text-child) (getf child :id))
+    rect))
 (defmethod e2e-action ((adapter (eql :urxvt)) context action)
   (if (member (getf action :kind) '(:printer-mark :printer-read))
       (e2e-printer-action adapter context action)

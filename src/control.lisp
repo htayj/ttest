@@ -62,7 +62,40 @@
 (defparameter *control-keyboard-fixture-names*
   (mapcar (lambda (name) (string-downcase (symbol-name name))) *input-keyboard-fixtures*))
 
-(defparameter *e2e-x11-chord-keys*
+;; Both display controllers address physical keys by their US group,
+;; level-zero XKB symbol. A second symbol denotes the Num Lock level.
+(defparameter *control-xkb-key-symbols*
+  (append
+   (loop for char across "abcdefghijklmnopqrstuvwxyz"
+         collect (list (intern (string (char-upcase char)) :keyword) (string char)))
+   (loop for digit from 0 to 9
+         collect (list (intern (format nil "DIGIT-~D" digit) :keyword) (princ-to-string digit)))
+   '((:space "space") (:grave "grave") (:minus "minus") (:equal "equal") (:bracket-left "bracketleft")
+     (:bracket-right "bracketright") (:backslash "backslash") (:semicolon "semicolon")
+     (:apostrophe "apostrophe") (:comma "comma") (:period "period") (:slash "slash")
+     (:escape "Escape") (:enter "Return") (:tab "Tab") (:backspace "BackSpace") (:insert "Insert")
+     (:delete "Delete") (:page-up "Prior") (:page-down "Next") (:up "Up") (:down "Down") (:right "Right")
+     (:left "Left") (:home "Home") (:end "End") (:caps-lock "Caps_Lock") (:scroll-lock "Scroll_Lock")
+     (:num-lock "Num_Lock") (:print-screen "Print") (:pause "Pause") (:menu "Menu"))
+   (loop for n from 1 to 35 collect (list (intern (format nil "F~D" n) :keyword) (format nil "F~D" n)))
+   (loop for n from 0 to 9
+         for base in '("KP_Insert" "KP_End" "KP_Down" "KP_Next" "KP_Left" "KP_Begin" "KP_Right" "KP_Home" "KP_Up" "KP_Prior")
+         collect (list (intern (format nil "KP-~D" n) :keyword) base (format nil "KP_~D" n)))
+   '((:kp-decimal "KP_Delete" "KP_Decimal") (:kp-divide "KP_Divide") (:kp-multiply "KP_Multiply")
+     (:kp-subtract "KP_Subtract") (:kp-add "KP_Add") (:kp-enter "KP_Enter") (:kp-equal "KP_Equal")
+     (:kp-separator "KP_Separator")
+     (:shift-left "Shift_L") (:shift-right "Shift_R") (:control-left "Control_L") (:control-right "Control_R")
+     (:alt-left "Alt_L") (:alt-right "Alt_R") (:super-left "Super_L") (:super-right "Super_R")
+     (:hyper-left "Hyper_L") (:hyper-right "Hyper_R") (:meta-left "Meta_L") (:meta-right "Meta_R")
+     (:iso-level3-shift "ISO_Level3_Shift") (:iso-level5-shift "ISO_Level5_Shift")
+     (:media-play "XF86AudioPlay") (:media-pause "XF86AudioPause") (:media-play-pause "XF86MediaPlayPause")
+     (:media-stop "XF86AudioStop")
+     (:media-track-next "XF86AudioNext") (:media-track-previous "XF86AudioPrev")
+     (:media-record "XF86AudioRecord") (:media-rewind "XF86AudioRewind")
+     (:media-fast-forward "XF86AudioForward") (:lower-volume "XF86AudioLowerVolume")
+     (:raise-volume "XF86AudioRaiseVolume") (:mute-volume "XF86AudioMute"))))
+
+(defparameter *control-xkb-chord-keys*
   '((:shift :shift-left) (:control :control-left) (:alt :alt-left) (:super :super-left)
     (:hyper :hyper-right) (:meta :meta-right)))
 
@@ -229,7 +262,10 @@
   value)
 
 (defun validate-control-delivery (value)
-  (control-json-keys value '("window" "proved" "complete" "unexpected" "repeats" "repeat_deliveries" "events" "deliveries") '("request_times"))
+  (control-json-keys value '("window" "proved" "complete" "unexpected" "repeats" "repeat_deliveries" "events" "deliveries")
+                     '("request_times" "core_compat"))
+  (when (gethash "core_compat" value)
+    (control-json-rows (gethash "core_compat" value) 5 64 (lambda (n) (control-json-integer n 0 255))))
   (when (gethash "request_times" value)
     (control-json-array (gethash "request_times" value) 2)
     (map nil #'control-json-natural (gethash "request_times" value)))
@@ -389,7 +425,7 @@
                ((equal op "geometry-end") (keys '("op" "token" "geometry"))
                 (control-json-string (gethash "token" message) 128)
                 (control-json-geometry (gethash "geometry" message)))
-               ((member op '("release-all" "finish-input" "finish-case" "printer-mark"
+               ((member op '("release-all" "finish-input" "finish-case" "printer-mark" "screen-selection"
                              "chat-fence-begin" "chat-fence-present" "chat-fence-clear") :test #'equal)
                 (keys '("op")))
                (t (control-fail "Unknown control operation")))))
@@ -614,6 +650,9 @@
     (%control-request controller operation plist :timeout timeout)))
 
 (defparameter *e2e-animation-encode-limit-seconds* 30)
+;; Claim a fresh selection, prove delivery of Copy, then release both
+;; selections and verify the window again before acknowledging the read.
+(defparameter *screen-selection-limit-seconds* 12)
 
 (defun animation-capture-budget-seconds (frames interval-ms)
   (+ (/ (* frames interval-ms) 1000)
@@ -621,6 +660,8 @@
 
 (defun control-request-limit (controller operation plist timeout)
   (or timeout
+      (and (eq operation :screen-selection)
+           (max (controller-request-timeout controller) *screen-selection-limit-seconds*))
       (+ (controller-request-timeout controller)
          (let ((animation (and (eq operation :screenshot) (getf plist :animation))))
            (if animation

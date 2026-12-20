@@ -218,8 +218,79 @@
 (defun no-route-note (specs)
   (format nil "no route: needs one of ~{~(~S~)~^, ~}" specs))
 
-(defun require-route (route env)
-  (unless (member route (env-routes env))
+;; These programs identify as level 1 but consume DCS through ST. This
+;; permits sending a status request. It says nothing about the reply.
+;; Alacritty uses vte 0.15.0 (advance_dcs_passthrough and ansi.rs:hook).
+;; st.c:tstrsequence and strhandle discard DCS. rxvt-unicode does the
+;; same in src/command.C:process_dcs_seq via get_to_st.
+(defparameter *dcs-framing-pins*
+  '(("alacritty" :alacritty "/nix/store/n0lsxfjkd2csn6pk3rlavfp31n65i74b-alacritty-0.17.0")
+    ("st" :st "/nix/store/swvqp9s1ck4id5zcmnn28cpzwal37pci-st-0.9.3")
+    ("urxvt" :urxvt "/nix/store/bv6cvs80svpwcl02mj6431cz3vrjswwi-rxvt-unicode-9.31")))
+
+(defun direct-status-case-p (case)
+  (some (lambda (step) (member (first step) '(:expect-status :expect-invalid-status))) (case-steps case)))
+
+(defun isolated-vt100-status-p (subject environment semantic-config e2e)
+  ;; The original firmware can print the payload of ESC P ... ESC \.
+  ;; A fresh, private simulator can exercise an explicit status request
+  ;; even then. Do not advertise DCS framing or reuse the screen. Cold
+  ;; child metadata includes launch and startup receipts. Sessions only
+  ;; pass the individual source hash and terminfo to run-selected-case.
+  (let ((package (getf (getf semantic-config :render-policy) :terminal-package))
+        (flags (getf semantic-config :terminal-flags)))
+    (and (equal subject "terminal-simulator-vt100")
+         (eql 1 (getf e2e :schema)) (getf e2e :source-hash)
+         (getf e2e :plan-hash) (getf e2e :launch-sha256)
+         (equal '(24 80) (getf (getf e2e :startup) :geometry))
+         (not (getf e2e :session-cases))
+         (eq :vt100 (getf environment :terminal)) (eq :vt100 (getf semantic-config :terminal))
+         (eq :m4-glyph (getf environment :render-profile))
+         (eq :terminal-simulator-flat (getf flags :simulator))
+         (eq :fresh-per-instance (getf flags :nvr)) (not (getf flags :avo))
+         (equal "vt100" (getf package :program))
+         (equal *vt100-flat-store* (getf environment :package-store))
+         (equal *vt100-flat-store* (getf package :store)))))
+
+(defun selected-dcs-probe (probe subject cap environment semantic-config e2e &optional case)
+  (let* ((pin (assoc subject *dcs-framing-pins* :test #'equal))
+         (package (getf (getf semantic-config :render-policy) :terminal-package)))
+    (cond ((or cap (getf probe :max-level) (not (getf e2e :source-hash))
+               (not (eql 1 (getf probe :level))) (not (eq :unanswered (getf probe :decrqss))))
+           probe)
+          ((and pin (eq (second pin) (getf environment :terminal))
+                (eq (second pin) (getf semantic-config :terminal))
+                (equal subject (getf package :program))
+                (equal (third pin) (getf environment :package-store))
+                (equal (third pin) (getf package :store)))
+           (list* :dcs-framing (second pin) probe))
+          ((and case (direct-status-case-p case)
+                (isolated-vt100-status-p subject environment semantic-config e2e))
+           (list* :isolated-status :vt100 probe))
+          (t probe))))
+
+(defun direct-report-query-p (route env &optional selector)
+  ;; The probe asks about DEC mode 7, the scrolling margins and DECCIR.
+  ;; A silent answer to one selector says little about a different one.
+  ;; Try the authored request itself without advertising a route to :via,
+  ;; detection, reset verification or any other test.
+  (let ((probe (env-probe env)) (routes (env-routes env)))
+    (and (member route *report-route-keys*)
+         (eq :unanswered (getf probe route))
+         (null (env-forced-routes env))
+         (member :reply routes) (member :cpr routes)
+         (probe-level-allows-p probe 3)
+         ;; For the isolated simulator restrict the entire $q payload to
+         ;; the catalogue's printable selectors. No caller-supplied string.
+         (or (not (eq route :decrqss)) (control-strings-allowed-p probe)
+             (and (not (getf probe :max-level))
+                  (or (getf probe :dcs-framing)
+                      (and (eq :vt100 (getf probe :isolated-status))
+                           (member selector '("r" "m" "\"p" "\"q" "z" " q" ">4m" ">1t" "1,|" "2,}" "s")
+                                   :test #'equal))))))))
+
+(defun require-route (route env &optional selector)
+  (unless (or (member route (env-routes env)) (direct-report-query-p route env selector))
     (values (missing-route-outcome (list route) env)
             (no-route-note (list route)))))
 
@@ -671,7 +742,7 @@
   (destructuring-bind (selector &rest options) arguments
     (check-status-options selector options)
     (let ((expected (list* :status selector options)))
-      (multiple-value-bind (outcome note) (require-route :decrqss env)
+      (multiple-value-bind (outcome note) (require-route :decrqss env selector)
         (if outcome
             (values outcome nil expected note)
             (let ((observed (query-status-observation session selector)))
@@ -690,7 +761,7 @@
     (step-fail ":expect-invalid-status takes one SELECTOR string, not ~S" arguments))
   (let* ((selector (first arguments))
          (expected (list :status selector :empty)))
-    (multiple-value-bind (outcome note) (require-route :decrqss env)
+    (multiple-value-bind (outcome note) (require-route :decrqss env selector)
       (if outcome
           (values outcome nil expected note)
           (let ((observed (query-status-observation session selector)))
@@ -1065,14 +1136,25 @@
 
 (defparameter *reset-resync-timeout* 3.0)
 (defparameter *reset-resync-interval* 0.1)
+(defvar *ris-quiet-seconds* nil)
+
+(defun vt100-firmware-p (subject)
+  (and subject (equal "terminal-simulator-vt100" (subject-id subject))
+       (getf (subject-config subject) :firmware)))
+
+(defun reset-form-kind (form)
+  ;; :DECSCL :PROBED can be encoded only by the active session.
+  (if (decscl-request-p form)
+      :decscl
+      (let ((controls (feed-parser (make-reply-parser) (encode-form form))))
+        (flet ((matches (pattern)
+                 (some (lambda (control) (match-reply pattern control)) controls)))
+          (cond ((matches '(:esc :final #\c)) :ris)
+                ((matches '(:csi :intermediate "!" :final #\p)) :decstr)
+                ((matches '(:csi :intermediate "\"" :final #\p)) :decscl))))))
 
 (defun reset-form-p (form)
-  (or (decscl-request-p form)
-      (some (lambda (control)
-              (or (match-reply '(:esc :final #\c) control)
-                  (match-reply '(:csi :intermediate "!" :final #\p) control)
-                  (match-reply '(:csi :intermediate "\"" :final #\p) control)))
-            (feed-parser (make-reply-parser) (encode-form form)))))
+  (not (null (reset-form-kind form))))
 
 (defgeneric resync-after-reset (session))
 
@@ -1104,9 +1186,15 @@
           (if (eq (first form) :repeat)
               (multiple-value-bind (count repeated) (repeat-form-parts form)
                 (loop repeat count do (send-step-forms session repeated)))
-              (progn
+              (let ((kind (reset-form-kind form)))
                 (session-send session form)
-                (when (reset-form-p form) (resync-after-reset session)))))))
+                (when kind
+                  ;; VT100 User Guide 3.2. The self-test can discard just
+                  ;; part of DA1, leaving a printable byte on the screen.
+                  ;; The timing diagnostic issues its own RIS outside :send.
+                  (when (and *ris-quiet-seconds* (eq :ris kind))
+                    (sleep *ris-quiet-seconds*))
+                  (resync-after-reset session)))))))
   :pass)
 
 (defvar *input-cleanup-leaked* nil)
@@ -1158,14 +1246,16 @@
             (list (list* :expect-input (escape-hold-expectation (second (second expect)) (if repeatp 1 0))
                          (cddr expect))))))
 
-(defun measured-escape-hold-expectation (expectation transaction)
-  (let* ((last (first (input-transaction-actions transaction))) (action (getf last :action))
+(defun measured-escape-hold-count (last)
+  (let* ((action (getf last :action))
          (ack (getf last :ack)) (observed (getf ack :observed)) (delivery (getf observed :delivery))
          (count (getf delivery :repeats)) (ticks (getf delivery :request-times))
          (stimulus (getf observed :stimulus)) (requests (getf stimulus :events)) (fixture (getf observed :fixture)))
-    (unless (and (eq (getf ack :status) :ok) (eq (getf observed :focus) t) (eq (getf delivery :proved) t)
+    (when (and (eq (getf ack :status) :ok) (eq (getf observed :focus) t) (eq (getf delivery :proved) t)
                  (eq t (getf delivery :complete)) (eql 0 (getf delivery :unexpected))
+                 (vectorp ticks) (every #'integerp ticks) (vectorp requests)
                  (= 2 (length ticks) (length requests))
+                 (every (lambda (row) (and (vectorp row) (= (length row) 2) (every #'integerp row))) requests)
                  (<= 7/10 (/ (- (aref ticks 1) (aref ticks 0)) internal-time-units-per-second) 2)
                  (equal "escape" (getf stimulus :action-key)) (= 1 (aref (aref requests 0) 1))
                  (= 0 (aref (aref requests 1) 1)) (= (aref (aref requests 0) 0) (aref (aref requests 1) 0))
@@ -1178,7 +1268,11 @@
                  (eq :escape (getf action :key)) (member (getf action :event) '(:hold-on :hold-off))
                  (typep count '(integer 0 40)) (eql count (getf delivery :repeat-deliveries))
                  (eq (plusp count) (eq :hold-on (getf action :event))))
-      (control-fail "Escape expectation without an observed physical hold"))
+      count)))
+
+(defun measured-escape-hold-expectation (expectation transaction)
+  (let ((count (measured-escape-hold-count (first (input-transaction-actions transaction)))))
+    (unless count (control-fail "Escape expectation without an observed physical hold"))
     (escape-hold-expectation (second expectation) count)))
 
 (defun perform-input-block (session steps env)
@@ -1483,11 +1577,12 @@
                                                    *not-checked-observation*
                                                    (observation-text shown)))))))))
 
-(defun perform-snapshot (session arguments case)
+(defun perform-snapshot (session arguments case &optional next-step)
   (let ((problem (snapshot-problem (cons :snapshot arguments) arguments)))
     (when problem (step-fail "~A" problem)))
   (handler-case
-      (apply #'take-snapshot session (and case (ttest-case-id case)) arguments)
+      (apply #'take-snapshot session (and case (ttest-case-id case))
+             :release-next (equal next-step '(:send (:csi "?2026" #\l))) arguments)
     (ttest-error (condition)
       (values nil (format nil "capture failed: ~A" (ttest-error-message condition))))))
 
@@ -1528,10 +1623,11 @@
 (defun perform-steps (session steps geometry required &optional case
                       (env (default-step-env session geometry required (list :geometry geometry))))
   (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes
-        conformance-p visual decided shown (routes '()))
-    (flet ((snapshot (arguments)
-             (multiple-value-bind (items capture-note)
-                 (perform-snapshot session arguments case)
+        conformance-p visual decided shown deferred-snapshot (routes '()))
+    (flet ((snapshot (arguments &optional next-step)
+             (multiple-value-bind (items capture-note deferred)
+                 (perform-snapshot session arguments case next-step)
+               (setf deferred-snapshot deferred)
                (setf evidence (append evidence items))
                (push (list :snapshot (or (getf arguments :name) "default")
                            :outcome :visual-unconfirmed :tier 4
@@ -1541,10 +1637,19 @@
                  (push capture-note capture-notes)))))
       (loop for (test-step . later) on steps
             for kind = (and (consp test-step) (first test-step))
-            do (cond ((eq kind :show-observation)
+            do (cond (deferred-snapshot
+                      ;; Only an immediately following release can discharge
+                      ;; an animation's pending reply. Never issue a second
+                      ;; query that might mask a lost first reply.
+                      (unless (equal test-step '(:send (:csi "?2026" #\l)))
+                        (protocol-fail "Expected synchronized output release"))
+                      (perform-step session test-step env)
+                      (finish-deferred-snapshot session)
+                      (setf deferred-snapshot nil))
+                     ((eq kind :show-observation)
                       (show-observation session (rest test-step) shown geometry))
                      ((eq kind :snapshot)
-                      (snapshot (rest test-step)))
+                      (snapshot (rest test-step) (first later)))
                      ((eq kind :expect-golden)
                       (multiple-value-bind (observation items)
                           (handler-case (observe-golden session case (rest test-step))
@@ -1579,7 +1684,7 @@
                       (perform-step session test-step env))
                      (t (setf shown :not-checked)))
                (setf *case-evidence* evidence *case-visual* (reverse visual))
-            until (and decided (not (snapshot-ahead-p later))))
+            until (and decided (not deferred-snapshot) (not (snapshot-ahead-p later))))
       (when (and case (glyph-demo-test-p case) (not (glyph-scene-capture (glyph-observed-record observed))))
         (snapshot nil)
         (setf *case-evidence* evidence *case-visual* (reverse visual))))
@@ -1647,7 +1752,13 @@
                    (glyph-evidence-error (condition) (error condition))
                    (error (condition)
                      (setf (getf *glyph-scaled-case-state* :s0-note) (format nil "glyph S0 failed: ~A" condition))))))))
-    (when (and group (not (transport-grid (session-transport session))))
+    ;; Calibrate the offered grid first. If it is absent, establish
+    ;; the visual baseline only after the calibration screen was cleared.
+    (when (and *selected-text-observer* (eq session *selected-text-session*))
+      (setf *text-calibration-error* (nth-value 1 (calibrate-native-text session))))
+    (when (and group (not (transport-grid (session-transport session)))
+               (not (and (selected-text-transport-p (session-transport session))
+                         (null *text-calibration-error*))))
       (multiple-value-setq (*glyph-calibration* *glyph-calibration-note*)
         (if (or (glyph-clauses-problem clauses geometry) (glyph-forbidden-send-p (remove nil (list enter exit))))
             (values nil "glyph calibration failed: invalid glyph footprint or context")
@@ -1771,6 +1882,20 @@
                          :note note :unobservable-reason unobservable-reason))
           tests))
 
+(defun absent-feature-results (session entry probe note)
+  ;; An implicit detection applies to the whole behaviour. Preserve the
+  ;; query and its answer separately from the test body that was skipped.
+  (let* ((behaviour (resolved-behaviour entry))
+         (detection (behaviour-detection behaviour))
+         (outcome (if (eq t (behaviour-required behaviour)) :unsupported :not-applicable))
+         (results (skipped-results (resolved-tests entry) outcome note))
+         (io (session-ordered-io session))
+         (bytes (session-transcript-octets session)))
+    (dolist (result results results)
+      (setf (result-io result) io (result-transcript result) bytes)
+      (when (and (eq :da1-feature (first detection)) (getf probe :da1))
+        (setf (result-observed result) (list :detection detection :da1 (getf probe :da1)))))))
+
 (defun reset-then-run-case (session case probe required context &optional detection)
   (session-clear-transcript session)
   (multiple-value-bind (ok detail)
@@ -1890,9 +2015,22 @@
     (values (nreverse results) probe)))
 
 (defun audited-keyboard-stack-capacity (subject version)
+  ;; Count the active entry as a slot. These are implementation limits,
+  ;; not negotiated flags. Recheck the pinned source on each upgrade.
   (cdr (assoc (list (subject-id subject) version)
               '((("kitty" "0.50.0") . 8)
+                ;; Both builds use FlagStack in src/terminal/kitty/key.zig.
+                (("ghostty" "1.4.0") . 8)
                 (("ghostty-vt" "0.1.0-unstable-2026-08-06") . 8)
+                ;; terminal.h grid.kitty_kbd.flags and the wrap in csi.c.
+                (("foot" "1.28.0") . 8)
+                ;; rio-vt/src/crosswords/mod.rs, KEYBOARD_MODE_STACK_MAX_DEPTH.
+                (("rio" "0.5.28") . 8)
+                ;; src/vtbackend/input/InputGenerator.hpp, MaxStackDepth.
+                (("contour" "0.8.0.9335") . 32)
+                ;; term/src/terminalstate/performer.rs, PushKittyState.
+                ;; The default configuration disables this stack.
+                (("wezterm-kitty-keyboard" "0-unstable-2026-11-08") . 128)
                 (("alacritty" "0.17.0") . 4096))
               :test #'equal)))
 
@@ -1900,12 +2038,20 @@
   (when subject
     (let* ((behaviour (resolved-behaviour entry))
            (config (subject-config subject))
-           (encoding (getf config :input-encoding))
-           (identity (getf config :identity-standard))
+           ;; These routes fix the character set even without an explicit
+           ;; xterm-style resource. Use only the declared configuration.
+           (vt100 (vt100-firmware-p subject))
+           (encoding (or (getf config :input-encoding)
+                         (cond (vt100 :7-bit)
+                               ((or (eq (getf config :backend) :ghostty-vt)
+                                    (eq (getf config :grid-observer) :tmux-capture-pane)) :utf-8))))
+           (identity (or (getf config :identity-standard) (and vt100 :dec-vt100)))
            (scope (or (resolved-overridden-in entry) (behaviour-home behaviour))))
       (cond ((let ((capacity (getf (behaviour-requires-config behaviour) :keyboard-stack-capacity)))
                (and capacity (not (eql capacity (audited-keyboard-stack-capacity subject version)))))
              "fixture requires an independently audited matching keyboard stack capacity")
+            ((and (eq encoding :7-bit) (member (behaviour-encoding-axis behaviour) '(:8-bit :utf-8)))
+             "requires eight-bit or UTF-8 input on a seven-bit terminal")
             ((and (eq (behaviour-encoding-axis behaviour) :8-bit) (eq encoding :utf-8))
              "requires eight-bit input; subject is configured for UTF-8")
             ((and (eq (behaviour-encoding-axis behaviour) :utf-8) (eq encoding :8-bit))
@@ -1922,6 +2068,7 @@
          (required (behaviour-required behaviour))
          (detection (behaviour-detection behaviour))
          (inapplicable (subject-applicability-note entry subject version))
+         (*ris-quiet-seconds* (and (vt100-firmware-p subject) 10))
          (*kitty-tap-origin* (and subject (equal "kitty" (subject-id subject)))))
     (multiple-value-bind (results probe-after)
         (multiple-value-bind (assumed assumed-outcome) (unmet-assumption behaviour outcomes)
@@ -1938,17 +2085,15 @@
                  (run-cases session entry probe detection))
                 (t
                  (multiple-value-bind (absent problem)
-                     (handler-case (and detection
-                                        (detection-absent session detection
-                                                          (probe-geometry-env session probe required)))
+                     (handler-case (when detection
+                                     (session-clear-transcript session)
+                                     (detection-absent session detection
+                                                       (probe-geometry-env session probe required)))
                        (ttest-error (condition) (values nil (ttest-error-message condition))))
                    (cond (problem
                           (values (skipped-results tests :error (format nil "detection failed: ~A" problem))
                                   probe))
-                         (absent
-                          (values (skipped-results tests (if (eq required t) :unsupported :not-applicable)
-                                                   absent)
-                                  probe))
+                         (absent (values (absent-feature-results session entry probe absent) probe))
                          (t (run-cases session entry probe nil)))))))
       (when (some (lambda (id) (not (gethash id outcomes))) (behaviour-assumes behaviour))
         (dolist (result results)
@@ -2045,6 +2190,7 @@
 
 (defun run-selected-case (catalog subject-id standard-id session case-id
                           &key include-draft no-probe max-level prerequisite-outcomes
+                            initial-probe
                             (run-id (make-run-id))
                             (nixpkgs (locked-nixpkgs-revision (catalog-root catalog)))
                             (catalog-rev (catalog-revision (catalog-root catalog))) environment semantic-config e2e)
@@ -2053,7 +2199,10 @@
                                      :bindings (subject-claim-bindings subject standard-id)))
          (behaviour (resolved-behaviour entry))
          (outcomes (make-hash-table :test 'equal))
-         (probe (start-probe session (or no-probe (subject-no-probe subject)) max-level)))
+         (probe (selected-dcs-probe
+                 (or initial-probe (start-probe session (or no-probe (subject-no-probe subject)) max-level))
+                 (subject-id subject) max-level environment semantic-config e2e
+                 (unless initial-probe (first (resolved-tests entry))))))
     (dolist (pair prerequisite-outcomes)
       (unless (and (consp pair) (stringp (car pair))
                    (member (cdr pair) (cons :not-applicable *outcome-severity*))
@@ -2065,6 +2214,13 @@
            (*selected-link-observer* (selected-link-observer (subject-id subject) (catalog-id standard-id)
                                                             (behaviour-id behaviour) max-level probe environment semantic-config))
            (*selected-link-session* (and *selected-link-observer* session))
+           (*selected-text-observer* (and (not *selected-link-observer*) (getf e2e :source-hash)
+                                          (selected-text-observer (subject-id subject) entry max-level probe
+                                                                  environment semantic-config)))
+           (*selected-text-session* (and *selected-text-observer* session))
+           (*text-calibration-error* nil)
+           (*tmux-text-proof* (when (eq :tmux (first *selected-text-observer*))
+                                (make-tmux-text-proof :case-id case-id :cell-size (getf environment :cell-size))))
            (*selected-link-grid* (and (native-link-observer-p)
                                       (equal (behaviour-id behaviour) "osc8-hyperlinks/parser/st-keeps-control-text-invisible")))
            (*selected-link-stimulus* (and (third *selected-link-observer*)
@@ -2093,6 +2249,10 @@
         (loop for case in (resolved-tests entry)
               for result = (find (ttest-case-id case) results :key #'result-test-id :test #'equal)
               when result do (check-glyph-demo-picture case result)))
+      (when *tmux-text-proof*
+        (let ((result (first results)))
+          (setf (result-evidence result)
+                (append (result-evidence result) (nreverse (tmux-text-proof-evidence *tmux-text-proof*))))))
       (make-run :id run-id :subject (subject-id subject)
                 :version (resolve-subject-version catalog subject)
                 :nixpkgs nixpkgs :catalog-rev catalog-rev :max-level max-level
@@ -2103,6 +2263,9 @@
                                 (when (some (lambda (result) (getf (glyph-scaled-result-observation result) :executed)) results)
                                   '(:glyph-scaled)))
                 :probe (append (remove-plist-key probe :da1-control)
+                               (when *selected-text-observer* (list :native-text (first *selected-text-observer*)))
+                               (when (fourth *selected-text-observer*)
+                                 (list :text-graphics (fourth *selected-text-observer*)))
                                (when (native-link-observer-p) (list :native-dump (first *selected-link-observer*))))
                 :standard-id (standard-id (find-standard catalog standard-id))
                 :environment environment :e2e e2e :results results))))

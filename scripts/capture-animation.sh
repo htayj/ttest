@@ -8,7 +8,10 @@ import argparse, hashlib, json, os, pathlib, subprocess, tempfile, time
 parser = argparse.ArgumentParser()
 for name in ('frames', 'interval-ms', 'period-ms', 'epoch'):
     parser.add_argument('--' + name, type=int, required=True)
-for name in ('region', 'crop', 'window'):
+source = parser.add_mutually_exclusive_group(required=True)
+source.add_argument('--window')
+source.add_argument('--geometry')
+for name in ('region', 'crop'):
     parser.add_argument('--' + name, required=True)
 parser.add_argument('--encode-limit', type=int, default=30)
 parser.add_argument('stem')
@@ -21,6 +24,11 @@ assert (frames - 1) * interval >= 2 * period and a.epoch >= 0
 assert len(crop) == len(region) == 4 and min(crop + region) >= 0
 cx, cy, width, height = crop
 x, y, rw, rh = region
+if a.geometry is not None:
+    assert os.environ.get('WAYLAND_DISPLAY'), 'owned Wayland display required'
+    gx, gy, gw, gh = map(int, a.geometry.split(','))
+    assert min(gx, gy) >= 0 and (cx, cy, width, height) == (0, 0, gw, gh)
+    grim_geometry = f'{gx},{gy} {gw}x{gh}'
 assert min(width, height, rw, rh) > 0 and x + rw <= width and y + rh <= height
 assert frames * width * height * 3 <= 256 * 1024 * 1024, 'animation raw-byte ceiling'
 stem = pathlib.Path(a.stem)
@@ -33,6 +41,32 @@ def run(argv, limit=4):
     if result.returncode:
         raise RuntimeError(f'{argv[0]} exited {result.returncode}: {result.stderr.decode(errors="replace")}')
     return result.stdout
+
+def parse_ppm_p6(raw, expected_w, expected_h):
+    n = len(raw)
+    i = 0
+    tokens = []
+    while len(tokens) < 4:
+        while i < n and raw[i] in b' \t\r\n':
+            i += 1
+        if i < n and raw[i] == ord('#'):
+            while i < n and raw[i] != ord('\n'):
+                i += 1
+            continue
+        start = i
+        while i < n and raw[i] not in b' \t\r\n#':
+            i += 1
+        if i == start:
+            raise AssertionError('truncated PPM header')
+        tokens.append(raw[start:i])
+    assert tokens[0] == b'P6', 'unexpected PPM magic'
+    w, h, maxval = int(tokens[1]), int(tokens[2]), int(tokens[3])
+    assert w == expected_w and h == expected_h, 'capture dimensions changed'
+    assert maxval == 255, 'unexpected PPM maxval'
+    assert i < n and raw[i] in b' \t\r\n', 'missing PPM header terminator'
+    rgb = raw[i + 1:]
+    assert len(rgb) == expected_w * expected_h * 3, 'capture dimensions changed'
+    return rgb
 
 def target(rgb):
     return b''.join(rgb[((y + row) * width + x) * 3:((y + row) * width + x + rw) * 3]
@@ -53,9 +87,14 @@ for index in range(frames):
         if delay > 0:
             time.sleep(delay)
     begin = time.monotonic_ns()
-    rgb = run(['import', '-silent', '-window', a.window, '-crop',
-               f'{width}x{height}+{cx}+{cy}', '+repage', '-depth', '8', 'RGB:-'])
-    end = time.monotonic_ns()
+    if a.geometry is not None:
+        ppm = run(['grim', '-s', '1', '-t', 'ppm', '-g', grim_geometry, '-'])
+        end = time.monotonic_ns()
+        rgb = parse_ppm_p6(ppm, width, height)
+    else:
+        rgb = run(['import', '-silent', '-window', a.window, '-crop',
+                   f'{width}x{height}+{cx}+{cy}', '+repage', '-depth', '8', 'RGB:-'])
+        end = time.monotonic_ns()
     assert len(rgb) == width * height * 3, 'capture dimensions changed'
     images.append(rgb)
     samples.append(dict(start_ns=begin, end_ns=end, wall_ns=time.time_ns(),
@@ -68,6 +107,7 @@ window_changed = max(changed(images[0], rgb) for rgb in set(images))
 times = [sample['end_ns'] // 1000000 for sample in samples]
 coverage = times[-1] - times[0]
 assert coverage >= (frames - 1) * interval, 'short animation capture'
+assert all(left < right for left, right in zip(times, times[1:])), 'non-monotonic frame timestamps'
 # Keep all samples, including identical first samples; GIF optimization must not merge them.
 with tempfile.TemporaryDirectory(prefix='animation-', dir=stem.parent) as directory:
     work = pathlib.Path(directory)
@@ -105,6 +145,7 @@ pathlib.Path(str(stem) + '.animation.lisp').write_text(
 pathlib.Path(str(stem) + '.timestamps.lisp').write_text('(' + ' '.join(map(str, times)) + ')\n')
 pathlib.Path(str(stem) + '.timing.json').write_text(json.dumps(dict(
     clock='CLOCK_MONOTONIC', geometry_epoch=a.epoch, crop=crop, started_ns=started,
+    **(dict(geometry=(gx, gy, gw, gh)) if a.geometry is not None else {}),
     wall_started_ns=wall_started, acquisition_end_ns=acquired, completed_ns=ended,
     samples=samples, encoding_ms=(ended-acquired)/1e6,
     diagnostic='Sample times bracket acquisition, not terminal writes. Encoding delays the next DSL step; '

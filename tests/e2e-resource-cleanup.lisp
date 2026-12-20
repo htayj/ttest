@@ -15,23 +15,27 @@
 (let ((work (uiop:ensure-directory-pathname (uiop:getenv "TTEST_RESOURCE_OUT")))
       (checks 0))
   (ensure-directories-exist work)
-  (dolist (failed '(:events :keyboard :compositor))
+  (dolist (failed '(:seat :events :compositor))
     (let* ((fd (sb-posix:open (namestring work) sb-posix:o-rdonly))
            (context (make-e2e-context :wayland-runtime-fd fd :wayland-event-process :events
-                                      :wayland-keyboard-process :keyboard :wayland-process :compositor
+                                      :wayland-seat-process :seat :wayland-process :compositor
                                       :wayland-environment '(("OWNED" . "yes"))
                                       :observe-geometry-events #'identity))
            (called nil) (caught nil))
       (resource-with-functions
-       (list (list 'e2e-stop-process
+       (list (list 'e2e-wayland-stop-seat
+                   (lambda (ctx)
+                     (unwind-protect (e2e-stop-process (e2e-context-value ctx :wayland-seat-process))
+                       (setf (e2e-context-value ctx :wayland-seat-process) nil))))
+             (list 'e2e-stop-process
                    (lambda (process &rest options)
                      (declare (ignore options))
                      (push process called)
                      (when (eq failed process) (error "Injected cleanup failure")))))
        (lambda () (handler-case (e2e-stop-wayland context) (error () (setf caught t)))))
       (assert caught)
-      (assert (equal (reverse called) '(:events :keyboard :compositor)))
-      (dolist (key '(:wayland-runtime-fd :wayland-event-process :wayland-keyboard-process
+      (assert (equal (reverse called) '(:seat :events :compositor)))
+      (dolist (key '(:wayland-runtime-fd :wayland-event-process :wayland-seat-process
                     :wayland-process :wayland-environment :observe-geometry-events))
         (assert (null (e2e-context-value context key))))
       (assert (handler-case (progn (sb-posix:fstat fd) nil)

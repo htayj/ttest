@@ -25,5 +25,16 @@
 
 (defmethod e2e-discover-window ((adapter (eql :alacritty)) context) (e2e-x11-discover context))
 (defmethod e2e-text-rectangle ((adapter (eql :alacritty)) context probe) (e2e-x11-text-rectangle context probe))
-(defmethod e2e-action ((adapter (eql :alacritty)) context action) (e2e-x11-action adapter context action))
+(defun alacritty-shortcut-restore (action)
+  ;; Alacritty 0.17 alacritty-bindings(5). These shortcuts change the
+  ;; dimensions reported by CPR without resizing the X11 window.
+  (let ((key (getf action :key)))
+    (cond ((and (member key '(:b :f)) (e2e-x11-shortcut-p action '(:control :shift)))
+           '(:kind :press :key :escape :mods nil :event :tap))
+          ((and (member key '(:minus :equal :kp-add :kp-subtract))
+                (e2e-x11-shortcut-p action '(:control)))
+           '(:kind :press :key :digit-0 :mods (:control) :event :tap)))))
+
+(defmethod e2e-action ((adapter (eql :alacritty)) context action)
+  (e2e-x11-shortcut-action adapter context action #'alacritty-shortcut-restore))
 (defmethod e2e-capture ((adapter (eql :alacritty)) context request) (e2e-x11-capture context request))

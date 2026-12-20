@@ -59,7 +59,7 @@
                           :pointer-state)
                         (check-isolation-reason (or (gethash (getf plan :id) tests)
                                                 (control-fail "No catalogue case for ~S" (getf plan :id)))
-                                            :escape-hold (and (eq adapter :kitty) (getf plan :escape-hold))
+                                            :escape-hold (e2e-escape-hold-p adapter plan)
                                             :startup (funcall startup-p (getf plan :behaviour))))))
         (when reason
           (push (list (getf plan :id) reason) reasons)
@@ -273,7 +273,7 @@
                                    :run-id instance :window-class
                                    (format nil "Ttest~AW~D" (subseq (e2e-data-hash (getf job :run)) 0 16) segment)
                                    :render-profile (getf job :render-profile)
-                                   :escape-hold (and (eq adapter :kitty) (getf (first cases) :escape-hold))
+                                   :escape-hold (e2e-escape-hold-p adapter (first cases))
                                    :x11-case-stimuli (remove-duplicates (loop for case in cases append (copy-tree (getf case :key-stimuli)))
                                                                         :test #'equal :from-end t)
                                    :keyboard-baseline (merge-pathnames "keyboard-baseline.lisp" (getf job :work))))

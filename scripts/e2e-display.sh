@@ -26,7 +26,7 @@ if [[ ${1:-} == --inside ]]; then
     export WINIT_X11_SCALE_FACTOR=1 GDK_BACKEND=x11 GDK_DPI_SCALE=1
     unset WAYLAND_DISPLAY SWAYSOCK DBUS_SESSION_BUS_ADDRESS KITTY_LISTEN_ON GHOSTTY_RESOURCES_DIR
     unset WEZTERM_UNIX_SOCKET ALACRITTY_SOCKET TTEST_CAPTURE_CMD WINDOWID
-    setxkbmap -layout us -option ''
+    setxkbmap -layout us -option '' -option srvrkeys:none
     xset r off
     xset -dpms || true
     xset s off
