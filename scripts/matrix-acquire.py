@@ -55,9 +55,48 @@ def shared_key(row):
     return row['subject'], row['case'], row['source'], row['group']
 
 
-def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded=False):
+def batch_cases(families, dependencies, limit):
+    """Keep catalogue order and whole behaviours. Break ties by cold starts.
+
+    Each batch runs every prerequisite once, including prerequisite cases
+    excluded from the list of roots by a coverage filter. Choose the fewest
+    batches, then the fewest total cases after the runner expands them.
+    """
+    blocks = list(families.values())
+    if limit is None or sum(map(len, blocks)) <= limit:
+        yield tuple(case for block in blocks for case in block)
+        return
+
+    # Best suffix starting at each behaviour. An oversized family still
+    # travels alone. Favour the longest prefix when both costs are equal.
+    n = len(blocks)
+    ends = [None] * n
+    costs = [(0, 0)] * (n + 1)
+    for start in range(n - 1, -1, -1):
+        roots, expanded = 0, set()
+        for i in range(start, n):
+            roots += len(blocks[i])
+            if i > start and roots > limit:
+                break
+            for case in blocks[i]:
+                expanded.add(case)
+                expanded.update(dependencies.get(case, ()))
+            batches, launches = costs[i + 1]
+            cost = 1 + batches, len(expanded) + launches
+            if ends[start] is None or cost <= costs[start]:
+                costs[start], ends[start] = cost, i + 1
+    start = 0
+    while start < n:
+        yield tuple(case for block in blocks[start:ends[start]] for case in block)
+        start = ends[start]
+
+
+def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded=False, upgrade_rows=False):
     """Route each case independently. A key gap must not drop its siblings."""
+    if upgrade_rows and (coverage is None or survey or unrecorded):
+        raise ValueError('Row upgrades require verified coverage and two launches')
     cells = defaultdict(list)
+    dependencies = defaultdict(dict)
     for row in rows:
         cells[row['subject'], row['standard'], row['adapter']].append(row)
     jobs, gaps, owners = [], [], {}
@@ -75,7 +114,7 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
         for row in members:
             by_behaviour[row['behaviour']].append(row)
 
-        def classify(row, stack=()):
+        def classify(row, needed, stack=()):
             if row['inapplicable']:
                 return 'inapplicable', row['inapplicable']
             if adapter == 'ghostty-vt':
@@ -97,7 +136,8 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
                 if dependency in stack or dependency not in by_behaviour:
                     raise ValueError(f'{subject} {standard} invalid prerequisite {dependency}')
                 for case in by_behaviour[dependency]:
-                    required, reason = classify(case, (*stack, dependency))
+                    needed.add(case['case'])
+                    required, reason = classify(case, needed, (*stack, dependency))
                     if shared_key(case) in local_probes:
                         local_probes.add(shared_key(row))
                     if required in ('inapplicable', 'blocked'):
@@ -108,7 +148,8 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
             return route, ''
 
         for row in members:
-            route, reason = classify(row)
+            needed = set()
+            route, reason = classify(row, needed)
             case = row['case']
             if coverage is not None:
                 # Keep the full roster for dependency and isolation checks,
@@ -122,6 +163,9 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
                 # for scoring even when both launches exercised the test.
                 needs_pair = (row['family'] and route in ('pair', 'glyph')
                               and not survey and not unrecorded and capture != ['pair'])
+                if upgrade_rows and not (state == 'executed' and needs_pair):
+                    gaps.append((subject, standard, case, 'outside-row-upgrade', run))
+                    continue
                 if state == 'not-applicable' or (state == 'executed' and not needs_pair):
                     gaps.append((subject, standard, case, 'already-run' if state == 'executed' else state, run))
                     continue
@@ -136,6 +180,8 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
             # test. Pick from the actual candidates after applying filters.
             if key not in owners or standard == row.get('origin'):
                 owners[key] = standard
+            if needed:
+                dependencies[subject, standard, adapter][case] = needed
             planned.append((row, route, key))
 
     batches = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
@@ -149,15 +195,9 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
         batches[subject, standard, row['adapter']][route][row['behaviour']].append(case)
     for (subject, standard, adapter), groups in batches.items():
         for route, families in groups.items():
-            batch = []
-            for family in families.values():
-                if (route not in ('library', 'telnet') and batch
-                        and len(batch) + len(family) > limit):
-                    jobs.append(Job(subject, standard, adapter, route, tuple(batch)))
-                    batch = []
-                batch.extend(family)
-            if batch:
-                jobs.append(Job(subject, standard, adapter, route, tuple(batch)))
+            size = None if route in ('library', 'telnet') else limit
+            for batch in batch_cases(families, dependencies[subject, standard, adapter], size):
+                jobs.append(Job(subject, standard, adapter, route, batch))
     return jobs, gaps
 
 
@@ -244,17 +284,21 @@ def main():
     remaining = parser.add_mutually_exclusive_group()
     remaining.add_argument('--missing', action='store_true', help='retry open cases including recorded blockers')
     remaining.add_argument('--unrecorded', action='store_true', help='run only cases with missing records or errors')
+    remaining.add_argument('--upgrade-rows', action='store_true',
+                           help='repeat previously exercised keyboard rows that lack a cold pair')
     parser.add_argument('--survey', action='store_true',
                         help='allow keyboard rows in single captures, which cannot prove a paired family')
     parser.add_argument('--split-on-error', action='store_true', help='isolate failed batches in new launches')
     parser.add_argument('--limit', type=int, default=64, help='batch size, preserving whole behaviours')
     parser.add_argument('--run', type=Path, metavar='NEW-DIR', help='acquire under a dispatcher lease')
     args = parser.parse_args()
+    if args.upgrade_rows and args.survey:
+        parser.error('--upgrade-rows requires two launches and cannot be combined with --survey')
     if args.limit < 1:
         parser.error('--limit must be positive')
     rows = catalogue(list(dict.fromkeys(args.subject)), args.standard)
-    coverage = verified_coverage() if args.missing or args.unrecorded else None
-    jobs, gaps = plan(rows, args.limit, args.distinct, coverage, args.survey, args.unrecorded)
+    coverage = verified_coverage() if args.missing or args.unrecorded or args.upgrade_rows else None
+    jobs, gaps = plan(rows, args.limit, args.distinct, coverage, args.survey, args.unrecorded, args.upgrade_rows)
     if args.route:
         gaps.extend((j.subject, j.standard, c, 'route-filter', j.route)
                     for j in jobs if j.route not in args.route for c in j.cases)

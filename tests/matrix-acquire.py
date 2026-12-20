@@ -52,6 +52,43 @@ class MatrixTests(unittest.TestCase):
             path.write_text('(result :test "extra" :outcome :pass)\n' + row)
             self.assertTrue(check(path, ('a#demo',)))
 
+    def test_batch_boundary_avoids_restarting_a_prerequisite(self):
+        rows = [case('first', 'a'), case('second', 'b'), case('prerequisite', 'c'),
+                case('dependent', 'd', assumes='c'), case('last', 'e')]
+        jobs, _ = plan(rows, limit=3)
+        self.assertEqual([j.cases for j in jobs],
+                         [('first', 'second'), ('prerequisite', 'dependent', 'last')])
+        # When both boundaries cost the same, keep the original longer prefix.
+        rows[3]['assumes'] = ''
+        self.assertEqual([j.cases for j in plan(rows, limit=3)[0]],
+                         [('first', 'second', 'prerequisite'), ('dependent', 'last')])
+
+    def test_group_transitive_dependencies_even_when_already_covered(self):
+        rows = [case('setup', 'a'), case('via', 'b', assumes='a'),
+                case('one', 'c'), case('two', 'd'), case('three', 'e', assumes='b'),
+                case('four', 'f', assumes='a'), case('five', 'g')]
+        coverage = {matrix['selection_key'](r): ('executed' if i < 2 else 'missing', 'run')
+                    for i, r in enumerate(rows)}
+        jobs, gaps = plan(rows, limit=3, coverage=coverage)
+        self.assertEqual([j.cases for j in jobs], [('one', 'two'), ('three', 'four', 'five')])
+        self.assertEqual([r[2] for r in gaps], ['setup', 'via'])
+
+    def test_upgrade_only_executed_keyboard_rows_without_pairs(self):
+        rows = [case('survey', family='rows'), case('isolated', family='rows', isolation='ris'),
+                case('early-failure', family='rows'), case('blocked', family='rows'),
+                case('missing', family='rows'), case('demo'),
+                case('library', family='rows', adapter='ghostty-vt')]
+        states = [('executed', 'session'), ('executed', 'single'), ('executed', 'pair'),
+                  ('unobserved', 'single'), ('missing', ''), ('executed', 'session'), ('executed', 'standard')]
+        coverage = {matrix['selection_key'](row): (state, 'run', kind)
+                    for row, (state, kind) in zip(rows, states)}
+        jobs, gaps = plan(rows, coverage=coverage, upgrade_rows=True)
+        self.assertEqual([(j.route, j.cases) for j in jobs], [('pair', ('survey', 'isolated'))])
+        self.assertEqual(len(gaps), len(rows) - 2)
+        for opts in ({}, {'coverage': coverage, 'survey': True}, {'coverage': coverage, 'unrecorded': True}):
+            with self.assertRaises(ValueError):
+                plan(rows, upgrade_rows=True, **opts)
+
     def test_skip_only_current_executions_and_recheck_isolation(self):
         rows = [case('dependency', 'a', isolation='startup'), case('dependent', 'b', assumes='a'),
                 case('untouched', 'c'), case('failure', 'd')]

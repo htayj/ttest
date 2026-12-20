@@ -147,6 +147,10 @@ The tmux controller uses a private server inside xterm-102. It sends input throu
 
 `--survey` allows keyboard rows in a single capture and records keys the controller cannot send as unavailable. Run `--missing` without `--survey` to collect two independent captures for required keyboard rows that have only a survey recording.
 
+Use `--upgrade-rows --distinct` to repeat only the keyboard rows already exercised in one launch. This skips missing cases, explicit blockers, and rows that already have two launches. It preserves the full list of prerequisites. The runner and the audit compare the ordered keyboard checks in each replay, including the bytes received before an early failure.
+
+The planner keeps behaviours intact and in catalogue order. Among the ways to divide them into the fewest batches under `--limit`, it picks boundaries that minimise repeated prerequisite cases. Each batch still runs its own prerequisites. A single behaviour larger than the limit gets a batch of its own.
+
 In the detailed inventory, `kind=pair` identifies a recording from two launches. A case that fails at an early step in both launches has been exercised and needs no further capture for the survey. Its later steps can still lack measurements. The stricter `paired_row` field is `yes` only when both launches provide matching measurements and the required delivery evidence for the entire row. A keyboard family needs this evidence for every required row.
 
 For keys whose expected bytes depend on terminfo, the runner uses the child terminal's `TERM` and a pinned provider. For example, both rxvt-unicode entries come from the packaged terminal. The receipt identifies the entry, its digest, the reader and the capabilities it found. When a chord has no matching capability, the recorded input still documents what the terminal sent.
