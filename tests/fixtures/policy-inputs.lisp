@@ -356,7 +356,7 @@
    :sha256 "648b479a5e10530dcd84334b138f76a8f234b2baeab78a08d346c4522ac6fe99"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/link-readback.lisp"
-   :sha256 "7d51fac23f810349fe0414e6c5603a8d635b5943752945775d509020c3851ba6"
+   :sha256 "6579d0533db5af6337fe123f918f247f51d6b5a62732f08f031fff02ec665b14"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "x11:static-union"))
   ("src/native-sgr.lisp"
    :sha256 "08bc81f4b315077e7bf2ecd55607660988bda0e2a2353386035a71d31c4976dc"
@@ -368,13 +368,13 @@
    :sha256 "a7e70a3cc23e98b5efb1522e8570d6d08a8f2995e5f8b976e591402acab1e367"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/results.lisp"
-   :sha256 "dd2ca455c72bc30a9710b51556c147352e646dd314645d7f1c490381360cace5"
+   :sha256 "22dcf3f3965a070b8fc501fda38e351344b4dd467ae42a380a3762241b5d89fb"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/rgb-placement.lisp"
    :sha256 "149bb156002ebf51b7f50261ad23559e7affa2e28f183bc15fb78e57fed1c276"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/runner.lisp"
-   :sha256 "c66b034daa62eb0a0792998d0ddb3488c9c00eb291aadd7b7b930339cdb039fc"
+   :sha256 "dbcff60bf640a11a0f399f924d351dccd3b02be21b330278b9b9f0f64f785b40"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/serve.lisp"
    :sha256 "de00ca85cd2cdb612d12bf7772d541a3a48d928dc5b05d4bade7621e00cf19b6"
@@ -398,7 +398,7 @@
    :sha256 "f56f2b15dfa00d3ed6082677997e17a9afc64ee9ff138ae5937bfdce1ead4cf7"
    :class :explicit :routes ("bell:9term" "bell:acme" "dump:bell-transcript" "dump:bell-typed" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/vt100-chart.lisp"
-   :sha256 "e680ef11f261642abe8d744df3427d592e23be48ae8271a14ec6336f66e5b886"
+   :sha256 "13b90fac2b9bfd53bff8295eb665db027e9f366d430ed4e6d3dcc8af1900d457"
    :class :explicit :routes ("dump:m4-glyph" "vt100:flat"))
   ("subjects/ghostty-vt.lisp"
    :sha256 "abc2590d5551876b928bbf9617b59eb558af0982bd50a3856cce0f3229bf6514"

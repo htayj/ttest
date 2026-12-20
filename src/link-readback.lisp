@@ -2,7 +2,7 @@
 
 (declaim (ftype function native-sgr-case-p native-sgr-observer-p native-sgr-refusal
                 native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes
-                show-observation-arguments-p))
+                show-observation-arguments-p vt100-grid-frame))
 
 (defvar *native-sgr-probe* nil)
 (defvar *selected-link-observer* nil)
@@ -14,6 +14,11 @@
 (defvar *text-calibration-error* nil)
 (defstruct tmux-text-proof case-id cell-size reference evidence)
 (defvar *tmux-text-proof* nil)
+(defstruct vt100-grid-proof case-id templates evidence)
+(defvar *vt100-grid-proof* nil)
+(defparameter *vt100-grid-ascii*
+  (loop for start in '(33 80)
+        collect (coerce (loop for i from start below (+ start 47) collect (code-char i)) 'string)))
 
 (defparameter *link-cases*
   '("osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor" "osc8-hyperlinks/cells/close-already-closed"
@@ -420,7 +425,8 @@
   ;; Cases offering a grid alternative must also distinguish a failed
   ;; return to ASCII (e.g. q still draws a horizontal line). Keep the
   ;; repertoire of other text tests and all OSC 8 link reads unchanged.
-  (when (member adapter '(:common-term :alacritty :rio :foot :kitty :wezterm :tmux :st :urxvt :ghostty :contour))
+  (when (or (member adapter '(:common-term :alacritty :rio :foot :kitty :wezterm :tmux :st :urxvt :ghostty :contour))
+            (and (eq adapter :vt100) (demo-case-p case) (not (glyph-case-group (case-steps case)))))
     (let ((steps (case-steps case)))
       (and (or (glyph-case-group steps)
                (loop for step in steps thereis
@@ -503,7 +509,10 @@
                (:snapshot t)))))))
 
 (defun native-text-case-p (entry case &optional adapter)
-  (let* ((steps (case-steps case)) (reads 0) (cursor nil) (extra (native-text-graphics adapter case))
+  (let* ((steps (case-steps case)) (reads 0) (cursor nil)
+         (extra (native-text-graphics adapter case))
+         (chart (and (eq adapter :vt100) extra))
+         (graphics-only (or chart (member adapter '(:st :urxvt :ghostty :contour))))
          (vt52 (and (member adapter '(:alacritty :rio :foot :vt100 :common-term :kitty :wezterm))
                     (native-text-vt52-restore-p entry steps))))
     (labels ((printable (form)
@@ -519,8 +528,7 @@
                                  (print-readable-text-p (second form))))
                       ((:csi :esc :c0)
                        (and (or vt52 (not (native-text-decanm-reset-p form)))
-                            (or (not (member adapter '(:st :urxvt :ghostty :contour)))
-                                (text-graphics-control-p form)))))))
+                            (or (not graphics-only) (text-graphics-control-p form)))))))
              (eligible (step)
                (case (first step)
                  (:expect-grid (incf reads)
@@ -547,6 +555,10 @@
            ;; an ASCII letter. The video-line reader will refuse that frame.
            ;; Use the ROM glyph comparison whenever the case offers it.
            (not (and (eq adapter :vt100) (glyph-case-group steps)))
+           (or (not chart)
+               (and (= 1 (count :expect-grid steps :key #'first))
+                    (not (assoc :via steps)) (not (assoc :show-observation steps))
+                    (every (lambda (c) (eq :cell (first c))) (rest (assoc :expect-grid steps)))))
            (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)
            (eq (caar steps) :send)
            (every #'eligible steps) (plusp reads)))))
@@ -806,7 +818,7 @@
         (control (cond (*tmux-text-proof* *tmux-text-plain-control*)
                        ((member (first *selected-text-observer*) '(:st :urxvt)) *print-text-plain-control*)
                        (t *native-text-plain-control*)))
-        (extra (fourth *selected-text-observer*)))
+        (extra (unless *vt100-grid-proof* (fourth *selected-text-observer*))))
     (flet ((check (phase cursor marker)
              (unless (equal cursor (multiple-value-list (session-cpr session)))
                (grid-readback-fail "native screen cursor check failed"))
@@ -817,12 +829,15 @@
                                      (if marker
                                          (case row (1 "A B") (2 (or extra ""))
                                                (3 (if extra control ""))
-                                               (4 (if *tmux-text-proof* *tmux-text-joins* ""))
+                                               (4 (cond (*tmux-text-proof* *tmux-text-joins*)
+                                                        (*vt100-grid-proof* (first *vt100-grid-ascii*)) (t "")))
+                                               (5 (if *vt100-grid-proof* (second *vt100-grid-ascii*) ""))
                                                (11 (format nil "~79@AR" ""))
                                                (12 (concatenate 'string "   " nonce))
                                                (23 "Z") (24 (if bottom "D" "")) (t ""))
                                          ""))))
-                 (grid-readback-fail "native screen copy failed its ~A check" phase)))))
+                 (grid-readback-fail "native screen copy failed its ~A check" phase))
+               (when (and marker *vt100-grid-proof*) (vt100-grid-frame session cursor grid)))))
       (call-with-native-readback
        (lambda ()
          (unwind-protect
@@ -835,6 +850,9 @@
                   (unless (equal (list 2 (1+ (length extra))) (multiple-value-list (session-cpr session)))
                     (grid-readback-fail "native screen graphics did not occupy one column each"))
                   (session-send session '(:csi "3;1" #\H) (list :text control)))
+                (when *vt100-grid-proof*
+                  (session-send session '(:csi "4;1" #\H) (list :text (first *vt100-grid-ascii*))
+                                '(:csi "5;1" #\H) (list :text (second *vt100-grid-ascii*))))
                 (when *tmux-text-proof*
                   (session-send session '(:csi "4;1" #\H) (list :text *tmux-text-joins*)))
                 (session-send session '(:csi "11;80" #\H) '(:text "R")
@@ -865,9 +883,9 @@
        (lambda ()
          (multiple-value-bind (row col) (session-cpr session)
            (unless (and row col) (grid-readback-fail "native screen copy has no cursor fence"))
-           (let ((grid (if (native-sgr-observer-p)
-                           (native-sgr-dump session :read)
-                           (native-text-dump session :read))))
+           (let ((grid (cond (*vt100-grid-proof* (vt100-grid-frame session (list row col)))
+                             ((native-sgr-observer-p) (native-sgr-dump session :read))
+                             (t (native-text-dump session :read)))))
              (unless (or (grid-cursor grid) (eq :kitty (first *selected-text-observer*)))
                (setf (grid-cursor grid) (list row col)))
              (values grid nil))))

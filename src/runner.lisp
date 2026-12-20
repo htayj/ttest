@@ -2255,6 +2255,9 @@
            (*selected-text-session* (and *selected-text-observer* session))
            (*text-calibration-error* nil)
            (*native-sgr-probe* nil)
+           (*vt100-grid-proof* (when (and (eq :vt100 (first *selected-text-observer*))
+                                          (fourth *selected-text-observer*))
+                                 (make-vt100-grid-proof :case-id case-id)))
            (*tmux-text-proof* (when (eq :tmux (first *selected-text-observer*))
                                 (make-tmux-text-proof :case-id case-id :cell-size (getf environment :cell-size))))
            (*selected-link-grid* (and (native-link-observer-p)
@@ -2285,10 +2288,11 @@
         (loop for case in (resolved-tests entry)
               for result = (find (ttest-case-id case) results :key #'result-test-id :test #'equal)
               when result do (check-glyph-demo-picture case result)))
-      (when *tmux-text-proof*
-        (let ((result (first results)))
-          (setf (result-evidence result)
-                (append (result-evidence result) (nreverse (tmux-text-proof-evidence *tmux-text-proof*))))))
+      (let ((frames (cond (*tmux-text-proof* (nreverse (tmux-text-proof-evidence *tmux-text-proof*)))
+                          (*vt100-grid-proof* (vt100-grid-proof-evidence *vt100-grid-proof*)))))
+        (when frames
+          (let ((result (first results)))
+            (setf (result-evidence result) (append (result-evidence result) frames)))))
       (make-run :id run-id :subject (subject-id subject)
                 :version (resolve-subject-version catalog subject)
                 :nixpkgs nixpkgs :catalog-rev catalog-rev :max-level max-level

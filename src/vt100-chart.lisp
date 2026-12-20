@@ -141,3 +141,80 @@
   (let* ((directory (vt100-chart-check root))
          (manifest (first (read-data-file (merge-pathnames "chart-atlas.lisp" directory)))))
     (values (glyph-atlas-lookup directory (getf manifest :entries)) (getf manifest :fingerprint))))
+
+;;; Text on the flat simulator. The video-line reader cannot name ROM
+;;; graphics. A captured cell can be identified by its exact pixels.
+;;; Keep the scored :glyph comparisons on their own route.
+(defun vt100-grid-tile (image row column)
+  (pixel-image-rgba (cell-window-pixels image (glyph-cell-window (list row column)) '(10 20))))
+
+(defun vt100-grid-templates (image grid lookup fg bg)
+  ;; Match all 1,920 cells of the ASCII challenge to the byte reader,
+  ;; including the nonce and the right edge. No designation or locking
+  ;; shift is needed to teach the reader the line-drawing characters.
+  (let ((templates (make-hash-table :test #'equalp))
+        (seen (make-hash-table)))
+    (flet ((register (char tile)
+             (unless (and (eql char (gethash tile templates char))
+                          (equalp tile (gethash char seen tile)))
+               (grid-readback-fail "ambiguous or inconsistent VT100 character bitmap"))
+             (setf (gethash tile templates) char (gethash char seen) tile)))
+      (loop for row from 1 to 24 do
+        (loop for col from 1 to 80 for cell = (grid-cell grid row col) do
+          (unless (and (stringp cell) (= 1 (length cell)) (print-readable-text-p cell))
+            (grid-readback-fail "VT100 calibration requires an ASCII reference"))
+          (register (char cell 0) (vt100-grid-tile image row col))))
+      (unless (= 95 (hash-table-count templates))
+        (grid-readback-fail "incomplete VT100 ASCII reference"))
+      ;; Require every ASCII sample in the reviewed chart to match
+      ;; the renderer too. Refuse any collision with the other glyphs.
+      (loop for (char) in *vt100-chart-cells*
+            for write = (make-glyph-write :row 1 :column 1 :text (string char) :width 1)
+            for candidate = (make-glyph-candidate :writes (list write))
+            for raster = (glyph-atlas-window '(:cells 1 1 1 1) candidate '(10 20) lookup fg bg)
+            do (unless raster (grid-readback-fail "incomplete VT100 chart"))
+               (register char (pixel-image-rgba raster))))
+    templates))
+
+(defun vt100-grid-decode (image templates)
+  (let ((rows (make-array 24)))
+    (dotimes (row 24)
+      (let ((cells (make-array 80)))
+        (dotimes (col 80)
+          (let ((char (gethash (vt100-grid-tile image (1+ row) (1+ col)) templates)))
+            (unless char
+              (grid-readback-fail "unrecognized VT100 bitmap at row ~D column ~D" (1+ row) (1+ col)))
+            (setf (svref cells col) (string char))))
+        (setf (svref rows row) cells)))
+    (make-grid :rows rows)))
+
+(defun vt100-grid-frame (session cursor &optional reference)
+  ;; The cursor must be on a blank cell. Keep both blink phases and
+  ;; require identical dark frames before decoding the entire grid.
+  (let* ((proof *vt100-grid-proof*) (env *glyph-environment*)
+         (size (getf env :cell-size)) (epoch (session-geometry-epoch session))
+         (stage (if reference :challenge :read)) (items nil))
+    (unless (and proof (glyph-ready-environment-p session '(24 80) env)
+                 (glyph-vt100-p env) (equal size '(10 20))
+                 (equal "terminal-simulator-vt100" (getf *glyph-context* :subject))
+                 (eq :two-level (getf env :color-class)) (eq :rom (getf env :box-drawing))
+                 (positive-integer-list-p cursor 2) (<= (first cursor) 24) (<= (second cursor) 80))
+      (grid-readback-fail "VT100 bitmap reader requires the calibrated flat display"))
+    (let ((fg (glyph-rgba-color (getf env :foreground))) (bg (glyph-rgba-color (getf env :background))))
+      (flet ((frame ()
+               (let ((name (format nil "vt100-grid-~(~A~)-~D" stage (1+ (length items)))))
+                 (multiple-value-bind (image observed item)
+                     (glyph-capture-frame session (vt100-grid-proof-case-id proof) name)
+                   (unless (and (eql epoch observed) (glyph-grid-image-p image '(24 80) size)
+                                (two-level-p image fg bg))
+                     (grid-readback-fail "VT100 bitmap dimensions or palette changed"))
+                   (push item items)
+                   image))))
+        (let ((image (handler-case (glyph-blink-frames #'frame cursor size fg bg)
+                       ((or ttest-error grid-readback-error) (condition) (error condition))
+                       (error () (grid-readback-fail "VT100 cursor blink did not settle")))))
+          (setf (vt100-grid-proof-evidence proof) (append (vt100-grid-proof-evidence proof) (reverse items)))
+          (if reference
+              (setf (vt100-grid-proof-templates proof)
+                    (vt100-grid-templates image reference (glyph-vt100-chart-lookup env) fg bg))
+              (vt100-grid-decode image (vt100-grid-proof-templates proof))))))))
