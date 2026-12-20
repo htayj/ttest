@@ -12,7 +12,7 @@
 
 (defun native-sgr-supported-attributes (adapter)
   (case adapter
-    (:wezterm '(:bold :underline :blink :reverse :invisible))
+    ((:common-term :wezterm) '(:bold :underline :blink :reverse :invisible))
     (:kitty '(:bold :underline :blink :reverse))
     (otherwise '())))
 
@@ -39,7 +39,7 @@
               (rest step))))
 
 (defun native-sgr-case-p (entry case &optional adapter)
-  (when (and (member adapter '(:kitty :wezterm))
+  (when (and (member adapter '(:kitty :wezterm :common-term))
              (not (native-text-case-p entry case adapter)))
     (let ((steps (case-steps case)) (reads 0))
       (labels ((printable (form)
@@ -92,7 +92,7 @@
         (unless (every (lambda (clause) (native-sgr-clause-p clause adapter)) clauses)
           (or (print-unreadable-note *selected-text-session* clauses nil)
               "native screen copy failed: unsupported grid assertion"))
-        (and (eq adapter :wezterm)
+        (and (member adapter '(:wezterm :common-term))
              (find :cursor clauses :key #'first)
              (print-origin-set-p *selected-text-session*)
              *native-relative-cursor-note*))))
@@ -200,21 +200,49 @@
             (setf (svref rows r) cells (svref styles r) (subseq attrs 0 columns)))))
       (make-grid :rows rows :attributes styles :cursor cursor))))
 
+(defun parse-common-term-sgr-dump (raw request)
+  ;; The live feed-done hook copies all text and then two hex digits
+  ;; per cell from Nerimux's cell-attrs field in the same callback.
+  (let ((start (+ 17 (* 24 81))) (styles (make-array 24)))
+    (unless (= (length raw) (+ start (* 24 161)))
+      (grid-readback-fail "incomplete Common-Term attribute grid"))
+    (let ((text (parse-requested-text-dump (subseq raw 0 start) request)))
+      (dotimes (row 24)
+        (let ((cells (make-array 80)))
+          (dotimes (col 80)
+            (let ((high (digit-char-p (char raw start) 16))
+                  (low (digit-char-p (char raw (1+ start)) 16)))
+              (unless (and high low) (grid-readback-fail "invalid Common-Term attribute byte"))
+              (incf start 2)
+              (let ((flags (+ (* high 16) low)))
+                (unless (zerop (logandc2 flags #x5d))
+                  (grid-readback-fail "unsupported Common-Term attribute flag"))
+                (setf (svref cells col)
+                      (loop for (bit attr) in '((0 :bold) (2 :reverse) (3 :underline) (4 :blink) (6 :invisible))
+                            when (logbitp bit flags) collect attr)))))
+          (unless (char= #\Newline (char raw start))
+            (grid-readback-fail "unterminated Common-Term attribute row"))
+          (incf start)
+          (setf (svref styles row) cells)))
+      (make-grid :rows (grid-rows text) :attributes styles))))
+
 (defun native-sgr-dump (session phase &optional challenge)
   (let ((terminal (first *selected-text-observer*)))
     (check-native-text-size session)
-    (let ((raw (native-link-dump session *selected-text-observer*)))
+    (multiple-value-bind (raw request) (native-link-dump session *selected-text-observer*)
       (session-observe-io session :control :data
-                          (list :native-sgr terminal :phase phase :challenge challenge
-                                :bytes (map 'octet-vector #'char-code raw)) nil)
+                          (list* :native-sgr terminal :phase phase :challenge challenge
+                                 :bytes (map 'octet-vector #'char-code raw)
+                                 (when request (list :request request))) nil)
       (check-native-text-size session)
       (ecase terminal
+        (:common-term (parse-common-term-sgr-dump raw request))
         (:kitty (parse-kitty-sgr-dump raw))
         (:wezterm (parse-wezterm-sgr-dump raw))))))
 
 (defun native-sgr-calibration-cells (terminal)
   (ecase terminal
-    (:wezterm *pane-calibration-cells*)
+    ((:common-term :wezterm) *pane-calibration-cells*)
     (:kitty *kitty-sgr-calibration-cells*)))
 
 (defun native-sgr-expected-state (table nonce)
@@ -224,17 +252,16 @@
           do (setf (aref texts 11 col) (string c)))
     (values texts styles)))
 
-(defun native-sgr-expected-emitted (terminal row)
+(defun native-sgr-expected-emitted (terminal row cleared)
   (ecase terminal
-    (:wezterm 80)
-    (:kitty (case row (1 20) (11 80) (12 19) (24 80) (t 0)))))
+    ((:common-term :wezterm) 80)
+    (:kitty (if cleared 0 (case row (1 20) (11 80) (12 19) (24 80) (t 0))))))
 
 (defun native-sgr-matches-expected-p (terminal grid texts styles cleared)
   (let ((attr-rows (grid-attributes grid)))
     (and attr-rows (= 24 (length (grid-rows grid))) (= 24 (length attr-rows))
          (loop for row from 1 to 24
-               for expected-len = (if (eq terminal :wezterm) 80
-                                      (if cleared 0 (native-sgr-expected-emitted terminal row)))
+               for expected-len = (native-sgr-expected-emitted terminal row cleared)
                for row-styles = (svref attr-rows (1- row))
                always (and (= expected-len (length row-styles))
                            (loop for col from 1 to 80

@@ -1154,7 +1154,10 @@
       (let ((native (find-if (lambda (group) (native-sgr-substitute-group-p session group env)) groups)))
         (when native
           (return-from perform-via
-            (perform-attribute-substitute session native env unavailable "the terminal's own screen copy")))))
+            (perform-attribute-substitute session native env unavailable
+                                          (if (eq :common-term (first *selected-text-observer*))
+                                              "Common-Term’s private cell reader"
+                                              "the terminal's own screen copy"))))))
     (when (and (equal specs '(:glyph-scaled)) (null unavailable))
       (let ((record (glyph-scaled-fixture-mark
                      (or *glyph-scaled-absence* (glyph-scaled-absent ":glyph-scaled is not advertised")))))

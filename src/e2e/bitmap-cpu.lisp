@@ -61,7 +61,7 @@
                                         "src/e2e/adapters/common-term.lisp" "src/link-readback.lisp" "src/cursor-readback.lisp"
                                         "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                                         "src/e2e/harness.lisp" "src/terminal-adapters.lisp" "src/control.lisp" "src/cli.lisp" "src/pixels.lisp" "src/rgb-placement.lisp"
-                                        "src/common-term-engine.lisp"
+                                        "src/common-term-engine.lisp" "src/native-sgr.lisp" "src/tmux-pane.lisp"
                                         "scripts/e2e-display.sh" "scripts/e2e-bus.sh" "scripts/e2e-child.sh"
                                         "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py" "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c"
                                         "scripts/e2e-xinput.c" "src/e2e/x11-input.lisp" "scripts/e2e-xrecord.c"

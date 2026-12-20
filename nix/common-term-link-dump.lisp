@@ -24,7 +24,23 @@
         (when previous (format out "~C]8;;~C\\" #\Escape #\Escape))
         (terpri out)))))
 
-(defun text-snapshot (screen)
+(defun write-style-row (screen row out)
+  ;; Preserve the engine's raw attribute byte. Do not infer styles from
+  ;; the character, the active pen or what the test asked to see.
+  (dotimes (column 80)
+    (let ((cell (common-term.engine:cell-at screen row column)))
+      (unless (and (zerop (nerimux/terminal:cell-attrs2 cell))
+                   (null (nerimux/terminal:cell-hyperlink cell))
+                   (= (nerimux/terminal:cell-fg cell) (nerimux/terminal:cell-bg cell)
+                      nerimux/terminal/types:+default-color+)
+                   (zerop (nerimux/terminal:cell-ul-color cell)))
+        (error "Unsupported attributes in screen copy"))
+      (let ((byte (nerimux/terminal:cell-attrs cell)))
+        (write-char (digit-char (ldb (byte 4 4) byte) 16) out)
+        (write-char (digit-char (ldb (byte 4 0) byte) 16) out))))
+  (terpri out))
+
+(defun text-snapshot (screen &optional styles)
   ;; A fixed-width copy includes empty rows and the bottom right cell.
   ;; Refuse the whole read if even one cell cannot be represented.
   (when (and (= 24 (common-term.engine:rows screen)) (= 80 (common-term.engine:columns screen)))
@@ -35,7 +51,9 @@
           ;; translate ASCII according to the test's character set.
           (write-char (single-cell-character (common-term.engine:cell-at screen row column)
                                              "┘┐┌└┼─├┤┴┬│£") out))
-        (terpri out)))))
+        (terpri out))
+      (when styles
+        (dotimes (row 24) (write-style-row screen row out))))))
 
 (defun text-request-hook (root)
   (let ((request (merge-pathnames "text.request" root))
@@ -46,14 +64,18 @@
     (lambda (stage ns &rest data)
       (declare (ignore ns))
       (when (and (eq stage :feed-done) (probe-file request))
-        (let ((nonce (with-open-file (in request :external-format :latin-1)
-                       (when (= 17 (file-length in)) (read-line in nil)))))
+        (let* ((line (with-open-file (in request :external-format :latin-1)
+                       (when (member (file-length in) '(17 21))
+                         (multiple-value-bind (value eof) (read-line in nil)
+                           (when (and (not eof) (null (read-char in nil))) value)))))
+               (styles (and (= 20 (length line)) (string= line " sgr" :start1 16)))
+               (nonce (if styles (subseq line 0 16) line)))
           (unless (and (stringp nonce) (= 16 (length nonce)) (every (lambda (c) (digit-char-p c 16)) nonce)
                        (not (probe-file ready)))
             (error "Invalid or overlapping text request"))
           ;; The observer never modifies the engine or emits terminal input.
           ;; An unrepresentable screen returns just this request's nonce.
-          (let ((text (ignore-errors (text-snapshot (getf data :screen)))))
+          (let ((text (ignore-errors (text-snapshot (getf data :screen) styles))))
             (with-open-file (out part :direction :output :if-exists :error :external-format :utf-8)
               (write-line nonce out)
               (when text (write-string text out)))

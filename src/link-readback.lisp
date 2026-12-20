@@ -271,7 +271,7 @@
           (delete-file ready)
           (delete-file pending))))))
 
-(defun request-visible-text (session)
+(defun request-visible-text (session &key styles)
   ;; The first cursor fence belongs to calibration or native-text-reading.
   ;; Publish a request only after that fence. Common-Term needs a new
   ;; feed, so send a second query. The simulator samples two subsequent
@@ -290,7 +290,8 @@
       (when (some #'probe-file (list request pending ready part))
         (grid-readback-fail "stale screen request"))
       (with-open-file (out pending :direction :output :if-exists :error :external-format :latin-1)
-        (write-line nonce out))
+        (write-string nonce out)
+        (write-line (if styles " sgr" "") out))
       (rename-file pending request)
       (unless (session-cpr session) (grid-readback-fail "screen query unanswered"))
       (let ((deadline (deadline-after 2)))
@@ -353,6 +354,8 @@
     (return-from native-link-dump (foot-visible-text session)))
   (when (and (member (first observer) '(:common-term :vt100)) (eq :text (third observer)))
     (return-from native-link-dump (request-visible-text session)))
+  (when (and (eq :common-term (first observer)) (eq :sgr (third observer)))
+    (return-from native-link-dump (request-visible-text session :styles t)))
   (when (eq :common-term (first observer))
     (let ((root (uiop:getenv "XDG_RUNTIME_DIR")))
       (unless root (grid-readback-fail "missing runtime for common-term"))

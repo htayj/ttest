@@ -1931,10 +1931,13 @@
 (defun native-sgr-route-sentence (sgr)
   (cond ((calibrated-p sgr)
          (let ((attrs (getf (rest sgr) :attributes)))
-           (format nil "The terminal’s get-text command supplied a formatted copy of the 24 visible rows over a private socket. After a cursor query, ttest checked a fresh marker, the screen edges, a one-cell attribute change and the cleared screen. This reader covers printable ASCII, ~:[bold, underline, blink and reverse~;bold, underline, blink, reverse and invisible~]. It cannot verify colours or protected cells."
+           (format nil "~A After a cursor query, ttest checked a fresh marker, the screen edges, a one-cell attribute change and the cleared screen. This reader covers printable ASCII, ~:[bold, underline, blink and reverse~;bold, underline, blink, reverse and invisible~]. It cannot verify colours or protected cells."
+                   (if (eq :common-term (getf (rest sgr) :terminal))
+                       "Common-Term’s private reader copied the characters and stored attribute flags of all 1,920 visible cells after the engine finished processing the input."
+                       "The terminal’s get-text command supplied a formatted copy of the 24 visible rows over a private socket.")
                    (member :invisible attrs))))
         ((and (consp sgr) (eq (first sgr) :uncalibrated))
-         "The terminal's own formatted get-text copy did not reproduce the calibration cells on this instance, so cell attributes were not read from it.")))
+         "The screen reader did not reproduce the calibration cells on this instance, so ttest could not check the stored attributes.")))
 
 (defun route-sentences (score)
   (let* ((probe (getf score :probe))
