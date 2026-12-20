@@ -29,25 +29,30 @@
 (defun memo-file-identity (path)
   (handler-case (let* ((name (memo-file-name path)) (stat (sb-posix:stat name)))
                   (list (sb-posix:stat-dev stat) (sb-posix:stat-ino stat) (sb-posix:stat-size stat)
-                        (sb-posix:stat-mtime stat) (sb-posix:stat-ctime stat) name))
+                        (sb-posix:stat-mtime stat) (sb-posix:stat-ctime stat) name
+                        (and (> (sb-posix:stat-nlink stat) 1) (sb-posix:s-isreg (sb-posix:stat-mode stat)))))
     (sb-posix:syscall-error () nil)))
 
 (defun memo-settled-identity-p (identity started)
   (< (max (fourth identity) (fifth identity)) (1- started)))
 
-(defun memo-file-value (table path compute &optional (before (memo-file-identity path)))
-  (let ((entry (and before (gethash (sixth before) table))))
-    (if (and entry (equal before (car entry)))
-        (values (cdr entry) before t)
+(defun memo-file-value (table path compute &optional (before (memo-file-identity path)) (key before))
+  (multiple-value-bind (value found) (when before (gethash key table))
+    (if found
+        (values value before t)
         (let* ((started (sb-ext:get-time-of-day))
                (value (funcall compute))
                (settled (and before (memo-settled-identity-p before started)
                              (equal before (memo-file-identity path)))))
-          (when settled (setf (gethash (sixth before) table) (cons before value)))
+          (when settled (setf (gethash key table) value))
           (values value before settled)))))
 
 (defun memo-file-sha256 (path &optional (before (memo-file-identity path)))
-  (memo-file-value (read-memo-hashes *read-memo*) path (lambda () (raw-file-sha256 path)) before))
+  ;; Materialized recordings hard-link the same image into many runs.
+  ;; Only byte digests can share a key across names. Retain the device,
+  ;; inode, size and both timestamps, and recheck each path as usual.
+  (memo-file-value (read-memo-hashes *read-memo*) path (lambda () (raw-file-sha256 path))
+                   before (if (seventh before) (subseq before 0 5) before)))
 
 (defun media-sha256 (path)
   (if *read-memo* (copy-seq (memo-file-sha256 path)) (raw-file-sha256 path)))

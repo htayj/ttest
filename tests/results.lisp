@@ -537,6 +537,36 @@
             (t::write-data-forms (list (cons 't::e2e-complete changed)) manifest)
             (fail (t:e2e-read-completion run) t::protocol-error)))))))
 
+(define-test read-memo-shares-only-stable-hard-link-digests
+  :parent "results"
+  (with-results-directory (directory)
+    (let ((first (merge-pathnames "original.txt" directory))
+          (second (merge-pathnames "linked.txt" directory))
+          (other (merge-pathnames "separate.txt" directory)))
+      (t::write-text-file first "first capture")
+      (sb-posix:link (namestring first) (namestring second))
+      (t::write-text-file other "other capture")
+      (sleep 2.2)
+      (t::with-read-memo
+        (let ((hashes (t::read-memo-hashes t::*read-memo*))
+              (digest (t::media-sha256 first)))
+          (multiple-value-bind (copy identity settled) (t::memo-file-sha256 second)
+            (true settled)
+            (is equal digest copy)
+            (is equal (t::memo-file-identity second) identity))
+          (is = 1 (hash-table-count hashes))
+          (false (equal digest (t::media-sha256 other)))
+          (is = 2 (hash-table-count hashes))
+          ;; A same-size edit through either name invalidates both.
+          (rewrite-same-size second)
+          (false (equal digest (t::media-sha256 first)))
+          (is equal (t::raw-file-sha256 first) (t::media-sha256 second))
+          ;; Replacing the link with a file of the same size breaks sharing.
+          (delete-file second)
+          (t::write-text-file second "final capture")
+          (is equal (t::raw-file-sha256 second) (t::media-sha256 second))
+          (false (equal (t::media-sha256 second) (t::media-sha256 first))))))))
+
 (define-test read-memo-rechecks-sealed-files
   :parent "results"
   (with-results-directory (directory)
