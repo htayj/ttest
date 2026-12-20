@@ -506,6 +506,37 @@
           (t::write-run run (merge-pathnames path right))
           (is equal "RIGHT" (t::run-id (t::read-run path))))))))
 
+(define-test completion-uses-the-whole-relative-path
+  :parent "results"
+  (with-results-directory (directory)
+    (let* ((run (merge-pathnames "run.lisp" directory))
+           (manifest (t::e2e-completion-path run))
+           (first (merge-pathnames "one/frame.txt" directory))
+           (second (merge-pathnames "two/frame.txt" directory))
+           (name (namestring (merge-pathnames "one" directory)))
+           (moved (namestring (merge-pathnames "old" directory))))
+      (t::write-text-file run "record")
+      (t::write-text-file (ensure-directories-exist first) "frame one")
+      (t::write-text-file (ensure-directories-exist second) "frame two")
+      (let* ((data (t:e2e-write-completion run "run" '("test") '("run.lisp" "one/frame.txt" "two/frame.txt")))
+             (files (getf data :files)))
+        (is equal '("run.lisp" "one/frame.txt" "two/frame.txt")
+            (mapcar (lambda (entry) (getf entry :path)) files))
+        (t::with-read-memo
+          (is equal data (t:e2e-read-completion run))
+          ;; A directory symlink to the very same file is still invalid.
+          (sb-posix:rename name moved)
+          (sb-posix:symlink moved name)
+          (unwind-protect (fail (t:e2e-read-completion run) t::protocol-error)
+            (sb-posix:unlink name)
+            (sb-posix:rename moved name))
+          (is equal data (t:e2e-read-completion run)))
+        (dolist (bad (list (rest files) (append files (list (copy-tree (second files))))))
+          (let ((changed (copy-list data)))
+            (setf (getf changed :files) bad)
+            (t::write-data-forms (list (cons 't::e2e-complete changed)) manifest)
+            (fail (t:e2e-read-completion run) t::protocol-error)))))))
+
 (define-test read-memo-rechecks-sealed-files
   :parent "results"
   (with-results-directory (directory)
