@@ -605,6 +605,34 @@
                (string= "demo" id :start2 (1+ (position #\# id))))
       (find (getf scene :path) (result-evidence result) :key (lambda (item) (getf item :path)) :test #'equal))))
 
+(defun reader-frame-role (result item)
+  ;; Old bundles have no explicit role. Match the complete capture stem
+  ;; and a reader's numbered phase, never just a substring of a test ID.
+  (let ((file (getf item :path)) (id (result-test-id result)))
+    (when (and (stringp file) (stringp id) (equal "png" (pathname-type file)))
+      (let ((base (file-name-safe (evidence-stem id ""))) (name (pathname-name file)))
+        (when (and name (uiop:string-prefix-p base name))
+          (let ((suffix (subseq name (length base))))
+            (flet ((numbered (prefix)
+                     (and (uiop:string-prefix-p prefix suffix)
+                          (< (length prefix) (length suffix))
+                          (every #'digit-char-p (subseq suffix (length prefix))))))
+              (unless (some (lambda (visual)
+                              (let ((snapshot (getf visual :snapshot)))
+                                (and (stringp snapshot) (equal suffix (file-name-safe snapshot)))))
+                            (result-visual result))
+                (cond ((numbered "tmux-text-") :tmux-text)
+                      ((numbered "vt100-grid-challenge-") :vt100-challenge)
+                      ((numbered "vt100-grid-read-") :vt100-read)
+                      ((numbered "cursor-grid-space-") :cursor-space)
+                      ((numbered "cursor-grid-letter-") :cursor-letter)
+                      ((numbered "cursor-grid-cleared-") :cursor-cleared)
+                      ((numbered "cursor-grid-before-") :cursor-before)
+                      ((numbered "cursor-grid-after-") :cursor-after))))))))))
+
+(defun non-reader-evidence (result)
+  (remove-if (lambda (item) (reader-frame-role result item)) (result-evidence result)))
+
 (defun presentation-evidence (result)
   (let ((observation (glyph-result-observation result)))
     (cond (observation
@@ -616,12 +644,7 @@
           ((rgb-placement-result-p result)
            (let ((stem (file-name-safe (evidence-stem (result-test-id result) "rgb-blocks"))))
              (remove stem (result-evidence result) :key (lambda (item) (pathname-name (getf item :path))) :test-not #'equal)))
-          ((member (result-subject result) '("tmux-in-xterm" "terminal-simulator-vt100") :test #'equal)
-           (let* ((name (if (equal "tmux-in-xterm" (result-subject result)) "tmux-text-" "vt100-grid-"))
-                  (prefix (file-name-safe (evidence-stem (result-test-id result) name))))
-             (remove-if (lambda (item) (uiop:string-prefix-p prefix (pathname-name (getf item :path))))
-                        (result-evidence result))))
-          (t (result-evidence result)))))
+          (t (non-reader-evidence result)))))
 
 (defun glyph-gates-p (gates allowed)
   (and (recognized-plist-p gates allowed)

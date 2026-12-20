@@ -162,17 +162,27 @@
     (labels ((target (name)
                (checked-media-path directory name)
                (list :evidence relative name)))
-      (loop for item in (result-evidence result)
+      (loop with measuring = nil
+            for item in (result-evidence result)
             for name = (getf item :path)
             for media = (target name)
+            for role = (reader-frame-role result item)
             append (inlines
+                    (when (and role (not measuring))
+                      (setf measuring t)
+                      (inlines " " (list :sub "Screen measurements") " "))
                     (if (getf item :poster)
                         (list :thumbnail (target (getf item :poster)) "Animation poster")
                         (when (member (getf item :kind) '(:png :svg))
-                          (list :thumbnail media "Captured terminal output")))
+                          (list :thumbnail media (if role (reader-frame-label role) "Captured terminal output"))))
                     (unless (member (getf item :kind) '(:png :svg))
                       (list :link media (if (eq (getf item :kind) :gif) "Play animation" "Open capture")))
                     (when (getf item :nondeterministic) " (nondeterministic)"))))))
+
+(defun acquisition-scene-hashes (result)
+  ;; Compare the author's captures independently of the fresh nonce
+  ;; and the number of frames needed to observe a cursor blink.
+  (mapcar (lambda (item) (getf item :sha256)) (non-reader-evidence result)))
 
 (defun acquisition-outcome (result)
   (format nil "~(~A~)~@[ · ~{~(~A~)~^, ~}~]~@[ · ~A~]" (result-outcome result)
@@ -319,8 +329,7 @@
                                             (unless (same-acquisition-observation-p actual (result-observed rr))
                                               (inlines " · repeat: " (observation-inlines (result-observed rr)))))
                                    (inlines (acquisition-media r path root)
-                                            (unless (equal (mapcar (lambda (v) (getf v :sha256)) (result-evidence r))
-                                                           (mapcar (lambda (v) (getf v :sha256)) (result-evidence rr)))
+                                            (unless (equal (acquisition-scene-hashes r) (acquisition-scene-hashes rr))
                                               (inlines " Repeat: " (acquisition-media rr path root))))
                                    (inlines (list :link card (run-id run))))
                              (gethash group groups))))))

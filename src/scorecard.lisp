@@ -1118,7 +1118,7 @@
         for scene = (glyph-demo-scene-item result)
         append (stable-sort (loop for item in (if scene
                                                   (cons scene (remove scene (result-evidence result)))
-                                                  (result-evidence result))
+                                                  (non-reader-evidence result))
                                   collect (cons result item))
                             #'< :key #'evidence-kind-rank)))
 
@@ -1146,8 +1146,31 @@
 (defparameter *glyph-scene-caption*
   "The screen as the demo left it, captured just before ttest added its reference characters for the comparison.")
 
+(defun reader-frame-label (role)
+  (ecase role
+    (:tmux-text "tmux character comparison")
+    (:vt100-challenge "VT100 character reference")
+    (:vt100-read "VT100 cursor blink")
+    (:cursor-space "cursor on a space")
+    (:cursor-letter "cursor on A")
+    (:cursor-cleared "cleared screen")
+    (:cursor-before "before the position check")
+    (:cursor-after "after the position check")))
+
+(defun reader-frame-blocks (results directory)
+  (loop for result in results
+        for frames = (loop for item in (result-evidence result)
+                           for role = (reader-frame-role result item)
+                           when role
+                             collect (list :thumbnail (evidence-target directory item) (reader-frame-label role)))
+        when frames
+          collect (list :paragraph
+                        (inlines (format nil "Screen measurements for test ~A " (test-slug-text (result-test-id result)))
+                                 (join-inlines frames " ")))))
+
 (defun evidence-blocks (results alt card-directory directory &optional (caption *drawn-evidence-caption*))
-  (let ((items (evidence-items results)))
+  (let ((items (evidence-items results))
+        (measurements (reader-frame-blocks results directory)))
     (append
      (loop for result in results
            for note = (result-note result)
@@ -1158,7 +1181,7 @@
            when (and (consp observed) (eq :serve-transcript (first observed)))
              collect (list :details (inlines (format nil "The connection record (test ~A)" (test-slug-text (result-test-id result))))
                            (serve-transcript-text observed)))
-     (unless (or items (some (lambda (result) (and (consp (result-observed result))
+     (unless (or items measurements (some (lambda (result) (and (consp (result-observed result))
                                                   (eq :serve-transcript (first (result-observed result)))))
                              results))
        (list (list :paragraph (inlines (list :em "No screenshot was captured for this behaviour in this run.")))))
@@ -1193,7 +1216,8 @@
                           (t (list :paragraph
                                    (inlines (list :link target
                                                   (format nil "Evidence ~(~A~) (test ~A)" kind slug)))))))))
-     (glyph-frame-blocks results directory))))
+     (glyph-frame-blocks results directory)
+     measurements)))
 
 (defparameter *glyph-frame-labels*
   '((:s0 . "before the test") (:s1 . "as the test left it") (:s2 . "with the reference characters added")))
@@ -1402,7 +1426,7 @@
                                   (getf entry :unmet-assumptions)))
          (list (list :paragraph (inlines "That in turn relies on " (blocker-inlines blocker)
                                          (format nil ", which ~A on this terminal." (blocker-outcome-text blocker)))))))
-     (when (some (lambda (result) (and (result-evidence result) (not (glyph-family-observation result))
+     (when (some (lambda (result) (and (presentation-evidence result) (not (glyph-family-observation result))
                                        (not (rgb-placement-without-display-p entry result)))) unscored)
        (list (list :paragraph
                    (inlines "The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against "
@@ -1716,7 +1740,7 @@
                         results))
        (list (list :paragraph (inlines "This pass checks what the terminal stored and reported, not how the screen looks."))))
      (when (some (lambda (result) (some (lambda (item) (getf item :nondeterministic))
-                                       (result-evidence result))) results)
+                                       (presentation-evidence result))) results)
        (list (list :paragraph (inlines "This capture changes from run to run, so it cannot be compared with an approved picture."))))
      (when (getf entry :home)
        (list (list :paragraph
