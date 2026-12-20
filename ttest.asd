@@ -26,6 +26,7 @@
                              (:file "pixels")
                              (:file "tmux-pane")
                              (:file "link-readback")
+                             (:file "native-sgr")
                              (:file "glyph-atlas")
                              (:file "vt100-chart")
                              (:file "capture")

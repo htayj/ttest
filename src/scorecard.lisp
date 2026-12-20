@@ -1787,7 +1787,7 @@
     (t (format nil "found by ~(~A~)" source))))
 
 (defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text
-                                   :text-graphics :policy :max-level))
+                                   :native-sgr :text-graphics :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -1838,7 +1838,7 @@
 
 (defun alternate-screen-readback-p (probe)
   (or (some (lambda (value) (or (eq value :calibrated) (calibrated-p value)))
-            (list (getf probe :print) (getf probe :pane)))
+            (list (getf probe :print) (getf probe :pane) (getf probe :native-sgr)))
       (and (or (native-dump-route-sentence (getf probe :native-dump))
                (member (getf probe :native-text) '(:kitty :wezterm :foot :common-term :vt100 :alacritty :rio :tmux :contour :ghostty))) t)))
 
@@ -1878,6 +1878,14 @@
       (format nil "For the hyperlink checks ttest asked the terminal for a text copy of its own screen (~A). The copy carries the link stored on each cell. Before every read ttest wrote a fresh marker with its own link in the bottom-right corner, waited for the terminal to answer a query sent after it, and used the copy only if that marker and its link came back in place, so an old copy or another window's copy could not be used. The copy holds printable ASCII and links only; it does not show how a link looks on screen."
               how))))
 
+(defun native-sgr-route-sentence (sgr)
+  (cond ((calibrated-p sgr)
+         (let ((attrs (getf (rest sgr) :attributes)))
+           (format nil "The terminal’s get-text command supplied a formatted copy of the 24 visible rows over a private socket. After a cursor query, ttest checked a fresh marker, the screen edges, a one-cell attribute change and the cleared screen. This reader covers printable ASCII, ~:[bold, underline, blink and reverse~;bold, underline, blink, reverse and invisible~]. It cannot verify colours or protected cells."
+                   (member :invisible attrs))))
+        ((and (consp sgr) (eq (first sgr) :uncalibrated))
+         "The terminal's own formatted get-text copy did not reproduce the calibration cells on this instance, so cell attributes were not read from it.")))
+
 (defun route-sentences (score)
   (let* ((probe (getf score :probe))
          (max-level (getf probe :max-level)))
@@ -1904,6 +1912,7 @@
                                               (equal (getf probe :text-graphics) *print-text-graphics*)))
                    (pane-route-sentence (getf probe :pane))
                    (native-dump-route-sentence (getf probe :native-dump))
+                   (native-sgr-route-sentence (getf probe :native-sgr))
                    (when (selection-text-adapter-p (getf probe :native-text))
                      "For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.")
                    (when (member (getf probe :native-text) '(:kitty :wezterm))
@@ -1959,6 +1968,7 @@
     (:pane . "tmux pane capture (capture-pane)")
     (:native-dump . "terminal's own screen copy")
     (:native-text . "terminal's own plain text copy")
+    (:native-sgr . "terminal's own formatted screen copy")
     (:policy . "xterm policy (OSC 60/61)")
     (:max-level . "level limit (--max-level)")))
 

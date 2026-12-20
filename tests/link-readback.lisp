@@ -759,6 +759,13 @@
                  (is equal dump (call-with-link-environment wezterm (lambda () (t::native-link-dump session (list :wezterm store :text)))))
                  (is equal '("cli" "--no-auto-start" "get-text" "--pane-id" "3" "--start-line" "0" "--end-line" "23")
                      (lines argv-file))
+                 (is equal dump (call-with-link-environment kitty (lambda () (t::native-link-dump session (list :kitty store :sgr)))))
+                 (is equal (list "@" "--to" (concatenate 'string "unix:" kitty-socket) "get-text" "--match" "id:7"
+                                 "--extent" "screen" "--ansi" "--add-cursor" "--add-wrap-markers")
+                     (lines argv-file))
+                 (is equal dump (call-with-link-environment wezterm (lambda () (t::native-link-dump session (list :wezterm store :sgr)))))
+                 (is equal '("cli" "--no-auto-start" "get-text" "--pane-id" "3" "--start-line" "0" "--end-line" "23" "--escapes")
+                     (lines argv-file))
                  (true (search "private native readback socket"
                                (refused (list :kitty store) (with kitty "KITTY_LISTEN_ON" (concatenate 'string "unix:" foreign-socket)))))
                  (true (refused (list :kitty store) (with kitty "KITTY_LISTEN_ON" kitty-socket)))
@@ -1128,3 +1135,296 @@
       (true (refused wezterm :wezterm))
       (true (refused kitty :wezterm))
       (true (refused (link-fixture-dump :wezterm (cons 6 (link-fixture-row :linked)) (cons 24 (marker "abc0000000000001"))) :kitty)))))
+
+(defun wezterm-sgr-fixture (&rest rows-and-trailer)
+  (let ((trailer (cdr (assoc :trailer rows-and-trailer))))
+    (with-output-to-string (out)
+      (dotimes (r 24)
+        (write-string (or (cdr (assoc (1+ r) rows-and-trailer)) "") out)
+        (write-char #\Return out)
+        (terpri out))
+      (when trailer (write-string trailer out))
+      (terpri out))))
+
+(defun kitty-sgr-fixture (row-alist &key (cursor-row 1) (cursor-col 1) wrap)
+  (with-output-to-string (out)
+    (loop for r from 1 to 24
+          for text = (or (cdr (assoc r row-alist)) "")
+          do (write-string text out)
+             (write-char #\Return out)
+             (unless (or (eql r wrap) (= r 24)) (terpri out)))
+    (format out "~C[?25h~C[~D;~DH~C[1 q~%" #\Escape #\Escape cursor-row cursor-col #\Escape)))
+
+(define-test native-sgr-parsers :parent runner
+  (let* ((e (string #\Escape))
+         (wez (wezterm-sgr-fixture
+               (cons 1 (concatenate 'string e "(B" e "[0;1mB" e "(B" e "[0;4m" e "[31mU"
+                                    e "(B" e "[0;5;7mR" e "(B" e "[0;8mI" e "(B" e "[0mP"))
+               (cons 3 (concatenate 'string "AB" e "(B" e "[0;7m" (make-string 78 :initial-element #\Space)))
+               (cons :trailer (concatenate 'string e "(B" e "[0m"))))
+         (wgrid (t::parse-wezterm-sgr-dump wez)))
+    (is equal "BURIP" (t::grid-row-text wgrid 1))
+    (is equal '((:bold) (:underline) (:blink :reverse) (:invisible) ())
+        (loop for c below 5 collect (svref (svref (t::grid-attributes wgrid) 0) c)))
+    (is equal "AB" (t::grid-row-text wgrid 3))
+    (is equal '(() () (:reverse) (:reverse))
+        (loop for c in '(0 1 2 79) collect (svref (svref (t::grid-attributes wgrid) 2) c)))
+    (is equal '() (svref (svref (t::grid-attributes wgrid) 3) 0))
+    ;; Column-80 open attribute followed by an empty row and a non-empty row without a reset is ambiguous in WezTerm.
+    (fail (t::parse-wezterm-sgr-dump
+           (wezterm-sgr-fixture
+            (cons 1 (concatenate 'string e "(B" e "[0;1m" (make-string 80 :initial-element #\A)))
+            (cons 3 "X")
+            (cons :trailer (concatenate 'string e "(B" e "[0m"))))
+          t::grid-readback-error)
+    (dolist (bad (list (wezterm-sgr-fixture (cons 1 (concatenate 'string e "(B" e "[0;1mA")))
+                       (wezterm-sgr-fixture (cons 1 (concatenate 'string e "(BA")))
+                       (wezterm-sgr-fixture (cons 1 (concatenate 'string e "[6mA" e "[0m")))
+                       (wezterm-sgr-fixture (cons 1 (concatenate 'string e "[4:9mA" e "[0m")))
+                       (wezterm-sgr-fixture (cons 1 (concatenate 'string e "[2JA")))
+                       (wezterm-sgr-fixture (cons 1 (make-string 81 :initial-element #\x)))
+                       (wezterm-sgr-fixture (cons 1 "AB") (cons :trailer "x"))
+                       (native-dump-lines (cons 1 "AB"))))
+      (fail (t::parse-wezterm-sgr-dump bad) t::grid-readback-error)))
+  (let* ((e (string #\Escape))
+         (kit (kitty-sgr-fixture
+               (list (cons 1 (concatenate 'string e "[m" e "[22;1mB" e "[22;4:2;38:2:1:2:3mU"
+                                          e "[24;5;7mR" e "[25;27mP"))
+                     (cons 3 (concatenate 'string e "[mAB")))
+               :cursor-row 4 :cursor-col 9))
+         (kgrid (t::parse-kitty-sgr-dump kit)))
+    (is equal "BURP" (t::grid-row-text kgrid 1))
+    (is equal '(4 9) (t::grid-cursor kgrid))
+    (is equal '((:bold) (:underline) (:blink :reverse) ())
+        (coerce (svref (t::grid-attributes kgrid) 0) 'list))
+    (is = 2 (length (svref (t::grid-attributes kgrid) 2)))
+    (is = 0 (length (svref (t::grid-attributes kgrid) 3)))
+    ;; Trimmed trailing erased cells on Kitty must fail closed rather than infer :attrs ().
+    (false (t::grid-attribute-clauses kgrid '((:cell 3 3 " " :attrs ()))))
+    (is equal '((:cell 3 2 "B") (:cell 1 1 "B" :attrs (:bold)))
+        (t::grid-attribute-clauses kgrid '((:cell 3 2 "B") (:cell 1 1 "B" :attrs (:bold)))))
+    (dolist (bad (list (kitty-sgr-fixture (list (cons 1 (concatenate 'string e "[m" e "[8mG"))))
+                       (kitty-sgr-fixture (list (cons 1 (concatenate 'string e "[m" e "[28mG"))))
+                       (kitty-sgr-fixture (list (cons 1 (concatenate 'string e "(B" e "[mA"))))
+                       (kitty-sgr-fixture (list (cons 1 (concatenate 'string e "[m"))))
+                       (kitty-sgr-fixture (list (cons 1 (concatenate 'string e "[m" e "[1mA"))
+                                                (cons 2 "B")))
+                       (kitty-sgr-fixture (list (cons 1 (concatenate 'string e "[m" e "[38:2:1:2mA"))))
+                       (kitty-sgr-fixture (list (cons 1 (concatenate 'string e "[m" e "[58:5:256mA"))))
+                       (kitty-sgr-fixture (list (cons 1 (concatenate 'string e "[m" e "[38;2;3mA"))))
+                       (kitty-sgr-fixture (list (cons 1 (concatenate 'string e "[m" e "[221mA"))))))
+      (fail (t::parse-kitty-sgr-dump bad) t::grid-readback-error))))
+
+(define-test native-sgr-scope-and-refusals :parent runner
+  (let* ((catalog (or *pane-catalog* (setf *pane-catalog* (t::load-catalog (t::system-root)))))
+         (combine (t::selected-case-entry catalog "dec-vt100" "dec-vt100/sgr/sgr-attributes-combine#one-sgr"))
+         (ecma-bold (t::selected-case-entry catalog "ecma-48" "ecma-48/sgr/sgr-one-selects-bold#sets-bold"))
+         (protected (t::selected-case-entry catalog "dec-vt220" "dec-vt220/erase/decsel-skips-protected-cells#to-end"))
+         (plain (t::selected-case-entry catalog "ecma-48" "ecma-48/edit/ich-inserts-blank-characters#by-count")))
+    (dolist (term '(:kitty :wezterm))
+      (true (t::native-sgr-case-p combine (first (t::resolved-tests combine)) term))
+      (false (t::native-sgr-case-p protected (first (t::resolved-tests protected)) term))
+      (false (t::native-sgr-case-p plain (first (t::resolved-tests plain)) term)))
+    ;; Kitty answers DECRQSS m natively; only WezTerm plans the :checksum fallback on ecma-48/sgr/*.
+    (true (t::native-sgr-case-p ecma-bold (first (t::resolved-tests ecma-bold)) :wezterm))
+    (false (t::native-sgr-case-p ecma-bold (first (t::resolved-tests ecma-bold)) :kitty))
+    (false (t::native-sgr-case-p combine (first (t::resolved-tests combine)) :alacritty)))
+  (let* ((session (make-fake-session)) (transport (t::session-transport session))
+         (t::*selected-text-session* session))
+    (dolist (term '(:kitty :wezterm))
+      (let ((t::*selected-text-observer* (list term "store" :sgr)))
+        (false (t::transport-grid-routes transport nil))
+        (dolist (probe (list (list :uncalibrated :terminal term)
+                             (list :calibrated :terminal term :attributes '(:bold))
+                             (list :calibrated :terminal :other :attributes (t::native-sgr-supported-attributes term))))
+          (let ((t::*native-sgr-probe* probe))
+            (false (t::transport-grid-routes transport nil))
+            (true (search "missing style calibration" (nth-value 1 (t::native-text-reading session))))))
+        (let ((t::*native-sgr-probe* (list :calibrated :terminal term
+                                          :attributes (t::native-sgr-supported-attributes term))))
+          (is equal '(:grid :grid-attributes) (t::transport-grid-routes transport nil)))
+        (true (search "protected attribute"
+                      (t::transport-grid-refusal transport '((:cell 3 1 "P" :attrs (:protected))))))
+        (true (search "printable ASCII only"
+                      (t::transport-grid-refusal transport '((:cell 3 1 "─" :attrs ())))))
+        (if (eq term :kitty)
+            (true (search "invisible attribute"
+                          (t::transport-grid-refusal transport '((:cell 3 1 "G" :attrs (:invisible))))))
+            (false (t::transport-grid-refusal transport '((:cell 3 1 "G" :attrs (:invisible))))))))
+    (t::session-send session '(:csi "?6" #\h))
+    (let ((t::*selected-text-observer* '(:wezterm "store" :sgr)))
+      (true (search "origin mode" (t::transport-grid-refusal transport '((:cursor 1 1))))))
+    (let ((t::*selected-text-observer* '(:kitty "store" :sgr)))
+      (false (t::transport-grid-refusal transport '((:cursor 1 1)))))))
+
+(defclass sgr-fixture-session (text-fixture-session) ())
+
+(defun fake-bits-to-wezterm-sgr (bits)
+  (let ((e (string #\Escape)))
+    (format nil "~A(B~A[0~@[~A~]~@[~A~]~@[~A~]~@[~A~]~@[~A~]m"
+            e e
+            (and (logtest #x80 bits) ";1")
+            (and (logtest #x10 bits) ";4")
+            (and (logtest #x20 bits) ";7")
+            (and (logtest #x40 bits) ";5")
+            (and (logtest #x08 bits) ";8"))))
+
+(defun fake-bits-to-kitty-sgr (bits prev)
+  (let ((codes '()))
+    (when (/= (logand bits #x80) (logand prev #x80))
+      (push (if (logtest #x80 bits) "22;1" "22") codes))
+    (when (/= (logand bits #x20) (logand prev #x20))
+      (push (if (logtest #x20 bits) "7" "27") codes))
+    (when (/= (logand bits #x40) (logand prev #x40))
+      (push (if (logtest #x40 bits) "5" "25") codes))
+    (when (/= (logand bits #x10) (logand prev #x10))
+      (push (if (logtest #x10 bits) "4" "24") codes))
+    (and codes (format nil "~C[~{~A~^;~}m" #\Escape (nreverse codes)))))
+
+(defmethod t::native-link-dump ((session sgr-fixture-session) observer)
+  (unless (eq :sgr (third observer))
+    (return-from t::native-link-dump (call-next-method)))
+  (let* ((fake (text-fixture-terminal session))
+         (index (incf (text-fixture-reads session)))
+         (fault (link-fixture-fault session))
+         (terminal (first observer)))
+    (labels ((cell-entry (row col)
+               (let* ((cell (fake-cell fake row col))
+                      (ch (if cell (car cell) #\Space))
+                      (bits (if cell (logand (cdr cell) (if (eq terminal :kitty) #xf0 #xf8)) 0)))
+                 (cond ((and (eq fault :drop-blink) (= index 1))
+                        (setf bits (logandc2 bits #x40)))
+                       ((and (eq fault :bleed-negative) (= index 2) (= row 1) (= col 4))
+                        (setf bits (logior bits #x80)))
+                       ((and (eq fault :dirty-clear) (= index 3) (= row 1) (= col 1))
+                        (setf cell (cons #\Space #x80) bits #x80))
+                       ((and (eq fault :reversed-erase) (= index 4) (= row 3) (>= col 3))
+                        (setf bits #x20))
+                       ((and (eq fault :unreset-b) (= index 4) (= row 5) (= col 11))
+                        (setf bits #x80)))
+                 (values cell ch bits))))
+      (let ((raw
+              (ecase terminal
+                (:wezterm
+                 (let ((attr 0) (lines '()))
+                   (loop for row from 1 to 24 do
+                     (let ((limit (loop for col downfrom 80 to 1
+                                        do (multiple-value-bind (cell ch bits) (cell-entry row col)
+                                             (declare (ignore cell))
+                                             (unless (and (char= ch #\Space) (zerop bits))
+                                               (return col)))
+                                        finally (return 0))))
+                       (push (with-output-to-string (out)
+                               (loop for col from 1 to limit do
+                                 (multiple-value-bind (cell ch bits) (cell-entry row col)
+                                   (declare (ignore cell))
+                                   (unless (= bits attr)
+                                     (setf attr bits)
+                                     (write-string (fake-bits-to-wezterm-sgr bits) out))
+                                   (write-char ch out)))
+                               (when (and (< 0 limit 80) (plusp attr))
+                                 (setf attr 0)
+                                 (write-string (fake-bits-to-wezterm-sgr 0) out)))
+                             ;; An empty row emits no changes. The renderer
+                             ;; retains its last style for the final reset.
+                             lines)))
+                   (apply #'wezterm-sgr-fixture
+                          (append (loop for r from 1 to 24 for text in (nreverse lines) collect (cons r text))
+                                  (when (plusp attr) (list (cons :trailer (fake-bits-to-wezterm-sgr 0))))))))
+                (:kitty
+                 (kitty-sgr-fixture
+                  (loop for row from 1 to 24
+                        for limit = (loop for col downfrom 80 to 1
+                                          when (nth-value 0 (cell-entry row col)) return col
+                                          finally (return 0))
+                        when (plusp limit)
+                          collect (cons row
+                                        (with-output-to-string (out)
+                                          (format out "~C[m" #\Escape)
+                                          (loop with prev = 0 for col from 1 to limit do
+                                            (multiple-value-bind (cell ch bits) (cell-entry row col)
+                                              (declare (ignore cell))
+                                              (let ((sgr (fake-bits-to-kitty-sgr bits prev)))
+                                                (when sgr (write-string sgr out))
+                                                (setf prev bits)
+                                                (write-char ch out)))))))
+                  :cursor-row (fake-row fake) :cursor-col (fake-col fake))))))
+        (prog1 (if (and (eq fault :stale-negative) (= index 2))
+                   (link-fixture-previous session)
+                   raw)
+          (setf (link-fixture-previous session) raw))))))
+
+(defun selected-sgr-run (terminal standard-id case-id &key fault subject-name)
+  (let* ((subject (or subject-name (string-downcase (symbol-name terminal))))
+         (store (second (assoc terminal t::*link-pins*)))
+         (catalog (or *pane-catalog* (setf *pane-catalog* (t::load-catalog (t::system-root)))))
+         (entry (t::selected-case-entry catalog standard-id case-id :include-draft t))
+         (assumed (mapcar (lambda (id) (cons id :pass)) (t::behaviour-assumes (t::resolved-behaviour entry)))))
+    (multiple-value-bind (session fake)
+        (make-fake-session :session-class 'sgr-fixture-session
+                           :da1 (if (eq terminal :kitty) "?62c" "?65c"))
+      (setf (text-fixture-terminal session) fake (slot-value session 'fault) fault)
+      (values (t::run-selected-case
+               catalog subject standard-id session case-id
+               :include-draft t :prerequisite-outcomes assumed
+               :run-id "2026-12-20T000000Z-f1f1" :catalog-rev "test" :nixpkgs "test"
+               :e2e '(:source-hash "test")
+               :environment (list :terminal terminal :render-profile :m3-static :package-store store)
+               :semantic-config (when (eq terminal :kitty) '(:terminal-flags (:remote-control :socket-only))))
+              (text-fixture-reads session)))))
+
+(define-test native-sgr-selected-cases :parent runner
+  (dolist (spec '((:kitty "kitty") (:wezterm "wezterm") (:wezterm "wezterm-kitty-keyboard")))
+    (destructuring-bind (terminal subject) spec
+      (multiple-value-bind (run reads)
+          (selected-sgr-run terminal "dec-vt100" "dec-vt100/sgr/sgr-attributes-combine#one-sgr"
+                            :subject-name subject)
+        (let ((result (first (t::run-results run)))
+              (probe (getf (t::run-probe run) :native-sgr)))
+          (is eq :pass (t::result-outcome result))
+          (is = 4 reads)
+          (is equal '(:challenge :negative-control :cleared :read)
+              (loop for item in (t::result-io result) for data = (getf item :data)
+                    when (eq :native-sgr (first data)) collect (getf data :phase)))
+          (true (t::calibrated-p probe))
+          (false (getf (t::run-probe run) :native-text))
+          (let ((sentences (t::route-sentences (list :backend :tty :probe (list :decrqcra :unanswered :native-sgr probe)))))
+            (is = 2 (length sentences))
+            (true (search "not read back through checksums" (first sentences)))
+            (true (search "one-cell attribute change" (second sentences))))))
+      (dolist (fault '(:drop-blink :stale-negative :bleed-negative :dirty-clear))
+        (let* ((run (selected-sgr-run terminal "dec-vt100" "dec-vt100/sgr/sgr-attributes-combine#one-sgr"
+                                      :fault fault :subject-name subject))
+               (result (first (t::run-results run))))
+          (is eq :unobservable (t::result-outcome result))
+          (is eq :no-attribute-readback (first (t::effective-unobservable-reason result)))
+          (is eq :uncalibrated (first (getf (t::run-probe run) :native-sgr)))))))
+  ;; Kitty trims trailing erased cells; WezTerm emits styled trailing spaces.
+  (let ((kitty-erase (first (t::run-results
+                             (selected-sgr-run :kitty "dec-vt100"
+                                               "dec-vt100/sgr/erase-leaves-cells-unattributed#el"))))
+        (wez-erase-pass (first (t::run-results
+                                (selected-sgr-run :wezterm "dec-vt100"
+                                                  "dec-vt100/sgr/erase-leaves-cells-unattributed#el"))))
+        (wez-erase-fail (first (t::run-results
+                                (selected-sgr-run :wezterm "dec-vt100"
+                                                  "dec-vt100/sgr/erase-leaves-cells-unattributed#el"
+                                                  :fault :reversed-erase)))))
+    (is eq :unobservable (t::result-outcome kitty-erase))
+    (is eq :no-attribute-readback (first (t::effective-unobservable-reason kitty-erase)))
+    (is eq :pass (t::result-outcome wez-erase-pass))
+    (is eq :fail (t::result-outcome wez-erase-fail)))
+  ;; Substituted (:checksum (:expect-grid ...)) groups on WezTerm must also verify zero attributes on 4-element :cell clauses.
+  (let ((zero-pass (first (t::run-results
+                           (selected-sgr-run :wezterm "ecma-48"
+                                             "ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter"))))
+        (zero-fail (first (t::run-results
+                           (selected-sgr-run :wezterm "ecma-48"
+                                             "ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter"
+                                             :fault :unreset-b)))))
+    (is eq :pass (t::result-outcome zero-pass))
+    (true (search "read through the terminal's own screen copy" (t::result-note zero-pass)))
+    (is equal '(:grid (:cell 5 10 "A" :attrs (:bold :underline :blink :reverse))
+                      (:cell 5 11 "B" :attrs ()))
+        (t::result-observed zero-pass))
+    (is eq :fail (t::result-outcome zero-fail))))

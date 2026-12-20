@@ -787,8 +787,10 @@
             (run-routes run) (remove-duplicates (loop for r in runs append (copy-list (run-routes r)))
                                                 :from-end t)
             (run-declaration-scopes run) (merge-declaration-scopes runs))
-      (dolist (key '(:native-dump :native-text :text-graphics))
-        (let ((reader (loop for r in runs thereis (getf (run-probe r) key))))
+      (dolist (key '(:native-dump :native-text :native-sgr :text-graphics))
+        (let ((reader (or (loop for r in runs for value = (getf (run-probe r) key)
+                                when (and (eq key :native-sgr) (calibrated-p value)) return value)
+                          (loop for r in runs thereis (getf (run-probe r) key)))))
           (when reader (setf (getf (run-probe run) key) reader))))
       run)))
 

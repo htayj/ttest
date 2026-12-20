@@ -408,12 +408,18 @@
                                       (search "tmux capture refused: " part)))
                    parts)
              (list :no-screen-readback note))
-            ((some (lambda (part) (uiop:string-prefix-p "screen print cannot show " part)) parts)
+            ((some (lambda (part) (or (uiop:string-prefix-p "screen print cannot show " part)
+                                      (search "native screen copy cannot show " part)))
+                   parts)
              (list :no-attribute-readback note))
             ((or (recorded *print-relative-cursor-note*)
                  (some (lambda (part) (some (lambda (prefix) (uiop:string-prefix-p prefix part))
                                             '("screen print failed: " "screen print refused: "
                                               "screen print cannot read " "screen print has no row ")))
+                       parts)
+                 (some (lambda (part) (or (search "native screen copy failed: " part)
+                                          (search "native screen copy cannot read " part)
+                                          (search "native text readback cannot establish " part)))
                        parts))
              (list :no-screen-readback note))
             ((or (recorded "no route: needs one of :grid" "no route: needs one of :grid, :checksum"
@@ -1566,7 +1572,8 @@ instance, a reference, or a repeat for keyboard row proofs."
                                                                   :vt100 (getf (subject-config subject) :e2e-adapter))))
                                                  (when (and (member adapter '(:vt100 :kitty :wezterm :foot :common-term
                                                                               :alacritty :rio :contour :ghostty))
-                                                            (native-text-case-p entry case adapter))
+                                                            (or (native-text-case-p entry case adapter)
+                                                                (native-sgr-case-p entry case adapter)))
                                                    (list :native-text t))))
                                              (when keys (list :key-stimuli keys))))))))
 

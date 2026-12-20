@@ -1452,6 +1452,8 @@
   (loop for relative in (remove-duplicates
            (append (when (member adapter '(:kitty :wezterm :xterm :st :urxvt :alacritty :rio :tmux :contour :ghostty))
                      '("src/link-readback.lisp"))
+                   (when (member adapter '(:kitty :wezterm))
+                     '("src/native-sgr.lisp" "src/tmux-pane.lisp"))
                    (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
                  "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                  "src/e2e/harness.lisp" "src/terminal-adapters.lisp" "src/control.lisp" "src/cli.lisp"

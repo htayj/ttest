@@ -351,10 +351,10 @@
 (defparameter *pane-calibration-cells*
   '(("A" nil) ("B" "1") ("C" nil) ("D" "4") ("E" "5") ("F" "7") ("G" "8") ("H" "1;4;5;7") ("I" nil)))
 
-(defun pane-calibration-draw (session geometry)
+(defun pane-calibration-draw (session geometry &optional (table *pane-calibration-cells*))
   (destructuring-bind (rows cols) geometry
     (session-send session '(:csi "0" #\m) '(:csi "2" #\J) '(:csi "1;1" #\H))
-    (loop for (text sgr) in *pane-calibration-cells*
+    (loop for (text sgr) in table
           do (apply #'session-send session
                     (append (and sgr (list (list :csi sgr #\m))) (list (list :text text))
                             (and sgr (list '(:csi "0" #\m))))))

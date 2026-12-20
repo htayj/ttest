@@ -1017,11 +1017,24 @@
        (every (lambda (test-step) (and (consp test-step) (eq :expect-grid (first test-step))))
               (rest group))))
 
-(defun perform-pane-substitute (session group env unavailable)
+(defun checksum-attribute-steps (steps)
+  ;; On :checksum a four-element (:cell R C TEXT) asserts zero attributes as
+  ;; well as TEXT. Make that empty attribute expectation explicit before
+  ;; evaluating the group on :grid-attributes.
+  (mapcar (lambda (step)
+            (cons :expect-grid
+                  (mapcar (lambda (clause)
+                            (if (and (consp clause) (eq :cell (first clause)) (= 4 (length clause)))
+                                (append clause '(:attrs ()))
+                                clause))
+                          (rest step))))
+          steps))
+
+(defun perform-attribute-substitute (session group env unavailable reader)
   (let ((inner (copy-step-env env)))
     (setf (env-forced-routes inner) '(:grid-attributes))
-    (let* ((result (perform-step-list session (rest group) inner))
-           (note (format nil "~A read through the tmux pane capture" (route-note (first group)))))
+    (let* ((result (perform-step-list session (checksum-attribute-steps (rest group)) inner))
+           (note (format nil "~A read through ~A" (route-note (first group)) reader)))
       (values (step-result-outcome result)
               (step-result-observed result)
               (step-result-expected result)
@@ -1031,6 +1044,18 @@
                            (append (reverse unavailable) (list note (route-note :grid-attributes))
                                    (step-result-routes result))
                            :test #'equal :from-end t))))))
+
+(defun native-sgr-substitute-group-p (session group env)
+  (and (eq session *selected-text-session*)
+       (selected-text-transport-p (session-transport session))
+       (native-sgr-observer-p)
+       (member :grid-attributes (env-routes env))
+       (not (via-group-available-p group env))
+       (equal '(:checksum) (route-spec-routes (first group)))
+       (rest group)
+       (every (lambda (step)
+                (native-sgr-checksum-step-p step (first *selected-text-observer*)))
+              (rest group))))
 
 (defun perform-via (session groups env)
   (unless (and groups (every #'via-group-p groups))
@@ -1075,7 +1100,13 @@
         (return-from perform-via (perform-print-substitute session substitute env unavailable))))
     (let ((pane (find-if (lambda (group) (pane-substitute-group-p session group env)) groups)))
       (when pane
-        (return-from perform-via (perform-pane-substitute session pane env unavailable))))
+        (return-from perform-via
+          (perform-attribute-substitute session pane env unavailable "the tmux pane capture"))))
+    (when (notany (lambda (group) (member :grid-attributes (route-spec-routes (first group)))) groups)
+      (let ((native (find-if (lambda (group) (native-sgr-substitute-group-p session group env)) groups)))
+        (when native
+          (return-from perform-via
+            (perform-attribute-substitute session native env unavailable "the terminal's own screen copy")))))
     (when (and (equal specs '(:glyph-scaled)) (null unavailable))
       (let ((record (glyph-scaled-fixture-mark
                      (or *glyph-scaled-absence* (glyph-scaled-absent ":glyph-scaled is not advertised")))))
@@ -2219,6 +2250,7 @@
                                                                   environment semantic-config)))
            (*selected-text-session* (and *selected-text-observer* session))
            (*text-calibration-error* nil)
+           (*native-sgr-probe* nil)
            (*tmux-text-proof* (when (eq :tmux (first *selected-text-observer*))
                                 (make-tmux-text-proof :case-id case-id :cell-size (getf environment :cell-size))))
            (*selected-link-grid* (and (native-link-observer-p)
@@ -2263,7 +2295,9 @@
                                 (when (some (lambda (result) (getf (glyph-scaled-result-observation result) :executed)) results)
                                   '(:glyph-scaled)))
                 :probe (append (remove-plist-key probe :da1-control)
-                               (when *selected-text-observer* (list :native-text (first *selected-text-observer*)))
+                               (when (and *selected-text-observer* (not (native-sgr-observer-p)))
+                                 (list :native-text (first *selected-text-observer*)))
+                               (when *native-sgr-probe* (list :native-sgr *native-sgr-probe*))
                                (when (fourth *selected-text-observer*)
                                  (list :text-graphics (fourth *selected-text-observer*)))
                                (when (native-link-observer-p) (list :native-dump (first *selected-link-observer*))))

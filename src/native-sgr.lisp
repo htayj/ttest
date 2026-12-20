@@ -1,0 +1,283 @@
+(in-package #:ttest)
+
+;; A formatted screen copy can attest only the attributes that the
+;; adapter independently reproduces in the current window.
+(declaim (ftype function route-spec-routes runner-grid-clause-p))
+
+(defparameter *kitty-sgr-calibration-cells*
+  ;; Kitty 0.50.0 select_graphic_rendition ignores SGR 8 and 28 (invisible)
+  ;; and stores bold, underline, blink and reverse in GPUCell attrs.
+  ;; Include a written plain space between styled cells as well.
+  '(("A" nil) ("B" "1") ("C" nil) ("D" "4") ("E" "5") ("F" "7") (" " nil) ("H" "1;4;5;7") ("I" nil)))
+
+(defun native-sgr-supported-attributes (adapter)
+  (case adapter
+    (:wezterm '(:bold :underline :blink :reverse :invisible))
+    (:kitty '(:bold :underline :blink :reverse))
+    (otherwise '())))
+
+(defun native-sgr-observer-p (&optional (observer *selected-text-observer*))
+  (eq :sgr (third observer)))
+
+(defun native-sgr-clause-p (clause adapter)
+  (and (runner-grid-clause-p clause)
+       (case (first clause)
+         (:cursor t)
+         (:row (and (= 3 (length clause)) (stringp (third clause)) (print-readable-text-p (third clause))))
+         (:cell (let ((text (fourth clause)))
+                  (and (stringp text) (= 1 (length text)) (print-readable-text-p text)
+                       (or (= 4 (length clause))
+                           (and (clause-attributes-tail-p clause)
+                                (subsetp (clause-attributes clause)
+                                         (native-sgr-supported-attributes adapter))))))))))
+
+(defun native-sgr-checksum-step-p (step adapter)
+  (and (consp step) (eq :expect-grid (first step)) (rest step)
+       (every (lambda (clause)
+                (and (not (eq :row (first clause)))
+                     (native-sgr-clause-p clause adapter)))
+              (rest step))))
+
+(defun native-sgr-case-p (entry case &optional adapter)
+  (when (and (member adapter '(:kitty :wezterm))
+             (not (native-text-case-p entry case adapter)))
+    (let ((steps (case-steps case)) (reads 0))
+      (labels ((printable (form)
+                 (and (consp form)
+                      (case (first form)
+                        (:text (and (stringp (second form)) (print-readable-text-p (second form))))
+                        (:repeat (every #'printable (cddr form)))
+                        ((:csi :esc :c0) t))))
+               (grid-step-p (step require-attrs)
+                 (and (consp step) (eq :expect-grid (first step)) (rest step)
+                      (or (not require-attrs) (some #'clause-attributes-tail-p (rest step)))
+                      (every (lambda (clause) (native-sgr-clause-p clause adapter)) (rest step))))
+               (eligible (step)
+                 (case (first step)
+                   (:expect-grid (incf reads) (grid-step-p step t))
+                   (:via
+                    (let* ((groups (rest step))
+                           (ga (find-if (lambda (g) (equal '(:grid-attributes) (route-spec-routes (first g)))) groups))
+                           (cs (find-if (lambda (g) (equal '(:checksum) (route-spec-routes (first g)))) groups))
+                           (any-grid (find-if (lambda (g)
+                                                (intersection '(:grid :grid-attributes) (route-spec-routes (first g))))
+                                              groups))
+                           (has-decrqss (find-if (lambda (g) (member :decrqss (route-spec-routes (first g)))) groups)))
+                      (cond (ga (incf reads)
+                                (and (rest ga) (every (lambda (s) (grid-step-p s nil)) (rest ga))))
+                            ((and cs (not any-grid) (or (eq adapter :wezterm) (not has-decrqss)))
+                             (incf reads)
+                             (and (rest cs) (every (lambda (s) (native-sgr-checksum-step-p s adapter)) (rest cs)))))))
+                   (:send (every #'printable (rest step)))
+                   ((:expect-cursor :snapshot) t))))
+        (and (not (resolved-context entry))
+             (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)
+             (eq (caar steps) :send)
+             (every #'eligible steps) (plusp reads))))))
+
+(defun native-sgr-refusal (clauses adapter)
+  (let ((supported (native-sgr-supported-attributes adapter))
+        (unreadable (pane-unreadable-character clauses)))
+    (or (loop for clause in clauses
+              when (clause-attributes-tail-p clause)
+                do (when (member :protected (clause-attributes clause))
+                     (return "native screen copy cannot show the protected attribute"))
+                   (let ((missing (find-if-not (lambda (a) (member a supported))
+                                               (clause-attributes clause))))
+                     (when missing
+                       (return (format nil "native screen copy cannot show the ~(~A~) attribute" missing)))))
+        (and unreadable
+             (format nil "native screen copy cannot read U+~4,'0X: the copy holds printable ASCII only"
+                     (char-code unreadable)))
+        (unless (every (lambda (clause) (native-sgr-clause-p clause adapter)) clauses)
+          (or (print-unreadable-note *selected-text-session* clauses nil)
+              "native screen copy failed: unsupported grid assertion"))
+        (and (eq adapter :wezterm)
+             (find :cursor clauses :key #'first)
+             (print-origin-set-p *selected-text-session*)
+             "native text readback cannot establish an absolute cursor in origin mode"))))
+
+(defun native-sgr-token-p (token)
+  ;; Consume a colon colour as a single parameter without interpreting
+  ;; its components as independent SGR codes. Colours are never scored.
+  (flet ((component-p (part)
+           (and (<= 1 (length part) 3) (every #'digit-char-p part) (<= (parse-integer part) 255))))
+    (or (and (component-p token) (not (member (parse-integer token) '(38 48 58))))
+        (member token '("4:0" "4:1" "4:2" "4:3" "4:4" "4:5") :test #'equal)
+        (let ((parts (readback-split token #\:)))
+          (and (member (first parts) '("38" "48" "58") :test #'equal)
+               (cond ((equal "2" (second parts))
+                      (or (and (= (length parts) 5) (every #'component-p (cddr parts)))
+                          (and (= (length parts) 6) (equal "" (third parts))
+                               (every #'component-p (cdddr parts)))))
+                     ((equal "5" (second parts))
+                      (and (= (length parts) 3) (component-p (third parts))))))))))
+
+(defun native-sgr-sequence (line start adapter)
+  ;; The pinned xterm-256color terminfo used by WezTerm prefixes an
+  ;; attribute change with ESC ( B. No independent charset controls.
+  (let* ((size (length line))
+         (i (if (and (eq adapter :wezterm) (<= (+ start 3) size)
+                     (string= line "(B" :start1 (1+ start) :end1 (+ start 3)))
+                (+ start 3) start))
+         (stop (and (< (1+ i) size) (char= #\Escape (char line i)) (char= #\[ (char line (1+ i)))
+                    (position #\m line :start (+ i 2)))))
+    (unless stop (grid-readback-fail "unexpected escape in ~(~A~) formatted screen" adapter))
+    (let* ((parameters (subseq line (+ i 2) stop))
+           (tokens (readback-split parameters #\;)))
+      (unless (or (zerop (length parameters)) (every #'native-sgr-token-p tokens))
+        (grid-readback-fail "unexpected SGR parameters ~S" parameters))
+      (let ((actions (pane-sgr-codes parameters)))
+        (dolist (action actions)
+          (when (and (member (first action) '(:set :clear))
+                     (not (member (second action) (native-sgr-supported-attributes adapter))))
+            (grid-readback-fail "uncalibrated attribute ~S" (second action))))
+        (values actions (1+ stop))))))
+
+(defun native-sgr-row (line adapter state &key need-reset)
+  (let ((cells (make-array 80 :initial-element " "))
+        (styles (make-array 80 :initial-element nil))
+        (col 0) (i 0))
+    (loop while (< i (length line))
+          for c = (char line i)
+          do (cond ((char= #\Escape c)
+                    (multiple-value-bind (actions next) (native-sgr-sequence line i adapter)
+                      (when (and need-reset (not (eq :reset (caar actions))))
+                        (grid-readback-fail "missing initial SGR reset"))
+                      (setf i next need-reset nil)
+                      (dolist (action actions)
+                        (ecase (first action)
+                          (:reset (setf state nil))
+                          (:ignore nil)
+                          (:set (pushnew (second action) state))
+                          (:clear (setf state (remove (second action) state)))))))
+                   ((and (not need-reset) (< col 80) (<= 32 (char-code c) 126))
+                    (setf (svref cells col) (string c)
+                          (svref styles col) (attribute-set state))
+                    (incf i) (incf col))
+                   (t (grid-readback-fail "invalid cell or missing SGR reset in ~(~A~) row" adapter))))
+    (values cells styles state col)))
+
+(defun parse-wezterm-sgr-dump (raw)
+  ;; Line::changes omits trailing spaces only when their SGR is plain.
+  ;; It can also omit a reset on a wholly blank row following a styled
+  ;; column 80. Require an explicit reset before reading more text then.
+  (unless (and (stringp raw) (<= 25 (length raw) 65536)
+               (char= #\Newline (char raw (1- (length raw)))))
+    (grid-readback-fail "incomplete WezTerm formatted screen"))
+  (let ((parts (readback-split (subseq raw 0 (1- (length raw))) #\Newline))
+        (rows (make-array 24)) (styles (make-array 24)) (state nil) (need-reset nil))
+    (unless (= 25 (length parts)) (grid-readback-fail "expected 24 formatted WezTerm rows"))
+    (dotimes (r 24)
+      (let* ((part (pop parts)) (end (1- (length part))))
+        (unless (and (>= end 0) (char= #\Return (char part end)))
+          (grid-readback-fail "missing CR on WezTerm row ~D" (1+ r)))
+        (multiple-value-bind (cells attrs next columns)
+            (native-sgr-row (subseq part 0 end) :wezterm state :need-reset need-reset)
+          (when (and (plusp end) (< columns 80) next)
+            (grid-readback-fail "open attribute at the end of WezTerm row ~D" (1+ r)))
+          (setf (svref rows r) cells (svref styles r) attrs
+                state next need-reset (and (zerop end) next)))))
+    (multiple-value-bind (cells attrs final columns) (native-sgr-row (first parts) :wezterm state)
+      (declare (ignore cells attrs))
+      (when (or final (plusp columns)) (grid-readback-fail "invalid WezTerm final reset")))
+    (make-grid :rows rows :attributes styles)))
+
+(defun parse-kitty-sgr-dump (raw)
+  ;; Kitty drops trailing erased cells even when they have styles.
+  ;; Keep their attributes unknown so an assertion cannot use them.
+  (unless (and (stringp raw) (<= 36 (length raw) 65536))
+    (grid-readback-fail "invalid Kitty formatted screen size"))
+  (multiple-value-bind (lines cursor) (kitty-screen-rows raw)
+    (let ((rows (make-array 24)) (styles (make-array 24)) (open nil))
+      (dotimes (r 24)
+        (let ((line (svref lines r)))
+          (multiple-value-bind (cells attrs final columns)
+              (native-sgr-row line :kitty nil :need-reset open)
+            (when (plusp (length line))
+              (unless (plusp columns) (grid-readback-fail "empty Kitty row with attributes"))
+              (setf open final))
+            (setf (svref rows r) cells (svref styles r) (subseq attrs 0 columns)))))
+      (make-grid :rows rows :attributes styles :cursor cursor))))
+
+(defun native-sgr-dump (session phase &optional challenge)
+  (let ((terminal (first *selected-text-observer*)))
+    (check-native-text-size session)
+    (let ((raw (native-link-dump session *selected-text-observer*)))
+      (session-observe-io session :control :data
+                          (list :native-sgr terminal :phase phase :challenge challenge
+                                :bytes (map 'octet-vector #'char-code raw)) nil)
+      (check-native-text-size session)
+      (ecase terminal
+        (:kitty (parse-kitty-sgr-dump raw))
+        (:wezterm (parse-wezterm-sgr-dump raw))))))
+
+(defun native-sgr-calibration-cells (terminal)
+  (ecase terminal
+    (:wezterm *pane-calibration-cells*)
+    (:kitty *kitty-sgr-calibration-cells*)))
+
+(defun native-sgr-expected-state (table nonce)
+  (multiple-value-bind (texts styles) (pane-calibration-expected table 24 80)
+    (setf (aref texts 10 79) "R")
+    (loop for c across nonce for col from 3
+          do (setf (aref texts 11 col) (string c)))
+    (values texts styles)))
+
+(defun native-sgr-expected-emitted (terminal row)
+  (ecase terminal
+    (:wezterm 80)
+    (:kitty (case row (1 20) (11 80) (12 19) (24 80) (t 0)))))
+
+(defun native-sgr-matches-expected-p (terminal grid texts styles cleared)
+  (let ((attr-rows (grid-attributes grid)))
+    (and attr-rows (= 24 (length (grid-rows grid))) (= 24 (length attr-rows))
+         (loop for row from 1 to 24
+               for expected-len = (if (eq terminal :wezterm) 80
+                                      (if cleared 0 (native-sgr-expected-emitted terminal row)))
+               for row-styles = (svref attr-rows (1- row))
+               always (and (= expected-len (length row-styles))
+                           (loop for col from 1 to 80
+                                 always (equal (grid-cell grid row col)
+                                               (if cleared " " (aref texts (1- row) (1- col)))))
+                           (loop for col from 1 to (length row-styles)
+                                 always (equal (attribute-set (svref row-styles (1- col)))
+                                               (if cleared '() (aref styles (1- row) (1- col))))))))))
+
+(defun calibrate-native-sgr (session)
+  (let* ((terminal (first *selected-text-observer*))
+         (table (native-sgr-calibration-cells terminal))
+         (nonce (print-nonce)))
+    (flet ((read-checked (phase marker)
+             (unless (equal '(1 1) (multiple-value-list (session-cpr session)))
+               (grid-readback-fail "native screen cursor check failed"))
+             (let ((grid (native-sgr-dump session phase marker)))
+               (unless (or (not (grid-cursor grid)) (equal '(1 1) (grid-cursor grid)))
+                 (grid-readback-fail "native screen cursor disagreed with CPR in ~A" phase))
+               grid)))
+      (call-with-native-readback
+       (lambda ()
+         (multiple-value-bind (texts styles) (native-sgr-expected-state table nonce)
+           (unwind-protect
+                (progn
+                  (pane-calibration-draw session '(24 80) table)
+                  (session-send session '(:csi "11;80" #\H) '(:text "R")
+                                '(:csi "12;4" #\H) (list :text nonce)
+                                '(:csi "1;1" #\H))
+                  (let ((first-grid (read-checked :challenge nonce)))
+                    (unless (native-sgr-matches-expected-p terminal first-grid texts styles nil)
+                      (grid-readback-fail "calibration capture did not reproduce the drawn cells and attributes"))
+                    (session-send session '(:csi "1;3" #\H) '(:csi "1" #\m) '(:text "C")
+                                  '(:csi "0" #\m) '(:csi "1;1" #\H))
+                    ;; Check all cells again against the first control
+                    ;; with just the bold attribute of C changed.
+                    (setf (aref styles 0 2) '(:bold))
+                    (unless (native-sgr-matches-expected-p
+                             terminal (read-checked :negative-control nonce) texts styles nil)
+                      (grid-readback-fail "the negative control did not change only the bold attribute of C"))))
+             (session-send session '(:csi "0" #\m) '(:csi "2" #\J) '(:csi "1;1" #\H)))
+           (let ((cleared (read-checked :cleared nil)))
+             (unless (native-sgr-matches-expected-p terminal cleared texts styles t)
+               (grid-readback-fail "cleared screen capture retained text or attributes")))
+           t))
+       "native screen copy failed: "))))
