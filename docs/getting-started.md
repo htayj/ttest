@@ -199,6 +199,8 @@ With origin mode enabled, the cursor report can be relative to a scrolling regio
 
 For a limited set of origin mode tests, the runner can also locate a steady cursor in the window. It first records the printable ASCII characters, a fresh marker and the cursor over both a space and the letter A. The cursor must be distinct from every ordinary character. Two stable pictures must then agree across the screen check, with exactly one cursor and a known character in every other cell. The text reader still has to verify any requested characters. The measurement pictures stay with the recording and are excluded from the example images.
 
+On the flat VT100 simulator, the firmware blinks the cursor. Each reading requires two identical pictures with the cursor off and a picture in which exactly one cell changes. The inverted dots in that cell must match the cursor over a space or the letter A in the VT100 character chart. The screen must agree before and after the grid check.
+
 Kitty and WezTerm can also return a formatted copy of the visible screen. Before using it for style assertions, the runner checks the text and attributes of a known pattern, changes only the bold flag on one cell, then verifies a cleared screen. Both readers check bold, underline, blink and reverse video. WezTerm also reports invisible text. Kitty can omit trailing erased cells, so the runner leaves their attributes unknown. Neither reader can establish protection or colour.
 
 When a test offers a checksum check of individual cells and the checksum is unavailable, a calibrated attribute reader can check the same cells. A plain cell in such a check must have the expected character and no style flags. This also applies to the tmux pane reader.

@@ -1968,6 +1968,8 @@
                    (when (member (getf probe :native-text) '(:kitty :wezterm))
                      "For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.")
                    (case (getf probe :absolute-cursor)
+                     (:vt100
+                      "On the flat VT100 display, ttest finds the blinking cursor by comparing images. Only one cell may change. It must alternate between a space or the letter A and the reverse image of that same character. Two matching frames must show the cursor off, and the screen must still match after the check.")
                      (:steady
                       "With origin mode set, ttest locates the cursor on the screen. It first measures how the cursor looks on a blank cell and on A. Two matching frames must show a single cursor, with every other cell matching a plain character from the same terminal. A separate reader checks any requested text.")
                      (:kitty

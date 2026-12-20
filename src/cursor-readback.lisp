@@ -1,9 +1,9 @@
 (in-package #:ttest)
 
 ;; The position report under DECOM is relative to a scrolling region.
-;; With a steady cursor, its measured tile on a calibrated screen can
-;; also establish an absolute position, without writing to that screen.
-(defstruct cursor-view session case-id size crop epoch reference problem frames (serial 0))
+;; The cursor image can independently establish an absolute position
+;; on a calibrated screen without writing to that screen.
+(defstruct cursor-view session case-id size crop epoch reference problem frames (serial 0) firmware-p patterns)
 (defvar *cursor-view* nil)
 
 (defun cursor-view-steps-p (steps)
@@ -46,13 +46,25 @@
     (:common-term (and (eq :x11 (getf flags :backend)) (eq :cpu (getf flags :renderer))))
     ((:urxvt :alacritty :rio :contour :ghostty) (eq :steady (getf flags :cursor)))))
 
+(defun firmware-cursor-policy-p (session environment config)
+  (let ((flags (getf config :terminal-flags)))
+    (and (eq :vt100 (getf environment :terminal))
+         (eq :terminal-simulator-flat (getf flags :simulator))
+         (eq :firmware-blink (getf flags :cursor)) (null (getf flags :avo :unknown))
+         (eq :two-level (getf environment :color-class)) (eq :rom (getf environment :box-drawing))
+         (eq :dec-vt100 (getf environment :reference-encoding))
+         (equal '(10 20) (getf environment :cell-size))
+         (glyph-ready-environment-p session '(24 80) (glyph-capture-environment environment config)))))
+
 (defun selected-cursor-view (session entry cap probe environment config e2e)
   (let ((case (first (resolved-tests entry))) (size (getf environment :cell-size))
-        (crop (getf environment :crop)))
+        (crop (getf environment :crop)) (firmware (eq :vt100 (getf environment :terminal))))
     (when (and (getf e2e :source-hash) (not cap) (not (resolved-context entry))
-               (steady-cursor-policy-p (getf environment :terminal) (getf config :terminal-flags))
-               (eq :m3-static (getf environment :render-profile))
-               (eq :m3-static (getf config :render-profile))
+               (if firmware
+                   (firmware-cursor-policy-p session environment config)
+                   (and (steady-cursor-policy-p (getf environment :terminal) (getf config :terminal-flags))
+                        (eq :m3-static (getf environment :render-profile))
+                        (eq :m3-static (getf config :render-profile))))
                (cursor-view-steps-p (case-steps case))
                (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)
                (equal '(24 80) (getf probe :geometry)) (equal '(24 80) (getf environment :geometry))
@@ -63,7 +75,7 @@
                (session-capture session) (control-capability-p (session-controller session) :screenshot)
                (not (transport-grid (session-transport session))))
       (make-cursor-view :session session :case-id (ttest-case-id case)
-                        :size size :crop crop :epoch (session-geometry-epoch session)))))
+                        :size size :crop crop :firmware-p firmware :epoch (session-geometry-epoch session)))))
 
 (defun cursor-view-snapshot (view phase)
   (let* ((session (cursor-view-session view))
@@ -97,6 +109,63 @@
     (dotimes (i 1920 tiles)
       (let ((cell (list (1+ (floor i 80)) (1+ (mod i 80)))))
         (setf (svref tiles i) (pixel-image-rgba (cell-window-pixels image (glyph-cell-window cell) size)))))))
+
+;; On the flat VT100 the character in the cursor cell alternates
+;; between normal and reverse video. Check the exact two phases on
+;; a space or the chart's A. No CPR or expected location enters here.
+(defun vt100-cursor-patterns (environment)
+  (let* ((lookup (glyph-vt100-chart-lookup environment))
+         (fg (coerce (glyph-rgba-color (getf environment :foreground)) 'vector))
+         (bg (coerce (glyph-rgba-color (getf environment :background)) 'vector))
+         (write (make-glyph-write :row 1 :column 1 :text "A" :width 1))
+         (candidate (make-glyph-candidate :writes (list write)))
+         (letter (glyph-atlas-window '(:cells 1 1 1 1) candidate '(10 20) lookup fg bg)))
+    (unless (and letter (two-level-p letter fg bg))
+      (grid-readback-fail "missing VT100 cursor reference letter"))
+    (mapcar
+     (lambda (tile)
+       (let* ((dark (pixel-image-rgba tile)) (lit (copy-seq dark)))
+         (loop for row below 20 by 2 do
+           (dotimes (x 10)
+             (let ((offset (* 4 (+ (* row 10) x))))
+               (replace lit (if (rgba-at-equal-p dark fg offset 0) bg fg)
+                        :start1 offset))))
+         (cons dark lit)))
+     (list (solid-pixel-image 10 20 bg) letter))))
+
+(defun vt100-cursor-order (left right patterns)
+  (let ((a (cursor-tiles left '(10 20))) (b (cursor-tiles right '(10 20))) (order nil))
+    (dotimes (i 1920)
+      (let ((x (svref a i)) (y (svref b i)))
+        (unless (equalp x y)
+          (when order (grid-readback-fail "VT100 blink changed multiple cells"))
+          (setf order
+                (cond ((equalp y (cdr (assoc x patterns :test #'equalp))) :dark-first)
+                      ((equalp x (cdr (assoc y patterns :test #'equalp))) :lit-first)
+                      (t (grid-readback-fail "unknown VT100 cursor pattern")))))))
+    (or order (grid-readback-fail "missing VT100 cursor difference"))))
+
+(defun vt100-cursor-cycle (frame patterns)
+  ;; All captures, including those before the first change, must be
+  ;; identical to one of the two frames. Require two dark frames.
+  (let ((deadline (deadline-after 15)) (first nil) (n 0) (dark nil) (lit nil))
+    (loop repeat 48 for image = (and (plusp (seconds-until deadline)) (funcall frame)) while image do
+      (cond ((null first) (setf first image n 1))
+            (lit (cond ((pixel-images-equal-p image dark) (incf n))
+                       ((not (pixel-images-equal-p image lit))
+                        (grid-readback-fail "VT100 cursor frame changed outside the blink cycle"))))
+            ((pixel-images-equal-p image first) (incf n))
+            (t (ecase (vt100-cursor-order first image patterns)
+                 (:dark-first (setf dark first lit image))
+                 (:lit-first (setf dark image lit first n 1)))))
+      (when (and lit (>= n 2)) (return-from vt100-cursor-cycle lit)))
+    (grid-readback-fail "no repeated dark frame and matching lit frame for VT100 cursor")))
+
+(defun cursor-view-image (view phase)
+  (if (cursor-view-firmware-p view)
+      (vt100-cursor-cycle (lambda () (cursor-view-snapshot view phase))
+                          (cursor-view-patterns view))
+      (cursor-view-snapshot view phase)))
 
 (defun cursor-view-reference-tiles (space marked cleared nonce)
   ;; The only change from SPACE to MARKED is moving the cursor from
@@ -139,10 +208,12 @@
 
 (defun calibrate-cursor-view (view)
   (let ((session (cursor-view-session view)) (nonce (print-nonce)) (space nil) (marked nil))
-    (flet ((tiles (phase) (cursor-tiles (cursor-view-snapshot view phase) (cursor-view-size view))))
+    (flet ((tiles (phase) (cursor-tiles (cursor-view-image view phase) (cursor-view-size view))))
       (multiple-value-bind (reference reason)
           (call-with-native-readback
            (lambda ()
+             (when (cursor-view-firmware-p view)
+               (setf (cursor-view-patterns view) (vt100-cursor-patterns *glyph-environment*)))
              (unwind-protect
                   (progn
                     (session-send session '(:csi "2" #\J)
