@@ -183,6 +183,10 @@ For plain ASCII grid checks, Kitty and WezTerm can supply their own screen conte
 
 Some character set tests allow a grid check. On these terminals, the runner first writes `┘┐┌└┼─├┤┴┬│£` as literal UTF-8, checks the cursor advance and reads back the characters alongside ordinary ASCII. This verifies the reader independently of the designation and shift sequences under test. The grid records the characters in the cells. Tests of their appearance still need a calibrated picture.
 
+Contour and Ghostty can also supply a rectangular selection for these character set tests. Contour copies with Ctrl+C while a block is selected. Ghostty uses a Ctrl+Alt drag and can omit blank rows at the bottom. The controller checks a marker in the last row before accepting that format. Each read verifies focus, key delivery and release on the private display.
+
+For VT52 erase and scroll tests, a reader that needs an ANSI cursor report can run only after the test has left VT52 mode and restored the probed conformance level. The runner checks that sequence and requires a live cursor report before copying the screen.
+
 For st and rxvt-unicode the reader uses the terminal’s screen print. It verifies the line-drawing characters, the pound sign and `↑↓→` alongside the ASCII controls, including `ABC`. Each print must have its own start and end markers and exactly 24 physical lines. Only character set tests that send printable ASCII and a limited set of controls can use this reader. The ordinary screen print route keeps its ASCII restriction because a print can lose combining characters.
 
 For tmux, the same check uses two matching `capture-pane -e -N` copies from the calibrated private pane. For each cell with the alternate character set flag, the reader checks the pinned tmux mapping against a stable capture of the xterm window. The cell must match a unique reference drawn with literal UTF-8 before the test. The recording retains the reference and measurement images. The reader leaves unflagged ASCII unchanged. For hyperlink checks the pane must reproduce the fresh marker and its link before the runner will use the cell metadata.

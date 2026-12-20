@@ -40,11 +40,16 @@
     (:kitty "/nix/store/50lqvkgn9j7akpdd7rcjxnhsg40qmp5x-kitty-0.50.0")
     (:wezterm "/nix/store/z6k7fs0dql3lzyspn532z59fz6fxxr17-wezterm-0-unstable-2026-11-08")))
 
-;; These configurations have no scrollback. Their block selections
-;; preserve physical rows, but do not expose hyperlink metadata.
+;; A block selection must preserve the positions of all visible cells.
+;; It cannot establish the presence or target of a hyperlink.
 (defparameter *selection-text-pins*
   '(("alacritty" :alacritty "/nix/store/n0lsxfjkd2csn6pk3rlavfp31n65i74b-alacritty-0.17.0")
+    ("contour" :contour "/nix/store/pbphr7dx16c7pslbvbdvwf2anblmaw68-contour-0.8.0.9335")
+    ("ghostty" :ghostty "/nix/store/jp06ad1735p1fmf19298a93kw05qhh7s-ghostty-1.4.0")
     ("rio" :rio "/nix/store/hhm8l20b7l7vymikw5xjk4xnvnb6ywpn-rio-0.5.28")))
+
+(defun selection-text-adapter-p (adapter)
+  (not (null (find adapter *selection-text-pins* :key #'second))))
 
 (defparameter *vt100-flat-store*
   "/nix/store/zy6m19vadl838m0y93rkgpdsi9llj0ds-terminal-simulator-flat-0-unstable-2024-03-03")
@@ -287,7 +292,7 @@
       (multiple-value-prog1 (values (read-link-dump-file ready) nonce)
         (delete-file ready)))))
 
-(defun x11-selected-text (session &optional extra)
+(defun x11-selected-text (session &optional extra adapter)
   (let ((controller (session-controller session)))
     (unless (and (control-capability-p controller :mouse-pixel) (control-capability-p controller :key))
       (grid-readback-fail "screen selection requires calibrated keys and mouse"))
@@ -298,7 +303,8 @@
         (control-fail "Screen selection failed: ~A" (getf ack :reason)))
       (unless (and (eq :ok (getf ack :status)) (getf observed :focus)
                    (getf observed :window) (getf observed :released)
-                   (vectorp bytes) (<= 23 (length bytes) (+ (* 24 80 (if extra 3 1)) 23))
+                   (vectorp bytes)
+                   (<= (if (eq adapter :ghostty) 0 23) (length bytes) (+ (* 24 80 (if extra 3 1)) 23))
                    (every (lambda (b) (and (typep b 'octet) (or extra (eql b 10) (<= 32 b 126)))) bytes)
                    (equal "clipboard" (getf observed :selection))
                    (getf (getf observed :delivery) :proved))
@@ -330,8 +336,8 @@
         (unless (and (= 24 (getf info :rows)) (= 80 (getf info :cols)))
           (grid-readback-fail "tmux copy requires a 24 by 80 pane"))
         (return-from native-link-dump raw))))
-  (when (and (member (first observer) '(:alacritty :rio)) (eq :text (third observer)))
-    (return-from native-link-dump (x11-selected-text session (fourth observer))))
+  (when (and (selection-text-adapter-p (first observer)) (eq :text (third observer)))
+    (return-from native-link-dump (x11-selected-text session (fourth observer) (first observer))))
   (when (eq :foot (first observer))
     (return-from native-link-dump (foot-visible-text session)))
   (when (and (member (first observer) '(:common-term :vt100)) (eq :text (third observer)))
@@ -400,7 +406,7 @@
 ;; Challenge the private reader before setup, then take non-mutating reads.
 (defun native-text-profile-p (adapter profile)
   (case adapter
-    (:vt100 (eq :m4-glyph profile))
+    ((:vt100 :ghostty) (eq :m4-glyph profile))
     ((:alacritty :foot :kitty :wezterm :st :urxvt) (member profile '(:m3-static :m4-glyph)))
     (t (eq :m3-static profile))))
 
@@ -408,7 +414,7 @@
   ;; Cases offering a grid alternative must also distinguish a failed
   ;; return to ASCII (e.g. q still draws a horizontal line). Keep the
   ;; repertoire of other text tests and all OSC 8 link reads unchanged.
-  (when (member adapter '(:common-term :alacritty :rio :foot :kitty :wezterm :tmux :st :urxvt))
+  (when (member adapter '(:common-term :alacritty :rio :foot :kitty :wezterm :tmux :st :urxvt :ghostty :contour))
     (let ((steps (case-steps case)))
       (and (or (glyph-case-group steps)
                (loop for step in steps thereis
@@ -418,7 +424,7 @@
                             thereis (and (stringp text) (find-if (lambda (c) (find c *native-text-graphics*)) text))))))
            (if (member adapter '(:st :urxvt)) *print-text-graphics* *native-text-graphics*)))))
 
-(defun print-graphics-control-p (form)
+(defun text-graphics-control-p (form)
   ;; Only ordinary single-width text and these character set exercises
   ;; are safe here. In particular st's print loses combining characters.
   ;; Keep the general screen print reader's ASCII restriction intact.
@@ -438,20 +444,56 @@
       (:row (and (= 3 (length clause)) (readable (third clause))))
       (:cell (and (= 4 (length clause)) (readable (fourth clause)) (= 1 (length (fourth clause))))))))
 
+(defun native-text-vt52-restore-p (entry steps)
+  ;; Calibrate before the edge's Enter. These tests leave VT52 mode
+  ;; themselves and restore the probed conformance level before reading.
+  ;; A live CPR is still required at the instant of the screen copy.
+  (and (or (not (resolved-context entry))
+           (equal (context-key (resolved-context entry))
+                  '((:mode :decanm :reset) (:csi "?2" #\l) (:esc #\<))))
+       (equal (second (first steps)) '(:esc "<"))
+       (decscl-form-p (third (first steps)))
+       (let ((ansi nil) (restored nil))
+         (labels ((plain (form)
+                    ;; Repetition may contain no control that changes modes.
+                    (case (first form)
+                      (:text t)
+                      (:c0 (every (lambda (c) (member c '(:cr :lf))) (rest form)))
+                      (:repeat (every #'plain (cddr form)))))
+                  (sent (form)
+                    (cond ((equal form '(:esc "<")) (setf restored nil ansi t))
+                          ((not ansi) (eq :esc (first form)))
+                          ((equal form '(:csi "?2" #\l)) (setf ansi nil restored nil) t)
+                          ((decscl-form-p form) (setf restored t))
+                          ((eq :csi (first form))
+                           (or (equal form '(:csi "0" #\K))
+                               (and (member (third form) '(#\H #\J))
+                                    (text-graphics-control-p form))))
+                          (t (plain form)))))
+           (loop for step in steps always
+             (case (first step)
+               (:send (every #'sent (rest step)))
+               (:expect-cursor ansi)
+               (:expect-grid restored)
+               (:snapshot t)))))))
+
 (defun native-text-case-p (entry case &optional adapter)
-  (let ((steps (case-steps case)) (reads 0) (extra (native-text-graphics adapter case)))
+  (let* ((steps (case-steps case)) (reads 0) (extra (native-text-graphics adapter case))
+         (vt52 (and (member adapter '(:alacritty :rio :foot :vt100 :common-term :kitty :wezterm))
+                    (native-text-vt52-restore-p entry steps))))
     (labels ((printable (form)
                (and (consp form)
                     (case (first form)
                       (:text (and (stringp (second form)) (print-readable-text-p (second form))))
                       (:repeat (every #'printable (cddr form)))
+                      (:decscl (and vt52 (decscl-form-p form)))
                       ;; Only the visible parser check. Link metadata
                       ;; requires its own independent OSC 8 observer.
                       (:osc (and (member adapter '(:alacritty :rio :foot :vt100))
                                  (stringp (second form)) (uiop:string-prefix-p "8;" (second form))
                                  (print-readable-text-p (second form))))
-                      ((:csi :esc :c0) (or (not (member adapter '(:st :urxvt)))
-                                           (print-graphics-control-p form))))))
+                      ((:csi :esc :c0) (or (not (member adapter '(:st :urxvt :ghostty :contour)))
+                                           (text-graphics-control-p form))))))
              (eligible (step)
                (case (first step)
                  (:expect-grid (incf reads)
@@ -460,7 +502,13 @@
                          (and grid (every #'eligible (rest grid)))))
                  (:send (every #'printable (rest step)))
                  ((:expect-cursor :snapshot) t))))
-      (and (not (resolved-context entry))
+      (and (or vt52 (not (resolved-context entry)))
+           ;; These terminals already support checksums. Only use the
+           ;; selection for character set tests with a grid alternative
+           ;; or a demonstration that explicitly checks graphic characters.
+           (or (not (member adapter '(:contour :ghostty)))
+               (glyph-case-group steps)
+               (and extra (demo-case-p case)))
            ;; The ROM can leave a graphics character where a test expects
            ;; an ASCII letter. The video-line reader will refuse that frame.
            ;; Use the ROM glyph comparison whenever the case offers it.
@@ -475,7 +523,7 @@
                         ((equal subject "terminal-simulator-vt100") :vt100)
                         (t (second (assoc subject *link-scopes* :test #'equal)))))
          (pin (case adapter
-                ((:alacritty :rio) selection)
+                ((:alacritty :rio :contour :ghostty) selection)
                 (:foot '(:foot "/nix/store/6zh8ihkd4986785dlhgvi1rpq3402c9d-foot-1.28.0"))
                 (:vt100 (list :vt100 *vt100-flat-store*))
                 (:common-term (common-term-observer-pin semantic-config))
@@ -489,6 +537,11 @@
                (equal (second pin) (getf environment :package-store))
                (case adapter
                  ((:alacritty :rio) (and (eql 0 (getf flags :history)) (eq :steady (getf flags :cursor))))
+                 (:contour (and extra (eq :xcb (getf flags :platform))
+                                (eql 0 (getf flags :history)) (eq :steady (getf flags :cursor))
+                                (getf flags :gui-config-locked) (not (getf flags :transitions))))
+                 (:ghostty (and extra (eq :steady (getf flags :cursor)) (getf flags :checksum-report)
+                                (not (getf flags :default-config-files)) (not (getf flags :single-instance))))
                  (:kitty (eq :socket-only (getf flags :remote-control)))
                  (:foot (eq :pipe-visible (getf flags :text-reader)))
                  (:tmux (and extra (tmux-copy-policy-p probe environment semantic-config)))
@@ -503,7 +556,7 @@
                  (:wezterm t))
                (equal '(24 80) (getf probe :geometry))
                (or (member adapter '(:st :urxvt)) (not (print-calibration probe)))
-               (not (decrqcra-calibration probe))
+               (or (member adapter '(:contour :ghostty)) (not (decrqcra-calibration probe)))
                (native-text-case-p entry case adapter))
       (list* adapter (second pin) :text (when extra (list extra))))))
 
@@ -578,16 +631,19 @@
        (loop repeat (- 24 rows) do (terpri out)))
      :foot :extra extra)))
 
-(defun parse-selection-text-dump (raw &optional extra)
-  ;; A rectangular selection omits trailing spaces and ends after
-  ;; the last cell, with exactly one separator between physical rows.
+(defun parse-selection-text-dump (raw &optional extra adapter)
+  ;; The rectangular copy has one separator between physical rows.
+  ;; Ghostty 1.4's plain formatter defers blank rows until another
+  ;; nonempty row. Challenge the bottom row before accepting that format.
   (setf raw (native-text-characters raw extra))
-  (unless (and (= 23 (count #\Newline raw))
-               (every (lambda (line) (and (<= (length line) 80)
-                                          (every (lambda (c) (native-text-character-p c extra)) line)))
-                      (uiop:split-string raw :separator '(#\Newline))))
-    (grid-readback-fail "expected 24 physical rows in the admitted character set"))
-  (parse-native-link-dump (concatenate 'string raw (string #\Newline)) :selection :extra extra))
+  (let ((omitted (- 23 (count #\Newline raw))))
+    (unless (and (or (zerop omitted) (and (eq adapter :ghostty) (plusp omitted)))
+                 (every (lambda (line) (and (<= (length line) 80)
+                                            (every (lambda (c) (native-text-character-p c extra)) line)))
+                        (uiop:split-string raw :separator '(#\Newline))))
+      (grid-readback-fail "expected 24 physical rows in the admitted character set"))
+    (parse-native-link-dump (concatenate 'string raw (make-string (1+ omitted) :initial-element #\Newline))
+                            :selection :extra extra)))
 
 (defun parse-print-text-dump (raw)
   ;; Like the block selection, but each physical row has its own LF,
@@ -648,7 +704,7 @@
                (values raw request))))
       (multiple-value-bind (raw request) (capture)
         (ecase terminal
-          ((:alacritty :rio) (parse-selection-text-dump raw extra))
+          ((:alacritty :rio :contour :ghostty) (parse-selection-text-dump raw extra terminal))
           ((:st :urxvt) (parse-print-text-dump raw))
           (:kitty (parse-kitty-text-dump raw extra))
           (:foot (parse-foot-text-dump raw extra))
@@ -686,6 +742,7 @@
 
 (defun calibrate-native-text (session)
   (let ((nonce (print-nonce))
+        (bottom (eq :ghostty (first *selected-text-observer*)))
         (control (cond (*tmux-text-proof* *tmux-text-plain-control*)
                        ((member (first *selected-text-observer*) '(:st :urxvt)) *print-text-plain-control*)
                        (t *native-text-plain-control*)))
@@ -703,7 +760,7 @@
                                                (4 (if *tmux-text-proof* *tmux-text-joins* ""))
                                                (11 (format nil "~79@AR" ""))
                                                (12 (concatenate 'string "   " nonce))
-                                               (23 "Z") (t ""))
+                                               (23 "Z") (24 (if bottom "D" "")) (t ""))
                                          ""))))
                  (grid-readback-fail "native screen copy failed its ~A check" phase)))))
       (call-with-native-readback
@@ -722,7 +779,8 @@
                   (session-send session '(:csi "4;1" #\H) (list :text *tmux-text-joins*)))
                 (session-send session '(:csi "11;80" #\H) '(:text "R")
                               '(:csi "12;4" #\H) (list :text nonce) '(:csi "23;1" #\H) '(:text "Z"))
-                (check :challenge '(23 2) nonce)
+                (when bottom (session-send session '(:csi "24;1" #\H) '(:text "D")))
+                (check :challenge (if bottom '(24 2) '(23 2)) nonce)
                 (when *tmux-text-proof*
                   (setf (tmux-text-proof-reference *tmux-text-proof*)
                         (tmux-text-reference (tmux-text-frame session *tmux-text-proof*)
@@ -758,7 +816,7 @@
                          clauses)
             (or (print-unreadable-note *selected-text-session* clauses nil)
                 "unsupported native text assertion"))
-          (and (member (first *selected-text-observer*) '(:wezterm :foot :common-term :vt100 :alacritty :rio :tmux :st :urxvt))
+          (and (member (first *selected-text-observer*) '(:wezterm :foot :common-term :vt100 :alacritty :rio :tmux :st :urxvt :contour :ghostty))
                (find :cursor clauses :key #'first)
                (print-origin-set-p *selected-text-session*)
                "native text readback cannot establish an absolute cursor in origin mode"))))

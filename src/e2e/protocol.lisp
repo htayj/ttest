@@ -200,7 +200,7 @@
     (cond
       ((equal op "inject") (e2e-action adapter context (e2e-decode-action (gethash "action" message))))
       ((equal op "screen-selection")
-       (unless (and (member adapter '(:alacritty :rio)) (e2e-context-value context :native-text))
+       (unless (and (selection-text-adapter-p adapter) (e2e-context-value context :native-text))
          (control-fail "No selection reader for this launch"))
        (e2e-action adapter context '(:kind :screen-selection)))
       ((equal op "focus") (e2e-action adapter context (list :kind :focus :target (if (equal (gethash "target" message) "sink") :sink :terminal))))

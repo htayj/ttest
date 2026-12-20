@@ -1565,7 +1565,7 @@ instance, a reference, or a repeat for keyboard row proofs."
                                                (let ((adapter (if (equal "terminal-simulator-vt100" (subject-id subject))
                                                                   :vt100 (getf (subject-config subject) :e2e-adapter))))
                                                  (when (and (member adapter '(:vt100 :kitty :wezterm :foot :common-term
-                                                                              :alacritty :rio))
+                                                                              :alacritty :rio :contour :ghostty))
                                                             (native-text-case-p entry case adapter))
                                                    (list :native-text t))))
                                              (when keys (list :key-stimuli keys))))))))

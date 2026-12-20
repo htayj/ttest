@@ -28,14 +28,35 @@
                              (list :status (if (eq fault :unavailable) :unavailable :ok)
                                    :observed (list :focus (not (eq fault :focus))
                                                    :delivery (list :proved (not (eq event fault))))))))
-      (t::e2e-x11-selection-control nil :down)
+      (t::e2e-x11-selection-modifier nil :control-left :down)
       (dolist (problem '(:focus :unavailable :up))
         (setf fault problem)
-        (fail (t::e2e-x11-selection-control nil :up) t::protocol-error))
+        (fail (t::e2e-x11-selection-modifier nil :control-left :up) t::protocol-error))
       (setf events nil fault :down)
       (with-test-function (t::e2e-x11-mouse-position (constantly nil))
-        (fail (t::e2e-x11-select-rectangle nil nil) t::protocol-error))
+        (fail (t::e2e-x11-select-rectangle nil nil :rio) t::protocol-error))
       (is equal '(:down :up) (reverse events)))))
+
+(define-test (x11-input rectangular-selection-bindings)
+  (dolist (term '(:alacritty :rio :ghostty :contour))
+    (multiple-value-bind (drag copy) (t::e2e-x11-selection-keys term)
+      (is equal (if (eq term :ghostty) '(:control-left :alt-left) '(:control-left)) drag)
+      (is equal (if (eq term :contour) '(:control) '(:control :shift)) copy))))
+
+(define-test (x11-input rectangle-releases-both-modifiers)
+  (let ((events nil))
+    (with-test-function (t::e2e-x11-press
+                          (lambda (context action)
+                            (declare (ignore context))
+                            (let ((key (getf action :key)) (event (getf action :event)))
+                              (push (list key event) events)
+                              (list :status :ok :observed
+                                    (list :focus t :delivery
+                                          (list :proved (not (and (eq key :alt-left) (eq event :down)))))))))
+      (with-test-function (t::e2e-x11-mouse-position (constantly nil))
+        (fail (t::e2e-x11-select-rectangle nil nil :ghostty) t::protocol-error))
+      (is equal '((:control-left :down) (:alt-left :down) (:alt-left :up) (:control-left :up))
+          (reverse events)))))
 
 (define-test (x11-input alacritty-local-shortcuts)
   (flet ((restore (key mods &optional (event :tap))

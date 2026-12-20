@@ -2,6 +2,9 @@
 
 (register-e2e-adapter :contour)
 
+(defmethod e2e-x11-selection-keys ((adapter (eql :contour)))
+  (values '(:control-left) '(:control)))
+
 (defparameter *contour-e2e-colour-names*
   '("black" "red" "green" "yellow" "blue" "magenta" "cyan" "white"))
 

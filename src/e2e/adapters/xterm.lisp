@@ -549,40 +549,50 @@
   (e2e-x11-device context :button "1" t)
   (setf (e2e-context-value context :selection-click-after) (deadline-after 0.55)))
 
-(defun e2e-x11-selection-control (context event)
-  ;; Control release must reach the client before marking the start of
-  ;; Copy. XRecord reports device and delivery events on separate streams.
-  (let* ((ack (e2e-x11-press context (list :kind :press :key :control-left :event event)))
+(defun e2e-x11-selection-modifier (context key event)
+  ;; Verify each modifier transition, including release before Copy.
+  ;; XRecord reports device and delivery events on separate streams.
+  (let* ((ack (e2e-x11-press context (list :kind :press :key key :event event)))
          (observed (getf ack :observed)))
     (unless (and (eq :ok (getf ack :status)) (getf observed :focus)
                  (getf (getf observed :delivery) :proved))
-      (control-fail "Could not verify Control ~A during screen selection" event))))
+      (control-fail "Could not verify ~A ~A during screen selection" key event))))
 
-(defun e2e-x11-select-rectangle (context rect)
-  ;; Ctrl+drag selects physical cells, including empty rows. An ordinary
-  ;; drag joins wrapped lines and can discard the bottom of the screen.
+(defgeneric e2e-x11-selection-keys (adapter)
+  (:documentation "Return the held keys for a rectangular drag and the modifiers for Copy."))
+
+(defmethod e2e-x11-selection-keys (adapter)
+  (declare (ignore adapter))
+  (values '(:control-left) '(:control :shift)))
+
+(defun e2e-x11-select-rectangle (context rect adapter)
   (e2e-x11-mouse-position context '(:pixel 1 5))
-  (unwind-protect
-       (progn
-         (e2e-x11-selection-control context :down)
-         (e2e-x11-selection-click context)
-         (unwind-protect
-              (progn
-                (sleep 0.05)
-                (e2e-x11-mouse-position context '(:cell 12 40))
-                (sleep 0.05)
-                (e2e-x11-mouse-position context (list :pixel (- (getf rect :width) 2)
-                                                     (- (getf rect :height) 5)))
-                (sleep 0.05))
-           (e2e-x11-device context :button "1" nil)))
-    (e2e-x11-selection-control context :up)))
+  (labels ((drag (keys)
+             (if keys
+                 (unwind-protect
+                      (progn
+                        (e2e-x11-selection-modifier context (first keys) :down)
+                        (drag (rest keys)))
+                   (e2e-x11-selection-modifier context (first keys) :up))
+                 (progn
+                   (e2e-x11-selection-click context)
+                   (unwind-protect
+                        (progn
+                          (sleep 0.05)
+                          (e2e-x11-mouse-position context '(:cell 12 40))
+                          (sleep 0.05)
+                          (e2e-x11-mouse-position context (list :pixel (- (getf rect :width) 2)
+                                                               (- (getf rect :height) 5)))
+                          (sleep 0.05))
+                     (e2e-x11-device context :button "1" nil))))))
+    (drag (e2e-x11-selection-keys adapter))))
 
 (defun e2e-x11-screen-selection (adapter context)
   (let* ((caps (e2e-context-value context :admitted-capabilities))
          (selection :clipboard)
          (rect (e2e-context-value context :text-rectangle))
          (copy nil) (raw nil) (marker nil))
-    (unless (and (member adapter '(:alacritty :rio))
+    (unless (and (selection-text-adapter-p adapter)
                  (e2e-context-value context :admitted) (e2e-context-value context :native-text)
                  (native-text-profile-p adapter (e2e-context-value context :render-profile))
                  (getf caps :key) (getf caps :mouse-pixel)
@@ -599,10 +609,12 @@
       (unwind-protect
            (progn
              (setf marker (e2e-x11-claim-selection context selection))
-             (e2e-x11-select-rectangle context rect)
+             (e2e-x11-select-rectangle context rect adapter)
              ;; PRIMARY need not change when the selected rows are blank.
              ;; Use the explicit Copy binding and prove its delivery.
-             (let ((ack (e2e-x11-action adapter context '(:kind :press :key :c :mods (:control :shift) :event :tap))))
+             (let* ((mods (nth-value 1 (e2e-x11-selection-keys adapter)))
+                    (ack (e2e-x11-action adapter context
+                                         (list :kind :press :key :c :mods mods :event :tap))))
                (setf copy (getf ack :observed))
                (unless (and (eq :ok (getf ack :status)) (getf copy :focus) (getf (getf copy :delivery) :proved))
                  (control-fail "Could not prove delivery of Copy to ~A" adapter)))
@@ -1438,7 +1450,7 @@
 
 (defun e2e-x11-policy-sources (adapter)
   (loop for relative in (remove-duplicates
-           (append (when (member adapter '(:kitty :wezterm :xterm :st :urxvt :alacritty :rio :tmux))
+           (append (when (member adapter '(:kitty :wezterm :xterm :st :urxvt :alacritty :rio :tmux :contour :ghostty))
                      '("src/link-readback.lisp"))
                    (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
                  "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"

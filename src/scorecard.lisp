@@ -1840,7 +1840,7 @@
   (or (some (lambda (value) (or (eq value :calibrated) (calibrated-p value)))
             (list (getf probe :print) (getf probe :pane)))
       (and (or (native-dump-route-sentence (getf probe :native-dump))
-               (member (getf probe :native-text) '(:kitty :wezterm :foot :common-term :vt100 :alacritty :rio :tmux))) t)))
+               (member (getf probe :native-text) '(:kitty :wezterm :foot :common-term :vt100 :alacritty :rio :tmux :contour :ghostty))) t)))
 
 (defun print-route-sentence (print &optional graphics)
   (cond ((and (calibrated-p print) graphics)
@@ -1893,15 +1893,18 @@
              (loop for (key mnemonic checks level) in *report-routes*
                    collect (report-route-sentence mnemonic checks (getf probe key) max-level level))
              (list (unless (engine-screen-readback-p score)
-                     (checksum-route-sentence (getf probe :decrqcra) max-level
-                                              (and (eq :tty (getf score :backend))
-                                                   (alternate-screen-readback-p probe))))
+                     (if (and (member (getf probe :native-text) '(:contour :ghostty))
+                              (calibrated-p (getf probe :decrqcra)))
+                         "The terminal answers DECRQCRA checksums. Character set checks use a text copy because the stored code alone cannot identify the displayed character."
+                         (checksum-route-sentence (getf probe :decrqcra) max-level
+                                                  (and (eq :tty (getf score :backend))
+                                                       (alternate-screen-readback-p probe)))))
                    (print-route-sentence (getf probe :print)
                                          (and (member (getf probe :native-text) '(:st :urxvt))
                                               (equal (getf probe :text-graphics) *print-text-graphics*)))
                    (pane-route-sentence (getf probe :pane))
                    (native-dump-route-sentence (getf probe :native-dump))
-                   (when (member (getf probe :native-text) '(:alacritty :rio))
+                   (when (selection-text-adapter-p (getf probe :native-text))
                      "For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.")
                    (when (member (getf probe :native-text) '(:kitty :wezterm))
                      "For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.")
@@ -1911,7 +1914,7 @@
                      "For plain text checks, an observer in the packaged common-term copies 24 rows from its running window after a cursor query. Each copy answers a fresh request in a private directory. Before each test ttest checks a marker, the right edge and the cleared screen. This reader cannot verify cell attributes.")
                    (when (eq (getf probe :native-text) :tmux)
                      "For character set checks, ttest reads two matching copies of the tmux pane. For each cell marked as using the alternate character set, the host window must also show an exact pixel match to an independently drawn literal character.")
-                   (when (and (member (getf probe :native-text) '(:alacritty :rio :kitty :wezterm :foot :common-term :tmux))
+                   (when (and (member (getf probe :native-text) '(:alacritty :rio :kitty :wezterm :foot :common-term :tmux :contour :ghostty))
                               (equal (getf probe :text-graphics) *native-text-graphics*))
                      "The reader accepts printable ASCII. For character set tests that allow a grid check, it can also read eleven line-drawing characters and the pound sign after verifying their values and widths with literal UTF-8.")
                    (when (eq (getf probe :native-text) :vt100)

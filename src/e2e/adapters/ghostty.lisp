@@ -2,6 +2,9 @@
 
 (register-e2e-adapter :ghostty)
 
+(defmethod e2e-x11-selection-keys ((adapter (eql :ghostty)))
+  (values '(:control-left :alt-left) '(:control :shift)))
+
 (defmethod e2e-launch-spec ((adapter (eql :ghostty)) subject context runner-argv)
   (declare (ignore subject))
   (setf (e2e-context-value context :x11-class)
