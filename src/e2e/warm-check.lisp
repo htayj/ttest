@@ -13,11 +13,16 @@
        (- (+ (* 1000 (parse-integer (first uptime))) (* 10 (parse-integer (second uptime))))
           (* 10 (parse-integer (nth 19 fields)))))))
 
-(defun check-ris-form-p (form)
+(defun check-control-isolation (form)
   (let ((octets (handler-case (encode-form form) (error () nil))))
-    (and octets
-         (some (lambda (control) (match-reply '(:esc :final #\c) control))
-               (feed-parser (make-reply-parser) octets)))))
+    (when octets
+      (loop for control in (feed-parser (make-reply-parser) octets)
+            when (match-reply '(:esc :final #\c) control) return :ris
+            ;; A reset can leave PRIMARY or CLIPBOARD owned by the terminal.
+            ;; A later paste or rectangular selection requires a clean display.
+            when (and (eq :osc (control-kind control))
+                      (uiop:string-prefix-p "52;" (control-payload control)))
+              return :clipboard))))
 
 (defun check-geometry-form-p (form)
   (let ((octets (handler-case (encode-form form) (error () nil))))
@@ -38,7 +43,7 @@
 (defun check-isolation-reason (case &key escape-hold startup)
   (let ((sends (step-send-forms (append (ttest-case-setup case) (ttest-case-steps case) (ttest-case-restore case)))))
     (cond ((case-sends-decscl-p case) :decscl)
-          ((some #'check-ris-form-p sends) :ris)
+          ((some #'check-control-isolation sends))
           ((or (some #'check-geometry-form-p sends)
                (check-tree-has-head-p :resize (append (ttest-case-setup case) (ttest-case-steps case)))
                (not (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)))

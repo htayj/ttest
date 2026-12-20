@@ -157,7 +157,7 @@ When a runtime probe finds a case inapplicable, each target needs its own record
 
 The tmux controller uses a private server inside xterm-102. It sends input through the same X11 route used by the other desktop terminals and isolates prefix keys. Only runs with verified admission and cleanup in that configuration count toward tmux coverage. Older recordings made with an unmanaged tmux session lack the necessary evidence.
 
-`ttest e2e --session` admits one fresh terminal and records the ordered tests that ran in it. Each test gets its normal reset and input cleanup. The planner selects separate launches for tests that depend on initial state, mode changes requiring isolation, geometry or glyph calibration. Sessions never provide a reference vote.
+`ttest e2e --session` admits one fresh terminal and records the ordered tests that ran in it. Each test gets its normal reset and input cleanup. The planner selects separate launches for tests that depend on initial state, mode changes requiring isolation, geometry or glyph calibration. OSC 52 tests also get their own terminal because a reset can leave the application holding the clipboard or primary selection. Sessions never provide a reference vote.
 
 `--survey` allows keyboard rows in a single capture and records keys the controller cannot send as unavailable. Run `--missing` without `--survey` to collect two independent captures for required keyboard rows that have only a survey recording.
 

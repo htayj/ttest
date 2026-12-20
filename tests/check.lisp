@@ -220,6 +220,21 @@
 (defun check-case (id &rest steps)
   (t::make-ttest-case :id id :steps steps))
 
+(define-test check-isolates-clipboard
+  :parent "check"
+  (is eq :clipboard
+      (t::check-isolation-reason (check-case "a/b/c#x" '(:send (:osc "52;c;aGVsbG8=") (:osc "52;c;?")))))
+  (is eq :clipboard
+      (t::check-isolation-reason (check-case "a/b/c#p" '(:send (:repeat 2 (:osc "52;p;d29ybGQ="))))))
+  (is eq :clipboard
+      (t::check-isolation-reason (check-case "a/b/c#r" '(:send (:bytes 27 93 53 50 59 99 59 63 7)))))
+  (is eq :clipboard
+      (t::check-isolation-reason (t::make-ttest-case :id "a/b/c#s" :setup '((:send (:osc "52;c;aGk="))))))
+  (is eq :clipboard
+      (t::check-isolation-reason (t::make-ttest-case :id "a/b/c#t" :restore '((:send (:osc "52;p;aGk="))))))
+  (false (t::check-isolation-reason (check-case "a/b/c#n" '(:send (:osc "8;;https://example.org/52;")
+                                                                  (:text "52;c;aGVsbG8=") (:osc "8;;"))))))
+
 (define-test check-isolates-startup-ris-and-decscl
   :parent "check"
   (is eq :ris (t::check-isolation-reason (check-case "a/b/r#x" '(:send (:csi "5;10" #\r) (:esc "c")) '(:expect-cursor 1 1))))
