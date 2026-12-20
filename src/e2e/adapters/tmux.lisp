@@ -2,6 +2,13 @@
 
 (register-e2e-adapter :tmux)
 
+(defmethod e2e-adapter-isolation ((adapter (eql :tmux)) case)
+  (or (call-next-method)
+      (when (some (lambda (stimulus)
+                    (and (eq :b (first stimulus)) (member :control (second stimulus))))
+                  (case-key-stimuli case))
+        :tmux-prefix)))
+
 (defparameter *e2e-tmux-subject-id* "tmux-in-xterm")
 (defparameter *e2e-tmux-subject-path* "subjects/tmux-in-xterm.lisp")
 (defparameter *e2e-tmux-host-path* "subjects/xterm-102.lisp")

@@ -34,8 +34,10 @@
   (let* ((config (subject-config subject))
          (adapter (getf config :e2e-adapter)))
     (case (getf config :backend :tty)
-      (:tty (cond ((member adapter '(:alacritty :common-term :contour :foot :ghostty
-                                      :kitty :rio :st :urxvt :wezterm :xterm)) adapter)
+      ;; A tmux route needs its pane observer. Identify the VT100 by
+      ;; its simulator program, as with xterm's implicit adapter.
+      (:tty (cond ((and (member (adapter-acquisition adapter) '(:pair :session))
+                        (not (member adapter '(:tmux :vt100)))) adapter)
                   ((eq (getf config :grid-observer) :tmux-capture-pane) :tmux)
                   ((equal (subject-program subject) "xterm") :xterm)
                   ((equal (subject-program subject) "vt100") :vt100)))

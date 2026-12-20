@@ -22,12 +22,13 @@ class Job:
     adapter: str
     route: str
     cases: tuple
+    default_profile: str
 
     def arguments(self, out):
         base = ['bin/ttest', 'e2e', '--subject', self.subject, '--terminal', self.adapter,
                 '--standard', self.standard, '--include-draft', '--out', str(out / 'run.lisp'),
                 '--work-dir', str(out / 'work'), '--watchdog', '3600', '--timeout', '3600']
-        if self.adapter == 'vt100' or self.route == 'glyph':
+        if self.default_profile == 'm4-glyph' or self.route == 'glyph':
             base.extend(['--render-profile', 'm4-glyph'])
         if self.route == 'session':
             base.append('--session')
@@ -109,7 +110,15 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
         if receipt[0] == 'not-applicable'
     } if distinct else set()
     planned = []
+    profiles = {}
     for (subject, standard, adapter), members in cells.items():
+        # The controller declares how it can launch each case. The planner
+        # only combines requirements and applies the requested replay count.
+        declared = {row['default_profile'] for row in members}
+        if len(declared) != 1:
+            raise ValueError(f'{subject} {standard} conflicting default render profiles')
+        profile, = declared
+        profiles[subject, standard, adapter] = profile
         by_behaviour = defaultdict(list)
         for row in members:
             by_behaviour[row['behaviour']].append(row)
@@ -117,21 +126,17 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
         def classify(row, needed, stack=()):
             if row['inapplicable']:
                 return 'inapplicable', row['inapplicable']
-            if adapter == 'ghostty-vt':
-                return 'library', ''
-            if standard == 'telnet-nvt':
-                return 'telnet', ''
+            route = row['acquisition']
+            if route in ('library', 'telnet') and not profile:
+                return route, ''
+            if route not in ('session', 'single', 'pair', 'glyph') or profile not in ('m3-static', 'm4-glyph'):
+                raise ValueError(f'{subject} {standard} invalid acquisition {route} with {profile}')
             # Survey and both evidence-based retry modes need a controller
             # receipt for unavailable keys. Keep the requested replay count.
             if row['unmapped_key'] and not survey and coverage is None:
                 return 'blocked', 'no admitted key for ' + row['unmapped_key']
-            route = 'session'
-            if row['isolation']:
-                route = 'single'
-            if adapter == 'common-term' or (row['family'] and not survey):
+            if row['family'] and not survey and route != 'glyph':
                 route = 'pair'
-            if row['visual'] == 'glyph' and adapter not in ('common-term', 'rio', 'contour', 'tmux'):
-                route = 'glyph'
             for dependency in filter(None, row['assumes'].split(',')):
                 if dependency in stack or dependency not in by_behaviour:
                     raise ValueError(f'{subject} {standard} invalid prerequisite {dependency}')
@@ -197,7 +202,7 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
         for route, families in groups.items():
             size = None if route in ('library', 'telnet') else limit
             for batch in batch_cases(families, dependencies[subject, standard, adapter], size):
-                jobs.append(Job(subject, standard, adapter, route, batch))
+                jobs.append(Job(subject, standard, adapter, route, batch, profiles[subject, standard, adapter]))
     return jobs, gaps
 
 

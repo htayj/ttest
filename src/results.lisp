@@ -1100,11 +1100,6 @@
 (defun session-run-p (run)
   (eql 3 (getf (run-e2e run) :schema)))
 
-(defun standard-session-profile (adapter)
-  ;; The simulator's only admitted capture configuration uses its flat
-  ;; firmware display. Individual glyph checks still need a fresh launch.
-  (if (eq adapter :vt100) :m4-glyph :m3-static))
-
 (defun session-key-input-p (result)
   (loop for chunk in (result-io result)
         for data = (getf chunk :data)
@@ -1141,7 +1136,7 @@
                  (equal (run-environment run) (getf instance :environment))
                  (equal (getf instance :id) (format nil "~A/1/1" (run-id run)))
                  (eql 1 (length (getf e2e :instances)))
-                 adapter (not (eq :common-term adapter))
+                 (eq :session (adapter-acquisition adapter))
                  (eql (eq :vt100 adapter) (equal "terminal-simulator-vt100" (run-subject run)))
                  (eq (standard-session-profile adapter) (getf (run-environment run) :render-profile))
                  (equal (run-id run) (getf child :aggregate)) (eql 1 (getf child :replay))

@@ -1381,10 +1381,7 @@
     exe))
 
 (defun e2e-x11-render-profile-p (adapter profile)
-  (case profile
-    (:m3-static t)
-    (:m4-glyph (not (member adapter '(:rio :contour :tmux))))
-    (:m3-blink (eq adapter :xterm))))
+  (not (null (member profile (adapter-render-profiles adapter)))))
 
 (defun e2e-glyph-profile-p (context)
   (eq :m4-glyph (e2e-context-value context :render-profile)))
@@ -1445,7 +1442,7 @@
                      '("src/link-readback.lisp"))
                    (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
                  "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
-                 "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
+                 "src/e2e/harness.lisp" "src/terminal-adapters.lisp" "src/control.lisp" "src/cli.lisp"
                  (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
                  "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
                  "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"

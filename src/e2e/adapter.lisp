@@ -85,6 +85,8 @@
 (defgeneric e2e-discover-window (adapter context))
 (defgeneric e2e-text-rectangle (adapter context probe))
 (defgeneric e2e-action (adapter context action))
+(defgeneric e2e-adapter-isolation (adapter case)
+  (:documentation "Return a reason for giving this case a fresh instance on this adapter."))
 (defgeneric e2e-child-admitted-session (adapter session admission))
 (defmethod e2e-child-admitted-session (adapter session admission)
   (declare (ignore adapter session admission))

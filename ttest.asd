@@ -14,6 +14,7 @@
                              (:file "reader")
                              (:file "kitty-keyboard")
                              (:file "catalog")
+                             (:file "terminal-adapters")
                              (:file "graph")
                              (:file "registry")
                              (:file "encoding")

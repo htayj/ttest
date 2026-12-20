@@ -109,6 +109,18 @@ The run scripts write each run to scratch, never under `results/`:
 
 `bin/ttest run` without `--out` prints its destination to standard error and writes to `$TTEST_RUN_DIR/SUBJECT/RUN-ID.lisp` or, by default, `${XDG_STATE_HOME:-~/.local/state}/ttest/runs/SUBJECT/RUN-ID.lisp`. The default destination must be outside the checkout's `results/`. To keep a run in the repository on purpose, use `--out results/SUBJECT/RUN-ID.lisp` and pack it before running another reader. Follow the procedures under "Regenerating these pages" in `README.md`: exemplar import from scratch, storing a loose run, and pairs and references are three separate procedures.
 
+### Use the same test on different terminals
+
+Write the behaviour once in `standards/`. Describe the stimulus and the result a program or a user should see. For example, the [character set tests](../standards/ecma-35/behaviours/designation.lisp) write the letters `qx` after selecting DEC Special Graphics. They allow two ways to check the result. A grid reader can report `─│`, or a glyph reader can compare the two cells with independently drawn references for both `─│` and `qx`. A checksum of the stored codes alone cannot settle that question.
+
+For keyboard cases, the adapter sends the requested action. The test child reads the resulting bytes in raw mode and records the observation separately from the terminal display. The controller also records how it established delivery. This lets the runner distinguish a confirmed key with an empty response from a key it could not send. The in-process library uses its own API receipts.
+
+To add a terminal, first check whether it can use an existing adapter. Several xterm configurations share the same controller. Keep configuration details in the subject and implement any new launch, action, selection and capture methods under `src/e2e/adapters/`. Use `e2e-adapter-isolation` for actions that need a fresh window on just that terminal, such as the tmux prefix.
+
+Declare the normal acquisition and supported render profiles in [the adapter policies](../src/terminal-adapters.lisp). The planner, controller and coverage audit use the same declarations. A live probe must still verify each requested observation. A text copy can establish character values, while an assertion about protection or color needs a reader that can identify those attributes. Keep measurements from instrumented builds separate from the stock configuration.
+
+The [adapter contract tests](../tests/views.lisp) check every configuration in the overview. Run `scripts/dev-env -- sbcl --script scripts/matrix-plan.lisp SUBJECT` to inspect its case IDs, isolation reasons, acquisition routes and default profiles without launching a terminal.
+
 ### Run or audit the overview matrices
 
 The planner starts with the terminal configurations and targets in both overview tables. It includes draft cases. On x86-64 Linux, `scripts/dev-env` supplies the flat VT100 simulator and both pinned Telnet clients. The Telnet tests run on loopback in a private network namespace.

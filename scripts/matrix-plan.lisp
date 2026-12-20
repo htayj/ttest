@@ -25,7 +25,8 @@
                  (plan (list :id test :key-stimuli keys
                              :escape-hold (some (lambda (key) (member (fourth key) '(:hold-on :hold-off))) keys)
                              :extended-key-stimuli (case-extended-key-stimuli case)))
-                 (key-gap (and controller (first (e2e-key-stimulus-problems adapter (list plan))))))
+                 (key-gap (and controller (first (e2e-key-stimulus-problems adapter (list plan)))))
+                 (isolation (e2e-session-isolation case behaviour plan adapter)))
             (when (gethash test seen)
               (error "Duplicate case ~A on ~A ~A" test (subject-id subject) id))
             (setf (gethash test seen) t)
@@ -34,7 +35,7 @@
                         (standard-role catalog id) id
                         (behaviour-id behaviour) test (e2e-case-source-hash entry case)
                         group excluded (getf key-gap :key)
-                        (e2e-session-isolation case behaviour plan adapter)
+                        isolation
                         (cond (keys :key) ((check-tree-has-head-p :input steps) :input))
                         (cond ((or (check-tree-has-head-p :glyph steps)
                                    (check-tree-has-head-p :glyph-scaled steps)) :glyph)
@@ -43,7 +44,9 @@
                               ((demo-case-p case) :demo))
                         (when (matrix-required-row entry test) :rows)
                         (format nil "~{~A~^,~}" (behaviour-assumes behaviour))
-                        (or (resolved-overridden-in entry) (behaviour-home behaviour)))))))
+                        (or (resolved-overridden-in entry) (behaviour-home behaviour))
+                        (adapter-case-acquisition adapter case isolation)
+                        (standard-session-profile adapter))))))
     (unless (plusp (hash-table-count seen))
       (error "Empty matrix selection ~A ~A" (subject-id subject) id))))
 
@@ -52,7 +55,8 @@
        (subjects (if requested (mapcar (lambda (id) (find-subject catalog id)) requested)
                      (matrix-subjects catalog))))
   (matrix-tsv "subject" "adapter" "matrix" "standard" "behaviour" "case" "source" "group"
-              "inapplicable" "unmapped_key" "isolation" "input" "visual" "family" "assumes" "origin")
+              "inapplicable" "unmapped_key" "isolation" "input" "visual" "family" "assumes" "origin"
+              "acquisition" "default_profile")
   (dolist (subject subjects)
     (unless (matrix-targets subject)
       (error "No overview route for ~A" (subject-id subject)))

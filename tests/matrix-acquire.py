@@ -14,6 +14,8 @@ def case(name, behaviour='family', **overrides):
                case=name, group='scope', source='source', inapplicable='', unmapped_key='',
                isolation='', visual='', family='', assumes='')
     row.update(overrides)
+    row.setdefault('acquisition', 'single' if row['isolation'] else 'session')
+    row.setdefault('default_profile', 'm3-static')
     return row
 
 
@@ -36,7 +38,7 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual([j.standard for j in jobs], ['profile'])
         jobs, _ = plan([profile, dict(base, inapplicable='level')], distinct=True)
         self.assertEqual([j.standard for j in jobs], ['profile'])
-        jobs, _ = plan([dict(r, adapter='ghostty-vt') for r in [profile, base]], distinct=True)
+        jobs, _ = plan([dict(r, adapter='ghostty-vt', acquisition='library', default_profile='') for r in [profile, base]], distinct=True)
         self.assertEqual([j.standard for j in jobs], ['profile', 'base'])
 
     def test_success_requires_all_selected_ids_once(self):
@@ -77,7 +79,7 @@ class MatrixTests(unittest.TestCase):
         rows = [case('survey', family='rows'), case('isolated', family='rows', isolation='ris'),
                 case('early-failure', family='rows'), case('blocked', family='rows'),
                 case('missing', family='rows'), case('demo'),
-                case('library', family='rows', adapter='ghostty-vt')]
+                case('library', family='rows', adapter='ghostty-vt', acquisition='library', default_profile='')]
         states = [('executed', 'session'), ('executed', 'single'), ('executed', 'pair'),
                   ('unobserved', 'single'), ('missing', ''), ('executed', 'session'), ('executed', 'standard')]
         coverage = {matrix['selection_key'](row): (state, 'run', kind)
@@ -105,12 +107,12 @@ class MatrixTests(unittest.TestCase):
 
     def test_survey_never_claims_a_pair(self):
         jobs, _ = plan([case('normal', family='rows'), case('isolated', family='rows', isolation='ris'),
-                        case('locked', adapter='common-term', family='rows')], survey=True)
+                        case('locked', adapter='common-term', acquisition='pair', family='rows')], survey=True)
         self.assertEqual([j.route for j in jobs], ['session', 'single', 'pair'])
 
     def test_survey_does_not_suppress_a_requested_keyboard_pair(self):
         rows = [case('surveyed', family='rows'), case('proved', family='rows'),
-                case('normal'), case('library', adapter='ghostty-vt', family='rows'),
+                case('normal'), case('library', adapter='ghostty-vt', acquisition='library', default_profile='', family='rows'),
                 case('failed-before-last-step', family='rows'), case('isolated', family='rows')]
         coverage = {matrix['selection_key'](row): ('executed', 'run', kind)
                     for row, kind in zip(rows, ['session', 'pair', 'single', 'standard', 'pair', 'single'])}
@@ -228,16 +230,37 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(gaps, [])
 
     def test_common_term_always_uses_cold_pairs(self):
-        jobs, _ = plan([case('text', adapter='common-term'), case('boot', adapter='common-term', isolation='ris')])
+        jobs, _ = plan([case('text', adapter='common-term', acquisition='pair'),
+                        case('boot', adapter='common-term', acquisition='pair', isolation='ris')])
         self.assertEqual(len(jobs), 1)
         self.assertEqual(jobs[0].route, 'pair')
         self.assertNotIn('--session', jobs[0].arguments(Path('/tmp/never-launched')))
 
+    def test_unknown_adapter_uses_declared_contract(self):
+        rows = [case('a', adapter='future', acquisition='pair'),
+                case('b', adapter='future', acquisition='single'),
+                case('c', adapter='future', acquisition='glyph', family='rows')]
+        jobs, gaps = plan(rows, survey=True)
+        self.assertEqual([j.route for j in jobs], ['pair', 'single', 'glyph'])
+        self.assertEqual(gaps, [])
+        self.assertIn('m4-glyph', jobs[2].arguments(Path('/tmp/never-launched')))
+        client = case('d', adapter='future-client', acquisition='telnet', default_profile='')
+        jobs, _ = plan([client])
+        self.assertEqual(jobs[0].arguments(Path('/tmp/never-launched'))[:2], ['ttest-e2e-netns', '--'])
+
+    def test_inconsistent_launch_plans_are_rejected(self):
+        for rows in ([case('bad', acquisition='unknown')], [case('bad', default_profile='')],
+                     [case('bad', acquisition='library')], [case('bad', default_profile='other')],
+                     [case('a'), case('b', default_profile='m4-glyph')]):
+            with self.assertRaises(ValueError):
+                plan(rows)
+
     def test_profile_and_isolation(self):
-        jobs, _ = plan([case('normal'), case('shape', 'drawing', visual='glyph'),
+        jobs, _ = plan([case('normal'), case('shape', 'drawing', visual='glyph', acquisition='glyph'),
                         case('dependent', 'other', assumes='drawing'),
-                        case('firmware', adapter='vt100'), case('cold', adapter='vt100', isolation='ris'),
-                        case('cpu', adapter='common-term', visual='glyph')])
+                        case('firmware', adapter='vt100', default_profile='m4-glyph'),
+                        case('cold', adapter='vt100', isolation='ris', default_profile='m4-glyph'),
+                        case('cpu', adapter='common-term', acquisition='pair', visual='glyph')])
         self.assertEqual([(job.route, job.cases) for job in jobs],
                          [('session', ('normal',)), ('glyph', ('shape', 'dependent')),
                           ('session', ('firmware',)), ('single', ('cold',)), ('pair', ('cpu',))])

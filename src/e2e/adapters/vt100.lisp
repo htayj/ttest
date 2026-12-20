@@ -2,6 +2,10 @@
 
 (register-e2e-adapter :vt100 :geometry-policy :cpr-and-winsize)
 
+(defmethod e2e-adapter-isolation ((adapter (eql :vt100)) case)
+  ;; The simulator uses its own keyboard, independent of X11 keymaps.
+  (when (direct-status-case-p case) :status-request))
+
 (defparameter *e2e-vt100-inset* 5)
 
 (defparameter *e2e-vt100-template*
@@ -61,7 +65,7 @@
 (defun e2e-vt100-sources ()
   (loop for relative in '("src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp" "src/e2e/adapters/vt100.lisp"
                           "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
-                          "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp" "src/vt100-chart.lisp"
+                          "src/e2e/harness.lisp" "src/terminal-adapters.lisp" "src/control.lisp" "src/cli.lisp" "src/vt100-chart.lisp"
                           "goldens/vt100-chart/chart.lisp" "nix/terminal-simulator-flat.shader"
                           "nix/terminal-simulator.nix" "nix/vt100-text.h" "src/link-readback.lisp"
                           "scripts/e2e-display.sh" "scripts/e2e-bus.sh" "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"

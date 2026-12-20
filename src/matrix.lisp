@@ -216,12 +216,10 @@
   ;; The static profile can send the setup bytes without ever running
   ;; the glyph observer. On adapters with a glyph profile, require that
   ;; acquisition before crediting the test or sharing it with a profile.
-  (and (member (matrix-route (matrix-target-subject target))
-               '(:alacritty :foot :ghostty :kitty :st :urxvt :vt100 :wezterm :xterm))
-       (not (eq :m4-glyph (getf (run-environment run) :render-profile)))
+  (and (not (eq :m4-glyph (getf (run-environment run) :render-profile)))
        (let ((case (find (result-test-id result) (resolved-tests entry)
                          :key #'ttest-case-id :test #'equal)))
-         (and case (or (glyph-case-group (case-steps case)) (glyph-scaled-test-p case))))))
+         (and case (adapter-glyph-case-p (matrix-route (matrix-target-subject target)) case)))))
 
 (defun matrix-required-row (entry test)
   ;; A keyboard family can also contain demos. Only the listed input
