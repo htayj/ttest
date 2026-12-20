@@ -2,15 +2,15 @@
 
 Ghostty GUI running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 124 behaviours: 86 pass, 16 fail, 22 unobservable. Of the unobservable ones: 4 blocked by another check, 18 not checked yet.
+The newest results counted 117 behaviours: 87 pass, 18 fail, 12 unobservable. 10 more were measured only in part and are not counted. Of the unobservable ones: 4 blocked by another check, 8 not checked yet.
 
-<sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 75 awaiting re-verification; 18 draft.</sub>
+<sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 75 awaiting re-verification; 21 draft.</sub>
 
 <sub>ttest scorecard · terminal `ghostty` 1.4.0 · standard `dec-vt102`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 124 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 2 have not been run on Ghostty GUI in an isolated X11 window for this card. 3 cannot be run on this route: [Arrow keys switch their reports](../../library/dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md), [The keypad can send application reports](../../library/dec-vt100/keyboard/deckpam-selects-application-keypad/README.md), [The keypad returns to numbers](../../library/dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) (The X11 test setup can send a key press but cannot confirm that Ghostty received it). Excluded from passed/total.
+This card covers 117 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). 10 more were measured only in part and are not counted. The remaining 2 have not been run on Ghostty GUI in an isolated X11 window for this card.
 
 ## Summary
 
@@ -52,14 +52,14 @@ This card covers 124 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
 | ✅ pass | [Removing one tab stop with the short form](#ecma-48-tabs-tbc-no-parameter-means-zero) | When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. |
 | ✅ pass | [Removing all tab stops](#ecma-48-tabs-tbc-three-clears-all-stops) | A program can remove every tab stop at once, so it can then set exactly the stops it wants. |
-| ❔ not checked yet | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Loading the second character set does not switch to it](#ecma-35-designation-scs-into-g1-waits-for-shift-out) | The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Switching sets does not forget what was loaded](#ecma-35-designation-designation-survives-locking-shifts) | Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G2 until switching back](#ecma-35-invocation-ls2-invokes-g2-until-shift-in) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G2 for just one character](#ecma-35-invocation-ss2-invokes-g2-for-one-character) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G3 until switching back](#ecma-35-invocation-ls3-invokes-g3-until-shift-in) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G3 for just one character](#ecma-35-invocation-ss3-invokes-g3-for-one-character) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Loading the second character set does not switch to it](#ecma-35-designation-scs-into-g1-waits-for-shift-out) | The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Switching sets does not forget what was loaded](#ecma-35-designation-designation-survives-locking-shifts) | Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Using character slot G2 until switching back](#ecma-35-invocation-ls2-invokes-g2-until-shift-in) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Using character slot G2 for just one character](#ecma-35-invocation-ss2-invokes-g2-for-one-character) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Using character slot G3 until switching back](#ecma-35-invocation-ls3-invokes-g3-until-shift-in) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Using character slot G3 for just one character](#ecma-35-invocation-ss3-invokes-g3-for-one-character) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
 | ❌ fail | [VT52 arrow commands move one step and stop at the edge](#dec-vt52-cursor-cursor-moves-stop-at-edges) | The VT52 moves the cursor one step at a time with four short commands, one per direction, the same codes its arrow keys send. |
 | ❌ fail | [The VT52 home command](#dec-vt52-cursor-esc-h-homes-cursor) | The VT52 has a one-step command that sends the cursor to the top-left corner of the screen. |
 | ❌ fail | [The VT52 jump to a row and column](#dec-vt52-cursor-esc-y-addresses-line-and-column) | The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. |
@@ -69,7 +69,7 @@ This card covers 124 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ❌ fail | [The VT52 erase to the end of the line](#dec-vt52-erase-esc-k-erases-to-end-of-line) | The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending. |
 | ❌ fail | [Identifying VT52 compatibility mode](#dec-vt52-reports-esc-z-identifies-as-vt52) | A program can ask whether a terminal is using the older VT52 commands. |
 | ❌ fail | [The VT52 reverse line feed scrolls back at the top](#dec-vt52-scroll-esc-i-at-top-scrolls-down) | On the top row, the VT52's reverse line feed pushes the whole screen down one row and opens an empty row at the top, keeping the cursor there. |
-| ❔ not checked yet | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set.<br>*The test could not determine which glyph the terminal drew.* |
 | ❔ not checked yet | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £.<br>*The test could not determine which glyph the terminal drew.* |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
 | ✅ pass | [A zero row or column in a cursor jump means 1](#dec-vt100-cursor-cup-zero-parameter-means-one) | DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column 0 the first column. |
@@ -84,11 +84,14 @@ This card covers 124 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Vertical tab and form feed act as a line feed](#dec-vt100-cursor-vt-and-ff-act-as-line-feed) | Two old printer controls, vertical tab and form feed, mean "skip to the next marked line" and "start a new page" on a printer. |
 | ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
 | ✅ pass (animation not verified) | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. |
-| ❔ not checked yet | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*The test could not determine which glyph the terminal drew.* |
 | ✅ pass | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
 | ✅ pass | [Erasing part of the screen leaves the cursor where it is](#dec-vt100-erase-ed-leaves-cursor-in-place) | A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. |
 | ✅ pass | [Clearing the whole screen does not move the cursor](#dec-vt100-erase-ed-two-leaves-cursor-in-place) | Clearing the whole screen on a DEC terminal does not send the cursor to the top-left corner; programs that want that send a separate "go home" command. |
 | ✅ pass | [Erasing part of a line leaves the cursor where it is](#dec-vt100-erase-el-leaves-cursor-in-place) | A program can erase the rest of a line, the start of it, or all of it, for example to clear an old status message before writing a new one. |
+| ✅ pass | [Arrow keys switch their reports](#dec-vt100-keyboard-decckm-selects-cursor-encoding) | The four arrow keys send cursor movements in normal mode and application reports in application mode. |
+| ❌ fail | [The keypad can send application reports](#dec-vt100-keyboard-deckpam-selects-application-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. |
+| ❌ fail | [The keypad returns to numbers](#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting numeric mode. |
 | ❌ fail | [Double-width lines hold half as many characters](#dec-vt100-lines-decdwl-halves-line-width) | A DEC terminal can show a whole line in characters twice as wide, for headings. |
 | ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
 | ❌ fail | [Double-height lines hold half as many characters](#dec-vt100-lines-decdhl-halves-line-width) | A DEC terminal can show a heading in characters twice as tall and twice as wide, drawn on two rows: one row shows the top half and the next row the bottom half. |
@@ -1173,6 +1176,8 @@ Whole-screen captures for test designate-special-graphics: before the test <img 
 
 Whole-screen captures for test designate-ascii-again: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/29/295c20cdeea79d0cb623b3038de414acdc758c7a503105792ce36c314abbf902.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/95/95dc8c6aeb8e71f40b17b186efbf1a2eeb5537a56f741b103fde25878fcca1f6.png" alt="Whole screen with the reference characters added" width="240">.
 
+1 required case still lack a current result. This partial selection cannot establish a pass.
+
 **Why this could not be scored**
 
 - Test *designate-special-graphics*: The cells the test wrote are the same picture this terminal draws for ─│, and not the one it draws for qx. Whether that picture has the intended shape has not been reviewed. It is not scored.
@@ -1213,6 +1218,8 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 Whole-screen captures for test no-effect-before-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/29/295c20cdeea79d0cb623b3038de414acdc758c7a503105792ce36c314abbf902.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/95/95dc8c6aeb8e71f40b17b186efbf1a2eeb5537a56f741b103fde25878fcca1f6.png" alt="Whole screen with the reference characters added" width="240">.
 
 Whole-screen captures for test effect-after-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/a8/a8ab1b7261e8b4d92d6ff0c120d15e038a432ba5d4f3347a354dcfb3cc71657e.png" alt="Whole screen with the reference characters added" width="240">.
+
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
 **Why this could not be scored**
 
@@ -1255,6 +1262,8 @@ Whole-screen captures for test so-then-si: before the test <img src="../media/12
 
 Whole-screen captures for test shift-lasts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/05/05b7d02a66f77f3aef2771d14c8901a495a58deb1a396a0b2d2370048d26081e.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/35/35c96faf2f4ffd17e7e05185e8959ae8cacc066e5577dde47f6d92898d0aff05.png" alt="Whole screen with the reference characters added" width="240">.
 
+1 required case still lack a current result. This partial selection cannot establish a pass.
+
 **Why this could not be scored**
 
 - Test *so-then-si*: The cells the test wrote are the same picture this terminal draws for ─q, and not the one it draws for qq or ──. Whether that picture has the intended shape has not been reviewed. It is not scored.
@@ -1296,6 +1305,8 @@ Whole-screen captures for test after-several-shifts: before the test <img src=".
 
 Whole-screen captures for test until-redesignated: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/10/1088f19f82d645b23376bfce836e18d7bb8d15643353160af323275c912d8e7e.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/f4/f4457a8d08afee0ae38892f88ae40056a16de28e9eea8e776e1bcd1c2844370f.png" alt="Whole screen with the reference characters added" width="240">.
 
+1 required case still lack a current result. This partial selection cannot establish a pass.
+
 **Why this could not be scored**
 
 - Test *after-several-shifts*: The cell the test wrote is the same picture this terminal draws for ─, and not the one it draws for q. Whether that picture has the intended shape has not been reviewed. It is not scored.
@@ -1331,6 +1342,8 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/df/dfe5bf86d4fddc1436cdf5a0f8d6cd07076429782341548129c2bc330c60f249.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/1e/1e24532cd21c19df425b1b71cb805eee7382d85eae178fbe0bee98d39b082c25.png" alt="Whole screen with the reference characters added" width="240">.
 
+1 required case still lack a current result. This partial selection cannot establish a pass.
+
 **Why this could not be scored**
 
 - Test *scored*: The cells the test wrote are the same picture this terminal draws for ──q, and not the one it draws for qqq or ───. Whether that picture has the intended shape has not been reviewed. It is not scored.
@@ -1363,6 +1376,8 @@ A program can load line drawing into character slot G2 without replacing ordinar
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
 Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/f9/f9f513716bcc3293ddfff249013686511dca3ffbc82af533809795339d3d7ced.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/ac/ac2755da68497f4e50f2d6e3c5d6e94ecceb2e7dd9d318883e0b8918834a2383.png" alt="Whole screen with the reference characters added" width="240">.
+
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
 **Why this could not be scored**
 
@@ -1397,6 +1412,8 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/df/dfe5bf86d4fddc1436cdf5a0f8d6cd07076429782341548129c2bc330c60f249.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/1e/1e24532cd21c19df425b1b71cb805eee7382d85eae178fbe0bee98d39b082c25.png" alt="Whole screen with the reference characters added" width="240">.
 
+1 required case still lack a current result. This partial selection cannot establish a pass.
+
 **Why this could not be scored**
 
 - Test *scored*: The cells the test wrote are the same picture this terminal draws for ──q, and not the one it draws for qqq or ───. Whether that picture has the intended shape has not been reviewed. It is not scored.
@@ -1429,6 +1446,8 @@ A program can load line drawing into character slot G3 without replacing ordinar
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
 
 Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/f9/f9f513716bcc3293ddfff249013686511dca3ffbc82af533809795339d3d7ced.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/ac/ac2755da68497f4e50f2d6e3c5d6e94ecceb2e7dd9d318883e0b8918834a2383.png" alt="Whole screen with the reference characters added" width="240">.
+
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
 **Why this could not be scored**
 
@@ -1796,6 +1815,8 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 Whole-screen captures for test line-pieces: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/46/460e2758bfb8d5daeb25a0df0e2734befafb03ce8a181bf2240997d4624b45d3.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/fa/fada327fb619a7e6986f28c1cdbcd44e1313c1d6b4cdff942c8cf2596f40fef8.png" alt="Whole screen with the reference characters added" width="240">.
 
 Whole-screen captures for test ascii-unaffected: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/81/819402e2f896eb84d1e6ed209af34bfc9fa898c181cff87feb0711217c33c106.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/05/0541dd8c307229fd130fcfaf7a5d2427dd674356240c60b12dbb756d5c1c5cfb.png" alt="Whole screen with the reference characters added" width="240">.
+
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
 **Why this could not be scored**
 
@@ -2258,6 +2279,8 @@ Whole-screen captures for test restores-line-drawing: before the test <img src="
 
 Whole-screen captures for test restores-ascii: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/10/1088f19f82d645b23376bfce836e18d7bb8d15643353160af323275c912d8e7e.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/f4/f4457a8d08afee0ae38892f88ae40056a16de28e9eea8e776e1bcd1c2844370f.png" alt="Whole screen with the reference characters added" width="240">.
 
+1 required case still lack a current result. This partial selection cannot establish a pass.
+
 **Why this could not be scored**
 
 - Test *restores-line-drawing*: The cell the test wrote is the same picture this terminal draws for ─, and not the one it draws for q. Whether that picture has the intended shape has not been reviewed. It is not scored.
@@ -2388,6 +2411,97 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
 - Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 147aa70734d4526ee5b59be534e0e6eaaf8c5176ce6a083ff7001bc09fb06c5c.
 - Note from test `dec-vt100/erase/el-leaves-cursor-in-place#demo`: Readback: screen checksum (DECRQCRA)
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt100-keyboard-decckm-selects-cursor-encoding"></a>
+
+## ✅ Arrow keys switch their reports
+
+The four arrow keys send cursor movements in normal mode and application reports in application mode. The demo taps Up, Down, Right and Left in that order in each mode.
+
+**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
+
+![Arrow keys switch their reports on Ghostty GUI in an isolated X11 window (test demo)](../media/f2/f21d3b16a348e1214c1048b4b5689b348eeb943ab6bd223df404459b0c24a47e.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md)
+
+<sub>`dec-vt100/keyboard/decckm-selects-cursor-encoding` · status draft · tests `dec-vt100/keyboard/decckm-selects-cursor-encoding#scored` ✅, `dec-vt100/keyboard/decckm-selects-cursor-encoding#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T105422Z-464b`, primary cold run of a paired acquisition, recorded 2026-12-19T10:54:22Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a7d8c885e532940e53e864f0bca8d24e83e62ad85cbd99758fb5c4ae78c26538.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt100-keyboard-deckpam-selects-application-keypad"></a>
+
+## ❌ The keypad can send application reports
+
+The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. They send short escape reports instead of a number and carriage return.
+
+**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
+
+![The keypad can send application reports on Ghostty GUI in an isolated X11 window (test demo)](../media/1d/1dc3279ebd3e4a6a5127e9359f20ce2fd61415f3af4a9a5bda509b7330898ef4.png)
+
+**What went wrong**
+
+- Test *scored*: expected the terminal to send `ESC O q`; it sent `ESC [ F`
+- Test *demo*: expected the terminal to send `ESC O q`; it sent `ESC [ F`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt100/keyboard/deckpam-selects-application-keypad/README.md)
+
+<sub>`dec-vt100/keyboard/deckpam-selects-application-keypad` · status draft · tests `dec-vt100/keyboard/deckpam-selects-application-keypad#scored` ❌, `dec-vt100/keyboard/deckpam-selects-application-keypad#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T105422Z-464b`, primary cold run of a paired acquisition, recorded 2026-12-19T10:54:22Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a7d8c885e532940e53e864f0bca8d24e83e62ad85cbd99758fb5c4ae78c26538.
+- Exact check for test `dec-vt100/keyboard/deckpam-selects-application-keypad#scored`: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `ESC [ F (fail) [hex: 1B 5B 46] (gui)`
+- Exact check for test `dec-vt100/keyboard/deckpam-selects-application-keypad#demo`: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `ESC [ F (fail) [hex: 1B 5B 46] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt100-keyboard-deckpnm-restores-numeric-keypad"></a>
+
+## ❌ The keypad returns to numbers
+
+The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting numeric mode. They send the digit 1 and a carriage return instead of application reports.
+
+**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
+
+![The keypad returns to numbers on Ghostty GUI in an isolated X11 window (test demo)](../media/15/15fc98118029675d5e0d9d991aace236aea967b0b632fb49efee1fe6e634f0b0.png)
+
+**What went wrong**
+
+- Test *scored*: expected the terminal to send `1`; it sent `ESC [ F`
+- Test *demo*: expected the terminal to send `1`; it sent `ESC [ F`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md)
+
+<sub>`dec-vt100/keyboard/deckpnm-restores-numeric-keypad` · status draft · tests `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#scored` ❌, `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T105422Z-464b`, primary cold run of a paired acquisition, recorded 2026-12-19T10:54:22Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a7d8c885e532940e53e864f0bca8d24e83e62ad85cbd99758fb5c4ae78c26538.
+- Exact check for test `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#scored`: expected `(:INPUT (:BYTES 49))`; input bytes `ESC [ F (fail) [hex: 1B 5B 46] (gui)`
+- Exact check for test `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#demo`: expected `(:INPUT (:BYTES 49))`; input bytes `ESC [ F (fail) [hex: 1B 5B 46] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3933,19 +4047,18 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 84.3% (86/102) | 82.3% (102/124) | 124 | 86 | 16 | 0 | 0 | 22 | 0 | 0 |
+| dec-vt102 | 82.9% (87/105) | 89.7% (105/117) | 117 | 87 | 18 | 0 | 0 | 12 | 0 | 0 |
 | dec-vt102 (own) | 75% (9/12) | 75% (12/16) | 16 | 9 | 3 | 0 | 0 | 4 | 0 | 0 |
-| dec-vt100 (own) | 89.1% (41/46) | 85.2% (46/54) | 54 | 41 | 5 | 0 | 0 | 8 | 0 | 0 |
+| dec-vt100 (own) | 85.7% (42/49) | 89.1% (49/55) | 55 | 42 | 7 | 0 | 0 | 6 | 0 | 0 |
 | ecma-48 (own) | 100% (36/36) | 100% (36/36) | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
-| ecma-35 (own) | — | 0% (0/8) | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 8 | 0 | 0 | 2 | 0 | 0 |
 
 **Measured set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 84.3% (86/102) | 82.3% (102/124) | 124 | 86 | 16 | 0 | 0 | 22 | 0 | 0 |
-| cumulative L1 | 84.3% (86/102) | 82.3% (102/124) | 124 | 86 | 16 | 0 | 0 | 22 | 0 | 0 |
+| L1 dec-vt102 | 82.9% (87/105) | 89.7% (105/117) | 117 | 87 | 18 | 0 | 0 | 12 | 0 | 0 |
+| cumulative L1 | 82.9% (87/105) | 89.7% (105/117) | 117 | 87 | 18 | 0 | 0 | 12 | 0 | 0 |
 
 ### Verified-only set
 
@@ -3967,10 +4080,27 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-19T105422Z-464b`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?62;22;52c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `ghostty 1.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-12-18T075830Z-0734`: primary cold run of a paired acquisition · no level limit · 31 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`

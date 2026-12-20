@@ -2,7 +2,7 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT220 (decTerminalID 220), in an 80×24 window. It stands in for a real VT220, which ttest cannot run.
 
-The newest results recorded outcomes for 5 behaviours: 2 fail, 3 unobservable. Of the unobservable ones: 3 not checked yet.
+The newest results recorded outcomes for 5 behaviours: 5 fail.
 
 <sub>Verification of the rules themselves: 5 draft.</sub>
 
@@ -16,40 +16,40 @@ This card covers all 5 behaviours in [In-band window resize notifications (DEC 2
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Remembering the resize-report switch](#in-band-resize-2048-modes-resize-mode-is-stored) | Programs can ask for automatic messages whenever the window size changes.<br>*The terminal could not report the setting this test checks.* |
+| ❌ fail | [Remembering the resize-report switch](#in-band-resize-2048-modes-resize-mode-is-stored) | Programs can ask for automatic messages whenever the window size changes. |
 | ❌ fail | [Turning size messages on sends the current size](#in-band-resize-2048-reports-resize-enable-notifies) | A program should learn the current window size as soon as it requests automatic size messages. |
 | ❌ fail | [Turning size messages on again sends another message](#in-band-resize-2048-reports-resize-reenable-notifies) | Asking again for size messages should send the current size again, even though the switch is already on. |
-| ❔ not checked yet | [Resizing the window sends its completed new size](#in-band-resize-2048-reports-resize-completion-notifies) | When a window is resized from outside, the program should receive its new usable size after the terminal has applied the change.<br>*The terminal could not report the setting this test checks.* |
-| ❔ not checked yet | [Turning size messages off stops automatic updates](#in-band-resize-2048-reports-resize-reset-suppresses) | Turning automatic messages off should stop size-change messages, not stop the terminal answering questions.<br>*The terminal could not report the setting this test checks.* |
+| ❌ fail | [Resizing the window sends its completed new size](#in-band-resize-2048-reports-resize-completion-notifies) | When a window is resized from outside, the program should receive its new usable size after the terminal has applied the change. |
+| ❌ fail | [Turning size messages off stops automatic updates](#in-band-resize-2048-reports-resize-reset-suppresses) | Turning automatic messages off should stop size-change messages, not stop the terminal answering questions. |
 
 <a id="in-band-resize-2048-modes-resize-mode-is-stored"></a>
 
-## ❔ Remembering the resize-report switch
+## ❌ Remembering the resize-report switch
 
 Programs can ask for automatic messages whenever the window size changes. This example turns that switch on and off and displays the reported off state.
 
 **What you should see:** Terminal answered should say reset (2), matching Correct answer. The initial size message is collected separately before the switch is queried.
 
-![Remembering the resize-report switch on xterm acting as a VT220 (test demo)](../media/d8/d8abe14e5b3b7ae2e159b90b6807aed3797107e40aefcc74d28b6e7a9f160c98.png)
+![Remembering the resize-report switch on xterm acting as a VT220 (test demo)](../media/bc/bc90e4927606c549356a7f1eaece3ac6d7730720b7862eeccc67a4cfb43a77f2.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the terminal could not report the setting this test checks
+- Test *stored*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+- Test *demo*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/in-band-resize-2048/modes/resize-mode-is-stored/README.md)
 
-<sub>`in-band-resize-2048/modes/resize-mode-is-stored` · status draft · tests `in-band-resize-2048/modes/resize-mode-is-stored#demo` ❔</sub>
+<sub>`in-band-resize-2048/modes/resize-mode-is-stored` · status draft · tests `in-band-resize-2048/modes/resize-mode-is-stored#stored` ❌, `in-band-resize-2048/modes/resize-mode-is-stored#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T103034Z-0be6`, primary cold run of a paired acquisition, recorded 2026-11-18T10:30:34Z, level limit 2.
-- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 97f9d8035c7f5342d95ca861139a80348e1ea42b2cfc489e419da50a835dd00c.
-- Note from test `in-band-resize-2048/modes/resize-mode-is-stored#demo`: no route: needs one of :decrqm
+- Run `2026-12-19T115308Z-d630`, single session with resets between cases, recorded 2026-12-19T11:53:08Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3b18d4c64dbbab00c7d8fab342127a076e0f54a29462258256da6701589b2091.
+- Exact check for test `in-band-resize-2048/modes/resize-mode-is-stored#stored`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Exact check for test `in-band-resize-2048/modes/resize-mode-is-stored#demo`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -62,23 +62,25 @@ A program should learn the current window size as soon as it requests automatic 
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on sends the current size on xterm acting as a VT220 (test demo)](../media/47/4743eb6e411bb1b767c6f1fd3aaf54a29e75be8d70074d4e0f4de541e198d744.png)
+![Turning size messages on sends the current size on xterm acting as a VT220 (test demo)](../media/4c/4c6b19f50a6cca437f6aa370e8bcc53f547acb8356e9af1b57b83b7da5e87bb2.png)
 
 **What went wrong**
 
+- Test *notification*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
 - Test *demo*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/in-band-resize-2048/reports/resize-enable-notifies/README.md)
 
-<sub>`in-band-resize-2048/reports/resize-enable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-enable-notifies#demo` ❌</sub>
+<sub>`in-band-resize-2048/reports/resize-enable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-enable-notifies#notification` ❌, `in-band-resize-2048/reports/resize-enable-notifies#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T103131Z-a898`, primary cold run of a paired acquisition, recorded 2026-11-18T10:31:31Z, level limit 2.
-- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 97f9d8035c7f5342d95ca861139a80348e1ea42b2cfc489e419da50a835dd00c.
+- Run `2026-12-19T115308Z-d630`, single session with resets between cases, recorded 2026-12-19T11:53:08Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3b18d4c64dbbab00c7d8fab342127a076e0f54a29462258256da6701589b2091.
+- Exact check for test `in-band-resize-2048/reports/resize-enable-notifies#notification`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `in-band-resize-2048/reports/resize-enable-notifies#demo`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -92,23 +94,25 @@ Asking again for size messages should send the current size again, even though t
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on again sends another message on xterm acting as a VT220 (test demo)](../media/3a/3aeb7fc3ef0abc784a544108a0cadb7039ea86256f37587fc56f75e236e67f1c.png)
+![Turning size messages on again sends another message on xterm acting as a VT220 (test demo)](../media/33/332b2fec614f8069668801c4e1f1d3c596be855cf7556b449783f592d672f812.png)
 
 **What went wrong**
 
+- Test *notification*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
 - Test *demo*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/in-band-resize-2048/reports/resize-reenable-notifies/README.md)
 
-<sub>`in-band-resize-2048/reports/resize-reenable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-reenable-notifies#demo` ❌</sub>
+<sub>`in-band-resize-2048/reports/resize-reenable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-reenable-notifies#notification` ❌, `in-band-resize-2048/reports/resize-reenable-notifies#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T103227Z-6118`, primary cold run of a paired acquisition, recorded 2026-11-18T10:32:27Z, level limit 2.
-- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 97f9d8035c7f5342d95ca861139a80348e1ea42b2cfc489e419da50a835dd00c.
+- Run `2026-12-19T115308Z-d630`, single session with resets between cases, recorded 2026-12-19T11:53:08Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3b18d4c64dbbab00c7d8fab342127a076e0f54a29462258256da6701589b2091.
+- Exact check for test `in-band-resize-2048/reports/resize-reenable-notifies#notification`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `in-band-resize-2048/reports/resize-reenable-notifies#demo`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -116,34 +120,34 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="in-band-resize-2048-reports-resize-completion-notifies"></a>
 
-## ❔ Resizing the window sends its completed new size
+## ❌ Resizing the window sends its completed new size
 
 When a window is resized from outside, the program should receive its new usable size after the terminal has applied the change. This demo changes the actual window from 24 by 80 to 30 by 100, records that size, and takes a resized picture. A second picture shows the original window size restored, with the captured message still visible.
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Resizing the window sends its completed new size on xterm acting as a VT220 (test demo)](../media/a4/a41313b52ef4076f11717f213bfd2ac00a747660b9b790b86ceca82e87968b6c.png)
+![Resizing the window sends its completed new size on xterm acting as a VT220 (test demo)](../media/20/209ec0181d95868b80dd1898ab3076d6049c7ba9f164f136b3bc2ff4fa167a20.png)
 
-![Resizing the window sends its completed new size on xterm acting as a VT220 (test demo)](../media/a4/a41313b52ef4076f11717f213bfd2ac00a747660b9b790b86ceca82e87968b6c.png)
+![Resizing the window sends its completed new size on xterm acting as a VT220 (test demo)](../media/20/209ec0181d95868b80dd1898ab3076d6049c7ba9f164f136b3bc2ff4fa167a20.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the terminal could not report the setting this test checks
+- Test *notification*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+- Test *demo*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/in-band-resize-2048/reports/resize-completion-notifies/README.md)
 
-<sub>`in-band-resize-2048/reports/resize-completion-notifies` · status draft · tests `in-band-resize-2048/reports/resize-completion-notifies#demo` ❔</sub>
+<sub>`in-band-resize-2048/reports/resize-completion-notifies` · status draft · tests `in-band-resize-2048/reports/resize-completion-notifies#notification` ❌, `in-band-resize-2048/reports/resize-completion-notifies#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T103349Z-9f6a`, primary cold run of a paired acquisition, recorded 2026-11-18T10:33:49Z, level limit 2.
-- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 97f9d8035c7f5342d95ca861139a80348e1ea42b2cfc489e419da50a835dd00c.
-- Note from test `in-band-resize-2048/reports/resize-completion-notifies#demo`: no route: needs one of :decrqm
+- Run `2026-12-19T222656Z-c7b3`, single cold capture, recorded 2026-12-19T22:26:56Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b087b4dd06cc9da8b9007372c09999d27b463cc1af91338f2b137c4eb14fdee0.
+- Exact check for test `in-band-resize-2048/reports/resize-completion-notifies#notification`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Exact check for test `in-band-resize-2048/reports/resize-completion-notifies#demo`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
 - Picture check for snapshot resized: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot restored: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -151,34 +155,34 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="in-band-resize-2048-reports-resize-reset-suppresses"></a>
 
-## ❔ Turning size messages off stops automatic updates
+## ❌ Turning size messages off stops automatic updates
 
 Turning automatic messages off should stop size-change messages, not stop the terminal answering questions. This demo resizes the actual window with messages off, listens briefly for silence, then separately checks cursor reporting. The resized picture shows the larger window; the restored picture shows the original size again. Both retain the empty-input observation and the separate cursor answer.
 
 **What you should see:** Expected escaped bytes says empty; Observed escaped bytes should show an empty capture, not a size message. The separately labelled channel-health answer should report row 12, column 7.
 
-![Turning size messages off stops automatic updates on xterm acting as a VT220 (test demo)](../media/09/0942936471fca53af5b1a333666983bf182df021bddaed72afc39c65ad330ba0.png)
+![Turning size messages off stops automatic updates on xterm acting as a VT220 (test demo)](../media/ef/efbf63d4966780f0d2550cfb4d2fb5f2ecbb9ddabff3c772e3722518d1cba993.png)
 
-![Turning size messages off stops automatic updates on xterm acting as a VT220 (test demo)](../media/09/0942936471fca53af5b1a333666983bf182df021bddaed72afc39c65ad330ba0.png)
+![Turning size messages off stops automatic updates on xterm acting as a VT220 (test demo)](../media/ef/efbf63d4966780f0d2550cfb4d2fb5f2ecbb9ddabff3c772e3722518d1cba993.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the terminal could not report the setting this test checks
+- Test *notification*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+- Test *demo*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/in-band-resize-2048/reports/resize-reset-suppresses/README.md)
 
-<sub>`in-band-resize-2048/reports/resize-reset-suppresses` · status draft · tests `in-band-resize-2048/reports/resize-reset-suppresses#demo` ❔</sub>
+<sub>`in-band-resize-2048/reports/resize-reset-suppresses` · status draft · tests `in-band-resize-2048/reports/resize-reset-suppresses#notification` ❌, `in-band-resize-2048/reports/resize-reset-suppresses#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T103442Z-ae58`, primary cold run of a paired acquisition, recorded 2026-11-18T10:34:42Z, level limit 2.
-- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 97f9d8035c7f5342d95ca861139a80348e1ea42b2cfc489e419da50a835dd00c.
-- Note from test `in-band-resize-2048/reports/resize-reset-suppresses#demo`: no route: needs one of :decrqm
+- Run `2026-12-19T222656Z-c7b3`, single cold capture, recorded 2026-12-19T22:26:56Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b087b4dd06cc9da8b9007372c09999d27b463cc1af91338f2b137c4eb14fdee0.
+- Exact check for test `in-band-resize-2048/reports/resize-reset-suppresses#notification`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Exact check for test `in-band-resize-2048/reports/resize-reset-suppresses#demo`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
 - Picture check for snapshot resized: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot restored: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -202,8 +206,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| in-band-resize-2048 | — (0/2, n<10) | 40% (2/5) | 5 | 0 | 2 | 0 | 0 | 3 | 0 | 0 |
-| in-band-resize-2048 (own) | — (0/2, n<10) | 40% (2/5) | 5 | 0 | 2 | 0 | 0 | 3 | 0 | 0 |
+| in-band-resize-2048 | — (0/5, n<10) | 100% (5/5) | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
+| in-band-resize-2048 (own) | — (0/5, n<10) | 100% (5/5) | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -216,11 +220,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-18T103442Z-ae58`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
+- Run `2026-12-19T222656Z-c7b3`: single cold capture · no level limit · 2 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -231,14 +235,14 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T103349Z-9f6a`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-19T115308Z-d630`: single session with resets between cases · no level limit · 3 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -249,66 +253,12 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T103227Z-6118`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T103131Z-a898`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T103034Z-0be6`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 
 </details>

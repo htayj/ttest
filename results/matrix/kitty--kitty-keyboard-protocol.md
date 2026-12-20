@@ -292,6 +292,19 @@ A case can match twice without testing every key in its rule. A shortcut used by
 | [Separate bits for Super, Hyper and Meta](../../library/kitty-keyboard-protocol/keyboard/super-hyper-meta-mask/README.md) · super | Passed | Both cold runs matched the case expectation. | Every required row matched |
 | [Separate bits for Super, Hyper and Meta](../../library/kitty-keyboard-protocol/keyboard/super-hyper-meta-mask/README.md) · super-and-hyper-and-meta | Passed | Both cold runs matched the case expectation. | Every required row matched |
 
+## Cross-check; draft-inclusive
+
+| Case | Outcomes | Observation | Evidence | Source generation |
+|---|---|---|---|---|
+| [Codes for keys that do not type text](../../library/kitty-keyboard-protocol/keyboard/functional-key-codes/README.md) · f13 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 7 6 u [hex: 1B 5B 35 37 33 37 36 75] (gui)` |  | [2026-12-19T093740Z-846d](../kitty/pairs/2026-12-19T093740Z-846d.tar.zst) |
+| f24 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 8 7 u [hex: 1B 5B 35 37 33 38 37 75] (gui)` |  | [2026-12-19T093740Z-846d](../kitty/pairs/2026-12-19T093740Z-846d.tar.zst) |
+| f35 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 9 8 u [hex: 1B 5B 35 37 33 39 38 75] (gui)` |  | [2026-12-19T093740Z-846d](../kitty/pairs/2026-12-19T093740Z-846d.tar.zst) |
+| media-play-pause <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 3 0 u`; it sent nothing |  | [2026-12-19T093740Z-846d](../kitty/pairs/2026-12-19T093740Z-846d.tar.zst) |
+| [The number pad can report its own keys](../../library/kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) · kp-separator <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 3 6 0 ; 1 2 9 u + ESC [ 5 7 4 1 6 ; 1 2 9 u + ESC [ 5 7 3 6 0 u`; it sent `ESC [ 5 7 3 6 0 u + ESC [ 5 7 4 1 6 ; 1 2 9 u + ESC [ 5 7 3 6 0 ; 1 2 9 u` |  | [2026-12-19T093740Z-846d](../kitty/pairs/2026-12-19T093740Z-846d.tar.zst) |
+| [Typing with the keypad in legacy mode](../../library/kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) · kp-separator <sub>draft</sub> | pass ×2 | input bytes `, [hex: 2C] (gui)` |  | [2026-12-19T093740Z-846d](../kitty/pairs/2026-12-19T093740Z-846d.tar.zst) |
+| [When a modifier reports itself](../../library/kitty-keyboard-protocol/keyboard/modifier-as-key/README.md) · hyper-left <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 4 5 ; 1 7 u + ESC [ 5 7 4 4 5 ; 1 : 3 u [hex: 1B 5B 35 37 34 34 35 3B 31 37 75 1B 5B 35 37 34 34 35 3B 31 3A 33 75] (gui)` |  | [2026-12-19T093740Z-846d](../kitty/pairs/2026-12-19T093740Z-846d.tar.zst) |
+| meta-left <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 4 6 ; 3 3 u + ESC [ 5 7 4 4 6 ; 1 : 3 u [hex: 1B 5B 35 37 34 34 36 3B 33 33 75 1B 5B 35 37 34 34 36 3B 31 3A 33 75] (gui)` |  | [2026-12-19T093740Z-846d](../kitty/pairs/2026-12-19T093740Z-846d.tar.zst) |
+
 ## Declared diagnostic; draft-inclusive
 
 | Case | Outcomes | Observation | Evidence | Source generation |

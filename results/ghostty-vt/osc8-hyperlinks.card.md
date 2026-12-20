@@ -8,8 +8,6 @@ The newest results recorded outcomes for 5 behaviours: 5 pass.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `osc8-hyperlinks`</sub>
 
-Scope: cross-check only; this terminal does not declare this claim.
-
 This card covers all 5 behaviours in [OSC 8 hyperlinks](../../library/README.md#osc8-hyperlinks).
 
 ## Summary
@@ -78,8 +76,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T061806Z-641b`, primary cold run of a paired acquisition, recorded 2026-12-01T06:18:06Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
+- Run `2026-12-19T093857Z-3705`, reference run, recorded 2026-12-19T09:38:57Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -141,8 +139,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T061806Z-641b`, primary cold run of a paired acquisition, recorded 2026-12-01T06:18:06Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
+- Run `2026-12-19T093857Z-3705`, reference run, recorded 2026-12-19T09:38:57Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -204,8 +202,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T061806Z-641b`, primary cold run of a paired acquisition, recorded 2026-12-01T06:18:06Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
+- Run `2026-12-19T093857Z-3705`, reference run, recorded 2026-12-19T09:38:57Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -267,8 +265,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T061806Z-641b`, primary cold run of a paired acquisition, recorded 2026-12-01T06:18:06Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
+- Run `2026-12-19T093857Z-3705`, reference run, recorded 2026-12-19T09:38:57Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -330,8 +328,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T061806Z-641b`, primary cold run of a paired acquisition, recorded 2026-12-01T06:18:06Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
+- Run `2026-12-19T093857Z-3705`, reference run, recorded 2026-12-19T09:38:57Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -369,11 +367,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T061806Z-641b`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-19T093857Z-3705`: reference run · no level limit · 5 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`

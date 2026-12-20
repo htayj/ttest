@@ -2,15 +2,15 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT420 (decTerminalID 420), in an 80×24 window. It stands in for a real VT420, and it is also the reference for xterm's own features and for reading the screen back with checksums.
 
-The newest results recorded outcomes for 149 behaviours: 142 pass, 3 fail, 1 unobservable, 3 not-applicable. Of the unobservable ones: 1 blocked by another check.
+The newest results recorded outcomes for 150 behaviours: 142 pass, 4 fail, 1 unobservable, 3 not-applicable. Of the unobservable ones: 1 blocked by another check.
 
-<sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 117 awaiting re-verification; 1 draft.</sub>
+<sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 117 awaiting re-verification; 2 draft.</sub>
 
 <sub>ttest scorecard · terminal `xterm-420` 412 · standard `dec-vt320`</sub>
 
 Scope: declared claim.
 
-This card covers 149 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../library/README.md#dec-vt320) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 35 have not been run on xterm acting as a VT420 for this card.
+This card covers 150 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../library/README.md#dec-vt320) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 34 have not been run on xterm acting as a VT420 for this card.
 
 ## Summary
 
@@ -149,6 +149,7 @@ This card covers 149 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../li
 | ✅ pass | [A soft reset does not move the cursor](#dec-vt220-reset-decstr-keeps-cursor-position) | A program can ask the terminal for a "soft reset", which puts its settings back to their defaults without clearing the screen. |
 | ✅ pass | [A soft reset undoes a scrolling region and relative addressing](#dec-vt220-reset-decstr-resets-origin-mode-and-margins) | Programs can fence off a band of rows as a scrolling region and tell the terminal to count cursor positions from the top of that band. |
 | ✅ pass | [A soft reset forgets a saved cursor position](#dec-vt220-reset-decstr-resets-saved-cursor) | A program can save the cursor position and later jump back to it. |
+| ❌ fail | [Two ways to switch the keypad](#dec-vt320-keyboard-decnkm-selects-keypad-encoding) | The numeric-keypad mode selects the same application and numeric reports as the older keypad commands. |
 | ➖ not-applicable | [Imitating a VT100 does not change what the terminal says it is](#dec-vt320-level-da1-keeps-level-three-after-decscl) | A VT320 can be told to behave like the older VT100, so that old programs work on it. |
 | ✅ pass | [Asking whether a standard switch is on or off](#dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset) | Terminals have on/off switches called modes; insert mode, for example, makes new text push the rest of the line to the right instead of writing over it. |
 | ✅ pass | [Asking whether one of DEC's own switches is on or off](#dec-vt320-reports-decrqm-dec-mode-reports-set-or-reset) | Besides the standard switches, DEC terminals have switches of their own, such as automatic wrapping at the end of a line and origin mode, which makes cursor positions count from the top of a scrolling area. |
@@ -3519,6 +3520,38 @@ A program can save the cursor position and later jump back to it. A soft reset m
 
 </details>
 
+<a id="dec-vt320-keyboard-decnkm-selects-keypad-encoding"></a>
+
+## ❌ Two ways to switch the keypad
+
+The numeric-keypad mode selects the same application and numeric reports as the older keypad commands. Four trials compare the mode commands and the older commands using actual keypad keys.
+
+**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
+
+![Two ways to switch the keypad on xterm acting as a VT420 (test demo)](../media/f7/f76200b7fc4d56bcf673f170c4b9daf464199fcaa5ea497c6ee525ef2f72d9a1.png)
+
+**What went wrong**
+
+- Test *scored*: expected the terminal to send `ESC O q`; it sent `ESC [ F`
+- Test *demo*: expected the terminal to send `ESC O q`; it sent `ESC [ F`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt320/keyboard/decnkm-selects-keypad-encoding/README.md)
+
+<sub>`dec-vt320/keyboard/decnkm-selects-keypad-encoding` · status draft · tests `dec-vt320/keyboard/decnkm-selects-keypad-encoding#scored` ❌, `dec-vt320/keyboard/decnkm-selects-keypad-encoding#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T150210Z-821e`, single session with resets between cases, recorded 2026-12-19T15:02:10Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d05e26fcf89bf7bce3c1fd11541ece95549d992cfb60d043ddce1ca3afcc29a.
+- Exact check for test `dec-vt320/keyboard/decnkm-selects-keypad-encoding#scored`: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `ESC [ F (fail) [hex: 1B 5B 46] (gui)`
+- Exact check for test `dec-vt320/keyboard/decnkm-selects-keypad-encoding#demo`: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `ESC [ F (fail) [hex: 1B 5B 46] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
 <a id="dec-vt320-level-da1-keeps-level-three-after-decscl"></a>
 
 ## ➖ Imitating a VT100 does not change what the terminal says it is
@@ -3896,8 +3929,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt320 | 97.9% (142/145) | 99.3% (145/146) | 149 | 142 | 3 | 0 | 0 | 1 | 3 | 0 |
-| dec-vt320 (own) | 100% (15/15) | 100% (15/15) | 17 | 15 | 0 | 0 | 0 | 0 | 2 | 0 |
+| dec-vt320 | 97.3% (142/146) | 99.3% (146/147) | 150 | 142 | 4 | 0 | 0 | 1 | 3 | 0 |
+| dec-vt320 (own) | 93.8% (15/16) | 100% (16/16) | 18 | 15 | 1 | 0 | 0 | 0 | 2 | 0 |
 | dec-vt220 (own) | 100% (22/22) | 100% (22/22) | 23 | 22 | 0 | 0 | 0 | 0 | 1 | 0 |
 | dec-vt102 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | 93.9% (46/49) | 98% (49/50) | 50 | 46 | 3 | 0 | 0 | 1 | 0 | 0 |
@@ -3911,8 +3944,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 97.1% (102/105) | 99.1% (105/106) | 107 | 102 | 3 | 0 | 0 | 1 | 1 | 0 |
 | L2 dec-vt220 | 100% (25/25) | 100% (25/25) | 26 | 25 | 0 | 0 | 0 | 0 | 1 | 0 |
-| L3 dec-vt320 | 100% (15/15) | 100% (15/15) | 16 | 15 | 0 | 0 | 0 | 0 | 1 | 0 |
-| cumulative L1–L3 | 97.9% (142/145) | 99.3% (145/146) | 149 | 142 | 3 | 0 | 0 | 1 | 3 | 0 |
+| L3 dec-vt320 | 93.8% (15/16) | 100% (16/16) | 17 | 15 | 1 | 0 | 0 | 0 | 1 | 0 |
+| cumulative L1–L3 | 97.3% (142/146) | 99.3% (146/147) | 150 | 142 | 4 | 0 | 0 | 1 | 3 | 0 |
 
 ### Verified-only set
 
@@ -3936,10 +3969,29 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-19T150210Z-821e`: single session with resets between cases · no level limit · 1 behaviour
+- device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>41;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 4
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-12-02T234929Z-6dca`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>41;412;0c`
@@ -4003,6 +4055,8 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 
 | test | expected | got |
 |---|---|---|
+| `dec-vt320/keyboard/decnkm-selects-keypad-encoding#scored` | pass | fail |
+| `dec-vt320/keyboard/decnkm-selects-keypad-encoding#demo` | pass | fail |
 | `dec-vt100/charset/special-graphics-draws-lines#line-pieces` | unobservable | pass |
 | `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` | unobservable | pass |
 | `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` | unobservable | pass |

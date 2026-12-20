@@ -59,10 +59,10 @@ This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Chara
 | ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
 | ✅ pass | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
 | ✅ pass | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again. |
-| ✅ pass | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
+| ✅ pass (animation not verified) | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
 | ✅ pass | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back. |
-| ✅ pass | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. |
-| ✅ pass | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold. |
+| ✅ pass (animation not verified) | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. |
+| ✅ pass (animation not verified) | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold. |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 | ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
 | ✅ pass | [Removing one tab stop with the short form](#ecma-48-tabs-tbc-no-parameter-means-zero) | When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. |
@@ -76,7 +76,11 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving back one character on tmux inside xterm (test demo)](../media/9d/9dfcfbc09e085c27f781eb3e02e51e422b10c736fd81f505171a8226bd8528da.png)
+![Moving back one character on tmux inside xterm (test demo)](../media/de/de74a1c32d09299a2a4311aa5ee78cba9817bf9819129e013edd05281dd45fb7.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/controls/bs-moves-back-one-position/README.md)
 
@@ -84,9 +88,10 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -98,7 +103,11 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 **What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
 
-![Returning to the start of a line on tmux inside xterm (test demo)](../media/e1/e1e3b20246bfd7df6492ed62dd16be2a1412b59afa74c97b902a3cae6bd10564.png)
+![Returning to the start of a line on tmux inside xterm (test demo)](../media/5c/5c369a5a02acb16ef58c0738663e3fee6fbc1854cf11b9dda64446a026a8757d.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/controls/cr-moves-to-line-home/README.md)
 
@@ -106,9 +115,10 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -120,7 +130,11 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 **What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving down without returning left on tmux inside xterm (test demo)](../media/f9/f97be0521ac68d56b01dd1516191cd66b872617da62a71e1d8c601d09ed0bd05.png)
+![Moving down without returning left on tmux inside xterm (test demo)](../media/34/34c6df52cc2cd801e2f8395f1974c5fa38bfb30a9796a3788fa289b4a27ab718.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/controls/lf-moves-to-following-line/README.md)
 
@@ -128,9 +142,10 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -142,7 +157,11 @@ This old printer control asks for the next line tabulation stop. The character p
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a vertical tab on tmux inside xterm (test demo)](../media/77/7750e397c2064c99d2ad2d9efc054c66d3ba394501c384b9ca026ccecfac61ca.png)
+![Keeping the column during a vertical tab on tmux inside xterm (test demo)](../media/3d/3d25445d7fc91bb2e3685a121603711a1524f2930c7676eb42f24465af7872ca.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/controls/vt-preserves-character-position/README.md)
 
@@ -150,9 +169,10 @@ This old printer control asks for the next line tabulation stop. The character p
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -164,7 +184,11 @@ This old printer control asks for the page home line of the next form or page. T
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a form feed on tmux inside xterm (test demo)](../media/6e/6e506fa3fd4d59423fd466a0ce22bd25c8b7aa054664d5c9797a015abbfb38fe.png)
+![Keeping the column during a form feed on tmux inside xterm (test demo)](../media/2c/2c668239b9dcb4b5768d8bffcf45ea222bbbc5438e9c70cef337119f19d8371f.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/controls/ff-preserves-character-position/README.md)
 
@@ -172,9 +196,10 @@ This old printer control asks for the page home line of the next form or page. T
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -186,43 +211,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on tmux inside xterm (test demo)](../media/e3/e3cab5a8100e7bdc5b0c99faa82831343d25827004b02c57509b97e8f912b513.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 14, column 49
-+--------------------------------------------------------------------------------+
-|Jumping the cursor to a row and column                                          |
-|                                                                                |
-|Each corner and side of the frame below was drawn after a jump to it.           |
-|                                                                                |
-|                   +---------------------------------------+                    |
-|                   |                                       |                    |
-|                   |                                       |                    |
-|                   |   This line should be inside the box  |                    |
-|                   |                                       |                    |
-|                   |                                       |                    |
-|                   +---------------------------------------+                    |
-|                                                                                |
-|If the jumps work, the frame is a clean rectangle with the sentence inside.     |
-|The cursor should rest between these brackets: [ ]                              |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Jumping the cursor to a row and column on tmux inside xterm (test demo)](../media/ec/ec09d10d0b4dd28b27773408698d38e6578c24b2037ad9ee832bfb3ff7d95dce.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -234,9 +223,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -249,7 +238,11 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on tmux inside xterm (test demo)](../media/9a/9a011d8149337552091e7d5a2f0918f935dbc836c21078305bc9f31300102e78.png)
+![Leaving out the row or column of a cursor jump on tmux inside xterm (test demo)](../media/d2/d27f571384af6c3eee86d48e2dd76f7b0980ae34ccff73c59b9feccdc3e6b053.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
 
@@ -257,9 +250,10 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -271,7 +265,11 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 **What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor up on tmux inside xterm (test demo)](../media/c6/c689b2266189ed172bbc4668991d16a70c31dab910695ce18400f8ccf1891a90.png)
+![Moving the cursor up on tmux inside xterm (test demo)](../media/be/be3627ac6562c2f57c44feac3946de44f869fa517cc76d14eb605bacfb83c67f.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cuu-moves-cursor-up/README.md)
 
@@ -279,9 +277,10 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -293,7 +292,11 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 **What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor down on tmux inside xterm (test demo)](../media/8f/8fa39c113037f4e3614346e92f7add13b48ee8b9200d4ce12cf3c5fc7fa85d18.png)
+![Moving the cursor down on tmux inside xterm (test demo)](../media/55/5589b1533fe5c66e7d4fdc82240ff25dfa85c67e060ac84a4b0c2e4e3e98e07d.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cud-moves-cursor-down/README.md)
 
@@ -301,9 +304,10 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -315,7 +319,11 @@ A program can move the cursor a given number of columns to the right on the same
 
 **What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right on tmux inside xterm (test demo)](../media/1a/1ab41707bf4ee5c5ec573da1a9f6e9ee151cc2fa82e7e63d8b0209a5a2eb7e9f.png)
+![Moving the cursor right on tmux inside xterm (test demo)](../media/e9/e9c9b86e8b32046743d55912283d183b5db1d3bb8cb6b062f3a34252c4f0d09d.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cuf-moves-cursor-right/README.md)
 
@@ -323,9 +331,10 @@ A program can move the cursor a given number of columns to the right on the same
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -337,7 +346,11 @@ A program can move the cursor a given number of columns to the left on the same 
 
 **What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor left on tmux inside xterm (test demo)](../media/c4/c4b2e8a209b04229d6e6f622135521d31ddd62b7ae675db0f1f0c4608365d2ce.png)
+![Moving the cursor left on tmux inside xterm (test demo)](../media/45/4596c323998b1f22c4570669df6a9d69dd09ba16a0b7d8c1c51a200e721d14c8.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cub-moves-cursor-left/README.md)
 
@@ -345,9 +358,10 @@ A program can move the cursor a given number of columns to the left on the same 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -359,7 +373,11 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 **What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
 
-![Jumping the cursor to a row and column (second form) on tmux inside xterm (test demo)](../media/1b/1bb9c5c2f36d0fe896a939d517e2573f2bf99e6d7cc4a42648881478140dd2a7.png)
+![Jumping the cursor to a row and column (second form) on tmux inside xterm (test demo)](../media/37/377b8cc547c78e7921b9d550f58b0cc63bdf887e80bf464c5ba1301e8c358e3a.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/hvp-moves-cursor-to-line-and-column/README.md)
 
@@ -367,9 +385,10 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -381,7 +400,11 @@ A program can move the cursor to a given column while it stays on the same row. 
 
 **What you should see:** On row 8, A was written after jumping from column 60 to column 30 and covers the dot there. On row 12, B was written after a jump with no number given (meaning column 1) and covers the dot at the start of that row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 60.
 
-![Jumping the cursor to a column on the same row on tmux inside xterm (test demo)](../media/90/902b29dcf7845c6d6b1116c1d4f1d73cc3f4c6ccef6c96f30b0a91438e97dfc5.png)
+![Jumping the cursor to a column on the same row on tmux inside xterm (test demo)](../media/76/7675434f4bb1ebb3d583819f1be4dfeb57d9d7c2208bb68510f4a38c6861856e.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cha-moves-cursor-to-column/README.md)
 
@@ -389,9 +412,10 @@ A program can move the cursor to a given column while it stays on the same row. 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -403,7 +427,11 @@ The standard has a second code that also moves the cursor to a given column on t
 
 **What you should see:** On row 8, A was written after jumping from column 60 to column 30 with the second form and covers the dot there. On row 12, B was written after a jump with no number given (meaning column 1) and covers the dot at the start of that row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 60.
 
-![Jumping the cursor to a column on the same row (second form) on tmux inside xterm (test demo)](../media/69/69c185342d2dd4ff1cdb51aca8ec14d49e28bb4f235fad26ed933db4ec027cdb.png)
+![Jumping the cursor to a column on the same row (second form) on tmux inside xterm (test demo)](../media/6d/6dbfdb7fe89611cf30ccc3e4aef38c00574bfd72e22e5ed828a009ae6c01f411.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/hpa-moves-cursor-to-column/README.md)
 
@@ -411,9 +439,10 @@ The standard has a second code that also moves the cursor to a given column on t
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -425,7 +454,11 @@ A program can move the cursor to a given row while it stays in the same column. 
 
 **What you should see:** A was written after jumping from row 20 to row 15 in column 10 and covers the dot there. B was written after a jump with no number given (meaning row 1) from row 20, column 70, and covers the dot at the right of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still on row 20.
 
-![Jumping the cursor to a row in the same column on tmux inside xterm (test demo)](../media/08/081129b7aadaeb5fd8ac7a44ff6a227ecd1218685740db9bcb619c42ce57a80d.png)
+![Jumping the cursor to a row in the same column on tmux inside xterm (test demo)](../media/73/73225d73cd5920333fbe46ebb97ada7b105429c09f2b31c9d8dc6b50f7c3117f.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/vpa-moves-cursor-to-line/README.md)
 
@@ -433,9 +466,10 @@ A program can move the cursor to a given row while it stays in the same column. 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -447,7 +481,11 @@ A program can move the cursor down a given number of rows and back to the left e
 
 **What you should see:** A was written after moving 3 rows down from row 5, column 40 and covers the dot at the start of row 8. B was written after the same move with no number given (meaning 1 row) from row 12, column 40, and covers the dot at the start of row 13. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 1". When the move goes wrong, a dot stays visible and its letter lands elsewhere, often in column 40.
 
-![Moving the cursor to the start of a later row on tmux inside xterm (test demo)](../media/1f/1f2111faf341148abb2183dcedcd65c7215884f333fb5ed840deac924ad518fe.png)
+![Moving the cursor to the start of a later row on tmux inside xterm (test demo)](../media/0d/0d00ff8e9076642ce5386cce6d7972701aed57878b5355d810db6f703d256b7d.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cnl-moves-to-start-of-later-line/README.md)
 
@@ -455,9 +493,10 @@ A program can move the cursor down a given number of rows and back to the left e
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -469,7 +508,11 @@ A program can move the cursor up a given number of rows and back to the left edg
 
 **What you should see:** A was written after moving 3 rows up from row 11, column 40 and covers the dot at the start of row 8. B was written after the same move with no number given (meaning 1 row) from row 14, column 40, and covers the dot at the start of row 13. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 1". When the move goes wrong, a dot stays visible and its letter lands elsewhere, often in column 40.
 
-![Moving the cursor to the start of an earlier row on tmux inside xterm (test demo)](../media/82/82a25101dabbb1f9911c018de38a8a7a9e359d41d9e1a25672adf0c38e4151e6.png)
+![Moving the cursor to the start of an earlier row on tmux inside xterm (test demo)](../media/c7/c7d50f589f2553cdb417b039e705a9b759ae5a3298bca11df4e0eae88ce54f47.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cpl-moves-to-start-of-earlier-line/README.md)
 
@@ -477,9 +520,10 @@ A program can move the cursor up a given number of rows and back to the left edg
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -491,7 +535,7 @@ The standard has a second code for moving the cursor a given number of columns t
 
 **What you should see:** On row 8, A was written after moving 20 columns right with the second form from the bar in column 10 and covers the dot in column 30. On row 12, B was written after the same move with no number given (meaning 1 column) and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right (second form) on tmux inside xterm (test demo)](../media/3b/3b84d5c2b40863b295147b5f6f60abe5d9cd0c316a2ab4973ddf6eb0a3a3828f.png)
+![Moving the cursor right (second form) on tmux inside xterm (test demo)](../media/e8/e8ad68b51a695dda383e9e23195bd4efbf872c3e8f118bf84b6e44e7e490e8c6.png)
 
 **What went wrong**
 
@@ -499,15 +543,18 @@ The standard has a second code for moving the cursor a given number of columns t
 - Test *no-parameter*: expected the terminal to report the cursor at row 5, column 11; it reported row 5, column 10
 - Test *demo*: expected the terminal to report the cursor at row 8, column 30; it reported row 8, column 10
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/hpr-moves-cursor-right/README.md)
 
 <sub>`ecma-48/cursor/hpr-moves-cursor-right` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/hpr-moves-cursor-right#by-count` ❌, `ecma-48/cursor/hpr-moves-cursor-right#no-parameter` ❌, `ecma-48/cursor/hpr-moves-cursor-right#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -519,7 +566,7 @@ The standard has a second code for moving the cursor down a given number of rows
 
 **What you should see:** Two letters were written after moving down from row 8 with the second form: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row.
 
-![Moving the cursor down (second form) on tmux inside xterm (test demo)](../media/f3/f360cdcd80ec9e6e4ade87be091155fc1eac4d7769100788b6ed0d482b3d31a9.png)
+![Moving the cursor down (second form) on tmux inside xterm (test demo)](../media/76/76a0f2da60d630d8ffba9090fa238c7f8e79a93f08c5a162dad44a1c57af1702.png)
 
 **What went wrong**
 
@@ -527,15 +574,18 @@ The standard has a second code for moving the cursor down a given number of rows
 - Test *no-parameter*: expected the terminal to report the cursor at row 6, column 10; it reported row 5, column 10
 - Test *demo*: expected the terminal to report the cursor at row 15, column 10; it reported row 8, column 10
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/vpr-moves-cursor-down/README.md)
 
 <sub>`ecma-48/cursor/vpr-moves-cursor-down` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/vpr-moves-cursor-down#by-count` ❌, `ecma-48/cursor/vpr-moves-cursor-down#no-parameter` ❌, `ecma-48/cursor/vpr-moves-cursor-down#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -547,7 +597,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 **What you should see:** Tab stops were set at columns 10, 20, 30, 40 and 50, marked with | on row 6. On row 8, A was written after jumping 3 stops forward from column 1 and covers the dot under the stop at column 30. On row 12, B was written after a jump with no number given (meaning 1 stop) from column 1 and covers the dot under the stop at column 10. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands under another stop or at the left edge.
 
-![Jumping forward several tab stops at once on tmux inside xterm (test demo)](../media/da/da5c5f334cdb2eead6303fa6e091648b859e1ca8a413dda4babedff6c1d9f86a.png)
+![Jumping forward several tab stops at once on tmux inside xterm (test demo)](../media/8e/8ea63d02313ae327e92c2649b93f4948f3e2638b7068447591b42fb6a7af1588.png)
 
 **What went wrong**
 
@@ -555,15 +605,18 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 - Test *no-parameter*: expected the terminal to report the cursor at row 5, column 10; it reported row 5, column 1
 - Test *demo*: expected the terminal to report the cursor at row 8, column 30; it reported row 8, column 1
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/cht-moves-to-later-tab-stop/README.md)
 
 <sub>`ecma-48/cursor/cht-moves-to-later-tab-stop` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/cht-moves-to-later-tab-stop#by-count` ❌, `ecma-48/cursor/cht-moves-to-later-tab-stop#no-parameter` ❌, `ecma-48/cursor/cht-moves-to-later-tab-stop#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -575,7 +628,11 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 **What you should see:** Tab stops were set at columns 10, 20, 30, 40 and 50, marked with | on row 6. On row 8, A was written after jumping 2 stops back from column 55 and covers the dot under the stop at column 40. On row 12, B was written after a jump with no number given (meaning 1 stop) from column 35 and covers the dot under the stop at column 30. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jump goes wrong, a dot stays visible and its letter lands under another stop or stays where the jump started.
 
-![Jumping back to an earlier tab stop on tmux inside xterm (test demo)](../media/3d/3d746948ebe12f29d6ef9399ef563f2fb3bc7c99b0ad3a3a97ca1da775b898e1.png)
+![Jumping back to an earlier tab stop on tmux inside xterm (test demo)](../media/7d/7db20c9b0d44194955927656decd64da1887e03c476e6c119ad5278ee6ef05f1.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cbt-moves-to-earlier-tab-stop/README.md)
 
@@ -583,9 +640,10 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -597,43 +655,7 @@ A program can open a gap of blank characters at the cursor, pushing the rest of 
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five blanks were inserted in front of the letter J. That row now reads ABCDEFGHI, a five-character gap, then JKLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. When insertion fails the alphabet is unbroken; when the gap opens in the wrong place or has the wrong width, the two rows no longer line up.
 
-![Opening a gap in a row on tmux inside xterm (test demo)](../media/7d/7d52507a5fea575f15b1ab1065cd0af5b06b0a6b3dacea62ee327adae4020e0c.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Opening a gap in a row                                                          |
-|                                                                                |
-|The alphabet was written on the lower row below, then five blank characters     |
-|were inserted in front of its letter J, pushing J to Z five columns right.      |
-|                                                                                |
-|                                                                                |
-|Correct result:      ABCDEFGHI     JKLMNOPQRSTUVWXYZ                            |
-|Terminal's result:   ABCDEFGHI     JKLMNOPQRSTUVWXYZ                            |
-|                                                                                |
-|The two lines above should match exactly.                                       |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Opening a gap in a row on tmux inside xterm (test demo)](../media/05/059692cebd2776e1ccc28281bac97908372f2e51ea16c70f09be24254cae795f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -645,9 +667,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: Readback: screen grid
 - Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: Readback: screen grid
 - Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: Readback: screen grid
@@ -663,43 +685,7 @@ A program can delete a given number of characters at the cursor, pulling the res
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
-![Deleting characters from a row on tmux inside xterm (test demo)](../media/cc/cccd123361801442f9ae62cb4203d5160b06f9963d21a483ac1eb35b76ab703b.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Deleting characters from a row                                                  |
-|                                                                                |
-|The alphabet was written on the lower row below, then five characters were      |
-|deleted starting at its letter J, pulling O to Z five columns left.             |
-|                                                                                |
-|                                                                                |
-|Correct result:      ABCDEFGHIOPQRSTUVWXYZ                                      |
-|Terminal's result:   ABCDEFGHIOPQRSTUVWXYZ                                      |
-|                                                                                |
-|The two lines above should match exactly.                                       |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Deleting characters from a row on tmux inside xterm (test demo)](../media/71/711a2dec84a4385a82b16bd18dc9f9689aa13d6eb91218ff21b4cd33d972e455.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -711,9 +697,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Note from test `ecma-48/edit/dch-deletes-characters#by-count`: Readback: screen grid
 - Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: Readback: screen grid
 - Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: screen grid
@@ -729,43 +715,7 @@ A program can open up a given number of empty rows at the cursor's row, pushing 
 
 **What you should see:** Five numbered lines were written on rows 8 to 12 and two blank rows were inserted at row 10. Line 1 and line 2 stay on rows 8 and 9, rows 10 and 11 are empty, and lines 3, 4 and 5 now sit on rows 12, 13 and 14, each still saying the row it was written on. When insertion fails the five lines are still together on rows 8 to 12; when the wrong number of rows opens, the gap has a different height.
 
-![Inserting blank rows on tmux inside xterm (test demo)](../media/0d/0def238716341e2fac3c4f37db8c9b604deb8abde9901b3d698490ff31d305bd.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Inserting blank rows                                                            |
-|                                                                                |
-|Five numbered lines were written on rows 8 to 12, then two blank rows were      |
-|inserted at row 10. Lines 3, 4 and 5 should have moved two rows down.           |
-|                                                                                |
-|Correct result: line 1, line 2, two empty rows, then lines 3, 4 and 5.          |
-|                                                                                |
-|line 1 (written on row 8)                                                       |
-|line 2 (written on row 9)                                                       |
-|                                                                                |
-|                                                                                |
-|line 3 (written on row 10)                                                      |
-|line 4 (written on row 11)                                                      |
-|line 5 (written on row 12)                                                      |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|The empty rows should be rows 10 and 11, right below line 2.                    |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Inserting blank rows on tmux inside xterm (test demo)](../media/0f/0fa6a65aedc090c7afba5895623388477df44898cdd66e3e5c5e998abe039756.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -777,9 +727,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -792,43 +742,7 @@ A program can delete a given number of rows starting at the cursor's row, pullin
 
 **What you should see:** Seven numbered lines were written on rows 8 to 14 and two rows were deleted at row 10. Lines 1 and 2 stay on rows 8 and 9, lines 3 and 4 are gone, and lines 5, 6 and 7 now sit on rows 10, 11 and 12, each still saying the row it was written on; rows 13 and 14 are empty. When deletion fails, lines 3 and 4 are still there; when the wrong number of rows goes, a different line follows line 2.
 
-![Deleting rows on tmux inside xterm (test demo)](../media/21/21fa2d36c75f228b6ab8de1c142a6e798650cf3d072ee27c017f3f3c0ae83c60.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Deleting rows                                                                   |
-|                                                                                |
-|Seven numbered lines were written on rows 8 to 14, then two rows were deleted   |
-|at row 10. Lines 3 and 4 should be gone, and line 5 should now be on row 10.    |
-|                                                                                |
-|Correct result: lines 1, 2, 5, 6 and 7 on rows 8 to 12, then empty rows.        |
-|                                                                                |
-|line 1 (written on row 8)                                                       |
-|line 2 (written on row 9)                                                       |
-|line 5 (written on row 12)                                                      |
-|line 6 (written on row 13)                                                      |
-|line 7 (written on row 14)                                                      |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|Line 5 should be right below line 2, and rows 13 and 14 should be empty.        |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Deleting rows on tmux inside xterm (test demo)](../media/82/824c09b5eae988fba4cbf1c7200fa0e6bb0a343994cdeae6af5ab2b74dbaa098.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -840,9 +754,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -855,43 +769,7 @@ A terminal can be switched between overwriting text, like a typewriter, and inse
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
-![Typing in insert mode on tmux inside xterm (test demo)](../media/ff/ffaa6694a16a5d9844fe985e12c958a3560a6112f4219dd4e8064c90b3ced04f.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Typing in insert mode                                                           |
-|                                                                                |
-|The alphabet was written on the lower row below, then insert mode was           |
-|switched on and the digits 123 were typed at its letter K.                      |
-|                                                                                |
-|                                                                                |
-|Correct result:      ABCDEFGHIJ123KLMNOPQRSTUVWXYZ                              |
-|Terminal's result:   ABCDEFGHIJ123KLMNOPQRSTUVWXYZ                              |
-|                                                                                |
-|The two lines above should match exactly.                                       |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Typing in insert mode on tmux inside xterm (test demo)](../media/5d/5d9797fc4df916be3784d9b3c59991f35e59a25bc81018b8939e12f9b754f9ec.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -903,9 +781,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112047Z-fb37`, single session with resets between cases, recorded 2026-12-19T11:20:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: Readback: screen grid
 - Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: Readback: screen grid
 - Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: screen grid
@@ -921,43 +799,7 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on tmux inside xterm (test demo)](../media/94/94609919a1b44850560edf37805d746489845c140c5a2dd7212fdc2acf940ad4.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Erasing from the cursor to the end of the screen                                |
-|Rows 5 to 9 were filled with E, then everything from row 7, column 30 to the    |
-|end of the screen was erased. (The cursor was first checked to be there.)       |
-|                                                                                |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEE                                                   |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|Rows 5 and 6 should still be full of E, and row 7 should keep exactly 29 E.     |
-|No E may remain after column 29 on row 7, or anywhere on rows 8 and 9.          |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Erasing from the cursor to the end of the screen on tmux inside xterm (test demo)](../media/bf/bf7853bc384ee2210ab034f64ea4b98861ac441b7e35d380ced2abf1182aab47.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -969,9 +811,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -984,43 +826,7 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on tmux inside xterm (test demo)](../media/18/180f34e0ba41fc05b7b7bca42e4062cb76b4b2162ba3116f387bc921594d915c.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Erasing from the top of the screen to the cursor                                |
-|Rows 5 to 9 were filled with E, then everything from the top of the screen to   |
-|row 7, column 30 was erased. This text was written afterwards.                  |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                              EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|                                                                                |
-|Rows 5 and 6 should be empty, row 7 should start with 30 blanks and then E,     |
-|and rows 8 and 9 should still be full of E.                                     |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Erasing from the top of the screen to the cursor on tmux inside xterm (test demo)](../media/04/04df1e753ac59756fc415e817d1b3597d2f460902d16fd24f8ba66de059a2151.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1032,9 +838,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1047,43 +853,7 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on tmux inside xterm (test demo)](../media/5a/5a67ca5cbbf33c76cd223e1944d2a1a37203dbd08a5004ea0e560cc622d2201f.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Clearing the whole screen                                                       |
-|Rows 5 to 9 were filled with E, then the whole screen was erased with the       |
-|cursor on row 7, column 30. This text was written afterwards.                   |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|No E should remain anywhere on the screen.                                      |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Clearing the whole screen on tmux inside xterm (test demo)](../media/1c/1c010490c1352d4b69600df07972f56380e3e51cbed155f7b6e62174fb1bd89d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1095,9 +865,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1110,43 +880,7 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on tmux inside xterm (test demo)](../media/a0/a0799ec951153de0dbd894f9a9c6e8a69ee1ba641093b774702bd25179457337.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Erasing from the cursor to the end of the row                                   |
-|Rows 5 to 9 were filled with E, then row 7 was erased from column 30 to its     |
-|end. (The cursor was first checked to be there.)                                |
-|                                                                                |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEE                                                   |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|                                                                                |
-|Row 7 should keep exactly 29 E; every other row of E should be complete.        |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Erasing from the cursor to the end of the row on tmux inside xterm (test demo)](../media/4f/4f1385fa3ae7d1caa410dfb489e6b36d89313f592bdda335335e5a8c21ed1833.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1158,9 +892,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1173,43 +907,7 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on tmux inside xterm (test demo)](../media/79/795073746af527431cae809658bfd98857a5c3b2ec1e0ea2d289baee246779e1.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Erasing from the start of the row to the cursor                                 |
-|Rows 5 to 9 were filled with E, then row 7 was erased from its start up to      |
-|column 30. (The cursor was first checked to be there.)                          |
-|                                                                                |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|                              EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|                                                                                |
-|Row 7 should show 30 blanks, then E; every other row of E should be complete.   |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Erasing from the start of the row to the cursor on tmux inside xterm (test demo)](../media/a1/a1a9584bee49913759ce5a709e6984a584ed0cc216a58525dc5cf98d779a490f.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1221,9 +919,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1236,43 +934,7 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on tmux inside xterm (test demo)](../media/1d/1d95f9fdf457d96271143c3098a187a22804fffc3bfbfca93ff942e554186b94.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Erasing the whole row                                                           |
-|Rows 5 to 9 were filled with E, then row 7 was erased while the cursor was on   |
-|its column 30. (The cursor was first checked to be there.)                      |
-|                                                                                |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|                                                                                |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|                                                                                |
-|Row 7 should be empty; every other row of E should be complete.                 |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Erasing the whole row on tmux inside xterm (test demo)](../media/94/94ca72ee25d10cb8f545d910ce7cbaa74c21aa950c23aa6c3bdc36278d8746b5.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1284,9 +946,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1299,43 +961,7 @@ A program can blank out a given number of characters from the cursor onwards, wi
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, and on row 7 ten characters were erased starting at column 20. Row 7 shows 19 E, a gap of 10 blanks, then the remaining 31 E, which have not moved; the other rows are complete. When erasing fails, row 7 has no gap; when the gap has the wrong width, the E after it start in the wrong place or the letters after the gap have moved left.
 
-![Blanking out a few characters on tmux inside xterm (test demo)](../media/73/73a39be15653a89e77b44c35c0545aa3934c6028176338e1ec1bbce8c4739d64.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Blanking out a few characters                                                   |
-|Rows 5 to 9 were filled with E, then ten characters were erased on row 7,       |
-|starting at column 20. (The cursor was first checked to be there.)              |
-|                                                                                |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEE          EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
-|                                                                                |
-|Row 7 should show 19 E, a gap of 10 blanks, then 31 E that have not moved;      |
-|every other row of E should be complete.                                        |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Blanking out a few characters on tmux inside xterm (test demo)](../media/f9/f9eb8e319fc9907cbcfed5996f58ac318a707a99afd888d49bc5b714cf6fdcc8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1347,9 +973,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1362,43 +988,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on tmux inside xterm (test demo)](../media/12/126fa4491d7dc2a60c46d33ccbb51f69c142c07d59f374da3405c63643deeb8a.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 9, column 37
-+--------------------------------------------------------------------------------+
-|Asking the terminal where the cursor is                                         |
-|                                                                                |
-|The cursor was moved into the gap of the brackets below (row 6, column 20)      |
-|and the terminal was asked to report where it is.                               |
-|                                                                                |
-|                  [ ]  <- the cursor was moved into this gap                    |
-|                                                                                |
-|Correct answer:      ESC [ 6 ; 2 0 R   (row 6, column 20)                       |
-|Terminal answered:   ESC [ 6 ; 2 0 R                                            |
-|                                                                                |
-|The two lines above should match exactly.                                       |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Asking the terminal where the cursor is on tmux inside xterm (test demo)](../media/06/06f8c97ea17a2112e4b520536dce84b3310c7ea7877e9fab6822c1b2460c32b3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1410,9 +1000,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1425,7 +1015,11 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 **What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
 
-![Asking the terminal what kind of device it is on tmux inside xterm (test demo)](../media/d9/d91628296898416bb323b797a923af88d1761394d1187010483926f59905b68c.png)
+![Asking the terminal what kind of device it is on tmux inside xterm (test demo)](../media/08/0845afb2f180b1159625778a37d6081f105b8a06cf3665e6630a4038e16d0d54.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
 
@@ -1433,9 +1027,10 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1447,7 +1042,11 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 **What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
 
-![Asking the terminal whether it is working on tmux inside xterm (test demo)](../media/7f/7fc97f9e8b017a4b1752a91f6ef4a4eea9497c22d943e9f4c1fecec87197b5e7.png)
+![Asking the terminal whether it is working on tmux inside xterm (test demo)](../media/01/01335776cee1b5ecd70cffeb726af17e616e337d00f85b103208b23cff1b4884.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/reports/dsr-five-answered-with-status/README.md)
 
@@ -1455,9 +1054,10 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1469,43 +1069,7 @@ A program can make everything on the screen move up by a given number of rows, a
 
 **What you should see:** Four lines, each saying which row it was written on (rows 10, 12, 14 and 24), were written and the screen content was then moved up 3 rows. Each line now sits 3 rows higher, next to a marker on its right that names the row it is on: row 7, 9, 11 and 21. Rows 22 to 24 are new and empty. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll in the wrong direction or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content up on tmux inside xterm (test demo)](../media/6c/6cb887c22f940163a0a432a96fba11cecc6cc416c5c8440724e7794b03753642.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 17, column 1
-+--------------------------------------------------------------------------------+
-|Scrolling the screen content up                                                 |
-|Lines were written on rows 10, 12, 14 and 24, then everything on the screen     |
-|was moved up 3 rows. Each line should sit next to the marker on its right       |
-|naming the row it is on now, 3 rows above the row it was written on.            |
-|                                                                                |
-|                                                                                |
-|This line was written on row 10        <- row 7                                 |
-|                                                                                |
-|This line was written on row 12        <- row 9                                 |
-|                                                                                |
-|This line was written on row 14        <- row 11                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|This line was written on row 24        <- row 21                                |
-|                                       <- row 22, new and empty                 |
-|                                       <- row 23, new and empty                 |
-|                                       <- row 24, new and empty                 |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Scrolling the screen content up on tmux inside xterm (test demo)](../media/8b/8b9040a43c35ba35e372aed7fa0b848d8ca05891e091eddfd0d72c4c642bced1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1517,9 +1081,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1532,43 +1096,7 @@ A program can make everything on the screen move down by a given number of rows:
 
 **What you should see:** Four lines, each saying which row it was written on (rows 5, 7, 9 and 23), were written and the screen content was then moved down 3 rows. The first three lines now sit 3 rows lower, next to markers on their right naming rows 8, 10 and 12; the line written on row 23 was pushed off the bottom and is gone. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll the wrong way or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content down on tmux inside xterm (test demo)](../media/f7/f72e6a102bd1d1af4d1dd4c7a59e2453518f54aeeb79f3dba6b68fc2386c8438.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 17, column 1
-+--------------------------------------------------------------------------------+
-|Scrolling the screen content down                                               |
-|Lines were written on rows 5, 7, 9 and 23, then everything on the screen        |
-|was moved down 3 rows. Each line should sit next to the marker on its right;    |
-|the line written on row 23 was pushed off the bottom and should be gone.        |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|This line was written on row 5         <- row 8                                 |
-|                                                                                |
-|This line was written on row 7         <- row 10                                |
-|                                                                                |
-|This line was written on row 9         <- row 12                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Scrolling the screen content down on tmux inside xterm (test demo)](../media/18/18b4847c67b0e5af967e475fde35fead9294aedf5498a9bb21e034e4c702ce0d.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1580,9 +1108,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1595,43 +1123,7 @@ When a program moves the screen content up or down, the cursor stays at the same
 
 **What you should see:** The cursor was put on row 12, column 40, the content was moved up 5 rows, and the terminal was asked where the cursor is: the line "Terminal answered:" matches "Correct answer: row 12, column 40". Then the content was moved up 3 and down 3 rows and an X was written at the cursor; the X sits between the brackets, which were drawn afterwards around row 12, column 40. When the scroll drags the cursor along, the answer names another row and the X lands above or below the brackets.
 
-![Scrolling the content leaves the cursor where it was on tmux inside xterm (test demo)](../media/e7/e73511db9a96e911bacc9d1f36de506cd203f6dbd92ff1e50b6bd68f28659f46.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 20, column 1
-+--------------------------------------------------------------------------------+
-|Scrolling the content leaves the cursor where it was                            |
-|                                                                                |
-|The cursor was put on row 12, column 40 and the screen content was moved;       |
-|afterwards the terminal was asked where the cursor is, and an X was written.    |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                      [X]  <- X should be between the brackets  |
-|                                                                                |
-|                                                                                |
-|Correct answer:      row 12, column 40                                          |
-|Terminal answered:   row 12, column 40                                          |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Scrolling the content leaves the cursor where it was on tmux inside xterm (test demo)](../media/91/91710101b1971587dc6160c0a4e7f88d105693ebcb3e089c51a667776fd74003.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1643,9 +1135,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1658,7 +1150,11 @@ A program can move the cursor to the start of the next row with a single code, d
 
 **What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
 
-![Going to the start of the next row in one step on tmux inside xterm (test demo)](../media/c6/c645d07e2656f8c4f9fd3cf42a2b193d5778245079b881b9e843cff9b1ae79f6.png)
+![Going to the start of the next row in one step on tmux inside xterm (test demo)](../media/61/6186d7496abd29f5d0f462877bbb9533160bad653c3c168ed0c016c8e17fabc1.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
 
@@ -1666,9 +1162,10 @@ A program can move the cursor to the start of the next row with a single code, d
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1680,7 +1177,11 @@ A program can step the cursor up one row in the same column with a single code, 
 
 **What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
 
-![Stepping the cursor up one row on tmux inside xterm (test demo)](../media/97/9748377d5c7e993621fe42ba342b63fc26f0167a0100556b5af79f7d51b506c8.png)
+![Stepping the cursor up one row on tmux inside xterm (test demo)](../media/ac/ac447e77c46e2bcdd6ee576f382cdfef04b721e5a619eab7e816f1ee301d1bfb.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/scroll/ri-moves-cursor-up-one-line/README.md)
 
@@ -1688,9 +1189,10 @@ A program can step the cursor up one row in the same column with a single code, 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1702,43 +1204,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on tmux inside xterm (test demo)](../media/dc/dc2c42aeb486c6909a5acde3aef1da635f58c18c2c6d75a576f7f8b0c2720d11.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Bold text                                                                       |
-|                                                                                |
-|The word between the brackets below was written with this style switched on;    |
-|the words around it were written without it.                                    |
-|                                                                                |
-|         normal text [BOLD] normal text                                         |
-|                                                                                |
-|                                                                                |
-|The bracketed word should look brighter or thicker than the rest of the row.    |
-|If it looks just like the words around it, bold is not supported.               |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Bold text on tmux inside xterm (test demo)](../media/ce/ce172d2e41ea7ee57caaa76ca14cab8e4425054abc7ba76ab198a88e4cec9d60.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1750,9 +1216,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1767,43 +1233,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on tmux inside xterm (test demo)](../media/ab/ab3b1d993968d7602ebcdb4941122e0c8de6ef4c47d45f279a579b3512d0a98d.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Underlined text                                                                 |
-|                                                                                |
-|The word between the brackets below was written with this style switched on;    |
-|the words around it were written without it.                                    |
-|                                                                                |
-|         normal text [UNDERLINED] normal text                                   |
-|                                                                                |
-|                                                                                |
-|The bracketed word should have a line under it; the rest of the row should not. |
-|If it has no line under it, underlining is not supported.                       |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Underlined text on tmux inside xterm (test demo)](../media/7f/7fa9597cf0c9850510328b82a7aa4c828624c7e5581d491220898112da68b8b6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1815,9 +1245,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1826,51 +1256,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-sgr-sgr-five-selects-blink"></a>
 
-## ✅ Blinking text
+## ✅ (animation not verified) Blinking text
 
 A program can make whatever it writes next blink, until it switches blinking off again. It is used sparingly for alarms and urgent messages.
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+![Blinking text on tmux inside xterm (test demo)](../media/3e/3e74f5498205c4249a6e7ea2c2a9acaf4aeb3a24fc18a69150c9bc36424b028d.gif)
 
-![Blinking text on tmux inside xterm (test demo)](../media/20/20d82ce92cd120cfd1a52de78c928b50b958b1c79e1d598142511dd3c1dbb42e.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Blinking text                                                                   |
-|                                                                                |
-|The word between the brackets below was written with this style switched on;    |
-|the words around it were written without it.                                    |
-|                                                                                |
-|         normal text [BLINKING] normal text                                     |
-|                                                                                |
-|                                                                                |
-|The bracketed word should flash on and off; watch the animation.                |
-|If it stays steady and looks like the rest, blinking is not supported.          |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+*Change seen during 4.0 seconds (target region).*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1882,12 +1276,12 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
-- Picture check for snapshot default: visual-unconfirmed (No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.).
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1899,43 +1293,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on tmux inside xterm (test demo)](../media/72/727d1234d92bdbb0665fde5315afd7dd150b3fc08985d28e4623d12fe3ffde8a.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Reverse-video text                                                              |
-|                                                                                |
-|The word between the brackets below was written with this style switched on;    |
-|the words around it were written without it.                                    |
-|                                                                                |
-|         normal text [REVERSED] normal text                                     |
-|                                                                                |
-|                                                                                |
-|The bracketed word should be a solid block with the colours swapped.            |
-|If it looks like the words around it, reverse video is not supported.           |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Reverse-video text on tmux inside xterm (test demo)](../media/33/33965b2d758f8afd9714435411be407acbd676046eb8ca2d10f2582c6eca3baf.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1947,9 +1305,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1958,51 +1316,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-sgr-sgr-zero-cancels-all-renditions"></a>
 
-## ✅ Switching all text styles off at once
+## ✅ (animation not verified) Switching all text styles off at once
 
 A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. Nearly every program that uses styled text sends it after each styled word, so a terminal that misses it leaves everything after highlighted.
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+![Switching all text styles off at once on tmux inside xterm (test demo)](../media/3b/3bb390b4576596f298cc3fc756e34cf5e2fabc3eafb42e687c9a54923397f5b0.gif)
 
-![Switching all text styles off at once on tmux inside xterm (test demo)](../media/f1/f1cf069334ca8bc3f20d21e620717cc12126a3777a2eeff95b2650f79e1a815e.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Switching all text styles off at once                                           |
-|                                                                                |
-|Bold, underline, blink and reverse video were all switched on for the words in  |
-|brackets, then all switched off with one code before the rest.                  |
-|                                                                                |
-|         [ALL STYLES ON] plain text after the reset                             |
-|                                                                                |
-|                                                                                |
-|The bracketed words should flash; everything after them stays plain and steady. |
-|If the text after the bracket is still highlighted, the reset failed.           |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+*No change seen during 4.0 seconds (target region).*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2014,63 +1336,27 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
-- Picture check for snapshot default: visual-unconfirmed (No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.).
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-cancel-codes-clear-one-rendition"></a>
 
-## ✅ Switching one text style off
+## ✅ (animation not verified) Switching one text style off
 
 A program can switch off just one style, such as underline, while keeping the others, such as bold. Programs that nest styles, for example an underlined link inside bold text, rely on these codes to end one style without starting over.
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+![Switching one text style off on tmux inside xterm (test demo)](../media/1f/1f0aef0682268289f4f65fdc6e081444169c2bdd8fdc7b35629d79a94710bfc5.gif)
 
-![Switching one text style off on tmux inside xterm (test demo)](../media/4a/4a28c07b919293dd3b11a5b0113cded339b3dbec62fbd02dfc2e257da1984c13.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 22, column 1
-+--------------------------------------------------------------------------------+
-|Switching one text style off                                                    |
-|                                                                                |
-|Each row switched styles on for ALL ON, then one style off for the rest.        |
-|                                                                                |
-|Bold, underline, reverse; then not bold:         ALL ON NOT BOLD                |
-|Bold, underline, reverse; then not underlined:   ALL ON NOT UNDERLINED          |
-|Bold, underline, reverse; then not reversed:     ALL ON NOT REVERSED            |
-|Blinking; then steady:                           BLINKING STEADY                |
-|                                                                                |
-|                                                                                |
-|On each row the words after ALL ON (or BLINKING) should have lost exactly       |
-|the style they name and kept the others.                                        |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+*No change seen during 4.0 seconds (target region).*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2082,15 +1368,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T042923Z-e66c`, primary cold run of a paired acquisition, recorded 2026-12-01T04:29:23Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
-- Picture check for snapshot default: visual-unconfirmed (No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.).
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2102,7 +1388,11 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on tmux inside xterm (test demo)](../media/85/8530419f720f31ecfcbe7b5a69d8b0399e70f60a5eb2e0a87cc5bb83d513e052.png)
+![Setting a tab stop on tmux inside xterm (test demo)](../media/ea/ea38b44adf96fea39eb3feb9db26dceea4f78367f40e1c91bd6ee9a6e388564f.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
 
@@ -2110,9 +1400,10 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2124,7 +1415,11 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop on tmux inside xterm (test demo)](../media/e8/e86bad6e6169623d991a34b4345bc93e2445c0fa8354581754f8f2baff8bb208.png)
+![Removing one tab stop on tmux inside xterm (test demo)](../media/15/158692a66b86ba033c081a0646a1a81f4b567d5055400b2ee6ec53bb9e894ee1.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-zero-clears-stop-at-cursor/README.md)
 
@@ -2132,9 +1427,10 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2146,7 +1442,11 @@ When a program sends the code for removing tab stops without a number, the termi
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop with the short form on tmux inside xterm (test demo)](../media/fd/fd70191bd6349366d8f263ee15d2d84c3f7a31ccecacd2c8ef0d80bac7d4f549.png)
+![Removing one tab stop with the short form on tmux inside xterm (test demo)](../media/6e/6ec9fa7b4e0b8bd00c88cd615d3457fe4fb46aee3d36e54ccb0c6020419e5edf.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-no-parameter-means-zero/README.md)
 
@@ -2154,9 +1454,10 @@ When a program sends the code for removing tab stops without a number, the termi
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2168,7 +1469,11 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 **What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
 
-![Removing all tab stops on tmux inside xterm (test demo)](../media/37/37ee8068c84424835bc6d010d2cf740b81e88040247f80bad1d1c2902eff06ac.png)
+![Removing all tab stops on tmux inside xterm (test demo)](../media/54/54d84f56e3475dcb19c99ab083355acab714cd10c36f7374248ad9a865e92872.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-three-clears-all-stops/README.md)
 
@@ -2176,9 +1481,10 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011022Z-ee82`, whole run, recorded 2026-11-16T01:10:22Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2214,11 +1520,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T042923Z-e66c`: primary cold run of a paired acquisition · no level limit · 23 behaviours
+- Run `2026-12-19T112059Z-0898`: single session with resets between cases · no level limit · 26 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -2229,14 +1535,14 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
-- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 2904649)`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3832080)`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
-- tmux keeps its own copy of the screen, and ttest read that copy out of band (capture-pane) after the terminal had answered a query that came after everything the test had written. On this instance ttest drew a known screen and checked that the capture reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents and the bold, underline, blink, reverse and invisible attributes were read from tmux's model, not from what xterm drew. A capture was used only when every character in it was printable ASCII, so other characters were not read this way; colours in the capture were ignored, and tmux keeps no record of protected cells.
-- Run `2026-11-16T011022Z-ee82`: whole run · no level limit · 28 behaviours
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-19T112047Z-fb37`: single session with resets between cases · no level limit · 25 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -2247,11 +1553,13 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3831550)`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
 
 </details>
 
@@ -2261,18 +1569,6 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 
 | test | expected | got |
 |---|---|---|
-| `ecma-48/edit/ich-inserts-blank-characters#by-count` | unobservable | pass |
-| `ecma-48/edit/ich-inserts-blank-characters#no-parameter` | unobservable | pass |
-| `ecma-48/edit/dch-deletes-characters#by-count` | unobservable | pass |
-| `ecma-48/edit/dch-deletes-characters#no-parameter` | unobservable | pass |
-| `ecma-48/edit/il-inserts-blank-lines#by-count` | unobservable | pass |
-| `ecma-48/edit/il-inserts-blank-lines#no-parameter` | unobservable | pass |
-| `ecma-48/edit/il-inserts-blank-lines#demo` | unobservable | pass |
-| `ecma-48/edit/dl-deletes-lines#by-count` | unobservable | pass |
-| `ecma-48/edit/dl-deletes-lines#no-parameter` | unobservable | pass |
-| `ecma-48/edit/dl-deletes-lines#demo` | unobservable | pass |
-| `ecma-48/edit/irm-inserts-written-characters#insert` | unobservable | pass |
-| `ecma-48/edit/irm-inserts-written-characters#reset-replaces` | unobservable | pass |
 | `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` | unobservable | pass |
 | `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` | unobservable | pass |
 | `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` | unobservable | pass |
@@ -2308,5 +1604,17 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 | `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` | unobservable | pass |
 | `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` | unobservable | pass |
 | `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` | unobservable | pass |
+| `ecma-48/edit/ich-inserts-blank-characters#by-count` | unobservable | pass |
+| `ecma-48/edit/ich-inserts-blank-characters#no-parameter` | unobservable | pass |
+| `ecma-48/edit/dch-deletes-characters#by-count` | unobservable | pass |
+| `ecma-48/edit/dch-deletes-characters#no-parameter` | unobservable | pass |
+| `ecma-48/edit/il-inserts-blank-lines#by-count` | unobservable | pass |
+| `ecma-48/edit/il-inserts-blank-lines#no-parameter` | unobservable | pass |
+| `ecma-48/edit/il-inserts-blank-lines#demo` | unobservable | pass |
+| `ecma-48/edit/dl-deletes-lines#by-count` | unobservable | pass |
+| `ecma-48/edit/dl-deletes-lines#no-parameter` | unobservable | pass |
+| `ecma-48/edit/dl-deletes-lines#demo` | unobservable | pass |
+| `ecma-48/edit/irm-inserts-written-characters#insert` | unobservable | pass |
+| `ecma-48/edit/irm-inserts-written-characters#reset-replaces` | unobservable | pass |
 
 Prerequisite-blocked: 0. These cases did not execute; they are neither passes nor measured terminal failures.

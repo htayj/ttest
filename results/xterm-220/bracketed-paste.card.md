@@ -2,7 +2,7 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT220 (decTerminalID 220), in an 80×24 window. It stands in for a real VT220, which ttest cannot run.
 
-The newest results recorded outcomes for 3 behaviours: 2 pass, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 3 behaviours: 3 pass.
 
 <sub>Verification of the rules themselves: 2 verified; 1 awaiting re-verification.</sub>
 
@@ -18,7 +18,7 @@ This card covers all 3 behaviours in [Bracketed paste (DECSET 2004) and xterm re
 |---|---|---|
 | ✅ pass | [Marking pasted text](#bracketed-paste-events-paste-wraps-when-enabled) | A real clipboard paste inserts two leading spaces, paste me, and two trailing spaces. |
 | ✅ pass | [Leaving pasted text unmarked](#bracketed-paste-events-paste-unwrapped-when-disabled) | A real clipboard paste inserts two leading spaces, paste me, and two trailing spaces. |
-| ❔ not checked yet | [Asking to have pasted text marked as pasted](#bracketed-paste-modes-bracketed-paste-mode-is-stored) | Shells and editors can ask the terminal to mark text that is pasted, as opposed to typed, with an invisible code before and after it.<br>*The terminal could not report the setting this test checks.* |
+| ✅ pass | [Asking to have pasted text marked as pasted](#bracketed-paste-modes-bracketed-paste-mode-is-stored) | Shells and editors can ask the terminal to mark text that is pasted, as opposed to typed, with an invisible code before and after it. |
 
 <a id="bracketed-paste-events-paste-wraps-when-enabled"></a>
 
@@ -28,7 +28,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on xterm acting as a VT220 (test demo)](../media/a4/a44504310579a8e2e2ab4c60c2aa1ac0a247f8152acdade3936616d13074f925.png)
+![Marking pasted text on xterm acting as a VT220 (test demo)](../media/5e/5eae51192b6661d52a5313621dc97cf18c344c4e6709a0d781bf94daefcd3afc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -36,13 +36,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/bracketed-paste/events/paste-wraps-when-enabled/README.md)
 
-<sub>`bracketed-paste/events/paste-wraps-when-enabled` · status verified · tests `bracketed-paste/events/paste-wraps-when-enabled#demo` ✅</sub>
+<sub>`bracketed-paste/events/paste-wraps-when-enabled` · status verified · tests `bracketed-paste/events/paste-wraps-when-enabled#scored` ✅, `bracketed-paste/events/paste-wraps-when-enabled#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T100753Z-0bb3`, primary cold run of a paired acquisition, recorded 2026-11-18T10:07:53Z, level limit 2.
-- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 97f9d8035c7f5342d95ca861139a80348e1ea42b2cfc489e419da50a835dd00c.
+- Run `2026-12-19T115155Z-80db`, single session with resets between cases, recorded 2026-12-19T11:51:55Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3b18d4c64dbbab00c7d8fab342127a076e0f54a29462258256da6701589b2091.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -55,7 +55,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on xterm acting as a VT220 (test demo)](../media/fc/fcf8cabd6318ab5ff6746bfdaa0dfe3627bf5a742a78b6d1900047473e96aae9.png)
+![Leaving pasted text unmarked on xterm acting as a VT220 (test demo)](../media/50/508be5ed32336357e4b4f695271854364d1e3a4f048c5954c7fd4ef2e16f2ce1.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -63,45 +63,40 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/bracketed-paste/events/paste-unwrapped-when-disabled/README.md)
 
-<sub>`bracketed-paste/events/paste-unwrapped-when-disabled` · status verified · tests `bracketed-paste/events/paste-unwrapped-when-disabled#demo` ✅</sub>
+<sub>`bracketed-paste/events/paste-unwrapped-when-disabled` · status verified · tests `bracketed-paste/events/paste-unwrapped-when-disabled#scored` ✅, `bracketed-paste/events/paste-unwrapped-when-disabled#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T100843Z-11ef`, primary cold run of a paired acquisition, recorded 2026-11-18T10:08:43Z, level limit 2.
-- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 97f9d8035c7f5342d95ca861139a80348e1ea42b2cfc489e419da50a835dd00c.
+- Run `2026-12-19T115155Z-80db`, single session with resets between cases, recorded 2026-12-19T11:51:55Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3b18d4c64dbbab00c7d8fab342127a076e0f54a29462258256da6701589b2091.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="bracketed-paste-modes-bracketed-paste-mode-is-stored"></a>
 
-## ❔ Asking to have pasted text marked as pasted
+## ✅ Asking to have pasted text marked as pasted
 
 Shells and editors can ask the terminal to mark text that is pasted, as opposed to typed, with an invisible code before and after it. The program can then insert pasted text as it is, instead of running each pasted line as a command or re-indenting it. Programs switch this on when they start and off when they exit.
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on xterm acting as a VT220 (test demo)](../media/60/60a7504ef7e61fca7bf00771176357041d5b916af62774633d65203bd798af4c.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the terminal could not report the setting this test checks
+![Asking to have pasted text marked as pasted on xterm acting as a VT220 (test demo)](../media/90/903c1fad64047163b0bc5d8d3845187101ec11aa2a7811676c083f1c4ae74825.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/bracketed-paste/modes/bracketed-paste-mode-is-stored/README.md)
 
-<sub>`bracketed-paste/modes/bracketed-paste-mode-is-stored` · status Awaiting re-verification (recorded: verified) · tests `bracketed-paste/modes/bracketed-paste-mode-is-stored#demo` ❔</sub>
+<sub>`bracketed-paste/modes/bracketed-paste-mode-is-stored` · status Awaiting re-verification (recorded: verified) · tests `bracketed-paste/modes/bracketed-paste-mode-is-stored#stored` ✅, `bracketed-paste/modes/bracketed-paste-mode-is-stored#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T100932Z-73a2`, primary cold run of a paired acquisition, recorded 2026-11-18T10:09:32Z, level limit 2.
-- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 97f9d8035c7f5342d95ca861139a80348e1ea42b2cfc489e419da50a835dd00c.
-- Note from test `bracketed-paste/modes/bracketed-paste-mode-is-stored#demo`: no route: needs one of :decrqm
+- Run `2026-12-19T115155Z-80db`, single session with resets between cases, recorded 2026-12-19T11:51:55Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3b18d4c64dbbab00c7d8fab342127a076e0f54a29462258256da6701589b2091.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -124,8 +119,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| bracketed-paste | — (2/2, n<10) | 66.7% (2/3) | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 0 |
-| bracketed-paste (own) | — (2/2, n<10) | 66.7% (2/3) | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 0 |
+| bracketed-paste | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bracketed-paste (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -138,11 +133,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-18T100932Z-73a2`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
+- Run `2026-12-19T115155Z-80db`: single session with resets between cases · no level limit · 3 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -153,48 +148,12 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T100843Z-11ef`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T100753Z-0bb3`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 
 </details>

@@ -28,23 +28,25 @@ Programs can briefly hold visible updates while drawing. This example turns that
 
 **What you should see:** The terminal answer should say the switch is reset (2), matching Correct answer. The scored check also asks while the switch is set.
 
-![Remembering the screen-update switch on xterm acting as a colour VT525 (test demo)](../media/b1/b111b3c8c73f5b7fb9faf14a0d3613f07a56cc5acaad3b4f19c5c342b6b18856.png)
+![Remembering the screen-update switch on xterm acting as a colour VT525 (test demo)](../media/41/4159f0cb21e4f4ef6e3c5c2407303d06da1e9bbaaaaac7c40382c45e5774b643.png)
 
 **What went wrong**
 
+- Test *stored*: expected the terminal to report mode `?2026` as set; it said it does not recognise that mode
 - Test *demo*: expected the terminal to report mode `?2026` as set; it said it does not recognise that mode
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/synchronized-output-2026/modes/sync-mode-is-stored/README.md)
 
-<sub>`synchronized-output-2026/modes/sync-mode-is-stored` · status draft · tests `synchronized-output-2026/modes/sync-mode-is-stored#demo` ❌</sub>
+<sub>`synchronized-output-2026/modes/sync-mode-is-stored` · status draft · tests `synchronized-output-2026/modes/sync-mode-is-stored#stored` ❌, `synchronized-output-2026/modes/sync-mode-is-stored#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T202857Z-edee`, primary cold run of a paired acquisition, recorded 2026-11-18T20:28:57Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1471036fa528d63589c9092439ba951cb75bd139a145d2db3d7bdaa1cfd2beac.
+- Run `2026-12-19T122349Z-bc22`, single session with resets between cases, recorded 2026-12-19T12:23:49Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
+- Exact check for test `synchronized-output-2026/modes/sync-mode-is-stored#stored`: expected `(:MODE (:DEC 2026) :SET)`; observed `(:MODE (:DEC 2026) :NOT-RECOGNISED 0)`
 - Exact check for test `synchronized-output-2026/modes/sync-mode-is-stored#demo`: expected `(:MODE (:DEC 2026) :SET)`; observed `(:MODE (:DEC 2026) :NOT-RECOGNISED 0)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -58,23 +60,25 @@ Holding the visible picture must not stop the terminal reading drawing instructi
 
 **What you should see:** ABC appears on row 5 after release. Terminal answered should report row 5, column 13; that answer was collected before the hold was released.
 
-![Drawing commands still run while updates are held on xterm acting as a colour VT525 (test demo)](../media/0b/0be5a496c2b39ce9ff4c4ce2bf264ecb3030348b324bcd799055257fdc7e3e6c.png)
+![Drawing commands still run while updates are held on xterm acting as a colour VT525 (test demo)](../media/58/58b0981aa0d30c5c054db4baf673ad0042300ac42ff1adf9fafc23f7cc1873df.png)
 
 **What went wrong**
 
+- Test *cpr-during-hold*: expected the terminal to report mode `?2026` as set; it said it does not recognise that mode
 - Test *demo*: expected the terminal to report mode `?2026` as set; it said it does not recognise that mode
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/synchronized-output-2026/reports/sync-keeps-parser-running/README.md)
 
-<sub>`synchronized-output-2026/reports/sync-keeps-parser-running` · status draft · tests `synchronized-output-2026/reports/sync-keeps-parser-running#demo` ❌</sub>
+<sub>`synchronized-output-2026/reports/sync-keeps-parser-running` · status draft · tests `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold` ❌, `synchronized-output-2026/reports/sync-keeps-parser-running#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T202950Z-f7d4`, primary cold run of a paired acquisition, recorded 2026-11-18T20:29:50Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1471036fa528d63589c9092439ba951cb75bd139a145d2db3d7bdaa1cfd2beac.
+- Run `2026-12-19T122349Z-bc22`, single session with resets between cases, recorded 2026-12-19T12:23:49Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
+- Exact check for test `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold`: expected `(:MODE (:DEC 2026) :SET)`; observed `(:MODE (:DEC 2026) :NOT-RECOGNISED 0)`
 - Exact check for test `synchronized-output-2026/reports/sync-keeps-parser-running#demo`: expected `(:MODE (:DEC 2026) :SET)`; observed `(:MODE (:DEC 2026) :NOT-RECOGNISED 0)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -88,32 +92,47 @@ A program can finish drawing a replacement picture before showing it. This demo 
 
 **What you should see:** The before image and held animation should show red WAIT. After explicit release, green DONE should appear in the released animation. Read actual capture timestamps; early change is an observation, not a claim about a universal timeout.
 
-![Hold keeps WAIT; explicit release shows DONE on xterm acting as a colour VT525 (test demo)](../media/c8/c8d5d02c2247c5523a07a0d6c47ecc26ad592dd57f86627485cf2e476ca7d337.gif)
+![Hold keeps WAIT; explicit release shows DONE on xterm acting as a colour VT525 (test held-frame)](../media/c1/c1f1a3cb956bebbbe3570959dc00f74ac9e608aa87dde7fdff8b26f48612cd10.gif)
 
-*No change seen during 0.1 seconds (target region).*
+*No change seen during 0.2 seconds (target region).*
+
+![Hold keeps WAIT; explicit release shows DONE on xterm acting as a colour VT525 (test held-frame)](../media/58/58cb7beaeb22d8219ce2768936113e5649eccaf7ab74b93d9eb750dd677677f7.gif)
+
+*No change seen during 0.2 seconds (target region).*
+
+![Hold keeps WAIT; explicit release shows DONE on xterm acting as a colour VT525 (test held-frame)](../media/2c/2c3947ea4fa55ca9dc4baa90bf06f6d7af72e432f055ca261f01db6960865248.png)
 
 ![Hold keeps WAIT; explicit release shows DONE on xterm acting as a colour VT525 (test demo)](../media/32/3225e8e503ce30a6086c64aa98abc9c19add536ebc241f9f0a07d9e3e7be36a9.gif)
 
-*No change seen during 0.1 seconds (target region).*
+*No change seen during 0.2 seconds (target region).*
 
-![Hold keeps WAIT; explicit release shows DONE on xterm acting as a colour VT525 (test demo)](../media/c0/c0a1752b13cb8c2ec5a6fae18deef3d8d5f761080225df9b54056c7cbad4d016.png)
+![Hold keeps WAIT; explicit release shows DONE on xterm acting as a colour VT525 (test demo)](../media/32/3225e8e503ce30a6086c64aa98abc9c19add536ebc241f9f0a07d9e3e7be36a9.gif)
+
+*No change seen during 0.2 seconds (target region).*
+
+![Hold keeps WAIT; explicit release shows DONE on xterm acting as a colour VT525 (test demo)](../media/2c/2c3947ea4fa55ca9dc4baa90bf06f6d7af72e432f055ca261f01db6960865248.png)
 
 **What went wrong**
 
+- Test *held-frame*: expected the terminal to report mode `?2026` as reset; it said it does not recognise that mode
 - Test *demo*: expected the terminal to report mode `?2026` as reset; it said it does not recognise that mode
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/synchronized-output-2026/rendering/sync-holds-until-explicit-release/README.md)
 
-<sub>`synchronized-output-2026/rendering/sync-holds-until-explicit-release` · status draft · tests `synchronized-output-2026/rendering/sync-holds-until-explicit-release#demo` ❌</sub>
+<sub>`synchronized-output-2026/rendering/sync-holds-until-explicit-release` · status draft · tests `synchronized-output-2026/rendering/sync-holds-until-explicit-release#held-frame` ❌, `synchronized-output-2026/rendering/sync-holds-until-explicit-release#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T203047Z-ac77`, primary cold run of a paired acquisition, recorded 2026-11-18T20:30:47Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1471036fa528d63589c9092439ba951cb75bd139a145d2db3d7bdaa1cfd2beac.
+- Run `2026-12-19T122349Z-bc22`, single session with resets between cases, recorded 2026-12-19T12:23:49Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
+- Exact check for test `synchronized-output-2026/rendering/sync-holds-until-explicit-release#held-frame`: expected `(:MODE (:DEC 2026) :RESET)`; observed `(:MODE (:DEC 2026) :NOT-RECOGNISED 0)`
 - Exact check for test `synchronized-output-2026/rendering/sync-holds-until-explicit-release#demo`: expected `(:MODE (:DEC 2026) :RESET)`; observed `(:MODE (:DEC 2026) :NOT-RECOGNISED 0)`
+- Picture check for snapshot before: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot held: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot released: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot before: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot held: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot released: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -152,11 +171,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-18T203047Z-ac77`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
+- Run `2026-12-19T122349Z-bc22`: single session with resets between cases · no level limit · 3 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -167,48 +186,12 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:answered`
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:refused`
-- level limit (--max-level): `5`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Run `2026-11-18T202950Z-f7d4`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>65;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:refused`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Run `2026-11-18T202857Z-edee`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>65;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:refused`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 
 </details>

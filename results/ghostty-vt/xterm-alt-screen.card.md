@@ -2,13 +2,13 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-The newest results recorded outcomes for 5 behaviours: 5 pass.
+The newest results recorded outcomes for 6 behaviours: 5 pass, 1 fail.
 
-<sub>Verification of the rules themselves: 5 awaiting re-verification.</sub>
+<sub>Verification of the rules themselves: 5 awaiting re-verification; 1 draft.</sub>
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `xterm-alt-screen`</sub>
 
-This card covers 5 of the 6 behaviours in [XTerm alternate screen buffer (47, 1046-1049, ED 3)](../../library/README.md#xterm-alt-screen). The other one has not been run on libghostty-vt, Ghostty's terminal library (no window) for this card.
+This card covers all 6 behaviours in [XTerm alternate screen buffer (47, 1046-1049, ED 3)](../../library/README.md#xterm-alt-screen).
 
 ## Summary
 
@@ -19,6 +19,7 @@ This card covers 5 of the 6 behaviours in [XTerm alternate screen buffer (47, 10
 | ✅ pass | [The shell's text comes back after a full-screen program exits](#xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit) | While a full-screen program such as an editor runs on the second screen, the shell's text is kept safe on the first. |
 | ✅ pass | [Leaving the second screen wipes it behind you](#xterm-alt-screen-alt-screen-1047-clears-alternate-screen-on-exit) | One of the ways to switch to the second screen wipes it on the way out. |
 | ✅ pass | [Remembering the cursor position with the screen-switching codes](#xterm-alt-screen-alt-screen-1048-saves-and-restores-cursor) | Some terminal descriptions save and restore the cursor with the same family of codes that switch screens, but without switching. |
+| ❌ fail | [Clearing scrollback without clearing the screen](#xterm-alt-screen-alt-screen-ed-three-erases-saved-lines) | One line scrolls off the top of the screen. |
 
 <a id="xterm-alt-screen-alt-screen-1049-saves-and-restores-cursor"></a>
 
@@ -76,8 +77,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T210218Z-0ea0`, reference run, recorded 2026-11-20T21:02:18Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-12-19T092322Z-cafb`, reference run, recorded 2026-12-19T09:23:22Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -139,8 +140,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T210218Z-0ea0`, reference run, recorded 2026-11-20T21:02:18Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-12-19T092322Z-cafb`, reference run, recorded 2026-12-19T09:23:22Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -202,8 +203,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T210218Z-0ea0`, reference run, recorded 2026-11-20T21:02:18Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-12-19T092322Z-cafb`, reference run, recorded 2026-12-19T09:23:22Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -265,8 +266,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T210218Z-0ea0`, reference run, recorded 2026-11-20T21:02:18Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-12-19T092322Z-cafb`, reference run, recorded 2026-12-19T09:23:22Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -328,9 +329,116 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T210218Z-0ea0`, reference run, recorded 2026-11-20T21:02:18Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-12-19T092322Z-cafb`, reference run, recorded 2026-12-19T09:23:22Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="xterm-alt-screen-alt-screen-ed-three-erases-saved-lines"></a>
+
+## ❌ Clearing scrollback without clearing the screen
+
+One line scrolls off the top of the screen. Before clearing scrollback, scrolling up shows it again. After clearing scrollback, the same scroll leaves the current page in place.
+
+**What you should see:** LIVE and GUARD stay on the screen after the clear. The caption shows the text pasted from the first row after scrolling up: LIVE, not the OLD line that was there before the clear.
+
+![Clearing scrollback without clearing the screen on libghostty-vt, Ghostty's terminal library (no window) (test saved-line-cleared)](../media/bf/bf4563ba341908ddec8b03dadc8392a22b694bef1d67229fe4c39d1e93e235f5.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test saved-line-cleared)</summary>
+
+```
+24 rows x 80 columns; cursor at row 24, column 1
++--------------------------------------------------------------------------------+
+|LIVE                                                                            |
+|GUARD                                                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+![Clearing scrollback without clearing the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/3b/3bde254d50dea3982b0e2ea2310e915b26f5196dece3e102c2320cf4bd64a728.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 70
++--------------------------------------------------------------------------------+
+|LIVE                                                                            |
+|GUARD                                                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Clearing scrollback without clearing the screen                                 |
+|                                                                                |
+|Scrolling up showed OLD before the clear. The same scroll now shows:            |
+|                                                                                |
+|Text pasted from the first row: (not checked: an earlier step failed)           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *saved-line-cleared*: expected the terminal to send the text `OLD`; it sent `ESC [ 5 ; 2 ~`
+- Test *demo*: expected the terminal to send the text `OLD`; it sent `ESC [ 5 ; 2 ~`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/xterm-alt-screen/alt-screen/ed-three-erases-saved-lines/README.md)
+
+<sub>`xterm-alt-screen/alt-screen/ed-three-erases-saved-lines` · status draft · tests `xterm-alt-screen/alt-screen/ed-three-erases-saved-lines#saved-line-cleared` ❌, `xterm-alt-screen/alt-screen/ed-three-erases-saved-lines#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T092322Z-cafb`, reference run, recorded 2026-12-19T09:23:22Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Exact check for test `xterm-alt-screen/alt-screen/ed-three-erases-saved-lines#saved-line-cleared`: expected `(:INPUT (:UTF8 "OLD"))`; input bytes `ESC [ 5 ; 2 ~ (fail) [hex: 1B 5B 35 3B 32 7E] (gui)`
+- Exact check for test `xterm-alt-screen/alt-screen/ed-three-erases-saved-lines#demo`: expected `(:INPUT (:UTF8 "OLD"))`; input bytes `ESC [ 5 ; 2 ~ (fail) [hex: 1B 5B 35 3B 32 7E] (gui)`
+- Picture check for snapshot viewport-after-clear: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -353,8 +461,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-alt-screen | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-alt-screen (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-alt-screen | — (5/6, n<10) | 100% (6/6) | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 |
+| xterm-alt-screen (own) | — (5/6, n<10) | 100% (6/6) | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -367,11 +475,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-20T210218Z-0ea0`: reference run · no level limit · 5 behaviours
+- Run `2026-12-19T092322Z-cafb`: reference run · no level limit · 6 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`

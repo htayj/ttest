@@ -2,23 +2,20 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT520 (decTerminalID 520), in an 80×24 window. It stands in for a real VT520, which ttest cannot run.
 
-The newest results recorded outcomes for 66 behaviours: 66 pass.
+The newest results recorded outcomes for 49 behaviours: 49 pass.
 
-<sub>Verification of the rules themselves: 19 verified; 47 awaiting re-verification.</sub>
+<sub>Verification of the rules themselves: 2 verified; 47 awaiting re-verification.</sub>
 
 <sub>ttest scorecard · terminal `xterm-520` 412 · standard `xterm`</sub>
 
 Scope: declared claim.
 
-This card covers 66 of the 71 behaviours in [XTerm extensions (xterm-originated control functions, modes and protocols)](../../library/README.md#xterm). The other 5 have not been run on xterm acting as a VT520 for this card. The overview compares only this standard's own rules; this card covers all 7 of them.
+This card covers 49 of the 71 behaviours in [XTerm extensions (xterm-originated control functions, modes and protocols)](../../library/README.md#xterm). The other 22 have not been run on xterm acting as a VT520 for this card. The overview compares only this standard's own rules; this card covers all 7 of them.
 
 ## Summary
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ✅ pass | [Jumping the cursor to a row and column](#ecma-48-cursor-cup) | A program can tell the terminal to move the cursor straight to a given row and column, counted from 1 at the top-left corner. |
-| ✅ pass | [Leaving out the row or column of a cursor jump](#ecma-48-cursor-cup-default-parameters) | When a program leaves a number out of a cursor jump, the terminal uses 1 in its place: with no numbers at all the cursor goes to the top-left corner, and with no column it goes to column 1. |
-| ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
 | ✅ pass | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
 | ✅ pass | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again. |
 | ✅ pass | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
@@ -36,26 +33,12 @@ This card covers 66 of the 71 behaviours in [XTerm extensions (xterm-originated 
 | ✅ pass | [Asking which risky features the user has allowed](#xterm-queries-xtqallowed-lists-allowed-features) | Some terminal features, such as reading the clipboard or the window title, can be misused, so users can switch them off. |
 | ✅ pass | [Saving the text style and getting it back later](#xterm-sgr-xtpushsgr-xtpopsgr-restore-attributes) | A program can save the current text style, such as bold or underlined, change it to write something, and then return to exactly the style it had, without having to remember what that style was. |
 | ✅ pass | [Backspacing from the start of a line into the line above](#xterm-wrap-xtrevwrap-backspace-returns-to-wrapped-line) | When a long command wraps onto a second line, deleting characters with backspace must be able to go back up into the first line. |
-| ✅ pass | [Reporting a mouse press and release](#xterm-mouse-events-normal-reports-press-release) | The terminal is asked to report clicks, then the left button is pressed and released at column 4, row 2. |
-| ✅ pass | [Finishing a mouse selection handshake](#xterm-mouse-events-highlight-handshake-completes) | The left button is held at column 4, row 2 over a line of text. |
-| ✅ pass | [Reporting motion only while a button is held](#xterm-mouse-events-button-motion-requires-button) | A move without a button produces no input. |
-| ✅ pass | [Reporting motion without a held button](#xterm-mouse-events-any-motion-reports-movement) | After positioning the pointer, the terminal is asked for all motion events. |
-| ✅ pass | [Encoding a distant mouse column as UTF-8](#xterm-mouse-events-utf8-encodes-coordinates) | The window is widened to 120 columns. |
-| ✅ pass | [Distinguishing mouse press from release](#xterm-mouse-events-sgr-encodes-press-release) | A left click at column 4, row 2 uses decimal coordinates. |
-| ✅ pass | [Writing mouse coordinates as decimal numbers](#xterm-mouse-events-urxvt-encodes-coordinates) | A left click at column 4, row 2 produces decimal button values 32 for press and 35 for release, followed by the column and row. |
-| ✅ pass | [Reporting mouse position in pixels](#xterm-mouse-events-sgr-pixel-uses-text-pixels) | The left button is clicked at pixel x=20, y=12 relative to the text area. |
-| ✅ pass | [Reporting when the window loses and regains focus](#xterm-mouse-events-focus-reports-transitions) | With mouse tracking disabled and focus notifications enabled independently, moving focus away reports ESC \[ O and bringing it back reports ESC \[ I. |
 | ✅ pass | [Turning mouse reporting on and off](#xterm-mouse-modes-mouse-tracking-modes-are-stored) | Programs such as editors, file managers and tmux ask the terminal to report mouse clicks and movement so the mouse can be used inside them. |
 | ✅ pass | [Only one kind of mouse reporting at a time](#xterm-mouse-modes-mouse-protocols-are-mutually-exclusive) | There are several kinds of mouse reporting: clicks only, clicks and dragging, or every movement. |
 | ✅ pass | [Choosing how mouse reports are spelled](#xterm-mouse-modes-mouse-encodings-are-mutually-exclusive) | Mouse reports can be spelled in several ways; the modern one (called SGR) works on any screen size, while older ones break on wide screens. |
 | ✅ pass | [Asking to be told when the window gains or loses focus](#xterm-mouse-modes-focus-event-mode-is-stored) | A program can ask the terminal to tell it when the user switches to or away from the terminal window. |
-| ✅ pass | [Spelling out Control-1](#xterm-modified-keys-encoding-modify-other-keys-level-one) | The program selects xterm keyboard level 1 and its usual report format. |
-| ✅ pass | [Telling Control-Space apart from a zero byte](#xterm-modified-keys-encoding-modify-other-keys-level-two) | The program selects xterm keyboard level 2 and its usual report format. |
-| ✅ pass | [Changing the spelling of Control-1](#xterm-modified-keys-encoding-format-other-keys-selects-csi-u) | The program selects xterm keyboard level 1 and its alternate report format. |
 | ✅ pass | [Asking the keyboard to report Ctrl and Alt combinations in full](#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) | Ordinarily a terminal cannot tell a program about some key combinations, such as Ctrl together with a digit or Ctrl+Shift+a letter. |
 | ✅ pass | [Asking for the keyboard setting through the general settings report](#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings. |
-| ✅ pass | [Marking pasted text](#bracketed-paste-events-paste-wraps-when-enabled) | A real clipboard paste inserts two leading spaces, paste me, and two trailing spaces. |
-| ✅ pass | [Leaving pasted text unmarked](#bracketed-paste-events-paste-unwrapped-when-disabled) | A real clipboard paste inserts two leading spaces, paste me, and two trailing spaces. |
 | ✅ pass | [Asking to have pasted text marked as pasted](#bracketed-paste-modes-bracketed-paste-mode-is-stored) | Shells and editors can ask the terminal to mark text that is pasted, as opposed to typed, with an invisible code before and after it. |
 | ✅ pass | [Copying to the clipboard from a program, and reading it back](#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard. |
 | ✅ pass | [Asking what colour a palette entry really is](#xterm-color-control-colour-osc-four-reports-palette-colour) | The basic colours that programs ask for by number, such as "red", look different on every terminal, because each has its own palette and users change it. |
@@ -82,82 +65,6 @@ This card covers 66 of the 71 behaviours in [XTerm extensions (xterm-originated 
 | ✅ pass | [Asking how much text would fit on the whole display](#xterm-winops-winops-xtwinops-19-reports-screen-in-characters) | A program can ask how many rows and columns of text would fit if the terminal window filled the whole display. |
 | ✅ pass | [Asking how big the text area and one character are in pixels](#xterm-winops-winops-xtwinops-14-16-report-pixel-sizes) | A program can ask how many pixels high and wide the text area is, and how big one character cell is. |
 | ✅ pass | [Asking whether the terminal window is open or minimised](#xterm-winops-winops-xtwinops-11-reports-window-state) | A program can ask whether the terminal's window is open on the screen or shrunk to an icon. |
-
-<a id="ecma-48-cursor-cup"></a>
-
-## ✅ Jumping the cursor to a row and column
-
-A program can tell the terminal to move the cursor straight to a given row and column, counted from 1 at the top-left corner. Full-screen programs such as text editors, file managers and status bars depend on it to put each piece of text exactly where it belongs.
-
-**What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
-
-![Jumping the cursor to a row and column on xterm acting as a VT520 (test demo)](../media/52/523849fbd22f2951a242dc28672c69219d0c5a3fe4ab953064c3c165802e4bc2.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/ecma-48/cursor/cup/README.md)
-
-<sub>`ecma-48/cursor/cup` · status verified · tests `ecma-48/cursor/cup#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T184558Z-70da`, primary cold run of a paired acquisition, recorded 2026-11-18T18:45:58Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="ecma-48-cursor-cup-default-parameters"></a>
-
-## ✅ Leaving out the row or column of a cursor jump
-
-When a program leaves a number out of a cursor jump, the terminal uses 1 in its place: with no numbers at all the cursor goes to the top-left corner, and with no column it goes to column 1. Programs and terminal libraries send these short forms all the time, for example to return to the top-left corner before redrawing the screen.
-
-**What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
-
-![Leaving out the row or column of a cursor jump on xterm acting as a VT520 (test demo)](../media/c3/c3f20008331f2244ff09b8a51809f476c8bffb9db3ee948dc0539c621a495d5d.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
-
-<sub>`ecma-48/cursor/cup-default-parameters` · status verified · tests `ecma-48/cursor/cup-default-parameters#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T185433Z-7587`, primary cold run of a paired acquisition, recorded 2026-11-18T18:54:33Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="ecma-48-reports-cpr-reply"></a>
-
-## ✅ Asking the terminal where the cursor is
-
-A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. Shells and line editors use it to find where a prompt ended, and full-screen programs use it to learn the size of the screen.
-
-**What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
-
-*No screenshot was captured for this behaviour in this run.*
-
-[Compare with the original](../../library/ecma-48/reports/cpr-reply/README.md)
-
-<sub>`ecma-48/reports/cpr-reply` · status verified · tests `ecma-48/reports/cpr-reply#reports-position` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T185808Z-4a6b`, primary cold run of a paired acquisition, recorded 2026-11-18T18:58:08Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-
-</details>
 
 <a id="ecma-48-sgr-sgr-one-selects-bold"></a>
 
@@ -501,7 +408,7 @@ A program can ask xterm which model it is imitating and which version it runs. x
 
 **What you should see:** The page asks for model and version information. Expected shows ESC \[ &gt; followed by three numbers separated by semicolons and a final c. Observed shows the actual coded reply on row 7. The numbers may differ from the labels, but there must be exactly three.
 
-![Three numbers in xterm's model and version answer on xterm acting as a VT520 (test demo)](../media/0b/0b2a91920966fb7612f0136bb677e2bb71389af77f7b43746797eb681e2c379c.png)
+![Three numbers in xterm's model and version answer on xterm acting as a VT520 (test demo)](../media/0a/0a622e81f45223d12479ad8bd7ce7abd92264525211ce5b8d6c6e4324ded2dbc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -509,13 +416,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm/queries/da2-has-three-parameters/README.md)
 
-<sub>`xterm/queries/da2-has-three-parameters` · status verified · tests `xterm/queries/da2-has-three-parameters#demo` ✅</sub>
+<sub>`xterm/queries/da2-has-three-parameters` · status verified · tests `xterm/queries/da2-has-three-parameters#omitted` ✅, `xterm/queries/da2-has-three-parameters#zero` ✅, `xterm/queries/da2-has-three-parameters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T182801Z-ec0a`, primary cold run of a paired acquisition, recorded 2026-11-18T18:28:01Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
+- Run `2026-12-19T121423Z-ab67`, single session with resets between cases, recorded 2026-12-19T12:14:23Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dbad3e71647151df60014fa53e423b11bbbc1fbf3c6ed9a3a0cb86d8935c3578.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -528,7 +435,7 @@ A physical terminal can have a factory identification number. xterm does not inv
 
 **What you should see:** Expected shows ESC P ! | followed by eight zeros and ESC backslash. Observed on row 7 should show the same coded answer. A different unit number or no answer does not match xterm's documented policy.
 
-![xterm's unit number is eight zeros on xterm acting as a VT520 (test demo)](../media/45/45128e15301c52fbf6e477715f2394c0f8ab094d89027868f773782b3f87ab64.png)
+![xterm's unit number is eight zeros on xterm acting as a VT520 (test demo)](../media/d6/d6cb7d9ae221be912f8ece4df37fdfc8cae1540fe44bce7fbe7f9c4277876d5e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -536,13 +443,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm/queries/da3-uses-zero-unit-id/README.md)
 
-<sub>`xterm/queries/da3-uses-zero-unit-id` · status verified · tests `xterm/queries/da3-uses-zero-unit-id#demo` ✅</sub>
+<sub>`xterm/queries/da3-uses-zero-unit-id` · status verified · tests `xterm/queries/da3-uses-zero-unit-id#omitted` ✅, `xterm/queries/da3-uses-zero-unit-id#zero` ✅, `xterm/queries/da3-uses-zero-unit-id#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T182922Z-9562`, primary cold run of a paired acquisition, recorded 2026-11-18T18:29:22Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
+- Run `2026-12-19T121423Z-ab67`, single session with resets between cases, recorded 2026-12-19T12:14:23Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dbad3e71647151df60014fa53e423b11bbbc1fbf3c6ed9a3a0cb86d8935c3578.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -555,7 +462,11 @@ A program can save the current value of particular terminal settings, change the
 
 **What you should see:** Wrapping at the right edge (setting 7) was on; it was saved, switched off and then restored. Asked afterwards, the terminal must answer "DECRQM says ?7 is set (1)" on the line "Terminal answered:", like the line "Correct answer:" above it. "reset (2)" means the saved value was not put back.
 
-![Saving terminal settings and putting them back later on xterm acting as a VT520 (test demo)](../media/ed/ed01fb9fd48a0dd9e6c8f369eb40a93cda3829afea3ec159babf496ebff11216.png)
+![Saving terminal settings and putting them back later on xterm acting as a VT520 (test demo)](../media/26/26aacf144651ff452e3dfec9157b4d63e14c786c073864cec642b7ea5287ca7e.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm/modes/xtsave-xtrestore-private-modes/README.md)
 
@@ -563,9 +474,10 @@ A program can save the current value of particular terminal settings, change the
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T121423Z-ab67`, single session with resets between cases, recorded 2026-12-19T12:14:23Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dbad3e71647151df60014fa53e423b11bbbc1fbf3c6ed9a3a0cb86d8935c3578.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -577,7 +489,11 @@ Terminals that can show pictures inside the text keep a set of colour slots for 
 
 **What you should see:** The terminal was asked how many colour slots it has for pictures. The line "Terminal answered:" must have the form of the line "Correct answer:" above it: ESC \[ ? 1 ;, a status number, and possibly ; and the number of slots, then S. Status 0 means success; xterm set up as a VT420, which has no picture support, answers ESC \[ ? 1 ; 3 S, status 3 meaning "not available". "(no answer)" means the terminal ignored the question.
 
-![Asking how many colours are available for pictures on xterm acting as a VT520 (test demo)](../media/ee/eef53070a5582a4e5e00af7963fe798e33e2da8d5a6059a98140319f1a7a49d6.png)
+![Asking how many colours are available for pictures on xterm acting as a VT520 (test demo)](../media/33/3308ef4f202e85755e2bae751af9b3bb16b6a9597e6ec7e818cb8fb00b4fa9ea.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm/queries/xtsmgraphics-answers-in-same-form/README.md)
 
@@ -585,9 +501,10 @@ Terminals that can show pictures inside the text keep a set of colour slots for 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T121423Z-ab67`, single session with resets between cases, recorded 2026-12-19T12:14:23Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dbad3e71647151df60014fa53e423b11bbbc1fbf3c6ed9a3a0cb86d8935c3578.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -599,7 +516,11 @@ Some terminal features, such as reading the clipboard or the window title, can b
 
 **What you should see:** The terminal was asked which feature groups are allowed. The line "Terminal answered:" (it may run over several lines) must start ESC \] 6 0 ; and continue with names separated by commas, such as a l l o w W i n d o w O p s, ending with ESC \\. xterm set up for ttest allows six groups. "(no answer)" means the terminal does not support the question.
 
-![Asking which risky features the user has allowed on xterm acting as a VT520 (test demo)](../media/ec/ece1c88db2e9f888d5c1e36400a95ed96d19327319e7b7c784be4b45d8026531.png)
+![Asking which risky features the user has allowed on xterm acting as a VT520 (test demo)](../media/4f/4f1beb771af8e0fac32b7b47fd6a2ff54e50a7df0abfd1fadc3ebb95fceaad56.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm/queries/xtqallowed-lists-allowed-features/README.md)
 
@@ -607,9 +528,10 @@ Some terminal features, such as reading the clipboard or the window title, can b
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T121423Z-ab67`, single session with resets between cases, recorded 2026-12-19T12:14:23Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dbad3e71647151df60014fa53e423b11bbbc1fbf3c6ed9a3a0cb86d8935c3578.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -621,7 +543,11 @@ A program can save the current text style, such as bold or underlined, change it
 
 **What you should see:** Row 6 shows three words written one after another: "bold" in bold letters, then "underlined-reverse" still bold but also underlined and in reverse colours, then "bold-again" in bold only, because the style was saved before the middle word and restored after it. If "bold-again" is underlined or reversed, the saved style was not restored. Below, the terminal was asked for its current style after the restore; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Saving the text style and getting it back later on xterm acting as a VT520 (test demo)](../media/29/29dd661768178cb70e22cf6f51774bbbedacbbcabe50a7b4a726762a2603ada0.png)
+![Saving the text style and getting it back later on xterm acting as a VT520 (test demo)](../media/7c/7c997c9397a619e5e3297acc522e28d1d78ed8d2d3fd7e8a81d75195218ff4c4.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes/README.md)
 
@@ -629,9 +555,10 @@ A program can save the current text style, such as bold or underlined, change it
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T121423Z-ab67`, single session with resets between cases, recorded 2026-12-19T12:14:23Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dbad3e71647151df60014fa53e423b11bbbc1fbf3c6ed9a3a0cb86d8935c3578.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -643,7 +570,11 @@ When a long command wraps onto a second line, deleting characters with backspace
 
 **What you should see:** Row 6 was filled with dots ending in a | in the last column, and an x after it wrapped to the start of row 7. Two backspaces were then sent and a # written. The # must have replaced the | at the end of row 6, with the cursor waiting there, and the x must still be at the start of row 7. If the # sits at the start of row 7 instead of the x, the backspace stopped at the edge.
 
-![Backspacing from the start of a line into the line above on xterm acting as a VT520 (test demo)](../media/d2/d27efd28261f6c343c97e185d1e36505999093b52b3b0ab5dbbacc642317e4ff.png)
+![Backspacing from the start of a line into the line above on xterm acting as a VT520 (test demo)](../media/b3/b3c5ac1b9508674e1ea4148329565fcba1322e0bc2d167ebc0f5a91555383fda.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line/README.md)
 
@@ -651,252 +582,10 @@ When a long command wraps onto a second line, deleting characters with backspace
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T121423Z-ab67`, single session with resets between cases, recorded 2026-12-19T12:14:23Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dbad3e71647151df60014fa53e423b11bbbc1fbf3c6ed9a3a0cb86d8935c3578.
 - Note from test `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#demo`: Readback: screen checksum (DECRQCRA)
-
-</details>
-
-<a id="xterm-mouse-events-normal-reports-press-release"></a>
-
-## ✅ Reporting a mouse press and release
-
-The terminal is asked to report clicks, then the left button is pressed and released at column 4, row 2. Two reports identify the press and release at that cell.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Reporting a mouse press and release on xterm acting as a VT520 (test demo)](../media/15/15e571e7d1a65627d3ea117b70975a2a908285f49ca3cab283367aefa879ed34.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-mouse/events/normal-reports-press-release/README.md)
-
-<sub>`xterm-mouse/events/normal-reports-press-release` · status verified · tests `xterm-mouse/events/normal-reports-press-release#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T183017Z-68ab`, primary cold run of a paired acquisition, recorded 2026-11-18T18:30:17Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="xterm-mouse-events-highlight-handshake-completes"></a>
-
-## ✅ Finishing a mouse selection handshake
-
-The left button is held at column 4, row 2 over a line of text. After its press report, the program supplies the allowed selection rows and starting point, then drags to column 6 before release. The final short selection report identifies column 6, row 2.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Finishing a mouse selection handshake on xterm acting as a VT520 (test demo)](../media/33/33126141499c055163cb58f466ec233dd7d4b5c0b7fb7801a527c13ac92db35b.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-mouse/events/highlight-handshake-completes/README.md)
-
-<sub>`xterm-mouse/events/highlight-handshake-completes` · status verified · tests `xterm-mouse/events/highlight-handshake-completes#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T183118Z-d74a`, primary cold run of a paired acquisition, recorded 2026-11-18T18:31:18Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="xterm-mouse-events-button-motion-requires-button"></a>
-
-## ✅ Reporting motion only while a button is held
-
-A move without a button produces no input. Holding the left button while moving one cell right produces a press, a motion report, and a release. The pointer is positioned before reporting is enabled.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Reporting motion only while a button is held on xterm acting as a VT520 (test demo)](../media/34/34f51ed7366dd39d889636b20402d329124b2bcafd7cef1c064b09f257579586.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-mouse/events/button-motion-requires-button/README.md)
-
-<sub>`xterm-mouse/events/button-motion-requires-button` · status verified · tests `xterm-mouse/events/button-motion-requires-button#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T183223Z-a050`, primary cold run of a paired acquisition, recorded 2026-11-18T18:32:23Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="xterm-mouse-events-any-motion-reports-movement"></a>
-
-## ✅ Reporting motion without a held button
-
-After positioning the pointer, the terminal is asked for all motion events. Moving one cell right with no button held reports the new cell, column 5, row 2.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Reporting motion without a held button on xterm acting as a VT520 (test demo)](../media/82/82e388bedbf83339d8e90bf7c6b15e1df5009738e47d5d87796b3d9e2a088108.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-mouse/events/any-motion-reports-movement/README.md)
-
-<sub>`xterm-mouse/events/any-motion-reports-movement` · status verified · tests `xterm-mouse/events/any-motion-reports-movement#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T183426Z-14f4`, primary cold run of a paired acquisition, recorded 2026-11-18T18:34:26Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="xterm-mouse-events-utf8-encodes-coordinates"></a>
-
-## ✅ Encoding a distant mouse column as UTF-8
-
-The window is widened to 120 columns. Clicking column 100, row 2 reports its column plus 32 as the two UTF-8 bytes 0xC2 0x84, for both press and release.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Encoding a distant mouse column as UTF-8 on xterm acting as a VT520 (test demo)](../media/36/36297b5b8c6bf56b11c99886b355b37c0248a6a6d6b4781b69c5403c68eb51d5.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-mouse/events/utf8-encodes-coordinates/README.md)
-
-<sub>`xterm-mouse/events/utf8-encodes-coordinates` · status verified · tests `xterm-mouse/events/utf8-encodes-coordinates#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T183528Z-e045`, primary cold run of a paired acquisition, recorded 2026-11-18T18:35:28Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="xterm-mouse-events-sgr-encodes-press-release"></a>
-
-## ✅ Distinguishing mouse press from release
-
-A left click at column 4, row 2 uses decimal coordinates. The press ends with uppercase M and the release with lowercase m, both identifying the left button as zero.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Distinguishing mouse press from release on xterm acting as a VT520 (test demo)](../media/64/64fce4673219ba1249a5b094a627f615a80bdee08fdd5ca0c95ecfc56aa65cb9.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-mouse/events/sgr-encodes-press-release/README.md)
-
-<sub>`xterm-mouse/events/sgr-encodes-press-release` · status verified · tests `xterm-mouse/events/sgr-encodes-press-release#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T183631Z-eab8`, primary cold run of a paired acquisition, recorded 2026-11-18T18:36:31Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="xterm-mouse-events-urxvt-encodes-coordinates"></a>
-
-## ✅ Writing mouse coordinates as decimal numbers
-
-A left click at column 4, row 2 produces decimal button values 32 for press and 35 for release, followed by the column and row. This spelling originated in rxvt-unicode; xterm is an adoption cross-check.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Writing mouse coordinates as decimal numbers on xterm acting as a VT520 (test demo)](../media/0c/0ca490bd858d9c4f0364f0397dc30b1271a4372639daf83384f88a831fe12132.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-mouse/events/urxvt-encodes-coordinates/README.md)
-
-<sub>`xterm-mouse/events/urxvt-encodes-coordinates` · status verified · tests `xterm-mouse/events/urxvt-encodes-coordinates#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T183729Z-edc2`, primary cold run of a paired acquisition, recorded 2026-11-18T18:37:29Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="xterm-mouse-events-sgr-pixel-uses-text-pixels"></a>
-
-## ✅ Reporting mouse position in pixels
-
-The left button is clicked at pixel x=20, y=12 relative to the text area. The reports use one-based pixel coordinates 21 and 13, rather than character cell positions.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Reporting mouse position in pixels on xterm acting as a VT520 (test demo)](../media/69/69a2dc23ec7be2b2b6081b921534db3aded2e87e2da35d5fb2057fc9de4bc41e.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-mouse/events/sgr-pixel-uses-text-pixels/README.md)
-
-<sub>`xterm-mouse/events/sgr-pixel-uses-text-pixels` · status verified · tests `xterm-mouse/events/sgr-pixel-uses-text-pixels#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T183826Z-c63b`, primary cold run of a paired acquisition, recorded 2026-11-18T18:38:26Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="xterm-mouse-events-focus-reports-transitions"></a>
-
-## ✅ Reporting when the window loses and regains focus
-
-With mouse tracking disabled and focus notifications enabled independently, moving focus away reports ESC \[ O and bringing it back reports ESC \[ I.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Reporting when the window loses and regains focus on xterm acting as a VT520 (test demo)](../media/c4/c4439bb5c4db7d47ccbe289106452a907f4015d28e1017baa250c9cb28069cfc.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-mouse/events/focus-reports-transitions/README.md)
-
-<sub>`xterm-mouse/events/focus-reports-transitions` · status verified · tests `xterm-mouse/events/focus-reports-transitions#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T183923Z-27bc`, primary cold run of a paired acquisition, recorded 2026-11-18T18:39:23Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -989,87 +678,6 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 </details>
 
-<a id="xterm-modified-keys-encoding-modify-other-keys-level-one"></a>
-
-## ✅ Spelling out Control-1
-
-The program selects xterm keyboard level 1 and its usual report format. Holding Control while tapping 1 sends a report containing 49 for the digit and 5 for Control. Holding Control while tapping Space still sends its familiar invisible zero byte, shown as 0x00. The two comparisons demonstrate which combinations level 1 changes. This is xterm modifyOtherKeys, not the kitty keyboard protocol.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Spelling out Control-1 on xterm acting as a VT520 (test demo)](../media/23/23293a284b91b66667590708a037619a5f9e132d197236aa76c576d11d637a5c.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-modified-keys/encoding/modify-other-keys-level-one/README.md)
-
-<sub>`xterm-modified-keys/encoding/modify-other-keys-level-one` · status verified · tests `xterm-modified-keys/encoding/modify-other-keys-level-one#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T184018Z-c7e3`, primary cold run of a paired acquisition, recorded 2026-11-18T18:40:18Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="xterm-modified-keys-encoding-modify-other-keys-level-two"></a>
-
-## ✅ Telling Control-Space apart from a zero byte
-
-The program selects xterm keyboard level 2 and its usual report format. Holding Control while tapping Space now sends a report containing 32 for Space and 5 for Control, instead of its usual invisible zero byte. The screen compares that report with the bytes actually received. This is xterm modifyOtherKeys, not the kitty keyboard protocol.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Telling Control-Space apart from a zero byte on xterm acting as a VT520 (test demo)](../media/65/6563af356da01fdf07ccaa8595ff4a3490dab6c47cec54a4b85ce190b4bf3b1c.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-modified-keys/encoding/modify-other-keys-level-two/README.md)
-
-<sub>`xterm-modified-keys/encoding/modify-other-keys-level-two` · status verified · tests `xterm-modified-keys/encoding/modify-other-keys-level-two#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T184113Z-648a`, primary cold run of a paired acquisition, recorded 2026-11-18T18:41:13Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="xterm-modified-keys-encoding-format-other-keys-selects-csi-u"></a>
-
-## ✅ Changing the spelling of Control-1
-
-The program selects xterm keyboard level 1 and its alternate report format. Holding Control while tapping 1 sends a report containing 49 for the digit, then 5 for Control, ending in lowercase u. The screen compares that spelling with the bytes actually received. This is xterm formatOtherKeys, not the kitty keyboard protocol.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Changing the spelling of Control-1 on xterm acting as a VT520 (test demo)](../media/cd/cd41e5dab75b6fce0fa40a8453ff423279cfbd2b9df9bc77abf0060d7c23bd8a.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/xterm-modified-keys/encoding/format-other-keys-selects-csi-u/README.md)
-
-<sub>`xterm-modified-keys/encoding/format-other-keys-selects-csi-u` · status verified · tests `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T184206Z-ece6`, primary cold run of a paired acquisition, recorded 2026-11-18T18:42:06Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
 <a id="xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys"></a>
 
 ## ✅ Asking the keyboard to report Ctrl and Alt combinations in full
@@ -1111,60 +719,6 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 - Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-
-</details>
-
-<a id="bracketed-paste-events-paste-wraps-when-enabled"></a>
-
-## ✅ Marking pasted text
-
-A real clipboard paste inserts two leading spaces, paste me, and two trailing spaces. Paste mode adds an opening and closing marker around that exact interior.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Marking pasted text on xterm acting as a VT520 (test demo)](../media/a4/a44504310579a8e2e2ab4c60c2aa1ac0a247f8152acdade3936616d13074f925.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/bracketed-paste/events/paste-wraps-when-enabled/README.md)
-
-<sub>`bracketed-paste/events/paste-wraps-when-enabled` · status verified · tests `bracketed-paste/events/paste-wraps-when-enabled#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T184258Z-cac1`, primary cold run of a paired acquisition, recorded 2026-11-18T18:42:58Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="bracketed-paste-events-paste-unwrapped-when-disabled"></a>
-
-## ✅ Leaving pasted text unmarked
-
-A real clipboard paste inserts two leading spaces, paste me, and two trailing spaces. With paste mode off, only that exact interior is sent, without markers.
-
-**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
-
-![Leaving pasted text unmarked on xterm acting as a VT520 (test demo)](../media/fc/fcf8cabd6318ab5ff6746bfdaa0dfe3627bf5a742a78b6d1900047473e96aae9.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/bracketed-paste/events/paste-unwrapped-when-disabled/README.md)
-
-<sub>`bracketed-paste/events/paste-unwrapped-when-disabled` · status verified · tests `bracketed-paste/events/paste-unwrapped-when-disabled#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-18T184350Z-3154`, primary cold run of a paired acquisition, recorded 2026-11-18T18:43:50Z, level limit 5.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 83399ac7d251b37630e15d4a6620a685d586ff727c3d18f1c5d722ae67f9d3c3.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1764,11 +1318,11 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm | 100% (66/66) | 100% (66/66) | 66 | 66 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm | 100% (49/49) | 100% (49/49) | 49 | 49 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm (own) | — (7/7, n<10) | 100% (7/7) | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-mouse (own) | 100% (13/13) | 100% (13/13) | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-modified-keys (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
-| bracketed-paste (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-mouse (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-modified-keys (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bracketed-paste (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | osc-52-clipboard (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm-color-control (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm-extended-sgr-color (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1776,7 +1330,7 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | xterm-title (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm-queries (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm-winops (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| ecma-48 (own) | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | — (6/6, n<10) | 100% (6/6) | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
@@ -1785,19 +1339,34 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm | 100% (19/19) | 100% (19/19) | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-mouse (own) | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-modified-keys (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| bracketed-paste (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| ecma-48 (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-19T121423Z-ab67`: single session with resets between cases · no level limit · 7 behaviours
+- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>64;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-11-28T195626Z-e5d1`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>64;412;0c`
@@ -1816,368 +1385,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T185808Z-4a6b`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T185433Z-7587`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T184558Z-70da`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T184350Z-3154`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T184258Z-cac1`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T184206Z-ece6`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T184113Z-648a`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T184018Z-c7e3`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T183923Z-27bc`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T183826Z-c63b`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T183729Z-edc2`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T183631Z-eab8`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T183528Z-e045`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T183426Z-14f4`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T183223Z-a050`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T183118Z-d74a`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T183017Z-68ab`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T182922Z-9562`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T182801Z-ec0a`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>64;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-16T011758Z-2605`: whole run · no level limit · 43 behaviours
+- Run `2026-11-16T011758Z-2605`: whole run · no level limit · 38 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>64;412;0c`
 - version (XTVERSION): `XTerm(412)`

@@ -2,15 +2,15 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT102 (decTerminalID 102), in an 80×24 window.
 
-The newest results recorded outcomes for 128 behaviours: 113 pass, 8 fail, 7 unobservable. Of the unobservable ones: 1 blocked by another check, 6 not checked yet.
+The newest results recorded outcomes for 117 behaviours: 84 pass, 2 fail, 31 unobservable. Of the unobservable ones: 1 blocked by another check, 30 not checked yet.
 
-<sub>Verification of the rules themselves: 24 verified; 8 verified-provisional; 76 awaiting re-verification; 20 draft.</sub>
+<sub>Verification of the rules themselves: 24 verified; 8 verified-provisional; 76 awaiting re-verification; 9 draft.</sub>
 
 <sub>ttest scorecard · terminal `xterm-102` 412 · standard `dec-vt102`</sub>
 
 Scope: declared claim.
 
-This card covers 126 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 3 have not been run on xterm acting as a VT102 for this card. The card has 128 recorded outcomes in all, including 2 for behaviours outside this standard.
+This card covers 115 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 14 have not been run on xterm acting as a VT102 for this card. The card has 117 recorded outcomes in all, including 2 for behaviours outside this standard.
 
 ## Summary
 
@@ -28,16 +28,16 @@ This card covers 126 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Moving the cursor right](#ecma-48-cursor-cuf-moves-cursor-right) | A program can move the cursor a given number of columns to the right on the same row without printing anything, so whatever is already on the screen there stays untouched. |
 | ✅ pass | [Moving the cursor left](#ecma-48-cursor-cub-moves-cursor-left) | A program can move the cursor a given number of columns to the left on the same row. |
 | ✅ pass | [Jumping the cursor to a row and column (second form)](#ecma-48-cursor-hvp-moves-cursor-to-line-and-column) | Besides the usual cursor jump, the standard has a second code that also moves the cursor straight to a given row and column. |
-| ✅ pass | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. |
-| ✅ pass | [Inserting blank rows](#ecma-48-edit-il-inserts-blank-lines) | A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. |
-| ✅ pass | [Deleting rows](#ecma-48-edit-dl-deletes-lines) | A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. |
-| ✅ pass | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. |
-| ✅ pass | [Erasing from the cursor to the end of the screen](#ecma-48-erase-ed-zero-erases-to-end-of-screen) | A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. |
-| ✅ pass | [Erasing from the top of the screen to the cursor](#ecma-48-erase-ed-one-erases-from-start-of-screen) | A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. |
-| ✅ pass | [Clearing the whole screen](#ecma-48-erase-ed-two-erases-whole-screen) | A program can wipe the entire screen in one step. |
-| ✅ pass | [Erasing from the cursor to the end of the row](#ecma-48-erase-el-zero-erases-to-end-of-line) | A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. |
-| ✅ pass | [Erasing from the start of the row to the cursor](#ecma-48-erase-el-one-erases-from-start-of-line) | A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. |
-| ✅ pass | [Erasing the whole row](#ecma-48-erase-el-two-erases-whole-line) | A program can wipe the entire row the cursor is on without touching any other row. |
+| ❔ not checked yet | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [Inserting blank rows](#ecma-48-edit-il-inserts-blank-lines) | A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [Deleting rows](#ecma-48-edit-dl-deletes-lines) | A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [Erasing from the cursor to the end of the screen](#ecma-48-erase-ed-zero-erases-to-end-of-screen) | A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [Erasing from the top of the screen to the cursor](#ecma-48-erase-ed-one-erases-from-start-of-screen) | A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [Clearing the whole screen](#ecma-48-erase-ed-two-erases-whole-screen) | A program can wipe the entire screen in one step.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [Erasing from the cursor to the end of the row](#ecma-48-erase-el-zero-erases-to-end-of-line) | A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [Erasing from the start of the row to the cursor](#ecma-48-erase-el-one-erases-from-start-of-line) | A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [Erasing the whole row](#ecma-48-erase-el-two-erases-whole-line) | A program can wipe the entire row the cursor is on without touching any other row.<br>*The test could not read the screen to check this.* |
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
 | ✅ pass | [Asking the terminal what kind of device it is](#ecma-48-reports-da-request-answered) | A program can ask the terminal to identify itself, and the terminal answers with a short coded reply describing what kind of device it is. |
 | ✅ pass | [Asking the terminal whether it is working](#ecma-48-reports-dsr-five-answered-with-status) | A program can ask the terminal whether it is in working order, and the terminal answers with a short coded reply, normally meaning "ready, nothing wrong". |
@@ -45,33 +45,29 @@ This card covers 126 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
 | ✅ pass | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
 | ✅ pass | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again. |
-| ✅ pass (animation not verified) | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
+| ✅ pass | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
 | ✅ pass | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back. |
-| ✅ pass (animation not verified) | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. |
+| ✅ pass | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. |
 | ❔ not checked yet | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold.<br>*The test could not read the screen attributes this check needs.* |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 | ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
 | ✅ pass | [Removing one tab stop with the short form](#ecma-48-tabs-tbc-no-parameter-means-zero) | When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. |
 | ✅ pass | [Removing all tab stops](#ecma-48-tabs-tbc-three-clears-all-stops) | A program can remove every tab stop at once, so it can then set exactly the stops it wants. |
-| ✅ pass | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0. |
-| ✅ pass | [Loading the second character set does not switch to it](#ecma-35-designation-scs-into-g1-waits-for-shift-out) | The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time. |
-| ✅ pass | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. |
-| ✅ pass | [Switching sets does not forget what was loaded](#ecma-35-designation-designation-survives-locking-shifts) | Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else. |
-| ❌ fail | [Using character slot G2 until switching back](#ecma-35-invocation-ls2-invokes-g2-until-shift-in) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0. |
-| ❌ fail | [Using character slot G2 for just one character](#ecma-35-invocation-ss2-invokes-g2-for-one-character) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0. |
-| ❌ fail | [Using character slot G3 until switching back](#ecma-35-invocation-ls3-invokes-g3-until-shift-in) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0. |
-| ❌ fail | [Using character slot G3 for just one character](#ecma-35-invocation-ss3-invokes-g3-for-one-character) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0. |
+| ❔ not checked yet | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet | [Loading the second character set does not switch to it](#ecma-35-designation-scs-into-g1-waits-for-shift-out) | The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet | [Switching sets does not forget what was loaded](#ecma-35-designation-designation-survives-locking-shifts) | Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else.<br>*The test could not determine which glyph the terminal drew.* |
 | ✅ pass | [VT52 arrow commands move one step and stop at the edge](#dec-vt52-cursor-cursor-moves-stop-at-edges) | The VT52 moves the cursor one step at a time with four short commands, one per direction, the same codes its arrow keys send. |
 | ✅ pass | [The VT52 home command](#dec-vt52-cursor-esc-h-homes-cursor) | The VT52 has a one-step command that sends the cursor to the top-left corner of the screen. |
 | ✅ pass | [The VT52 jump to a row and column](#dec-vt52-cursor-esc-y-addresses-line-and-column) | The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. |
 | ✅ pass | [A VT52 jump past the edge keeps that coordinate](#dec-vt52-cursor-esc-y-ignores-out-of-range-values) | If a VT52 program asks for a row or column that does not exist, the terminal ignores just that number: a row past the bottom leaves the cursor on its current row but still changes its column, and the other way round. |
 | ✅ pass | [The VT52 reverse line feed moves up a row](#dec-vt52-cursor-esc-i-moves-cursor-up) | The VT52's reverse line feed moves the cursor up one row, keeping its column; it differs from the plain "cursor up" command only at the top of the screen, where it scrolls instead of stopping. |
-| ✅ pass | [The VT52 erase to the end of the screen](#dec-vt52-erase-esc-j-erases-to-end-of-screen) | The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was. |
-| ✅ pass | [The VT52 erase to the end of the line](#dec-vt52-erase-esc-k-erases-to-end-of-line) | The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending. |
+| ❔ not checked yet | [The VT52 erase to the end of the screen](#dec-vt52-erase-esc-j-erases-to-end-of-screen) | The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [The VT52 erase to the end of the line](#dec-vt52-erase-esc-k-erases-to-end-of-line) | The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending.<br>*The test could not read the screen to check this.* |
 | ✅ pass | [Leaving VT52 mode](#dec-vt52-modes-esc-less-than-returns-to-ansi-mode) | A terminal in VT52 mode returns to its normal command set when it receives a short "enter ANSI mode" command. |
 | ✅ pass | [Identifying VT52 compatibility mode](#dec-vt52-reports-esc-z-identifies-as-vt52) | A program can ask whether a terminal is using the older VT52 commands. |
 | ✅ pass | [The VT52 reverse line feed scrolls back at the top](#dec-vt52-scroll-esc-i-at-top-scrolls-down) | On the top row, the VT52's reverse line feed pushes the whole screen down one row and opens an empty row at the top, keeping the cursor there. |
-| ✅ pass | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set. |
+| ❔ not checked yet | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set.<br>*The test could not determine which glyph the terminal drew.* |
 | ❔ not checked yet | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £.<br>*The test could not determine which glyph the terminal drew.* |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
 | ✅ pass | [A zero row or column in a cursor jump means 1](#dec-vt100-cursor-cup-zero-parameter-means-one) | DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column 0 the first column. |
@@ -81,48 +77,41 @@ This card covers 126 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Moving the cursor right stops at the right edge](#dec-vt100-cursor-cuf-stops-at-right-margin) | When a program moves the cursor right by more columns than are left on the line, the terminal stops it at the last column instead of carrying it on to the next line. |
 | ✅ pass | [Moving the cursor left stops at the left edge](#dec-vt100-cursor-cub-stops-at-left-margin) | When a program moves the cursor left by more columns than there are, the terminal stops it in the first column instead of carrying it back to the end of the line above. |
 | ✅ pass | [A cursor move of zero steps moves one step](#dec-vt100-cursor-cursor-moves-treat-zero-as-one) | DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" moves up one row. |
-| ✅ pass | [Moving the cursor never scrolls the screen](#dec-vt100-cursor-cursor-moves-never-scroll) | Moving the cursor up from the top row or down from the bottom row leaves the text on the screen where it is. |
+| ❔ not checked yet | [Moving the cursor never scrolls the screen](#dec-vt100-cursor-cursor-moves-never-scroll) | Moving the cursor up from the top row or down from the bottom row leaves the text on the screen where it is.<br>*The test could not read the screen to check this.* |
 | ✅ pass | [Backspace in the first column stays put](#dec-vt100-cursor-bs-stops-at-left-margin) | Backspace moves the cursor one place to the left. |
 | ✅ pass | [Vertical tab and form feed act as a line feed](#dec-vt100-cursor-vt-and-ff-act-as-line-feed) | Two old printer controls, vertical tab and form feed, mean "skip to the next marked line" and "start a new page" on a printer. |
 | ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
-| ✅ pass (animation not verified) | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. |
-| ✅ pass | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. |
+| ❔ not checked yet | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore.<br>*The test could not read the screen attributes this check needs.* |
+| ❔ not checked yet | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*The test could not determine which glyph the terminal drew.* |
 | ✅ pass | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
 | ✅ pass | [Erasing part of the screen leaves the cursor where it is](#dec-vt100-erase-ed-leaves-cursor-in-place) | A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. |
 | ✅ pass | [Clearing the whole screen does not move the cursor](#dec-vt100-erase-ed-two-leaves-cursor-in-place) | Clearing the whole screen on a DEC terminal does not send the cursor to the top-left corner; programs that want that send a separate "go home" command. |
 | ✅ pass | [Erasing part of a line leaves the cursor where it is](#dec-vt100-erase-el-leaves-cursor-in-place) | A program can erase the rest of a line, the start of it, or all of it, for example to clear an old status message before writing a new one. |
-| ✅ pass | [Arrow keys switch their reports](#dec-vt100-keyboard-decckm-selects-cursor-encoding) | The four arrow keys send cursor movements in normal mode and application reports in application mode. |
-| ❌ fail | [The keypad can send application reports](#dec-vt100-keyboard-deckpam-selects-application-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. |
-| ❌ fail | [The keypad returns to numbers](#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting numeric mode. |
 | ❌ fail | [Double-width lines hold half as many characters](#dec-vt100-lines-decdwl-halves-line-width) | A DEC terminal can show a whole line in characters twice as wide, for headings. |
 | ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
 | ❌ fail | [Double-height lines hold half as many characters](#dec-vt100-lines-decdhl-halves-line-width) | A DEC terminal can show a heading in characters twice as tall and twice as wide, drawn on two rows: one row shows the top half and the next row the bottom half. |
 | ✅ pass | [Switching between 80 and 132 columns](#dec-vt100-modes-deccolm-selects-column-count) | A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. |
-| ✅ pass | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. |
+| ❔ not checked yet | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner.<br>*The test could not read the screen to check this.* |
 | ✅ pass | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
-| ❔ not checked yet | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back.<br>*The terminal could not report the setting this test checks.* |
+| ✅ pass | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
 | ✅ pass | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
-| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ✅ pass · *scaled glyph class* | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
-| ✅ pass · *scaled glyph class* | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ✅ pass | [Identifying as a VT102](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT102 answers with the code for a VT102. |
 | ✅ pass | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 | ✅ pass | [A full reset removes the scrolling region](#dec-vt100-reset-ris-resets-margins-and-origin-mode) | The full-reset command puts the terminal back as it was at power-on: the screen is cleared, the cursor goes home, any scrolling region is removed and origin mode is switched off. |
-| ✅ pass | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. |
+| ❔ not checked yet | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture.<br>*The test could not read the screen to check this.* |
 | ✅ pass | [The test pattern also removes the scrolling region](#dec-vt100-reset-decaln-resets-margins-and-origin-mode) | Drawing the screen-alignment pattern puts the terminal back into whole-screen addressing: any scrolling region is removed and origin mode is switched off. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
-| ✅ pass | [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Origin mode makes the screen act as if it started at the top of the scrolling region. |
 | ✅ pass | [A scrolling region must be at least two rows](#dec-vt100-scroll-decstbm-rejects-single-line-region) | The smallest scrolling region a DEC terminal accepts is two rows. |
 | ✅ pass | [Leaving out the region's limits means the whole screen](#dec-vt100-scroll-decstbm-defaults-to-full-screen) | When a program sets a scrolling region but leaves out its top or bottom row, the terminal uses the top or bottom of the screen. |
 | ✅ pass | [Index: moving down one row](#dec-vt100-scroll-ind-moves-down-one-line) | With the terminal's new-line setting off, index moves the cursor straight down one row, keeping its column. |
 | ✅ pass | [Moving down at the bottom of the region keeps the cursor there](#dec-vt100-scroll-ind-stays-on-bottom-margin) | When the cursor is on the last row of the scrolling region and the program moves down a row, the text in the region scrolls up and the cursor stays on that last row. |
-| ✅ pass | [Scrolling up moves only the rows of the scrolling region](#dec-vt100-scroll-ind-scrolls-only-the-region) | When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. |
+| ❔ not checked yet | [Scrolling up moves only the rows of the scrolling region](#dec-vt100-scroll-ind-scrolls-only-the-region) | When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are.<br>*The test could not read the screen to check this.* |
 | ✅ pass | [Moving up at the top of the region keeps the cursor there](#dec-vt100-scroll-ri-stays-on-top-margin) | Reverse index moves the cursor up one row. |
-| ✅ pass | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. |
+| ❔ not checked yet | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are.<br>*The test could not read the screen to check this.* |
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
-| ✅ pass (animation not verified) | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
-| ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
+| ❔ not checked yet | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*The test could not read the screen attributes this check needs.* |
+| ❔ not checked yet | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*The test could not read the screen attributes this check needs.* |
 | ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The test could not read the screen attributes this check needs.* |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
@@ -153,11 +142,7 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving back one character on xterm acting as a VT102 (test demo)](../media/de/de74a1c32d09299a2a4311aa5ee78cba9817bf9819129e013edd05281dd45fb7.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving back one character on xterm acting as a VT102 (test demo)](../media/2f/2fc055707f04244bb6c9a3d3f9091f49c85c289bca5680aafb837667019f1319.png)
 
 [Compare with the original](../../library/ecma-48/controls/bs-moves-back-one-position/README.md)
 
@@ -165,10 +150,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -180,11 +164,7 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 **What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
 
-![Returning to the start of a line on xterm acting as a VT102 (test demo)](../media/5c/5c369a5a02acb16ef58c0738663e3fee6fbc1854cf11b9dda64446a026a8757d.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Returning to the start of a line on xterm acting as a VT102 (test demo)](../media/e1/e1e3b20246bfd7df6492ed62dd16be2a1412b59afa74c97b902a3cae6bd10564.png)
 
 [Compare with the original](../../library/ecma-48/controls/cr-moves-to-line-home/README.md)
 
@@ -192,10 +172,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -207,11 +186,7 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 **What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving down without returning left on xterm acting as a VT102 (test demo)](../media/34/34c6df52cc2cd801e2f8395f1974c5fa38bfb30a9796a3788fa289b4a27ab718.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving down without returning left on xterm acting as a VT102 (test demo)](../media/f9/f97be0521ac68d56b01dd1516191cd66b872617da62a71e1d8c601d09ed0bd05.png)
 
 [Compare with the original](../../library/ecma-48/controls/lf-moves-to-following-line/README.md)
 
@@ -219,10 +194,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -234,11 +208,7 @@ This old printer control asks for the next line tabulation stop. The character p
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a vertical tab on xterm acting as a VT102 (test demo)](../media/3d/3d25445d7fc91bb2e3685a121603711a1524f2930c7676eb42f24465af7872ca.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Keeping the column during a vertical tab on xterm acting as a VT102 (test demo)](../media/77/7750e397c2064c99d2ad2d9efc054c66d3ba394501c384b9ca026ccecfac61ca.png)
 
 [Compare with the original](../../library/ecma-48/controls/vt-preserves-character-position/README.md)
 
@@ -246,10 +216,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -261,11 +230,7 @@ This old printer control asks for the page home line of the next form or page. T
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a form feed on xterm acting as a VT102 (test demo)](../media/2c/2c668239b9dcb4b5768d8bffcf45ea222bbbc5438e9c70cef337119f19d8371f.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Keeping the column during a form feed on xterm acting as a VT102 (test demo)](../media/6e/6e506fa3fd4d59423fd466a0ce22bd25c8b7aa054664d5c9797a015abbfb38fe.png)
 
 [Compare with the original](../../library/ecma-48/controls/ff-preserves-character-position/README.md)
 
@@ -273,10 +238,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -300,9 +264,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T221927Z-998a`, single cold capture, recorded 2026-12-19T22:19:27Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dadd2b8e4801c06992cacb724812cfa070b3c38ab1db365f2c26d4f84616cdd3.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -315,11 +279,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on xterm acting as a VT102 (test demo)](../media/d2/d27f571384af6c3eee86d48e2dd76f7b0980ae34ccff73c59b9feccdc3e6b053.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Leaving out the row or column of a cursor jump on xterm acting as a VT102 (test demo)](../media/9a/9a011d8149337552091e7d5a2f0918f935dbc836c21078305bc9f31300102e78.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
 
@@ -327,10 +287,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -342,11 +301,7 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 **What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor up on xterm acting as a VT102 (test demo)](../media/be/be3627ac6562c2f57c44feac3946de44f869fa517cc76d14eb605bacfb83c67f.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving the cursor up on xterm acting as a VT102 (test demo)](../media/5c/5c08bbd7299989d3cb2d5a52298ba7248a6e2d9cfc9e1b46c2946620db0e48da.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cuu-moves-cursor-up/README.md)
 
@@ -354,10 +309,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -369,11 +323,7 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 **What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor down on xterm acting as a VT102 (test demo)](../media/55/5589b1533fe5c66e7d4fdc82240ff25dfa85c67e060ac84a4b0c2e4e3e98e07d.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving the cursor down on xterm acting as a VT102 (test demo)](../media/8f/8fa39c113037f4e3614346e92f7add13b48ee8b9200d4ce12cf3c5fc7fa85d18.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cud-moves-cursor-down/README.md)
 
@@ -381,10 +331,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -396,11 +345,7 @@ A program can move the cursor a given number of columns to the right on the same
 
 **What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right on xterm acting as a VT102 (test demo)](../media/e9/e9c9b86e8b32046743d55912283d183b5db1d3bb8cb6b062f3a34252c4f0d09d.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving the cursor right on xterm acting as a VT102 (test demo)](../media/1a/1ab41707bf4ee5c5ec573da1a9f6e9ee151cc2fa82e7e63d8b0209a5a2eb7e9f.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cuf-moves-cursor-right/README.md)
 
@@ -408,10 +353,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -423,11 +367,7 @@ A program can move the cursor a given number of columns to the left on the same 
 
 **What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor left on xterm acting as a VT102 (test demo)](../media/45/4596c323998b1f22c4570669df6a9d69dd09ba16a0b7d8c1c51a200e721d14c8.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving the cursor left on xterm acting as a VT102 (test demo)](../media/3e/3e5fa2a3b6a657a87e992d847d5e3ec9eb0219acd9e4477e1746e04ac5125806.png)
 
 [Compare with the original](../../library/ecma-48/cursor/cub-moves-cursor-left/README.md)
 
@@ -435,10 +375,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -450,11 +389,7 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 **What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
 
-![Jumping the cursor to a row and column (second form) on xterm acting as a VT102 (test demo)](../media/37/377b8cc547c78e7921b9d550f58b0cc63bdf887e80bf464c5ba1301e8c358e3a.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Jumping the cursor to a row and column (second form) on xterm acting as a VT102 (test demo)](../media/1b/1bb9c5c2f36d0fe896a939d517e2573f2bf99e6d7cc4a42648881478140dd2a7.png)
 
 [Compare with the original](../../library/ecma-48/cursor/hvp-moves-cursor-to-line-and-column/README.md)
 
@@ -462,306 +397,307 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
 <a id="ecma-48-edit-dch-deletes-characters"></a>
 
-## ✅ Deleting characters from a row
+## ❔ Deleting characters from a row
 
 A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. Editors and shells use it when you press Delete or Backspace in the middle of a line.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
-![Deleting characters from a row on xterm acting as a VT102 (test demo)](../media/71/711a2dec84a4385a82b16bd18dc9f9689aa13d6eb91218ff21b4cd33d972e455.png)
+![Deleting characters from a row on xterm acting as a VT102 (test demo)](../media/da/da91eed4fb5703ea8e6b4f485a2023477d06986a11b40f58c3590a67d305948f.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *by-count*: the test could not read the screen to check this
+- Test *no-parameter*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/edit/dch-deletes-characters/README.md)
 
-<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ❔, `ecma-48/edit/dch-deletes-characters#no-parameter` ❔, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: Readback: screen grid read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: no route: needs one of :grid, :checksum
+- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: no route: needs one of :grid, :checksum
 - Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: cursor position report (CPR)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-il-inserts-blank-lines"></a>
 
-## ✅ Inserting blank rows
+## ❔ Inserting blank rows
 
 A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. Editors and mail readers use it to make room for new lines in the middle of the screen without redrawing everything below.
 
 **What you should see:** Five numbered lines were written on rows 8 to 12 and two blank rows were inserted at row 10. Line 1 and line 2 stay on rows 8 and 9, rows 10 and 11 are empty, and lines 3, 4 and 5 now sit on rows 12, 13 and 14, each still saying the row it was written on. When insertion fails the five lines are still together on rows 8 to 12; when the wrong number of rows opens, the gap has a different height.
 
-![Inserting blank rows on xterm acting as a VT102 (test demo)](../media/0f/0fa6a65aedc090c7afba5895623388477df44898cdd66e3e5c5e998abe039756.png)
+![Inserting blank rows on xterm acting as a VT102 (test demo)](../media/1f/1fab557d68d47a2fa2cacf9c4861c7405f66644b843526bcc0a27c91c4c84143.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *by-count*: the test could not read the screen to check this
+- Test *no-parameter*: the test could not read the screen to check this
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/edit/il-inserts-blank-lines/README.md)
 
-<sub>`ecma-48/edit/il-inserts-blank-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ✅, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ✅, `ecma-48/edit/il-inserts-blank-lines#demo` ✅</sub>
+<sub>`ecma-48/edit/il-inserts-blank-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ❔, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ❔, `ecma-48/edit/il-inserts-blank-lines#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/edit/il-inserts-blank-lines#by-count`: Readback: printed screen contents
-- Note from test `ecma-48/edit/il-inserts-blank-lines#no-parameter`: Readback: printed screen contents
-- Note from test `ecma-48/edit/il-inserts-blank-lines#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/il-inserts-blank-lines#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/edit/il-inserts-blank-lines#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/edit/il-inserts-blank-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="ecma-48-edit-dl-deletes-lines"></a>
 
-## ✅ Deleting rows
+## ❔ Deleting rows
 
 A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. Editors and mail readers use it to remove lines from the middle of the screen without redrawing everything below.
 
 **What you should see:** Seven numbered lines were written on rows 8 to 14 and two rows were deleted at row 10. Lines 1 and 2 stay on rows 8 and 9, lines 3 and 4 are gone, and lines 5, 6 and 7 now sit on rows 10, 11 and 12, each still saying the row it was written on; rows 13 and 14 are empty. When deletion fails, lines 3 and 4 are still there; when the wrong number of rows goes, a different line follows line 2.
 
-![Deleting rows on xterm acting as a VT102 (test demo)](../media/82/824c09b5eae988fba4cbf1c7200fa0e6bb0a343994cdeae6af5ab2b74dbaa098.png)
+![Deleting rows on xterm acting as a VT102 (test demo)](../media/cf/cf7637398763ee1f2fef8124a3dcc6ddd897a31487b0c4adef8b5f496ed2258d.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *by-count*: the test could not read the screen to check this
+- Test *no-parameter*: the test could not read the screen to check this
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/edit/dl-deletes-lines/README.md)
 
-<sub>`ecma-48/edit/dl-deletes-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dl-deletes-lines#by-count` ✅, `ecma-48/edit/dl-deletes-lines#no-parameter` ✅, `ecma-48/edit/dl-deletes-lines#demo` ✅</sub>
+<sub>`ecma-48/edit/dl-deletes-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dl-deletes-lines#by-count` ❔, `ecma-48/edit/dl-deletes-lines#no-parameter` ❔, `ecma-48/edit/dl-deletes-lines#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/edit/dl-deletes-lines#by-count`: Readback: printed screen contents
-- Note from test `ecma-48/edit/dl-deletes-lines#no-parameter`: Readback: printed screen contents
-- Note from test `ecma-48/edit/dl-deletes-lines#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/dl-deletes-lines#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/edit/dl-deletes-lines#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/edit/dl-deletes-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="ecma-48-edit-irm-inserts-written-characters"></a>
 
-## ✅ Typing in insert mode
+## ❔ Typing in insert mode
 
 A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. Some editors and line editors switch insert mode on so that typing in the middle of a line does not destroy the rest of it.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
-![Typing in insert mode on xterm acting as a VT102 (test demo)](../media/5d/5d9797fc4df916be3784d9b3c59991f35e59a25bc81018b8939e12f9b754f9ec.png)
+![Typing in insert mode on xterm acting as a VT102 (test demo)](../media/30/30baaa5eefdb2595b73296bcd1fc290e62cef153d6194a2dd0629e7ef4a46057.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *insert*: the test could not read the screen to check this
+- Test *reset-replaces*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/edit/irm-inserts-written-characters/README.md)
 
-<sub>`ecma-48/edit/irm-inserts-written-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/irm-inserts-written-characters#insert` ✅, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ✅, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/irm-inserts-written-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/irm-inserts-written-characters#insert` ❔, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ❔, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: Readback: screen grid read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: no route: needs one of :grid, :checksum
+- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: no route: needs one of :grid, :checksum
 - Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: cursor position report (CPR)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-ed-zero-erases-to-end-of-screen"></a>
 
-## ✅ Erasing from the cursor to the end of the screen
+## ❔ Erasing from the cursor to the end of the screen
 
 A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. Full-screen programs use it to clear the rest of the screen before redrawing it.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on xterm acting as a VT102 (test demo)](../media/bf/bf7853bc384ee2210ab034f64ea4b98861ac441b7e35d380ced2abf1182aab47.png)
+![Erasing from the cursor to the end of the screen on xterm acting as a VT102 (test demo)](../media/7c/7ca2a4499b03adcd780517ea548d129d3481ae11006e1e59f5b856c1e7c7e6f9.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *no-parameter*: the test could not read the screen to check this
+- Test *zero-parameter*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/ed-zero-erases-to-end-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ❔, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ❔, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter`: Readback: printed screen contents
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter`: Readback: printed screen contents
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="ecma-48-erase-ed-one-erases-from-start-of-screen"></a>
 
-## ✅ Erasing from the top of the screen to the cursor
+## ❔ Erasing from the top of the screen to the cursor
 
 A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. It is the mirror image of erasing to the end of the screen.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on xterm acting as a VT102 (test demo)](../media/04/04df1e753ac59756fc415e817d1b3597d2f460902d16fd24f8ba66de059a2151.png)
+![Erasing from the top of the screen to the cursor on xterm acting as a VT102 (test demo)](../media/6a/6aaabbe08c0f8a29245cd98b659f7dfdf767d71915a7fe3010ae75d662a9df81.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *erases-before*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ❔, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before`: Readback: printed screen contents
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="ecma-48-erase-ed-two-erases-whole-screen"></a>
 
-## ✅ Clearing the whole screen
+## ❔ Clearing the whole screen
 
 A program can wipe the entire screen in one step. This is what the clear command and full-screen programs do when they start, so that they draw on an empty screen.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on xterm acting as a VT102 (test demo)](../media/1c/1c010490c1352d4b69600df07972f56380e3e51cbed155f7b6e62174fb1bd89d.png)
+![Clearing the whole screen on xterm acting as a VT102 (test demo)](../media/26/26c31326e499eb24fa5d74b5100623efd0485b2497ef64662e06ea357083b3f0.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *erases-all*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/ed-two-erases-whole-screen/README.md)
 
-<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ❔, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#erases-all`: Readback: printed screen contents
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/ed-two-erases-whole-screen#erases-all`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="ecma-48-erase-el-zero-erases-to-end-of-line"></a>
 
-## ✅ Erasing from the cursor to the end of the row
+## ❔ Erasing from the cursor to the end of the row
 
 A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. Shells and editors use it constantly to clear what is left of a line after rewriting its start.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on xterm acting as a VT102 (test demo)](../media/4f/4f1385fa3ae7d1caa410dfb489e6b36d89313f592bdda335335e5a8c21ed1833.png)
+![Erasing from the cursor to the end of the row on xterm acting as a VT102 (test demo)](../media/1b/1b47e8f823ebe54dfc225c788a8b21ad5a0c1af2ab6eb1e6edc4909ada358981.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *no-parameter*: the test could not read the screen to check this
+- Test *zero-parameter*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
 
-<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ❔, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ❔, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter`: Readback: printed screen contents
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter`: Readback: printed screen contents
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="ecma-48-erase-el-one-erases-from-start-of-line"></a>
 
-## ✅ Erasing from the start of the row to the cursor
+## ❔ Erasing from the start of the row to the cursor
 
 A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. It is the mirror image of erasing to the end of the row.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on xterm acting as a VT102 (test demo)](../media/a1/a1a9584bee49913759ce5a709e6984a584ed0cc216a58525dc5cf98d779a490f.png)
+![Erasing from the start of the row to the cursor on xterm acting as a VT102 (test demo)](../media/a5/a5590105365ad644e71b6ceb583119bcd68c411f370b76023a5ece99fa27f521.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *erases-before*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/el-one-erases-from-start-of-line/README.md)
 
-<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ❔, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#erases-before`: Readback: printed screen contents
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#erases-before`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="ecma-48-erase-el-two-erases-whole-line"></a>
 
-## ✅ Erasing the whole row
+## ❔ Erasing the whole row
 
 A program can wipe the entire row the cursor is on without touching any other row. Programs that update a status line or a progress bar in place use it to clear the old text first.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on xterm acting as a VT102 (test demo)](../media/94/94ca72ee25d10cb8f545d910ce7cbaa74c21aa950c23aa6c3bdc36278d8746b5.png)
+![Erasing the whole row on xterm acting as a VT102 (test demo)](../media/56/564f42815437c6efb9c98c1772bbc4b8e9c95a9f8bc6f4984dae33602bf69dcd.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *erases-line*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
 
-<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ❔, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/erase/el-two-erases-whole-line#erases-line`: Readback: printed screen contents
-- Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/el-two-erases-whole-line#erases-line`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -785,9 +721,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T221927Z-998a`, single cold capture, recorded 2026-12-19T22:19:27Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dadd2b8e4801c06992cacb724812cfa070b3c38ab1db365f2c26d4f84616cdd3.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -800,11 +736,7 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 **What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
 
-![Asking the terminal what kind of device it is on xterm acting as a VT102 (test demo)](../media/3c/3cf5bf1d2360204b9018aa319a630004efea32ace72391fa6b062b8a7d3fd401.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Asking the terminal what kind of device it is on xterm acting as a VT102 (test demo)](../media/c9/c931b4415ba973e9a56e9597b2ffd78117e7f201f34d477292026b971ddcb8cd.png)
 
 [Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
 
@@ -812,10 +744,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -827,11 +758,7 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 **What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
 
-![Asking the terminal whether it is working on xterm acting as a VT102 (test demo)](../media/01/01335776cee1b5ecd70cffeb726af17e616e337d00f85b103208b23cff1b4884.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Asking the terminal whether it is working on xterm acting as a VT102 (test demo)](../media/7f/7fc97f9e8b017a4b1752a91f6ef4a4eea9497c22d943e9f4c1fecec87197b5e7.png)
 
 [Compare with the original](../../library/ecma-48/reports/dsr-five-answered-with-status/README.md)
 
@@ -839,10 +766,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -854,11 +780,7 @@ A program can move the cursor to the start of the next row with a single code, d
 
 **What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
 
-![Going to the start of the next row in one step on xterm acting as a VT102 (test demo)](../media/61/6186d7496abd29f5d0f462877bbb9533160bad653c3c168ed0c016c8e17fabc1.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Going to the start of the next row in one step on xterm acting as a VT102 (test demo)](../media/8d/8d20e518b585b765f13dc38c80ff5015ba0fd4a6753808bf454df13216d84192.png)
 
 [Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
 
@@ -866,10 +788,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -881,11 +802,7 @@ A program can step the cursor up one row in the same column with a single code, 
 
 **What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
 
-![Stepping the cursor up one row on xterm acting as a VT102 (test demo)](../media/ac/ac447e77c46e2bcdd6ee576f382cdfef04b721e5a619eab7e816f1ee301d1bfb.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Stepping the cursor up one row on xterm acting as a VT102 (test demo)](../media/97/9748377d5c7e993621fe42ba342b63fc26f0167a0100556b5af79f7d51b506c8.png)
 
 [Compare with the original](../../library/ecma-48/scroll/ri-moves-cursor-up-one-line/README.md)
 
@@ -893,10 +810,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -908,11 +824,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on xterm acting as a VT102 (test demo)](../media/ce/ce172d2e41ea7ee57caaa76ca14cab8e4425054abc7ba76ab198a88e4cec9d60.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Bold text on xterm acting as a VT102 (test demo)](../media/6a/6a73bb1962b5105417c15d683bbd2cf3c96c878c36b33d651f1682ce2a705230.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
@@ -920,12 +832,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS)
 
 </details>
 
@@ -937,11 +848,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on xterm acting as a VT102 (test demo)](../media/7f/7fa9597cf0c9850510328b82a7aa4c828624c7e5581d491220898112da68b8b6.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Underlined text on xterm acting as a VT102 (test demo)](../media/3f/3fb8a3fea23de112c437b4b721c658479499be983e0f16e8e431cdb43cc59aab.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
@@ -949,30 +856,25 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS)
 
 </details>
 
 <a id="ecma-48-sgr-sgr-five-selects-blink"></a>
 
-## ✅ (animation not verified) Blinking text
+## ✅ Blinking text
 
 A program can make whatever it writes next blink, until it switches blinking off again. It is used sparingly for alarms and urgent messages.
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on xterm acting as a VT102 (test demo)](../media/3b/3b4dc016423d406d606a86f90dab1627ef392f8bda05a29e410b382d74aa79d3.gif)
+![Blinking text on xterm acting as a VT102 (test demo)](../media/c0/c0b7b6bdec73b5003ef00d6b8640eccff1d5658ad672bb102a739726bbcf30cb.gif)
 
 *Change seen during 4.0 seconds (target region).*
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
 
@@ -980,12 +882,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS)
 
 </details>
 
@@ -997,11 +898,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on xterm acting as a VT102 (test demo)](../media/33/33965b2d758f8afd9714435411be407acbd676046eb8ca2d10f2582c6eca3baf.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Reverse-video text on xterm acting as a VT102 (test demo)](../media/fc/fc1910df10068c1e6ba0104cf3d3c2d20b9e8d69e6105772d6bc9d187ab72e23.png)
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
@@ -1009,30 +906,25 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS)
 
 </details>
 
 <a id="ecma-48-sgr-sgr-zero-cancels-all-renditions"></a>
 
-## ✅ (animation not verified) Switching all text styles off at once
+## ✅ Switching all text styles off at once
 
 A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. Nearly every program that uses styled text sends it after each styled word, so a terminal that misses it leaves everything after highlighted.
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on xterm acting as a VT102 (test demo)](../media/66/664cc09893b8044fc37665133ddcd460f6676881cb92483fafecac7a6c731e18.gif)
+![Switching all text styles off at once on xterm acting as a VT102 (test demo)](../media/ec/eceaf1403dd8967e0969e33492ef0fd483ee48d6a325ba7656326dacc703e8aa.gif)
 
-*No change seen during 4.0 seconds (target region).*
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+*Change seen during 4.0 seconds (target region).*
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
@@ -1040,13 +932,12 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS)
 
 </details>
 
@@ -1095,11 +986,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on xterm acting as a VT102 (test demo)](../media/ea/ea38b44adf96fea39eb3feb9db26dceea4f78367f40e1c91bd6ee9a6e388564f.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Setting a tab stop on xterm acting as a VT102 (test demo)](../media/18/18ec82c1ac5f4f6c35f6fa8cb11200fcee3f8abf616063ac619f268d01b7f619.png)
 
 [Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
 
@@ -1107,10 +994,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -1122,11 +1008,7 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop on xterm acting as a VT102 (test demo)](../media/15/158692a66b86ba033c081a0646a1a81f4b567d5055400b2ee6ec53bb9e894ee1.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Removing one tab stop on xterm acting as a VT102 (test demo)](../media/65/652f3a653f4cec1ac78000dda2bc53e64e684a638bd0967134c76b52aa627bd6.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-zero-clears-stop-at-cursor/README.md)
 
@@ -1134,10 +1016,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -1149,11 +1030,7 @@ When a program sends the code for removing tab stops without a number, the termi
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop with the short form on xterm acting as a VT102 (test demo)](../media/6e/6ec9fa7b4e0b8bd00c88cd615d3457fe4fb46aee3d36e54ccb0c6020419e5edf.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Removing one tab stop with the short form on xterm acting as a VT102 (test demo)](../media/fd/fd70191bd6349366d8f263ee15d2d84c3f7a31ccecacd2c8ef0d80bac7d4f549.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-no-parameter-means-zero/README.md)
 
@@ -1161,10 +1038,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -1176,11 +1052,7 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 **What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
 
-![Removing all tab stops on xterm acting as a VT102 (test demo)](../media/54/54d84f56e3475dcb19c99ab083355acab714cd10c36f7374248ad9a865e92872.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Removing all tab stops on xterm acting as a VT102 (test demo)](../media/37/37ee8068c84424835bc6d010d2cf740b81e88040247f80bad1d1c2902eff06ac.png)
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-three-clears-all-stops/README.md)
 
@@ -1188,322 +1060,129 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
 <a id="ecma-35-designation-scs-into-g0-takes-effect-at-once"></a>
 
-## ✅ Switching the main character set
+## ❔ Switching the main character set
 
 A terminal has a few slots for character sets, and the one in use for ordinary text is called G0. A program can put a different set into G0, such as the DEC line-drawing set, and the very next characters it sends are shown from that set; putting ASCII back returns to ordinary letters.
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on xterm acting as a VT102, enlarged (test designate-special-graphics)](../media/16/16a4c1fdc93b92c2711fad5dac95ea8f5f1f2dac59a7c79b619cc0183904249b.png)
+![Switching the main character set on xterm acting as a VT102 (test demo)](../media/bd/bd2de69c2628cfd4f5cfbae5e7d007d84ca0c87b52e522495710fef3c77f657f.png)
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+**Why this could not be scored**
 
-![Switching the main character set on xterm acting as a VT102, enlarged (test designate-ascii-again)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-Whole-screen captures for test designate-special-graphics: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e9/e9ff7532ab44cf26a6bf9e06e8d25898471d2fb3c7a63db47caa125942b36e3a.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test designate-ascii-again: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bb/bb2f76b20be1333eca4c25093e26b5ca3510ac8dd317748bd451a798177e1149.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d6/d67629989438f7b52e0095f56b331cbab8251adf8367b22e076a60819b484461.png" alt="Whole screen with the reference characters added" width="240">.
-
-- Test *designate-special-graphics*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
-- Test *designate-ascii-again*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+- Test *designate-special-graphics*: the test could not determine which glyph the terminal drew
+- Test *designate-ascii-again*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
-<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: no route: needs one of :grid
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: no route: needs one of :grid
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="ecma-35-designation-scs-into-g1-waits-for-shift-out"></a>
 
-## ✅ Loading the second character set does not switch to it
+## ❔ Loading the second character set does not switch to it
 
 The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time. Loading it changes nothing on its own; the terminal switches to it only when the program sends the "shift out" control. Programs load G1 once at start-up and then flip between the two sets cheaply.
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on xterm acting as a VT102, enlarged (test no-effect-before-so)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
+![Loading the second character set does not switch to it on xterm acting as a VT102 (test demo)](../media/6e/6e366b9eb523bc9a76ba380ef100dd23dc53752174ba7ea45807875f961842c7.png)
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+**Why this could not be scored**
 
-![Loading the second character set does not switch to it on xterm acting as a VT102, enlarged (test effect-after-so)](../media/16/16a4c1fdc93b92c2711fad5dac95ea8f5f1f2dac59a7c79b619cc0183904249b.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-Whole-screen captures for test no-effect-before-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bb/bb2f76b20be1333eca4c25093e26b5ca3510ac8dd317748bd451a798177e1149.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d6/d67629989438f7b52e0095f56b331cbab8251adf8367b22e076a60819b484461.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test effect-after-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e9/e9ff7532ab44cf26a6bf9e06e8d25898471d2fb3c7a63db47caa125942b36e3a.png" alt="Whole screen with the reference characters added" width="240">.
-
-- Test *no-effect-before-so*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
-- Test *effect-after-so*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+- Test *no-effect-before-so*: the test could not determine which glyph the terminal drew
+- Test *effect-after-so*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
-<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ❔, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ❔, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: glyph comparison
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: no route: needs one of :grid
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: no route: needs one of :grid
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="ecma-35-designation-locking-shifts-invoke-g0-and-g1"></a>
 
-## ✅ Flipping between the two character sets
+## ❔ Flipping between the two character sets
 
 With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. The switch stays in effect for every following character, so a program can draw a whole frame and then return to text with two single-byte controls.
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on xterm acting as a VT102, enlarged (test so-then-si)](../media/25/25e4b84b4981868bad8abaa0960236c8349144a78e96713ffcc4adf22da7f2a0.png)
+![Flipping between the two character sets on xterm acting as a VT102 (test demo)](../media/04/04cd02ee4c17c366d8d0f5a64c6e5b421d80472966ded130f9e5a70297aa99d7.png)
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+**Why this could not be scored**
 
-![Flipping between the two character sets on xterm acting as a VT102, enlarged (test shift-lasts)](../media/0f/0fcc05be0e724fb02cd1d82cd85cf9dcb2a19863b736e806ef29ae64b25aeefd.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-Whole-screen captures for test so-then-si: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/85/859911c4ef39da8895ff495b60cf1f71e0526b9646b29de21aab8e5af5d756f2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/9d/9d78ae091ba224fff30c371a6d6cd4923f43efb1a0b1fa1e1ed2639610cb9227.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test shift-lasts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/05/05b7d02a66f77f3aef2771d14c8901a495a58deb1a396a0b2d2370048d26081e.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/0c/0c59e4aae8c03d75157c6bee7d45792666df0a56d49683fca64239ae82d5bf07.png" alt="Whole screen with the reference characters added" width="240">.
-
-- Test *so-then-si*: The cells the test wrote look exactly like this terminal's own ─q, pixel for pixel, and not like its qq or its ──. The ─q was also checked against the pinned font.
-- Test *shift-lasts*: The rows the test wrote look exactly like this terminal's own ─── / │, pixel for pixel, and not like its qqq / x. The ─── / │ was also checked against the pinned font.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+- Test *so-then-si*: the test could not determine which glyph the terminal drew
+- Test *shift-lasts*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: no route: needs one of :grid
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: no route: needs one of :grid
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="ecma-35-designation-designation-survives-locking-shifts"></a>
 
-## ✅ Switching sets does not forget what was loaded
+## ❔ Switching sets does not forget what was loaded
 
 Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else. Programs load the set once and rely on it staying loaded.
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on xterm acting as a VT102, enlarged (test after-several-shifts)](../media/11/11e730bc102df79d8b3c47f3cc866d52c4595cd5cb6371e27927137d70ead427.png)
+![Switching sets does not forget what was loaded on xterm acting as a VT102 (test demo)](../media/9a/9af425ca248badeadad32c3fad531a2573556fa33c3957d34248eee7d5ce7fc9.png)
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+**Why this could not be scored**
 
-![Switching sets does not forget what was loaded on xterm acting as a VT102, enlarged (test until-redesignated)](../media/b6/b6025e5663874e5dc18f3b640ea2ca104ef9ea19312435d158f2ae44e4334bb5.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-Whole-screen captures for test after-several-shifts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/8d/8d6dc61bab38d4be6d594aeace9fd7da160121d96442bbb6f645da866215c602.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e6/e62a3a56c1f052847a12655f89703b305eb6fc5c3d33d978bc2e493b6f8c81af.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test until-redesignated: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/90/9026193a597de18861768044eab6c48951e123861347603329c56833d3d3fd92.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/2d/2df437a689390816b79e7cf3ad33da8a8c1a54ea64f5c5c236e1987c65e37488.png" alt="Whole screen with the reference characters added" width="240">.
-
-- Test *after-several-shifts*: The cell the test wrote looks exactly like this terminal's own ─, pixel for pixel, and not like its q. The ─ was also checked against the pinned font.
-- Test *until-redesignated*: The cell the test wrote looks exactly like this terminal's own q, pixel for pixel, and not like its ─. The q was also checked against the pinned font.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+- Test *after-several-shifts*: the test could not determine which glyph the terminal drew
+- Test *until-redesignated*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
-<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅</sub>
+<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ❔, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ❔, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: glyph comparison
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: glyph comparison
-
-</details>
-
-<a id="ecma-35-invocation-ls2-invokes-g2-until-shift-in"></a>
-
-## ❌ Using character slot G2 until switching back
-
-A program can load line drawing into character slot G2 without replacing ordinary letters in G0. A locking shift selects that slot for following text; shift-in returns to ordinary letters.
-
-**What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
-
-![Using character slot G2 until switching back on xterm acting as a VT102, enlarged (test scored)](../media/5b/5be0a6af6c547b39bdba67a2597cd6f28f9cef83b3f08a4f94a81464dfd7bac1.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
-
-![Using character slot G2 until switching back on xterm acting as a VT102 (test demo)](../media/fc/fc4b86dc6b322ba88a7b6b66a89940de322a1bf23534df9d8d7f2ce075346b81.png)
-
-*The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
-
-![Using character slot G2 until switching back on xterm acting as a VT102, enlarged (test demo)](../media/5b/5be0a6af6c547b39bdba67a2597cd6f28f9cef83b3f08a4f94a81464dfd7bac1.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
-
-Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/5b/5beab0d574e57eb166197cd9ba8a33b46d95cb87e475b904971adc2b45f3b802.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/9e/9e4eaebd6d0364e3ebf5afd33aaa469ca9f318cd677db99162f8cac4da1ee5a6.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/fc/fc4b86dc6b322ba88a7b6b66a89940de322a1bf23534df9d8d7f2ce075346b81.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/f3/f375d92b92b32b77d03526f6f5862985f7d904de41ea9b1d49a0c26bb3299fba.png" alt="Whole screen with the reference characters added" width="240">.
-
-**What went wrong**
-
-- Test *scored*: The cells show the same picture this terminal draws for qqq, where ──q was expected. The pinned font agrees.
-- Test *demo*: The cells show the same picture this terminal draws for qqq, where ──q was expected. The pinned font agrees.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
-
-[Compare with the original](../../library/ecma-35/invocation/ls2-invokes-g2-until-shift-in/README.md)
-
-<sub>`ecma-35/invocation/ls2-invokes-g2-until-shift-in` · status draft · tests `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored` ❌, `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo` ❌</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-12-03T020142Z-b970`, primary cold run of a paired acquisition, recorded 2026-12-03T02:01:42Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `539a11cc15b3418219e7ef419fff6a7425b5632d`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a20f6f48433083025e8f066fa72d607d1880f829e2a90db27c2915d028de8d89.
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: Readback: glyph comparison
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: Readback: glyph comparison
-
-</details>
-
-<a id="ecma-35-invocation-ss2-invokes-g2-for-one-character"></a>
-
-## ❌ Using character slot G2 for just one character
-
-A program can load line drawing into character slot G2 without replacing ordinary letters in G0. A single shift borrows one character from that slot and then returns to the previous set automatically.
-
-**What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
-
-![Using character slot G2 for just one character on xterm acting as a VT102, enlarged (test scored)](../media/55/5583baf632d261bfd09871f7264f268f9e51c25326fd2e2d4bd2f84b2442c91d.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
-
-![Using character slot G2 for just one character on xterm acting as a VT102 (test demo)](../media/a3/a32118ef0f32f83e133f3d440ee17c491e7b51e796d621e08971dbee209c35c3.png)
-
-*The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
-
-![Using character slot G2 for just one character on xterm acting as a VT102, enlarged (test demo)](../media/55/5583baf632d261bfd09871f7264f268f9e51c25326fd2e2d4bd2f84b2442c91d.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
-
-Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/5b/5beab0d574e57eb166197cd9ba8a33b46d95cb87e475b904971adc2b45f3b802.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/56/5665dfa5d98c15902a8c3ebeb60e338cb1c593f87f091850ddbe3b0e49dd7b30.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/a3/a32118ef0f32f83e133f3d440ee17c491e7b51e796d621e08971dbee209c35c3.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/31/31ea537cd7a337380fe7c4aa976e5f7a8467b52a2a5e03766b0bd0dfd30a9233.png" alt="Whole screen with the reference characters added" width="240">.
-
-**What went wrong**
-
-- Test *scored*: The cells show the same picture this terminal draws for qqq, where ─qq was expected. The pinned font agrees.
-- Test *demo*: The cells show the same picture this terminal draws for qqq, where ─qq was expected. The pinned font agrees.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
-
-[Compare with the original](../../library/ecma-35/invocation/ss2-invokes-g2-for-one-character/README.md)
-
-<sub>`ecma-35/invocation/ss2-invokes-g2-for-one-character` · status draft · tests `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored` ❌, `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo` ❌</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-12-03T020142Z-b970`, primary cold run of a paired acquisition, recorded 2026-12-03T02:01:42Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `539a11cc15b3418219e7ef419fff6a7425b5632d`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a20f6f48433083025e8f066fa72d607d1880f829e2a90db27c2915d028de8d89.
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: Readback: glyph comparison
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: Readback: glyph comparison
-
-</details>
-
-<a id="ecma-35-invocation-ls3-invokes-g3-until-shift-in"></a>
-
-## ❌ Using character slot G3 until switching back
-
-A program can load line drawing into character slot G3 without replacing ordinary letters in G0. A locking shift selects that slot for following text; shift-in returns to ordinary letters.
-
-**What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
-
-![Using character slot G3 until switching back on xterm acting as a VT102, enlarged (test scored)](../media/5b/5be0a6af6c547b39bdba67a2597cd6f28f9cef83b3f08a4f94a81464dfd7bac1.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
-
-Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/5b/5beab0d574e57eb166197cd9ba8a33b46d95cb87e475b904971adc2b45f3b802.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/9e/9e4eaebd6d0364e3ebf5afd33aaa469ca9f318cd677db99162f8cac4da1ee5a6.png" alt="Whole screen with the reference characters added" width="240">.
-
-**What went wrong**
-
-- Test *scored*: The cells show the same picture this terminal draws for qqq, where ──q was expected. The pinned font agrees.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
-
-[Compare with the original](../../library/ecma-35/invocation/ls3-invokes-g3-until-shift-in/README.md)
-
-<sub>`ecma-35/invocation/ls3-invokes-g3-until-shift-in` · status draft · tests `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored` ❌</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: Readback: glyph comparison
-
-</details>
-
-<a id="ecma-35-invocation-ss3-invokes-g3-for-one-character"></a>
-
-## ❌ Using character slot G3 for just one character
-
-A program can load line drawing into character slot G3 without replacing ordinary letters in G0. A single shift borrows one character from that slot and then returns to the previous set automatically.
-
-**What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
-
-![Using character slot G3 for just one character on xterm acting as a VT102, enlarged (test scored)](../media/55/5583baf632d261bfd09871f7264f268f9e51c25326fd2e2d4bd2f84b2442c91d.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
-
-Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/5b/5beab0d574e57eb166197cd9ba8a33b46d95cb87e475b904971adc2b45f3b802.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/56/5665dfa5d98c15902a8c3ebeb60e338cb1c593f87f091850ddbe3b0e49dd7b30.png" alt="Whole screen with the reference characters added" width="240">.
-
-**What went wrong**
-
-- Test *scored*: The cells show the same picture this terminal draws for qqq, where ─qq was expected. The pinned font agrees.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
-
-[Compare with the original](../../library/ecma-35/invocation/ss3-invokes-g3-for-one-character/README.md)
-
-<sub>`ecma-35/invocation/ss3-invokes-g3-for-one-character` · status draft · tests `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored` ❌</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: Readback: glyph comparison
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: no route: needs one of :grid
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: no route: needs one of :grid
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -1515,11 +1194,7 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 **What you should see:** A plus sign marks the middle of a small cross; the letters U, D, R and L cover the dots directly above, below, right and left of it, each written after one VT52 move from the plus sign. The letter E covers the dot in the top-right corner of the screen: it was moved up and right three times each from row 2, column 78, more than there was room for. When the moves do nothing, the letters pile up on the plus sign; when they do not stop at the edge, E is missing from its corner.
 
-![VT52 arrow commands move one step and stop at the edge on xterm acting as a VT102 (test demo)](../media/32/326be96f6693dd84d5e1ccd575d18aacf80b411b8860b0eafcd56d6c6fd9a49d.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![VT52 arrow commands move one step and stop at the edge on xterm acting as a VT102 (test demo)](../media/26/26b2d10de94981ebe6881862ab8ecc49290365beb58a052e70cdb40695631f3f.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/cursor-moves-stop-at-edges/README.md)
 
@@ -1527,9 +1202,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#up`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#down`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#right`: reprobed after DECSCL: level 1
@@ -1537,7 +1212,6 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1549,11 +1223,7 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 **What you should see:** The letter H covers the dot in the top-left corner: it was written after the VT52 home command, sent with the cursor near the bottom of the screen. When the command is ignored, H appears near the bottom instead and the dot stays visible.
 
-![The VT52 home command on xterm acting as a VT102 (test demo)](../media/6e/6e36c2d9c5ba0c346d4e2b656fd3f126ead8949d6be27fb9d704df3a606a8fa7.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![The VT52 home command on xterm acting as a VT102 (test demo)](../media/75/759303b9c77144232884e10a3b365005ae5b2647c7d68959179d174e9559b870.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-h-homes-cursor/README.md)
 
@@ -1561,12 +1231,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/esc-h-homes-cursor#from-middle`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-h-homes-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1578,11 +1247,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on xterm acting as a VT102 (test demo)](../media/79/79c83004e449fedf7a5d065c84350d971cf5f6499daf9d0d21f11a7d6b8eedb9.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![The VT52 jump to a row and column on xterm acting as a VT102 (test demo)](../media/c5/c5e2de34e9c386c9de4924e5b3e0790b8e5b92aafbb137226467cc0f8e23c478.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-addresses-line-and-column/README.md)
 
@@ -1590,14 +1255,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1609,11 +1273,7 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 **What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
 
-![A VT52 jump past the edge keeps that coordinate on xterm acting as a VT102 (test demo)](../media/d6/d64f8b130e87f0df35240c8a0cb345e4ea8827d1afeccf423200cf57d7f4cd6d.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![A VT52 jump past the edge keeps that coordinate on xterm acting as a VT102 (test demo)](../media/71/71498c57497cf1b3a71790a300784725563a535f1c43b44b87bc12282e4fa6d1.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
 
@@ -1621,13 +1281,12 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1639,11 +1298,7 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 **What you should see:** The letter A covers the dot on row 9, column 20: it was written after one VT52 reverse line feed from row 10. When the command is ignored, A sits on row 10 under the dot.
 
-![The VT52 reverse line feed moves up a row on xterm acting as a VT102 (test demo)](../media/67/6777f8ea49eef4c2770b809748b9b11f2b798ec6aa2490d9b7c725a75f31e7b0.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![The VT52 reverse line feed moves up a row on xterm acting as a VT102 (test demo)](../media/b3/b3b9de950b067ef3847c82d9f2341a565ed85700f2c4e9e9ebeb7f56ccee327f.png)
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-i-moves-cursor-up/README.md)
 
@@ -1651,72 +1306,69 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#one-line`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt52-erase-esc-j-erases-to-end-of-screen"></a>
 
-## ✅ The VT52 erase to the end of the screen
+## ❔ The VT52 erase to the end of the screen
 
 The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was. Programs use it to clear the area below a menu before redrawing it.
 
 **What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
 
-![The VT52 erase to the end of the screen on xterm acting as a VT102 (test demo)](../media/ec/ec99859f64bb3d2d40eca72410086ea841bac90e00cad2529bc7c829efde2983.png)
+![The VT52 erase to the end of the screen on xterm acting as a VT102 (test demo)](../media/77/77b30efe1137f7b59afd38d00647ff3ce6cb6fd401335f900ae825f35b4a3f91.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *erases*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt52/erase/esc-j-erases-to-end-of-screen/README.md)
 
-<sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · status draft · tests `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays` ✅, `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` ✅, `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo` ✅</sub>
+<sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · status draft · tests `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays` ✅, `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` ❔, `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-11-15T221101Z-aaa6`, whole run, recorded 2026-11-15T22:11:01Z, level limit 1.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: Readback: printed screen contents; reprobed after DECSCL: level 1
-- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo`: Readback: printed screen contents; reprobed after DECSCL: level 1
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 
 </details>
 
 <a id="dec-vt52-erase-esc-k-erases-to-end-of-line"></a>
 
-## ✅ The VT52 erase to the end of the line
+## ❔ The VT52 erase to the end of the line
 
 The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending. Programs use it to replace a message that may be longer than the new one.
 
 **What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
 
-![The VT52 erase to the end of the line on xterm acting as a VT102 (test demo)](../media/e7/e71110624f50d741efe6d1d54432a269355fb3a319808b0cf4468e0601d3b0af.png)
+![The VT52 erase to the end of the line on xterm acting as a VT102 (test demo)](../media/8c/8c4aeabd4882396fa281cfc73b18e06121aaa6ff77d0cca81f2719b20ebd9527.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *erases*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt52/erase/esc-k-erases-to-end-of-line/README.md)
 
-<sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · status draft · tests `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays` ✅, `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` ✅, `dec-vt52/erase/esc-k-erases-to-end-of-line#demo` ✅</sub>
+<sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · status draft · tests `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays` ✅, `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` ❔, `dec-vt52/erase/esc-k-erases-to-end-of-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-11-15T221101Z-aaa6`, whole run, recorded 2026-11-15T22:11:01Z, level limit 1.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: Readback: printed screen contents; reprobed after DECSCL: level 1
-- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`: Readback: printed screen contents; reprobed after DECSCL: level 1
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 
 </details>
 
@@ -1728,11 +1380,7 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 **What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
 
-![Leaving VT52 mode on xterm acting as a VT102 (test demo)](../media/24/24a0e39e814e7dd2e9cb3ea555a195a64a02116cdd6147bde5471d9b74dbbd16.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Leaving VT52 mode on xterm acting as a VT102 (test demo)](../media/75/757f0ea245ee2201ccce1ba38c383491d49ee137d75af0c76edca49aa491841b.png)
 
 [Compare with the original](../../library/dec-vt52/modes/esc-less-than-returns-to-ansi-mode/README.md)
 
@@ -1740,12 +1388,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 - Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1757,11 +1404,7 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What you should see:** The terminal was switched to VT52 commands and asked to identify itself. The line "Terminal answered:" shows ESC / Z, matching the correct compatibility-mode answer printed above it. "(no answer)" or a different code does not match the VT100's VT52-mode reply.
 
-![Identifying VT52 compatibility mode on xterm acting as a VT102 (test demo)](../media/53/5394ce606ab0cb2cbfe61eda77f593865a6e0308e127edc04ab875c84e7b9332.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Identifying VT52 compatibility mode on xterm acting as a VT102 (test demo)](../media/9e/9e8759687776d0397c27e587e3e8059e39040512a26b9e4f24f051aa3135bd48.png)
 
 [Compare with the original](../../library/dec-vt52/reports/esc-z-identifies-as-vt52/README.md)
 
@@ -1769,12 +1412,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/reports/esc-z-identifies-as-vt52#answered`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/reports/esc-z-identifies-as-vt52#demo`: reprobed after DECSCL: level 1
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1786,11 +1428,7 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 **What you should see:** The top row is empty except for an S written there after the scroll, and the line "was on row 1" now sits on row 2, "was on row 2" on row 3. When the command does not scroll, the title and those lines stay where they were and S overwrites the title's first letter.
 
-![The VT52 reverse line feed scrolls back at the top on xterm acting as a VT102 (test demo)](../media/cc/cc72f3639b637dca56e7935ffc2f63381a7b2f9bac96cc205f66d0bc5fa4f114.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![The VT52 reverse line feed scrolls back at the top on xterm acting as a VT102 (test demo)](../media/d8/d8fb0379bd0375ec8dc7ac0c9875e2cc88857b50828603dcfd2ba3151f4a0702.png)
 
 [Compare with the original](../../library/dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md)
 
@@ -1798,51 +1436,41 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 - Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-charset-special-graphics-draws-lines"></a>
 
-## ✅ Drawing boxes with the line-drawing characters
+## ❔ Drawing boxes with the line-drawing characters
 
 DEC terminals have a line-drawing character set. After switching to it, some lowercase letters appear as pieces of lines and corners, which programs use to draw boxes, menus and tables. A terminal that gets the mapping wrong draws broken frames or plain letters.
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on xterm acting as a VT102, enlarged (test line-pieces)](../media/0c/0cbcd75bc447803596235a54322347303243ea87473b0f273a336c4ab708f357.png)
+![Drawing boxes with the line-drawing characters on xterm acting as a VT102 (test demo)](../media/1b/1b62fc5fc34ff13fe2652a9c532e30a9d4f6e0242992c9da35fa69176a97e8fa.png)
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+**Why this could not be scored**
 
-![Drawing boxes with the line-drawing characters on xterm acting as a VT102, enlarged (test ascii-unaffected)](../media/d8/d88a6a3e712530f76768388deab2ebd74e01117a0daa4fe806a7e626fa252339.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-Whole-screen captures for test line-pieces: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/46/460e2758bfb8d5daeb25a0df0e2734befafb03ce8a181bf2240997d4624b45d3.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/91/9114017fbbdd2d72f6927e5357203839cc0819f32ad98846c3d860265d06b4ff.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test ascii-unaffected: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/55/55bda877e123d6f392222ae3d80965cb3064055566137cfd7cc32da14125b4f5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/b8/b8af76e3df6111c3540f9453ff42f44707378ac4bcfa4d4554482a56186f19bb.png" alt="Whole screen with the reference characters added" width="240">.
-
-- Test *line-pieces*: The cells the test wrote look exactly like this terminal's own ┘┐┌└┼─├┤┴┬│, pixel for pixel, and not like its jklmnqtuvwx. The ┘┐┌└┼─├┤┴┬│ was also checked against the pinned font.
-- Test *ascii-unaffected*: The cells the test wrote look exactly like this terminal's own ABC, pixel for pixel. The ABC was also checked against the pinned font.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+- Test *line-pieces*: the test could not determine which glyph the terminal drew
+- Test *ascii-unaffected*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ❔, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ❔, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: glyph comparison
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: glyph comparison
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: no route: needs one of :grid
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: no route: needs one of :grid
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -1854,28 +1482,14 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on xterm acting as a VT102, enlarged (test pound)](../media/f9/f9e51383814b2c4826f563005620fc719a70859607e7a23faaed502be7e6da72.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
-
-![The British character set shows a pound sign for # on xterm acting as a VT102 (test demo)](../media/85/851ada130b438ffc2d6c782119c593392b611a6c9b86e42042e88d99a6545f83.png)
-
-*The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
-
-![The British character set shows a pound sign for # on xterm acting as a VT102, enlarged (test demo)](../media/e4/e4c09f4a33cd3df064ac0fce24366b2c2d29e95643910f92e0bf5e134f1a63bd.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
-
-Whole-screen captures for test pound: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/f0/f0d1e3f3cdeb6c0bb73e185b71b06fec7189d8eea67142e3a02aba3cec35b6d3.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/7c/7c1ac9095023f55ef3104e4205d35f7039852fc130976f08f6cb22e0ed9b0b59.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/85/851ada130b438ffc2d6c782119c593392b611a6c9b86e42042e88d99a6545f83.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/82/82c1e6d608a4262b65f28602ca91ccd7dd52d8681a1980a50f9d095a1ae178a1.png" alt="Whole screen with the reference characters added" width="240">.
+![The British character set shows a pound sign for # on xterm acting as a VT102 (test demo)](../media/58/58f2dd723b880693c85a66869a69d50e1c187348eb440a4c8dd1d88285f163c0.png)
 
 **Why this could not be scored**
 
-- Test *pound*: The cells match neither this terminal's £1£ nor its #1#; this needs a look (see the enlarged picture).
-- Test *demo*: The cells match neither this terminal's £1ABC nor its #1ABC; this needs a look (see the enlarged picture).
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+- Test *pound*: the test could not determine which glyph the terminal drew
+- Test *demo*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
@@ -1883,11 +1497,11 @@ This checks which character the terminal chose to draw, by comparing against the
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T175340Z-59ad`, primary cold run of a paired acquisition, recorded 2026-11-28T17:53:40Z, level limit 1.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 9cdac41c9db50ff03b345bc71a872c8c49f8d12524b6978699e19dbabd622a55.
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: glyph comparison
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: glyph comparison
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: no route: needs one of :grid
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: no route: needs one of :grid
 
 </details>
 
@@ -1911,9 +1525,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt100/cursor/cup-clamps-to-screen#row-overflow`: Readback: printed screen contents
 - Note from test `dec-vt100/cursor/cup-clamps-to-screen#both-overflow`: Readback: printed screen contents
 - Note from test `dec-vt100/cursor/cup-clamps-to-screen#demo`: Readback: printed screen contents
@@ -1929,11 +1543,7 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 6, each covering the dot that marked its place, and the letter C sits at the start of row 10, covering its dot. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When 0 is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![A zero row or column in a cursor jump means 1 on xterm acting as a VT102 (test demo)](../media/d4/d47b1082bb8d217d5ad7a3796a3b238e6fd4c8682d71b4a3da10d574ade467e3.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![A zero row or column in a cursor jump means 1 on xterm acting as a VT102 (test demo)](../media/f9/f966af089aab310ad19e7204493ea730e078ef8c68410150386ee24d7d29350b.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-zero-parameter-means-one/README.md)
 
@@ -1941,10 +1551,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -1956,11 +1565,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. Inside it the letter A covers the dot on row 7, column 4 (row 3 of the region), and B covers the dot at the start of row 10, the region's last row, although B was sent to row 99. When origin mode is ignored, A appears on row 3 of the screen and B on the bottom row of the screen, and both dots stay visible.
 
-![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](../media/94/949667f84d6415ea8c9758a28641be9fa89345f40b34bf5c3a915d0cf2f51ed1.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](../media/dc/dc98cccf61ff196d0b3a8c7aa47ff239990f2d9f7337fb783f7d9440fa16fa6a.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-honours-origin-mode/README.md)
 
@@ -1968,13 +1573,12 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1986,11 +1590,7 @@ When a program moves the cursor up by more rows than there are, the terminal sto
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 8, the region's first row, although it was moved up 20 rows from row 12. The letter B covers the dot at the end of the top row: it started on row 5, above the region, and stopped on row 1. When the region is ignored, A lands on row 1 and overwrites part of the title; when the cursor wraps around, a letter turns up near the bottom of the screen and its dot stays visible.
 
-![Moving the cursor up stops at the top of the scrolling region on xterm acting as a VT102 (test demo)](../media/12/121da0898f217138a27d3076bf231a807f91751f2f52d73c9e8d33b845c09612.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving the cursor up stops at the top of the scrolling region on xterm acting as a VT102 (test demo)](../media/6d/6dad946bf1a7944487ee943e56a30733eeeda8775c16c2793e029c9eb9f3ed34.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cuu-stops-at-top-margin/README.md)
 
@@ -1998,11 +1598,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/cuu-stops-at-top-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2014,11 +1613,7 @@ When a program moves the cursor down by more rows than there are, the terminal s
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 14, the region's last row, although it was moved down 20 rows from row 9. The letter B covers the dot on the bottom row of the screen: it started on row 18, below the region. When the region is ignored, A lands on the bottom row next to B; when the screen scrolls, the bars and the title move up.
 
-![Moving the cursor down stops at the bottom of the scrolling region on xterm acting as a VT102 (test demo)](../media/0f/0f8b87472e3b85260848803a80b54e09c2c8126d50296e7a8ae61dc766af4146.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving the cursor down stops at the bottom of the scrolling region on xterm acting as a VT102 (test demo)](../media/58/58ca40776676e66725ed5f8a287006d5e4fbbba923872a30580ab16448bc9ad4.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cud-stops-at-bottom-margin/README.md)
 
@@ -2026,11 +1621,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/cud-stops-at-bottom-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2042,11 +1636,7 @@ When a program moves the cursor right by more columns than are left on the line,
 
 **What you should see:** The letters A and B sit in the last column of rows 5 and 7, at the far right, each at the end of the arrow that points to its place. A was moved right 200 columns from the start of its row, B 40 columns from column 60. When the cursor wraps instead of stopping, the letters land at the start of rows 6 and 8, under the arrows.
 
-![Moving the cursor right stops at the right edge on xterm acting as a VT102 (test demo)](../media/52/52bcf7658e34e848e6446b1c1f07209a6dbc255f18cf56f463c531a853cc4478.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving the cursor right stops at the right edge on xterm acting as a VT102 (test demo)](../media/54/54e81f3e889bcd22738983eda000c042c2d83c72f074060333081b6582e3c528.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cuf-stops-at-right-margin/README.md)
 
@@ -2054,11 +1644,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/cuf-stops-at-right-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2070,11 +1659,7 @@ When a program moves the cursor left by more columns than there are, the termina
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was moved left 99 columns from column 40, B 3 columns from column 2. When the cursor wraps back instead of stopping, a letter lands at the end of the row above and its dot stays visible.
 
-![Moving the cursor left stops at the left edge on xterm acting as a VT102 (test demo)](../media/d6/d60e9e3d97dfb345b22bf57c475dda4eb47e3292a357f3ec5bf75f6914993802.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving the cursor left stops at the left edge on xterm acting as a VT102 (test demo)](../media/91/91b59eae867b91cb3d132b6e6349a495c8a198c41362815f43f1a715aab23f68.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cub-stops-at-left-margin/README.md)
 
@@ -2082,11 +1667,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/cub-stops-at-left-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2098,11 +1682,7 @@ DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" mo
 
 **What you should see:** A plus sign marks the middle of a small cross on row 10. The letters U, D, R and L cover the dots directly above, below, right and left of it: each was written after moving the cursor 0 steps from the plus sign. When 0 means no movement, the letters all land on the plus sign itself (only the last, L, stays visible there) and the four dots remain.
 
-![A cursor move of zero steps moves one step on xterm acting as a VT102 (test demo)](../media/b6/b616df4563b4e8a0a360a42dd23cd27bc16646bdfe151deccdd96371548ec9bc.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![A cursor move of zero steps moves one step on xterm acting as a VT102 (test demo)](../media/a1/a1c14fc5e9c84e8e0119859dabb62215f6c5f1914fae28cc7b4973da601db824.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-treat-zero-as-one/README.md)
 
@@ -2110,41 +1690,40 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-cursor-cursor-moves-never-scroll"></a>
 
-## ✅ Moving the cursor never scrolls the screen
+## ❔ Moving the cursor never scrolls the screen
 
 Moving the cursor up from the top row or down from the bottom row leaves the text on the screen where it is. Only line feeds and the index commands scroll; full-screen programs depend on this to move around without disturbing what is drawn.
 
 **What you should see:** The title stays on the top row and the line "bottom row: this text must stay on row 24" stays on the bottom row, with the letters T and B covering the dots that mark where the cursor ended after moving 5 rows up from the top and 5 rows down from the bottom. When cursor movement scrolls, the title or the bottom line moves off its row and a blank row appears.
 
-![Moving the cursor never scrolls the screen on xterm acting as a VT102 (test demo)](../media/8a/8a965b1dda709ccf733bfddfe970467f5f46ef9bb288d4e7135478d36f9c4a57.png)
+![Moving the cursor never scrolls the screen on xterm acting as a VT102 (test demo)](../media/5f/5fe1bbbcf9092f972b4799ac7603248af43605189a33e2fd03adb8835c3309cb.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *cud-at-bottom*: the test could not read the screen to check this
+- Test *cuu-at-top*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
 
-<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom`: Readback: printed screen contents
-- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top`: Readback: printed screen contents
-- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -2156,11 +1735,7 @@ Backspace moves the cursor one place to the left. In the first column there is n
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was written after five backspaces from column 3, B after three backspaces from column 1. When backspace wraps to the line above, a letter turns up at the end of the row above its dot and the dot stays visible.
 
-![Backspace in the first column stays put on xterm acting as a VT102 (test demo)](../media/04/04a5891088a4599a7f00fba28b27bc37590328d1b8daa3ca4fbf9585b163d980.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Backspace in the first column stays put on xterm acting as a VT102 (test demo)](../media/60/60ebc9ee717714ba235a8b5a8f57780e2af3c1dce9cd3ccdb9efe845a93a716e.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/bs-stops-at-left-margin/README.md)
 
@@ -2168,11 +1743,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/bs-stops-at-left-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2184,11 +1758,7 @@ Two old printer controls, vertical tab and form feed, mean "skip to the next mar
 
 **What you should see:** The letters V and F cover the dots on rows 6 and 9, column 20: each was written after one vertical tab or form feed sent from the row above, column 20. The legend stays on screen. When form feed clears the screen, everything above F disappears; when either control jumps elsewhere, its letter lands on another row and its dot stays visible.
 
-![Vertical tab and form feed act as a line feed on xterm acting as a VT102 (test demo)](../media/e3/e32f9b0ddf925af0dbd973be76676d5af203cf74a65f3ab8455c04f93b7968ab.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Vertical tab and form feed act as a line feed on xterm acting as a VT102 (test demo)](../media/5f/5f5e8b9db2d345fffd78fddb7c8de6845d5db88ef6089f73366acd6fa10d87be.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/vt-and-ff-act-as-line-feed/README.md)
 
@@ -2196,12 +1766,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2213,11 +1782,7 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 **What you should see:** The letter A covers the dot on row 8, column 30, where the cursor was saved before it moved to the bottom-right corner to write "far away". When restoring fails, A appears right after "far away" in the bottom-right corner, or at the top-left corner, and the dot stays visible.
 
-![Saving and restoring the cursor position on xterm acting as a VT102 (test demo)](../media/30/3005cf1800b054868a2e7c1c6add397c6af9107e8dc63ad768495f9aa06fc35c.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Saving and restoring the cursor position on xterm acting as a VT102 (test demo)](../media/eb/eb9bc36450e1b6d226de29eaa72cfe1e644020e366db4fee83c31070c3ed7f3b.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-cursor-position/README.md)
 
@@ -2225,83 +1790,74 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/decsc-saves-cursor-position#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-cursor-decsc-saves-graphic-rendition"></a>
 
-## ✅ (animation not verified) Saving and restoring the text style
+## ❔ Saving and restoring the text style
 
 Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. A program can therefore draw something in a different style elsewhere and return without having to remember how it was writing before.
 
 **What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
 
-![Saving and restoring the text style on xterm acting as a VT102 (test demo)](../media/74/74040ef41b0dc6583674e9b576bed90b98ab26ca3bbad559c83688b4ff23c160.gif)
+![Saving and restoring the text style on xterm acting as a VT102 (test demo)](../media/6e/6e7badff2ddea436b8c164586e71f625c57d24f618e7af37e5ff3eb6e15d2476.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *restores-blink*: the test could not read the screen attributes this check needs
+- Test *restores-reverse*: the test could not read the screen attributes this check needs
+- Test *restores-plain*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: no route: needs one of :checksum
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: no route: needs one of :checksum
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: no route: needs one of :checksum
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="dec-vt100-cursor-decsc-saves-character-set"></a>
 
-## ✅ Saving and restoring the character set
+## ❔ Saving and restoring the character set
 
 The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. A program can switch to plain letters to write a label and return to drawing lines just by restoring.
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on xterm acting as a VT102, enlarged (test restores-line-drawing)](../media/1e/1ef724fe27718f63df74a2465fc5ecf7bf74b1dfbdb394196927a66184a35194.png)
+![Saving and restoring the character set on xterm acting as a VT102 (test demo)](../media/d5/d5be8b164bf8a1cdf025dc9b4c6de2e7f78e5612375ec23557a0d6c8a446f49e.png)
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+**Why this could not be scored**
 
-![Saving and restoring the character set on xterm acting as a VT102, enlarged (test restores-ascii)](../media/c2/c24a9e52843edf97342c93fcd742a9d31b7a2f2bab2bd361682404d5aa8e7f99.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-Whole-screen captures for test restores-line-drawing: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/8d/8d6dc61bab38d4be6d594aeace9fd7da160121d96442bbb6f645da866215c602.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e6/e62a3a56c1f052847a12655f89703b305eb6fc5c3d33d978bc2e493b6f8c81af.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test restores-ascii: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/90/9026193a597de18861768044eab6c48951e123861347603329c56833d3d3fd92.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/2d/2df437a689390816b79e7cf3ad33da8a8c1a54ea64f5c5c236e1987c65e37488.png" alt="Whole screen with the reference characters added" width="240">.
-
-- Test *restores-line-drawing*: The cell the test wrote looks exactly like this terminal's own ─, pixel for pixel, and not like its q. The ─ was also checked against the pinned font.
-- Test *restores-ascii*: The cell the test wrote looks exactly like this terminal's own q, pixel for pixel, and not like its ─. The q was also checked against the pinned font.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+- Test *restores-line-drawing*: the test could not determine which glyph the terminal drew
+- Test *restores-ascii*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ❔, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ❔, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: glyph comparison
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: glyph comparison
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: no route: needs one of :grid
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: no route: needs one of :grid
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -2313,11 +1869,7 @@ When origin mode is on, cursor jumps count from the top of the scrolling region.
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. The letter A covers the dot on row 10, the region's last row: it was written after restoring a cursor saved with origin mode on (origin mode was switched off in between) and jumping to row 99, which stops at the region's bottom only while origin mode is on. When origin mode is not restored, A lands on the bottom row of the screen and the dot stays visible.
 
-![Saving and restoring origin mode on xterm acting as a VT102 (test demo)](../media/0f/0f0396e03ec701d9e291ef286d6bbe6ae40cdfc5341cea5b714b828c93d97a69.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Saving and restoring origin mode on xterm acting as a VT102 (test demo)](../media/bb/bb22eba12be4698225574ce69dac22df769f4b126fc202e04a5df4947ee0258f.png)
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-origin-mode/README.md)
 
@@ -2325,12 +1877,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/cursor/decsc-saves-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2342,11 +1893,7 @@ A program can erase everything after the cursor, or everything before it, to cle
 
 **What you should see:** The rows above row 8 and the start of row 8 were erased, then the letter B was written: it sits right after the arrow on row 8. Rows 9 to 15 still show their x's. Everything after row 16, column 40 was erased, then A was written: it sits right after the arrow on row 16. When an erase moves the cursor, B or A appears somewhere else, often in a corner.
 
-![Erasing part of the screen leaves the cursor where it is on xterm acting as a VT102 (test demo)](../media/9e/9e74dee19140931ce5dda75da6ba06949eacd4e5e75ceee73711ce17019fe774.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Erasing part of the screen leaves the cursor where it is on xterm acting as a VT102 (test demo)](../media/d7/d78d4d2bb72b6358416d5873140522a5f1df7dfd6dd8dd54e5f1e2ac28c830c2.png)
 
 [Compare with the original](../../library/dec-vt100/erase/ed-leaves-cursor-in-place/README.md)
 
@@ -2354,11 +1901,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/erase/ed-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2370,11 +1916,7 @@ Clearing the whole screen on a DEC terminal does not send the cursor to the top-
 
 **What you should see:** The screen was full of x's and was cleared while the cursor was on row 12, column 40; then the letter A was written. A sits right after the arrow on row 12. When clearing moves the cursor home, A appears in the top-left corner (overwriting the title's first letter) and nothing follows the arrow.
 
-![Clearing the whole screen does not move the cursor on xterm acting as a VT102 (test demo)](../media/76/76b93999d238e20fb870da3f9d7b3dfac984e705f022bd2f82f17fe8c1b112d9.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Clearing the whole screen does not move the cursor on xterm acting as a VT102 (test demo)](../media/e6/e6e9e453d3858ab2f1abb25fbbda3c098febd69945abcab598bd54f31deb777d.png)
 
 [Compare with the original](../../library/dec-vt100/erase/ed-two-leaves-cursor-in-place/README.md)
 
@@ -2382,11 +1924,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2398,11 +1939,7 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 
 **What you should see:** Rows 6, 8 and 10 were full of x's. On row 6 everything from column 40 on was erased, on row 8 everything up to column 40, and row 10 completely, each time with the cursor on column 40; then A, B and C were written. A follows the remaining x's on row 6; B and C sit right after their arrows on rows 8 and 10. When an erase moves the cursor, the letter appears at the start or end of its row instead.
 
-![Erasing part of a line leaves the cursor where it is on xterm acting as a VT102 (test demo)](../media/e6/e6ed18e938c5069ac639fed1307084766f714f6f53eed5e60d6cde0ad2870434.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Erasing part of a line leaves the cursor where it is on xterm acting as a VT102 (test demo)](../media/54/544d22c398e309873fb2cfcf5fa51a10cb150738a195c4a671374f8a2664f679.png)
 
 [Compare with the original](../../library/dec-vt100/erase/el-leaves-cursor-in-place/README.md)
 
@@ -2410,102 +1947,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/erase/el-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt100-keyboard-decckm-selects-cursor-encoding"></a>
-
-## ✅ Arrow keys switch their reports
-
-The four arrow keys send cursor movements in normal mode and application reports in application mode. The demo taps Up, Down, Right and Left in that order in each mode.
-
-**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
-
-![Arrow keys switch their reports on xterm acting as a VT102 (test demo)](../media/25/25962afd2e22510436506930154ef175f9a135b7239dc72d9d83acc28b0d66cc.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md)
-
-<sub>`dec-vt100/keyboard/decckm-selects-cursor-encoding` · status draft · tests `dec-vt100/keyboard/decckm-selects-cursor-encoding#scored` ✅, `dec-vt100/keyboard/decckm-selects-cursor-encoding#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt100-keyboard-deckpam-selects-application-keypad"></a>
-
-## ❌ The keypad can send application reports
-
-The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. They send short escape reports instead of a number and carriage return.
-
-**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
-
-![The keypad can send application reports on xterm acting as a VT102 (test demo)](../media/96/967ec9ef90aea5e5963f9cc5a5221f73541af908b3ffe86299faefae82d47bce.png)
-
-**What went wrong**
-
-- Test *scored*: expected the terminal to send `ESC O q`; it sent `ESC [ F`
-- Test *demo*: expected the terminal to send `ESC O q`; it sent `ESC [ F`
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/dec-vt100/keyboard/deckpam-selects-application-keypad/README.md)
-
-<sub>`dec-vt100/keyboard/deckpam-selects-application-keypad` · status draft · tests `dec-vt100/keyboard/deckpam-selects-application-keypad#scored` ❌, `dec-vt100/keyboard/deckpam-selects-application-keypad#demo` ❌</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Exact check for test `dec-vt100/keyboard/deckpam-selects-application-keypad#scored`: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `ESC [ F (fail) [hex: 1B 5B 46] (gui)`
-- Exact check for test `dec-vt100/keyboard/deckpam-selects-application-keypad#demo`: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `ESC [ F (fail) [hex: 1B 5B 46] (gui)`
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt100-keyboard-deckpnm-restores-numeric-keypad"></a>
-
-## ❌ The keypad returns to numbers
-
-The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting numeric mode. They send the digit 1 and a carriage return instead of application reports.
-
-**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
-
-![The keypad returns to numbers on xterm acting as a VT102 (test demo)](../media/e5/e5fe1cdc327ca595e62b3dc3bc4ab1b3eca029826906c2c728f957b27b6d4d9a.png)
-
-**What went wrong**
-
-- Test *scored*: expected the terminal to send `1`; it sent `ESC [ F`
-- Test *demo*: expected the terminal to send `1`; it sent `ESC [ F`
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md)
-
-<sub>`dec-vt100/keyboard/deckpnm-restores-numeric-keypad` · status draft · tests `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#scored` ❌, `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#demo` ❌</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Exact check for test `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#scored`: expected `(:INPUT (:BYTES 49))`; input bytes `ESC [ F (fail) [hex: 1B 5B 46] (gui)`
-- Exact check for test `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#demo`: expected `(:INPUT (:BYTES 49))`; input bytes `ESC [ F (fail) [hex: 1B 5B 46] (gui)`
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2517,7 +1962,7 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 
 **What you should see:** Row 5 shows "WIDE LETTERS" in double-width characters, ending in a Z that sits in the line's last position, at the right edge of the screen. Row 7 is an ordinary line whose Z, written in its last column, is also at the right edge. When double width is not supported, row 5 has ordinary letters and its Z sits in the middle of the screen, in column 40.
 
-![Double-width lines hold half as many characters on xterm acting as a VT102 (test demo)](../media/3e/3e22d5eb283090080af5fe4254b6743d82a3f81b514cceb165b9b13919d4364c.png)
+![Double-width lines hold half as many characters on xterm acting as a VT102 (test demo)](../media/77/7782d4045ba44e63a37b4d9cf3d78cd41124378b4a876028107fb6cbd13290b6.png)
 
 **What went wrong**
 
@@ -2527,18 +1972,15 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 
 One behaviour on this card relies on this one and was not scored: [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width).
 
-The picture has not been compared with an approved picture for this terminal.
-
 [Compare with the original](../../library/dec-vt100/lines/decdwl-halves-line-width/README.md)
 
 <sub>`dec-vt100/lines/decdwl-halves-line-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/decdwl-halves-line-width#usable-width` ❌, `dec-vt100/lines/decdwl-halves-line-width#cursor-pulled-in` ❌, `dec-vt100/lines/decdwl-halves-line-width#decswl-restores` ✅, `dec-vt100/lines/decdwl-halves-line-width#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -2550,7 +1992,7 @@ A DEC terminal can show a heading in characters twice as tall and twice as wide,
 
 **What you should see:** Rows 5 and 6 together show "BIG" in double-height letters (the top halves on row 5, the bottom halves on row 6), each row ending in half of a big Z at the right edge of the screen. When double height is not supported, "BIG" appears twice in ordinary letters and each Z sits in column 40, the middle of the screen.
 
-![Double-height lines hold half as many characters on xterm acting as a VT102 (test demo)](../media/b8/b8766c0469520cc0d56cf723e39eade1b09ba94aff8b17ada2ca91f9d71e40ed.png)
+![Double-height lines hold half as many characters on xterm acting as a VT102 (test demo)](../media/8c/8c5e029f1b8b5caed49e5341adb3973dd2a27c8f27779be6b4c8ff134f0a40eb.png)
 
 **What went wrong**
 
@@ -2558,18 +2000,15 @@ A DEC terminal can show a heading in characters twice as tall and twice as wide,
 - Test *bottom-half*: expected the terminal to report the cursor at row 6, column 40; it reported row 6, column 80
 - Test *demo*: expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80
 
-The picture has not been compared with an approved picture for this terminal.
-
 [Compare with the original](../../library/dec-vt100/lines/decdhl-halves-line-width/README.md)
 
 <sub>`dec-vt100/lines/decdhl-halves-line-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/decdhl-halves-line-width#top-half` ❌, `dec-vt100/lines/decdhl-halves-line-width#bottom-half` ❌, `dec-vt100/lines/decdhl-halves-line-width#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -2581,11 +2020,13 @@ When the screen, or the part holding a double-width line, is erased, the line go
 
 **What you should see:** Row 5 was a double-width line before the screen was cleared. After the clear, "ordinary again" on row 5 is in normal-width letters and a Z, written after a jump to column 999 on that row, is at the far right of the screen. When the line stays double-width, the text is wide and Z sits where column 40 ends.
 
-*No screenshot was captured for this behaviour in this run.*
+![Clearing the screen makes wide lines normal again on xterm acting as a VT102 (test demo)](../media/21/216b9b6f893dd4ac0db7bcc3947f4af159260044c33cf5eeb5fafee63513b877.png)
 
 **Why this could not be scored**
 
 It depends on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
 [Compare with the original](../../library/dec-vt100/lines/erase-restores-single-width/README.md)
 
@@ -2593,9 +2034,9 @@ It depends on [“Double-width lines hold half as many characters”](#dec-vt100
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -2607,11 +2048,7 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 
 **What you should see:** The screen is in 132-column mode, so the characters are narrower and the ruler of digits along row 5 reaches the right edge. The letter Z sits at the far right of row 7, in column 132, where a jump to column 999 stopped. When the terminal stays at 80 columns, the ruler wraps onto row 6 and Z sits in column 80, in the middle of the line of dots.
 
-![Switching between 80 and 132 columns on xterm acting as a VT102 (test demo)](../media/39/39a437327144490131495a2cc410621463898ed2b0242ceb8082f645d26d16ae.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Switching between 80 and 132 columns on xterm acting as a VT102 (test demo)](../media/bd/bd7ab61994bfa2721a9d9481a8ee10fd94c37b166ebb266daa7d25783439ffa6.png)
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-selects-column-count/README.md)
 
@@ -2619,38 +2056,36 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
 <a id="dec-vt100-modes-deccolm-clears-screen-and-homes"></a>
 
-## ✅ Switching the line width clears the screen
+## ❔ Switching the line width clears the screen
 
 Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. Programs that switch width must redraw everything afterwards, and they can rely on starting from a clean screen.
 
 **What you should see:** The screen is in 132-column mode and shows only this explanation: the rows of x's drawn before the switch are gone. The letter H is in the top-left corner (written right after the switch, so the cursor was at home), and the letter B is four places to its right on the same top row: it was written after moving up 99 rows from row 7, which shows that the scrolling region set before the switch (rows 5 to 10) is gone. When the screen is not cleared, x's remain; when the cursor stays put, H appears in the middle of the screen; when the scrolling region survives, B stops on row 5.
 
-![Switching the line width clears the screen on xterm acting as a VT102 (test demo)](../media/34/34efc74e99a96acecb8bf4c4c3a013bde687ecc83fd4172cf296927a08086f87.png)
+![Switching the line width clears the screen on xterm acting as a VT102 (test demo)](../media/af/af87b45cd601056df4474a30671eaf01dea0131749984c5c6b1860cf5fc56d72.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *clears-screen*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-clears-screen-and-homes/README.md)
 
-<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ✅</sub>
+<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ❔, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -2662,11 +2097,7 @@ On a DEC terminal in new-line mode, a line feed also returns the cursor to the s
 
 **What you should see:** The letters V and F cover the dots at the start of rows 6 and 9: each was written after one vertical tab or form feed sent from column 30 of the row above, with new-line mode on. When new-line mode does not apply to them, the letters land in column 30 of those rows and the dots stay visible.
 
-![New-line mode also applies to vertical tab and form feed on xterm acting as a VT102 (test demo)](../media/d8/d81f4f931a701097c6e6707fabb99a3db3675b707dbcefc78831982ce6fe6d3f.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![New-line mode also applies to vertical tab and form feed on xterm acting as a VT102 (test demo)](../media/a0/a08a721751cc2335b7ab022ae578f9b19c7f6838f6dc316b2bcd5c0429e65509.png)
 
 [Compare with the original](../../library/dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md)
 
@@ -2674,43 +2105,32 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/modes/lnm-applies-to-vt-and-ff#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-modes-decscnm-is-a-mode"></a>
 
-## ❔ Switching the whole screen to dark-on-light
+## ✅ Switching the whole screen to dark-on-light
 
 A DEC terminal can turn its whole screen to dark letters on a light background and back. Programs use it as a visual bell, flashing the screen instead of beeping. This checks that the terminal keeps track of the setting; how the screen actually looks is checked from the pictures.
 
 **What you should see:** The whole screen is light with dark letters, and the text says so. When the screen stays dark with light letters, the setting was ignored.
 
-![Switching the whole screen to dark-on-light on xterm acting as a VT102 (test demo)](../media/c7/c736aa1747a35675eb3c68cf3ab158f40ae02ac43d76b436886864c7a9565ba6.png)
-
-**Why this could not be scored**
-
-- Test *set*: the terminal could not report the setting this test checks
-- Test *reset*: the terminal could not report the setting this test checks
-
-The picture has not been compared with an approved picture for this terminal.
+![Switching the whole screen to dark-on-light on xterm acting as a VT102 (test demo)](../media/12/12fe13290eb00b5ec70f5ca5a160fba27c9a6a30ab12e01abf94c5d2699b51ec.png)
 
 [Compare with the original](../../library/dec-vt100/modes/decscnm-is-a-mode/README.md)
 
-<sub>`dec-vt100/modes/decscnm-is-a-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/decscnm-is-a-mode#set` ❔, `dec-vt100/modes/decscnm-is-a-mode#reset` ❔, `dec-vt100/modes/decscnm-is-a-mode#demo` ✅</sub>
+<sub>`dec-vt100/modes/decscnm-is-a-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/decscnm-is-a-mode#set` ✅, `dec-vt100/modes/decscnm-is-a-mode#reset` ✅, `dec-vt100/modes/decscnm-is-a-mode#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Note from test `dec-vt100/modes/decscnm-is-a-mode#set`: no route: needs one of :decrqm
-- Note from test `dec-vt100/modes/decscnm-is-a-mode#reset`: no route: needs one of :decrqm
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 
 </details>
 
@@ -2722,11 +2142,7 @@ A VT100 can pretend to be its predecessor, the VT52, which used a different and 
 
 **What you should see:** The letter A covers the dot on row 8, column 20. It was written after the switch to VT52 commands, two VT52 "cursor up" commands from row 10, and the switch back. When the switch is ignored, the VT52 commands do nothing and A lands on row 10, under the dot; stray characters may also appear there.
 
-![Switching to the older VT52 command set on xterm acting as a VT102 (test demo)](../media/33/33eab4ace50f012895172a568463be2eb363c03c25ba92c39989873925e9cab5.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Switching to the older VT52 command set on xterm acting as a VT102 (test demo)](../media/ce/ceddb0577f2357edb7a38c03918ece84ffc29527d45362dd9024049b3a1f46a5.png)
 
 [Compare with the original](../../library/dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md)
 
@@ -2734,109 +2150,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up`: reprobed after DECSCL: level 1
 - Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt100-rendering-decscnm-reverses-screen"></a>
-
-## ❔ Reversing the screen colours
-
-Screen reversal exchanges the foreground and background for the whole page. This demo draws NORMAL COLOURS and then reverses the screen.
-
-**What you should see:** The page has a light background and dark letters, including NORMAL COLOURS on row 6. The dark default background should have become light across the entire page.
-
-![Reversing the screen colours on xterm acting as a VT102 (test scored)](../media/0b/0b6e7f298293922a7d7078129bb4dbe5ab37d4eeb7bf34436f04556e81633b26.png)
-
-![Reversing the screen colours on xterm acting as a VT102 (test demo)](../media/0b/0b6e7f298293922a7d7078129bb4dbe5ab37d4eeb7bf34436f04556e81633b26.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
-
-<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#scored` incomparable, `dec-vt100/rendering/decscnm-reverses-screen#demo` incomparable</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
-- Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
-- Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
-- Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt100-rendering-decdwl-doubles-glyph-width"></a>
-
-## ✅ A line of wider letters
-
-The same ABCDEFGH text is drawn on two rows. The lower row uses double-width letters; its height stays unchanged.
-
-**What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
-
-![A line of wider letters on xterm acting as a VT102 (test glyph)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
-
-![A line of wider letters on xterm acting as a VT102 (test glyph)](../media/96/96db1d1b34e69687c15f1b58264e75be31480b621aa7f7f93c4849cb09181d1e.png)
-
-![A line of wider letters on xterm acting as a VT102 (test glyph)](../media/8a/8a238a823f7b8d6912014d81cc7fd50807a8ff762be4280ae6f560381d7d8bfb.png)
-
-![A line of wider letters on xterm acting as a VT102 (test glyph)](../media/8d/8d8f85c91599a7a74e3669bcd2e8a7774532f55a7f933d7077d038da7eb3dc7c.png)
-
-- Test *glyph*: Counted in the scaled glyph class. The wide letters match the pinned DejaVu Sans Mono drawn twice as wide at unchanged height, pixel for pixel. This compares visible letters, not DEC hardware or how many columns the row accepts.
-
-[Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
-
-<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-28T054351Z-cf12`, primary cold run of a paired acquisition, recorded 2026-11-28T05:43:51Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7ac4f925278a6bd9671d235d21a92681c4836968`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 9cdac41c9db50ff03b345bc71a872c8c49f8d12524b6978699e19dbabd622a55.
-- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
-
-</details>
-
-<a id="dec-vt100-rendering-decdhl-draws-two-halves"></a>
-
-## ✅ Two rows make one tall line
-
-A top half and bottom half of the same letters are written on adjacent rows. Together they form letters twice the normal height and width.
-
-**What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
-
-![Two rows make one tall line on xterm acting as a VT102 (test glyph)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
-
-![Two rows make one tall line on xterm acting as a VT102 (test glyph)](../media/93/93857e90d66621099401baf93f3e047b4c954930ed5d03b36b19d3e8b5a846c4.png)
-
-![Two rows make one tall line on xterm acting as a VT102 (test glyph)](../media/62/62bb9abdb8b468661ad5ebc0d40cdacaa0ff2a643d16a0f04034b46c84ea79a0.png)
-
-![Two rows make one tall line on xterm acting as a VT102 (test glyph)](../media/f7/f7f055b1b062986cff585242894fde8a01affda26abe7fa896a204af4625c350.png)
-
-- Test *glyph*: Counted in the scaled glyph class. The rows together look exactly like xterm's own font (the pinned DejaVu Sans Mono) drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This shows the picture matches xterm's font enlarged; it does not show how a DEC terminal draws double-size letters, which row drew which half, or how many columns the rows accept.
-
-[Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
-
-<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-28T054351Z-cf12`, primary cold run of a paired acquisition, recorded 2026-11-28T05:43:51Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7ac4f925278a6bd9671d235d21a92681c4836968`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 9cdac41c9db50ff03b345bc71a872c8c49f8d12524b6978699e19dbabd622a55.
-- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
 
 </details>
 
@@ -2848,11 +2166,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](../media/6e/6eca16a6c9fb3f2fdeb6878ec804754879238a8c114975c01099768d1be1d074.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Cursor reports inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](../media/44/447c5a8565afda7c361db55215d0624e193652dac679d0e3664c165a987d11bf.png)
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
@@ -2860,14 +2174,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -2891,9 +2204,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2928,11 +2241,7 @@ The full-reset command puts the terminal back as it was at power-on: the screen 
 
 **What you should see:** The screen was reset with a scrolling region (rows 5 to 10) and origin mode on; afterwards this explanation was drawn and the letter A written after a jump to row 99. A covers the dot at the start of the bottom row. When the region or origin mode survives the reset, A lands on row 10 or is mixed into the explanation, and the dot stays visible.
 
-![A full reset removes the scrolling region on xterm acting as a VT102 (test demo)](../media/95/95c7c848c218e7a8f07a5471c6a43635582015770ee4c714243d435637c247c8.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![A full reset removes the scrolling region on xterm acting as a VT102 (test demo)](../media/d1/d1705ba7723912573ad66d2144882a0950e884f14cc45587564a0e7680f7826b.png)
 
 [Compare with the original](../../library/dec-vt100/reset/ris-resets-margins-and-origin-mode/README.md)
 
@@ -2940,41 +2249,39 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-reset-decaln-fills-screen-with-e"></a>
 
-## ✅ The screen-alignment test pattern
+## ❔ The screen-alignment test pattern
 
 DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. Terminal test suites use the same command to fill the screen quickly, so emulators are expected to support it.
 
 **What you should see:** The whole screen is filled with the letter E, except for a box in the middle holding this explanation. A star sits in the top-left corner: it was written right after the pattern was drawn, so the cursor was at home. When the pattern is not supported, the screen is empty around the box; when the cursor stays where it was, the star is elsewhere.
 
-![The screen-alignment test pattern on xterm acting as a VT102 (test demo)](../media/4d/4db96ce48a83ae5345f48f2059ea7678373c18b10bda447dd5da1f5e8fb5f907.png)
+![The screen-alignment test pattern on xterm acting as a VT102 (test demo)](../media/74/74071faa46cdc1030d7e1582e1e2e76b2e60871ea626d86d8378c132c9405c3b.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *fills*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/reset/decaln-fills-screen-with-e/README.md)
 
-<sub>`dec-vt100/reset/decaln-fills-screen-with-e` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/decaln-fills-screen-with-e#homes` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#fills` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#demo` ✅</sub>
+<sub>`dec-vt100/reset/decaln-fills-screen-with-e` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/decaln-fills-screen-with-e#homes` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#fills` ❔, `dec-vt100/reset/decaln-fills-screen-with-e#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#fills`: Readback: printed screen contents
-- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#fills`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -2986,11 +2293,7 @@ Drawing the screen-alignment pattern puts the terminal back into whole-screen ad
 
 **What you should see:** The screen is full of E's except a box in the middle holding this explanation. The bottom-left corner shows the letter A instead of an E: before the pattern, rows 5 to 10 were a scrolling region with origin mode on, and A was written after a jump to row 99 once the pattern had been drawn. When the region or origin mode survives, A replaces an E at the start of row 10 instead and the bottom-left corner shows E.
 
-![The test pattern also removes the scrolling region on xterm acting as a VT102 (test demo)](../media/67/677f9feb270f54b56838cef65263a390ca07dcbf1b68f7dfc3f416269b29db20.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![The test pattern also removes the scrolling region on xterm acting as a VT102 (test demo)](../media/e1/e1991347d687f693e8598ed1da5aaddb9e8a1dcc51d62bd9d6c4adf3d3b05935.png)
 
 [Compare with the original](../../library/dec-vt100/reset/decaln-resets-margins-and-origin-mode/README.md)
 
@@ -2998,11 +2301,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/reset/decaln-resets-margins-and-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3026,40 +2328,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset`: Readback: printed screen contents
 - Note from test `dec-vt100/scroll/decstbm-homes-cursor#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode"></a>
-
-## ✅ Setting a scrolling region with origin mode on sends the cursor to the top of the region
-
-Origin mode makes the screen act as if it started at the top of the scrolling region. Setting the region while it is on puts the cursor at the top-left of the region, and the terminal's cursor report then counts rows from the top of the region, so the cursor reads as row 1, column 1 even though it sits on a lower row of the screen.
-
-**What you should see:** Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the start of row 5, the first row of the region: it was written right after the region was set with origin mode on while the cursor was near the bottom-right corner. When setting a region leaves the cursor where it was, or homes it to the top of the screen, O appears elsewhere and the dot stays visible.
-
-![Setting a scrolling region with origin mode on sends the cursor to the top of the region on xterm acting as a VT102 (test demo)](../media/af/afb2eef2ea38d21c0aff6e9eef6dcc687d77cafde07b81ceadbd27c7f23f5a9f.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md)
-
-<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3072,11 +2345,7 @@ The smallest scrolling region a DEC terminal accepts is two rows. A request for 
 
 **What you should see:** Two bars of = mark a region, rows 5 to 10. The letter A covers the dot on row 7, where the cursor was when a one-row region (row 8 only) was requested: the request did nothing. B covers the dot on row 10: it was written after moving the cursor down 20 rows from A, which stops at the old region's last row. When the bad request is obeyed, A lands in the top-left corner, and B lands below the bars.
 
-![A scrolling region must be at least two rows on xterm acting as a VT102 (test demo)](../media/7f/7f75b7f2b8b010f45b27037f14332beff68a588c54122409e618d217ce0858d0.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![A scrolling region must be at least two rows on xterm acting as a VT102 (test demo)](../media/ad/ad95e479c56800aaada1efce3b33383589c46aaf9ac519b19d7c893ece694ebc.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-rejects-single-line-region/README.md)
 
@@ -3084,11 +2353,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/scroll/decstbm-rejects-single-line-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3100,11 +2368,7 @@ When a program sets a scrolling region but leaves out its top or bottom row, the
 
 **What you should see:** The letters A and B cover the dots on the bottom row and C covers the dot on row 10. Each was written after moving the cursor down 99 rows: after a region was cleared with no limits (A), after a region with only a top row, 5 (B), and after a region with only a bottom row, 10 (C). When a missing limit is not taken as the edge of the screen, a letter stops on an earlier row and its dot stays visible.
 
-![Leaving out the region's limits means the whole screen on xterm acting as a VT102 (test demo)](../media/53/53b475e646f52282decc02e2c466d7ee9bf376a41b81735c0566c3d8a45edaa9.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Leaving out the region's limits means the whole screen on xterm acting as a VT102 (test demo)](../media/bb/bb395755a620a36ee91979f2383c396a21decd683da0f0e1b9eb5f830d2125f6.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md)
 
@@ -3112,11 +2376,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3128,11 +2391,7 @@ With the terminal's new-line setting off, index moves the cursor straight down o
 
 **What you should see:** The letters A and B cover the dots on rows 6 and 10, column 20: A was written after one index from row 5, B after two from row 8. When index does not move the cursor, the letters land on rows 5 and 8; when it also returns to the first column, they land at the start of the row.
 
-![Index: moving down one row on xterm acting as a VT102 (test demo)](../media/09/09f4c36c70cd1f071066aba78e3500fb502ee32b322fd97b6bc2aa3fc251e70d.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Index: moving down one row on xterm acting as a VT102 (test demo)](../media/3c/3c7b7b0a488bf6b4033813a92d3f63360d19e5decbe35f0af342e689af3600e6.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-moves-down-one-line/README.md)
 
@@ -3140,11 +2399,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/scroll/ind-moves-down-one-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3156,11 +2414,7 @@ When the cursor is on the last row of the scrolling region and the program moves
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region, ending with 3 on row 10, the region's last row: each digit was written after an index at the bottom row, so the earlier ones moved up with the scroll. Nothing is below the lower bar. When the cursor leaves the region, the digits land below the lower bar.
 
-![Moving down at the bottom of the region keeps the cursor there on xterm acting as a VT102 (test demo)](../media/fc/fc2053ad72bef1bb7592d8a140f914bdeda6c3744a744fd930850522c72437de.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving down at the bottom of the region keeps the cursor there on xterm acting as a VT102 (test demo)](../media/e8/e809fe44af5cbe939ef2d8fe60bcc25bcb5ad0540214c4a6ce820e583820bde6.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-stays-on-bottom-margin/README.md)
 
@@ -3168,43 +2422,44 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/scroll/ind-stays-on-bottom-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-scroll-ind-scrolls-only-the-region"></a>
 
-## ✅ Scrolling up moves only the rows of the scrolling region
+## ❔ Scrolling up moves only the rows of the scrolling region
 
 When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. Without a region the whole screen scrolls, which is what makes an ordinary command line move up as output arrives.
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
-![Scrolling up moves only the rows of the scrolling region on xterm acting as a VT102 (test demo)](../media/9a/9a352844ab9cbbdd56c76ac0655b50111f1c3729bfe603efdbc88c49f3cccc9a.png)
+![Scrolling up moves only the rows of the scrolling region on xterm acting as a VT102 (test demo)](../media/e6/e6c745d90a392c041cc622ca2e0de3401eeef25b52f2e6dd2f01c755a7a8365d.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *ind*: the test could not read the screen to check this
+- Test *nel*: the test could not read the screen to check this
+- Test *lf*: the test could not read the screen to check this
+- Test *whole-screen*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#ind`: Readback: printed screen contents
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#nel`: Readback: printed screen contents
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#lf`: Readback: printed screen contents
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen`: Readback: printed screen contents
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#ind`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#nel`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#lf`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -3216,11 +2471,7 @@ Reverse index moves the cursor up one row. When the cursor is already on the fir
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region going up to 3 on row 5, the region's first row: each was written after a reverse index on that row, so the earlier ones moved down with the scroll. Nothing is above the upper bar. When the cursor leaves the region, the digits land above the upper bar.
 
-![Moving up at the top of the region keeps the cursor there on xterm acting as a VT102 (test demo)](../media/ff/ff75b5d64d3492710ea2e74a96756fd2d17e62c22594d1b1b376654f426409c0.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving up at the top of the region keeps the cursor there on xterm acting as a VT102 (test demo)](../media/ef/ef99231d7f7a2905f09b897e0392c0179014bcca086053d0ceab6bdae349ca98.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-stays-on-top-margin/README.md)
 
@@ -3228,41 +2479,40 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/scroll/ri-stays-on-top-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-scroll-ri-scrolls-only-the-region"></a>
 
-## ✅ Scrolling down moves only the rows of the scrolling region
+## ❔ Scrolling down moves only the rows of the scrolling region
 
 Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. Editors use it to scroll a window backwards while keeping their header and status line fixed.
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them rows 5 and 6 are empty and "region row 5" to "region row 8" now sit on rows 7 to 10, because the region scrolled down twice. When the whole screen scrolls instead, the outside lines move down too; when nothing scrolls, the region still starts with "region row 5" on row 5.
 
-![Scrolling down moves only the rows of the scrolling region on xterm acting as a VT102 (test demo)](../media/20/2089041a92bb0a4c9b6140655733a06babc0c9393930f46a44f03fa31c5f2194.png)
+![Scrolling down moves only the rows of the scrolling region on xterm acting as a VT102 (test demo)](../media/b1/b17b517cda749d15768c4cd7d239a27cf167acb23090c4d1cae8129baf7dd66d.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *inside-region*: the test could not read the screen to check this
+- Test *whole-screen*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ❔, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ❔, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region`: Readback: printed screen contents
-- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen`: Readback: printed screen contents
-- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -3274,11 +2524,7 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 **What you should see:** The title stays on the top row and the line "bottom row: must stay on row 24" stays on the bottom row. The letter L covers the dot at the end of the bottom row (written after a line feed there) and R covers the dot at the end of the top row (written after a reverse index there). Two bars of = mark the region, rows 5 to 10, which must be unchanged. When the screen scrolls, the title or the bottom line moves and a letter lands one row away from its dot.
 
-![Outside the scrolling region nothing scrolls on xterm acting as a VT102 (test demo)](../media/4d/4d17369a78b1ae52eac3e23f46892067d82e7c4431af4cc8bf32515f8902acb7.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Outside the scrolling region nothing scrolls on xterm acting as a VT102 (test demo)](../media/ed/ed428e420b859da0bd3b55684be747c6e662858cd7b50e632510b38900725070.png)
 
 [Compare with the original](../../library/dec-vt100/scroll/index-outside-region-never-scrolls/README.md)
 
@@ -3286,75 +2532,74 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-sgr-sgr-attributes-combine"></a>
 
-## ✅ (animation not verified) Text styles add up
+## ❔ Text styles add up
 
 With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. Turning one on does not turn another off, so a program can show a word both bold and underlined. The base VT100 without that add-on cannot display these combinations.
 
 **What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
-![Text styles add up on xterm acting as a VT102 (test demo)](../media/aa/aa3061b7c94fa2461daa211082436a63e6d146dd62bde42853498e9514c7cef3.gif)
+![Text styles add up on xterm acting as a VT102 (test demo)](../media/c2/c2b372521342d9ddc95cf2d8903b873cd28534b456f2ab79820031199e8e2b6f.gif)
 
-*No change seen during 4.0 seconds (target region).*
+*Change seen during 4.0 seconds (target region).*
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *one-sgr*: the test could not read the screen attributes this check needs
+- Test *separate-sgrs*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ✅, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ✅, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
 <a id="dec-vt100-sgr-sgr-persists-across-cursor-moves"></a>
 
-## ✅ A text style stays on when the cursor moves
+## ❔ A text style stays on when the cursor moves
 
 Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. Programs that draw a highlighted block line by line depend on not having to repeat the style each time.
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
-![A text style stays on when the cursor moves on xterm acting as a VT102 (test demo)](../media/1e/1e5006c8016d5af4bf2b3fd279377cf5e8ed1172cb41b561ebc44d72aa23defd.png)
+![A text style stays on when the cursor moves on xterm acting as a VT102 (test demo)](../media/dd/dd80112e8f35ff114269c2f1352e320aa9a2d3ad2ff2d862c82c2180b9d2a9c1.png)
 
-The picture has not been compared with an approved picture for this terminal.
+**Why this could not be scored**
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+- Test *after-cup*: the test could not read the screen attributes this check needs
+- Test *after-cr-lf*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
-<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -3366,14 +2611,12 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on xterm acting as a VT102 (test demo)](../media/16/166ccaa1850d9af17c1fb6cab13cbc786f1ab77279afa42768277aaba680581c.png)
+![Erasing leaves plain blanks, whatever the style on xterm acting as a VT102 (test demo)](../media/9b/9bbc4dc01f63b7a925f50de9f1dcb7a6247b8ffa729ab5c2f9d9be306f24c998.png)
 
 **Why this could not be scored**
 
 - Test *el*: the test could not read the screen attributes this check needs
 - Test *ed*: the test could not read the screen attributes this check needs
-
-The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
@@ -3381,13 +2624,12 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen grid attributes read through the screen print route; screen print cannot show the attributes of the blank cell at row 3, column 3; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen grid attributes read through the screen print route; screen print cannot show the attributes of the blank cell at row 3, column 3; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: Readback: printed screen contents
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
 </details>
 
@@ -3399,11 +2641,7 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 **What you should see:** On row 6, with tab stops only at columns 20 and 40, the digits 1, 2 and 3 cover the dots at columns 20, 40 and 80 (the far right): each was written after one tab. On row 8 the digit 4 covers the dot at the far right: it was written after three tabs from column 75. Row 9 stays empty. When a tab past the last stop wraps, 3 or 4 turns up at the start of the next row.
 
-![A tab past the last tab stop stops at the right edge on xterm acting as a VT102 (test demo)](../media/ae/aea4f1ea94039f8ae1013778f8c475baba186b0528d326f2b62782d511290d5a.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![A tab past the last tab stop stops at the right edge on xterm acting as a VT102 (test demo)](../media/bb/bbca6cbc19d17e7212866c26daf8c27b6e57db30a195de07d4eb723f9a58a9ee.png)
 
 [Compare with the original](../../library/dec-vt100/tabs/ht-stops-at-last-column/README.md)
 
@@ -3411,12 +2649,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/tabs/ht-stops-at-last-column#never-wraps`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/tabs/ht-stops-at-last-column#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3440,12 +2677,12 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#advance`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#mid-screen`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Note from test `dec-vt100/wrap/decawm-pending-wrap#advance`: Readback: printed screen contents
+- Note from test `dec-vt100/wrap/decawm-pending-wrap#mid-screen`: Readback: printed screen contents
+- Note from test `dec-vt100/wrap/decawm-pending-wrap#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3458,11 +2695,7 @@ After a character lands in the last column, the terminal waits to wrap until the
 
 **What you should see:** Row 5 starts with Y and ends with X: X was written in the last column, the cursor went back to the start of the line, and Y was written there. Row 8 ends with "YX": after X the cursor stepped one place left and Y was written there. The dots at the start of rows 6 and 9 stay uncovered. When the wrap is not cancelled, Y appears on row 6 or row 9 instead.
 
-![Moving the cursor away cancels a waiting wrap on xterm acting as a VT102 (test demo)](../media/3d/3ddc30607da38ae48fbe11b9b4f82537ee635b808def27731ecd4206ebecf0a0.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Moving the cursor away cancels a waiting wrap on xterm acting as a VT102 (test demo)](../media/31/3171b424e430cca9b8d7d5574ac7da1ae4633e42b07fa1a404661df687bc9e3b.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md)
 
@@ -3470,14 +2703,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3489,11 +2721,7 @@ Changing the text style, for example switching reverse video off, does not move 
 
 **What you should see:** Row 5 ends with X in the last column and row 6 starts with Y, covering the dot there: the style was switched between X and Y. When changing the style cancels the wrap, Y replaces X at the end of row 5 and the dot on row 6 stays visible.
 
-![Changing the text style keeps a waiting wrap on xterm acting as a VT102 (test demo)](../media/b1/b1e061a78f68cad7c18c8ec3dada9c72f30176e1e2e39c7c4efe14c7355cd12e.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![Changing the text style keeps a waiting wrap on xterm acting as a VT102 (test demo)](../media/60/60e2585f51703aa3182c11dc100a7c78c54fbb360fb445f840974d61e639c77e.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-survives-sgr/README.md)
 
@@ -3501,12 +2729,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3518,11 +2745,7 @@ With automatic wrapping switched off, text that runs past the right edge does no
 
 **What you should see:** Row 5 ends with the letter Z in the last column: "XYZ" was written starting in that column with wrapping off, so Y replaced X and Z replaced Y. Row 6 starts with a dot that nothing covers. When the terminal wraps anyway, Y and Z appear at the start of row 6.
 
-![With wrapping off, the last column is overwritten on xterm acting as a VT102 (test demo)](../media/a4/a4e363d981a0fa4861f20b2968edb7e0c21f09b16415df7a9453c82ecef90b93.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+![With wrapping off, the last column is overwritten on xterm acting as a VT102 (test demo)](../media/f2/f29bf76aa87524f23850346726a4a36f6adb6804b94aa503617d71582ea60ef7.png)
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-reset-overwrites-last-column/README.md)
 
@@ -3530,12 +2753,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-11-16T010515Z-6045`, whole run, recorded 2026-11-16T01:05:15Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/wrap/decawm-reset-overwrites-last-column#overwrites`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/wrap/decawm-reset-overwrites-last-column#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3559,9 +2781,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: cursor position report (CPR)
@@ -3589,9 +2811,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3617,9 +2839,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#il`: Readback: printed screen contents
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dl`: Readback: printed screen contents
@@ -3648,10 +2870,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Note from test `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Note from test `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3676,9 +2898,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines`: Readback: printed screen contents
 - Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin`: Readback: printed screen contents
 - Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#demo`: Readback: printed screen contents
@@ -3706,9 +2928,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines`: Readback: printed screen contents
 - Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin`: Readback: printed screen contents
 - Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#demo`: Readback: printed screen contents
@@ -3736,14 +2958,14 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below`: Readback: printed screen contents
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below`: Readback: printed screen contents
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above`: Readback: printed screen contents
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above`: Readback: printed screen contents
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3768,9 +2990,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: cursor position report (CPR)
@@ -3798,9 +3020,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: Readback: cursor position report (CPR)
 - Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -3827,9 +3049,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt102/printer/mc-zero-prints-screen#scored`: printer byte form text is not this terminal's (attributed)
 - Note from test `dec-vt102/printer/mc-zero-prints-screen#demo`: printer byte form text is not this terminal's (attributed)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -3856,9 +3078,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3888,9 +3110,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: Readback: screen grid read through the screen print route; screen print refused: this case uses Media Copy, so the printer is not an independent observer; Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: Readback: screen grid read through the screen print route; screen print refused: this case uses Media Copy, so the printer is not an independent observer; Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -3917,9 +3139,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt102/printer/decpex-selects-print-extent#scored`: printer byte form text is not this terminal's (attributed)
 - Note from test `dec-vt102/printer/decpex-selects-print-extent#demo`: printer byte form text is not this terminal's (attributed)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -3946,9 +3168,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `dec-vt102/printer/decpff-controls-form-feed#scored`: printer byte form text is not this terminal's (attributed)
 - Note from test `dec-vt102/printer/decpff-controls-form-feed#demo`: printer byte form text is not this terminal's (attributed)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -3975,10 +3197,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T154517Z-a5a2`, primary cold run of a paired acquisition, recorded 2026-12-01T15:45:17Z, level limit 1.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
-- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Run `2026-12-19T221927Z-998a`, single cold capture, recorded 2026-12-19T22:19:27Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dadd2b8e4801c06992cacb724812cfa070b3c38ab1db365f2c26d4f84616cdd3.
+- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: Readback: mode report (DECRQM) unavailable: DECRQM not answered; Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `dec-vt102/reset/ris-resets-insert-mode#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3998,29 +3220,26 @@ The **probe** records what the terminal said about itself when asked (its device
 
 The **by DEC level** tables count the same behaviours again, split by the DEC conformance level at which each first appears: Level 1 is the VT102, Level 2 the VT220, Level 3 the VT320, Level 4 the VT420 and Level 5 the VT520. The cumulative row adds the levels up. This terminal's device attributes claim Level 1; a row above that is marked *not claimed on the wire*. Passes on such a row show a terminal doing more than it claims; ttest reports that and draws no verdict from it.
 
-The **scaled glyph class** row counts only the appearance checks on the eight UTF-8 xterm terminals, once per behaviour. Enlargement checks compare the letters with the pinned DejaVu Sans Mono drawn twice as wide, or twice as wide and tall. Restore checks first witness a double-width row and then compare its final letters with the normal-width font and an in-frame control. A match is pixel for pixel in this profile, not a claim about DEC hardware. It never counts as a prerequisite for another behaviour and never supports a behaviour's verified status.
-
 ### Measured set
 
 Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 93.4% (113/121) | 94.5% (121/128) | 128 | 113 | 8 | 0 | 0 | 7 | 0 | 0 |
+| dec-vt102 | 97.7% (84/86) | 73.5% (86/117) | 117 | 84 | 2 | 0 | 0 | 31 | 0 | 0 |
 | dec-vt102 (own) | 100% (15/15) | 93.8% (15/16) | 16 | 15 | 0 | 0 | 0 | 1 | 0 | 0 |
-| dec-vt100 (own) | 92.3% (48/52) | 91.2% (52/57) | 57 | 48 | 4 | 0 | 0 | 5 | 0 | 0 |
-| ecma-48 (own) | 100% (36/36) | 97.3% (36/37) | 37 | 36 | 0 | 0 | 0 | 1 | 0 | 0 |
-| ecma-35 (own) | — (4/8, n<10) | 100% (8/8) | 8 | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt52 (own) | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
-| scaled glyph class | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt100 (own) | 94.6% (35/37) | 74% (37/50) | 50 | 35 | 2 | 0 | 0 | 13 | 0 | 0 |
+| ecma-48 (own) | 100% (26/26) | 70.3% (26/37) | 37 | 26 | 0 | 0 | 0 | 11 | 0 | 0 |
+| ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt52 (own) | — (8/8, n<10) | 80% (8/10) | 10 | 8 | 0 | 0 | 0 | 2 | 0 | 0 |
 
 **Measured set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 93.4% (113/121) | 95.3% (121/127) | 127 | 113 | 8 | 0 | 0 | 6 | 0 | 0 |
+| L1 dec-vt102 | 97.7% (84/86) | 74.1% (86/116) | 116 | 84 | 2 | 0 | 0 | 30 | 0 | 0 |
 | L2 dec-vt220 (not claimed on the wire) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| cumulative L1–L2 | 93.4% (113/121) | 94.5% (121/128) | 128 | 113 | 8 | 0 | 0 | 7 | 0 | 0 |
+| cumulative L1–L2 | 97.7% (84/86) | 73.5% (86/117) | 117 | 84 | 2 | 0 | 0 | 31 | 0 | 0 |
 
 ### Verified-only set
 
@@ -4043,11 +3262,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-03T020142Z-b970`: primary cold run of a paired acquisition · level limit 1 · 2 behaviours
+- Run `2026-12-19T221927Z-998a`: single cold capture · no level limit · 3 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -4059,16 +3278,13 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:unanswered`
 - screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
-- level limit (--max-level): `1`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 1, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 1, which has no such report, so setting checks used other routes or were not scored.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
-- This run was limited to what a genuine DEC Level 1 terminal can answer (--max-level 1), whatever this terminal answers beyond that.
-- Run `2026-12-01T154517Z-a5a2`: primary cold run of a paired acquisition · level limit 1 · 44 behaviours
+- Run `2026-12-19T114929Z-04c5`: single session with resets between cases · no level limit · 18 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -4080,15 +3296,13 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:unanswered`
 - screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
-- level limit (--max-level): `1`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 1, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 1, which has no such report, so setting checks used other routes or were not scored.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- This run was limited to what a genuine DEC Level 1 terminal can answer (--max-level 1), whatever this terminal answers beyond that.
-- Run `2026-11-28T175340Z-59ad`: primary cold run of a paired acquisition · level limit 1 · 1 behaviour
+- Run `2026-11-16T010515Z-6045`: whole run · no level limit · 92 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -4099,70 +3313,12 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `1`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 1, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 1, which has no such report, so setting checks used other routes or were not scored.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. The comparisons did not yield a scored result.
-- This run was limited to what a genuine DEC Level 1 terminal can answer (--max-level 1), whatever this terminal answers beyond that.
-- Run `2026-11-28T054351Z-cf12`: primary cold run of a paired acquisition · level limit 1 · 2 behaviours
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `1`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 1, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 1, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 1 terminal can answer (--max-level 1), whatever this terminal answers beyond that.
-- Run `2026-11-23T153359Z-28e3`: primary cold run of a paired acquisition · level limit 1 · 8 behaviours
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `1`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 1, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 1, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
-- This run was limited to what a genuine DEC Level 1 terminal can answer (--max-level 1), whatever this terminal answers beyond that.
-- Run `2026-11-21T191124Z-f6db`: primary cold run of a paired acquisition · level limit 1 · 69 behaviours
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `1`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 1, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 1, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 1 terminal can answer (--max-level 1), whatever this terminal answers beyond that.
-- Run `2026-11-15T221101Z-aaa6`: whole run · level limit 1 · 2 behaviours
+- Run `2026-11-15T221101Z-aaa6`: whole run · level limit 1 · 4 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -4189,10 +3345,7 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 
 | test | expected | got |
 |---|---|---|
-| `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored` | pass | fail |
-| `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo` | pass | fail |
-| `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored` | pass | fail |
-| `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo` | pass | fail |
+| `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` | unobservable | pass |
 | `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` | unobservable | pass |
 | `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` | unobservable | pass |
 | `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` | unobservable | pass |
@@ -4201,73 +3354,12 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 | `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` | unobservable | pass |
 | `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` | unobservable | pass |
 | `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` | unobservable | pass |
-| `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` | unobservable | pass |
-| `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` | unobservable | pass |
-| `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` | unobservable | pass |
-| `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` | unobservable | pass |
-| `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` | unobservable | pass |
-| `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` | unobservable | pass |
-| `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` | unobservable | pass |
-| `dec-vt100/reset/decaln-fills-screen-with-e#fills` | unobservable | pass |
-| `dec-vt100/scroll/ind-scrolls-only-the-region#ind` | unobservable | pass |
-| `dec-vt100/scroll/ind-scrolls-only-the-region#nel` | unobservable | pass |
-| `dec-vt100/scroll/ind-scrolls-only-the-region#lf` | unobservable | pass |
-| `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` | unobservable | pass |
-| `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` | unobservable | pass |
-| `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` | unobservable | pass |
-| `dec-vt100/sgr/sgr-attributes-combine#one-sgr` | unobservable | pass |
-| `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` | unobservable | pass |
-| `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` | unobservable | pass |
-| `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` | unobservable | pass |
-| `ecma-48/edit/dch-deletes-characters#by-count` | unobservable | pass |
-| `ecma-48/edit/dch-deletes-characters#no-parameter` | unobservable | pass |
-| `ecma-48/edit/il-inserts-blank-lines#by-count` | unobservable | pass |
-| `ecma-48/edit/il-inserts-blank-lines#no-parameter` | unobservable | pass |
-| `ecma-48/edit/il-inserts-blank-lines#demo` | unobservable | pass |
-| `ecma-48/edit/dl-deletes-lines#by-count` | unobservable | pass |
-| `ecma-48/edit/dl-deletes-lines#no-parameter` | unobservable | pass |
-| `ecma-48/edit/dl-deletes-lines#demo` | unobservable | pass |
-| `ecma-48/edit/irm-inserts-written-characters#insert` | unobservable | pass |
-| `ecma-48/edit/irm-inserts-written-characters#reset-replaces` | unobservable | pass |
-| `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` | unobservable | pass |
-| `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` | unobservable | pass |
-| `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` | unobservable | pass |
-| `ecma-48/erase/ed-two-erases-whole-screen#erases-all` | unobservable | pass |
-| `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` | unobservable | pass |
-| `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` | unobservable | pass |
-| `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` | unobservable | pass |
-| `ecma-48/erase/el-two-erases-whole-line#erases-line` | unobservable | pass |
-| `dec-vt100/charset/special-graphics-draws-lines#line-pieces` | unobservable | pass |
-| `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` | unobservable | pass |
-| `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` | unobservable | pass |
-| `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` | unobservable | pass |
-| `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` | unobservable | pass |
-| `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` | unobservable | pass |
-| `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` | unobservable | pass |
-| `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` | unobservable | pass |
-| `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` | unobservable | pass |
-| `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` | unobservable | pass |
-| `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` | unobservable | pass |
-| `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` | unobservable | pass |
-| `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored` | pass | fail |
-| `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored` | pass | fail |
-| `dec-vt100/keyboard/deckpam-selects-application-keypad#scored` | pass | fail |
-| `dec-vt100/keyboard/deckpam-selects-application-keypad#demo` | pass | fail |
-| `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#scored` | pass | fail |
-| `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#demo` | pass | fail |
-| `dec-vt100/lines/erase-restores-single-width#ed-two` | unobservable | prerequisite-blocked |
-| `dec-vt100/lines/erase-restores-single-width#ed-zero-from-above` | unobservable | prerequisite-blocked |
-| `dec-vt100/lines/erase-restores-single-width#demo` | unobservable | prerequisite-blocked |
 | `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` | pass | unobservable |
 | `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` | pass | unobservable |
 | `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` | pass | unobservable |
 | `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` | pass | unobservable |
 | `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` | pass | unobservable |
+| `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` | pass | unobservable |
+| `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` | pass | unobservable |
 
-Prerequisite-blocked: 3. These cases did not execute; they are neither passes nor measured terminal failures.
-
-| Case not executed | Blocked by |
-|---|---|
-| `dec-vt100/lines/erase-restores-single-width#ed-two` | `dec-vt100/lines/decdwl-halves-line-width#usable-width`, `dec-vt100/lines/decdwl-halves-line-width#cursor-pulled-in`, `dec-vt100/lines/decdwl-halves-line-width#demo` |
-| `dec-vt100/lines/erase-restores-single-width#ed-zero-from-above` | `dec-vt100/lines/decdwl-halves-line-width#usable-width`, `dec-vt100/lines/decdwl-halves-line-width#cursor-pulled-in`, `dec-vt100/lines/decdwl-halves-line-width#demo` |
-| `dec-vt100/lines/erase-restores-single-width#demo` | `dec-vt100/lines/decdwl-halves-line-width#usable-width`, `dec-vt100/lines/decdwl-halves-line-width#cursor-pulled-in`, `dec-vt100/lines/decdwl-halves-line-width#demo` |
+Prerequisite-blocked: 0. These cases did not execute; they are neither passes nor measured terminal failures.

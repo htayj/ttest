@@ -55,9 +55,9 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T031637Z-0545`, primary cold run of a paired acquisition, recorded 2026-11-17T03:16:37Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4603faae0ff431bc07ec3822c645b6ed0fe06aee2ad8866bc37acf9d35394346.
+- Run `2026-12-19T114606Z-a2a8`, single session with resets between cases, recorded 2026-12-19T11:46:06Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7bb176ac69a90c4345270778ad66af270b4945edeadebb89c905b0d95f37440b.
 - Note from test `terminal-unicode-core/width/clusters#scored`: detection: DECRQM says ?2027 is not recognised (0)
 - Note from test `terminal-unicode-core/width/clusters#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
@@ -148,9 +148,9 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T031637Z-0545`, primary cold run of a paired acquisition, recorded 2026-11-17T03:16:37Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4603faae0ff431bc07ec3822c645b6ed0fe06aee2ad8866bc37acf9d35394346.
+- Run `2026-12-19T114606Z-a2a8`, single session with resets between cases, recorded 2026-12-19T11:46:06Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7bb176ac69a90c4345270778ad66af270b4945edeadebb89c905b0d95f37440b.
 - Note from test `terminal-unicode-core/width/overwrite#scored`: detection: DECRQM says ?2027 is not recognised (0)
 - Note from test `terminal-unicode-core/width/overwrite#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
@@ -177,9 +177,9 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T031637Z-0545`, primary cold run of a paired acquisition, recorded 2026-11-17T03:16:37Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4603faae0ff431bc07ec3822c645b6ed0fe06aee2ad8866bc37acf9d35394346.
+- Run `2026-12-19T114606Z-a2a8`, single session with resets between cases, recorded 2026-12-19T11:46:06Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7bb176ac69a90c4345270778ad66af270b4945edeadebb89c905b0d95f37440b.
 - Note from test `terminal-unicode-core/width/vs15#scored`: detection: DECRQM says ?2027 is not recognised (0)
 - Note from test `terminal-unicode-core/width/vs15#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
@@ -206,9 +206,9 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T031637Z-0545`, primary cold run of a paired acquisition, recorded 2026-11-17T03:16:37Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4603faae0ff431bc07ec3822c645b6ed0fe06aee2ad8866bc37acf9d35394346.
+- Run `2026-12-19T114606Z-a2a8`, single session with resets between cases, recorded 2026-12-19T11:46:06Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7bb176ac69a90c4345270778ad66af270b4945edeadebb89c905b0d95f37440b.
 - Note from test `terminal-unicode-core/width/vs16#scored`: detection: DECRQM says ?2027 is not recognised (0)
 - Note from test `terminal-unicode-core/width/vs16#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
@@ -235,9 +235,9 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T031637Z-0545`, primary cold run of a paired acquisition, recorded 2026-11-17T03:16:37Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4603faae0ff431bc07ec3822c645b6ed0fe06aee2ad8866bc37acf9d35394346.
+- Run `2026-12-19T114606Z-a2a8`, single session with resets between cases, recorded 2026-12-19T11:46:06Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7bb176ac69a90c4345270778ad66af270b4945edeadebb89c905b0d95f37440b.
 - Note from test `terminal-unicode-core/width/zwj#scored`: detection: DECRQM says ?2027 is not recognised (0)
 - Note from test `terminal-unicode-core/width/zwj#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
@@ -275,11 +275,30 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-17T031637Z-0545`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- Run `2026-12-19T114606Z-a2a8`: single session with resets between cases · no level limit · 5 behaviours
+- device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>41;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 4
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-11-17T031637Z-0545`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>41;412;0c`
 - version (XTVERSION): `XTerm(412)`

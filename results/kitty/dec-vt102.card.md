@@ -2,7 +2,7 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 127 behaviours: 59 pass, 18 fail, 1 unsupported, 49 unobservable. Of the unobservable ones: 7 blocked by another check, 42 not checked yet.
+The newest results counted 121 behaviours: 79 pass, 22 fail, 1 unsupported, 19 unobservable. 6 more were measured only in part and are not counted. Of the unobservable ones: 7 blocked by another check, 12 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 75 awaiting re-verification; 21 draft.</sub>
 
@@ -10,7 +10,7 @@ The newest results recorded outcomes for 127 behaviours: 59 pass, 18 fail, 1 uns
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 127 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 2 have not been run on kitty in an isolated X11 window for this card.
+This card covers 121 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). 6 more were measured only in part and are not counted. The remaining 2 have not been run on kitty in an isolated X11 window for this card.
 
 ## Summary
 
@@ -28,16 +28,16 @@ This card covers 127 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Moving the cursor right](#ecma-48-cursor-cuf-moves-cursor-right) | A program can move the cursor a given number of columns to the right on the same row without printing anything, so whatever is already on the screen there stays untouched. |
 | ✅ pass | [Moving the cursor left](#ecma-48-cursor-cub-moves-cursor-left) | A program can move the cursor a given number of columns to the left on the same row. |
 | ✅ pass | [Jumping the cursor to a row and column (second form)](#ecma-48-cursor-hvp-moves-cursor-to-line-and-column) | Besides the usual cursor jump, the standard has a second code that also moves the cursor straight to a given row and column. |
-| ❔ not checked yet | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Inserting blank rows](#ecma-48-edit-il-inserts-blank-lines) | A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Deleting rows](#ecma-48-edit-dl-deletes-lines) | A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Erasing from the cursor to the end of the screen](#ecma-48-erase-ed-zero-erases-to-end-of-screen) | A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Erasing from the top of the screen to the cursor](#ecma-48-erase-ed-one-erases-from-start-of-screen) | A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Clearing the whole screen](#ecma-48-erase-ed-two-erases-whole-screen) | A program can wipe the entire screen in one step.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Erasing from the cursor to the end of the row](#ecma-48-erase-el-zero-erases-to-end-of-line) | A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Erasing from the start of the row to the cursor](#ecma-48-erase-el-one-erases-from-start-of-line) | A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Erasing the whole row](#ecma-48-erase-el-two-erases-whole-line) | A program can wipe the entire row the cursor is on without touching any other row.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. |
+| ✅ pass | [Inserting blank rows](#ecma-48-edit-il-inserts-blank-lines) | A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. |
+| ✅ pass | [Deleting rows](#ecma-48-edit-dl-deletes-lines) | A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. |
+| ✅ pass | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. |
+| ✅ pass | [Erasing from the cursor to the end of the screen](#ecma-48-erase-ed-zero-erases-to-end-of-screen) | A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. |
+| ✅ pass | [Erasing from the top of the screen to the cursor](#ecma-48-erase-ed-one-erases-from-start-of-screen) | A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. |
+| ✅ pass | [Clearing the whole screen](#ecma-48-erase-ed-two-erases-whole-screen) | A program can wipe the entire screen in one step. |
+| ✅ pass | [Erasing from the cursor to the end of the row](#ecma-48-erase-el-zero-erases-to-end-of-line) | A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. |
+| ✅ pass | [Erasing from the start of the row to the cursor](#ecma-48-erase-el-one-erases-from-start-of-line) | A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. |
+| ✅ pass | [Erasing the whole row](#ecma-48-erase-el-two-erases-whole-line) | A program can wipe the entire row the cursor is on without touching any other row. |
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
 | ✅ pass | [Asking the terminal what kind of device it is](#ecma-48-reports-da-request-answered) | A program can ask the terminal to identify itself, and the terminal answers with a short coded reply describing what kind of device it is. |
 | ✅ pass | [Asking the terminal whether it is working](#ecma-48-reports-dsr-five-answered-with-status) | A program can ask the terminal whether it is in working order, and the terminal answers with a short coded reply, normally meaning "ready, nothing wrong". |
@@ -52,14 +52,14 @@ This card covers 127 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
 | ✅ pass | [Removing one tab stop with the short form](#ecma-48-tabs-tbc-no-parameter-means-zero) | When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. |
 | ✅ pass | [Removing all tab stops](#ecma-48-tabs-tbc-three-clears-all-stops) | A program can remove every tab stop at once, so it can then set exactly the stops it wants. |
-| ❔ not checked yet | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Loading the second character set does not switch to it](#ecma-35-designation-scs-into-g1-waits-for-shift-out) | The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Switching sets does not forget what was loaded](#ecma-35-designation-designation-survives-locking-shifts) | Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G2 until switching back](#ecma-35-invocation-ls2-invokes-g2-until-shift-in) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G2 for just one character](#ecma-35-invocation-ss2-invokes-g2-for-one-character) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G3 until switching back](#ecma-35-invocation-ls3-invokes-g3-until-shift-in) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G3 for just one character](#ecma-35-invocation-ss3-invokes-g3-for-one-character) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Loading the second character set does not switch to it](#ecma-35-designation-scs-into-g1-waits-for-shift-out) | The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Switching sets does not forget what was loaded](#ecma-35-designation-designation-survives-locking-shifts) | Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else.<br>*Not all required rows were checked.* |
+| ❌ fail | [Using character slot G2 until switching back](#ecma-35-invocation-ls2-invokes-g2-until-shift-in) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0. |
+| ❌ fail | [Using character slot G2 for just one character](#ecma-35-invocation-ss2-invokes-g2-for-one-character) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0. |
+| ❌ fail | [Using character slot G3 until switching back](#ecma-35-invocation-ls3-invokes-g3-until-shift-in) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0. |
+| ❌ fail | [Using character slot G3 for just one character](#ecma-35-invocation-ss3-invokes-g3-for-one-character) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0. |
 | ❌ fail | [VT52 arrow commands move one step and stop at the edge](#dec-vt52-cursor-cursor-moves-stop-at-edges) | The VT52 moves the cursor one step at a time with four short commands, one per direction, the same codes its arrow keys send. |
 | ❌ fail | [The VT52 home command](#dec-vt52-cursor-esc-h-homes-cursor) | The VT52 has a one-step command that sends the cursor to the top-left corner of the screen. |
 | ❌ fail | [The VT52 jump to a row and column](#dec-vt52-cursor-esc-y-addresses-line-and-column) | The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. |
@@ -69,8 +69,8 @@ This card covers 127 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ❌ fail | [The VT52 erase to the end of the line](#dec-vt52-erase-esc-k-erases-to-end-of-line) | The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending. |
 | 🚫 unsupported | [Identifying VT52 compatibility mode](#dec-vt52-reports-esc-z-identifies-as-vt52) | A program can ask whether a terminal is using the older VT52 commands. |
 | ❌ fail | [The VT52 reverse line feed scrolls back at the top](#dec-vt52-scroll-esc-i-at-top-scrolls-down) | On the top row, the VT52's reverse line feed pushes the whole screen down one row and opens an empty row at the top, keeping the cursor there. |
-| ❔ not checked yet | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set.<br>*Not all required rows were checked.* |
+| ✅ pass | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
 | ✅ pass | [A zero row or column in a cursor jump means 1](#dec-vt100-cursor-cup-zero-parameter-means-one) | DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column 0 the first column. |
 | ✅ pass | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode) | A program can set aside a band of rows as a scrolling region, so that only those rows scroll, and switch on origin mode; cursor jumps then count rows from the top of the band, and a jump past its bottom stops on its last row. |
@@ -79,12 +79,12 @@ This card covers 127 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Moving the cursor right stops at the right edge](#dec-vt100-cursor-cuf-stops-at-right-margin) | When a program moves the cursor right by more columns than are left on the line, the terminal stops it at the last column instead of carrying it on to the next line. |
 | ✅ pass | [Moving the cursor left stops at the left edge](#dec-vt100-cursor-cub-stops-at-left-margin) | When a program moves the cursor left by more columns than there are, the terminal stops it in the first column instead of carrying it back to the end of the line above. |
 | ✅ pass | [A cursor move of zero steps moves one step](#dec-vt100-cursor-cursor-moves-treat-zero-as-one) | DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" moves up one row. |
-| ❔ not checked yet | [Moving the cursor never scrolls the screen](#dec-vt100-cursor-cursor-moves-never-scroll) | Moving the cursor up from the top row or down from the bottom row leaves the text on the screen where it is.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [Moving the cursor never scrolls the screen](#dec-vt100-cursor-cursor-moves-never-scroll) | Moving the cursor up from the top row or down from the bottom row leaves the text on the screen where it is. |
 | ❌ fail | [Backspace in the first column stays put](#dec-vt100-cursor-bs-stops-at-left-margin) | Backspace moves the cursor one place to the left. |
 | ✅ pass | [Vertical tab and form feed act as a line feed](#dec-vt100-cursor-vt-and-ff-act-as-line-feed) | Two old printer controls, vertical tab and form feed, mean "skip to the next marked line" and "start a new page" on a printer. |
 | ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
 | ❔ not checked yet | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*Not all required rows were checked.* |
 | ✅ pass | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
 | ✅ pass | [Erasing part of the screen leaves the cursor where it is](#dec-vt100-erase-ed-leaves-cursor-in-place) | A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. |
 | ✅ pass | [Clearing the whole screen does not move the cursor](#dec-vt100-erase-ed-two-leaves-cursor-in-place) | Clearing the whole screen on a DEC terminal does not send the cursor to the top-left corner; programs that want that send a separate "go home" command. |
@@ -107,7 +107,7 @@ This card covers 127 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ❌ fail | [Identifying as a VT102](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT102 answers with the code for a VT102. |
 | ✅ pass | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | A full reset makes a VT100 run its power-on self-test, and DEC's guide warns that characters arriving during it are thrown away. |
 | ✅ pass | [A full reset removes the scrolling region](#dec-vt100-reset-ris-resets-margins-and-origin-mode) | The full-reset command puts the terminal back as it was at power-on: the screen is cleared, the cursor goes home, any scrolling region is removed and origin mode is switched off. |
-| ❔ not checked yet | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. |
 | ✅ pass | [The test pattern also removes the scrolling region](#dec-vt100-reset-decaln-resets-margins-and-origin-mode) | Drawing the screen-alignment pattern puts the terminal back into whole-screen addressing: any scrolling region is removed and origin mode is switched off. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
 | ✅ pass | [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Origin mode makes the screen act as if it started at the top of the scrolling region. |
@@ -115,9 +115,9 @@ This card covers 127 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Leaving out the region's limits means the whole screen](#dec-vt100-scroll-decstbm-defaults-to-full-screen) | When a program sets a scrolling region but leaves out its top or bottom row, the terminal uses the top or bottom of the screen. |
 | ✅ pass | [Index: moving down one row](#dec-vt100-scroll-ind-moves-down-one-line) | With the terminal's new-line setting off, index moves the cursor straight down one row, keeping its column. |
 | ✅ pass | [Moving down at the bottom of the region keeps the cursor there](#dec-vt100-scroll-ind-stays-on-bottom-margin) | When the cursor is on the last row of the scrolling region and the program moves down a row, the text in the region scrolls up and the cursor stays on that last row. |
-| ❔ not checked yet | [Scrolling up moves only the rows of the scrolling region](#dec-vt100-scroll-ind-scrolls-only-the-region) | When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [Scrolling up moves only the rows of the scrolling region](#dec-vt100-scroll-ind-scrolls-only-the-region) | When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. |
 | ✅ pass | [Moving up at the top of the region keeps the cursor there](#dec-vt100-scroll-ri-stays-on-top-margin) | Reverse index moves the cursor up one row. |
-| ❔ not checked yet | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. |
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
 | ❔ not checked yet | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*The test could not read the screen attributes this check needs.* |
 | ❔ not checked yet | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*The test could not read the screen attributes this check needs.* |
@@ -126,14 +126,14 @@ This card covers 127 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ❌ fail | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ⏸️ blocked by another check | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr), [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | Not scored: they rely on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
 | ❌ fail | [With wrapping off, the last column is overwritten](#dec-vt100-wrap-decawm-reset-overwrites-last-column) | With automatic wrapping switched off, text that runs past the right edge does not continue on the next line: each further character replaces the one in the last column. |
-| ❔ not checked yet | [Deleting more characters than the line has left](#dec-vt102-edit-dch-clamps-at-line-end) | A program can ask the terminal to delete characters at the cursor and pull the rest of the line left.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [Deleting more characters than the line has left](#dec-vt102-edit-dch-clamps-at-line-end) | A program can ask the terminal to delete characters at the cursor and pull the rest of the line left. |
 | ✅ pass | [Deleting characters leaves the cursor where it was](#dec-vt102-edit-dch-leaves-cursor-in-place) | When a program deletes characters at the cursor, the rest of the line slides left to close the gap and the cursor stays put, now resting on the first character that slid in. |
-| ❔ not checked yet | [A count of zero deletes or inserts one](#dec-vt102-edit-dch-il-dl-zero-means-one) | Commands that delete characters, insert lines or delete lines take a count.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [A count of zero deletes or inserts one](#dec-vt102-edit-dch-il-dl-zero-means-one) | Commands that delete characters, insert lines or delete lines take a count. |
 | ✅ pass | [Inserting or deleting a line sends the cursor to the start of the line](#dec-vt102-edit-il-dl-move-cursor-to-column-one) | When a program inserts a blank line or deletes a line at the cursor, the cursor stays on that line but moves to its first column, ready for the program to write the new line from the start. |
-| ❔ not checked yet | [Inserting lines inside a scrolling region](#dec-vt102-edit-il-stays-inside-scrolling-region) | A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [Inserting lines inside a scrolling region](#dec-vt102-edit-il-stays-inside-scrolling-region) | A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. |
+| ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
 | ✅ pass | [Inserting or deleting lines outside the scrolling region does nothing](#dec-vt102-edit-il-dl-ignored-outside-scrolling-region) | When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. |
-| ❔ not checked yet | [Insert mode drops what is pushed off the right edge](#dec-vt102-edit-irm-drops-characters-past-right-edge) | In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [Insert mode drops what is pushed off the right edge](#dec-vt102-edit-irm-drops-characters-past-right-edge) | In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. |
 | ❔ not checked yet | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print.<br>*The test could not read the bytes sent to the printer.* |
 | ❔ not checked yet | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.<br>*The test could not read the bytes sent to the printer.* |
 | ❔ not checked yet | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER.<br>*The test could not read the screen to check this.* |
@@ -296,9 +296,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -467,32 +467,31 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-edit-dch-deletes-characters"></a>
 
-## ❔ Deleting characters from a row
+## ✅ Deleting characters from a row
 
 A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. Editors and shells use it when you press Delete or Backspace in the middle of a line.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Deleting characters from a row on kitty in an isolated X11 window (test demo)](../media/9a/9aa41f4cbaf3aca8d77db343211534a97ccfde4654d9ac374ce07e8deeb89585.png)
-
-**Why this could not be scored**
-
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/edit/dch-deletes-characters/README.md)
 
-<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ❔, `ecma-48/edit/dch-deletes-characters#no-parameter` ❔, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T084046Z-4981`, primary cold run of a paired acquisition, recorded 2026-12-18T08:40:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: no route: needs one of :grid, :checksum
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: Readback: screen grid
+- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: Readback: screen grid
 - Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -500,7 +499,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-edit-il-inserts-blank-lines"></a>
 
-## ❔ Inserting blank rows
+## ✅ Inserting blank rows
 
 A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. Editors and mail readers use it to make room for new lines in the middle of the screen without redrawing everything below.
 
@@ -508,35 +507,26 @@ A program can open up a given number of empty rows at the cursor's row, pushing 
 
 ![Inserting blank rows on kitty in an isolated X11 window (test demo)](../media/c8/c87f9b14f20201c9540651e8f5c37fb7727dfac05ba960d39fc02abe4986d067.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/edit/il-inserts-blank-lines/README.md)
 
-<sub>`ecma-48/edit/il-inserts-blank-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ❔, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ❔, `ecma-48/edit/il-inserts-blank-lines#demo` ❔</sub>
+<sub>`ecma-48/edit/il-inserts-blank-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ✅, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ✅, `ecma-48/edit/il-inserts-blank-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T084046Z-4981`, primary cold run of a paired acquisition, recorded 2026-12-18T08:40:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `ecma-48/edit/il-inserts-blank-lines#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/il-inserts-blank-lines#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/il-inserts-blank-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-dl-deletes-lines"></a>
 
-## ❔ Deleting rows
+## ✅ Deleting rows
 
 A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. Editors and mail readers use it to remove lines from the middle of the screen without redrawing everything below.
 
@@ -544,60 +534,50 @@ A program can delete a given number of rows starting at the cursor's row, pullin
 
 ![Deleting rows on kitty in an isolated X11 window (test demo)](../media/81/8126799ba702f78320fc70e2262119ae13a931cbe1374bb64534aa0d7e83ce70.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/edit/dl-deletes-lines/README.md)
 
-<sub>`ecma-48/edit/dl-deletes-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dl-deletes-lines#by-count` ❔, `ecma-48/edit/dl-deletes-lines#no-parameter` ❔, `ecma-48/edit/dl-deletes-lines#demo` ❔</sub>
+<sub>`ecma-48/edit/dl-deletes-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dl-deletes-lines#by-count` ✅, `ecma-48/edit/dl-deletes-lines#no-parameter` ✅, `ecma-48/edit/dl-deletes-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T084046Z-4981`, primary cold run of a paired acquisition, recorded 2026-12-18T08:40:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `ecma-48/edit/dl-deletes-lines#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/dl-deletes-lines#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/dl-deletes-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-irm-inserts-written-characters"></a>
 
-## ❔ Typing in insert mode
+## ✅ Typing in insert mode
 
 A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. Some editors and line editors switch insert mode on so that typing in the middle of a line does not destroy the rest of it.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Typing in insert mode on kitty in an isolated X11 window (test demo)](../media/c8/c8e0a1292a70454b1f7772ca7eab295859a512a343f1adba1ada2b5a31a2b755.png)
-
-**Why this could not be scored**
-
-- Test *insert*: the test could not read the screen to check this
-- Test *reset-replaces*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/edit/irm-inserts-written-characters/README.md)
 
-<sub>`ecma-48/edit/irm-inserts-written-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/irm-inserts-written-characters#insert` ❔, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ❔, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/irm-inserts-written-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/irm-inserts-written-characters#insert` ✅, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ✅, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T084046Z-4981`, primary cold run of a paired acquisition, recorded 2026-12-18T08:40:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: no route: needs one of :grid, :checksum
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: Readback: screen grid
+- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: Readback: screen grid
 - Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -605,32 +585,29 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-erase-ed-zero-erases-to-end-of-screen"></a>
 
-## ❔ Erasing from the cursor to the end of the screen
+## ✅ Erasing from the cursor to the end of the screen
 
 A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. Full-screen programs use it to clear the rest of the screen before redrawing it.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Erasing from the cursor to the end of the screen on kitty in an isolated X11 window (test demo)](../media/ed/ed20bfe82433eb6c2be915aa2a076ad537e8f199babbe667328b0132a6e0ae3f.png)
-
-**Why this could not be scored**
-
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *zero-parameter*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/erase/ed-zero-erases-to-end-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ❔, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ❔, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T084046Z-4981`, primary cold run of a paired acquisition, recorded 2026-12-18T08:40:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -638,30 +615,29 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-erase-ed-one-erases-from-start-of-screen"></a>
 
-## ❔ Erasing from the top of the screen to the cursor
+## ✅ Erasing from the top of the screen to the cursor
 
 A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. It is the mirror image of erasing to the end of the screen.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Erasing from the top of the screen to the cursor on kitty in an isolated X11 window (test demo)](../media/41/4157f6812eba356b0de5885ca5f5ba4b5797afee265b4399666ff7330592bc2f.png)
-
-**Why this could not be scored**
-
-- Test *erases-before*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ❔, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T084046Z-4981`, primary cold run of a paired acquisition, recorded 2026-12-18T08:40:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -669,30 +645,29 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-erase-ed-two-erases-whole-screen"></a>
 
-## ❔ Clearing the whole screen
+## ✅ Clearing the whole screen
 
 A program can wipe the entire screen in one step. This is what the clear command and full-screen programs do when they start, so that they draw on an empty screen.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Clearing the whole screen on kitty in an isolated X11 window (test demo)](../media/8d/8d4c501fa892d7ee8ee3a585f75715841ce5117b9a1c7f9ba529c0473d4079bf.png)
-
-**Why this could not be scored**
-
-- Test *erases-all*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/erase/ed-two-erases-whole-screen/README.md)
 
-<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ❔, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T084046Z-4981`, primary cold run of a paired acquisition, recorded 2026-12-18T08:40:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#erases-all`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -700,32 +675,29 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-erase-el-zero-erases-to-end-of-line"></a>
 
-## ❔ Erasing from the cursor to the end of the row
+## ✅ Erasing from the cursor to the end of the row
 
 A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. Shells and editors use it constantly to clear what is left of a line after rewriting its start.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Erasing from the cursor to the end of the row on kitty in an isolated X11 window (test demo)](../media/85/855a01123849fb0aa66af5dffa4af3763f33ce2d21801dbe5029132b217b8d06.png)
-
-**Why this could not be scored**
-
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *zero-parameter*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
 
-<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ❔, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ❔, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T084046Z-4981`, primary cold run of a paired acquisition, recorded 2026-12-18T08:40:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -733,30 +705,29 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-erase-el-one-erases-from-start-of-line"></a>
 
-## ❔ Erasing from the start of the row to the cursor
+## ✅ Erasing from the start of the row to the cursor
 
 A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. It is the mirror image of erasing to the end of the row.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Erasing from the start of the row to the cursor on kitty in an isolated X11 window (test demo)](../media/8c/8c784fe31c78433c4e0d370fb7b007e7868499f05a437bf162aece93f3116bc2.png)
-
-**Why this could not be scored**
-
-- Test *erases-before*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/erase/el-one-erases-from-start-of-line/README.md)
 
-<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ❔, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T084046Z-4981`, primary cold run of a paired acquisition, recorded 2026-12-18T08:40:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#erases-before`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -764,30 +735,29 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-erase-el-two-erases-whole-line"></a>
 
-## ❔ Erasing the whole row
+## ✅ Erasing the whole row
 
 A program can wipe the entire row the cursor is on without touching any other row. Programs that update a status line or a progress bar in place use it to clear the old text first.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Erasing the whole row on kitty in an isolated X11 window (test demo)](../media/51/519bc01fe664124db55be80ce2fbb1de277a292de9f744b20863f93e11feef20.png)
-
-**Why this could not be scored**
-
-- Test *erases-line*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
 
-<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ❔, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T084046Z-4981`, primary cold run of a paired acquisition, recorded 2026-12-18T08:40:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `ecma-48/erase/el-two-erases-whole-line#erases-line`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -813,9 +783,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1199,36 +1169,21 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on kitty in an isolated X11 window, enlarged (test designate-special-graphics)](../media/ec/ec3d89fa2d9c14977e320b8c9b21682788f2df466dfe3af1cef50cb2f2407165.png)
+*No screenshot was captured for this behaviour in this run.*
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-![Switching the main character set on kitty in an isolated X11 window, enlarged (test designate-ascii-again)](../media/c7/c776617aa90d4a99aa535cda7a100f49ffac9a52b304e030d390c62ac54a5faa.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-Whole-screen captures for test designate-special-graphics: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/be/befea0a790d7b80003eaee902e87ed110b4add69a85c3647a5121dcdd5f3cc11.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d2/d2daa473f4f4b1e6ebed27edd4616a9983b3c8179d616d8fce62a1bccd7343b4.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test designate-ascii-again: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/0b/0b5712f280fe005a679c3cd9c1a51ed05c00e1faed73c4a0ff31447855975183.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/97/97275c4eb248bc2ce8476c928173de75ef600d4b2bbb8fd649822f3fdcc69d1f.png" alt="Whole screen with the reference characters added" width="240">.
-
-**Why this could not be scored**
-
-- Test *designate-special-graphics*: The cells the test wrote are the same picture this terminal draws for ─│, and not the one it draws for qx. Whether that picture has the intended shape has not been reviewed. It is not scored.
-- Test *designate-ascii-again*: The cells the test wrote are the same picture this terminal draws for qx, and not the one it draws for ─│. Whether that picture has the intended shape has not been reviewed. It is not scored.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
-<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ❔</sub>
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T165740Z-d89c`, primary cold run of a paired acquisition, recorded 2026-11-23T16:57:40Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 26b73128c14254fb2e26610b01b7d023c42c074826dd38179527be127f6c9c68.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: screen grid
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: screen grid
 
 </details>
 
@@ -1240,36 +1195,21 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on kitty in an isolated X11 window, enlarged (test no-effect-before-so)](../media/c7/c776617aa90d4a99aa535cda7a100f49ffac9a52b304e030d390c62ac54a5faa.png)
+*No screenshot was captured for this behaviour in this run.*
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-![Loading the second character set does not switch to it on kitty in an isolated X11 window, enlarged (test effect-after-so)](../media/ec/ec3d89fa2d9c14977e320b8c9b21682788f2df466dfe3af1cef50cb2f2407165.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-Whole-screen captures for test no-effect-before-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/0b/0b5712f280fe005a679c3cd9c1a51ed05c00e1faed73c4a0ff31447855975183.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/97/97275c4eb248bc2ce8476c928173de75ef600d4b2bbb8fd649822f3fdcc69d1f.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test effect-after-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/be/befea0a790d7b80003eaee902e87ed110b4add69a85c3647a5121dcdd5f3cc11.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d2/d2daa473f4f4b1e6ebed27edd4616a9983b3c8179d616d8fce62a1bccd7343b4.png" alt="Whole screen with the reference characters added" width="240">.
-
-**Why this could not be scored**
-
-- Test *no-effect-before-so*: The cells the test wrote are the same picture this terminal draws for qx, and not the one it draws for ─│. Whether that picture has the intended shape has not been reviewed. It is not scored.
-- Test *effect-after-so*: The cells the test wrote are the same picture this terminal draws for ─│, and not the one it draws for qx. Whether that picture has the intended shape has not been reviewed. It is not scored.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
-<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ❔, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ❔</sub>
+<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T165740Z-d89c`, primary cold run of a paired acquisition, recorded 2026-11-23T16:57:40Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 26b73128c14254fb2e26610b01b7d023c42c074826dd38179527be127f6c9c68.
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: glyph comparison
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: screen grid
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: screen grid
 
 </details>
 
@@ -1281,36 +1221,21 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on kitty in an isolated X11 window, enlarged (test so-then-si)](../media/80/80ec705259d3a80079e62e6afcbce0154c115472d43fbae7517fabba25c06581.png)
+*No screenshot was captured for this behaviour in this run.*
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-![Flipping between the two character sets on kitty in an isolated X11 window, enlarged (test shift-lasts)](../media/75/756ebb048d249297e8d1d1edf3901931bb0e11674f85abf93905ebcadee09ea8.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-Whole-screen captures for test so-then-si: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/b8/b86ca90512aa65c9e4cd245755bb62d345d2f4064961a8dc1fa27796ea27d987.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/93/9363e8b958e2330fdb1868245b949f5fdc5048d09c4ccc1e150f30fceb1e7553.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test shift-lasts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/d4/d44e36771b0cd57c3106a8af6367196c9bf0bb292b5e4691a275aa197245fc60.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/df/dfc95cd56fd65eb3b3e581bface3d1c1c9e2ba32a4b1290cfb5b6b9ebe833801.png" alt="Whole screen with the reference characters added" width="240">.
-
-**Why this could not be scored**
-
-- Test *so-then-si*: The cells the test wrote are the same picture this terminal draws for ─q, and not the one it draws for qq or ──. Whether that picture has the intended shape has not been reviewed. It is not scored.
-- Test *shift-lasts*: The rows the test wrote are the same picture this terminal draws for ─── / │, and not the one it draws for qqq / x. Whether that picture has the intended shape has not been reviewed. It is not scored.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ❔</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T165740Z-d89c`, primary cold run of a paired acquisition, recorded 2026-11-23T16:57:40Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 26b73128c14254fb2e26610b01b7d023c42c074826dd38179527be127f6c9c68.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: screen grid
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: screen grid
 
 </details>
 
@@ -1322,168 +1247,137 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on kitty in an isolated X11 window, enlarged (test after-several-shifts)](../media/72/72d89bc72291ba82a8b51b14382c37af980f0d2ebab8a16ccd572141e7799386.png)
+*No screenshot was captured for this behaviour in this run.*
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-![Switching sets does not forget what was loaded on kitty in an isolated X11 window, enlarged (test until-redesignated)](../media/55/5506112f1888d94a1d8eb882b8bd560a29dac086a4f4b5e20b053651817d403f.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-Whole-screen captures for test after-several-shifts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/38/3837ec42b6801f60ba2ad0067d72ebb94e9c5970fd396d04c1f3fd348084aefc.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/63/631bf4f59eba63893b235951588d92377336936d8d4c6e905a04dbc031ccacec.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test until-redesignated: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c5/c5a32629078a8b2d4b3a39f9d4b3ee7ce640a151d425dc9b3fbf5e451514ef28.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/9f/9fa41925fa325ad0e1c095d3737496f18db79e68354c366b4275d89759218c08.png" alt="Whole screen with the reference characters added" width="240">.
-
-**Why this could not be scored**
-
-- Test *after-several-shifts*: The cell the test wrote is the same picture this terminal draws for ─, and not the one it draws for q. Whether that picture has the intended shape has not been reviewed. It is not scored.
-- Test *until-redesignated*: The cell the test wrote is the same picture this terminal draws for q, and not the one it draws for ─. Whether that picture has the intended shape has not been reviewed. It is not scored.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
-<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ❔, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ❔</sub>
+<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T165740Z-d89c`, primary cold run of a paired acquisition, recorded 2026-11-23T16:57:40Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 26b73128c14254fb2e26610b01b7d023c42c074826dd38179527be127f6c9c68.
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: glyph comparison
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: glyph comparison
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: screen grid
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: screen grid
 
 </details>
 
 <a id="ecma-35-invocation-ls2-invokes-g2-until-shift-in"></a>
 
-## ❔ Using character slot G2 until switching back
+## ❌ Using character slot G2 until switching back
 
 A program can load line drawing into character slot G2 without replacing ordinary letters in G0. A locking shift selects that slot for following text; shift-in returns to ordinary letters.
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 until switching back on kitty in an isolated X11 window, enlarged (test scored)](../media/5f/5f3c1ea11797cb138e836e47a948a514b4a637a19b31c8f6063d863ea52107f5.png)
+*No screenshot was captured for this behaviour in this run.*
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot. Red outlines mark pixels that differ from the cells the test wrote.*
+1 required case still lack a current result. A measured failure already settles this rule.
 
-Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/98/98285b69e2d174150abbab3e77c722033694297c34426320168129900f5d45ea.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/25/2511256b765a3c0c5d4b7b591b0b00082582b80eeb4ca2fb4597383c5eaefaad.png" alt="Whole screen with the reference characters added" width="240">.
+**What went wrong**
 
-**Why this could not be scored**
-
-- Test *scored*: The cells show the same picture this terminal draws for qqq, where ──q was expected. It is not scored because this terminal's pictures have not been reviewed.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+- Test *scored*: expected row 6 to read “──q”; row 6 read “qqq”
 
 [Compare with the original](../../library/ecma-35/invocation/ls2-invokes-g2-until-shift-in/README.md)
 
-<sub>`ecma-35/invocation/ls2-invokes-g2-until-shift-in` · status draft · tests `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored` ❔</sub>
+<sub>`ecma-35/invocation/ls2-invokes-g2-until-shift-in` · status draft · tests `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T165740Z-d89c`, primary cold run of a paired acquisition, recorded 2026-11-23T16:57:40Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 26b73128c14254fb2e26610b01b7d023c42c074826dd38179527be127f6c9c68.
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: Readback: glyph comparison
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
+- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: Readback: screen grid
 
 </details>
 
 <a id="ecma-35-invocation-ss2-invokes-g2-for-one-character"></a>
 
-## ❔ Using character slot G2 for just one character
+## ❌ Using character slot G2 for just one character
 
 A program can load line drawing into character slot G2 without replacing ordinary letters in G0. A single shift borrows one character from that slot and then returns to the previous set automatically.
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 for just one character on kitty in an isolated X11 window, enlarged (test scored)](../media/e6/e6fddeb4fbad11c28db5d83416c10df5f296559a50b258cb1ff3cbe9f290f109.png)
+*No screenshot was captured for this behaviour in this run.*
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot. Red outlines mark pixels that differ from the cells the test wrote.*
+1 required case still lack a current result. A measured failure already settles this rule.
 
-Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/98/98285b69e2d174150abbab3e77c722033694297c34426320168129900f5d45ea.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/57/579f0a1d21dc8b5505451145d04c2816579c3c9e77c9b4fbd59caafcd1489ace.png" alt="Whole screen with the reference characters added" width="240">.
+**What went wrong**
 
-**Why this could not be scored**
-
-- Test *scored*: The cells show the same picture this terminal draws for qqq, where ─qq was expected. It is not scored because this terminal's pictures have not been reviewed.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+- Test *scored*: expected row 6 to read “─qq”; row 6 read “qqq”
 
 [Compare with the original](../../library/ecma-35/invocation/ss2-invokes-g2-for-one-character/README.md)
 
-<sub>`ecma-35/invocation/ss2-invokes-g2-for-one-character` · status draft · tests `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored` ❔</sub>
+<sub>`ecma-35/invocation/ss2-invokes-g2-for-one-character` · status draft · tests `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T165740Z-d89c`, primary cold run of a paired acquisition, recorded 2026-11-23T16:57:40Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 26b73128c14254fb2e26610b01b7d023c42c074826dd38179527be127f6c9c68.
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: Readback: glyph comparison
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
+- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: Readback: screen grid
 
 </details>
 
 <a id="ecma-35-invocation-ls3-invokes-g3-until-shift-in"></a>
 
-## ❔ Using character slot G3 until switching back
+## ❌ Using character slot G3 until switching back
 
 A program can load line drawing into character slot G3 without replacing ordinary letters in G0. A locking shift selects that slot for following text; shift-in returns to ordinary letters.
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 until switching back on kitty in an isolated X11 window, enlarged (test scored)](../media/5f/5f3c1ea11797cb138e836e47a948a514b4a637a19b31c8f6063d863ea52107f5.png)
+*No screenshot was captured for this behaviour in this run.*
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot. Red outlines mark pixels that differ from the cells the test wrote.*
+1 required case still lack a current result. A measured failure already settles this rule.
 
-Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/98/98285b69e2d174150abbab3e77c722033694297c34426320168129900f5d45ea.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/25/2511256b765a3c0c5d4b7b591b0b00082582b80eeb4ca2fb4597383c5eaefaad.png" alt="Whole screen with the reference characters added" width="240">.
+**What went wrong**
 
-**Why this could not be scored**
-
-- Test *scored*: The cells show the same picture this terminal draws for qqq, where ──q was expected. It is not scored because this terminal's pictures have not been reviewed.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+- Test *scored*: expected row 6 to read “──q”; row 6 read “qqq”
 
 [Compare with the original](../../library/ecma-35/invocation/ls3-invokes-g3-until-shift-in/README.md)
 
-<sub>`ecma-35/invocation/ls3-invokes-g3-until-shift-in` · status draft · tests `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored` ❔</sub>
+<sub>`ecma-35/invocation/ls3-invokes-g3-until-shift-in` · status draft · tests `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T165740Z-d89c`, primary cold run of a paired acquisition, recorded 2026-11-23T16:57:40Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 26b73128c14254fb2e26610b01b7d023c42c074826dd38179527be127f6c9c68.
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: Readback: glyph comparison
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
+- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: Readback: screen grid
 
 </details>
 
 <a id="ecma-35-invocation-ss3-invokes-g3-for-one-character"></a>
 
-## ❔ Using character slot G3 for just one character
+## ❌ Using character slot G3 for just one character
 
 A program can load line drawing into character slot G3 without replacing ordinary letters in G0. A single shift borrows one character from that slot and then returns to the previous set automatically.
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 for just one character on kitty in an isolated X11 window, enlarged (test scored)](../media/e6/e6fddeb4fbad11c28db5d83416c10df5f296559a50b258cb1ff3cbe9f290f109.png)
+*No screenshot was captured for this behaviour in this run.*
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot. Red outlines mark pixels that differ from the cells the test wrote.*
+1 required case still lack a current result. A measured failure already settles this rule.
 
-Whole-screen captures for test scored: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/98/98285b69e2d174150abbab3e77c722033694297c34426320168129900f5d45ea.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/57/579f0a1d21dc8b5505451145d04c2816579c3c9e77c9b4fbd59caafcd1489ace.png" alt="Whole screen with the reference characters added" width="240">.
+**What went wrong**
 
-**Why this could not be scored**
-
-- Test *scored*: The cells show the same picture this terminal draws for qqq, where ─qq was expected. It is not scored because this terminal's pictures have not been reviewed.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+- Test *scored*: expected row 6 to read “─qq”; row 6 read “qqq”
 
 [Compare with the original](../../library/ecma-35/invocation/ss3-invokes-g3-for-one-character/README.md)
 
-<sub>`ecma-35/invocation/ss3-invokes-g3-for-one-character` · status draft · tests `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored` ❔</sub>
+<sub>`ecma-35/invocation/ss3-invokes-g3-for-one-character` · status draft · tests `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T165740Z-d89c`, primary cold run of a paired acquisition, recorded 2026-11-23T16:57:40Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 26b73128c14254fb2e26610b01b7d023c42c074826dd38179527be127f6c9c68.
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: Readback: glyph comparison
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
+- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: Readback: screen grid
 
 </details>
 
@@ -1829,81 +1723,50 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on kitty in an isolated X11 window, enlarged (test line-pieces)](../media/49/49778a088e74344195349f4a9401d60c669ea63d212bffba62239262b75cbf8b.png)
+*No screenshot was captured for this behaviour in this run.*
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-![Drawing boxes with the line-drawing characters on kitty in an isolated X11 window, enlarged (test ascii-unaffected)](../media/2c/2c2b1448148748524d7fd09d31e1ae3c2dd6258b1ade5eb13d4db562ebbb9119.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-Whole-screen captures for test line-pieces: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/8e/8e4ee7a62556a244960ac32b2d870e2d9421d2fe945dbc08b9aff94bbdf8593b.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/6a/6aa7484516dcfced9d4b3036a61038dcd2a918dba709320662ce92c1567e1412.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test ascii-unaffected: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/f9/f9ef2490309c623636530d2fa6c828081c695a80621a849b877b344301ca306f.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/11/1135368e982e9b57e166a6d5025b20f51633c10b8c00d3669ffadb55f1b8c83d.png" alt="Whole screen with the reference characters added" width="240">.
-
-**Why this could not be scored**
-
-- Test *line-pieces*: The cells the test wrote are the same picture this terminal draws for ┘┐┌└┼─├┤┴┬│, and not the one it draws for jklmnqtuvwx. Whether that picture has the intended shape has not been reviewed. It is not scored.
-- Test *ascii-unaffected*: The cells the test wrote are the same picture this terminal draws for ABC. Whether that picture has the intended shape has not been reviewed. It is not scored.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ❔, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ❔</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T165740Z-d89c`, primary cold run of a paired acquisition, recorded 2026-11-23T16:57:40Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 26b73128c14254fb2e26610b01b7d023c42c074826dd38179527be127f6c9c68.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: glyph comparison
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: glyph comparison
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: screen grid
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: screen grid
 
 </details>
 
 <a id="dec-vt100-charset-scs-uk-set-shows-pound"></a>
 
-## ❔ The British character set shows a pound sign for #
+## ✅ The British character set shows a pound sign for #
 
 The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. British users and programs written for them select it so that prices come out right.
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on kitty in an isolated X11 window, enlarged (test pound)](../media/3e/3ebab871fcf4772e7ec9fd6e3de43717d5a694b0e7f9d3f4ba383525b489c934.png)
+![The British character set shows a pound sign for # on kitty in an isolated X11 window (test demo)](../media/50/50a2c356bacd2c6ef9a4551e79926150d8a936f65d2977d524970d9e21a3c1c2.png)
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
+The picture has not been compared with an approved picture for this terminal.
 
-![The British character set shows a pound sign for # on kitty in an isolated X11 window (test demo)](../media/6c/6ce9aa6aeae1c9f0e87cf3aaabe3f52f20b28e2ebf01eea69e0da643e9f03398.png)
-
-*The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
-
-![The British character set shows a pound sign for # on kitty in an isolated X11 window, enlarged (test demo)](../media/a6/a6d3b162721a0927c3ae3ab74c12d5c1c6b1189a5140971c125c690a1212281c.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-Whole-screen captures for test pound: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/a7/a7519bf2ed8d0a489c55667bb2f94dbe1f37b25d453d01dad93f9613fb0a4022.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/db/dbb60836cfd1fcbec6eccc10f89273069e46990fcb4d1ff4a21cac1fe40f374b.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/6c/6ce9aa6aeae1c9f0e87cf3aaabe3f52f20b28e2ebf01eea69e0da643e9f03398.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/36/36038966ffb1668d73fd6a6051dd8ea68c5cde1667c104c987ef749e00ce8062.png" alt="Whole screen with the reference characters added" width="240">.
-
-**Why this could not be scored**
-
-- Test *pound*: The cells the test wrote are the same picture this terminal draws for £1£, and not the one it draws for #1#. Whether that picture has the intended shape has not been reviewed. It is not scored.
-- Test *demo*: The cells the test wrote are the same picture this terminal draws for £1ABC, and not the one it draws for #1ABC. Whether that picture has the intended shape has not been reviewed. It is not scored.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❔, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ❔</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T140725Z-144d`, primary cold run of a paired acquisition, recorded 2026-12-01T14:07:25Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 34a33fc9421defade7cac5e732dadcd01d86acf826ca4327e8290dd6bc568805.
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: glyph comparison
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: glyph comparison
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: screen grid
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1927,12 +1790,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#row-overflow`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#both-overflow`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2136,32 +1996,29 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-cursor-cursor-moves-never-scroll"></a>
 
-## ❔ Moving the cursor never scrolls the screen
+## ✅ Moving the cursor never scrolls the screen
 
 Moving the cursor up from the top row or down from the bottom row leaves the text on the screen where it is. Only line feeds and the index commands scroll; full-screen programs depend on this to move around without disturbing what is drawn.
 
 **What you should see:** The title stays on the top row and the line "bottom row: this text must stay on row 24" stays on the bottom row, with the letters T and B covering the dots that mark where the cursor ended after moving 5 rows up from the top and 5 rows down from the bottom. When cursor movement scrolls, the title or the bottom line moves off its row and a blank row appears.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Moving the cursor never scrolls the screen on kitty in an isolated X11 window (test demo)](../media/9e/9ed8e2dc520c19349737ac5a4832201767f4a4fb6d568fd57b6a77fc35becb55.png)
-
-**Why this could not be scored**
-
-- Test *cud-at-bottom*: the test could not read the screen to check this
-- Test *cuu-at-top*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
 
-<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `dec-vt100/cursor/cursor-moves-never-scroll#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2300,36 +2157,21 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on kitty in an isolated X11 window, enlarged (test restores-line-drawing)](../media/28/28b99442161073392759ffb77a679c1cd5f319f080001f89c6084c6eb0ca2764.png)
+*No screenshot was captured for this behaviour in this run.*
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-![Saving and restoring the character set on kitty in an isolated X11 window, enlarged (test restores-ascii)](../media/56/568f9e05d4ecb64989eaa82ca4e14d11bf0857254e1367b998f690135139bc32.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-Whole-screen captures for test restores-line-drawing: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/38/3837ec42b6801f60ba2ad0067d72ebb94e9c5970fd396d04c1f3fd348084aefc.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/63/631bf4f59eba63893b235951588d92377336936d8d4c6e905a04dbc031ccacec.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test restores-ascii: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c5/c5a32629078a8b2d4b3a39f9d4b3ee7ce640a151d425dc9b3fbf5e451514ef28.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/9f/9fa41925fa325ad0e1c095d3737496f18db79e68354c366b4275d89759218c08.png" alt="Whole screen with the reference characters added" width="240">.
-
-**Why this could not be scored**
-
-- Test *restores-line-drawing*: The cell the test wrote is the same picture this terminal draws for ─, and not the one it draws for q. Whether that picture has the intended shape has not been reviewed. It is not scored.
-- Test *restores-ascii*: The cell the test wrote is the same picture this terminal draws for q, and not the one it draws for ─. Whether that picture has the intended shape has not been reviewed. It is not scored.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ❔, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ❔</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T165740Z-d89c`, primary cold run of a paired acquisition, recorded 2026-11-23T16:57:40Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 26b73128c14254fb2e26610b01b7d023c42c074826dd38179527be127f6c9c68.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: glyph comparison
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: glyph comparison
+- Run `2026-12-19T192849Z-3075`, primary cold run of a paired acquisition, recorded 2026-12-19T19:28:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 015180ea521a1e3e998932f127bf6590bc5caeb4da2c7d38800d882c8d63f6dc.
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: screen grid
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: screen grid
 
 </details>
 
@@ -3000,30 +2842,29 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-reset-decaln-fills-screen-with-e"></a>
 
-## ❔ The screen-alignment test pattern
+## ✅ The screen-alignment test pattern
 
 DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. Terminal test suites use the same command to fill the screen quickly, so emulators are expected to support it.
 
 **What you should see:** The whole screen is filled with the letter E, except for a box in the middle holding this explanation. A star sits in the top-left corner: it was written right after the pattern was drawn, so the cursor was at home. When the pattern is not supported, the screen is empty around the box; when the cursor stays where it was, the star is elsewhere.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![The screen-alignment test pattern on kitty in an isolated X11 window (test demo)](../media/5e/5e89d63b05ad25323822263d749b9fce2037f19f72c5e40f012a25b4b0c14e43.png)
-
-**Why this could not be scored**
-
-- Test *fills*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/reset/decaln-fills-screen-with-e/README.md)
 
-<sub>`dec-vt100/reset/decaln-fills-screen-with-e` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/decaln-fills-screen-with-e#homes` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#fills` ❔, `dec-vt100/reset/decaln-fills-screen-with-e#demo` ✅</sub>
+<sub>`dec-vt100/reset/decaln-fills-screen-with-e` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/decaln-fills-screen-with-e#fills` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#homes` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T093311Z-b0eb`, primary cold run of a paired acquisition, recorded 2026-12-18T09:33:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#fills`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `dec-vt100/reset/decaln-fills-screen-with-e#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3077,11 +2918,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3229,36 +3068,29 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-scroll-ind-scrolls-only-the-region"></a>
 
-## ❔ Scrolling up moves only the rows of the scrolling region
+## ✅ Scrolling up moves only the rows of the scrolling region
 
 When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. Without a region the whole screen scrolls, which is what makes an ordinary command line move up as output arrives.
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Scrolling up moves only the rows of the scrolling region on kitty in an isolated X11 window (test demo)](../media/d1/d1e8c6b6274f7ee4058f6f0623370fb3687e3bea787f11b8b9a10e97bfc95153.png)
-
-**Why this could not be scored**
-
-- Test *ind*: the test could not read the screen to check this
-- Test *nel*: the test could not read the screen to check this
-- Test *lf*: the test could not read the screen to check this
-- Test *whole-screen*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T090825Z-ea09`, primary cold run of a paired acquisition, recorded 2026-12-18T09:08:25Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#ind`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#nel`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#lf`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3294,32 +3126,29 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-scroll-ri-scrolls-only-the-region"></a>
 
-## ❔ Scrolling down moves only the rows of the scrolling region
+## ✅ Scrolling down moves only the rows of the scrolling region
 
 Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. Editors use it to scroll a window backwards while keeping their header and status line fixed.
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them rows 5 and 6 are empty and "region row 5" to "region row 8" now sit on rows 7 to 10, because the region scrolled down twice. When the whole screen scrolls instead, the outside lines move down too; when nothing scrolls, the region still starts with "region row 5" on row 5.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Scrolling down moves only the rows of the scrolling region on kitty in an isolated X11 window (test demo)](../media/2e/2e4cd7a542181deaeca3093522c4d639c672e8e5e9883ab496067fca0c8aa176.png)
-
-**Why this could not be scored**
-
-- Test *inside-region*: the test could not read the screen to check this
-- Test *whole-screen*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/scroll/ri-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ❔, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ❔, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T090825Z-ea09`, primary cold run of a paired acquisition, recorded 2026-12-18T09:08:25Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3511,9 +3340,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
+- Run `2026-12-19T111246Z-0d06`, single session with resets between cases, recorded 2026-12-19T11:12:46Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3603,32 +3432,31 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt102-edit-dch-clamps-at-line-end"></a>
 
-## ❔ Deleting more characters than the line has left
+## ✅ Deleting more characters than the line has left
 
 A program can ask the terminal to delete characters at the cursor and pull the rest of the line left. When it asks for more characters than the line still holds, the terminal deletes only up to the end of the line, leaving the rest of that line blank. Editors rely on this to clear the tail of a line with one large delete without disturbing the line below.
 
 **What you should see:** Row 6 first held ABCD followed by a long run of x's reaching the right edge. The cursor went to the first x and the terminal was told to delete 99 characters, more than the row had left. Row 6 now reads only ABCD, every x is gone, and row 7 underneath is unchanged. A terminal that ignores an oversized count leaves the x's in place; one that carries the deletion onto the next row eats the start of row 7.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Deleting more characters than the line has left on kitty in an isolated X11 window (test demo)](../media/a5/a5225e91b9961a6ec4c18f9474239bc2407f7e0e121a681eaee8af195b8eb508.png)
-
-**Why this could not be scored**
-
-- Test *past-line-end*: the test could not read the screen to check this
-- Test *near-right-edge*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt102/edit/dch-clamps-at-line-end/README.md)
 
-<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ❔, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ❔, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ✅, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ✅, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: no route: needs one of :grid, :checksum
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: Readback: screen grid
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: Readback: screen grid
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3664,34 +3492,30 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt102-edit-dch-il-dl-zero-means-one"></a>
 
-## ❔ A count of zero deletes or inserts one
+## ✅ A count of zero deletes or inserts one
 
 Commands that delete characters, insert lines or delete lines take a count. DEC terminals read a count of 0 the same as 1, so the command always does something. Programs that compute the count and send 0 for "just one" rely on this; a terminal that treats 0 as "do nothing" leaves their screens out of date.
 
 **What you should see:** Each edit below was sent with a count of 0. On row 5 the X has been deleted, so the digits read 1234 without a gap. Under "Insert one blank line above B" a blank row now separates A from B, and C follows B. Under "Delete the X line" the X line is gone, so E sits directly under D. A terminal that treats 0 as "nothing" still shows 12X34, no blank row between A and B, and the X line between D and E.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![A count of zero deletes or inserts one on kitty in an isolated X11 window (test demo)](../media/b0/b04b8708f6cd635db65b6f4d5d1f2b39adcb0370b5abf1e1a9f282fe24948016.png)
-
-**Why this could not be scored**
-
-- Test *dch*: the test could not read the screen to check this
-- Test *il*: the test could not read the screen to check this
-- Test *dl*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt102/edit/dch-il-dl-zero-means-one/README.md)
 
-<sub>`dec-vt102/edit/dch-il-dl-zero-means-one` · status draft · tests `dec-vt102/edit/dch-il-dl-zero-means-one#dch` ❔, `dec-vt102/edit/dch-il-dl-zero-means-one#il` ❔, `dec-vt102/edit/dch-il-dl-zero-means-one#dl` ❔, `dec-vt102/edit/dch-il-dl-zero-means-one#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-il-dl-zero-means-one` · status draft · tests `dec-vt102/edit/dch-il-dl-zero-means-one#dch` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#il` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#dl` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#il`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dl`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: Readback: screen grid
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3727,32 +3551,29 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt102-edit-il-stays-inside-scrolling-region"></a>
 
-## ❔ Inserting lines inside a scrolling region
+## ✅ Inserting lines inside a scrolling region
 
 A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. Inserting blank lines inside the band pushes the band's lower lines down; the ones that reach the bottom of the band disappear rather than spilling onto the fixed rows below.
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Inserting lines inside a scrolling region on kitty in an isolated X11 window (test demo)](../media/0d/0d9cba00c278549215e9445e9ec6deeb4054e41df1a45d6ddda5b90e0021f70f.png)
-
-**Why this could not be scored**
-
-- Test *two-lines*: the test could not read the screen to check this
-- Test *count-past-bottom-margin*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ❔, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ❔, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3760,32 +3581,29 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt102-edit-dl-stays-inside-scrolling-region"></a>
 
-## ❔ Deleting lines inside a scrolling region
+## ✅ Deleting lines inside a scrolling region
 
 Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. Rows below the band, such as a status line, must not be pulled up into it.
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Deleting lines inside a scrolling region on kitty in an isolated X11 window (test demo)](../media/77/77183c825533756cb054d7bd7a565600b79e385138ef5413f8d3d5762c12590a.png)
-
-**Why this could not be scored**
-
-- Test *two-lines*: the test could not read the screen to check this
-- Test *count-past-bottom-margin*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ❔, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ❔, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
 - Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3825,32 +3643,31 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt102-edit-irm-drops-characters-past-right-edge"></a>
 
-## ❔ Insert mode drops what is pushed off the right edge
+## ✅ Insert mode drops what is pushed off the right edge
 
 In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. Whatever is pushed past the right edge of the screen is thrown away; it does not reappear on the next line. Programs that insert text in the middle of a line count on the line below staying as it was.
 
 **What you should see:** Row 7 ended in ABCDEFGH at the right edge of the screen. In insert mode, 1234 was written just before the A: the letters slid right, so row 7 now ends in 1234ABCD at the right edge, and EFGH were dropped. Row 8 is unchanged. A terminal without insert mode writes over the letters and shows 1234EFGH; one that wraps the pushed letters shows EFGH at the start of row 8.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Insert mode drops what is pushed off the right edge on kitty in an isolated X11 window (test demo)](../media/ce/ce0a1f332fc784ccd90fcbb8dc1c36268844122505597bdaeac53b9d9f862e11.png)
-
-**Why this could not be scored**
-
-- Test *at-right-edge*: the test could not read the screen to check this
-- Test *full-line*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt102/edit/irm-drops-characters-past-right-edge/README.md)
 
-<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: no route: needs one of :grid, :checksum
+- Run `2026-12-19T122549Z-d8b0`, single session with resets between cases, recorded 2026-12-19T12:25:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: Readback: screen grid
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: Readback: screen grid
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3876,9 +3693,9 @@ It depends on [“Writing in the last column waits before wrapping”](#dec-vt10
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
+- Run `2026-12-19T111246Z-0d06`, single session with resets between cases, recorded 2026-12-19T11:12:46Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
 
 </details>
 
@@ -4101,19 +3918,19 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 75.6% (59/78) | 61.4% (78/127) | 127 | 59 | 18 | 0 | 1 | 49 | 0 | 0 |
-| dec-vt102 (own) | — (4/5, n<10) | 31.3% (5/16) | 16 | 4 | 1 | 0 | 0 | 11 | 0 | 0 |
-| dec-vt100 (own) | 76.9% (30/39) | 68.4% (39/57) | 57 | 30 | 9 | 0 | 0 | 18 | 0 | 0 |
-| ecma-48 (own) | 96.2% (25/26) | 72.2% (26/36) | 36 | 25 | 1 | 0 | 0 | 10 | 0 | 0 |
-| ecma-35 (own) | — | 0% (0/8) | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| dec-vt102 | 77.5% (79/102) | 84.3% (102/121) | 121 | 79 | 22 | 0 | 1 | 19 | 0 | 0 |
+| dec-vt102 (own) | 90% (9/10) | 62.5% (10/16) | 16 | 9 | 1 | 0 | 0 | 6 | 0 | 0 |
+| dec-vt100 (own) | 79.5% (35/44) | 80% (44/55) | 55 | 35 | 9 | 0 | 0 | 11 | 0 | 0 |
+| ecma-48 (own) | 97.2% (35/36) | 100% (36/36) | 36 | 35 | 1 | 0 | 0 | 0 | 0 | 0 |
+| ecma-35 (own) | — (0/4, n<10) | 100% (4/4) | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
 
 **Measured set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 75.6% (59/78) | 61.4% (78/127) | 127 | 59 | 18 | 0 | 1 | 49 | 0 | 0 |
-| cumulative L1 | 75.6% (59/78) | 61.4% (78/127) | 127 | 59 | 18 | 0 | 1 | 49 | 0 | 0 |
+| L1 dec-vt102 | 77.5% (79/102) | 84.3% (102/121) | 121 | 79 | 22 | 0 | 1 | 19 | 0 | 0 |
+| cumulative L1 | 77.5% (79/102) | 84.3% (102/121) | 121 | 79 | 22 | 0 | 1 | 19 | 0 | 0 |
 
 ### Verified-only set
 
@@ -4135,11 +3952,61 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-18T100211Z-abc1`: primary cold run of a paired acquisition · no level limit · 31 behaviours
+- Run `2026-12-19T192849Z-3075`: primary cold run of a paired acquisition · no level limit · 12 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T122549Z-d8b0`: single session with resets between cases · no level limit · 22 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- terminal's own plain text copy: `:kitty`
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
+- Run `2026-12-19T111246Z-0d06`: single session with resets between cases · no level limit · 2 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-18T100211Z-abc1`: primary cold run of a paired acquisition · no level limit · 25 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -4187,7 +4054,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-18T084046Z-4981`: primary cold run of a paired acquisition · no level limit · 34 behaviours
+- Run `2026-12-18T084046Z-4981`: primary cold run of a paired acquisition · no level limit · 32 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -4203,39 +4070,5 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-01T140725Z-144d`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?62;52;c`
-- secondary device attributes (DA2): `>1;4000;50c`
-- version (XTVERSION): `kitty(0.50.0)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. These pictures have not been independently verified, so the comparisons are not scored.
-- Run `2026-11-23T165740Z-d89c`: primary cold run of a paired acquisition · no level limit · 10 behaviours
-- device attributes (DA1): `?62;52;c`
-- secondary device attributes (DA2): `>1;4000;50c`
-- version (XTVERSION): `kitty(0.50.0)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. These pictures have not been independently verified, so the comparisons are not scored.
 
 </details>

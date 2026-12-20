@@ -25,10 +25,10 @@ This card covers all 13 behaviours in [XTerm mouse tracking (9, 1000-1007, 1015,
 | ❌ fail | [Writing mouse coordinates as decimal numbers](#xterm-mouse-events-urxvt-encodes-coordinates) | A left click at column 4, row 2 produces decimal button values 32 for press and 35 for release, followed by the column and row. |
 | ❌ fail | [Reporting mouse position in pixels](#xterm-mouse-events-sgr-pixel-uses-text-pixels) | The left button is clicked at pixel x=20, y=12 relative to the text area. |
 | ✅ pass | [Reporting when the window loses and regains focus](#xterm-mouse-events-focus-reports-transitions) | With mouse tracking disabled and focus notifications enabled independently, moving focus away reports ESC \[ O and bringing it back reports ESC \[ I. |
-| ❔ not checked yet | [Turning mouse reporting on and off](#xterm-mouse-modes-mouse-tracking-modes-are-stored) | Programs such as editors, file managers and tmux ask the terminal to report mouse clicks and movement so the mouse can be used inside them.<br>*The terminal could not report the setting this test checks.* |
-| ❔ not checked yet | [Only one kind of mouse reporting at a time](#xterm-mouse-modes-mouse-protocols-are-mutually-exclusive) | There are several kinds of mouse reporting: clicks only, clicks and dragging, or every movement.<br>*The terminal could not report the setting this test checks.* |
-| ❔ not checked yet | [Choosing how mouse reports are spelled](#xterm-mouse-modes-mouse-encodings-are-mutually-exclusive) | Mouse reports can be spelled in several ways; the modern one (called SGR) works on any screen size, while older ones break on wide screens.<br>*The terminal could not report the setting this test checks.* |
-| ❔ not checked yet | [Asking to be told when the window gains or loses focus](#xterm-mouse-modes-focus-event-mode-is-stored) | A program can ask the terminal to tell it when the user switches to or away from the terminal window.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [Turning mouse reporting on and off](#xterm-mouse-modes-mouse-tracking-modes-are-stored) | Programs such as editors, file managers and tmux ask the terminal to report mouse clicks and movement so the mouse can be used inside them.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Only one kind of mouse reporting at a time](#xterm-mouse-modes-mouse-protocols-are-mutually-exclusive) | There are several kinds of mouse reporting: clicks only, clicks and dragging, or every movement.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Choosing how mouse reports are spelled](#xterm-mouse-modes-mouse-encodings-are-mutually-exclusive) | Mouse reports can be spelled in several ways; the modern one (called SGR) works on any screen size, while older ones break on wide screens.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking to be told when the window gains or loses focus](#xterm-mouse-modes-focus-event-mode-is-stored) | A program can ask the terminal to tell it when the user switches to or away from the terminal window.<br>*The terminal did not answer a question the test needed to check this.* |
 
 <a id="xterm-mouse-events-normal-reports-press-release"></a>
 
@@ -40,13 +40,15 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 ![Reporting a mouse press and release on st in an isolated X11 window (test demo)](../media/1a/1a7c4b67b294d3c652d1e5acd57f8739aee3a2814ea4451e1bab244740494394.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm-mouse/events/normal-reports-press-release/README.md)
 
-<sub>`xterm-mouse/events/normal-reports-press-release` · status verified · tests `xterm-mouse/events/normal-reports-press-release#demo` ✅</sub>
+<sub>`xterm-mouse/events/normal-reports-press-release` · status verified · tests `xterm-mouse/events/normal-reports-press-release#demo` ✅, `xterm-mouse/events/normal-reports-press-release#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -67,15 +69,18 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 ![Finishing a mouse selection handshake on st in an isolated X11 window (test demo)](../media/4a/4ac38a0c8c44ab0384c27f0a50b2d0d102120cab681e723d72009777fa6c6f91.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected the terminal to send `ESC [ M 0x20 $ "`; it sent nothing
+- Test *scored*: expected the terminal to send `ESC [ M 0x20 $ "`; it sent nothing
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-mouse/events/highlight-handshake-completes/README.md)
 
-<sub>`xterm-mouse/events/highlight-handshake-completes` · status verified · tests `xterm-mouse/events/highlight-handshake-completes#demo` ❌</sub>
+<sub>`xterm-mouse/events/highlight-handshake-completes` · status verified · tests `xterm-mouse/events/highlight-handshake-completes#demo` ❌, `xterm-mouse/events/highlight-handshake-completes#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -83,6 +88,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
 - Exact check for test `xterm-mouse/events/highlight-handshake-completes#demo`: expected `(:INPUT (:BYTES 27 91 77 32 36 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `xterm-mouse/events/highlight-handshake-completes#scored`: expected `(:INPUT (:BYTES 27 91 77 32 36 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -97,13 +103,15 @@ A move without a button produces no input. Holding the left button while moving 
 
 ![Reporting motion only while a button is held on st in an isolated X11 window (test demo)](../media/ae/ae4c42836d369dd6892ba84d0e988dca53b518ca9a404c7468a85e7680e38b97.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm-mouse/events/button-motion-requires-button/README.md)
 
-<sub>`xterm-mouse/events/button-motion-requires-button` · status verified · tests `xterm-mouse/events/button-motion-requires-button#demo` ✅</sub>
+<sub>`xterm-mouse/events/button-motion-requires-button` · status verified · tests `xterm-mouse/events/button-motion-requires-button#demo` ✅, `xterm-mouse/events/button-motion-requires-button#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -124,13 +132,15 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 ![Reporting motion without a held button on st in an isolated X11 window (test demo)](../media/a4/a42dee7df30f845458b6f464e238685560792a0da58a46927385ec0b29e910b5.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm-mouse/events/any-motion-reports-movement/README.md)
 
-<sub>`xterm-mouse/events/any-motion-reports-movement` · status verified · tests `xterm-mouse/events/any-motion-reports-movement#demo` ✅</sub>
+<sub>`xterm-mouse/events/any-motion-reports-movement` · status verified · tests `xterm-mouse/events/any-motion-reports-movement#demo` ✅, `xterm-mouse/events/any-motion-reports-movement#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -151,15 +161,18 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 ![Encoding a distant mouse column as UTF-8 on st in an isolated X11 window (test demo)](../media/5a/5a191247058d39e20de07542adb188962eff61e11257956e06cb8ea350e65aeb.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected the terminal to send `ESC [ M 0x20 0xC2 0x84 " + ESC [ M # 0xC2 0x84 "`; it sent `ESC [ M 0x20 0x84 " + ESC [ M # 0x84 "`
+- Test *scored*: expected the terminal to send `ESC [ M 0x20 0xC2 0x84 " + ESC [ M # 0xC2 0x84 "`; it sent `ESC [ M 0x20 0x84 " + ESC [ M # 0x84 "`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-mouse/events/utf8-encodes-coordinates/README.md)
 
-<sub>`xterm-mouse/events/utf8-encodes-coordinates` · status verified · tests `xterm-mouse/events/utf8-encodes-coordinates#demo` ❌</sub>
+<sub>`xterm-mouse/events/utf8-encodes-coordinates` · status verified · tests `xterm-mouse/events/utf8-encodes-coordinates#demo` ❌, `xterm-mouse/events/utf8-encodes-coordinates#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -167,6 +180,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
 - Exact check for test `xterm-mouse/events/utf8-encodes-coordinates#demo`: expected `(:INPUT (:BYTES 27 91 77 32 194 132 34 27 91 77 35 194 132 34))`; input bytes `ESC [ M 0x20 0x84 " + ESC [ M # 0x84 " (fail) [hex: 1B 5B 4D 20 84 22 1B 5B 4D 23 84 22] (gui)`
+- Exact check for test `xterm-mouse/events/utf8-encodes-coordinates#scored`: expected `(:INPUT (:BYTES 27 91 77 32 194 132 34 27 91 77 35 194 132 34))`; input bytes `ESC [ M 0x20 0x84 " + ESC [ M # 0x84 " (fail) [hex: 1B 5B 4D 20 84 22 1B 5B 4D 23 84 22] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -181,13 +195,15 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 ![Distinguishing mouse press from release on st in an isolated X11 window (test demo)](../media/0b/0bc5063d8b649bd1ade45cb0907d3a73b19d8e0dabb564149895d855d648600b.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm-mouse/events/sgr-encodes-press-release/README.md)
 
-<sub>`xterm-mouse/events/sgr-encodes-press-release` · status verified · tests `xterm-mouse/events/sgr-encodes-press-release#demo` ✅</sub>
+<sub>`xterm-mouse/events/sgr-encodes-press-release` · status verified · tests `xterm-mouse/events/sgr-encodes-press-release#demo` ✅, `xterm-mouse/events/sgr-encodes-press-release#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -208,15 +224,18 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 ![Writing mouse coordinates as decimal numbers on st in an isolated X11 window (test demo)](../media/dc/dc36840bdc48844c0ef34ffb08edfca028be365e3b81f8ba168cf4c4db158022.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected the terminal to send `ESC [ 3 2 ; 4 ; 2 M + ESC [ 3 5 ; 4 ; 2 M`; it sent `ESC [ M 0x20 $ " + ESC [ M # $ "`
+- Test *scored*: expected the terminal to send `ESC [ 3 2 ; 4 ; 2 M + ESC [ 3 5 ; 4 ; 2 M`; it sent `ESC [ M 0x20 $ " + ESC [ M # $ "`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-mouse/events/urxvt-encodes-coordinates/README.md)
 
-<sub>`xterm-mouse/events/urxvt-encodes-coordinates` · status verified · tests `xterm-mouse/events/urxvt-encodes-coordinates#demo` ❌</sub>
+<sub>`xterm-mouse/events/urxvt-encodes-coordinates` · status verified · tests `xterm-mouse/events/urxvt-encodes-coordinates#demo` ❌, `xterm-mouse/events/urxvt-encodes-coordinates#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -224,6 +243,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
 - Exact check for test `xterm-mouse/events/urxvt-encodes-coordinates#demo`: expected `(:INPUT (:BYTES 27 91 51 50 59 52 59 50 77 27 91 51 53 59 52 59 50 77))`; input bytes `ESC [ M 0x20 $ " + ESC [ M # $ " (fail) [hex: 1B 5B 4D 20 24 22 1B 5B 4D 23 24 22] (gui)`
+- Exact check for test `xterm-mouse/events/urxvt-encodes-coordinates#scored`: expected `(:INPUT (:BYTES 27 91 51 50 59 52 59 50 77 27 91 51 53 59 52 59 50 77))`; input bytes `ESC [ M 0x20 $ " + ESC [ M # $ " (fail) [hex: 1B 5B 4D 20 24 22 1B 5B 4D 23 24 22] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -238,15 +258,18 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 ![Reporting mouse position in pixels on st in an isolated X11 window (test demo)](../media/a9/a9996fc4b862ca974e1c9bd547eaef500a6a116d9d5690abd7787148fa59c152.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected the terminal to send `ESC [ < 0 ; 2 1 ; 1 3 M + ESC [ < 0 ; 2 1 ; 1 3 m`; it sent `ESC [ M 0x20 # ! + ESC [ M # # !`
+- Test *scored*: expected the terminal to send `ESC [ < 0 ; 2 1 ; 1 3 M + ESC [ < 0 ; 2 1 ; 1 3 m`; it sent `ESC [ M 0x20 # ! + ESC [ M # # !`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-mouse/events/sgr-pixel-uses-text-pixels/README.md)
 
-<sub>`xterm-mouse/events/sgr-pixel-uses-text-pixels` · status verified · tests `xterm-mouse/events/sgr-pixel-uses-text-pixels#demo` ❌</sub>
+<sub>`xterm-mouse/events/sgr-pixel-uses-text-pixels` · status verified · tests `xterm-mouse/events/sgr-pixel-uses-text-pixels#demo` ❌, `xterm-mouse/events/sgr-pixel-uses-text-pixels#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -254,6 +277,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
 - Exact check for test `xterm-mouse/events/sgr-pixel-uses-text-pixels#demo`: expected `(:INPUT  (:BYTES 27 91 60 48 59 50 49 59 49 51 77 27 91 60 48 59 50 49 59 49 51 109))`; input bytes `ESC [ M 0x20 # ! + ESC [ M # # ! (fail) [hex: 1B 5B 4D 20 23 21 1B 5B 4D 23 23 21] (gui)`
+- Exact check for test `xterm-mouse/events/sgr-pixel-uses-text-pixels#scored`: expected `(:INPUT  (:BYTES 27 91 60 48 59 50 49 59 49 51 77 27 91 60 48 59 50 49 59 49 51 109))`; input bytes `ESC [ M 0x20 # ! + ESC [ M # # ! (fail) [hex: 1B 5B 4D 20 23 21 1B 5B 4D 23 23 21] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -268,13 +292,15 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 ![Reporting when the window loses and regains focus on st in an isolated X11 window (test demo)](../media/80/809f7709291aa90c74ec5acacda2a3625219290e7a371620f1be6df6fe255fdc.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm-mouse/events/focus-reports-transitions/README.md)
 
-<sub>`xterm-mouse/events/focus-reports-transitions` · status verified · tests `xterm-mouse/events/focus-reports-transitions#demo` ✅</sub>
+<sub>`xterm-mouse/events/focus-reports-transitions` · status verified · tests `xterm-mouse/events/focus-reports-transitions#demo` ✅, `xterm-mouse/events/focus-reports-transitions#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -293,26 +319,32 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on st in an isolated X11 window (test demo)](../media/9f/9f0326f2e5f47da4f165b27c1c83a78bd11779ea5768096f036d0b64058aece1.png)
+![Turning mouse reporting on and off on st in an isolated X11 window (test demo)](../media/f8/f89a5d10f3f9f7b5decf644648b25dbe779aa75877f0c2b0e6d3883aed5cbf97.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the terminal could not report the setting this test checks
+- Test *button-tracking*: the terminal did not answer a question the test needed to check this
+- Test *button-motion*: the terminal did not answer a question the test needed to check this
+- Test *any-motion*: the terminal did not answer a question the test needed to check this
+- Test *demo*: the terminal did not answer a question the test needed to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-tracking-modes-are-stored/README.md)
 
-<sub>`xterm-mouse/modes/mouse-tracking-modes-are-stored` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-tracking-modes-are-stored#demo` ❔</sub>
+<sub>`xterm-mouse/modes/mouse-tracking-modes-are-stored` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-tracking-modes-are-stored#button-tracking` ❔, `xterm-mouse/modes/mouse-tracking-modes-are-stored#button-motion` ❔, `xterm-mouse/modes/mouse-tracking-modes-are-stored#any-motion` ❔, `xterm-mouse/modes/mouse-tracking-modes-are-stored#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T220009Z-40e3`, primary cold run of a paired acquisition, recorded 2026-11-16T22:00:09Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `xterm-mouse/modes/mouse-tracking-modes-are-stored#demo`: no route: needs one of :decrqm
+- Run `2026-12-19T141435Z-d317`, single session with resets between cases, recorded 2026-12-19T14:14:35Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 066dc5687627b9afe2f7f78835376dc558c5e04394a377cabc617ba744f8ac22.
+- Note from test `xterm-mouse/modes/mouse-tracking-modes-are-stored#button-tracking`: DECRQM not answered
+- Note from test `xterm-mouse/modes/mouse-tracking-modes-are-stored#button-motion`: DECRQM not answered
+- Note from test `xterm-mouse/modes/mouse-tracking-modes-are-stored#any-motion`: DECRQM not answered
+- Note from test `xterm-mouse/modes/mouse-tracking-modes-are-stored#demo`: DECRQM not answered
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -325,26 +357,30 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on st in an isolated X11 window (test demo)](../media/d4/d4c6dfbe0b8590eca4796086b94d0ecb240fe98b34ad60048d0c23aa3a5d5724.png)
+![Only one kind of mouse reporting at a time on st in an isolated X11 window (test demo)](../media/66/66f1abbcfed9fd3f41c46552bb20df949214b5e6e7cd58e013b4943d7d50c75a.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the terminal could not report the setting this test checks
+- Test *button-then-motion*: the terminal did not answer a question the test needed to check this
+- Test *motion-then-any*: the terminal did not answer a question the test needed to check this
+- Test *demo*: the terminal did not answer a question the test needed to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive/README.md)
 
-<sub>`xterm-mouse/modes/mouse-protocols-are-mutually-exclusive` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#demo` ❔</sub>
+<sub>`xterm-mouse/modes/mouse-protocols-are-mutually-exclusive` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#button-then-motion` ❔, `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#motion-then-any` ❔, `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T220013Z-44ed`, primary cold run of a paired acquisition, recorded 2026-11-16T22:00:13Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#demo`: no route: needs one of :decrqm
+- Run `2026-12-19T141435Z-d317`, single session with resets between cases, recorded 2026-12-19T14:14:35Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 066dc5687627b9afe2f7f78835376dc558c5e04394a377cabc617ba744f8ac22.
+- Note from test `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#button-then-motion`: DECRQM not answered
+- Note from test `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#motion-then-any`: DECRQM not answered
+- Note from test `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#demo`: DECRQM not answered
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -357,22 +393,31 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-*No screenshot was captured for this behaviour in this run.*
+![Choosing how mouse reports are spelled on st in an isolated X11 window (test demo)](../media/44/4420300555500ce980c4798cde057f1c3f8744a09e7ec507912371f6c9601ec9.png)
 
 **Why this could not be scored**
 
-- Test *sgr-stored*: the terminal could not report the setting this test checks
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *sgr-stored*: the terminal did not answer a question the test needed to check this
+- Test *urxvt-replaces-sgr*: the terminal did not answer a question the test needed to check this
+- Test *demo*: the terminal did not answer a question the test needed to check this
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive/README.md)
 
-<sub>`xterm-mouse/modes/mouse-encodings-are-mutually-exclusive` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#sgr-stored` ❔</sub>
+<sub>`xterm-mouse/modes/mouse-encodings-are-mutually-exclusive` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#sgr-stored` ❔, `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#urxvt-replaces-sgr` ❔, `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T220035Z-22b3`, primary cold run of a paired acquisition, recorded 2026-11-16T22:00:35Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#sgr-stored`: no route: needs one of :decrqm
+- Run `2026-12-19T141435Z-d317`, single session with resets between cases, recorded 2026-12-19T14:14:35Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 066dc5687627b9afe2f7f78835376dc558c5e04394a377cabc617ba744f8ac22.
+- Note from test `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#sgr-stored`: DECRQM not answered
+- Note from test `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#urxvt-replaces-sgr`: DECRQM not answered
+- Note from test `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#demo`: DECRQM not answered
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -384,26 +429,28 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on st in an isolated X11 window (test demo)](../media/de/de0a132ea4055fcc75ad3ecfed062997874f0f4256144001264b567dcf81e80e.png)
+![Asking to be told when the window gains or loses focus on st in an isolated X11 window (test demo)](../media/39/39df288c8056a2ba3eea68952087ce30667ef8bd859483f0e90a369a2f762b3b.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the terminal could not report the setting this test checks
+- Test *stored*: the terminal did not answer a question the test needed to check this
+- Test *demo*: the terminal did not answer a question the test needed to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-mouse/modes/focus-event-mode-is-stored/README.md)
 
-<sub>`xterm-mouse/modes/focus-event-mode-is-stored` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/focus-event-mode-is-stored#demo` ❔</sub>
+<sub>`xterm-mouse/modes/focus-event-mode-is-stored` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/focus-event-mode-is-stored#stored` ❔, `xterm-mouse/modes/focus-event-mode-is-stored#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T220101Z-c556`, primary cold run of a paired acquisition, recorded 2026-11-16T22:01:01Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `xterm-mouse/modes/focus-event-mode-is-stored#demo`: no route: needs one of :decrqm
+- Run `2026-12-19T141435Z-d317`, single session with resets between cases, recorded 2026-12-19T14:14:35Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 066dc5687627b9afe2f7f78835376dc558c5e04394a377cabc617ba744f8ac22.
+- Note from test `xterm-mouse/modes/focus-event-mode-is-stored#stored`: DECRQM not answered
+- Note from test `xterm-mouse/modes/focus-event-mode-is-stored#demo`: DECRQM not answered
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -440,11 +487,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-16T220101Z-c556`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-19T141435Z-d317`: single session with resets between cases · no level limit · 4 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -455,59 +502,13 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T220035Z-22b3`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T220013Z-44ed`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T220009Z-40e3`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-11-16T215942Z-a863`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
@@ -524,7 +525,39 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T215922Z-088e`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-16T215914Z-d5f9`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T215856Z-a936`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -572,6 +605,22 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T215827Z-ccaf`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-16T215815Z-ec2c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
@@ -589,6 +638,22 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-16T215813Z-361c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T215758Z-579c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -636,7 +701,87 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T215732Z-a498`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-16T215720Z-baeb`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T215655Z-8217`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T215629Z-3380`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T215602Z-8adc`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T215536Z-2867`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

@@ -70,17 +70,20 @@ A program can ask the terminal how many rows and columns of text fit on the scre
 - Test *size*: the terminal did not answer at all, so it does not support this
 - Test *demo*: the terminal did not answer at all, so it does not support this
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-18-reports-text-area-in-characters/README.md)
 
 <sub>`xterm-winops/winops/xtwinops-18-reports-text-area-in-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `xterm-winops/winops/xtwinops-18-reports-text-area-in-characters#size` 🚫, `xterm-winops/winops/xtwinops-18-reports-text-area-in-characters#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T194421Z-a739`, whole run, recorded 2026-11-15T19:44:21Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Run `2026-12-19T092455Z-bbf8`, reference run, recorded 2026-12-19T09:24:55Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-winops/winops/xtwinops-18-reports-text-area-in-characters#size`: no reply before the sentinel
 - Note from test `xterm-winops/winops/xtwinops-18-reports-text-area-in-characters#demo`: no reply before the sentinel
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -92,7 +95,7 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 
 **What you should see:** The terminal was asked how much text would fit on its whole display. The line "Terminal answered:" must have the shape of the line "Correct answer:" above it: ESC \[ 9 ;, a number of rows, ;, a number of columns, and t. The numbers depend on the display and font (for example, xterm on a 1280 by 1024 display answers 78 rows and 213 columns) and describe the display, not the window; a window can extend beyond the display. A reply that does not start with 9, or "(no answer)", is a failure.
 
-![Asking how much text would fit on the whole display on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/09/093203bd1e36975fc090fa1f37c56708177b686acd35801b2ae76ebc53ea1d1f.svg)
+![Asking how much text would fit on the whole display on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/04/04e4fb4294ca83230187409fc8d5055950997d2f70339f48c535ddf8a2785594.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -108,8 +111,8 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 |Correct answer:      ESC [ 9 ; rows ; columns t                                 |
 |Terminal answered:   (no answer)                                                |
 |                                                                                |
-|The numbers depend on the display but must be at least 24 rows and 80           |
-|columns. A reply without 9 first, or no answer, is a failure.                   |
+|The numbers describe the display, not the window, and depend on the font.       |
+|A reply without 9 first, or no answer, is a failure.                            |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -135,17 +138,20 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 - Test *reply-form*: the terminal did not answer at all, so it does not support this
 - Test *demo*: the terminal did not answer at all, so it does not support this
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-19-reports-screen-in-characters/README.md)
 
 <sub>`xterm-winops/winops/xtwinops-19-reports-screen-in-characters` · status Awaiting re-verification (recorded: verified) · tests `xterm-winops/winops/xtwinops-19-reports-screen-in-characters#reply-form` 🚫, `xterm-winops/winops/xtwinops-19-reports-screen-in-characters#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T194421Z-a739`, whole run, recorded 2026-11-15T19:44:21Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Run `2026-12-19T092455Z-bbf8`, reference run, recorded 2026-12-19T09:24:55Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-winops/winops/xtwinops-19-reports-screen-in-characters#reply-form`: no reply before the sentinel
 - Note from test `xterm-winops/winops/xtwinops-19-reports-screen-in-characters#demo`: no reply before the sentinel
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -201,18 +207,21 @@ A program can ask how many pixels high and wide the text area is, and how big on
 - Test *character-cell*: the terminal did not answer at all, so it does not support this
 - Test *demo*: the terminal did not answer at all, so it does not support this
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes/README.md)
 
 <sub>`xterm-winops/winops/xtwinops-14-16-report-pixel-sizes` · status Awaiting re-verification (recorded: verified-provisional) · tests `xterm-winops/winops/xtwinops-14-16-report-pixel-sizes#text-area` 🚫, `xterm-winops/winops/xtwinops-14-16-report-pixel-sizes#character-cell` 🚫, `xterm-winops/winops/xtwinops-14-16-report-pixel-sizes#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T194421Z-a739`, whole run, recorded 2026-11-15T19:44:21Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Run `2026-12-19T092455Z-bbf8`, reference run, recorded 2026-12-19T09:24:55Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-winops/winops/xtwinops-14-16-report-pixel-sizes#text-area`: no reply before the sentinel
 - Note from test `xterm-winops/winops/xtwinops-14-16-report-pixel-sizes#character-cell`: no reply before the sentinel
 - Note from test `xterm-winops/winops/xtwinops-14-16-report-pixel-sizes#demo`: no reply before the sentinel
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -267,17 +276,20 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 - Test *open-window*: the terminal did not answer at all, so it does not support this
 - Test *demo*: the terminal did not answer at all, so it does not support this
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-11-reports-window-state/README.md)
 
 <sub>`xterm-winops/winops/xtwinops-11-reports-window-state` · status Awaiting re-verification (recorded: verified-provisional) · tests `xterm-winops/winops/xtwinops-11-reports-window-state#open-window` 🚫, `xterm-winops/winops/xtwinops-11-reports-window-state#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T194421Z-a739`, whole run, recorded 2026-11-15T19:44:21Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Run `2026-12-19T092455Z-bbf8`, reference run, recorded 2026-12-19T09:24:55Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-winops/winops/xtwinops-11-reports-window-state#open-window`: no reply before the sentinel
 - Note from test `xterm-winops/winops/xtwinops-11-reports-window-state#demo`: no reply before the sentinel
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -313,11 +325,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-15T194421Z-a739`: whole run · no level limit · 4 behaviours
+- Run `2026-12-19T092455Z-bbf8`: reference run · no level limit · 4 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`

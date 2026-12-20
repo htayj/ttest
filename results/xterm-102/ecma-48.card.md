@@ -62,7 +62,7 @@ This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Chara
 | ✅ pass | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
 | ✅ pass | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back. |
 | ✅ pass | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. |
-| ✅ pass | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold. |
+| ✅ pass (animation not verified) | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold. |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 | ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
 | ✅ pass | [Removing one tab stop with the short form](#ecma-48-tabs-tbc-no-parameter-means-zero) | When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. |
@@ -76,7 +76,11 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving back one character on xterm acting as a VT102 (test demo)](../media/2f/2fc055707f04244bb6c9a3d3f9091f49c85c289bca5680aafb837667019f1319.png)
+![Moving back one character on xterm acting as a VT102 (test demo)](../media/de/de74a1c32d09299a2a4311aa5ee78cba9817bf9819129e013edd05281dd45fb7.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/controls/bs-moves-back-one-position/README.md)
 
@@ -84,9 +88,10 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T094346Z-2213`, single session with resets between cases, recorded 2026-12-19T09:43:46Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ef4c3069dec4f70dfc4a806040926473509953214ab86cc323c54769d385cefd.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -198,9 +203,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-02T212044Z-e5cf`, primary cold run of a paired acquisition, recorded 2026-12-02T21:20:44Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -345,7 +350,11 @@ A program can move the cursor to a given column while it stays on the same row. 
 
 **What you should see:** On row 8, A was written after jumping from column 60 to column 30 and covers the dot there. On row 12, B was written after a jump with no number given (meaning column 1) and covers the dot at the start of that row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 60.
 
-![Jumping the cursor to a column on the same row on xterm acting as a VT102 (test demo)](../media/90/902b29dcf7845c6d6b1116c1d4f1d73cc3f4c6ccef6c96f30b0a91438e97dfc5.png)
+![Jumping the cursor to a column on the same row on xterm acting as a VT102 (test demo)](../media/76/7675434f4bb1ebb3d583819f1be4dfeb57d9d7c2208bb68510f4a38c6861856e.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cha-moves-cursor-to-column/README.md)
 
@@ -353,9 +362,10 @@ A program can move the cursor to a given column while it stays on the same row. 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -367,7 +377,11 @@ The standard has a second code that also moves the cursor to a given column on t
 
 **What you should see:** On row 8, A was written after jumping from column 60 to column 30 with the second form and covers the dot there. On row 12, B was written after a jump with no number given (meaning column 1) and covers the dot at the start of that row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 60.
 
-![Jumping the cursor to a column on the same row (second form) on xterm acting as a VT102 (test demo)](../media/69/69c185342d2dd4ff1cdb51aca8ec14d49e28bb4f235fad26ed933db4ec027cdb.png)
+![Jumping the cursor to a column on the same row (second form) on xterm acting as a VT102 (test demo)](../media/6d/6dbfdb7fe89611cf30ccc3e4aef38c00574bfd72e22e5ed828a009ae6c01f411.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/hpa-moves-cursor-to-column/README.md)
 
@@ -375,9 +389,10 @@ The standard has a second code that also moves the cursor to a given column on t
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -389,7 +404,11 @@ A program can move the cursor to a given row while it stays in the same column. 
 
 **What you should see:** A was written after jumping from row 20 to row 15 in column 10 and covers the dot there. B was written after a jump with no number given (meaning row 1) from row 20, column 70, and covers the dot at the right of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still on row 20.
 
-![Jumping the cursor to a row in the same column on xterm acting as a VT102 (test demo)](../media/08/081129b7aadaeb5fd8ac7a44ff6a227ecd1218685740db9bcb619c42ce57a80d.png)
+![Jumping the cursor to a row in the same column on xterm acting as a VT102 (test demo)](../media/73/73225d73cd5920333fbe46ebb97ada7b105429c09f2b31c9d8dc6b50f7c3117f.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/vpa-moves-cursor-to-line/README.md)
 
@@ -397,9 +416,10 @@ A program can move the cursor to a given row while it stays in the same column. 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -411,7 +431,11 @@ A program can move the cursor down a given number of rows and back to the left e
 
 **What you should see:** A was written after moving 3 rows down from row 5, column 40 and covers the dot at the start of row 8. B was written after the same move with no number given (meaning 1 row) from row 12, column 40, and covers the dot at the start of row 13. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 1". When the move goes wrong, a dot stays visible and its letter lands elsewhere, often in column 40.
 
-![Moving the cursor to the start of a later row on xterm acting as a VT102 (test demo)](../media/1f/1f2111faf341148abb2183dcedcd65c7215884f333fb5ed840deac924ad518fe.png)
+![Moving the cursor to the start of a later row on xterm acting as a VT102 (test demo)](../media/0d/0d00ff8e9076642ce5386cce6d7972701aed57878b5355d810db6f703d256b7d.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cnl-moves-to-start-of-later-line/README.md)
 
@@ -419,9 +443,10 @@ A program can move the cursor down a given number of rows and back to the left e
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -433,7 +458,11 @@ A program can move the cursor up a given number of rows and back to the left edg
 
 **What you should see:** A was written after moving 3 rows up from row 11, column 40 and covers the dot at the start of row 8. B was written after the same move with no number given (meaning 1 row) from row 14, column 40, and covers the dot at the start of row 13. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 1". When the move goes wrong, a dot stays visible and its letter lands elsewhere, often in column 40.
 
-![Moving the cursor to the start of an earlier row on xterm acting as a VT102 (test demo)](../media/95/959fbbc29b70caf5381e7b5dd07f8322df38dad58cfe732134eebf5bf580ae55.png)
+![Moving the cursor to the start of an earlier row on xterm acting as a VT102 (test demo)](../media/c7/c7d50f589f2553cdb417b039e705a9b759ae5a3298bca11df4e0eae88ce54f47.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cpl-moves-to-start-of-earlier-line/README.md)
 
@@ -441,9 +470,10 @@ A program can move the cursor up a given number of rows and back to the left edg
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -455,7 +485,11 @@ The standard has a second code for moving the cursor a given number of columns t
 
 **What you should see:** On row 8, A was written after moving 20 columns right with the second form from the bar in column 10 and covers the dot in column 30. On row 12, B was written after the same move with no number given (meaning 1 column) and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right (second form) on xterm acting as a VT102 (test demo)](../media/e0/e010f2ca2db5cd26039e65bb85d88fcf210e6309a7bad23aa99981463b8e2dd0.png)
+![Moving the cursor right (second form) on xterm acting as a VT102 (test demo)](../media/dd/dd175d435a29a8efeb09b2bfd7aed14a5fc96a4cf527d015b614306e30ffc776.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/hpr-moves-cursor-right/README.md)
 
@@ -463,9 +497,10 @@ The standard has a second code for moving the cursor a given number of columns t
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -477,7 +512,11 @@ The standard has a second code for moving the cursor down a given number of rows
 
 **What you should see:** Two letters were written after moving down from row 8 with the second form: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row.
 
-![Moving the cursor down (second form) on xterm acting as a VT102 (test demo)](../media/ee/ee04f6b0a67fc45ad9f14d9fbaa31cc12bc3f0a705c862133b1f47a106e8b564.png)
+![Moving the cursor down (second form) on xterm acting as a VT102 (test demo)](../media/d6/d63290e658f845db0f6556e4d0261bfbbc2ccd16fffa7ee556f36203b7221dca.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/vpr-moves-cursor-down/README.md)
 
@@ -485,9 +524,10 @@ The standard has a second code for moving the cursor down a given number of rows
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -499,7 +539,11 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 **What you should see:** Tab stops were set at columns 10, 20, 30, 40 and 50, marked with | on row 6. On row 8, A was written after jumping 3 stops forward from column 1 and covers the dot under the stop at column 30. On row 12, B was written after a jump with no number given (meaning 1 stop) from column 1 and covers the dot under the stop at column 10. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands under another stop or at the left edge.
 
-![Jumping forward several tab stops at once on xterm acting as a VT102 (test demo)](../media/f5/f5d5e23d645cb03d2ab1eee5a643b1ddd083d386fb25bd11380a030332747701.png)
+![Jumping forward several tab stops at once on xterm acting as a VT102 (test demo)](../media/cc/cca43a288fed6717885cf18de4b7d2f5f356b21eadea7ebaf67f9f53658566c8.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cht-moves-to-later-tab-stop/README.md)
 
@@ -507,9 +551,10 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -521,7 +566,11 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 **What you should see:** Tab stops were set at columns 10, 20, 30, 40 and 50, marked with | on row 6. On row 8, A was written after jumping 2 stops back from column 55 and covers the dot under the stop at column 40. On row 12, B was written after a jump with no number given (meaning 1 stop) from column 35 and covers the dot under the stop at column 30. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jump goes wrong, a dot stays visible and its letter lands under another stop or stays where the jump started.
 
-![Jumping back to an earlier tab stop on xterm acting as a VT102 (test demo)](../media/3d/3d746948ebe12f29d6ef9399ef563f2fb3bc7c99b0ad3a3a97ca1da775b898e1.png)
+![Jumping back to an earlier tab stop on xterm acting as a VT102 (test demo)](../media/7d/7db20c9b0d44194955927656decd64da1887e03c476e6c119ad5278ee6ef05f1.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cbt-moves-to-earlier-tab-stop/README.md)
 
@@ -529,9 +578,10 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -911,9 +961,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-02T212044Z-e5cf`, primary cold run of a paired acquisition, recorded 2026-12-02T21:20:44Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7d9053e873d970986a51cc73431d0c97787742282962973083b7584ed51e8971.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1220,15 +1270,19 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 <a id="ecma-48-sgr-sgr-cancel-codes-clear-one-rendition"></a>
 
-## ✅ Switching one text style off
+## ✅ (animation not verified) Switching one text style off
 
 A program can switch off just one style, such as underline, while keeping the others, such as bold. Programs that nest styles, for example an underlined link inside bold text, rely on these codes to end one style without starting over.
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on xterm acting as a VT102 (test demo)](../media/ed/edce3d1524ff2b07cdef6dfd5d0d8f7350184ca8375ab568038878e9826463b7.gif)
+![Switching one text style off on xterm acting as a VT102 (test demo)](../media/29/2958f8b2a273659fac9cd9ca5a32a968914d9631a9ac920544897b4ce978ba10.gif)
 
-*Change seen during 4.0 seconds (target region).*
+*No change seen during 4.0 seconds (target region).*
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)
 
@@ -1236,14 +1290,15 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: setting report (DECRQSS)
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: setting report (DECRQSS)
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: setting report (DECRQSS)
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: setting report (DECRQSS)
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: setting report (DECRQSS)
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1255,7 +1310,11 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on xterm acting as a VT102 (test demo)](../media/18/18ec82c1ac5f4f6c35f6fa8cb11200fcee3f8abf616063ac619f268d01b7f619.png)
+![Setting a tab stop on xterm acting as a VT102 (test demo)](../media/ea/ea38b44adf96fea39eb3feb9db26dceea4f78367f40e1c91bd6ee9a6e388564f.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
 
@@ -1263,9 +1322,10 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010648Z-adc3`, whole run, recorded 2026-11-16T01:06:48Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T114710Z-35fe`, single session with resets between cases, recorded 2026-12-19T11:47:10Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1367,11 +1427,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-02T212044Z-e5cf`: primary cold run of a paired acquisition · no level limit · 17 behaviours
+- Run `2026-12-19T114710Z-35fe`: single session with resets between cases · no level limit · 13 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -1389,7 +1449,43 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-11-16T010648Z-adc3`: whole run · no level limit · 34 behaviours
+- Run `2026-12-19T094346Z-2213`: single session with resets between cases · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-02T212044Z-e5cf`: primary cold run of a paired acquisition · no level limit · 15 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-11-16T010648Z-adc3`: whole run · no level limit · 22 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`

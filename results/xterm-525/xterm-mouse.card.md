@@ -2,24 +2,276 @@
 
 xterm set to identify itself as a DEC VT525, the colour member of the VT520 family, in an 80×24 window. It stands in for a real VT525, which ttest cannot run. Screen checksum requests are disabled.
 
-The newest results recorded outcomes for 4 behaviours: 4 pass.
+The newest results recorded outcomes for 13 behaviours: 13 pass.
 
-<sub>Verification of the rules themselves: 4 awaiting re-verification.</sub>
+<sub>Verification of the rules themselves: 9 verified; 4 awaiting re-verification.</sub>
 
 <sub>ttest scorecard · terminal `xterm-525` 412 · standard `xterm-mouse`</sub>
 
 Scope: declared claim.
 
-This card covers 4 of the 13 behaviours in [XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)](../../library/README.md#xterm-mouse). The other 9 have not been run on xterm acting as a colour VT525 for this card.
+This card covers all 13 behaviours in [XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)](../../library/README.md#xterm-mouse).
 
 ## Summary
 
 | outcome | behaviour | what it means |
 |---|---|---|
+| ✅ pass | [Reporting a mouse press and release](#xterm-mouse-events-normal-reports-press-release) | The terminal is asked to report clicks, then the left button is pressed and released at column 4, row 2. |
+| ✅ pass | [Finishing a mouse selection handshake](#xterm-mouse-events-highlight-handshake-completes) | The left button is held at column 4, row 2 over a line of text. |
+| ✅ pass | [Reporting motion only while a button is held](#xterm-mouse-events-button-motion-requires-button) | A move without a button produces no input. |
+| ✅ pass | [Reporting motion without a held button](#xterm-mouse-events-any-motion-reports-movement) | After positioning the pointer, the terminal is asked for all motion events. |
+| ✅ pass | [Encoding a distant mouse column as UTF-8](#xterm-mouse-events-utf8-encodes-coordinates) | The window is widened to 120 columns. |
+| ✅ pass | [Distinguishing mouse press from release](#xterm-mouse-events-sgr-encodes-press-release) | A left click at column 4, row 2 uses decimal coordinates. |
+| ✅ pass | [Writing mouse coordinates as decimal numbers](#xterm-mouse-events-urxvt-encodes-coordinates) | A left click at column 4, row 2 produces decimal button values 32 for press and 35 for release, followed by the column and row. |
+| ✅ pass | [Reporting mouse position in pixels](#xterm-mouse-events-sgr-pixel-uses-text-pixels) | The left button is clicked at pixel x=20, y=12 relative to the text area. |
+| ✅ pass | [Reporting when the window loses and regains focus](#xterm-mouse-events-focus-reports-transitions) | With mouse tracking disabled and focus notifications enabled independently, moving focus away reports ESC \[ O and bringing it back reports ESC \[ I. |
 | ✅ pass | [Turning mouse reporting on and off](#xterm-mouse-modes-mouse-tracking-modes-are-stored) | Programs such as editors, file managers and tmux ask the terminal to report mouse clicks and movement so the mouse can be used inside them. |
 | ✅ pass | [Only one kind of mouse reporting at a time](#xterm-mouse-modes-mouse-protocols-are-mutually-exclusive) | There are several kinds of mouse reporting: clicks only, clicks and dragging, or every movement. |
 | ✅ pass | [Choosing how mouse reports are spelled](#xterm-mouse-modes-mouse-encodings-are-mutually-exclusive) | Mouse reports can be spelled in several ways; the modern one (called SGR) works on any screen size, while older ones break on wide screens. |
 | ✅ pass | [Asking to be told when the window gains or loses focus](#xterm-mouse-modes-focus-event-mode-is-stored) | A program can ask the terminal to tell it when the user switches to or away from the terminal window. |
+
+<a id="xterm-mouse-events-normal-reports-press-release"></a>
+
+## ✅ Reporting a mouse press and release
+
+The terminal is asked to report clicks, then the left button is pressed and released at column 4, row 2. Two reports identify the press and release at that cell.
+
+**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
+
+![Reporting a mouse press and release on xterm acting as a colour VT525 (test demo)](../media/e6/e69c6ca9cb72afd657666951ba3f05bd430b7daf41015acdd8b04788e62ea024.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/xterm-mouse/events/normal-reports-press-release/README.md)
+
+<sub>`xterm-mouse/events/normal-reports-press-release` · status verified · tests `xterm-mouse/events/normal-reports-press-release#scored` ✅, `xterm-mouse/events/normal-reports-press-release#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T121755Z-da62`, single session with resets between cases, recorded 2026-12-19T12:17:55Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="xterm-mouse-events-highlight-handshake-completes"></a>
+
+## ✅ Finishing a mouse selection handshake
+
+The left button is held at column 4, row 2 over a line of text. After its press report, the program supplies the allowed selection rows and starting point, then drags to column 6 before release. The final short selection report identifies column 6, row 2.
+
+**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
+
+![Finishing a mouse selection handshake on xterm acting as a colour VT525 (test demo)](../media/1f/1f7f8bee8c0f1eeb03069cc2790f7ad6beb7c3c1294f40926b4993d65cbb4022.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/xterm-mouse/events/highlight-handshake-completes/README.md)
+
+<sub>`xterm-mouse/events/highlight-handshake-completes` · status verified · tests `xterm-mouse/events/highlight-handshake-completes#scored` ✅, `xterm-mouse/events/highlight-handshake-completes#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T232751Z-6e1e`, single cold capture, recorded 2026-12-19T23:27:51Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6840a298cce8a3df11ab152243f4375ddd396864a98dafcfc75f63816c9e9cc0.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="xterm-mouse-events-button-motion-requires-button"></a>
+
+## ✅ Reporting motion only while a button is held
+
+A move without a button produces no input. Holding the left button while moving one cell right produces a press, a motion report, and a release. The pointer is positioned before reporting is enabled.
+
+**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
+
+![Reporting motion only while a button is held on xterm acting as a colour VT525 (test demo)](../media/39/39dd8b77d15c3b29c7257fa3ced9f9d6f473850a32b4e80cc021f97dc328fe8a.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/xterm-mouse/events/button-motion-requires-button/README.md)
+
+<sub>`xterm-mouse/events/button-motion-requires-button` · status verified · tests `xterm-mouse/events/button-motion-requires-button#scored` ✅, `xterm-mouse/events/button-motion-requires-button#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T121755Z-da62`, single session with resets between cases, recorded 2026-12-19T12:17:55Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="xterm-mouse-events-any-motion-reports-movement"></a>
+
+## ✅ Reporting motion without a held button
+
+After positioning the pointer, the terminal is asked for all motion events. Moving one cell right with no button held reports the new cell, column 5, row 2.
+
+**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
+
+![Reporting motion without a held button on xterm acting as a colour VT525 (test demo)](../media/9c/9c35cfac0a897bedc2e8d65003dc4d424547b685488808e4f63b366d79674272.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/xterm-mouse/events/any-motion-reports-movement/README.md)
+
+<sub>`xterm-mouse/events/any-motion-reports-movement` · status verified · tests `xterm-mouse/events/any-motion-reports-movement#scored` ✅, `xterm-mouse/events/any-motion-reports-movement#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T232751Z-6e1e`, single cold capture, recorded 2026-12-19T23:27:51Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6840a298cce8a3df11ab152243f4375ddd396864a98dafcfc75f63816c9e9cc0.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="xterm-mouse-events-utf8-encodes-coordinates"></a>
+
+## ✅ Encoding a distant mouse column as UTF-8
+
+The window is widened to 120 columns. Clicking column 100, row 2 reports its column plus 32 as the two UTF-8 bytes 0xC2 0x84, for both press and release.
+
+**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
+
+![Encoding a distant mouse column as UTF-8 on xterm acting as a colour VT525 (test demo)](../media/89/89d2dff7119b732afb7904947c0496a26b9df01cb121246c7175e5e226264bbb.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/xterm-mouse/events/utf8-encodes-coordinates/README.md)
+
+<sub>`xterm-mouse/events/utf8-encodes-coordinates` · status verified · tests `xterm-mouse/events/utf8-encodes-coordinates#scored` ✅, `xterm-mouse/events/utf8-encodes-coordinates#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T232751Z-6e1e`, single cold capture, recorded 2026-12-19T23:27:51Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6840a298cce8a3df11ab152243f4375ddd396864a98dafcfc75f63816c9e9cc0.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="xterm-mouse-events-sgr-encodes-press-release"></a>
+
+## ✅ Distinguishing mouse press from release
+
+A left click at column 4, row 2 uses decimal coordinates. The press ends with uppercase M and the release with lowercase m, both identifying the left button as zero.
+
+**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
+
+![Distinguishing mouse press from release on xterm acting as a colour VT525 (test demo)](../media/7b/7bf1e3d192c100842b98ac20259d5f77a9830e2ebf20fb15fa7018704ee8a193.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/xterm-mouse/events/sgr-encodes-press-release/README.md)
+
+<sub>`xterm-mouse/events/sgr-encodes-press-release` · status verified · tests `xterm-mouse/events/sgr-encodes-press-release#scored` ✅, `xterm-mouse/events/sgr-encodes-press-release#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T121755Z-da62`, single session with resets between cases, recorded 2026-12-19T12:17:55Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="xterm-mouse-events-urxvt-encodes-coordinates"></a>
+
+## ✅ Writing mouse coordinates as decimal numbers
+
+A left click at column 4, row 2 produces decimal button values 32 for press and 35 for release, followed by the column and row. This spelling originated in rxvt-unicode; xterm is an adoption cross-check.
+
+**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
+
+![Writing mouse coordinates as decimal numbers on xterm acting as a colour VT525 (test demo)](../media/8c/8cd6ef0b1308e2e72045a626d83f658f2e3773cfa0009fa8e00b1eda7e39a824.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/xterm-mouse/events/urxvt-encodes-coordinates/README.md)
+
+<sub>`xterm-mouse/events/urxvt-encodes-coordinates` · status verified · tests `xterm-mouse/events/urxvt-encodes-coordinates#scored` ✅, `xterm-mouse/events/urxvt-encodes-coordinates#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T121755Z-da62`, single session with resets between cases, recorded 2026-12-19T12:17:55Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="xterm-mouse-events-sgr-pixel-uses-text-pixels"></a>
+
+## ✅ Reporting mouse position in pixels
+
+The left button is clicked at pixel x=20, y=12 relative to the text area. The reports use one-based pixel coordinates 21 and 13, rather than character cell positions.
+
+**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
+
+![Reporting mouse position in pixels on xterm acting as a colour VT525 (test demo)](../media/80/8067ffd0bacab7ce616af01bcbe4ea257c6e623daa4196cad70f93e2106ec825.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/xterm-mouse/events/sgr-pixel-uses-text-pixels/README.md)
+
+<sub>`xterm-mouse/events/sgr-pixel-uses-text-pixels` · status verified · tests `xterm-mouse/events/sgr-pixel-uses-text-pixels#scored` ✅, `xterm-mouse/events/sgr-pixel-uses-text-pixels#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T121755Z-da62`, single session with resets between cases, recorded 2026-12-19T12:17:55Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="xterm-mouse-events-focus-reports-transitions"></a>
+
+## ✅ Reporting when the window loses and regains focus
+
+With mouse tracking disabled and focus notifications enabled independently, moving focus away reports ESC \[ O and bringing it back reports ESC \[ I.
+
+**What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
+
+![Reporting when the window loses and regains focus on xterm acting as a colour VT525 (test demo)](../media/fc/fc4cd6d45462828062d933fa3ec5b6f71e66a3d2b04a2ab4055161165f313c52.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/xterm-mouse/events/focus-reports-transitions/README.md)
+
+<sub>`xterm-mouse/events/focus-reports-transitions` · status verified · tests `xterm-mouse/events/focus-reports-transitions#scored` ✅, `xterm-mouse/events/focus-reports-transitions#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T121755Z-da62`, single session with resets between cases, recorded 2026-12-19T12:17:55Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
 
 <a id="xterm-mouse-modes-mouse-tracking-modes-are-stored"></a>
 
@@ -29,7 +281,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on xterm acting as a colour VT525 (test demo)](../media/33/33524db814a8dd57ee0efbcb20b8e32a3015719e3070ba67b3da0d5a22e7c0cb.png)
+![Turning mouse reporting on and off on xterm acting as a colour VT525 (test demo)](../media/94/94b5b06f7e0f95b3b89e711ff554f94c7929f93b3e6f793c24e200cc080bbc81.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -37,13 +289,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-tracking-modes-are-stored/README.md)
 
-<sub>`xterm-mouse/modes/mouse-tracking-modes-are-stored` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-tracking-modes-are-stored#demo` ✅</sub>
+<sub>`xterm-mouse/modes/mouse-tracking-modes-are-stored` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-tracking-modes-are-stored#button-tracking` ✅, `xterm-mouse/modes/mouse-tracking-modes-are-stored#button-motion` ✅, `xterm-mouse/modes/mouse-tracking-modes-are-stored#any-motion` ✅, `xterm-mouse/modes/mouse-tracking-modes-are-stored#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T210402Z-1239`, primary cold run of a paired acquisition, recorded 2026-11-18T21:04:02Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1471036fa528d63589c9092439ba951cb75bd139a145d2db3d7bdaa1cfd2beac.
+- Run `2026-12-19T121755Z-da62`, single session with resets between cases, recorded 2026-12-19T12:17:55Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -56,7 +308,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on xterm acting as a colour VT525 (test demo)](../media/65/65e208e56856497644c5a2c11c50d5b50bf5264e5ea5e034dade6e4d95109610.png)
+![Only one kind of mouse reporting at a time on xterm acting as a colour VT525 (test demo)](../media/c2/c23b41262b0acff747bf460cd311ef45378d799c4f21299ba525e9c5a3c66d89.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -64,13 +316,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive/README.md)
 
-<sub>`xterm-mouse/modes/mouse-protocols-are-mutually-exclusive` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#demo` ✅</sub>
+<sub>`xterm-mouse/modes/mouse-protocols-are-mutually-exclusive` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#button-then-motion` ✅, `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#motion-then-any` ✅, `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T210515Z-4957`, primary cold run of a paired acquisition, recorded 2026-11-18T21:05:15Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1471036fa528d63589c9092439ba951cb75bd139a145d2db3d7bdaa1cfd2beac.
+- Run `2026-12-19T121755Z-da62`, single session with resets between cases, recorded 2026-12-19T12:17:55Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -83,7 +335,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on xterm acting as a colour VT525 (test demo)](../media/0a/0a62d1455bce241beb3661d0179f839d4d3a995aab0e44716e2dc6a926bc80a5.png)
+![Choosing how mouse reports are spelled on xterm acting as a colour VT525 (test demo)](../media/80/808946dc6ec0bc2384daef458f8740a9d44444be4a8ee835084791d79514d78e.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -91,13 +343,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive/README.md)
 
-<sub>`xterm-mouse/modes/mouse-encodings-are-mutually-exclusive` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#demo` ✅</sub>
+<sub>`xterm-mouse/modes/mouse-encodings-are-mutually-exclusive` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#sgr-stored` ✅, `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#urxvt-replaces-sgr` ✅, `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T210630Z-57d2`, primary cold run of a paired acquisition, recorded 2026-11-18T21:06:30Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1471036fa528d63589c9092439ba951cb75bd139a145d2db3d7bdaa1cfd2beac.
+- Run `2026-12-19T121755Z-da62`, single session with resets between cases, recorded 2026-12-19T12:17:55Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -110,7 +362,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on xterm acting as a colour VT525 (test demo)](../media/a2/a242f3f0baefa1512cbf2ee8c044d3350caf6dc53aee64b61130ee5a150a54b3.png)
+![Asking to be told when the window gains or loses focus on xterm acting as a colour VT525 (test demo)](../media/f7/f7fd071e0f0b1321515b44abb90251e2bfe68d5917e3d83b5f37d53fc23c4221.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -118,13 +370,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-mouse/modes/focus-event-mode-is-stored/README.md)
 
-<sub>`xterm-mouse/modes/focus-event-mode-is-stored` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/focus-event-mode-is-stored#demo` ✅</sub>
+<sub>`xterm-mouse/modes/focus-event-mode-is-stored` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/focus-event-mode-is-stored#stored` ✅, `xterm-mouse/modes/focus-event-mode-is-stored#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T210720Z-ac6f`, primary cold run of a paired acquisition, recorded 2026-11-18T21:07:20Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1471036fa528d63589c9092439ba951cb75bd139a145d2db3d7bdaa1cfd2beac.
+- Run `2026-12-19T121755Z-da62`, single session with resets between cases, recorded 2026-12-19T12:17:55Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -147,8 +399,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-mouse | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-mouse (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-mouse | 100% (13/13) | 100% (13/13) | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-mouse (own) | 100% (13/13) | 100% (13/13) | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -156,16 +408,16 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-mouse | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-mouse (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-mouse | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-mouse (own) | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-18T210720Z-ac6f`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
+- Run `2026-12-19T232751Z-6e1e`: single cold capture · no level limit · 3 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -176,14 +428,14 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:answered`
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:refused`
-- level limit (--max-level): `5`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Run `2026-11-18T210630Z-57d2`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-19T121755Z-da62`: single session with resets between cases · no level limit · 10 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -194,48 +446,12 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:answered`
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:refused`
-- level limit (--max-level): `5`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Run `2026-11-18T210515Z-4957`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>65;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:refused`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Run `2026-11-18T210402Z-1239`: primary cold run of a paired acquisition · level limit 5 · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>65;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:refused`
-- level limit (--max-level): `5`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
-- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 
 </details>

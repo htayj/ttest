@@ -2,7 +2,7 @@
 
 foot running in a private headless sway display, with an 80-column, 24-row text area and fixed DejaVu Sans Mono fonts. Keys and primary-selection paste are delivered through Wayland; screenshots show the text area without window borders.
 
-The newest results recorded outcomes for 5 behaviours: 5 unobservable. Of the unobservable ones: 5 not checked yet.
+The newest results recorded outcomes for 5 behaviours: 1 pass, 4 unobservable. Of the unobservable ones: 4 not checked yet.
 
 <sub>Verification of the rules themselves: 5 draft.</sub>
 
@@ -20,7 +20,7 @@ This card covers all 5 behaviours in [OSC 8 hyperlinks](../../library/README.md#
 | ❔ not checked yet | [Switching directly to a different link](#osc8-hyperlinks-cells-direct-switch-changes-target) | The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting.<br>*The test could not read the link attached to the cell.* |
 | ❔ not checked yet | [A link stops before the next letter](#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) | The demo prints a linked A, closes the link setting, and prints B immediately next to it.<br>*The test could not read the link attached to the cell.* |
 | ❔ not checked yet | [Replacing a letter removes its old link](#osc8-hyperlinks-cells-overwrite-clears-link) | The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X.<br>*The test could not read the link attached to the cell.* |
-| ❔ not checked yet | [Link instructions stay invisible](#osc8-hyperlinks-parser-st-keeps-control-text-invisible) | The demo writes A, asks for a link on B, then closes the link setting and writes C.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [Link instructions stay invisible](#osc8-hyperlinks-parser-st-keeps-control-text-invisible) | The demo writes A, asks for a link on B, then closes the link setting and writes C. |
 
 <a id="osc8-hyperlinks-cells-close-already-closed"></a>
 
@@ -160,7 +160,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="osc8-hyperlinks-parser-st-keeps-control-text-invisible"></a>
 
-## ❔ Link instructions stay invisible
+## ✅ Link instructions stay invisible
 
 The demo writes A, asks for a link on B, then closes the link setting and writes C. The address and the invisible instructions must not appear as extra text, even if the terminal ignores the link request.
 
@@ -168,26 +168,19 @@ The demo writes A, asks for a link on B, then closes the link setting and writes
 
 ![Link instructions stay invisible on foot on an isolated Wayland display (test demo)](../media/f3/f3eda1ca7a39fb0b5d07a875ee18b80650c3670a65a7969aec79fff779347e61.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/osc8-hyperlinks/parser/st-keeps-control-text-invisible/README.md)
 
-<sub>`osc8-hyperlinks/parser/st-keeps-control-text-invisible` · status draft · tests `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored` ❔, `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo` ❔</sub>
+<sub>`osc8-hyperlinks/parser/st-keeps-control-text-invisible` · status draft · tests `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored` ✅, `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T135622Z-646e`, primary cold run of a paired acquisition, recorded 2026-12-01T13:56:22Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 845f92aef5cd542148c7ee9e3d8b93ba7d8ed266ac075ca3bb9045d231392b6c.
-- Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T185435Z-23da`, primary cold run of a paired acquisition, recorded 2026-12-19T18:54:35Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 4d3268a798f92e63537711882f313e3b8f5e39e310032b2571ba50108464e128.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -210,8 +203,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| osc8-hyperlinks | — | 0% (0/5) | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
-| osc8-hyperlinks (own) | — | 0% (0/5) | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
+| osc8-hyperlinks | — (1/1, n<10) | 20% (1/5) | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 0 |
+| osc8-hyperlinks (own) | — (1/1, n<10) | 20% (1/5) | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 0 |
 
 ### Verified-only set
 
@@ -224,11 +217,29 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T135622Z-646e`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-19T185435Z-23da`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:foot`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For text checks, Foot sends the visible screen through pipe-visible to a private file. Before each test ttest checks a fresh marker, the right edge and the cleared screen. This reader covers 24 rows and cannot verify cell attributes.
+- Run `2026-12-01T135622Z-646e`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`

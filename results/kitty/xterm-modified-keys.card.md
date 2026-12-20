@@ -45,9 +45,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T222203Z-d04c`, primary cold run of a paired acquisition, recorded 2026-11-20T22:22:03Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8f2d25777e1af09fce3fd594eeea17f43527c5a3ca7b781e9aaae3436c2f0c98.
+- Run `2026-12-19T150059Z-d265`, single session with resets between cases, recorded 2026-12-19T15:00:59Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b62d8cfa7e9aefcdd63e2a7e27c71d632876cfb56eaddbd3bcbdcbeeae92407f.
 - Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-one#scored`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 52 57 126))`; input bytes `1 (fail) [hex: 31] (gui)`
 - Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-one#demo`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 52 57 126))`; input bytes `1 (fail) [hex: 31] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -77,9 +77,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T222203Z-d04c`, primary cold run of a paired acquisition, recorded 2026-11-20T22:22:03Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8f2d25777e1af09fce3fd594eeea17f43527c5a3ca7b781e9aaae3436c2f0c98.
+- Run `2026-12-19T150059Z-d265`, single session with resets between cases, recorded 2026-12-19T15:00:59Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b62d8cfa7e9aefcdd63e2a7e27c71d632876cfb56eaddbd3bcbdcbeeae92407f.
 - Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-two#scored`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 51 50 126))`; input bytes `0x00 (fail) [hex: 00] (gui)`
 - Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-two#demo`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 51 50 126))`; input bytes `0x00 (fail) [hex: 00] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -109,9 +109,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T222203Z-d04c`, primary cold run of a paired acquisition, recorded 2026-11-20T22:22:03Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8f2d25777e1af09fce3fd594eeea17f43527c5a3ca7b781e9aaae3436c2f0c98.
+- Run `2026-12-19T150059Z-d265`, single session with resets between cases, recorded 2026-12-19T15:00:59Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b62d8cfa7e9aefcdd63e2a7e27c71d632876cfb56eaddbd3bcbdcbeeae92407f.
 - Exact check for test `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#scored`: expected `(:INPUT (:BYTES 27 91 52 57 59 53 117))`; input bytes `1 (fail) [hex: 31] (gui)`
 - Exact check for test `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#demo`: expected `(:INPUT (:BYTES 27 91 52 57 59 53 117))`; input bytes `1 (fail) [hex: 31] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -216,11 +216,27 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-20T222203Z-d04c`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-19T150059Z-d265`: single session with resets between cases · no level limit · 3 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-20T222203Z-d04c`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`

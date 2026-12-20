@@ -2,13 +2,13 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-The newest results recorded outcomes for 70 behaviours: 45 pass, 8 fail, 16 unsupported, 1 unobservable. Of the unobservable ones: 1 cannot be checked here.
+The newest results recorded outcomes for 71 behaviours: 45 pass, 9 fail, 16 unsupported, 1 unobservable. Of the unobservable ones: 1 cannot be checked here.
 
-<sub>Verification of the rules themselves: 19 verified; 47 awaiting re-verification; 4 draft.</sub>
+<sub>Verification of the rules themselves: 19 verified; 47 awaiting re-verification; 5 draft.</sub>
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `xterm`</sub>
 
-This card covers 70 of the 71 behaviours in [XTerm extensions (xterm-originated control functions, modes and protocols)](../../library/README.md#xterm). The other one has not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The overview compares only this standard's own rules; this card covers all 7 of them.
+This card covers all 71 behaviours in [XTerm extensions (xterm-originated control functions, modes and protocols)](../../library/README.md#xterm). The overview compares only this standard's own rules; this card covers all 7 of them.
 
 ## Summary
 
@@ -71,6 +71,7 @@ This card covers 70 of the 71 behaviours in [XTerm extensions (xterm-originated 
 | ✅ pass | [The shell's text comes back after a full-screen program exits](#xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit) | While a full-screen program such as an editor runs on the second screen, the shell's text is kept safe on the first. |
 | ✅ pass | [Leaving the second screen wipes it behind you](#xterm-alt-screen-alt-screen-1047-clears-alternate-screen-on-exit) | One of the ways to switch to the second screen wipes it on the way out. |
 | ✅ pass | [Remembering the cursor position with the screen-switching codes](#xterm-alt-screen-alt-screen-1048-saves-and-restores-cursor) | Some terminal descriptions save and restore the cursor with the same family of codes that switch screens, but without switching. |
+| ❌ fail | [Clearing scrollback without clearing the screen](#xterm-alt-screen-alt-screen-ed-three-erases-saved-lines) | One line scrolls off the top of the screen. |
 | 🚫 unsupported | [Setting the window title](#xterm-title-title-osc-two-sets-window-title) | A program can give the terminal window a title, the text the desktop shows in the window's title bar and task list. |
 | 🚫 unsupported | [Setting the window title and the icon name together](#xterm-title-title-osc-zero-sets-title-and-icon-label) | Besides the window title, a terminal keeps a second, shorter name for when the window is shown as an icon or in a task list. |
 | 🚫 unsupported | [Saving the window title and putting it back later](#xterm-title-title-title-stack-push-and-pop) | A program that changes the window title, such as an editor showing the file name, can first save the title the shell had set and put it back when it exits. |
@@ -141,8 +142,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -204,8 +205,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -267,8 +268,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -330,8 +331,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS)
 - Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS)
@@ -395,8 +396,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS)
 - Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS)
@@ -462,8 +463,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS)
 - Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS); No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
@@ -527,8 +528,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS)
 - Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS)
@@ -594,8 +595,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS)
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS)
@@ -662,8 +663,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: setting report (DECRQSS)
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: setting report (DECRQSS)
@@ -730,8 +731,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: screen grid
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: screen grid
@@ -795,8 +796,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: screen grid
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: screen grid
@@ -860,8 +861,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: screen grid
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: screen grid
@@ -925,8 +926,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: screen grid
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: screen grid
@@ -990,8 +991,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: Readback: screen grid
 - Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: Readback: screen grid
@@ -1055,8 +1056,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: Readback: screen grid
 - Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: Readback: screen grid
@@ -1120,8 +1121,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: Readback: screen grid
 - Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: Readback: screen grid
@@ -1185,8 +1186,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: Readback: screen grid
 - Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: Readback: screen grid
@@ -1250,8 +1251,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1313,8 +1314,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1376,8 +1377,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1443,8 +1444,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm/queries/xtsmgraphics-answers-in-same-form#colour-registers`: no reply before the sentinel
 - Note from test `xterm/queries/xtsmgraphics-answers-in-same-form#sixel-geometry`: no reply before the sentinel
@@ -1513,8 +1514,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm/queries/xtqallowed-lists-allowed-features#allowed`: no reply before the sentinel
 - Note from test `xterm/queries/xtqallowed-lists-allowed-features#disallowed`: no reply before the sentinel
@@ -1583,8 +1584,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Exact check for test `xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes#push-all`: expected `(:STATUS "m" :PARAMS (:SGR-SET 1))`; observed `(:STATUS "m" "0;1;4;7m" (:VALIDITY 1))`
 - Exact check for test `xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes#push-underline-only`: expected `(:STATUS "m" :PARAMS (:SGR-SET 4))`; observed `(:STATUS "m" "0m" (:VALIDITY 1))`
@@ -1649,8 +1650,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1712,8 +1713,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1778,8 +1779,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Exact check for test `xterm-mouse/events/highlight-handshake-completes#scored`: expected `(:INPUT (:BYTES 27 91 77 32 36 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `xterm-mouse/events/highlight-handshake-completes#demo`: expected `(:INPUT (:BYTES 27 91 77 32 36 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
@@ -1843,8 +1844,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1906,8 +1907,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1969,8 +1970,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2032,8 +2033,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2095,8 +2096,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2161,8 +2162,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Exact check for test `xterm-mouse/events/sgr-pixel-uses-text-pixels#scored`: expected `(:INPUT  (:BYTES 27 91 60 48 59 50 49 59 49 51 77 27 91 60 48 59 50 49 59 49 51 109))`; input bytes `ESC [ < 0 ; 2 0 ; 1 2 M + ESC [ < 0 ; 2 0 ; 1 2 m (fail) [hex: 1B 5B 3C 30 3B 32 30 3B 31 32 4D 1B 5B 3C 30 3B 32 30 3B 31 32 6D] (gui)`
 - Exact check for test `xterm-mouse/events/sgr-pixel-uses-text-pixels#demo`: expected `(:INPUT  (:BYTES 27 91 60 48 59 50 49 59 49 51 77 27 91 60 48 59 50 49 59 49 51 109))`; input bytes `ESC [ < 0 ; 2 0 ; 1 2 M + ESC [ < 0 ; 2 0 ; 1 2 m (fail) [hex: 1B 5B 3C 30 3B 32 30 3B 31 32 4D 1B 5B 3C 30 3B 32 30 3B 31 32 6D] (gui)`
@@ -2226,8 +2227,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2289,8 +2290,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2356,8 +2357,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Exact check for test `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#button-then-motion`: expected `(:MODE (:DEC 1000) :RESET)`; observed `(:MODE (:DEC 1000) :SET 1)`
 - Exact check for test `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#motion-then-any`: expected `(:MODE (:DEC 1002) :RESET)`; observed `(:MODE (:DEC 1002) :SET 1)`
@@ -2425,8 +2426,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Exact check for test `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#urxvt-replaces-sgr`: expected `(:MODE (:DEC 1006) :RESET)`; observed `(:MODE (:DEC 1006) :SET 1)`
 - Exact check for test `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#demo`: expected `(:MODE (:DEC 1006) :RESET)`; observed `(:MODE (:DEC 1006) :SET 1)`
@@ -2490,8 +2491,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2556,8 +2557,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-one#scored`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 52 57 126))`; input bytes `1 (fail) [hex: 31] (gui)`
 - Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-one#demo`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 52 57 126))`; input bytes `1 (fail) [hex: 31] (gui)`
@@ -2624,8 +2625,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-two#scored`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 51 50 126))`; input bytes `0x00 (fail) [hex: 00] (gui)`
 - Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-two#demo`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 51 50 126))`; input bytes `0x00 (fail) [hex: 00] (gui)`
@@ -2692,8 +2693,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Exact check for test `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#scored`: expected `(:INPUT (:BYTES 27 91 52 57 59 53 117))`; input bytes `1 (fail) [hex: 31] (gui)`
 - Exact check for test `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#demo`: expected `(:INPUT (:BYTES 27 91 52 57 59 53 117))`; input bytes `1 (fail) [hex: 31] (gui)`
@@ -2761,8 +2762,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#set-and-query`: no reply before the sentinel
 - Note from test `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#reset-to-initial`: no reply before the sentinel
@@ -2832,8 +2833,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#reported`: DECRQSS not answered
 - Note from test `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#demo`: DECRQSS not answered
@@ -2897,8 +2898,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2960,8 +2961,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3023,8 +3024,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3090,8 +3091,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#clipboard`: no reply before the sentinel
 - Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#primary`: no reply before the sentinel
@@ -3156,8 +3157,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3219,8 +3220,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3282,8 +3283,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3345,8 +3346,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3408,8 +3409,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3471,8 +3472,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3534,8 +3535,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3597,8 +3598,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3660,8 +3661,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3723,8 +3724,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3786,9 +3787,116 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="xterm-alt-screen-alt-screen-ed-three-erases-saved-lines"></a>
+
+## ❌ Clearing scrollback without clearing the screen
+
+One line scrolls off the top of the screen. Before clearing scrollback, scrolling up shows it again. After clearing scrollback, the same scroll leaves the current page in place.
+
+**What you should see:** LIVE and GUARD stay on the screen after the clear. The caption shows the text pasted from the first row after scrolling up: LIVE, not the OLD line that was there before the clear.
+
+![Clearing scrollback without clearing the screen on libghostty-vt, Ghostty's terminal library (no window) (test saved-line-cleared)](../media/bf/bf4563ba341908ddec8b03dadc8392a22b694bef1d67229fe4c39d1e93e235f5.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test saved-line-cleared)</summary>
+
+```
+24 rows x 80 columns; cursor at row 24, column 1
++--------------------------------------------------------------------------------+
+|LIVE                                                                            |
+|GUARD                                                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+![Clearing scrollback without clearing the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/3b/3bde254d50dea3982b0e2ea2310e915b26f5196dece3e102c2320cf4bd64a728.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 70
++--------------------------------------------------------------------------------+
+|LIVE                                                                            |
+|GUARD                                                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Clearing scrollback without clearing the screen                                 |
+|                                                                                |
+|Scrolling up showed OLD before the clear. The same scroll now shows:            |
+|                                                                                |
+|Text pasted from the first row: (not checked: an earlier step failed)           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *saved-line-cleared*: expected the terminal to send the text `OLD`; it sent `ESC [ 5 ; 2 ~`
+- Test *demo*: expected the terminal to send the text `OLD`; it sent `ESC [ 5 ; 2 ~`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/xterm-alt-screen/alt-screen/ed-three-erases-saved-lines/README.md)
+
+<sub>`xterm-alt-screen/alt-screen/ed-three-erases-saved-lines` · status draft · tests `xterm-alt-screen/alt-screen/ed-three-erases-saved-lines#saved-line-cleared` ❌, `xterm-alt-screen/alt-screen/ed-three-erases-saved-lines#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Exact check for test `xterm-alt-screen/alt-screen/ed-three-erases-saved-lines#saved-line-cleared`: expected `(:INPUT (:UTF8 "OLD"))`; input bytes `ESC [ 5 ; 2 ~ (fail) [hex: 1B 5B 35 3B 32 7E] (gui)`
+- Exact check for test `xterm-alt-screen/alt-screen/ed-three-erases-saved-lines#demo`: expected `(:INPUT (:UTF8 "OLD"))`; input bytes `ESC [ 5 ; 2 ~ (fail) [hex: 1B 5B 35 3B 32 7E] (gui)`
+- Picture check for snapshot viewport-after-clear: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3852,8 +3960,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-title/title/osc-two-sets-window-title#reported`: no reply before the sentinel
 - Note from test `xterm-title/title/osc-two-sets-window-title#demo`: no reply before the sentinel
@@ -3921,8 +4029,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-title/title/osc-zero-sets-title-and-icon-label#icon-label`: no reply before the sentinel
 - Note from test `xterm-title/title/osc-zero-sets-title-and-icon-label#window-title`: no reply before the sentinel
@@ -3990,8 +4098,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-title/title/title-stack-push-and-pop#pop-restores`: no reply before the sentinel
 - Note from test `xterm-title/title/title-stack-push-and-pop#demo`: no reply before the sentinel
@@ -4062,8 +4170,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#hex-report`: no reply before the sentinel
 - Note from test `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#status-report`: DECRQSS not answered
@@ -4131,8 +4239,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-queries/checksum/xtchecksum-bit-one-stops-negation#plain-total`: no reply before the sentinel
 - Note from test `xterm-queries/checksum/xtchecksum-bit-one-stops-negation#demo`: no reply before the sentinel
@@ -4196,8 +4304,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4263,8 +4371,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-queries/queries/xtgettcap-answers-known-capability#colours`: no reply before the sentinel
 - Note from test `xterm-queries/queries/xtgettcap-answers-known-capability#terminal-name`: no reply before the sentinel
@@ -4332,8 +4440,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-queries/queries/xtgettcap-rejects-unknown-capability#unknown-name`: no reply before the sentinel
 - Note from test `xterm-queries/queries/xtgettcap-rejects-unknown-capability#demo`: no reply before the sentinel
@@ -4401,8 +4509,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-queries/queries/xtreportsgr-reports-common-attributes#shared-attributes`: no reply before the sentinel
 - Note from test `xterm-queries/queries/xtreportsgr-reports-common-attributes#nothing-in-common`: no reply before the sentinel
@@ -4470,8 +4578,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-winops/winops/xtwinops-18-reports-text-area-in-characters#size`: no reply before the sentinel
 - Note from test `xterm-winops/winops/xtwinops-18-reports-text-area-in-characters#demo`: no reply before the sentinel
@@ -4538,8 +4646,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-winops/winops/xtwinops-19-reports-screen-in-characters#reply-form`: no reply before the sentinel
 - Note from test `xterm-winops/winops/xtwinops-19-reports-screen-in-characters#demo`: no reply before the sentinel
@@ -4607,8 +4715,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-winops/winops/xtwinops-14-16-report-pixel-sizes#text-area`: no reply before the sentinel
 - Note from test `xterm-winops/winops/xtwinops-14-16-report-pixel-sizes#character-cell`: no reply before the sentinel
@@ -4676,8 +4784,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004352Z-717d`, reference run, recorded 2026-11-19T00:43:52Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T091530Z-bc20`, reference run, recorded 2026-12-19T09:15:30Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Note from test `xterm-winops/winops/xtwinops-11-reports-window-state#open-window`: no reply before the sentinel
 - Note from test `xterm-winops/winops/xtwinops-11-reports-window-state#demo`: no reply before the sentinel
@@ -4703,7 +4811,7 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm | 65.2% (45/69) | 98.6% (69/70) | 70 | 45 | 8 | 0 | 16 | 1 | 0 | 0 |
+| xterm | 64.3% (45/70) | 98.6% (70/71) | 71 | 45 | 9 | 0 | 16 | 1 | 0 | 0 |
 | xterm (own) | — (4/7, n<10) | 100% (7/7) | 7 | 4 | 1 | 0 | 2 | 0 | 0 | 0 |
 | xterm-mouse (own) | 69.2% (9/13) | 100% (13/13) | 13 | 9 | 4 | 0 | 0 | 0 | 0 | 0 |
 | xterm-modified-keys (own) | — (0/4, n<10) | 80% (4/5) | 5 | 0 | 3 | 0 | 1 | 1 | 0 | 0 |
@@ -4711,7 +4819,7 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | osc-52-clipboard (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | xterm-color-control (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm-extended-sgr-color (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-alt-screen (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-alt-screen (own) | — (5/6, n<10) | 100% (6/6) | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 |
 | xterm-title (own) | — (0/4, n<10) | 100% (4/4) | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | xterm-queries (own) | — (1/5, n<10) | 100% (5/5) | 5 | 1 | 0 | 0 | 4 | 0 | 0 | 0 |
 | xterm-winops (own) | — (0/4, n<10) | 100% (4/4) | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -4733,11 +4841,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-19T004352Z-717d`: reference run · no level limit · 70 behaviours
+- Run `2026-12-19T091530Z-bc20`: reference run · no level limit · 71 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`

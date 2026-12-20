@@ -20,7 +20,7 @@ This card covers all 5 behaviours in [XTerm keyboard encoding extensions (modify
 | ❌ fail | [Telling Control-Space apart from a zero byte](#xterm-modified-keys-encoding-modify-other-keys-level-two) | The program selects xterm keyboard level 2 and its usual report format. |
 | ❌ fail | [Changing the spelling of Control-1](#xterm-modified-keys-encoding-format-other-keys-selects-csi-u) | The program selects xterm keyboard level 1 and its alternate report format. |
 | 🚫 unsupported | [Asking the keyboard to report Ctrl and Alt combinations in full](#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) | Ordinarily a terminal cannot tell a program about some key combinations, such as Ctrl together with a digit or Ctrl+Shift+a letter. |
-| ❔ not checked yet | [Asking for the keyboard setting through the general settings report](#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [Asking for the keyboard setting through the general settings report](#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings.<br>*The terminal did not answer a question the test needed to check this.* |
 
 <a id="xterm-modified-keys-encoding-modify-other-keys-level-one"></a>
 
@@ -30,23 +30,25 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on Alacritty in an isolated X11 window (test demo)](../media/8f/8fb66ce69265fb00e83855036d0a805b9c7a0f3fa9dc7e46a3370783c479e8de.png)
+![Spelling out Control-1 on Alacritty in an isolated X11 window (test demo)](../media/33/3372776f7ad0facd17a0c56055b9e61d646becdd34eea9872e8914ecd2bb3fdc.png)
 
 **What went wrong**
 
+- Test *scored*: expected the terminal to send `ESC [ 2 7 ; 5 ; 4 9 ~`; it sent `1`
 - Test *demo*: expected the terminal to send `ESC [ 2 7 ; 5 ; 4 9 ~`; it sent `1`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-modified-keys/encoding/modify-other-keys-level-one/README.md)
 
-<sub>`xterm-modified-keys/encoding/modify-other-keys-level-one` · status verified · tests `xterm-modified-keys/encoding/modify-other-keys-level-one#demo` ❌</sub>
+<sub>`xterm-modified-keys/encoding/modify-other-keys-level-one` · status verified · tests `xterm-modified-keys/encoding/modify-other-keys-level-one#scored` ❌, `xterm-modified-keys/encoding/modify-other-keys-level-one#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T205851Z-09ba`, primary cold run of a paired acquisition, recorded 2026-11-16T20:58:51Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-19T150042Z-765e`, single session with resets between cases, recorded 2026-12-19T15:00:42Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
+- Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-one#scored`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 52 57 126))`; input bytes `1 (fail) [hex: 31] (gui)`
 - Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-one#demo`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 52 57 126))`; input bytes `1 (fail) [hex: 31] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -60,23 +62,25 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on Alacritty in an isolated X11 window (test demo)](../media/9c/9cac8ef588d67fabd1d6d160aef719ec0da51babaabb47d92432f4a26b9f709c.png)
+![Telling Control-Space apart from a zero byte on Alacritty in an isolated X11 window (test demo)](../media/cc/cc53c5dcc8c6d13c439a67a5611d8e5132ddb38ba7982d17570f1095f84a896f.png)
 
 **What went wrong**
 
+- Test *scored*: expected the terminal to send `ESC [ 2 7 ; 5 ; 3 2 ~`; it sent `0x00`
 - Test *demo*: expected the terminal to send `ESC [ 2 7 ; 5 ; 3 2 ~`; it sent `0x00`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-modified-keys/encoding/modify-other-keys-level-two/README.md)
 
-<sub>`xterm-modified-keys/encoding/modify-other-keys-level-two` · status verified · tests `xterm-modified-keys/encoding/modify-other-keys-level-two#demo` ❌</sub>
+<sub>`xterm-modified-keys/encoding/modify-other-keys-level-two` · status verified · tests `xterm-modified-keys/encoding/modify-other-keys-level-two#scored` ❌, `xterm-modified-keys/encoding/modify-other-keys-level-two#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T205909Z-fb02`, primary cold run of a paired acquisition, recorded 2026-11-16T20:59:09Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-19T150042Z-765e`, single session with resets between cases, recorded 2026-12-19T15:00:42Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
+- Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-two#scored`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 51 50 126))`; input bytes `0x00 (fail) [hex: 00] (gui)`
 - Exact check for test `xterm-modified-keys/encoding/modify-other-keys-level-two#demo`: expected `(:INPUT (:BYTES 27 91 50 55 59 53 59 51 50 126))`; input bytes `0x00 (fail) [hex: 00] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -90,23 +94,25 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on Alacritty in an isolated X11 window (test demo)](../media/25/25378a01ae14647361fb0d1f453dd2e50c2ef262877021fb946e69b1aa209ae5.png)
+![Changing the spelling of Control-1 on Alacritty in an isolated X11 window (test demo)](../media/ff/ff8a3c37f19da587a30bc5c171d6cd9e77d734f878b3d851b324a7702bc450f4.png)
 
 **What went wrong**
 
+- Test *scored*: expected the terminal to send `ESC [ 4 9 ; 5 u`; it sent `1`
 - Test *demo*: expected the terminal to send `ESC [ 4 9 ; 5 u`; it sent `1`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-modified-keys/encoding/format-other-keys-selects-csi-u/README.md)
 
-<sub>`xterm-modified-keys/encoding/format-other-keys-selects-csi-u` · status verified · tests `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#demo` ❌</sub>
+<sub>`xterm-modified-keys/encoding/format-other-keys-selects-csi-u` · status verified · tests `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#scored` ❌, `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T205919Z-f723`, primary cold run of a paired acquisition, recorded 2026-11-16T20:59:19Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-19T150042Z-765e`, single session with resets between cases, recorded 2026-12-19T15:00:42Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
+- Exact check for test `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#scored`: expected `(:INPUT (:BYTES 27 91 52 57 59 53 117))`; input bytes `1 (fail) [hex: 31] (gui)`
 - Exact check for test `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#demo`: expected `(:INPUT (:BYTES 27 91 52 57 59 53 117))`; input bytes `1 (fail) [hex: 31] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -122,13 +128,21 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 *No screenshot was captured for this behaviour in this run.*
 
+![Asking the keyboard to report Ctrl and Alt combinations in full on Alacritty in an isolated X11 window (test demo)](../media/27/27c31a1f2b6b5e619b239b233bd794d711f128c359757e888a2aa87214840a36.png)
+
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *reset-to-initial*: the terminal did not answer at all, so it does not support this
+- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *set-and-query*: the terminal did not answer at all, so it does not support this
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys/README.md)
 
-<sub>`xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys` · status Awaiting re-verification (recorded: verified) · tests `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#reset-to-initial` 🚫</sub>
+<sub>`xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys` · status Awaiting re-verification (recorded: verified) · tests `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#reset-to-initial` 🚫, `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#demo` 🚫, `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#set-and-query` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -136,6 +150,9 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 - Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
 - Note from test `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#reset-to-initial`: no reply before the sentinel
+- Note from test `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#demo`: no reply before the sentinel
+- Note from test `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#set-and-query`: no reply before the sentinel
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -147,22 +164,29 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What you should see:** The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
 
-*No screenshot was captured for this behaviour in this run.*
+![Asking for the keyboard setting through the general settings report on Alacritty in an isolated X11 window (test demo)](../media/56/56aca2c9986cd420fc921cc3463674e6e180de5ebb4010147152bcc3bfe2216a.png)
 
 **Why this could not be scored**
 
-- Test *reported*: the terminal could not report the setting this test checks
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *reported*: the terminal did not answer a question the test needed to check this
+- Test *demo*: the terminal did not answer a question the test needed to check this
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss/README.md)
 
-<sub>`xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss` · status Awaiting re-verification (recorded: verified) · tests `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#reported` ❔</sub>
+<sub>`xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss` · status Awaiting re-verification (recorded: verified) · tests `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#reported` ❔, `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T205947Z-981b`, primary cold run of a paired acquisition, recorded 2026-11-16T20:59:47Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
-- Note from test `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#reported`: no route: needs one of :decrqss
+- Run `2026-12-19T145836Z-7a9d`, single session with resets between cases, recorded 2026-12-19T14:58:36Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
+- Note from test `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#reported`: DECRQSS not answered
+- Note from test `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#demo`: DECRQSS not answered
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -198,11 +222,27 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-16T205947Z-981b`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-19T150042Z-765e`: single session with resets between cases · no level limit · 3 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T145836Z-7a9d`: single session with resets between cases · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -234,7 +274,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T205919Z-f723`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-11-16T205855Z-a978`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -250,23 +290,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T205909Z-fb02`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T205851Z-09ba`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-11-16T205801Z-3a50`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —

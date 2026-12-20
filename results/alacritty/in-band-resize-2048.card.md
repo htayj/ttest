@@ -32,15 +32,18 @@ Programs can ask for automatic messages whenever the window size changes. This e
 
 ![Remembering the resize-report switch on Alacritty in an isolated X11 window (test demo)](../media/d8/d8abe14e5b3b7ae2e159b90b6807aed3797107e40aefcc74d28b6e7a9f160c98.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+- Test *stored*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/in-band-resize-2048/modes/resize-mode-is-stored/README.md)
 
-<sub>`in-band-resize-2048/modes/resize-mode-is-stored` · status draft · tests `in-band-resize-2048/modes/resize-mode-is-stored#demo` ❌</sub>
+<sub>`in-band-resize-2048/modes/resize-mode-is-stored` · status draft · tests `in-band-resize-2048/modes/resize-mode-is-stored#demo` ❌, `in-band-resize-2048/modes/resize-mode-is-stored#stored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -48,6 +51,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
 - Exact check for test `in-band-resize-2048/modes/resize-mode-is-stored#demo`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Exact check for test `in-band-resize-2048/modes/resize-mode-is-stored#stored`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -62,15 +66,18 @@ A program should learn the current window size as soon as it requests automatic 
 
 ![Turning size messages on sends the current size on Alacritty in an isolated X11 window (test demo)](../media/47/4743eb6e411bb1b767c6f1fd3aaf54a29e75be8d70074d4e0f4de541e198d744.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
+- Test *notification*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/in-band-resize-2048/reports/resize-enable-notifies/README.md)
 
-<sub>`in-band-resize-2048/reports/resize-enable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-enable-notifies#demo` ❌</sub>
+<sub>`in-band-resize-2048/reports/resize-enable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-enable-notifies#demo` ❌, `in-band-resize-2048/reports/resize-enable-notifies#notification` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -78,6 +85,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
 - Exact check for test `in-band-resize-2048/reports/resize-enable-notifies#demo`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `in-band-resize-2048/reports/resize-enable-notifies#notification`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -92,15 +100,18 @@ Asking again for size messages should send the current size again, even though t
 
 ![Turning size messages on again sends another message on Alacritty in an isolated X11 window (test demo)](../media/3a/3aeb7fc3ef0abc784a544108a0cadb7039ea86256f37587fc56f75e236e67f1c.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
+- Test *notification*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/in-band-resize-2048/reports/resize-reenable-notifies/README.md)
 
-<sub>`in-band-resize-2048/reports/resize-reenable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-reenable-notifies#demo` ❌</sub>
+<sub>`in-band-resize-2048/reports/resize-reenable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-reenable-notifies#demo` ❌, `in-band-resize-2048/reports/resize-reenable-notifies#notification` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -108,6 +119,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
 - Exact check for test `in-band-resize-2048/reports/resize-reenable-notifies#demo`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `in-band-resize-2048/reports/resize-reenable-notifies#notification`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -124,15 +136,18 @@ When a window is resized from outside, the program should receive its new usable
 
 ![Resizing the window sends its completed new size on Alacritty in an isolated X11 window (test demo)](../media/a4/a41313b52ef4076f11717f213bfd2ac00a747660b9b790b86ceca82e87968b6c.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+- Test *notification*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/in-band-resize-2048/reports/resize-completion-notifies/README.md)
 
-<sub>`in-band-resize-2048/reports/resize-completion-notifies` · status draft · tests `in-band-resize-2048/reports/resize-completion-notifies#demo` ❌</sub>
+<sub>`in-band-resize-2048/reports/resize-completion-notifies` · status draft · tests `in-band-resize-2048/reports/resize-completion-notifies#demo` ❌, `in-band-resize-2048/reports/resize-completion-notifies#notification` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -140,6 +155,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
 - Exact check for test `in-band-resize-2048/reports/resize-completion-notifies#demo`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Exact check for test `in-band-resize-2048/reports/resize-completion-notifies#notification`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
 - Picture check for snapshot resized: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot restored: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -157,15 +173,18 @@ Turning automatic messages off should stop size-change messages, not stop the te
 
 ![Turning size messages off stops automatic updates on Alacritty in an isolated X11 window (test demo)](../media/09/0942936471fca53af5b1a333666983bf182df021bddaed72afc39c65ad330ba0.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+- Test *notification*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/in-band-resize-2048/reports/resize-reset-suppresses/README.md)
 
-<sub>`in-band-resize-2048/reports/resize-reset-suppresses` · status draft · tests `in-band-resize-2048/reports/resize-reset-suppresses#demo` ❌</sub>
+<sub>`in-band-resize-2048/reports/resize-reset-suppresses` · status draft · tests `in-band-resize-2048/reports/resize-reset-suppresses#demo` ❌, `in-band-resize-2048/reports/resize-reset-suppresses#notification` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -173,6 +192,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
 - Exact check for test `in-band-resize-2048/reports/resize-reset-suppresses#demo`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Exact check for test `in-band-resize-2048/reports/resize-reset-suppresses#notification`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
 - Picture check for snapshot resized: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot restored: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -210,7 +230,7 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
@@ -279,6 +299,86 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-16T205349Z-a885`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T205345Z-62f8`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T205322Z-200b`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T205321Z-fde2`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T205256Z-f8e2`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T205231Z-2e09`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —

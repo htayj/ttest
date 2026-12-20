@@ -2,15 +2,15 @@
 
 st running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 106 behaviours: 68 pass, 10 fail, 28 unobservable. Of the unobservable ones: 5 blocked by another check, 23 not checked yet.
+The newest results counted 88 behaviours: 66 pass, 8 fail, 14 unobservable. 10 more were measured only in part and are not counted. Of the unobservable ones: 5 blocked by another check, 9 not checked yet.
 
-<sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 61 awaiting re-verification; 14 draft.</sub>
+<sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 60 awaiting re-verification; 7 draft.</sub>
 
 <sub>ttest scorecard · terminal `st` 0.9.3 · standard `st`</sub>
 
 Scope: declared claim.
 
-This card covers 106 of the 109 behaviours in [st (suckless simple terminal)](../../library/made-of.md#st). The other 3 have not been run on st in an isolated X11 window for this card.
+This card covers 88 of the 109 behaviours in [st (suckless simple terminal)](../../library/made-of.md#st). 10 more were measured only in part and are not counted. The remaining 11 have not been run on st in an isolated X11 window for this card.
 
 ## Summary
 
@@ -52,15 +52,11 @@ This card covers 106 of the 109 behaviours in [st (suckless simple terminal)](..
 | ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
 | ✅ pass | [Removing one tab stop with the short form](#ecma-48-tabs-tbc-no-parameter-means-zero) | When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. |
 | ✅ pass | [Removing all tab stops](#ecma-48-tabs-tbc-three-clears-all-stops) | A program can remove every tab stop at once, so it can then set exactly the stops it wants. |
-| ❔ not checked yet | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Loading the second character set does not switch to it](#ecma-35-designation-scs-into-g1-waits-for-shift-out) | The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Switching sets does not forget what was loaded](#ecma-35-designation-designation-survives-locking-shifts) | Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G2 until switching back](#ecma-35-invocation-ls2-invokes-g2-until-shift-in) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G2 for just one character](#ecma-35-invocation-ss2-invokes-g2-for-one-character) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G3 until switching back](#ecma-35-invocation-ls3-invokes-g3-until-shift-in) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Using character slot G3 for just one character](#ecma-35-invocation-ss3-invokes-g3-for-one-character) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Loading the second character set does not switch to it](#ecma-35-designation-scs-into-g1-waits-for-shift-out) | The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Switching sets does not forget what was loaded](#ecma-35-designation-designation-survives-locking-shifts) | Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set.<br>*Not all required rows were checked.* |
 | ❔ not checked yet | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £.<br>*The test could not determine which glyph the terminal drew.* |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
 | ✅ pass | [A zero row or column in a cursor jump means 1](#dec-vt100-cursor-cup-zero-parameter-means-one) | DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column 0 the first column. |
@@ -74,16 +70,12 @@ This card covers 106 of the 109 behaviours in [st (suckless simple terminal)](..
 | ✅ pass | [Backspace in the first column stays put](#dec-vt100-cursor-bs-stops-at-left-margin) | Backspace moves the cursor one place to the left. |
 | ✅ pass | [Vertical tab and form feed act as a line feed](#dec-vt100-cursor-vt-and-ff-act-as-line-feed) | Two old printer controls, vertical tab and form feed, mean "skip to the next marked line" and "start a new page" on a printer. |
 | ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
-| ❔ not checked yet | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*Not all required rows were checked.* |
 | ✅ pass | [Erasing part of the screen leaves the cursor where it is](#dec-vt100-erase-ed-leaves-cursor-in-place) | A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. |
 | ✅ pass | [Clearing the whole screen does not move the cursor](#dec-vt100-erase-ed-two-leaves-cursor-in-place) | Clearing the whole screen on a DEC terminal does not send the cursor to the top-left corner; programs that want that send a separate "go home" command. |
 | ✅ pass | [Erasing part of a line leaves the cursor where it is](#dec-vt100-erase-el-leaves-cursor-in-place) | A program can erase the rest of a line, the start of it, or all of it, for example to clear an old status message before writing a new one. |
-| ✅ pass | [Arrow keys switch their reports](#dec-vt100-keyboard-decckm-selects-cursor-encoding) | The four arrow keys send cursor movements in normal mode and application reports in application mode. |
-| ❌ fail | [The keypad can send application reports](#dec-vt100-keyboard-deckpam-selects-application-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. |
-| ❌ fail | [The keypad returns to numbers](#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting numeric mode. |
 | ✅ pass | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
-| ❔ not checked yet | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back.<br>*The terminal did not answer a question the test needed to check this.* |
 | ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | ❌ fail | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
@@ -98,9 +90,9 @@ This card covers 106 of the 109 behaviours in [st (suckless simple terminal)](..
 | ✅ pass | [Moving up at the top of the region keeps the cursor there](#dec-vt100-scroll-ri-stays-on-top-margin) | Reverse index moves the cursor up one row. |
 | ✅ pass | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. |
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
-| ❔ not checked yet | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The test could not read the screen attributes this check needs.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*Not all required rows were checked.* |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
@@ -108,7 +100,7 @@ This card covers 106 of the 109 behaviours in [st (suckless simple terminal)](..
 | ✅ pass | [With wrapping off, the last column is overwritten](#dec-vt100-wrap-decawm-reset-overwrites-last-column) | With automatic wrapping switched off, text that runs past the right edge does not continue on the next line: each further character replaces the one in the last column. |
 | ✅ pass | [Deleting more characters than the line has left](#dec-vt102-edit-dch-clamps-at-line-end) | A program can ask the terminal to delete characters at the cursor and pull the rest of the line left. |
 | ✅ pass | [Deleting characters leaves the cursor where it was](#dec-vt102-edit-dch-leaves-cursor-in-place) | When a program deletes characters at the cursor, the rest of the line slides left to close the gap and the cursor stays put, now resting on the first character that slid in. |
-| ✅ pass | [A count of zero deletes or inserts one](#dec-vt102-edit-dch-il-dl-zero-means-one) | Commands that delete characters, insert lines or delete lines take a count. |
+| ❔ not checked yet | [A count of zero deletes or inserts one](#dec-vt102-edit-dch-il-dl-zero-means-one) | Commands that delete characters, insert lines or delete lines take a count.<br>*The test could not read the screen to check this.* |
 | ❌ fail | [Inserting or deleting a line sends the cursor to the start of the line](#dec-vt102-edit-il-dl-move-cursor-to-column-one) | When a program inserts a blank line or deletes a line at the cursor, the cursor stays on that line but moves to its first column, ready for the program to write the new line from the start. |
 | ✅ pass | [Inserting lines inside a scrolling region](#dec-vt102-edit-il-stays-inside-scrolling-region) | A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. |
 | ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
@@ -760,9 +752,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T072515Z-0b5a`, primary cold run of a paired acquisition, recorded 2026-12-01T07:25:15Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2d1b34bce7be16f8f33698dbc625e51991cab608`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 47132aa97e85e3f50488f8dd51224966cd34ff0d524d1f6b538bdcc023455ac4.
+- Run `2026-12-19T141450Z-c3e9`, single session with resets between cases, recorded 2026-12-19T14:14:50Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 066dc5687627b9afe2f7f78835376dc558c5e04394a377cabc617ba744f8ac22.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1169,24 +1161,19 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 ![Switching the main character set on st in an isolated X11 window (test demo)](../media/6a/6a054f337edc807974abe022006726e53c1e512aff8930bf67ab8f4f6a2c340c.png)
 
-**Why this could not be scored**
-
-- Test *designate-special-graphics*: the test could not determine which glyph the terminal drew
-- Test *designate-ascii-again*: the test could not determine which glyph the terminal drew
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
-<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: no route: needs one of :grid
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: no route: needs one of :grid
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1202,24 +1189,19 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 ![Loading the second character set does not switch to it on st in an isolated X11 window (test demo)](../media/49/498ac790b88a2e5be8641306b5d0e78307824ad60f0671736d35926ce5397037.png)
 
-**Why this could not be scored**
-
-- Test *no-effect-before-so*: the test could not determine which glyph the terminal drew
-- Test *effect-after-so*: the test could not determine which glyph the terminal drew
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
-<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ❔, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ❔, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: no route: needs one of :grid
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: no route: needs one of :grid
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1235,24 +1217,19 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 ![Flipping between the two character sets on st in an isolated X11 window (test demo)](../media/dc/dc5afdb23d2350fa38318be3222fdcb8cb803e47b84879674454bb44e4961ca4.png)
 
-**Why this could not be scored**
-
-- Test *so-then-si*: the test could not determine which glyph the terminal drew
-- Test *shift-lasts*: the test could not determine which glyph the terminal drew
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: no route: needs one of :grid
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: no route: needs one of :grid
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1268,153 +1245,20 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 ![Switching sets does not forget what was loaded on st in an isolated X11 window (test demo)](../media/3f/3fc3dead0dbd1caf54c356ddc5711b592ec19165168779ccc01f4a13f269041b.png)
 
-**Why this could not be scored**
-
-- Test *after-several-shifts*: the test could not determine which glyph the terminal drew
-- Test *until-redesignated*: the test could not determine which glyph the terminal drew
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
-<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ❔, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ❔, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
+<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: no route: needs one of :grid
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: no route: needs one of :grid
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="ecma-35-invocation-ls2-invokes-g2-until-shift-in"></a>
-
-## ❔ Using character slot G2 until switching back
-
-A program can load line drawing into character slot G2 without replacing ordinary letters in G0. A locking shift selects that slot for following text; shift-in returns to ordinary letters.
-
-**What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
-
-![Using character slot G2 until switching back on st in an isolated X11 window (test demo)](../media/d2/d2cd59b28777a055ad6c6120bd2d69a0c089c6e7bd68cb90bdef2f3214bd6961.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not determine which glyph the terminal drew
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/ecma-35/invocation/ls2-invokes-g2-until-shift-in/README.md)
-
-<sub>`ecma-35/invocation/ls2-invokes-g2-until-shift-in` · status draft · tests `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo` ❔</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-17T101205Z-89a8`, primary cold run of a paired acquisition, recorded 2026-11-17T10:12:05Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4ce8c681e20ff6a6fe46b060e5d8e3517ddf93d5975be277427fc95c713a9ef7.
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: no route: needs one of :grid
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="ecma-35-invocation-ss2-invokes-g2-for-one-character"></a>
-
-## ❔ Using character slot G2 for just one character
-
-A program can load line drawing into character slot G2 without replacing ordinary letters in G0. A single shift borrows one character from that slot and then returns to the previous set automatically.
-
-**What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
-
-![Using character slot G2 for just one character on st in an isolated X11 window (test demo)](../media/c8/c8d2fab338dd2d069f3f04f12ea59c1b5a55e6908700fa5bddde174bbeca270c.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not determine which glyph the terminal drew
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/ecma-35/invocation/ss2-invokes-g2-for-one-character/README.md)
-
-<sub>`ecma-35/invocation/ss2-invokes-g2-for-one-character` · status draft · tests `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo` ❔</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-17T101254Z-2d2f`, primary cold run of a paired acquisition, recorded 2026-11-17T10:12:54Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4ce8c681e20ff6a6fe46b060e5d8e3517ddf93d5975be277427fc95c713a9ef7.
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: no route: needs one of :grid
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="ecma-35-invocation-ls3-invokes-g3-until-shift-in"></a>
-
-## ❔ Using character slot G3 until switching back
-
-A program can load line drawing into character slot G3 without replacing ordinary letters in G0. A locking shift selects that slot for following text; shift-in returns to ordinary letters.
-
-**What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
-
-![Using character slot G3 until switching back on st in an isolated X11 window (test demo)](../media/10/103fad6ab0e27a028e98160c09ba7e1c25278ae13ac3f37a88b4644470b34da3.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not determine which glyph the terminal drew
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/ecma-35/invocation/ls3-invokes-g3-until-shift-in/README.md)
-
-<sub>`ecma-35/invocation/ls3-invokes-g3-until-shift-in` · status draft · tests `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo` ❔</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-17T101341Z-0282`, primary cold run of a paired acquisition, recorded 2026-11-17T10:13:41Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4ce8c681e20ff6a6fe46b060e5d8e3517ddf93d5975be277427fc95c713a9ef7.
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: no route: needs one of :grid
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="ecma-35-invocation-ss3-invokes-g3-for-one-character"></a>
-
-## ❔ Using character slot G3 for just one character
-
-A program can load line drawing into character slot G3 without replacing ordinary letters in G0. A single shift borrows one character from that slot and then returns to the previous set automatically.
-
-**What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
-
-![Using character slot G3 for just one character on st in an isolated X11 window (test demo)](../media/99/99532d35eb9a36d607ffa8f126765cc0357d3c7b37a46347ac13025303d96af9.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not determine which glyph the terminal drew
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/ecma-35/invocation/ss3-invokes-g3-for-one-character/README.md)
-
-<sub>`ecma-35/invocation/ss3-invokes-g3-for-one-character` · status draft · tests `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo` ❔</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-17T101451Z-f01a`, primary cold run of a paired acquisition, recorded 2026-11-17T10:14:51Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4ce8c681e20ff6a6fe46b060e5d8e3517ddf93d5975be277427fc95c713a9ef7.
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: no route: needs one of :grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1429,24 +1273,19 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 ![Drawing boxes with the line-drawing characters on st in an isolated X11 window (test demo)](../media/28/2889ab8a8b949c0bf8e0fba9a2c697a578f4e92b37699117b84c953fb245cf06.png)
 
-**Why this could not be scored**
-
-- Test *line-pieces*: the test could not determine which glyph the terminal drew
-- Test *ascii-unaffected*: the test could not determine which glyph the terminal drew
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ❔, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ❔, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: no route: needs one of :grid
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: no route: needs one of :grid
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1830,43 +1669,6 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 </details>
 
-<a id="dec-vt100-cursor-decsc-saves-graphic-rendition"></a>
-
-## ❔ Saving and restoring the text style
-
-Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. A program can therefore draw something in a different style elsewhere and return without having to remember how it was writing before.
-
-**What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
-
-![Saving and restoring the text style on st in an isolated X11 window (test demo)](../media/14/148f3e447119798d347bf59dab82b23a461c7fb8f29544e941aaa0df8f39238b.gif)
-
-*No change seen during 4.0 seconds (target region).*
-
-**Why this could not be scored**
-
-- Test *restores-blink*: the test could not read the screen attributes this check needs
-- Test *restores-reverse*: the test could not read the screen attributes this check needs
-- Test *restores-plain*: the test could not read the screen attributes this check needs
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
-
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: no route: needs one of :checksum
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: no route: needs one of :checksum
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: no route: needs one of :checksum
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
 <a id="dec-vt100-cursor-decsc-saves-character-set"></a>
 
 ## ❔ Saving and restoring the character set
@@ -1877,24 +1679,19 @@ The terminal also remembers which character set is in use when a program saves t
 
 ![Saving and restoring the character set on st in an isolated X11 window (test demo)](../media/34/341092448e6659e215a432db757da7bd3e881abb0027c6de92d13b5035b0a76d.png)
 
-**Why this could not be scored**
-
-- Test *restores-line-drawing*: the test could not determine which glyph the terminal drew
-- Test *restores-ascii*: the test could not determine which glyph the terminal drew
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ❔, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ❔, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: no route: needs one of :grid
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: no route: needs one of :grid
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2012,93 +1809,6 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 </details>
 
-<a id="dec-vt100-keyboard-decckm-selects-cursor-encoding"></a>
-
-## ✅ Arrow keys switch their reports
-
-The four arrow keys send cursor movements in normal mode and application reports in application mode. The demo taps Up, Down, Right and Left in that order in each mode.
-
-**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
-
-![Arrow keys switch their reports on st in an isolated X11 window (test demo)](../media/61/61c5984f46577d31727c49c457d88849bce43bcd5781e6da5ff015b3554bcb95.png)
-
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
-[Compare with the original](../../library/dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md)
-
-<sub>`dec-vt100/keyboard/decckm-selects-cursor-encoding` · status draft · tests `dec-vt100/keyboard/decckm-selects-cursor-encoding#demo` ✅</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-17T100841Z-6304`, primary cold run of a paired acquisition, recorded 2026-11-17T10:08:41Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4ce8c681e20ff6a6fe46b060e5d8e3517ddf93d5975be277427fc95c713a9ef7.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt100-keyboard-deckpam-selects-application-keypad"></a>
-
-## ❌ The keypad can send application reports
-
-The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. They send short escape reports instead of a number and carriage return.
-
-**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
-
-![The keypad can send application reports on st in an isolated X11 window (test demo)](../media/2c/2c2f248ab6685ef92a473262b70583d361b6d1738e660cd728b9d7fb8ff986e6.png)
-
-**What went wrong**
-
-- Test *demo*: expected the terminal to send `ESC O q`; it sent `ESC [ 4 ~`
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/dec-vt100/keyboard/deckpam-selects-application-keypad/README.md)
-
-<sub>`dec-vt100/keyboard/deckpam-selects-application-keypad` · status draft · tests `dec-vt100/keyboard/deckpam-selects-application-keypad#demo` ❌</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-17T100936Z-e394`, primary cold run of a paired acquisition, recorded 2026-11-17T10:09:36Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4ce8c681e20ff6a6fe46b060e5d8e3517ddf93d5975be277427fc95c713a9ef7.
-- Exact check for test `dec-vt100/keyboard/deckpam-selects-application-keypad#demo`: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `ESC [ 4 ~ (fail) [hex: 1B 5B 34 7E] (gui)`
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt100-keyboard-deckpnm-restores-numeric-keypad"></a>
-
-## ❌ The keypad returns to numbers
-
-The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting numeric mode. They send the digit 1 and a carriage return instead of application reports.
-
-**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
-
-![The keypad returns to numbers on st in an isolated X11 window (test demo)](../media/5a/5a22a45e94605149343c052d0c6a5215edf4ef4f0b1fe2e15fc7e38f4cd93bae.png)
-
-**What went wrong**
-
-- Test *demo*: expected the terminal to send `1`; it sent `ESC [ 4 ~`
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md)
-
-<sub>`dec-vt100/keyboard/deckpnm-restores-numeric-keypad` · status draft · tests `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#demo` ❌</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-17T101026Z-f6e9`, primary cold run of a paired acquisition, recorded 2026-11-17T10:10:26Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4ce8c681e20ff6a6fe46b060e5d8e3517ddf93d5975be277427fc95c713a9ef7.
-- Exact check for test `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#demo`: expected `(:INPUT (:BYTES 49))`; input bytes `ESC [ 4 ~ (fail) [hex: 1B 5B 34 7E] (gui)`
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
 <a id="dec-vt100-modes-lnm-applies-to-vt-and-ff"></a>
 
 ## ✅ New-line mode also applies to vertical tab and form feed
@@ -2135,27 +1845,26 @@ A DEC terminal can turn its whole screen to dark letters on a light background a
 
 **What you should see:** The whole screen is light with dark letters, and the text says so. When the screen stays dark with light letters, the setting was ignored.
 
-![Switching the whole screen to dark-on-light on st in an isolated X11 window (test demo)](../media/2d/2d3c93353e36dec67ca905cf43c5f4c4546a01cb8e6465e3a0906169afea8ca0.png)
+*No screenshot was captured for this behaviour in this run.*
+
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
 **Why this could not be scored**
 
-- Test *set*: the terminal could not report the setting this test checks
-- Test *reset*: the terminal could not report the setting this test checks
-
-The picture has not been compared with an approved picture for this terminal.
+- Test *set*: the terminal did not answer a question the test needed to check this
+- Test *reset*: the terminal did not answer a question the test needed to check this
 
 [Compare with the original](../../library/dec-vt100/modes/decscnm-is-a-mode/README.md)
 
-<sub>`dec-vt100/modes/decscnm-is-a-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/decscnm-is-a-mode#set` ❔, `dec-vt100/modes/decscnm-is-a-mode#reset` ❔, `dec-vt100/modes/decscnm-is-a-mode#demo` ✅</sub>
+<sub>`dec-vt100/modes/decscnm-is-a-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/decscnm-is-a-mode#set` ❔, `dec-vt100/modes/decscnm-is-a-mode#reset` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `dec-vt100/modes/decscnm-is-a-mode#set`: no route: needs one of :decrqm
-- Note from test `dec-vt100/modes/decscnm-is-a-mode#reset`: no route: needs one of :decrqm
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-12-19T141450Z-c3e9`, single session with resets between cases, recorded 2026-12-19T14:14:50Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 066dc5687627b9afe2f7f78835376dc558c5e04394a377cabc617ba744f8ac22.
+- Note from test `dec-vt100/modes/decscnm-is-a-mode#set`: DECRQM not answered
+- Note from test `dec-vt100/modes/decscnm-is-a-mode#reset`: DECRQM not answered
 
 </details>
 
@@ -2169,21 +1878,26 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 ![Reversing the screen colours on st in an isolated X11 window (test demo)](../media/2b/2b1d0d0bfde76ef4b16b06c4ce7dd8ebb17335c661d45d5af17efe42306fb599.png)
 
+![Reversing the screen colours on st in an isolated X11 window (test scored)](../media/2b/2b1d0d0bfde76ef4b16b06c4ce7dd8ebb17335c661d45d5af17efe42306fb599.png)
+
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
 - Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
-<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#demo` incomparable, `dec-vt100/rendering/decscnm-reverses-screen#scored` incomparable</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-17T101117Z-c34f`, primary cold run of a paired acquisition, recorded 2026-11-17T10:11:17Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4ce8c681e20ff6a6fe46b060e5d8e3517ddf93d5975be277427fc95c713a9ef7.
+- Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
+- Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2639,24 +2353,19 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 *No change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
-
-- Test *one-sgr*: the test could not read the screen attributes this check needs
-- Test *separate-sgrs*: the test could not read the screen attributes this check needs
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2672,24 +2381,19 @@ Once a style such as reverse video is on, every character written gets it until 
 
 ![A text style stays on when the cursor moves on st in an isolated X11 window (test demo)](../media/2f/2f79ee074ca7d83fc4578ff4ab534bc0044ec1cef972f6149f4c30152fa7f1ba.png)
 
-**Why this could not be scored**
-
-- Test *after-cup*: the test could not read the screen attributes this check needs
-- Test *after-cr-lf*: the test could not read the screen attributes this check needs
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
-<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: no route: needs one of :checksum
 - Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2705,24 +2409,19 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 ![Erasing leaves plain blanks, whatever the style on st in an isolated X11 window (test demo)](../media/c7/c75148b30e3df1eb7c67b15dd63e8f7e0b0f42ef244bbe0efbfad378e10238a4.png)
 
-**Why this could not be scored**
-
-- Test *el*: the test could not read the screen attributes this check needs
-- Test *ed*: the test could not read the screen attributes this check needs
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2936,7 +2635,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt102-edit-dch-il-dl-zero-means-one"></a>
 
-## ✅ A count of zero deletes or inserts one
+## ❔ A count of zero deletes or inserts one
 
 Commands that delete characters, insert lines or delete lines take a count. DEC terminals read a count of 0 the same as 1, so the command always does something. Programs that compute the count and send 0 for "just one" rely on this; a terminal that treats 0 as "do nothing" leaves their screens out of date.
 
@@ -2944,13 +2643,23 @@ Commands that delete characters, insert lines or delete lines take a count. DEC 
 
 ![A count of zero deletes or inserts one on st in an isolated X11 window (test demo)](../media/33/33a103753907e91eda9d0634acb97a3572e257312350bf34a15a68051c2eeb0a.png)
 
-The picture has not been compared with an approved picture for this terminal.
+*No screenshot was captured for this behaviour in this run.*
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+*No screenshot was captured for this behaviour in this run.*
+
+*No screenshot was captured for this behaviour in this run.*
+
+**Why this could not be scored**
+
+- Test *dl*: the test could not read the screen to check this
+- Test *il*: the test could not read the screen to check this
+- Test *dch*: the test could not read the screen to check this
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/edit/dch-il-dl-zero-means-one/README.md)
 
-<sub>`dec-vt102/edit/dch-il-dl-zero-means-one` · status draft · tests `dec-vt102/edit/dch-il-dl-zero-means-one#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-il-dl-zero-means-one` · status draft · tests `dec-vt102/edit/dch-il-dl-zero-means-one#demo` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#dl` ❔, `dec-vt102/edit/dch-il-dl-zero-means-one#il` ❔, `dec-vt102/edit/dch-il-dl-zero-means-one#dch` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2958,6 +2667,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4ce8c681e20ff6a6fe46b060e5d8e3517ddf93d5975be277427fc95c713a9ef7.
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: Readback: cursor position report (CPR)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dl`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#il`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: no route: needs one of :grid, :checksum
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2972,15 +2684,27 @@ When a program inserts a blank line or deletes a line at the cursor, the cursor 
 
 ![Inserting or deleting a line sends the cursor to the start of the line on st in an isolated X11 window (test demo)](../media/45/45e95de48da2da71d409c8cfaab30b7bd66d299a5e8a7eda907b8ccc9fe7f413.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
+*No screenshot was captured for this behaviour in this run.*
+
+*No screenshot was captured for this behaviour in this run.*
+
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected the terminal to report the cursor at row 18, column 1; it reported row 18, column 40
+- Test *dl-inside-region*: expected the terminal to report the cursor at row 6, column 1; it reported row 6, column 30
+- Test *il-inside-region*: expected the terminal to report the cursor at row 6, column 1; it reported row 6, column 30
+- Test *dl*: expected the terminal to report the cursor at row 5, column 1; it reported row 5, column 10
+- Test *il*: expected the terminal to report the cursor at row 5, column 1; it reported row 5, column 10
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/edit/il-dl-move-cursor-to-column-one/README.md)
 
-<sub>`dec-vt102/edit/il-dl-move-cursor-to-column-one` · status draft · tests `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo` ❌</sub>
+<sub>`dec-vt102/edit/il-dl-move-cursor-to-column-one` · status draft · tests `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo` ❌, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl-inside-region` ❌, `dec-vt102/edit/il-dl-move-cursor-to-column-one#il-inside-region` ❌, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl` ❌, `dec-vt102/edit/il-dl-move-cursor-to-column-one#il` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3287,12 +3011,11 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| st | 87.2% (68/78) | 73.6% (78/106) | 106 | 68 | 10 | 0 | 0 | 28 | 0 | 0 |
+| st | 89.2% (66/74) | 84.1% (74/88) | 88 | 66 | 8 | 0 | 0 | 14 | 0 | 0 |
 | st (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt102 (own) | 76.9% (10/13) | 92.9% (13/14) | 14 | 10 | 3 | 0 | 0 | 1 | 0 | 0 |
-| dec-vt100 (own) | 79.4% (27/34) | 70.8% (34/48) | 48 | 27 | 7 | 0 | 0 | 14 | 0 | 0 |
+| dec-vt102 (own) | 75% (9/12) | 85.7% (12/14) | 14 | 9 | 3 | 0 | 0 | 2 | 0 | 0 |
+| dec-vt100 (own) | 83.9% (26/31) | 81.6% (31/38) | 38 | 26 | 5 | 0 | 0 | 7 | 0 | 0 |
 | ecma-48 (own) | 100% (31/31) | 86.1% (31/36) | 36 | 31 | 0 | 0 | 0 | 5 | 0 | 0 |
-| ecma-35 (own) | — | 0% (0/8) | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
 
 ### Verified-only set
 
@@ -3307,11 +3030,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T072515Z-0b5a`: primary cold run of a paired acquisition · no level limit · 31 behaviours
+- Run `2026-12-19T141450Z-c3e9`: single session with resets between cases · no level limit · 2 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -3329,7 +3052,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-11-17T101451Z-f01a`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-01T072515Z-0b5a`: primary cold run of a paired acquisition · no level limit · 30 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -3340,59 +3063,13 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-17T101341Z-0282`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-17T101254Z-2d2f`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-17T101205Z-89a8`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-11-17T101117Z-c34f`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
@@ -3409,39 +3086,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-17T101026Z-f6e9`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-17T100936Z-e394`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-17T100841Z-6304`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-11-17T101052Z-f4a1`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -3473,6 +3118,70 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-17T100234Z-56fb`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-17T100057Z-83e5`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-17T095921Z-3493`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-17T095745Z-cf4a`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-17T095528Z-0357`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
@@ -3489,7 +3198,55 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T211226Z-b873`: primary cold run of a paired acquisition · no level limit · 65 behaviours
+- Run `2026-11-17T095310Z-7a25`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-17T095053Z-90b9`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-17T094836Z-8fd3`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T211226Z-b873`: primary cold run of a paired acquisition · no level limit · 63 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -3519,10 +3276,12 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 | `dec-vt102/printer/mc-zero-prints-screen#demo` | pass | fail |
 | `dec-vt102/printer/mc-five-routes-to-printer#scored` | pass | fail |
 | `dec-vt102/printer/mc-five-routes-to-printer#demo` | pass | fail |
-| `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set` | fail | missing |
-| `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#demo` | pass | fail |
-| `dec-vt100/keyboard/deckpam-selects-application-keypad#demo` | pass | fail |
 | `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo` | pass | fail |
+| `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl-inside-region` | pass | fail |
+| `dec-vt102/edit/il-dl-move-cursor-to-column-one#il-inside-region` | pass | fail |
+| `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl` | pass | fail |
+| `dec-vt102/edit/il-dl-move-cursor-to-column-one#il` | pass | fail |
+| `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set` | fail | missing |
 
 Prerequisite-blocked: 15. These cases did not execute; they are neither passes nor measured terminal failures.
 

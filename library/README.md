@@ -356,6 +356,12 @@ XTerm extensions (xterm-originated control functions, modes and protocols) has 7
 | [Saving the text style and getting it back later](xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes/README.md) <sub>`xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes` · Awaiting re-verification (recorded: verified)</sub> | A program can save the current text style, such as bold or underlined, change it to write something, and then return to exactly the style it had, without having to remember what that style was. | xterm acting as a VT420 |
 | [Backspacing from the start of a line into the line above](xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line/README.md) <sub>`xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line` · Awaiting re-verification (recorded: verified)</sub> | When a long command wraps onto a second line, deleting characters with backspace must be able to go back up into the first line. | xterm acting as a VT420 |
 
+<a id="xterm-terminal"></a>
+
+## xterm, the terminal (default VT420 personality plus its own extensions) <sub>`xterm-terminal`</sub> · [compare terminals](compare/xterm-terminal.md)
+
+xterm, the terminal (default VT420 personality plus its own extensions) has 274 behaviours in all, all taken from [VT420](README.md#dec-vt420) (35), [VT320](README.md#dec-vt320) (20), [VT220](README.md#dec-vt220) (31), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (59), [xterm own](README.md#xterm) (7), [xterm mouse](README.md#xterm-mouse) (13), [xterm keys](README.md#xterm-modified-keys) (5), [bracketed paste](README.md#bracketed-paste) (3), [OSC 52 clipboard](README.md#osc-52-clipboard) (1), [xterm colours](README.md#xterm-color-control) (3), [256/true colour](README.md#xterm-extended-sgr-color) (3), [alt screen](README.md#xterm-alt-screen) (6), [titles](README.md#xterm-title) (4), [xterm queries](README.md#xterm-queries) (5), [window ops](README.md#xterm-winops) (4), [ECMA-48](README.md#ecma-48) (42), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 274.
+
 <a id="xterm-mouse"></a>
 
 ## XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) <sub>`xterm-mouse`</sub> · [compare terminals](compare/xterm-mouse.md)
@@ -493,6 +499,18 @@ XTWINOPS window manipulation (CSI Ps;Ps;Ps t) has 4 behaviours, all of its own, 
 | [Asking how big the text area and one character are in pixels](xterm-winops/winops/xtwinops-14-16-report-pixel-sizes/README.md) <sub>`xterm-winops/winops/xtwinops-14-16-report-pixel-sizes` · Awaiting re-verification (recorded: verified-provisional)</sub> | A program can ask how many pixels high and wide the text area is, and how big one character cell is. | xterm acting as a VT420 |
 | [Asking whether the terminal window is open or minimised](xterm-winops/winops/xtwinops-11-reports-window-state/README.md) <sub>`xterm-winops/winops/xtwinops-11-reports-window-state` · Awaiting re-verification (recorded: verified-provisional)</sub> | A program can ask whether the terminal's window is open on the screen or shrunk to an icon. | xterm acting as a VT420 |
 
+<a id="rxvt-unicode"></a>
+
+## rxvt-unicode (urxvt) own extensions <sub>`rxvt-unicode`</sub> · [compare terminals](compare/rxvt-unicode.md)
+
+rxvt-unicode (urxvt) own extensions has 129 behaviours in all, all taken from [VT102](README.md#dec-vt102) (16), [VT100](README.md#dec-vt100) (59), [ECMA-48](README.md#ecma-48) (36), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 129.
+
+<a id="st"></a>
+
+## st (suckless simple terminal) <sub>`st`</sub> · [compare terminals](compare/st.md)
+
+st (suckless simple terminal) has 109 behaviours in all, all taken from [VT102](README.md#dec-vt102) (14), [VT100](README.md#dec-vt100) (51), [ECMA-48](README.md#ecma-48) (36) and [ECMA-35](README.md#ecma-35) (8). A scorecard for this standard can show results for any of the 109.
+
 <a id="kitty"></a>
 
 ## kitty terminal protocol extensions <sub>`kitty`</sub> · [compare terminals](compare/kitty.md)
@@ -503,6 +521,12 @@ kitty terminal protocol extensions has 49 behaviours in all: 2 of its own, liste
 |---|---|---|
 | [Turning off bold without turning off faint](kitty/sgr/sgr-221-resets-only-bold/README.md) <sub>`kitty/sgr/sgr-221-resets-only-bold` · verified · documented</sub> | Bold makes text heavier and faint makes it dimmer. | kitty in an isolated X11 window |
 | [Turning off faint without turning off bold](kitty/sgr/sgr-222-resets-only-faint/README.md) <sub>`kitty/sgr/sgr-222-resets-only-faint` · verified · documented</sub> | Bold makes text heavier and faint makes it dimmer. | kitty in an isolated X11 window |
+
+<a id="kitty-terminal"></a>
+
+## kitty, the terminal <sub>`kitty-terminal`</sub> · [compare terminals](compare/kitty-terminal.md)
+
+kitty, the terminal has 49 behaviours in all, all taken from [kitty own](README.md#kitty) (2), [kitty keyboard](README.md#kitty-keyboard-protocol) (39) and [kitty graphics](README.md#kitty-graphics-protocol) (8). A scorecard for this standard can show results for any of the 49.
 
 <a id="kitty-keyboard-protocol"></a>
 

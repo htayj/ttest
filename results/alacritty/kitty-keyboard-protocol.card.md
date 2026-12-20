@@ -2,15 +2,15 @@
 
 Alacritty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 35 behaviours: 13 pass, 21 fail, 1 unobservable. 2 more were measured only in part and are not counted. Of the unobservable ones: 1 not checked yet.
+The newest results counted 36 behaviours: 15 pass, 21 fail. 2 more were measured only in part and are not counted.
 
-<sub>Verification of the rules themselves: 24 verified; 13 draft.</sub>
+<sub>Verification of the rules themselves: 24 verified; 14 draft.</sub>
 
 <sub>ttest scorecard · terminal `alacritty` 0.17.0 · standard `kitty-keyboard-protocol`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 35 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). 2 more were measured only in part and are not counted. The remaining 2 have not been run on Alacritty in an isolated X11 window for this card.
+This card covers 36 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). 2 more were measured only in part and are not counted. The remaining one has not been run on Alacritty in an isolated X11 window for this card.
 
 ## Summary
 
@@ -21,11 +21,12 @@ This card covers 35 of the 39 behaviours in [kitty comprehensive keyboard protoc
 | ✅ pass | [Including the typed letter inside a key report](#kitty-keyboard-protocol-keyboard-associated-text) | A program can ask for both the key identity and the letter it would type in one report. |
 | ✅ pass | [A shortcut can report its US key position](#kitty-keyboard-protocol-keyboard-base-layout-alternate-key) | Changing the active layout changes which letter the key produces. |
 | ❌ fail | [Turning off selected keyboard settings](#kitty-keyboard-protocol-keyboard-clear-selected-flags) | A program can turn off selected keyboard features without disturbing the others. |
+| ✅ pass | [Does the terminal answer the keyboard question first?](#kitty-keyboard-protocol-keyboard-detect-before-da1) | Two questions go out together. |
 | ✅ pass | [Distinguishing shortcuts from typed text](#kitty-keyboard-protocol-keyboard-disambiguated-ascii-chords) | Disambiguation gives shortcuts and Escape explicit reports, so programs can distinguish them from characters with the same legacy bytes. |
 | ✅ pass | [Telling Control-I apart from Tab](#kitty-keyboard-protocol-keyboard-disambiguated-control-i) | Control-I and Tab usually send the same character. |
 | ✅ pass | [Telling Escape apart from the start of a command](#kitty-keyboard-protocol-keyboard-disambiguated-escape) | An Escape key can otherwise look like the beginning of a terminal command. |
 | ✅ pass | [When Enter, Tab and Backspace report releases](#kitty-keyboard-protocol-keyboard-editing-key-release-gated) | Turning on event reporting alone does not make the editing keys report releases. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Codes for keys that do not type text](#kitty-keyboard-protocol-keyboard-functional-key-codes) | With ambiguous key encodings turned off, the terminal sends the defined code for each function, navigation, editing or media key.<br>*The two runs did not measure every required step for this rule.* |
+| ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Codes for keys that do not type text](#kitty-keyboard-protocol-keyboard-functional-key-codes) | With ambiguous key encodings turned off, the terminal sends the defined code for each function, navigation, editing or media key. |
 | ✅ pass | [Keeping function-key endings distinct](#kitty-keyboard-protocol-keyboard-functional-key-table) | Not every key report ends in the letter u. |
 | ❌ fail | [Keeping main and alternate screen settings separate](#kitty-keyboard-protocol-keyboard-independent-screen-stacks) | A full-screen program has its own saved keyboard settings, separate from the normal screen. |
 | ❌ fail | [The number pad can report its own keys](#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) | The same number-pad key can type a number or act as navigation. |
@@ -35,7 +36,7 @@ This card covers 35 of the 39 behaviours in [kitty comprehensive keyboard protoc
 | ✅ pass | [Keeping Enter usable with disambiguation](#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | Making ambiguous shortcuts distinct should still let Enter submit a command. |
 | ❌ fail | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands. |
 | ❌ fail | [Traditional editing-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The test could not confirm delivery of the input this check needs.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
 | ❌ fail | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row. |
 | ❌ fail | [Traditional shortcuts on printable keys](#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. |
 | ❌ fail | [Caps Lock and Num Lock in key reports](#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | An escape-code report can name the active locks. |
@@ -48,7 +49,7 @@ This card covers 35 of the 39 behaviours in [kitty comprehensive keyboard protoc
 | ❌ fail | [Saving settings with a temporary empty mask](#kitty-keyboard-protocol-keyboard-push-default-zero) | A program can save the current keyboard settings and temporarily turn all extra features off. |
 | ❌ fail | [Reading the current keyboard settings](#kitty-keyboard-protocol-keyboard-query-current-flags) | Programs can ask which keyboard features are enabled without changing them. |
 | ✅ pass | [Reporting when Escape is released](#kitty-keyboard-protocol-keyboard-release-event) | A program can ask when a key is released, not just when it is pressed. |
-| ❔ not checked yet | [Distinguishing a repeated key from its first press](#kitty-keyboard-protocol-keyboard-repeat-event) | Holding Escape sends a first press, then repeats, then a release.<br>*The test could not confirm delivery of the input this check needs.* |
+| ✅ pass | [Distinguishing a repeated key from its first press](#kitty-keyboard-protocol-keyboard-repeat-event) | Holding Escape sends a first press, then repeats, then a release. |
 | ❌ fail | [Replacing keyboard settings](#kitty-keyboard-protocol-keyboard-replace-flags) | A program can replace its keyboard settings instead of adding to them. |
 | ✅ pass | [How Shift changes a shortcut report](#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | Kitty reports both lowercase i and uppercase I for Ctrl+Shift+I, but only lowercase i for Ctrl+I. |
 | ❌ fail | [Resetting settings after popping past saved levels](#kitty-keyboard-protocol-keyboard-stack-underflow) | Restoring more saved keyboard settings than exist should turn all extra features off. |
@@ -62,7 +63,7 @@ Instead of receiving a typed letter, a program can ask to receive the identity o
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting a letter as a key rather than text on Alacritty in an isolated X11 window (test demo)](../media/3a/3a7927f9b76f2701d8389278b5e049bbe5c085f695def80242a78bb329ac0106.png)
+![Reporting a letter as a key rather than text on Alacritty in an isolated X11 window (test demo)](../media/94/947922f4ecd2eed046135bce2be20884bb2e737e34d379c5eb374a431a319c61.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -70,13 +71,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/all-keys-as-escape/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/all-keys-as-escape` · status verified · tests `kitty-keyboard-protocol/keyboard/all-keys-as-escape#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/all-keys-as-escape` · status verified · tests `kitty-keyboard-protocol/keyboard/all-keys-as-escape#scored` ✅, `kitty-keyboard-protocol/keyboard/all-keys-as-escape#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T204550Z-9d78`, primary cold run of a paired acquisition, recorded 2026-11-16T20:45:50Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-19T150250Z-2067`, single session with resets between cases, recorded 2026-12-19T15:02:50Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -89,7 +90,7 @@ A shortcut can have both an ordinary and a shifted identity. The demo taps Contr
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The shifted identity may be absent; a redundant US base identity is also accepted.
 
-![Including a shifted shortcut identity on Alacritty in an isolated X11 window (test demo)](../media/22/22ef76787b22b57f3cc32dc11f68f496dc40f46da763e963ffa4aabde65c5e78.png)
+![Including a shifted shortcut identity on Alacritty in an isolated X11 window (test demo)](../media/72/72a17aa1a82678eb9fb46c0c2246c54d657cedf1d37279b54c4a1c82d82c66b0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -97,13 +98,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/alternate-key-identity/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/alternate-key-identity` · status verified · tests `kitty-keyboard-protocol/keyboard/alternate-key-identity#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/alternate-key-identity` · status verified · tests `kitty-keyboard-protocol/keyboard/alternate-key-identity#scored` ✅, `kitty-keyboard-protocol/keyboard/alternate-key-identity#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T204550Z-3e65`, primary cold run of a paired acquisition, recorded 2026-11-16T20:45:50Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-19T150250Z-2067`, single session with resets between cases, recorded 2026-12-19T15:02:50Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -116,7 +117,7 @@ A program can ask for both the key identity and the letter it would type in one 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
 
-![Including the typed letter inside a key report on Alacritty in an isolated X11 window (test demo)](../media/ec/ec17e072a50929a021e437cf3747caae09308004180f548b7dd5e378030c0410.png)
+![Including the typed letter inside a key report on Alacritty in an isolated X11 window (test demo)](../media/88/886fee8b2d41f75cf218a45f1adb8692c61b4ebef623383c5132dadcaac57dd8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -124,13 +125,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/associated-text/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/associated-text` · status verified · tests `kitty-keyboard-protocol/keyboard/associated-text#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/associated-text` · status verified · tests `kitty-keyboard-protocol/keyboard/associated-text#scored` ✅, `kitty-keyboard-protocol/keyboard/associated-text#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T204618Z-ae82`, primary cold run of a paired acquisition, recorded 2026-11-16T20:46:18Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-19T150250Z-2067`, single session with resets between cases, recorded 2026-12-19T15:02:50Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -174,21 +175,51 @@ A program can turn off selected keyboard features without disturbing the others.
 
 ![Turning off selected keyboard settings on Alacritty in an isolated X11 window (test demo)](../media/5c/5c2d79dff7c6b32dabb11ba826b42fdbe2566ae2f789f9029707ffd367adcc1e.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected an answer like `ESC [ ? 3 1 u`; it answered `ESC [ ? 0 u`
+- Test *scored*: expected an answer like `ESC [ ? 3 1 u`; it answered `ESC [ ? 0 u`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/clear-selected-flags/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/clear-selected-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/clear-selected-flags#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/clear-selected-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/clear-selected-flags#demo` ❌, `kitty-keyboard-protocol/keyboard/clear-selected-flags#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-16T204618Z-c069`, primary cold run of a paired acquisition, recorded 2026-11-16T20:46:18Z.
 - Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-detect-before-da1"></a>
+
+## ✅ Does the terminal answer the keyboard question first?
+
+Two questions go out together. A terminal that understands the keyboard question should answer it before giving its identity. An identity alone means no keyboard answer was seen within the window.
+
+**What you should see:** The demo shows the two questions in words and the actual reply bytes. Look for a number followed by u before the identity ending in c. Zero is a valid answer.
+
+![Does the terminal answer the keyboard question first? on Alacritty in an isolated X11 window (test demo)](../media/54/54a84fd7e91e985383fa8d306196ba4ebdbc72b58aae84c067283814534f9b8c.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/detect-before-da1/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/detect-before-da1` · status draft · tests `kitty-keyboard-protocol/keyboard/detect-before-da1#scored` ✅, `kitty-keyboard-protocol/keyboard/detect-before-da1#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T123359Z-6fad`, single session with resets between cases, recorded 2026-12-19T12:33:59Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9cbb8e5ed8dab0e67befe6bfa6e2beb0f9ddd6964cc5c3819ec99803765a95bd.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -230,7 +261,7 @@ Control-I and Tab usually send the same character. The demo asks to tell them ap
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Control-I apart from Tab on Alacritty in an isolated X11 window (test demo)](../media/ba/ba28e0d0f3ad749ee297cab0c19e840738876a2c9b5b3c1bb1c734aa103cb977.png)
+![Telling Control-I apart from Tab on Alacritty in an isolated X11 window (test demo)](../media/c4/c4790d89ec4ff4de79572045ab6f45b4b2b6ad5da58a9cd960558abcd5c67085.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -238,13 +269,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/disambiguated-control-i/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/disambiguated-control-i` · status verified · tests `kitty-keyboard-protocol/keyboard/disambiguated-control-i#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/disambiguated-control-i` · status verified · tests `kitty-keyboard-protocol/keyboard/disambiguated-control-i#scored` ✅, `kitty-keyboard-protocol/keyboard/disambiguated-control-i#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T204646Z-1fef`, primary cold run of a paired acquisition, recorded 2026-11-16T20:46:46Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-19T150250Z-2067`, single session with resets between cases, recorded 2026-12-19T15:02:50Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -257,17 +288,22 @@ An Escape key can otherwise look like the beginning of a terminal command. The d
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-*No screenshot was captured for this behaviour in this run.*
+![Telling Escape apart from the start of a command on Alacritty in an isolated X11 window (test demo)](../media/80/8030fdcbcfd26eee17a04c93a9fbc4a6c3a0544525fa92d354d0cf104bd2c884.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/disambiguated-escape/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/disambiguated-escape` · status verified · tests `kitty-keyboard-protocol/keyboard/disambiguated-escape#scored` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/disambiguated-escape` · status verified · tests `kitty-keyboard-protocol/keyboard/disambiguated-escape#scored` ✅, `kitty-keyboard-protocol/keyboard/disambiguated-escape#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T102132Z-7840`, primary cold run of a paired acquisition, recorded 2026-11-17T10:21:32Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5cc63e047d4aea0f6ccc2e5963699b34e5e5741f82437adae3ce7e7524d23b3.
+- Run `2026-12-19T150250Z-2067`, single session with resets between cases, recorded 2026-12-19T15:02:50Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -281,46 +317,55 @@ Turning on event reporting alone does not make the editing keys report releases.
 
 *No screenshot was captured for this behaviour in this run.*
 
+![When Enter, Tab and Backspace report releases on Alacritty in an isolated X11 window (test demo)](../media/73/730a0d37a3ec0599eb92d26a44d7e909445363109c94305be93592b386eda933.png)
+
 Rows expected: 3. Stimuli admitted: 9. Stimuli proven delivered: 9. Rows matched: 3.
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/editing-key-release-gated/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/editing-key-release-gated` · status verified · tests `kitty-keyboard-protocol/keyboard/editing-key-release-gated#enter` ✅, `kitty-keyboard-protocol/keyboard/editing-key-release-gated#tab` ✅, `kitty-keyboard-protocol/keyboard/editing-key-release-gated#backspace` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/editing-key-release-gated` · status verified · tests `kitty-keyboard-protocol/keyboard/editing-key-release-gated#enter` ✅, `kitty-keyboard-protocol/keyboard/editing-key-release-gated#tab` ✅, `kitty-keyboard-protocol/keyboard/editing-key-release-gated#backspace` ✅, `kitty-keyboard-protocol/keyboard/editing-key-release-gated#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-27T094659Z-c9d6`, primary cold run of a paired acquisition, recorded 2026-11-27T09:46:59Z.
 - Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `57a3047647b684b1bea7e24c7fd7c645c4951ec7`
 - Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment efe65e7154dc41ccf57111e6b677790044f7a51987b18927cd64ad86c9397423.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="kitty-keyboard-protocol-keyboard-functional-key-codes"></a>
 
-## ❔ Codes for keys that do not type text
+## ❌ Codes for keys that do not type text
 
 With ambiguous key encodings turned off, the terminal sends the defined code for each function, navigation, editing or media key. The demo uses one key tap: Tap and release F6.
 
 **What you should see:** The gesture is shown above two byte lines. The reference line lists the bytes expected from Kitty, and the captured line lists the bytes the terminal sent. ESC names the escape byte.
 
-![Codes for keys that do not type text on Alacritty in an isolated X11 window (test demo)](../media/70/708f3f59ed7a99e8f5b90f95d78179db961d15db2305420ceea2744f1d59e831.png)
+*No screenshot was captured for this behaviour in this run.*
+
+**What went wrong**
+
+- Test *media-play-pause*: expected the terminal to send `ESC [ 5 7 4 3 0 u`; it sent nothing
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
-Rows expected: 65. Stimuli admitted: 6. Stimuli proven delivered: 6. Rows matched: 6.
-
-The picture has not been compared with an approved picture for this terminal.
+Rows expected: 65. Stimuli admitted: 24. Stimuli proven delivered: 24. Rows matched: 23.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/functional-key-codes/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/functional-key-codes` · status draft · tests `kitty-keyboard-protocol/keyboard/functional-key-codes#media-track-next` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-track-previous` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-record` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#lower-volume` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#raise-volume` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#mute-volume` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/functional-key-codes` · status draft · tests `kitty-keyboard-protocol/keyboard/functional-key-codes#f13` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f14` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f15` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f16` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f17` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f18` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f19` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f20` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f21` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f22` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f23` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f24` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f25` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f26` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f27` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f28` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f29` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f30` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f31` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f32` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f33` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f34` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f35` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-play-pause` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-27T144312Z-228e`, primary cold run of a paired acquisition, recorded 2026-11-27T14:43:12Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment efe65e7154dc41ccf57111e6b677790044f7a51987b18927cd64ad86c9397423.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-12-19T234153Z-9d54`, single cold capture, recorded 2026-12-19T23:41:53Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment c1480b461c7426bca37e830ff8536e1e7e41204472508ee1b1dd8c9ac76dac22.
+- Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-codes#media-play-pause`: expected `(:INPUT (:BYTES 27 91 53 55 52 51 48 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 
 </details>
 
@@ -332,17 +377,22 @@ Not every key report ends in the letter u. The demo taps F3 with unambiguous rep
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-*No screenshot was captured for this behaviour in this run.*
+![Keeping function-key endings distinct on Alacritty in an isolated X11 window (test demo)](../media/ef/ef4b26c0653f115b8dd3b8f11933db4e989b1fb7b850ed456744ddb660e08158.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/functional-key-table/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/functional-key-table` · status verified · tests `kitty-keyboard-protocol/keyboard/functional-key-table#scored` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/functional-key-table` · status verified · tests `kitty-keyboard-protocol/keyboard/functional-key-table#scored` ✅, `kitty-keyboard-protocol/keyboard/functional-key-table#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T101932Z-7d4e`, primary cold run of a paired acquisition, recorded 2026-11-17T10:19:32Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5cc63e047d4aea0f6ccc2e5963699b34e5e5741f82437adae3ce7e7524d23b3.
+- Run `2026-12-19T150250Z-2067`, single session with resets between cases, recorded 2026-12-19T15:02:50Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -356,15 +406,18 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 ![Keeping main and alternate screen settings separate on Alacritty in an isolated X11 window (test demo)](../media/74/7403f70222a30f3819c7727cb48c3809f7141dc01265f498d8034a5eee2257a2.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
+- Test *scored*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/independent-screen-stacks/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/independent-screen-stacks` · status verified · tests `kitty-keyboard-protocol/keyboard/independent-screen-stacks#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/independent-screen-stacks` · status verified · tests `kitty-keyboard-protocol/keyboard/independent-screen-stacks#demo` ❌, `kitty-keyboard-protocol/keyboard/independent-screen-stacks#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -414,7 +467,7 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 
 **Why this could not be scored**
 
-- Test *kp-5*: the test could not confirm delivery of the input this check needs
+- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
@@ -496,29 +549,46 @@ Control changes selected letters, punctuation and digits into control bytes. Som
 
 *No screenshot was captured for this behaviour in this run.*
 
+*No screenshot was captured for this behaviour in this run.*
+
+*No screenshot was captured for this behaviour in this run.*
+
+*No screenshot was captured for this behaviour in this run.*
+
+![Which bytes Control shortcuts send on Alacritty in an isolated X11 window (test demo)](../media/95/95dcf2911a572c7d89786bc8a6530ce13b9e3178609f5a1f3924dff4a149a811.png)
+
 - Test *underscore*: Neither cold run matched the expected response.
 - Test *tilde*: Neither cold run matched the expected response.
 
 **What went wrong**
 
+- Test *digit-0*: expected the terminal to send `0`; it sent nothing
+- Test *question-mark*: expected the terminal to send `ESC [ 4 7 ; 6 u`; it sent `?`
+- Test *at-sign*: expected the terminal to send `ESC [ 5 0 ; 6 u`; it sent `0x00`
+- Test *caret*: expected the terminal to send `ESC [ 5 4 ; 6 u`; it sent `0x1E`
 - Test *underscore*: expected the terminal to send `ESC [ 4 5 ; 6 u`; it sent `0x1F`
 - Test *tilde*: expected the terminal to send `ESC [ 9 6 ; 6 u`; it sent `0x1E`
 
-The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
+Rows expected: 46. Stimuli admitted: 46. Stimuli proven delivered: 46. Rows matched: 40.
 
-Rows expected: 46. Stimuli admitted: 12. Stimuli proven delivered: 12. Rows matched: 10.
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#underscore` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#tilde` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#a` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#b` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#c` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#d` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#e` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#f` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#g` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#h` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#i` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#j` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#slash` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-0` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-1` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-2` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-3` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-4` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-5` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-6` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-7` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-8` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-9` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#bracket-left` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#backslash` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#bracket-right` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#question-mark` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#at-sign` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#caret` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#underscore` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#tilde` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#a` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#b` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#c` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#d` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#e` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#f` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#g` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#h` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#i` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#j` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#k` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#l` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#m` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#n` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#o` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#p` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#q` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#r` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#s` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#t` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#u` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#v` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#w` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#x` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#y` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#z` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#space` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-27T095837Z-3b8c`, primary cold run of a paired acquisition, recorded 2026-11-27T09:58:37Z.
 - Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `57a3047647b684b1bea7e24c7fd7c645c4951ec7`
 - Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment efe65e7154dc41ccf57111e6b677790044f7a51987b18927cd64ad86c9397423.
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-0`: expected `(:INPUT (:BYTES 48))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#question-mark`: expected `(:INPUT (:BYTES 27 91 52 55 59 54 117))`; input bytes `? (fail) [hex: 3F] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#at-sign`: expected `(:INPUT (:BYTES 27 91 53 48 59 54 117))`; input bytes `0x00 (fail) [hex: 00] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#caret`: expected `(:INPUT (:BYTES 27 91 53 52 59 54 117))`; input bytes `0x1E (fail) [hex: 1E] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#underscore`: expected `(:INPUT (:BYTES 27 91 52 53 59 54 117))`; input bytes `0x1F (fail) [hex: 1F] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#tilde`: expected `(:INPUT (:BYTES 27 91 57 54 59 54 117))`; input bytes `0x1E (fail) [hex: 1E] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -566,7 +636,7 @@ Making ambiguous shortcuts distinct should still let Enter submit a command. The
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping Enter usable with disambiguation on Alacritty in an isolated X11 window (test demo)](../media/ad/ad2701996d280dcd443588f1bce727f04e367a48a6374c384dc683a09d144911.png)
+![Keeping Enter usable with disambiguation on Alacritty in an isolated X11 window (test demo)](../media/92/929637d5bbd5e293fd1328135ff900389e8181fbed9e0fcf21a70fc866c7ad13.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -574,13 +644,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-enter-exception/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-enter-exception` · status verified · tests `kitty-keyboard-protocol/keyboard/legacy-enter-exception#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-enter-exception` · status verified · tests `kitty-keyboard-protocol/keyboard/legacy-enter-exception#scored` ✅, `kitty-keyboard-protocol/keyboard/legacy-enter-exception#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T204741Z-7b34`, primary cold run of a paired acquisition, recorded 2026-11-16T20:47:41Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-19T150250Z-2067`, single session with resets between cases, recorded 2026-12-19T15:02:50Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -608,7 +678,7 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 **Why this could not be scored**
 
-- Test *end*: the test could not confirm delivery of the input this check needs
+- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
@@ -677,34 +747,30 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional function-key reports on Alacritty in an isolated X11 window (test demo)](../media/d2/d28832911d3fd0db8d8aa556e863a272f959a2b5d2cdf53da9d1844a8cee40a1.png)
-
-- Test *f11*: This terminal's own key description (terminfo) has no entry for this chord, so there were no expected bytes to compare.
-- Test *f12*: This terminal's own key description (terminfo) has no entry for this chord, so there were no expected bytes to compare.
+*No screenshot was captured for this behaviour in this run.*
 
 **Why this could not be scored**
 
-- Test *f11*: the test could not confirm delivery of the input this check needs
-- Test *f12*: the test could not confirm delivery of the input this check needs
+- Test *f1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f2*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f3*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
-Rows expected: 12. Stimuli admitted: 12. Stimuli proven delivered: 12. Rows matched: 0.
-
-The picture has not been compared with an approved picture for this terminal.
+Rows expected: 12. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f11` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f12` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f3` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-27T101344Z-ff0c`, primary cold run of a paired acquisition, recorded 2026-11-27T10:13:44Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `57a3047647b684b1bea7e24c7fd7c645c4951ec7`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment efe65e7154dc41ccf57111e6b677790044f7a51987b18927cd64ad86c9397423.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f11`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f12`: No pinned terminfo bytes for this key chord
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-12-19T123359Z-6fad`, single session with resets between cases, recorded 2026-12-19T12:33:59Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9cbb8e5ed8dab0e67befe6bfa6e2beb0f9ddd6964cc5c3819ec99803765a95bd.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f3`: No pinned terminfo bytes for this key chord
 
 </details>
 
@@ -875,7 +941,7 @@ A key report can identify several held modifier keys together. The demo taps Con
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Combining Shift and Control in a key report on Alacritty in an isolated X11 window (test demo)](../media/e4/e41207010a85dfe49d38c402094c058ef252edd0a17158a58383406725a13cde.png)
+![Combining Shift and Control in a key report on Alacritty in an isolated X11 window (test demo)](../media/df/dfa7336dfc377719de99c564f82b953ca175777112f8fb8b3b0b0fb909f24eb6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -883,13 +949,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/modifier-mask/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/modifier-mask` · status verified · tests `kitty-keyboard-protocol/keyboard/modifier-mask#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/modifier-mask` · status verified · tests `kitty-keyboard-protocol/keyboard/modifier-mask#scored` ✅, `kitty-keyboard-protocol/keyboard/modifier-mask#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T204739Z-fb52`, primary cold run of a paired acquisition, recorded 2026-11-16T20:47:39Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-19T150250Z-2067`, single session with resets between cases, recorded 2026-12-19T15:02:50Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -904,15 +970,18 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 ![Restoring several saved settings at once on Alacritty in an isolated X11 window (test demo)](../media/9d/9d134742f2c216ff9e58af88bbddab46c2e6f7211b40c4e1261fc0bda7f905e7.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
+- Test *scored*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/multi-pop/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/multi-pop` · status verified · tests `kitty-keyboard-protocol/keyboard/multi-pop#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/multi-pop` · status verified · tests `kitty-keyboard-protocol/keyboard/multi-pop#demo` ❌, `kitty-keyboard-protocol/keyboard/multi-pop#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -933,15 +1002,18 @@ Programs can save settings inside other temporary settings, like putting one boo
 
 ![Restoring nested keyboard settings in order on Alacritty in an isolated X11 window (test demo)](../media/e3/e31f2cb139a75083680b732d8022b7c01d9b342f07cf2d8016b9ceeab0b8729d.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
+- Test *scored*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/nested-stack/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/nested-stack` · status verified · tests `kitty-keyboard-protocol/keyboard/nested-stack#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/nested-stack` · status verified · tests `kitty-keyboard-protocol/keyboard/nested-stack#demo` ❌, `kitty-keyboard-protocol/keyboard/nested-stack#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -962,15 +1034,18 @@ A program can enable additional keyboard features without losing those already e
 
 ![Adding keyboard settings without clearing others on Alacritty in an isolated X11 window (test demo)](../media/b0/b090f9db07e50294b07eca08dd4802f9f5a5f5e147eb8a78e005d1e8e8071001.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
+- Test *scored*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/or-flags/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/or-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/or-flags#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/or-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/or-flags#demo` ❌, `kitty-keyboard-protocol/keyboard/or-flags#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -991,15 +1066,18 @@ A program can restore its last saved keyboard settings. The demo saves setting 1
 
 ![Restoring one saved keyboard setting on Alacritty in an isolated X11 window (test demo)](../media/55/5573a780bcc9775d6d261f421dc5b0f5bba1ede86facffbacd74a0b4aa4b1f96.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
+- Test *scored*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/pop-default-one/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/pop-default-one` · status verified · tests `kitty-keyboard-protocol/keyboard/pop-default-one#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/pop-default-one` · status verified · tests `kitty-keyboard-protocol/keyboard/pop-default-one#demo` ❌, `kitty-keyboard-protocol/keyboard/pop-default-one#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1020,15 +1098,18 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 ![Saving settings with a temporary empty mask on Alacritty in an isolated X11 window (test demo)](../media/f5/f554ab630b12561cd4e8e868af298c27c696c49616771362e87cf89c811bea1f.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected an answer like `ESC [ ? 9 u`; it answered `ESC [ ? 0 u`
+- Test *scored*: expected an answer like `ESC [ ? 9 u`; it answered `ESC [ ? 0 u`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/push-default-zero/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/push-default-zero` · status verified · tests `kitty-keyboard-protocol/keyboard/push-default-zero#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/push-default-zero` · status verified · tests `kitty-keyboard-protocol/keyboard/push-default-zero#demo` ❌, `kitty-keyboard-protocol/keyboard/push-default-zero#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1049,15 +1130,18 @@ Programs can ask which keyboard features are enabled without changing them. The 
 
 ![Reading the current keyboard settings on Alacritty in an isolated X11 window (test demo)](../media/79/792d87918d092c213824b33b095f226596d6aaa2122dc3580789e5e1554dcf2e.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected an answer like `ESC [ ? 9 u`; it answered `ESC [ ? 0 u`
+- Test *scored*: expected an answer like `ESC [ ? 9 u`; it answered `ESC [ ? 0 u`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/query-current-flags/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/query-current-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/query-current-flags#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/query-current-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/query-current-flags#demo` ❌, `kitty-keyboard-protocol/keyboard/query-current-flags#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1076,7 +1160,7 @@ A program can ask when a key is released, not just when it is pressed. The demo 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting when Escape is released on Alacritty in an isolated X11 window (test demo)](../media/86/86eb85bd1ec0dd344348cebf4ca21b6cdcb8aa81ec904621b87f4961e033abaa.png)
+![Reporting when Escape is released on Alacritty in an isolated X11 window (test demo)](../media/7c/7c61a1dd1eecc1d7bccf8804d666d606e625c4c5d569bb85cd692290c701a45c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1084,45 +1168,40 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/release-event/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/release-event` · status verified · tests `kitty-keyboard-protocol/keyboard/release-event#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/release-event` · status verified · tests `kitty-keyboard-protocol/keyboard/release-event#scored` ✅, `kitty-keyboard-protocol/keyboard/release-event#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T204927Z-0ff7`, primary cold run of a paired acquisition, recorded 2026-11-16T20:49:27Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-19T150250Z-2067`, single session with resets between cases, recorded 2026-12-19T15:02:50Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment acff8d35e4d0673e1dfcb88cbacdd85f606e4f06025d21ffebce59127fe0c6f6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="kitty-keyboard-protocol-keyboard-repeat-event"></a>
 
-## ❔ Distinguishing a repeated key from its first press
+## ✅ Distinguishing a repeated key from its first press
 
 Holding Escape sends a first press, then repeats, then a release. With event types enabled a program can tell them apart. The library cross-check encodes explicit events; it does not measure a physical hold.
 
 **What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
 
-![Distinguishing a repeated key from its first press on Alacritty in an isolated X11 window (test demo)](../media/fb/fba4fbb1aa241696d89896d8bbb60eae28f40d644ffee9c4b66e3c9d7153ba67.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not confirm delivery of the input this check needs
+![Distinguishing a repeated key from its first press on Alacritty in an isolated X11 window (test demo)](../media/a4/a43dcf356ea48adda3b6c8f460a437462c09c28b4aea406dd493986e7aa84994.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/repeat-event/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/repeat-event` · status draft · tests `kitty-keyboard-protocol/keyboard/repeat-event#demo` ❔</sub>
+<sub>`kitty-keyboard-protocol/keyboard/repeat-event` · status draft · tests `kitty-keyboard-protocol/keyboard/repeat-event#scored` ✅, `kitty-keyboard-protocol/keyboard/repeat-event#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T204926Z-c393`, primary cold run of a paired acquisition, recorded 2026-11-16T20:49:26Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
-- Note from test `kitty-keyboard-protocol/keyboard/repeat-event#demo`: Controller action capability :KEY-REPEAT is unavailable
+- Run `2026-12-19T112548Z-5f06`, single cold capture, recorded 2026-12-19T11:25:48Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment fabb9f1e8484a3b21ebdd2f058fa72a5d107dca961f8da1565766ffbcd60a064.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1137,15 +1216,18 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 ![Replacing keyboard settings on Alacritty in an isolated X11 window (test demo)](../media/f4/f43bcf09f22869aa05d6b1c3374ff99531f2b08b78ecdfc194cb158eb9922495.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected an answer like `ESC [ ? 3 1 u`; it answered `ESC [ ? 0 u`
+- Test *scored*: expected an answer like `ESC [ ? 3 1 u`; it answered `ESC [ ? 0 u`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/replace-flags/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/replace-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/replace-flags#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/replace-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/replace-flags#demo` ❌, `kitty-keyboard-protocol/keyboard/replace-flags#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1195,15 +1277,18 @@ Restoring more saved keyboard settings than exist should turn all extra features
 
 ![Resetting settings after popping past saved levels on Alacritty in an isolated X11 window (test demo)](../media/d8/d8b98a85f10011d94794cce95dff84abcd06fda4853f4bdb7737cfdd25a2bcff.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **What went wrong**
 
 - Test *demo*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
+- Test *scored*: expected an answer like `ESC [ ? 1 u`; it answered `ESC [ ? 0 u`
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/stack-underflow/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/stack-underflow` · status verified · tests `kitty-keyboard-protocol/keyboard/stack-underflow#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/stack-underflow` · status verified · tests `kitty-keyboard-protocol/keyboard/stack-underflow#demo` ❌, `kitty-keyboard-protocol/keyboard/stack-underflow#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1272,8 +1357,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-keyboard-protocol | 38.2% (13/34) | 97.1% (34/35) | 35 | 13 | 21 | 0 | 0 | 1 | 0 | 0 |
-| kitty-keyboard-protocol (own) | 38.2% (13/34) | 97.1% (34/35) | 35 | 13 | 21 | 0 | 0 | 1 | 0 | 0 |
+| kitty-keyboard-protocol | 41.7% (15/36) | 100% (36/36) | 36 | 15 | 21 | 0 | 0 | 0 | 0 | 0 |
+| kitty-keyboard-protocol (own) | 41.7% (15/36) | 100% (36/36) | 36 | 15 | 21 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1286,10 +1371,74 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-19T234153Z-9d54`: single cold capture · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T150250Z-2067`: single session with resets between cases · no level limit · 9 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T123359Z-6fad`: single session with resets between cases · no level limit · 2 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T112548Z-5f06`: single cold capture · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-27T145613Z-4548`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
@@ -1354,22 +1503,6 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-27T144312Z-228e`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-27T143602Z-8147`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
@@ -1387,22 +1520,6 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-27T102631Z-8588`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-27T101344Z-ff0c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -1450,7 +1567,23 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-27T100328Z-c977`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-11-27T100328Z-c977`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-27T100100Z-ceb2`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -1482,7 +1615,23 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-27T094959Z-684b`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-11-27T095532Z-96df`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-27T094959Z-684b`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -1499,38 +1648,6 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-27T094659Z-c9d6`: primary cold run of a paired acquisition · no level limit · 2 behaviours
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-17T102132Z-7840`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-17T101932Z-7d4e`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -1578,23 +1695,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T204927Z-0ff7`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T204926Z-c393`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-11-16T204935Z-d65a`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -1642,6 +1743,38 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T204849Z-7db2`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T204846Z-350d`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-16T204834Z-5376`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
@@ -1659,6 +1792,22 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-16T204833Z-1cef`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T204821Z-3fd7`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -1706,7 +1855,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T204741Z-7b34`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-11-16T204759Z-065c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -1722,7 +1871,23 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T204739Z-fb52`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-11-16T204757Z-de85`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T204734Z-d8d8`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -1754,7 +1919,23 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T204646Z-1fef`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-11-16T204710Z-205d`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T204705Z-db36`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -1786,39 +1967,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T204618Z-ae82`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T204550Z-9d78`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T204550Z-3e65`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-11-16T204615Z-5101`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -1843,16 +1992,39 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 
 | test | expected | got |
 |---|---|---|
-| `kitty-keyboard-protocol/keyboard/modifier-as-key#both-control-keys` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#media-play-pause` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/replace-flags#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/stack-underflow#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/stack-underflow#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/push-default-zero#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/query-current-flags#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/replace-flags#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/query-current-flags#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/or-flags#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/pop-default-one#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/pop-default-one#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/multi-pop#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/nested-stack#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/push-default-zero#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/nested-stack#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/or-flags#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/independent-screen-stacks#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/multi-pop#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/independent-screen-stacks#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/clear-selected-flags#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/clear-selected-flags#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#insert` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-down` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-up` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f10` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f11` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f12` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f4` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f5` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f6` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f7` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f8` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f9` | unobservable | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#a` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#apostrophe` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#backslash` | fail | missing |
@@ -1894,32 +2066,15 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#x` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#y` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#z` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f10` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f3` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f4` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f5` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f6` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f7` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f8` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f9` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#insert` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-down` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-up` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#at-sign` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#caret` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-0` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#question-mark` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/replace-flags#demo` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/stack-underflow#demo` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/push-default-zero#demo` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/query-current-flags#demo` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/or-flags#demo` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/pop-default-one#demo` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/multi-pop#demo` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/nested-stack#demo` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/independent-screen-stacks#demo` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/clear-selected-flags#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/modifier-as-key#both-control-keys` | fail | missing |
 
 Prerequisite-blocked: 0. These cases did not execute; they are neither passes nor measured terminal failures.

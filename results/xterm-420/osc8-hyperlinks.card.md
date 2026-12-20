@@ -45,9 +45,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T141357Z-eb78`, primary cold run of a paired acquisition, recorded 2026-12-01T14:13:57Z, level limit 4.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
+- Run `2026-12-19T121305Z-5798`, single session with resets between cases, recorded 2026-12-19T12:13:05Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment eeff75a5752ce7041359fc3b431c578e562b7f5a942a8c311935eb21287e5248.
 - Note from test `osc8-hyperlinks/cells/close-already-closed#scored`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -77,9 +77,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T141357Z-eb78`, primary cold run of a paired acquisition, recorded 2026-12-01T14:13:57Z, level limit 4.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
+- Run `2026-12-19T121305Z-5798`, single session with resets between cases, recorded 2026-12-19T12:13:05Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment eeff75a5752ce7041359fc3b431c578e562b7f5a942a8c311935eb21287e5248.
 - Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#scored`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -109,9 +109,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T141357Z-eb78`, primary cold run of a paired acquisition, recorded 2026-12-01T14:13:57Z, level limit 4.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
+- Run `2026-12-19T121305Z-5798`, single session with resets between cases, recorded 2026-12-19T12:13:05Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment eeff75a5752ce7041359fc3b431c578e562b7f5a942a8c311935eb21287e5248.
 - Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -141,9 +141,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T141357Z-eb78`, primary cold run of a paired acquisition, recorded 2026-12-01T14:13:57Z, level limit 4.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
+- Run `2026-12-19T121305Z-5798`, single session with resets between cases, recorded 2026-12-19T12:13:05Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment eeff75a5752ce7041359fc3b431c578e562b7f5a942a8c311935eb21287e5248.
 - Note from test `osc8-hyperlinks/cells/overwrite-clears-link#scored`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -158,7 +158,7 @@ The demo writes A, asks for a link on B, then closes the link setting and writes
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-![Link instructions stay invisible on xterm acting as a VT420 (test demo)](../media/24/240e4d6c0d0ad6351baf67053c4fd771706152ac4d88468ac27b980f1af92060.png)
+![Link instructions stay invisible on xterm acting as a VT420 (test demo)](../media/94/94979dd59264f4233629dc8488bff5995f6eae7f42b63a159047a11f3def43b0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -166,13 +166,14 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/osc8-hyperlinks/parser/st-keeps-control-text-invisible/README.md)
 
-<sub>`osc8-hyperlinks/parser/st-keeps-control-text-invisible` · status draft · tests `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo` ✅</sub>
+<sub>`osc8-hyperlinks/parser/st-keeps-control-text-invisible` · status draft · tests `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored` ✅, `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T162936Z-5288`, primary cold run of a paired acquisition, recorded 2026-11-18T16:29:36Z, level limit 4.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment bf3b8f3d1ac159e5ea991673983162b08f9a7191375501807410e34a69c7714a.
+- Run `2026-12-19T121305Z-5798`, single session with resets between cases, recorded 2026-12-19T12:13:05Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment eeff75a5752ce7041359fc3b431c578e562b7f5a942a8c311935eb21287e5248.
+- Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored`: Readback: screen checksum (DECRQCRA)
 - Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -210,11 +211,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T141357Z-eb78`: primary cold run of a paired acquisition · level limit 4 · 4 behaviours
+- Run `2026-12-19T121305Z-5798`: single session with resets between cases · no level limit · 5 behaviours
 - device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>41;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -226,33 +227,12 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
 - screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
-- level limit (--max-level): `4`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- This run was limited to what a genuine DEC Level 4 terminal can answer (--max-level 4), whatever this terminal answers beyond that.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-18T162936Z-5288`: primary cold run of a paired acquisition · level limit 4 · 1 behaviour
-- device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>41;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 4
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- level limit (--max-level): `4`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- This run was limited to what a genuine DEC Level 4 terminal can answer (--max-level 4), whatever this terminal answers beyond that.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 
 </details>

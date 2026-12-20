@@ -35,17 +35,17 @@ Programs can draw pictures at the text cursor. This test clears the screen, hide
 
 ![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test scored)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test scored)](../media/45/4512602381a779d448ec4cf9a49500b8fc24d64db61ae64a368a56460ed36426.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test scored)](../media/dc/dcfcc47d260b5f72cadca2405c6d4e3a54ed8e1b5664370ab17fcb42f1f8836b.png)
 
-![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test scored)](../media/31/316c25187f02870fb2eaac12a6fbee2560fa1d5a30599879b4567f6fb88a141a.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test scored)](../media/ff/ff5658f9ea8f87507b1cec0bd7867540b420a5f63ed4eac159f628eb3ca7ce3b.png)
 
 ![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test scored)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
 ![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test demo)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
-![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test demo)](../media/de/dedd3ecdea6b2a2f17dbfaf54b05731d4f8efe056d20892f1f13bf99c0ed0ac9.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test demo)](../media/d8/d8713709e7a883ce7f7300ad8285599d4435c72c161ac679378e3b1980806338.png)
 
-![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test demo)](../media/6d/6d6fc5be945adf61c8d2e2226445051df2274c839bd2e4a3c3b49796f86f10da.png)
+![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test demo)](../media/76/761021778b8d2dda9632e8bcdbe2924491fc2248c4de10bbfddc1205a716c17e.png)
 
 ![Red, green and blue squares on an otherwise blank screen on xterm acting as an eight-bit VT220 (test demo)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
 
@@ -72,9 +72,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T105026Z-f45a`, primary cold run of a paired acquisition, recorded 2026-12-17T10:50:26Z, level limit 2.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `79926c90103bbbd6c857992f37519ac7bcf378f0`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1b1a8d234728888d3162d0c657e2b09d542265910ea246f3dc2c8784a91ab11d.
+- Run `2026-12-19T115633Z-4912`, single session with resets between cases, recorded 2026-12-19T11:56:33Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c92eb541f15bb37d88747b762d466beb3c06b41dfcf1a03ce311066f2173915f.
 - Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: No placement pixels changed and no graphics reply preceded the answered DA1 sentinel
 - Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: No placement pixels changed and no graphics reply preceded the answered DA1 sentinel
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -92,23 +92,25 @@ A program can send one red dot as a trial picture. The terminal should report th
 
 **What you should see:** The picture trial is invisible. Expected reply and Observed reply should both identify the trial image and end in OK. The terminal is also asked to identify itself after the trial so a missing graphics reply cannot leave the program waiting indefinitely.
 
-![Trying a tiny picture without keeping it on xterm acting as an eight-bit VT220 (test demo)](../media/7b/7b32203de976b4e47a155f736e34822d4281a4ab4978703c3c8da1115d97eca2.png)
+![Trying a tiny picture without keeping it on xterm acting as an eight-bit VT220 (test demo)](../media/96/96f532df78df386369dc4c860b33dca0862eca43382cd501a5b75c8166002b74.png)
 
 **What went wrong**
 
+- Test *scored*: the terminal did not answer at all, so it does not support this
 - Test *demo*: the terminal did not answer at all, so it does not support this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/query-rgb-replies/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/query-rgb-replies` · status verified · tests `kitty-graphics-protocol/graphics/query-rgb-replies#demo` 🚫</sub>
+<sub>`kitty-graphics-protocol/graphics/query-rgb-replies` · status verified · tests `kitty-graphics-protocol/graphics/query-rgb-replies#scored` 🚫, `kitty-graphics-protocol/graphics/query-rgb-replies#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T115414Z-77da`, primary cold run of a paired acquisition, recorded 2026-11-18T11:54:14Z, level limit 2.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment aa925d49c1cb7a392847595eac7f97778d20a185b8a3fa02067e01b2c2e01050.
+- Run `2026-12-19T115633Z-4912`, single session with resets between cases, recorded 2026-12-19T11:56:33Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c92eb541f15bb37d88747b762d466beb3c06b41dfcf1a03ce311066f2173915f.
+- Note from test `kitty-graphics-protocol/graphics/query-rgb-replies#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/query-rgb-replies#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -122,23 +124,25 @@ A picture request cannot name both an exact image and an image number. This tria
 
 **What you should see:** No picture should be drawn. Expected reply names EINVAL, and Observed reply should begin with the same identifier fields and EINVAL error name. Any explanation after the error name can differ or be absent.
 
-![Rejecting two conflicting picture identifiers on xterm acting as an eight-bit VT220 (test demo)](../media/8b/8bbe61718399df54b162024df72371e06e65215b86a5b602f724d2e13944bf65.png)
+![Rejecting two conflicting picture identifiers on xterm acting as an eight-bit VT220 (test demo)](../media/7e/7eddc395823d0ade5a5d35576a421d41750ac60cf907eeb7b33ec92a104000c2.png)
 
 **What went wrong**
 
+- Test *scored*: the terminal did not answer at all, so it does not support this
 - Test *demo*: the terminal did not answer at all, so it does not support this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix` · status verified · tests `kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix#demo` 🚫</sub>
+<sub>`kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix` · status verified · tests `kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix#scored` 🚫, `kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T115504Z-49d4`, primary cold run of a paired acquisition, recorded 2026-11-18T11:55:04Z, level limit 2.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment aa925d49c1cb7a392847595eac7f97778d20a185b8a3fa02067e01b2c2e01050.
+- Run `2026-12-19T115633Z-4912`, single session with resets between cases, recorded 2026-12-19T11:56:33Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c92eb541f15bb37d88747b762d466beb3c06b41dfcf1a03ce311066f2173915f.
+- Note from test `kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -152,23 +156,25 @@ Trying a picture is different from saving it. After a successful trial, this pro
 
 **What you should see:** No picture should be drawn. The trial first receives OK. Expected reply then names ENOENT for the attempted display, and Observed reply should start with that same image, placement and error name.
 
-![A trial picture is not saved for later display on xterm acting as an eight-bit VT220 (test demo)](../media/d2/d2fce8e72d1f9eb19d3feacfd1e6f9dde2703ac20b9238ce716895fc2a5bc56c.png)
+![A trial picture is not saved for later display on xterm acting as an eight-bit VT220 (test demo)](../media/d2/d2a522a30a0f8b737efb959a6d9966d84d94dbb713401149571b02259d37095c.png)
 
 **What went wrong**
 
+- Test *scored*: the terminal did not answer at all, so it does not support this
 - Test *demo*: the terminal did not answer at all, so it does not support this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/query-does-not-store/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/query-does-not-store` · status verified · tests `kitty-graphics-protocol/graphics/query-does-not-store#demo` 🚫</sub>
+<sub>`kitty-graphics-protocol/graphics/query-does-not-store` · status verified · tests `kitty-graphics-protocol/graphics/query-does-not-store#scored` 🚫, `kitty-graphics-protocol/graphics/query-does-not-store#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T115553Z-785a`, primary cold run of a paired acquisition, recorded 2026-11-18T11:55:53Z, level limit 2.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment aa925d49c1cb7a392847595eac7f97778d20a185b8a3fa02067e01b2c2e01050.
+- Run `2026-12-19T115633Z-4912`, single session with resets between cases, recorded 2026-12-19T11:56:33Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c92eb541f15bb37d88747b762d466beb3c06b41dfcf1a03ce311066f2173915f.
+- Note from test `kitty-graphics-protocol/graphics/query-does-not-store#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/query-does-not-store#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -182,23 +188,25 @@ Programs can upload a small picture now and display it later. This trial sends a
 
 **What you should see:** Only the text labels should be visible; this is a save-only request, not a display request. Expected reply and Observed reply should identify the saved image and end in OK. This reply check does not prove that a picture can be drawn.
 
-![Saving a picture without asking to show it on xterm acting as an eight-bit VT220 (test demo)](../media/c6/c62866e9939f13faa499a0bff1e4f9696fa264ed58b2d4592a83a28d18e3a807.png)
+![Saving a picture without asking to show it on xterm acting as an eight-bit VT220 (test demo)](../media/59/591a550022ad56e214d772fbda3e13faed9d6517039e680c827876bc299ddec9.png)
 
 **What went wrong**
 
+- Test *scored*: the terminal did not answer at all, so it does not support this
 - Test *demo*: the terminal did not answer at all, so it does not support this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/transmission-acknowledged/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/transmission-acknowledged` · status verified · tests `kitty-graphics-protocol/graphics/transmission-acknowledged#demo` 🚫</sub>
+<sub>`kitty-graphics-protocol/graphics/transmission-acknowledged` · status verified · tests `kitty-graphics-protocol/graphics/transmission-acknowledged#scored` 🚫, `kitty-graphics-protocol/graphics/transmission-acknowledged#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T115643Z-27c7`, primary cold run of a paired acquisition, recorded 2026-11-18T11:56:43Z, level limit 2.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment aa925d49c1cb7a392847595eac7f97778d20a185b8a3fa02067e01b2c2e01050.
+- Run `2026-12-19T115633Z-4912`, single session with resets between cases, recorded 2026-12-19T11:56:33Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c92eb541f15bb37d88747b762d466beb3c06b41dfcf1a03ce311066f2173915f.
+- Note from test `kitty-graphics-protocol/graphics/transmission-acknowledged#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/transmission-acknowledged#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -212,23 +220,25 @@ After saving a two-by-two red picture, the program asks to put it at a labelled 
 
 **What you should see:** A tiny red square should sit at row 12, column 10, immediately below the location label. Expected reply and Observed reply should end in OK and name the same image and placement. The scored claim here is the reply, not the square appearance.
 
-![Acknowledging a request to show a saved red square on xterm acting as an eight-bit VT220 (test demo)](../media/63/63cc676ea8676a4d6179b9f1c7579d0a3ea570edc27914902cc5293ce1a1f3a1.png)
+![Acknowledging a request to show a saved red square on xterm acting as an eight-bit VT220 (test demo)](../media/bb/bb0843584d22f2d287912c11f2bf8410ba47a84df2ed168e3a7af05d8b7817f4.png)
 
 **What went wrong**
 
+- Test *scored*: the terminal did not answer at all, so it does not support this
 - Test *demo*: the terminal did not answer at all, so it does not support this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/placement-acknowledged/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/placement-acknowledged` · status verified · tests `kitty-graphics-protocol/graphics/placement-acknowledged#demo` 🚫</sub>
+<sub>`kitty-graphics-protocol/graphics/placement-acknowledged` · status verified · tests `kitty-graphics-protocol/graphics/placement-acknowledged#scored` 🚫, `kitty-graphics-protocol/graphics/placement-acknowledged#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T115732Z-407d`, primary cold run of a paired acquisition, recorded 2026-11-18T11:57:32Z, level limit 2.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment aa925d49c1cb7a392847595eac7f97778d20a185b8a3fa02067e01b2c2e01050.
+- Run `2026-12-19T115633Z-4912`, single session with resets between cases, recorded 2026-12-19T11:56:33Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c92eb541f15bb37d88747b762d466beb3c06b41dfcf1a03ce311066f2173915f.
+- Note from test `kitty-graphics-protocol/graphics/placement-acknowledged#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/placement-acknowledged#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -242,23 +252,25 @@ An application may accidentally request an image the terminal does not have. The
 
 **What you should see:** No picture should be drawn. Expected reply names ENOENT for the requested picture and placement, and Observed reply should begin with those same identifiers and error name. The explanation after the colon is not prescribed.
 
-![Asking for a picture that was never saved on xterm acting as an eight-bit VT220 (test demo)](../media/56/56e4e6db4131e6199b9f1c9864840ec4c63ab867f15c93b3b2f4b1a59dab2566.png)
+![Asking for a picture that was never saved on xterm acting as an eight-bit VT220 (test demo)](../media/7b/7b27f3f591fe7a6bbdd3269f45553ff058b74c461c3f9b18731ea61e3e27da34.png)
 
 **What went wrong**
 
+- Test *scored*: the terminal did not answer at all, so it does not support this
 - Test *demo*: the terminal did not answer at all, so it does not support this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/missing-image-enoent/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/missing-image-enoent` · status verified · tests `kitty-graphics-protocol/graphics/missing-image-enoent#demo` 🚫</sub>
+<sub>`kitty-graphics-protocol/graphics/missing-image-enoent` · status verified · tests `kitty-graphics-protocol/graphics/missing-image-enoent#scored` 🚫, `kitty-graphics-protocol/graphics/missing-image-enoent#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T115820Z-4268`, primary cold run of a paired acquisition, recorded 2026-11-18T11:58:20Z, level limit 2.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment aa925d49c1cb7a392847595eac7f97778d20a185b8a3fa02067e01b2c2e01050.
+- Run `2026-12-19T115633Z-4912`, single session with resets between cases, recorded 2026-12-19T11:56:33Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c92eb541f15bb37d88747b762d466beb3c06b41dfcf1a03ce311066f2173915f.
+- Note from test `kitty-graphics-protocol/graphics/missing-image-enoent#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/missing-image-enoent#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -272,23 +284,25 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 
 **What you should see:** No picture should remain or appear. The upload first receives OK. After deletion, Expected reply names ENOENT for the display attempt, and Observed reply should begin with the same identifiers and error name.
 
-![Removing a saved picture so it cannot be shown again on xterm acting as an eight-bit VT220 (test demo)](../media/a2/a2b29eb1f7b3a99f3792626946f3de92ae9c8e8495039226841fdd9925036451.png)
+![Removing a saved picture so it cannot be shown again on xterm acting as an eight-bit VT220 (test demo)](../media/9a/9a14fcb98bdec3f9e4fb34a94f22b1f0cff39400298c7eee15f0241f6bea34e4.png)
 
 **What went wrong**
 
+- Test *scored*: the terminal did not answer at all, so it does not support this
 - Test *demo*: the terminal did not answer at all, so it does not support this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/delete-frees-image/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/delete-frees-image` · status verified · tests `kitty-graphics-protocol/graphics/delete-frees-image#demo` 🚫</sub>
+<sub>`kitty-graphics-protocol/graphics/delete-frees-image` · status verified · tests `kitty-graphics-protocol/graphics/delete-frees-image#scored` 🚫, `kitty-graphics-protocol/graphics/delete-frees-image#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T115909Z-1ce4`, primary cold run of a paired acquisition, recorded 2026-11-18T11:59:09Z, level limit 2.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment aa925d49c1cb7a392847595eac7f97778d20a185b8a3fa02067e01b2c2e01050.
+- Run `2026-12-19T115633Z-4912`, single session with resets between cases, recorded 2026-12-19T11:56:33Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c92eb541f15bb37d88747b762d466beb3c06b41dfcf1a03ce311066f2173915f.
+- Note from test `kitty-graphics-protocol/graphics/delete-frees-image#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/delete-frees-image#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -326,11 +340,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-17T105026Z-f45a`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
+- Run `2026-12-19T115633Z-4912`: single session with resets between cases · no level limit · 8 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -342,139 +356,11 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:unanswered`
 - screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
-- level limit (--max-level): `2`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T115909Z-1ce4`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T115820Z-4268`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T115732Z-407d`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T115643Z-27c7`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T115553Z-785a`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T115504Z-49d4`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T115414Z-77da`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
 
 </details>

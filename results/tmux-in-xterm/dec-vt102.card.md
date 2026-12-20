@@ -2,15 +2,15 @@
 
 The tmux terminal multiplexer running in the "xterm acting as a VT102" window. tmux keeps its own copy of the screen and redraws it through xterm, so these results show how tmux handles what programs send, not how xterm does.
 
-The newest results recorded outcomes for 107 behaviours: 75 pass, 14 fail, 1 unsupported, 17 unobservable. Of the unobservable ones: 10 blocked by another check, 7 not checked yet.
+The newest results counted 115 behaviours: 75 pass, 18 fail, 1 unsupported, 21 unobservable. 1 more was measured only in part and is not counted. Of the unobservable ones: 10 blocked by another check, 11 not checked yet.
 
-<sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 75 awaiting re-verification; 1 draft.</sub>
+<sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 75 awaiting re-verification; 10 draft.</sub>
 
 <sub>ttest scorecard · terminal `tmux-in-xterm` 3.8 · standard `dec-vt102`</sub>
 
 Scope: declared claim.
 
-This card covers 107 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 22 have not been run on tmux inside xterm for this card.
+This card covers 115 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). 1 more was measured only in part and is not counted. The remaining 13 have not been run on tmux inside xterm for this card.
 
 ## Summary
 
@@ -81,6 +81,8 @@ This card covers 107 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Erasing part of the screen leaves the cursor where it is](#dec-vt100-erase-ed-leaves-cursor-in-place) | A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. |
 | ✅ pass | [Clearing the whole screen does not move the cursor](#dec-vt100-erase-ed-two-leaves-cursor-in-place) | Clearing the whole screen on a DEC terminal does not send the cursor to the top-left corner; programs that want that send a separate "go home" command. |
 | ✅ pass | [Erasing part of a line leaves the cursor where it is](#dec-vt100-erase-el-leaves-cursor-in-place) | A program can erase the rest of a line, the start of it, or all of it, for example to clear an old status message before writing a new one. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys switch their reports](#dec-vt100-keyboard-decckm-selects-cursor-encoding) | The four arrow keys send cursor movements in normal mode and application reports in application mode.<br>*Not all required rows were checked.* |
+| ❌ fail | [The keypad can send application reports](#dec-vt100-keyboard-deckpam-selects-application-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. |
 | ❌ fail | [Double-width lines hold half as many characters](#dec-vt100-lines-decdwl-halves-line-width) | A DEC terminal can show a whole line in characters twice as wide, for headings. |
 | ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
 | ❌ fail | [Double-height lines hold half as many characters](#dec-vt100-lines-decdhl-halves-line-width) | A DEC terminal can show a heading in characters twice as tall and twice as wide, drawn on two rows: one row shows the top half and the next row the bottom half. |
@@ -113,10 +115,17 @@ This card covers 107 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [With wrapping off, the last column is overwritten](#dec-vt100-wrap-decawm-reset-overwrites-last-column) | With automatic wrapping switched off, text that runs past the right edge does not continue on the next line: each further character replaces the one in the last column. |
 | ✅ pass | [Deleting more characters than the line has left](#dec-vt102-edit-dch-clamps-at-line-end) | A program can ask the terminal to delete characters at the cursor and pull the rest of the line left. |
 | ✅ pass | [Deleting characters leaves the cursor where it was](#dec-vt102-edit-dch-leaves-cursor-in-place) | When a program deletes characters at the cursor, the rest of the line slides left to close the gap and the cursor stays put, now resting on the first character that slid in. |
+| ✅ pass | [A count of zero deletes or inserts one](#dec-vt102-edit-dch-il-dl-zero-means-one) | Commands that delete characters, insert lines or delete lines take a count. |
+| ❌ fail | [Inserting or deleting a line sends the cursor to the start of the line](#dec-vt102-edit-il-dl-move-cursor-to-column-one) | When a program inserts a blank line or deletes a line at the cursor, the cursor stays on that line but moves to its first column, ready for the program to write the new line from the start. |
 | ✅ pass | [Inserting lines inside a scrolling region](#dec-vt102-edit-il-stays-inside-scrolling-region) | A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. |
 | ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
-| ✅ pass | [Inserting or deleting lines outside the scrolling region does nothing](#dec-vt102-edit-il-dl-ignored-outside-scrolling-region) | When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. |
+| ❌ fail | [Inserting or deleting lines outside the scrolling region does nothing](#dec-vt102-edit-il-dl-ignored-outside-scrolling-region) | When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. |
 | ✅ pass | [Insert mode drops what is pushed off the right edge](#dec-vt102-edit-irm-drops-characters-past-right-edge) | In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. |
+| ❔ not checked yet | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print.<br>*The test could not read the bytes sent to the printer.* |
+| ❔ not checked yet | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.<br>*The test could not read the bytes sent to the printer.* |
+| ❌ fail | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER. |
+| ❔ not checked yet | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside.<br>*The test could not read the bytes sent to the printer.* |
+| ❔ not checked yet | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice.<br>*The test could not read the bytes sent to the printer.* |
 | ✅ pass | [A full reset turns insert mode off](#dec-vt102-reset-ris-resets-insert-mode) | A full reset puts the terminal back to how it was when it was switched on. |
 
 <a id="ecma-48-controls-bs-moves-back-one-position"></a>
@@ -237,43 +246,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on tmux inside xterm (test demo)](../media/e3/e3cab5a8100e7bdc5b0c99faa82831343d25827004b02c57509b97e8f912b513.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 14, column 49
-+--------------------------------------------------------------------------------+
-|Jumping the cursor to a row and column                                          |
-|                                                                                |
-|Each corner and side of the frame below was drawn after a jump to it.           |
-|                                                                                |
-|                   +---------------------------------------+                    |
-|                   |                                       |                    |
-|                   |                                       |                    |
-|                   |   This line should be inside the box  |                    |
-|                   |                                       |                    |
-|                   |                                       |                    |
-|                   +---------------------------------------+                    |
-|                                                                                |
-|If the jumps work, the frame is a clean rectangle with the sentence inside.     |
-|The cursor should rest between these brackets: [ ]                              |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Jumping the cursor to a row and column on tmux inside xterm (test demo)](../media/ec/ec09d10d0b4dd28b27773408698d38e6578c24b2037ad9ee832bfb3ff7d95dce.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -285,9 +258,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T063517Z-de87`, primary cold run of a paired acquisition, recorded 2026-12-03T06:35:17Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f0faab321a3243a57cbac52ea02206f40ad743f6`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T211200Z-da40`, single cold capture, recorded 2026-12-19T21:12:00Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a6bc36e07ff39fac8586c5f95622cf47496b65535aea76d0d72e7bb0464f94ae.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1068,43 +1041,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on tmux inside xterm (test demo)](../media/12/126fa4491d7dc2a60c46d33ccbb51f69c142c07d59f374da3405c63643deeb8a.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 9, column 37
-+--------------------------------------------------------------------------------+
-|Asking the terminal where the cursor is                                         |
-|                                                                                |
-|The cursor was moved into the gap of the brackets below (row 6, column 20)      |
-|and the terminal was asked to report where it is.                               |
-|                                                                                |
-|                  [ ]  <- the cursor was moved into this gap                    |
-|                                                                                |
-|Correct answer:      ESC [ 6 ; 2 0 R   (row 6, column 20)                       |
-|Terminal answered:   ESC [ 6 ; 2 0 R                                            |
-|                                                                                |
-|The two lines above should match exactly.                                       |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Asking the terminal where the cursor is on tmux inside xterm (test demo)](../media/06/06f8c97ea17a2112e4b520536dce84b3310c7ea7877e9fab6822c1b2460c32b3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1116,9 +1053,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T063517Z-de87`, primary cold run of a paired acquisition, recorded 2026-12-03T06:35:17Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f0faab321a3243a57cbac52ea02206f40ad743f6`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T211200Z-da40`, single cold capture, recorded 2026-12-19T21:12:00Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a6bc36e07ff39fac8586c5f95622cf47496b65535aea76d0d72e7bb0464f94ae.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2146,43 +2083,7 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 **What you should see:** The title stays on the top row, the letter R sits in the top-right corner, B in the bottom-left corner and C in the bottom-right corner, with the cursor on C; a legend below the title says where each letter belongs. When a jump past the edge is ignored or wraps around, its letter appears somewhere else; when the screen scrolls, the title and the legend move up or disappear.
 
-![Jumping past the edge of the screen stops at the edge on tmux inside xterm (test demo)](../media/a9/a946870db56e1d31318c3ded808204c1bce984e20680179b94eed05d105d81d1.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 24, column 80
-+--------------------------------------------------------------------------------+
-|Jumping past the edge of the screen stops at the edge                          R|
-|                                                                                |
-|Each letter was placed by a jump to row or column 999, far past the edge:       |
-|  R  row 1, column 999   -> should be in the top-right corner                   |
-|  B  row 999, column 1   -> should be in the bottom-left corner                 |
-|  C  row 999, column 999 -> should be in the bottom-right corner                |
-|                                                                                |
-|The screen must not scroll: the title stays on the top row.                     |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|B                                                                              C|
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Jumping past the edge of the screen stops at the edge on tmux inside xterm (test demo)](../media/3e/3e087427515719fb6f148ab68eb88d01842ecb368a90ca0db10b00146415a561.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2194,9 +2095,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T063517Z-de87`, primary cold run of a paired acquisition, recorded 2026-12-03T06:35:17Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f0faab321a3243a57cbac52ea02206f40ad743f6`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2697,6 +2598,59 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 
 </details>
 
+<a id="dec-vt100-keyboard-decckm-selects-cursor-encoding"></a>
+
+## ❔ Arrow keys switch their reports
+
+The four arrow keys send cursor movements in normal mode and application reports in application mode. The demo taps Up, Down, Right and Left in that order in each mode.
+
+**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
+
+*No screenshot was captured for this behaviour in this run.*
+
+1 required case still lack a current result. This partial selection cannot establish a pass.
+
+[Compare with the original](../../library/dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md)
+
+<sub>`dec-vt100/keyboard/decckm-selects-cursor-encoding` · status draft · tests `dec-vt100/keyboard/decckm-selects-cursor-encoding#scored` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T105905Z-0574`, single session with resets between cases, recorded 2026-12-19T10:59:05Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ea24744a11b5f16710da6af21409288001e9e24175a8a8b2d49bb65df60b5c16.
+
+</details>
+
+<a id="dec-vt100-keyboard-deckpam-selects-application-keypad"></a>
+
+## ❌ The keypad can send application reports
+
+The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. They send short escape reports instead of a number and carriage return.
+
+**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
+
+*No screenshot was captured for this behaviour in this run.*
+
+1 required case still lack a current result. A measured failure already settles this rule.
+
+**What went wrong**
+
+- Test *scored*: expected the terminal to send `ESC O q`; it sent `ESC [ 4 ~`
+
+[Compare with the original](../../library/dec-vt100/keyboard/deckpam-selects-application-keypad/README.md)
+
+<sub>`dec-vt100/keyboard/deckpam-selects-application-keypad` · status draft · tests `dec-vt100/keyboard/deckpam-selects-application-keypad#scored` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T105905Z-0574`, single session with resets between cases, recorded 2026-12-19T10:59:05Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ea24744a11b5f16710da6af21409288001e9e24175a8a8b2d49bb65df60b5c16.
+- Exact check for test `dec-vt100/keyboard/deckpam-selects-application-keypad#scored`: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `ESC [ 4 ~ (fail) [hex: 1B 5B 34 7E] (gui)`
+
+</details>
+
 <a id="dec-vt100-lines-decdwl-halves-line-width"></a>
 
 ## ❌ Double-width lines hold half as many characters
@@ -3004,12 +2958,14 @@ Asked what kind of device it is, a VT102 answers with the code for a VT102. Prog
 
 **What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" shows ESC \[ ? 6 c, matching the correct answer printed below it. A VT100-style answer such as ESC \[ ? 1 ; 2 c, or any other code, means the terminal is not identifying as a VT102.
 
-![Identifying as a VT102 on tmux inside xterm (test demo)](../media/7f/7f00f87bd122b41889556f4b5aafe217fe8967203e1419e36dd24139f7159414.png)
+![Identifying as a VT102 on tmux inside xterm (test demo)](../media/e1/e1579be62bdff45802a4a57a3cda3003506ffdf723bf20bd3eadc8a0d8d0e81a.png)
 
 **What went wrong**
 
 - Test *da1*: expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 1 ; 2 ; 4 c`
 - Test *demo*: expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 1 ; 2 ; 4 c`
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102)
 
@@ -3017,9 +2973,10 @@ Asked what kind of device it is, a VT102 answers with the code for a VT102. Prog
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010846Z-33fa`, whole run, recorded 2026-11-16T01:08:46Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3141,43 +3098,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
-![Setting a scrolling region sends the cursor home on tmux inside xterm (test demo)](../media/f8/f89ee559d72999ea40a0c097b07a41f70b228c4ba97942ead2041252033a5f03.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 16, column 1
-+--------------------------------------------------------------------------------+
-|H  Setting a scrolling region sends the cursor home                             |
-|^ H belongs on this dot: the region was set from near the bottom                |
-|                                                                                |
-|======================= scrolling region: rows 5 to 10 =======================  |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|======================= end of the scrolling region ==========================  |
-|                                                                                |
-|Before the region was set, the cursor was near the bottom-right corner.         |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Setting a scrolling region sends the cursor home on tmux inside xterm (test demo)](../media/88/880628f0e7c5c9eba31bc35917b92d01957c0d321a674d4a65dd39fd4617d7ae.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3189,9 +3110,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T063517Z-de87`, primary cold run of a paired acquisition, recorded 2026-12-03T06:35:17Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f0faab321a3243a57cbac52ea02206f40ad743f6`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3718,7 +3639,7 @@ With automatic wrapping on, a character written in the last column of a line sta
 
 **What you should see:** X sits in the last column of row 5, and Y covers the dot at the start of row 6: the wrap happened only when Y arrived. Right after X was written, the terminal was asked where the cursor is; the line "Terminal answered:" must match the line above it, "Correct answer: row 5, column 80", the column X is in. Z sits in the bottom-right corner with the cursor on it, and the title is still on the top row, because writing Z did not scroll the screen. A terminal that moves the cursor off the edge answers column 81 or row 6, column 1, even when the letters land in the right places; a terminal that wraps as soon as it writes in the last column also scrolls everything up one row when Z is written: the title disappears and Z ends up on the second-to-last row.
 
-![Writing in the last column waits before wrapping on tmux inside xterm (test demo)](../media/95/95aafefa33852e15d8e3e03a579fbb75870b5b8490a5af4fdb48d90435cf0dd3.png)
+![Writing in the last column waits before wrapping on tmux inside xterm (test demo)](../media/c5/c5d7259ecd0079df3c5f042c7eefd002f1cb9c5592022fd67b8e57f0c5cb7ffe.png)
 
 **What went wrong**
 
@@ -3728,15 +3649,18 @@ With automatic wrapping on, a character written in the last column of a line sta
 
 3 behaviours on this card rely on this one and were not scored: [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr), [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace).
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
 
 <sub>`dec-vt100/wrap/decawm-pending-wrap` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-pending-wrap#advance` ❌, `dec-vt100/wrap/decawm-pending-wrap#mid-screen` ❌, `dec-vt100/wrap/decawm-pending-wrap#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010846Z-33fa`, whole run, recorded 2026-11-16T01:08:46Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3829,43 +3753,7 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 **What you should see:** Row 6 first held ABCD followed by a long run of x's reaching the right edge. The cursor went to the first x and the terminal was told to delete 99 characters, more than the row had left. Row 6 now reads only ABCD, every x is gone, and row 7 underneath is unchanged. A terminal that ignores an oversized count leaves the x's in place; one that carries the deletion onto the next row eats the start of row 7.
 
-![Deleting more characters than the line has left on tmux inside xterm (test demo)](../media/42/42170210ba9319b0e38c9fc258e51205e360055637743e443ee1c946df1b3dd2.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 6, column 5
-+--------------------------------------------------------------------------------+
-|Deleting more characters than the line has left                                 |
-|                                                                                |
-|Row 6 held ABCD and then x's up to the right edge. The cursor went to the       |
-|first x and the terminal was told to delete 99 characters.                      |
-|                                                                                |
-|ABCD                                                                            |
-|Row 7 must stay as it is: the deletion stops at the end of row 6.               |
-|                                                                                |
-|Correct: row 6 reads only ABCD, no x is left, and the cursor waits on           |
-|the first blank after the D.                                                    |
-|                                                                                |
-|If x's remain, or row 7 lost its first letters, the terminal got it wrong.      |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Deleting more characters than the line has left on tmux inside xterm (test demo)](../media/91/916ae45d37de6a4bb8c9c1a6a13c95e64c0ad15b6a6b85fcf95944c0d21ca40b.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3877,9 +3765,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T063517Z-de87`, primary cold run of a paired acquisition, recorded 2026-12-03T06:35:17Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f0faab321a3243a57cbac52ea02206f40ad743f6`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: Readback: screen grid
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: Readback: screen grid
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: screen grid
@@ -3895,7 +3783,11 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 
 **What you should see:** Row 8 first read "Hello, XXXXworld". The cursor went to the first X, the terminal deleted four characters, and a capital W was then written wherever the cursor had stopped. Row 8 now reads "Hello, World", and the line "Terminal answered:" matches "Correct answer: row 8, column 8" above it. A terminal that moves the cursor while deleting puts the W somewhere else on the row and answers a different position.
 
-![Deleting characters leaves the cursor where it was on tmux inside xterm (test demo)](../media/a0/a0cbeb43c4db572d4c8d74a308c08ee08d7ee843832a5f582592fd0e3c0d0e89.png)
+![Deleting characters leaves the cursor where it was on tmux inside xterm (test demo)](../media/b6/b67a13686a5d40437d15577e0b78a41e2d7976a4382ced3e3157defd694976e8.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt102/edit/dch-leaves-cursor-in-place/README.md)
 
@@ -3903,10 +3795,73 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010846Z-33fa`, whole run, recorded 2026-11-16T01:08:46Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: Readback: cursor position report (CPR)
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt102-edit-dch-il-dl-zero-means-one"></a>
+
+## ✅ A count of zero deletes or inserts one
+
+Commands that delete characters, insert lines or delete lines take a count. DEC terminals read a count of 0 the same as 1, so the command always does something. Programs that compute the count and send 0 for "just one" rely on this; a terminal that treats 0 as "do nothing" leaves their screens out of date.
+
+**What you should see:** Each edit below was sent with a count of 0. On row 5 the X has been deleted, so the digits read 1234 without a gap. Under "Insert one blank line above B" a blank row now separates A from B, and C follows B. Under "Delete the X line" the X line is gone, so E sits directly under D. A terminal that treats 0 as "nothing" still shows 12X34, no blank row between A and B, and the X line between D and E.
+
+![A count of zero deletes or inserts one on tmux inside xterm (test demo)](../media/aa/aa71e50b76c7ad27df6d7443d114869108c26b8fa39a5789bfe1ac4335fbc12e.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/dec-vt102/edit/dch-il-dl-zero-means-one/README.md)
+
+<sub>`dec-vt102/edit/dch-il-dl-zero-means-one` · status draft · tests `dec-vt102/edit/dch-il-dl-zero-means-one#dch` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#il` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#dl` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: Readback: screen grid
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt102-edit-il-dl-move-cursor-to-column-one"></a>
+
+## ❌ Inserting or deleting a line sends the cursor to the start of the line
+
+When a program inserts a blank line or deletes a line at the cursor, the cursor stays on that line but moves to its first column, ready for the program to write the new line from the start. A program that assumes this, and writes straight after inserting a line, puts its text in the wrong place on a terminal that leaves the cursor where it was.
+
+**What you should see:** The cursor was placed in column 40 of row 18 and a blank line was inserted there; the letter I and its label were then written wherever the cursor stood, so they start in column 1 of row 18. Then a line was deleted from column 40 of row 21, and the letter D with its label starts in column 1 of row 21. Both "Terminal answered:" lines match the "Correct answer:" lines above them. A terminal that leaves the cursor in column 40 answers column 40 and writes the I and D lines halfway across the screen.
+
+![Inserting or deleting a line sends the cursor to the start of the line on tmux inside xterm (test demo)](../media/b2/b22f621c3fdbbb689916188725b242f14a59d8556d1e5efc9fb2cc42ffb44529.png)
+
+**What went wrong**
+
+- Test *il*: expected the terminal to report the cursor at row 5, column 1; it reported row 5, column 10
+- Test *dl*: expected the terminal to report the cursor at row 5, column 1; it reported row 5, column 10
+- Test *il-inside-region*: expected the terminal to report the cursor at row 6, column 1; it reported row 6, column 30
+- Test *dl-inside-region*: expected the terminal to report the cursor at row 6, column 1; it reported row 6, column 30
+- Test *demo*: expected the terminal to report the cursor at row 18, column 1; it reported row 18, column 40
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt102/edit/il-dl-move-cursor-to-column-one/README.md)
+
+<sub>`dec-vt102/edit/il-dl-move-cursor-to-column-one` · status draft · tests `dec-vt102/edit/il-dl-move-cursor-to-column-one#il` ❌, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl` ❌, `dec-vt102/edit/il-dl-move-cursor-to-column-one#il-inside-region` ❌, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl-inside-region` ❌, `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3918,43 +3873,7 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
 
-![Inserting lines inside a scrolling region on tmux inside xterm (test demo)](../media/ee/ee3784287c2ccb4bdebcd9c0d8acdf3a12a77ec5167f45b41fb20948fed3bb25.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 21, column 1
-+--------------------------------------------------------------------------------+
-|Inserting lines inside a scrolling region                                       |
-|                                                                                |
-|Rows 10 to 15 form a scrolling region. Two blank lines were inserted at         |
-|row 12: the lines below moved down, the two at the bottom of the region         |
-|fell out of it, and the rows outside it did not move.                           |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|row  9  above the region: stays here                                            |
-|row 10  top of the region: stays here                                           |
-|row 11  stays here                                                              |
-|                                                                                |
-|                                                                                |
-|row 12  moves down two rows, to row 14                                          |
-|row 13  moves down two rows, to row 15                                          |
-|row 16  below the region: stays here                                            |
-|                                                                                |
-|Correct: rows 12 and 13 are blank, no "must vanish" line is left, and           |
-|every other line sits on the row its text names.                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Inserting lines inside a scrolling region on tmux inside xterm (test demo)](../media/ff/ffbace0efa7c37b33119f8fa8b1917164c07a28b1d692675487bc117cd96f140.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3966,9 +3885,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T063517Z-de87`, primary cold run of a paired acquisition, recorded 2026-12-03T06:35:17Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f0faab321a3243a57cbac52ea02206f40ad743f6`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3981,43 +3900,7 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
 
-![Deleting lines inside a scrolling region on tmux inside xterm (test demo)](../media/1f/1f14f89f9547ab0f8b255079325d60daf6565a1e59936e656827e741194f7ba8.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 21, column 1
-+--------------------------------------------------------------------------------+
-|Deleting lines inside a scrolling region                                        |
-|                                                                                |
-|Rows 10 to 15 form a scrolling region. Two lines were deleted at row 12:        |
-|the lines below them moved up, blank lines appeared at the bottom of the        |
-|region, and the rows outside it did not move.                                   |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|row  9  above the region: stays here                                            |
-|row 10  top of the region: stays here                                           |
-|row 11  stays here                                                              |
-|row 14  moves up two rows, to row 12                                            |
-|row 15  bottom of the region: moves up to row 13                                |
-|                                                                                |
-|                                                                                |
-|row 16  below the region: stays here                                            |
-|                                                                                |
-|Correct: no "must vanish" line is left, rows 14 and 15 are blank, and           |
-|every other line sits on the row its text names.                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Deleting lines inside a scrolling region on tmux inside xterm (test demo)](../media/b4/b4aa499cec8308594633e33a1e9a45066655444de1ba0a662f1dc590343e12a2.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4029,37 +3912,43 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T063517Z-de87`, primary cold run of a paired acquisition, recorded 2026-12-03T06:35:17Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f0faab321a3243a57cbac52ea02206f40ad743f6`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt102-edit-il-dl-ignored-outside-scrolling-region"></a>
 
-## ✅ Inserting or deleting lines outside the scrolling region does nothing
+## ❌ Inserting or deleting lines outside the scrolling region does nothing
 
 When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. Asking to insert or delete lines while the cursor is on one of those fixed rows is ignored, so the fixed rows can never be shifted by accident.
 
 **What you should see:** Rows 6 to 9 formed a scrolling region and the cursor was on row 12, below it, in column 30. The terminal was told to insert one line and then to delete two. Rows 12, 13 and 14 still say they are on rows 12, 13 and 14, and the line "Terminal answered:" matches "Correct answer: row 12, column 30". A terminal that carries out the commands anyway moves or removes those lines and usually answers column 1.
 
-![Inserting or deleting lines outside the scrolling region does nothing on tmux inside xterm (test demo)](../media/b4/b4096988bbe08a21a20a4aa6af77cd6779e4d4dacdc5dd9136e35eb78e4cd3a1.png)
+![Inserting or deleting lines outside the scrolling region does nothing on tmux inside xterm (test demo)](../media/17/171ff46533377c99032137fe03acd144737eafb5b07c198c53e8f8b20d65fec8.png)
+
+**What went wrong**
+
+- Test *il-below*: expected row 12 to read “r12”; row 12 was blank; expected row 13 to read “r13”; row 13 read “r12”
+- Test *dl-below*: expected row 12 to read “r12”; row 12 read “r13”; expected row 13 to read “r13”; row 13 was blank
+- Test *il-above*: expected row 3 to read “r3”; row 3 was blank; expected row 4 to read “r4”; row 4 was blank; expected row 5 to read “r5”; row 5 read “r3”
+- Test *dl-above*: expected row 3 to read “r3”; row 3 read “r5”; expected row 4 to read “r4”; row 4 was blank; expected row 5 to read “r5”; row 5 was blank
+- Test *demo*: expected row 12 to read “row 12  below the region: must stay on row 12”; row 12 read “row 13  below the region: must stay on row 13”; expected row 13 to read “row 13  below the region: must stay on row 13”; row 13 read “row 14  below the region: must stay on row 14”; expected row 14 to read “row 14  below the region: must stay on row 14”; row 14 was blank
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/edit/il-dl-ignored-outside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ❌, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ❌, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ❌, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ❌, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010846Z-33fa`, whole run, recorded 2026-11-16T01:08:46Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -4071,43 +3960,7 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 **What you should see:** Row 7 ended in ABCDEFGH at the right edge of the screen. In insert mode, 1234 was written just before the A: the letters slid right, so row 7 now ends in 1234ABCD at the right edge, and EFGH were dropped. Row 8 is unchanged. A terminal without insert mode writes over the letters and shows 1234EFGH; one that wraps the pushed letters shows EFGH at the start of row 8.
 
-![Insert mode drops what is pushed off the right edge on tmux inside xterm (test demo)](../media/4e/4ed700cffecf2ecb315e2afab7403c2b8131d3671472f65cf2054c948ad31ad0.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 13, column 1
-+--------------------------------------------------------------------------------+
-|Insert mode drops what is pushed off the right edge                             |
-|                                                                                |
-|Row 7 ended in ABCDEFGH at the right edge. In insert mode, 1234 was             |
-|written just before the A: the letters slid right, and the four pushed          |
-|past the edge were dropped instead of moving to the next row.                   |
-|                                                                                |
-|Row 7 ends at the right edge ->                                         1234ABCD|
-|Row 8 must stay exactly like this.                                              |
-|                                                                                |
-|Correct: row 7 ends in 1234ABCD at the right edge, and no E, F, G or H          |
-|is anywhere on the screen.                                                      |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
+![Insert mode drops what is pushed off the right edge on tmux inside xterm (test demo)](../media/60/6070192f91b720452728e9906a7660a06bc6e1cbb557d6bc428aa2107cc058a9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4119,9 +3972,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T063517Z-de87`, primary cold run of a paired acquisition, recorded 2026-12-03T06:35:17Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f0faab321a3243a57cbac52ea02206f40ad743f6`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: Readback: screen grid
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: Readback: screen grid
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: screen grid
@@ -4137,13 +3990,11 @@ In insert mode the terminal makes room for each new character, but the cursor st
 
 **What you should see:** Row 8 read "In insert mode: \[\] &lt;- ..." and the cursor went to the \] before the word "inserted" was written in insert mode. The word now sits between the brackets, the \] and the rest of the sentence moved right, and the line "Terminal answered:" matches "Correct answer: row 8, column 26", the column of the \]. A terminal that does not move the cursor while inserting answers column 18; one without insert mode writes over the \] and the text after it.
 
-![Insert mode moves the cursor along as it writes on tmux inside xterm (test demo)](../media/52/522f722da28a9e567a2ef0b896174f2158833ebbbdca0615b110b29ec2164fde.png)
+*No screenshot was captured for this behaviour in this run.*
 
 **Why this could not be scored**
 
 It depends on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
 [Compare with the original](../../library/dec-vt102/edit/irm-cursor-advances-as-in-replace/README.md)
 
@@ -4151,9 +4002,177 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010846Z-33fa`, whole run, recorded 2026-11-16T01:08:46Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+
+</details>
+
+<a id="dec-vt102-printer-mc-zero-prints-screen"></a>
+
+## ❔ Printing the displayed page
+
+The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. The printer sink should receive the displayed text and line endings.
+
+**What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows what the xterm sink received: a single-width line marker and an attribute reset, SCREEN, another attribute reset and a carriage return with line feed, then a bare carriage return and line feed for each of the 23 empty rows. On a terminal whose print carries plain text only, the expected bytes are SCREEN, a carriage return and a line feed, then a carriage return and line feed for each empty row; a terminal that ends its lines with a line feed alone shows only line feeds there.
+
+![Printing the displayed page on tmux inside xterm (test demo)](../media/41/41b4994dc50a37deb0ba755e5c6b44c8b6b10a182b05e545acd91ec1c5112975.png)
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: the test could not read the bytes sent to the printer
+- Test *demo*: the test could not read the bytes sent to the printer
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt102/printer/mc-zero-prints-screen/README.md)
+
+<sub>`dec-vt102/printer/mc-zero-prints-screen` · status draft · tests `dec-vt102/printer/mc-zero-prints-screen#scored` ❔, `dec-vt102/printer/mc-zero-prints-screen#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Note from test `dec-vt102/printer/mc-zero-prints-screen#scored`: printer byte observation is unavailable
+- Note from test `dec-vt102/printer/mc-zero-prints-screen#demo`: printer byte observation is unavailable
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt102-printer-mc-five-routes-to-printer"></a>
+
+## ❔ Sending raw text to the printer
+
+Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.
+
+**What you should see:** The printer sink line shows RAW then 0x0D 0x0A, not just a line feed. The explanatory text is drawn only after printer-controller mode is turned off.
+
+![Sending raw text to the printer on tmux inside xterm (test demo)](../media/84/842561c637126f5db1efa2adb5c739d380ce26de321f44755c50e907d9e0a5c9.png)
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: the test could not read the bytes sent to the printer
+- Test *demo*: the test could not read the bytes sent to the printer
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt102/printer/mc-five-routes-to-printer/README.md)
+
+<sub>`dec-vt102/printer/mc-five-routes-to-printer` · status draft · tests `dec-vt102/printer/mc-five-routes-to-printer#scored` ❔, `dec-vt102/printer/mc-five-routes-to-printer#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Note from test `dec-vt102/printer/mc-five-routes-to-printer#scored`: printer byte observation is unavailable
+- Note from test `dec-vt102/printer/mc-five-routes-to-printer#demo`: printer byte observation is unavailable
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt102-printer-mc-four-resumes-display"></a>
+
+## ❌ Returning from the printer to the screen
+
+The screen starts with EARLIER. Printer-controller mode sends RAW to the printer without changing that line. After printer-controller mode is turned off, DISPLAY replaces EARLIER on screen and does not go to the printer.
+
+**What you should see:** DISPLAY replaces EARLIER at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
+
+![Returning from the printer to the screen on tmux inside xterm (test demo)](../media/3b/3bf94d7cf997def6522688269810d885028e77fdca59b1d99cbdfea7183536af.png)
+
+**What went wrong**
+
+- Test *scored*: expected row 1 to read “EARLIER”; row 1 read “RAWLIER”
+- Test *demo*: expected row 1 to read “EARLIER”; row 1 read “RAWLIER”
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt102/printer/mc-four-resumes-display/README.md)
+
+<sub>`dec-vt102/printer/mc-four-resumes-display` · status draft · tests `dec-vt102/printer/mc-four-resumes-display#scored` ❌, `dec-vt102/printer/mc-four-resumes-display#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: Readback: screen grid
+- Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt102-printer-decpex-selects-print-extent"></a>
+
+## ❔ Printing the margin region or the whole page
+
+OUT is outside a two-row margin region and IN is inside. One print selects only the region; the next selects the full page.
+
+**What you should see:** OUT and IN remain on rows 1 and 2. The final sink observation contains both words for the full-page print; the separately scored first print contains only IN.
+
+![Printing the margin region or the whole page on tmux inside xterm (test demo)](../media/84/844250fecc4bd0677bc96e58cd89661e7c2886d6eae4b0e9abd9908121351afe.png)
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: the test could not read the bytes sent to the printer
+- Test *demo*: the test could not read the bytes sent to the printer
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt102/printer/decpex-selects-print-extent/README.md)
+
+<sub>`dec-vt102/printer/decpex-selects-print-extent` · status draft · tests `dec-vt102/printer/decpex-selects-print-extent#scored` ❔, `dec-vt102/printer/decpex-selects-print-extent#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Note from test `dec-vt102/printer/decpex-selects-print-extent#scored`: printer byte observation is unavailable
+- Note from test `dec-vt102/printer/decpex-selects-print-extent#demo`: printer byte observation is unavailable
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt102-printer-decpff-controls-form-feed"></a>
+
+## ❔ Ending a printed page with form feed
+
+The same page is printed twice. Form-feed mode is off for the first print and on for the second. Only the second print should end with byte 12.
+
+**What you should see:** FORM remains at the top of the screen. The final printer observation ends in 0x0C after the carriage-return and line-feed pairs; the earlier scored print has no 0x0C.
+
+![Ending a printed page with form feed on tmux inside xterm (test demo)](../media/99/996e886d9b42d5b0ce7596d87f2075b433d0aa44885f554f060b60395faa1fc5.png)
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: the test could not read the bytes sent to the printer
+- Test *demo*: the test could not read the bytes sent to the printer
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt102/printer/decpff-controls-form-feed/README.md)
+
+<sub>`dec-vt102/printer/decpff-controls-form-feed` · status draft · tests `dec-vt102/printer/decpff-controls-form-feed#scored` ❔, `dec-vt102/printer/decpff-controls-form-feed#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Note from test `dec-vt102/printer/decpff-controls-form-feed#scored`: printer byte observation is unavailable
+- Note from test `dec-vt102/printer/decpff-controls-form-feed#demo`: printer byte observation is unavailable
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -4165,7 +4184,11 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 **What you should see:** Insert mode was switched on, the terminal was fully reset (which also clears the screen), and then this explanation was drawn. Row 8 first read "XXXXX &lt;- HELLO must replace these five X's"; then HELLO was written at the start of row 8. Row 8 now reads "HELLO &lt;- HELLO must replace these five X's" with no X left. If insert mode survived the reset, the X's are pushed right and row 8 reads "HELLOXXXXX &lt;- ...".
 
-![A full reset turns insert mode off on tmux inside xterm (test demo)](../media/5d/5ddf3e9f9412c5f719a74079610572ad9b1ec6b99189a19d6ff720bf62ba147f.png)
+![A full reset turns insert mode off on tmux inside xterm (test demo)](../media/33/333ae7b6fc72bdd87687674c8b448b393b072edda760ceb6ff6f36b2044d254b.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt102/reset/ris-resets-insert-mode/README.md)
 
@@ -4173,11 +4196,11 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010846Z-33fa`, whole run, recorded 2026-11-16T01:08:46Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: Readback: mode report (DECRQM)
-- Note from test `dec-vt102/reset/ris-resets-insert-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T211200Z-da40`, single cold capture, recorded 2026-12-19T21:12:00Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a6bc36e07ff39fac8586c5f95622cf47496b65535aea76d0d72e7bb0464f94ae.
+- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -4201,9 +4224,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 83.3% (75/90) | 84.1% (90/107) | 107 | 75 | 14 | 0 | 1 | 17 | 0 | 0 |
-| dec-vt102 (own) | — (7/8, n<10) | 88.9% (8/9) | 9 | 7 | 1 | 0 | 0 | 1 | 0 | 0 |
-| dec-vt100 (own) | 80% (32/40) | 80% (40/50) | 50 | 32 | 8 | 0 | 0 | 10 | 0 | 0 |
+| dec-vt102 | 79.8% (75/94) | 81.7% (94/115) | 115 | 75 | 18 | 0 | 1 | 21 | 0 | 0 |
+| dec-vt102 (own) | 63.6% (7/11) | 68.8% (11/16) | 16 | 7 | 4 | 0 | 0 | 5 | 0 | 0 |
+| dec-vt100 (own) | 78.0% (32/41) | 80.4% (41/51) | 51 | 32 | 9 | 0 | 0 | 10 | 0 | 0 |
 | ecma-48 (own) | 100% (36/36) | 100% (36/36) | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt52 (own) | — (0/6, n<10) | 75% (6/8) | 8 | 0 | 5 | 0 | 1 | 2 | 0 | 0 |
@@ -4212,8 +4235,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 83.3% (75/90) | 84.1% (90/107) | 107 | 75 | 14 | 0 | 1 | 17 | 0 | 0 |
-| cumulative L1 | 83.3% (75/90) | 84.1% (90/107) | 107 | 75 | 14 | 0 | 1 | 17 | 0 | 0 |
+| L1 dec-vt102 | 79.8% (75/94) | 81.7% (94/115) | 115 | 75 | 18 | 0 | 1 | 21 | 0 | 0 |
+| cumulative L1 | 79.8% (75/94) | 81.7% (94/115) | 115 | 75 | 18 | 0 | 1 | 21 | 0 | 0 |
 
 ### Verified-only set
 
@@ -4235,11 +4258,65 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-03T063517Z-de87`: primary cold run of a paired acquisition · no level limit · 35 behaviours
+- Run `2026-12-19T211200Z-da40`: single cold capture · no level limit · 3 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 2994578)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-19T112813Z-883a`: single session with resets between cases · no level limit · 18 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3854466)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-19T105905Z-0574`: single session with resets between cases · no level limit · 2 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3754750)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-03T063517Z-de87`: primary cold run of a paired acquisition · no level limit · 27 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -4256,8 +4333,8 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
-- tmux keeps its own copy of the screen, and ttest read that copy out of band (capture-pane) after the terminal had answered a query that came after everything the test had written. On this instance ttest drew a known screen and checked that the capture reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents and the bold, underline, blink, reverse and invisible attributes were read from tmux's model, not from what xterm drew. A capture was used only when every character in it was printable ASCII, so other characters were not read this way; colours in the capture were ignored, and tmux keeps no record of protected cells.
-- Run `2026-11-16T010846Z-33fa`: whole run · no level limit · 72 behaviours
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-11-16T010846Z-33fa`: whole run · no level limit · 66 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -4284,12 +4361,28 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 |---|---|---|
 | `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` | unobservable | pass |
 | `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` | unobservable | pass |
+| `dec-vt102/edit/il-dl-move-cursor-to-column-one#il` | pass | fail |
+| `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl` | pass | fail |
+| `dec-vt102/edit/il-dl-move-cursor-to-column-one#il-inside-region` | pass | fail |
+| `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl-inside-region` | pass | fail |
+| `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo` | pass | fail |
 | `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` | unobservable | pass |
 | `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` | unobservable | pass |
 | `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` | unobservable | pass |
 | `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` | unobservable | pass |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` | pass | fail |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` | pass | fail |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` | pass | fail |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` | pass | fail |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` | pass | fail |
 | `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` | unobservable | pass |
 | `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` | unobservable | pass |
+| `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` | unobservable | unproven-assumption |
+| `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` | unobservable | unproven-assumption |
+| `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` | unobservable | unproven-assumption |
+| `dec-vt102/printer/mc-four-resumes-display#scored` | pass | fail |
+| `dec-vt102/printer/mc-four-resumes-display#demo` | pass | fail |
+| `dec-vt100/keyboard/deckpam-selects-application-keypad#scored` | pass | fail |
 | `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` | unobservable | pass |
 | `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` | unobservable | pass |
 | `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` | unobservable | pass |

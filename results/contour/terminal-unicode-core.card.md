@@ -1,0 +1,287 @@
+# How Contour in an isolated X11 window did against Terminal Unicode Core (DEC mode 2027 grapheme clustering)
+
+Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal.
+
+The newest results recorded outcomes for 7 behaviours: 6 pass, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+
+<sub>Verification of the rules themselves: 7 draft.</sub>
+
+<sub>ttest scorecard · terminal `contour` 0.8.0.9335 · standard `terminal-unicode-core`</sub>
+
+Scope: declared claim.
+
+This card covers all 7 behaviours in [Terminal Unicode Core (DEC mode 2027 grapheme clustering)](../../library/README.md#terminal-unicode-core).
+
+## Summary
+
+| outcome | behaviour | what it means |
+|---|---|---|
+| ✅ pass | [Adding accents does not advance the cursor](#terminal-unicode-core-width-clusters) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
+| ✅ pass | [The cluster switch reports off after disabling](#terminal-unicode-core-width-disable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
+| ✅ pass | [The cluster switch reports on after enabling](#terminal-unicode-core-width-enable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
+| ❔ not checked yet | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [Text presentation does not narrow a wide watch](#terminal-unicode-core-width-vs15) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
+| ✅ pass | [Emoji presentation expands a heart to two cells](#terminal-unicode-core-width-vs16) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
+| ✅ pass | [A joined emoji stays two cells wide](#terminal-unicode-core-width-zwj) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
+
+## Bounded Unicode width samples
+
+Compared against Unicode 18.0.0; terminal Unicode version unknown. 4 selected standard/sample pairs, 286 eligible manifest samples, 44 oracle-only exclusions; 512 candidate budget. This is not exhaustive Unicode compliance. Agreement is among observed selected samples; observability is among selected samples. Core and wcwidth expectations are counted separately.
+
+| standard | category | sample agreement | observed |
+|---|---|---|---|
+| terminal-unicode-core | emoji-zwj | 1/1 | 1/1 |
+| terminal-unicode-core | multiple-marks | 1/1 | 1/1 |
+| terminal-unicode-core | variation | 2/2 | 2/2 |
+
+<a id="terminal-unicode-core-width-clusters"></a>
+
+## ✅ Adding accents does not advance the cursor
+
+With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. Expected advance is the number of occupied cells; Observed advance reports how many cells the complete sample moved the cursor. The codepoint line identifies invisible selectors and joiners.
+
+**What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
+
+![Adding accents does not advance the cursor on Contour in an isolated X11 window (test demo)](../media/df/df4dd9cf152a3b3e97a319df59feb554f5229cb6a6fa0075d34090a991e4075f.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/terminal-unicode-core/width/clusters/README.md)
+
+<sub>`terminal-unicode-core/width/clusters` · status draft · tests `terminal-unicode-core/width/clusters#scored` ✅, `terminal-unicode-core/width/clusters#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T110054Z-83b6`, single session with resets between cases, recorded 2026-12-19T11:00:54Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="terminal-unicode-core-width-disable"></a>
+
+## ✅ The cluster switch reports off after disabling
+
+The program changes the cluster switch, asks the terminal for its state, and displays the answer. This tests the switch report, not any text-rendering promise while the switch is off.
+
+**What you should see:** The Observed state line should say ?2027 is reset (2).
+
+![The cluster switch reports off after disabling on Contour in an isolated X11 window (test demo)](../media/6f/6f32ae027c44318afd69affd2bcb75b8c1d2662736700ae89bd9c6f70a3765c6.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/terminal-unicode-core/width/disable/README.md)
+
+<sub>`terminal-unicode-core/width/disable` · status draft · tests `terminal-unicode-core/width/disable#scored` ✅, `terminal-unicode-core/width/disable#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T110054Z-83b6`, single session with resets between cases, recorded 2026-12-19T11:00:54Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="terminal-unicode-core-width-enable"></a>
+
+## ✅ The cluster switch reports on after enabling
+
+The program changes the cluster switch, asks the terminal for its state, and displays the answer. This tests the switch report, not any text-rendering promise while the switch is off.
+
+**What you should see:** The Observed state line should say ?2027 is set (1).
+
+![The cluster switch reports on after enabling on Contour in an isolated X11 window (test demo)](../media/fd/fdb4411b8418e8683429163915a840d8a6e408a08acab05c3dde7d3814079888.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/terminal-unicode-core/width/enable/README.md)
+
+<sub>`terminal-unicode-core/width/enable` · status draft · tests `terminal-unicode-core/width/enable#scored` ✅, `terminal-unicode-core/width/enable#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T110054Z-83b6`, single session with resets between cases, recorded 2026-12-19T11:00:54Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="terminal-unicode-core-width-overwrite"></a>
+
+## ❔ Moving back replaces a cluster instead of extending it
+
+With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. Printing B must replace that cluster rather than adding B to the old cluster. The scored check reads the stored cell, not just the cursor advance.
+
+**What you should see:** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
+
+![Moving back replaces a cluster instead of extending it on Contour in an isolated X11 window (test demo)](../media/58/583c8ba31face497e57b2ed12ccfbd604491a63250c12626b4002d12d0f5861b.png)
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: the test could not read the screen to check this
+- Test *demo*: the test could not read the screen to check this
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/terminal-unicode-core/width/overwrite/README.md)
+
+<sub>`terminal-unicode-core/width/overwrite` · status draft · tests `terminal-unicode-core/width/overwrite#scored` ❔, `terminal-unicode-core/width/overwrite#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T110054Z-83b6`, single session with resets between cases, recorded 2026-12-19T11:00:54Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
+- Note from test `terminal-unicode-core/width/overwrite#scored`: no route: needs one of :grid
+- Note from test `terminal-unicode-core/width/overwrite#demo`: no route: needs one of :grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="terminal-unicode-core-width-vs15"></a>
+
+## ✅ Text presentation does not narrow a wide watch
+
+With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. Expected advance is the number of occupied cells; Observed advance reports the measured cell count after the complete sample. The codepoint line identifies invisible selectors and joiners.
+
+**What you should see:** The watch starts under 0 on the ruler. Expected and observed advance should both be 2 cells, and mode 2027 should be on (1 or 3). Missing emoji artwork is not an advance failure.
+
+![Text presentation does not narrow a wide watch on Contour in an isolated X11 window (test demo)](../media/0c/0c22c823ee46848bbf21be9c3e386ad3955078fb047701d2b490c9b47c1c5df1.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/terminal-unicode-core/width/vs15/README.md)
+
+<sub>`terminal-unicode-core/width/vs15` · status draft · tests `terminal-unicode-core/width/vs15#scored` ✅, `terminal-unicode-core/width/vs15#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T110054Z-83b6`, single session with resets between cases, recorded 2026-12-19T11:00:54Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="terminal-unicode-core-width-vs16"></a>
+
+## ✅ Emoji presentation expands a heart to two cells
+
+With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. Expected advance is the number of occupied cells; Observed advance reports how many cells the complete sample moved the cursor. The codepoint line identifies invisible selectors and joiners.
+
+**What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
+
+![Emoji presentation expands a heart to two cells on Contour in an isolated X11 window (test demo)](../media/2e/2e63e31e2e66a30022420c9985802aae82d584ba866ddf501a8af463cab31670.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/terminal-unicode-core/width/vs16/README.md)
+
+<sub>`terminal-unicode-core/width/vs16` · status draft · tests `terminal-unicode-core/width/vs16#scored` ✅, `terminal-unicode-core/width/vs16#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T110054Z-83b6`, single session with resets between cases, recorded 2026-12-19T11:00:54Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="terminal-unicode-core-width-zwj"></a>
+
+## ✅ A joined emoji stays two cells wide
+
+With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. Expected advance is the number of occupied cells; Observed advance reports how many cells the complete sample moved the cursor. The codepoint line identifies invisible selectors and joiners.
+
+**What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
+
+![A joined emoji stays two cells wide on Contour in an isolated X11 window (test demo)](../media/76/76babf28908a1d17afe81ecc082c9894b6cdb5da7235b72a21fb04aa5a8d7c49.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/terminal-unicode-core/width/zwj/README.md)
+
+<sub>`terminal-unicode-core/width/zwj` · status draft · tests `terminal-unicode-core/width/zwj#scored` ✅, `terminal-unicode-core/width/zwj#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T110054Z-83b6`, single session with resets between cases, recorded 2026-12-19T11:00:54Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+## The numbers
+
+**Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
+
+**Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
+
+The **measured set** counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The **verified-only set** counts only the behaviours whose rule is verified today.
+
+Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
+
+The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
+
+### Measured set
+
+Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| terminal-unicode-core | — (6/6, n<10) | 85.7% (6/7) | 7 | 6 | 0 | 0 | 0 | 1 | 0 | 0 |
+| terminal-unicode-core (own) | — (6/6, n<10) | 85.7% (6/7) | 7 | 6 | 0 | 0 | 0 | 1 | 0 | 0 |
+
+### Verified-only set
+
+Statuses counted: verified.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| terminal-unicode-core | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| terminal-unicode-core (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Where these results come from
+
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
+
+<details><summary>About these captures</summary>
+
+- Run `2026-12-19T110054Z-83b6`: single session with resets between cases · no level limit · 7 behaviours
+- device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
+- secondary device attributes (DA2): `>65;800;0c`
+- version (XTVERSION): `contour 0.8.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("1200;DejaVu Sans Mono;auto;auto;auto;emoji"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+
+</details>

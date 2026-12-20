@@ -30,7 +30,7 @@ The program selects xterm keyboard level 1 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Spelling out Control-1 on WezTerm in an isolated X11 window (test demo)](../media/16/16660ef29ab316516ec827db95191446679a99bdf98728849a22a8513ae0ac05.png)
+![Spelling out Control-1 on WezTerm in an isolated X11 window (test demo)](../media/3c/3c3dd40cfc47c6721c582c3db83d3d490f48077392f951fb4b61f02a44e82346.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -42,9 +42,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T112136Z-e747`, primary cold run of a paired acquisition, recorded 2026-11-17T11:21:36Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a55d6882e503be0005bc9b0afa45bb6b6b4eded59c1d80ff765cf033ccb3c118.
+- Run `2026-12-19T150125Z-a8b1`, single session with resets between cases, recorded 2026-12-19T15:01:25Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dadcb65c17afc513882b38a4de75793833d6d3af61c43e5734078d19c918f3b7.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -57,7 +57,7 @@ The program selects xterm keyboard level 2 and its usual report format. Holding 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Telling Control-Space apart from a zero byte on WezTerm in an isolated X11 window (test demo)](../media/04/040d01d17e906d5b8a3de2a31bcdbdc977f9da374ef1c280e65701c7d0fae06a.png)
+![Telling Control-Space apart from a zero byte on WezTerm in an isolated X11 window (test demo)](../media/34/34eda3f58314e0ae95d5ce1d0b5a6f90d9141b0b217f32ce50d3825a513bc387.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -69,9 +69,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T112136Z-e747`, primary cold run of a paired acquisition, recorded 2026-11-17T11:21:36Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a55d6882e503be0005bc9b0afa45bb6b6b4eded59c1d80ff765cf033ccb3c118.
+- Run `2026-12-19T150125Z-a8b1`, single session with resets between cases, recorded 2026-12-19T15:01:25Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dadcb65c17afc513882b38a4de75793833d6d3af61c43e5734078d19c918f3b7.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -84,7 +84,7 @@ The program selects xterm keyboard level 1 and its alternate report format. Hold
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Changing the spelling of Control-1 on WezTerm in an isolated X11 window (test demo)](../media/3c/3c0bae8daa91fe661ce800dc4a4ea4564be78ea7e27655555a3913bab2671643.png)
+![Changing the spelling of Control-1 on WezTerm in an isolated X11 window (test demo)](../media/1c/1cad0752dd28188b660f634bbe2220f87de0931196b28378713a32e4b055c442.png)
 
 **What went wrong**
 
@@ -99,9 +99,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T112136Z-e747`, primary cold run of a paired acquisition, recorded 2026-11-17T11:21:36Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a55d6882e503be0005bc9b0afa45bb6b6b4eded59c1d80ff765cf033ccb3c118.
+- Run `2026-12-19T150125Z-a8b1`, single session with resets between cases, recorded 2026-12-19T15:01:25Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dadcb65c17afc513882b38a4de75793833d6d3af61c43e5734078d19c918f3b7.
 - Exact check for test `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#scored`: expected `(:INPUT (:BYTES 27 91 52 57 59 53 117))`; input bytes `ESC [ 2 7 ; 5 ; 4 9 ~ (fail) [hex: 1B 5B 32 37 3B 35 3B 34 39 7E] (gui)`
 - Exact check for test `xterm-modified-keys/encoding/format-other-keys-selects-csi-u#demo`: expected `(:INPUT (:BYTES 27 91 52 57 59 53 117))`; input bytes `ESC [ 2 7 ; 5 ; 4 9 ~ (fail) [hex: 1B 5B 32 37 3B 35 3B 34 39 7E] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -206,11 +206,27 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-17T112136Z-e747`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-19T150125Z-a8b1`: single session with resets between cases · no level limit · 3 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-17T112136Z-e747`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

@@ -1,0 +1,284 @@
+# How tmux inside xterm did against In-band window resize notifications (DEC 2048)
+
+The tmux terminal multiplexer running in the "xterm acting as a VT102" window. tmux keeps its own copy of the screen and redraws it through xterm, so these results show how tmux handles what programs send, not how xterm does.
+
+The newest results recorded outcomes for 5 behaviours: 5 fail.
+
+<sub>Verification of the rules themselves: 5 draft.</sub>
+
+<sub>ttest scorecard · terminal `tmux-in-xterm` 3.8 · standard `in-band-resize-2048`</sub>
+
+Scope: cross-check only; this terminal does not declare this claim.
+
+This card covers all 5 behaviours in [In-band window resize notifications (DEC 2048)](../../library/README.md#in-band-resize-2048).
+
+## Summary
+
+| outcome | behaviour | what it means |
+|---|---|---|
+| ❌ fail | [Remembering the resize-report switch](#in-band-resize-2048-modes-resize-mode-is-stored) | Programs can ask for automatic messages whenever the window size changes. |
+| ❌ fail | [Turning size messages on sends the current size](#in-band-resize-2048-reports-resize-enable-notifies) | A program should learn the current window size as soon as it requests automatic size messages. |
+| ❌ fail | [Turning size messages on again sends another message](#in-band-resize-2048-reports-resize-reenable-notifies) | Asking again for size messages should send the current size again, even though the switch is already on. |
+| ❌ fail | [Resizing the window sends its completed new size](#in-band-resize-2048-reports-resize-completion-notifies) | When a window is resized from outside, the program should receive its new usable size after the terminal has applied the change. |
+| ❌ fail | [Turning size messages off stops automatic updates](#in-band-resize-2048-reports-resize-reset-suppresses) | Turning automatic messages off should stop size-change messages, not stop the terminal answering questions. |
+
+<a id="in-band-resize-2048-modes-resize-mode-is-stored"></a>
+
+## ❌ Remembering the resize-report switch
+
+Programs can ask for automatic messages whenever the window size changes. This example turns that switch on and off and displays the reported off state.
+
+**What you should see:** Terminal answered should say reset (2), matching Correct answer. The initial size message is collected separately before the switch is queried.
+
+![Remembering the resize-report switch on tmux inside xterm (test demo)](../media/bc/bc90e4927606c549356a7f1eaece3ac6d7730720b7862eeccc67a4cfb43a77f2.png)
+
+**What went wrong**
+
+- Test *stored*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+- Test *demo*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/in-band-resize-2048/modes/resize-mode-is-stored/README.md)
+
+<sub>`in-band-resize-2048/modes/resize-mode-is-stored` · status draft · tests `in-band-resize-2048/modes/resize-mode-is-stored#stored` ❌, `in-band-resize-2048/modes/resize-mode-is-stored#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T112704Z-1eac`, single session with resets between cases, recorded 2026-12-19T11:27:04Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Exact check for test `in-band-resize-2048/modes/resize-mode-is-stored#stored`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Exact check for test `in-band-resize-2048/modes/resize-mode-is-stored#demo`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="in-band-resize-2048-reports-resize-enable-notifies"></a>
+
+## ❌ Turning size messages on sends the current size
+
+A program should learn the current window size as soon as it requests automatic size messages. This demo enables messages in a 24-row, 80-column window.
+
+**What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
+
+![Turning size messages on sends the current size on tmux inside xterm (test demo)](../media/4c/4c6b19f50a6cca437f6aa370e8bcc53f547acb8356e9af1b57b83b7da5e87bb2.png)
+
+**What went wrong**
+
+- Test *notification*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
+- Test *demo*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/in-band-resize-2048/reports/resize-enable-notifies/README.md)
+
+<sub>`in-band-resize-2048/reports/resize-enable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-enable-notifies#notification` ❌, `in-band-resize-2048/reports/resize-enable-notifies#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T112704Z-1eac`, single session with resets between cases, recorded 2026-12-19T11:27:04Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Exact check for test `in-band-resize-2048/reports/resize-enable-notifies#notification`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `in-band-resize-2048/reports/resize-enable-notifies#demo`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="in-band-resize-2048-reports-resize-reenable-notifies"></a>
+
+## ❌ Turning size messages on again sends another message
+
+Asking again for size messages should send the current size again, even though the switch is already on. This demo enables the switch, requests it again, and displays the second request's captured input. An absent first message is checked by a separate rule.
+
+**What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
+
+![Turning size messages on again sends another message on tmux inside xterm (test demo)](../media/33/332b2fec614f8069668801c4e1f1d3c596be855cf7556b449783f592d672f812.png)
+
+**What went wrong**
+
+- Test *notification*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
+- Test *demo*: expected the terminal to send a size report of 24 rows by 80 columns with the window's pixel size; it sent nothing
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/in-band-resize-2048/reports/resize-reenable-notifies/README.md)
+
+<sub>`in-band-resize-2048/reports/resize-reenable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-reenable-notifies#notification` ❌, `in-band-resize-2048/reports/resize-reenable-notifies#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T112704Z-1eac`, single session with resets between cases, recorded 2026-12-19T11:27:04Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Exact check for test `in-band-resize-2048/reports/resize-reenable-notifies#notification`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `in-band-resize-2048/reports/resize-reenable-notifies#demo`: expected `(:INPUT (:RESIZE-REPORT 24 80 :PIXELS :MEASURED))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="in-band-resize-2048-reports-resize-completion-notifies"></a>
+
+## ❌ Resizing the window sends its completed new size
+
+When a window is resized from outside, the program should receive its new usable size after the terminal has applied the change. This demo changes the actual window from 24 by 80 to 30 by 100, records that size, and takes a resized picture. A second picture shows the original window size restored, with the captured message still visible.
+
+**What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
+
+![Resizing the window sends its completed new size on tmux inside xterm (test demo)](../media/20/209ec0181d95868b80dd1898ab3076d6049c7ba9f164f136b3bc2ff4fa167a20.png)
+
+![Resizing the window sends its completed new size on tmux inside xterm (test demo)](../media/20/209ec0181d95868b80dd1898ab3076d6049c7ba9f164f136b3bc2ff4fa167a20.png)
+
+*No screenshot was captured for this behaviour in this run.*
+
+**What went wrong**
+
+- Test *demo*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+- Test *notification*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/in-band-resize-2048/reports/resize-completion-notifies/README.md)
+
+<sub>`in-band-resize-2048/reports/resize-completion-notifies` · status draft · tests `in-band-resize-2048/reports/resize-completion-notifies#demo` ❌, `in-band-resize-2048/reports/resize-completion-notifies#notification` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T210453Z-8974`, single cold capture, recorded 2026-12-19T21:04:53Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a6bc36e07ff39fac8586c5f95622cf47496b65535aea76d0d72e7bb0464f94ae.
+- Exact check for test `in-band-resize-2048/reports/resize-completion-notifies#demo`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Exact check for test `in-band-resize-2048/reports/resize-completion-notifies#notification`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Picture check for snapshot resized: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot restored: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="in-band-resize-2048-reports-resize-reset-suppresses"></a>
+
+## ❌ Turning size messages off stops automatic updates
+
+Turning automatic messages off should stop size-change messages, not stop the terminal answering questions. This demo resizes the actual window with messages off, listens briefly for silence, then separately checks cursor reporting. The resized picture shows the larger window; the restored picture shows the original size again. Both retain the empty-input observation and the separate cursor answer.
+
+**What you should see:** Expected escaped bytes says empty; Observed escaped bytes should show an empty capture, not a size message. The separately labelled channel-health answer should report row 12, column 7.
+
+![Turning size messages off stops automatic updates on tmux inside xterm (test demo)](../media/ef/efbf63d4966780f0d2550cfb4d2fb5f2ecbb9ddabff3c772e3722518d1cba993.png)
+
+![Turning size messages off stops automatic updates on tmux inside xterm (test demo)](../media/ef/efbf63d4966780f0d2550cfb4d2fb5f2ecbb9ddabff3c772e3722518d1cba993.png)
+
+**What went wrong**
+
+- Test *notification*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+- Test *demo*: expected the terminal to report mode `?2048` as set; it said it does not recognise that mode
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/in-band-resize-2048/reports/resize-reset-suppresses/README.md)
+
+<sub>`in-band-resize-2048/reports/resize-reset-suppresses` · status draft · tests `in-band-resize-2048/reports/resize-reset-suppresses#notification` ❌, `in-band-resize-2048/reports/resize-reset-suppresses#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T210453Z-8974`, single cold capture, recorded 2026-12-19T21:04:53Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a6bc36e07ff39fac8586c5f95622cf47496b65535aea76d0d72e7bb0464f94ae.
+- Exact check for test `in-band-resize-2048/reports/resize-reset-suppresses#notification`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Exact check for test `in-band-resize-2048/reports/resize-reset-suppresses#demo`: expected `(:MODE (:DEC 2048) :SET)`; observed `(:MODE (:DEC 2048) :NOT-RECOGNISED 0)`
+- Picture check for snapshot resized: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot restored: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+## The numbers
+
+**Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
+
+**Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
+
+The **measured set** counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The **verified-only set** counts only the behaviours whose rule is verified today.
+
+Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
+
+The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
+
+### Measured set
+
+Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| in-band-resize-2048 | — (0/5, n<10) | 100% (5/5) | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
+| in-band-resize-2048 (own) | — (0/5, n<10) | 100% (5/5) | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
+
+### Verified-only set
+
+Statuses counted: verified.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| in-band-resize-2048 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| in-band-resize-2048 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Where these results come from
+
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
+
+<details><summary>About these captures</summary>
+
+- Run `2026-12-19T210453Z-8974`: single cold capture · no level limit · 2 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 2982376)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-19T112704Z-1eac`: single session with resets between cases · no level limit · 3 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3851484)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-19T105922Z-068b`: single cold capture · no level limit · 1 behaviour
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3755946)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+
+</details>

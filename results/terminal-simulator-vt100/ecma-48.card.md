@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 51 behaviours: 21 pass, 9 fail, 21 unobservable. Of the unobservable ones: 21 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 27 pass, 17 fail, 7 unobservable. Of the unobservable ones: 1 blocked by another check, 6 not checked yet.
 
 <sub>Verification of the rules themselves: 21 verified; 30 awaiting re-verification.</sub>
 
@@ -37,24 +37,24 @@ This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Chara
 | ❌ fail | [Moving the cursor down (second form)](#ecma-48-cursor-vpr-moves-cursor-down) | The standard has a second code for moving the cursor down a given number of rows in the same column. |
 | ❌ fail | [Jumping forward several tab stops at once](#ecma-48-cursor-cht-moves-to-later-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter. |
 | ❌ fail | [Jumping back to an earlier tab stop](#ecma-48-cursor-cbt-moves-to-earlier-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter. |
-| ❔ not checked yet | [Opening a gap in a row](#ecma-48-edit-ich-inserts-blank-characters) | A program can open a gap of blank characters at the cursor, pushing the rest of the row to the right.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Inserting blank rows](#ecma-48-edit-il-inserts-blank-lines) | A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Deleting rows](#ecma-48-edit-dl-deletes-lines) | A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Erasing from the cursor to the end of the screen](#ecma-48-erase-ed-zero-erases-to-end-of-screen) | A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Erasing from the top of the screen to the cursor](#ecma-48-erase-ed-one-erases-from-start-of-screen) | A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Clearing the whole screen](#ecma-48-erase-ed-two-erases-whole-screen) | A program can wipe the entire screen in one step.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Erasing from the cursor to the end of the row](#ecma-48-erase-el-zero-erases-to-end-of-line) | A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Erasing from the start of the row to the cursor](#ecma-48-erase-el-one-erases-from-start-of-line) | A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Erasing the whole row](#ecma-48-erase-el-two-erases-whole-line) | A program can wipe the entire row the cursor is on without touching any other row.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Blanking out a few characters](#ecma-48-erase-ech-erases-characters-at-cursor) | A program can blank out a given number of characters from the cursor onwards, without moving the rest of the row.<br>*The test could not read the screen to check this.* |
+| ❌ fail | [Opening a gap in a row](#ecma-48-edit-ich-inserts-blank-characters) | A program can open a gap of blank characters at the cursor, pushing the rest of the row to the right. |
+| ❌ fail | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. |
+| ❌ fail | [Inserting blank rows](#ecma-48-edit-il-inserts-blank-lines) | A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. |
+| ❌ fail | [Deleting rows](#ecma-48-edit-dl-deletes-lines) | A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. |
+| ❌ fail | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. |
+| ✅ pass | [Erasing from the cursor to the end of the screen](#ecma-48-erase-ed-zero-erases-to-end-of-screen) | A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. |
+| ✅ pass | [Erasing from the top of the screen to the cursor](#ecma-48-erase-ed-one-erases-from-start-of-screen) | A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. |
+| ✅ pass | [Clearing the whole screen](#ecma-48-erase-ed-two-erases-whole-screen) | A program can wipe the entire screen in one step. |
+| ✅ pass | [Erasing from the cursor to the end of the row](#ecma-48-erase-el-zero-erases-to-end-of-line) | A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. |
+| ✅ pass | [Erasing from the start of the row to the cursor](#ecma-48-erase-el-one-erases-from-start-of-line) | A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. |
+| ✅ pass | [Erasing the whole row](#ecma-48-erase-el-two-erases-whole-line) | A program can wipe the entire row the cursor is on without touching any other row. |
+| ❌ fail | [Blanking out a few characters](#ecma-48-erase-ech-erases-characters-at-cursor) | A program can blank out a given number of characters from the cursor onwards, without moving the rest of the row. |
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
 | ✅ pass | [Asking the terminal what kind of device it is](#ecma-48-reports-da-request-answered) | A program can ask the terminal to identify itself, and the terminal answers with a short coded reply describing what kind of device it is. |
 | ✅ pass | [Asking the terminal whether it is working](#ecma-48-reports-dsr-five-answered-with-status) | A program can ask the terminal whether it is in working order, and the terminal answers with a short coded reply, normally meaning "ready, nothing wrong". |
-| ❔ not checked yet | [Scrolling the screen content up](#ecma-48-scroll-su-moves-content-up) | A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Scrolling the screen content down](#ecma-48-scroll-sd-moves-content-down) | A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it.<br>*It relies on “Scrolling the screen content up”, which has not been decided on this terminal yet.* |
+| ❌ fail | [Scrolling the screen content up](#ecma-48-scroll-su-moves-content-up) | A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom. |
+| ⏸️ blocked by another check | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | Not scored: it relies on [“Scrolling the screen content up”](#ecma-48-scroll-su-moves-content-up), which came out fail on this terminal. |
+| ❌ fail | [Scrolling the screen content down](#ecma-48-scroll-sd-moves-content-down) | A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. |
 | ✅ pass | [Going to the start of the next row in one step](#ecma-48-scroll-nel-moves-to-start-of-next-line) | A program can move the cursor to the start of the next row with a single code, doing the work of a carriage return and a line feed together. |
 | ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
 | ❔ not checked yet | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again.<br>*The test could not read the screen attributes this check needs.* |
@@ -76,6 +76,8 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Moving back one character on Genuine VT100 firmware (emulated) (test demo)](../media/1a/1a06b5bf0cee9e040d26b43f531570d5ecda31f1ca153fb217b94f0d21eb2532.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -88,9 +90,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Run `2026-12-19T110510Z-e6c0`, single session with resets between cases, recorded 2026-12-19T11:05:10Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 1f6e584065e090db5656df6472181a926b58822c979148bbcfbbe5e489397581.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -102,6 +104,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 With the line starting at the left edge, a carriage return sends the cursor back there without moving down. It lets a program rewrite a progress message in place.
 
 **What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
+
+*No screenshot was captured for this behaviour in this run.*
 
 ![Returning to the start of a line on Genuine VT100 firmware (emulated) (test demo)](../media/79/79ff7bf5df209e3ef1d86acfffe6528d6131fd48cb7e0cd7112c4dc69f2948ca.png)
 
@@ -115,9 +119,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Run `2026-12-19T100805Z-9678`, single session with resets between cases, recorded 2026-12-19T10:08:05Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment aa2ea945fa8b983f47516b4cacdef597996fea86924e010fb674062420286cb7.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -129,6 +133,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 A line feed moves the cursor down a line while keeping its column. A program sends a separate carriage return when it also wants to go back to the left edge.
 
 **What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
+
+*No screenshot was captured for this behaviour in this run.*
 
 ![Moving down without returning left on Genuine VT100 firmware (emulated) (test demo)](../media/0c/0c36672f3c499ad4114a89d69244fb80bb6274a5059b85a0aa4b9d5295d17714.png)
 
@@ -142,9 +148,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Run `2026-12-19T100805Z-9678`, single session with resets between cases, recorded 2026-12-19T10:08:05Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment aa2ea945fa8b983f47516b4cacdef597996fea86924e010fb674062420286cb7.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -156,6 +162,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 This old printer control asks for the next line tabulation stop. The character position across the line stays the same. Here only that sideways position is checked, not where the terminal moves vertically. DEC terminals instead move down just one row.
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
+
+*No screenshot was captured for this behaviour in this run.*
 
 ![Keeping the column during a vertical tab on Genuine VT100 firmware (emulated) (test demo)](../media/20/20ea930317dd92b28419e2bfa3bbec0ab12329cdef13046aff86c20168431ea0.png)
 
@@ -169,9 +177,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Run `2026-12-19T100805Z-9678`, single session with resets between cases, recorded 2026-12-19T10:08:05Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment aa2ea945fa8b983f47516b4cacdef597996fea86924e010fb674062420286cb7.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -183,6 +191,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 This old printer control asks for the page home line of the next form or page. The character position across the line stays the same. Here only that sideways position is checked, not where the terminal moves vertically. DEC terminals instead move down just one row.
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
+
+*No screenshot was captured for this behaviour in this run.*
 
 ![Keeping the column during a form feed on Genuine VT100 firmware (emulated) (test demo)](../media/f4/f4e99f012c59facc4b9ebbf2104d5b5320d770c8085b3f42c761d2127e85bf8a.png)
 
@@ -196,9 +206,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Run `2026-12-19T100805Z-9678`, single session with resets between cases, recorded 2026-12-19T10:08:05Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment aa2ea945fa8b983f47516b4cacdef597996fea86924e010fb674062420286cb7.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -223,9 +233,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -400,7 +410,7 @@ A program can move the cursor to a given column while it stays on the same row. 
 
 **What you should see:** On row 8, A was written after jumping from column 60 to column 30 and covers the dot there. On row 12, B was written after a jump with no number given (meaning column 1) and covers the dot at the start of that row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 60.
 
-![Jumping the cursor to a column on the same row on Genuine VT100 firmware (emulated) (test demo)](../media/8c/8cc086c6a74869b08e146d81b388048da3c7aaba0172cb8a2baea956d488d3d6.png)
+![Jumping the cursor to a column on the same row on Genuine VT100 firmware (emulated) (test demo)](../media/60/604f4a0ac512acc3076c56ffcb159db93bdafc545b31c68b99b8def713caebda.png)
 
 **What went wrong**
 
@@ -408,15 +418,18 @@ A program can move the cursor to a given column while it stays on the same row. 
 - Test *no-parameter*: expected the terminal to report the cursor at row 5, column 1; it reported row 5, column 40
 - Test *demo*: expected the terminal to report the cursor at row 8, column 30; it reported row 8, column 60
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/cha-moves-cursor-to-column/README.md)
 
 <sub>`ecma-48/cursor/cha-moves-cursor-to-column` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/cha-moves-cursor-to-column#to-column` ❌, `ecma-48/cursor/cha-moves-cursor-to-column#no-parameter` ❌, `ecma-48/cursor/cha-moves-cursor-to-column#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -428,7 +441,7 @@ The standard has a second code that also moves the cursor to a given column on t
 
 **What you should see:** On row 8, A was written after jumping from column 60 to column 30 with the second form and covers the dot there. On row 12, B was written after a jump with no number given (meaning column 1) and covers the dot at the start of that row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 60.
 
-![Jumping the cursor to a column on the same row (second form) on Genuine VT100 firmware (emulated) (test demo)](../media/7b/7bb69de3fdc23ee164b91811098f28f379c139413b99349f9287dcb9bbfac932.png)
+![Jumping the cursor to a column on the same row (second form) on Genuine VT100 firmware (emulated) (test demo)](../media/e5/e51d0e7aae6580acf5da59bd0f218f5a650c398e8a4b34ebb6406146cb4b58dd.png)
 
 **What went wrong**
 
@@ -436,15 +449,18 @@ The standard has a second code that also moves the cursor to a given column on t
 - Test *no-parameter*: expected the terminal to report the cursor at row 5, column 1; it reported row 5, column 40
 - Test *demo*: expected the terminal to report the cursor at row 8, column 30; it reported row 8, column 60
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/hpa-moves-cursor-to-column/README.md)
 
 <sub>`ecma-48/cursor/hpa-moves-cursor-to-column` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/hpa-moves-cursor-to-column#to-column` ❌, `ecma-48/cursor/hpa-moves-cursor-to-column#no-parameter` ❌, `ecma-48/cursor/hpa-moves-cursor-to-column#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -456,7 +472,7 @@ A program can move the cursor to a given row while it stays in the same column. 
 
 **What you should see:** A was written after jumping from row 20 to row 15 in column 10 and covers the dot there. B was written after a jump with no number given (meaning row 1) from row 20, column 70, and covers the dot at the right of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the jump goes wrong, a dot stays visible and its letter lands elsewhere, often still on row 20.
 
-![Jumping the cursor to a row in the same column on Genuine VT100 firmware (emulated) (test demo)](../media/0a/0aa53fbadfe31c20c89ad1cfacf2c0e74c38b4284fb20697ecc3823d15a5a06c.png)
+![Jumping the cursor to a row in the same column on Genuine VT100 firmware (emulated) (test demo)](../media/0b/0bc04f02ae9ed514592a1049436b126752982329d94446bfbcc6859284ef014c.png)
 
 **What went wrong**
 
@@ -464,15 +480,18 @@ A program can move the cursor to a given row while it stays in the same column. 
 - Test *no-parameter*: expected the terminal to report the cursor at row 1, column 40; it reported row 5, column 40
 - Test *demo*: expected the terminal to report the cursor at row 15, column 10; it reported row 20, column 10
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/vpa-moves-cursor-to-line/README.md)
 
 <sub>`ecma-48/cursor/vpa-moves-cursor-to-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/vpa-moves-cursor-to-line#to-line` ❌, `ecma-48/cursor/vpa-moves-cursor-to-line#no-parameter` ❌, `ecma-48/cursor/vpa-moves-cursor-to-line#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -484,7 +503,7 @@ A program can move the cursor down a given number of rows and back to the left e
 
 **What you should see:** A was written after moving 3 rows down from row 5, column 40 and covers the dot at the start of row 8. B was written after the same move with no number given (meaning 1 row) from row 12, column 40, and covers the dot at the start of row 13. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 1". When the move goes wrong, a dot stays visible and its letter lands elsewhere, often in column 40.
 
-![Moving the cursor to the start of a later row on Genuine VT100 firmware (emulated) (test demo)](../media/f8/f8975bc6eaafd0f3cedcb257ca54c7979d8d00f2e2a9c9c7fdbe4c30657d6411.png)
+![Moving the cursor to the start of a later row on Genuine VT100 firmware (emulated) (test demo)](../media/67/6702370e4ef5820ad96f124ca7e80dc945fb469fa980a518938aa5271e5399e1.png)
 
 **What went wrong**
 
@@ -492,15 +511,18 @@ A program can move the cursor down a given number of rows and back to the left e
 - Test *no-parameter*: expected the terminal to report the cursor at row 6, column 1; it reported row 5, column 40
 - Test *demo*: expected the terminal to report the cursor at row 8, column 1; it reported row 5, column 40
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/cnl-moves-to-start-of-later-line/README.md)
 
 <sub>`ecma-48/cursor/cnl-moves-to-start-of-later-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/cnl-moves-to-start-of-later-line#by-count` ❌, `ecma-48/cursor/cnl-moves-to-start-of-later-line#no-parameter` ❌, `ecma-48/cursor/cnl-moves-to-start-of-later-line#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -512,7 +534,7 @@ A program can move the cursor up a given number of rows and back to the left edg
 
 **What you should see:** A was written after moving 3 rows up from row 11, column 40 and covers the dot at the start of row 8. B was written after the same move with no number given (meaning 1 row) from row 14, column 40, and covers the dot at the start of row 13. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 1". When the move goes wrong, a dot stays visible and its letter lands elsewhere, often in column 40.
 
-![Moving the cursor to the start of an earlier row on Genuine VT100 firmware (emulated) (test demo)](../media/59/59e7b8fee27ad4a77b944d593bf63ff9583dcfdce5bdf6bdbce3db34bfeb66c2.png)
+![Moving the cursor to the start of an earlier row on Genuine VT100 firmware (emulated) (test demo)](../media/9f/9f24c5be3e0b6ddaf1a288735aa919a7733035984115cb4a74bd958caeefbf5a.png)
 
 **What went wrong**
 
@@ -520,15 +542,18 @@ A program can move the cursor up a given number of rows and back to the left edg
 - Test *no-parameter*: expected the terminal to report the cursor at row 9, column 1; it reported row 10, column 40
 - Test *demo*: expected the terminal to report the cursor at row 8, column 1; it reported row 11, column 40
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/cpl-moves-to-start-of-earlier-line/README.md)
 
 <sub>`ecma-48/cursor/cpl-moves-to-start-of-earlier-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/cpl-moves-to-start-of-earlier-line#by-count` ❌, `ecma-48/cursor/cpl-moves-to-start-of-earlier-line#no-parameter` ❌, `ecma-48/cursor/cpl-moves-to-start-of-earlier-line#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -540,7 +565,7 @@ The standard has a second code for moving the cursor a given number of columns t
 
 **What you should see:** On row 8, A was written after moving 20 columns right with the second form from the bar in column 10 and covers the dot in column 30. On row 12, B was written after the same move with no number given (meaning 1 column) and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right (second form) on Genuine VT100 firmware (emulated) (test demo)](../media/89/8966352d67b974208dc3875c7be8a0dc7b34f5107f67e731c24af1de6dc36f53.png)
+![Moving the cursor right (second form) on Genuine VT100 firmware (emulated) (test demo)](../media/f2/f220177486cd7013401b3f20b3c497f192ea28ef58d73ad761c27c63f17c51c3.png)
 
 **What went wrong**
 
@@ -548,15 +573,18 @@ The standard has a second code for moving the cursor a given number of columns t
 - Test *no-parameter*: expected the terminal to report the cursor at row 5, column 11; it reported row 5, column 10
 - Test *demo*: expected the terminal to report the cursor at row 8, column 30; it reported row 8, column 10
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/hpr-moves-cursor-right/README.md)
 
 <sub>`ecma-48/cursor/hpr-moves-cursor-right` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/hpr-moves-cursor-right#by-count` ❌, `ecma-48/cursor/hpr-moves-cursor-right#no-parameter` ❌, `ecma-48/cursor/hpr-moves-cursor-right#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -568,7 +596,7 @@ The standard has a second code for moving the cursor down a given number of rows
 
 **What you should see:** Two letters were written after moving down from row 8 with the second form: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row.
 
-![Moving the cursor down (second form) on Genuine VT100 firmware (emulated) (test demo)](../media/58/589154a04d7f558a138a1e27bc3ec2c20918dfabfaf10dba9d31e01f50c1efa1.png)
+![Moving the cursor down (second form) on Genuine VT100 firmware (emulated) (test demo)](../media/03/03ebf8609e56b63fc9e4aec8f5615fa2efbfd719e7ce0b2924fce91c0e46f4e3.png)
 
 **What went wrong**
 
@@ -576,15 +604,18 @@ The standard has a second code for moving the cursor down a given number of rows
 - Test *no-parameter*: expected the terminal to report the cursor at row 6, column 10; it reported row 5, column 10
 - Test *demo*: expected the terminal to report the cursor at row 15, column 10; it reported row 8, column 10
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/vpr-moves-cursor-down/README.md)
 
 <sub>`ecma-48/cursor/vpr-moves-cursor-down` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/vpr-moves-cursor-down#by-count` ❌, `ecma-48/cursor/vpr-moves-cursor-down#no-parameter` ❌, `ecma-48/cursor/vpr-moves-cursor-down#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -596,7 +627,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 **What you should see:** Tab stops were set at columns 10, 20, 30, 40 and 50, marked with | on row 6. On row 8, A was written after jumping 3 stops forward from column 1 and covers the dot under the stop at column 30. On row 12, B was written after a jump with no number given (meaning 1 stop) from column 1 and covers the dot under the stop at column 10. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the jump goes wrong, a dot stays visible and its letter lands under another stop or at the left edge.
 
-![Jumping forward several tab stops at once on Genuine VT100 firmware (emulated) (test demo)](../media/fd/fddcdd240e3ff9f0a3a2681d1df50ff99ad2f507f2ac7f9ac0b27fde5b9f1257.png)
+![Jumping forward several tab stops at once on Genuine VT100 firmware (emulated) (test demo)](../media/c5/c52536f118e5482428575574d7c201b6f76ac821c020312df86ce41f05b3484f.png)
 
 **What went wrong**
 
@@ -604,15 +635,18 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 - Test *no-parameter*: expected the terminal to report the cursor at row 5, column 10; it reported row 5, column 1
 - Test *demo*: expected the terminal to report the cursor at row 8, column 30; it reported row 8, column 1
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/cht-moves-to-later-tab-stop/README.md)
 
 <sub>`ecma-48/cursor/cht-moves-to-later-tab-stop` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/cht-moves-to-later-tab-stop#by-count` ❌, `ecma-48/cursor/cht-moves-to-later-tab-stop#no-parameter` ❌, `ecma-48/cursor/cht-moves-to-later-tab-stop#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -624,7 +658,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 **What you should see:** Tab stops were set at columns 10, 20, 30, 40 and 50, marked with | on row 6. On row 8, A was written after jumping 2 stops back from column 55 and covers the dot under the stop at column 40. On row 12, B was written after a jump with no number given (meaning 1 stop) from column 35 and covers the dot under the stop at column 30. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jump goes wrong, a dot stays visible and its letter lands under another stop or stays where the jump started.
 
-![Jumping back to an earlier tab stop on Genuine VT100 firmware (emulated) (test demo)](../media/cd/cd3aec2a19be8672e03217c60154ee90254bdbb00aed258146ae86dca46c7f80.png)
+![Jumping back to an earlier tab stop on Genuine VT100 firmware (emulated) (test demo)](../media/ee/ee3fca1d8fbada79068e36ec9c0160a3b219a30b1abd2f495840851ae3c0b3a7.png)
 
 **What went wrong**
 
@@ -632,373 +666,374 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 - Test *no-parameter*: expected the terminal to report the cursor at row 5, column 30; it reported row 5, column 35
 - Test *demo*: expected the terminal to report the cursor at row 8, column 40; it reported row 8, column 55
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/cursor/cbt-moves-to-earlier-tab-stop/README.md)
 
 <sub>`ecma-48/cursor/cbt-moves-to-earlier-tab-stop` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/cursor/cbt-moves-to-earlier-tab-stop#by-count` ❌, `ecma-48/cursor/cbt-moves-to-earlier-tab-stop#no-parameter` ❌, `ecma-48/cursor/cbt-moves-to-earlier-tab-stop#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-ich-inserts-blank-characters"></a>
 
-## ❔ Opening a gap in a row
+## ❌ Opening a gap in a row
 
 A program can open a gap of blank characters at the cursor, pushing the rest of the row to the right. Editors use it when you type in the middle of a line, so that only the shifted part of the line has to move instead of being redrawn.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five blanks were inserted in front of the letter J. That row now reads ABCDEFGHI, a five-character gap, then JKLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. When insertion fails the alphabet is unbroken; when the gap opens in the wrong place or has the wrong width, the two rows no longer line up.
 
-![Opening a gap in a row on Genuine VT100 firmware (emulated) (test demo)](../media/c1/c14b79ee03b7e304d745c7c998c5245bfe70092fb662c7a257203e7fa865f6e5.png)
+![Opening a gap in a row on Genuine VT100 firmware (emulated) (test demo)](../media/fc/fcb2876b688fc5b6a89921709c9d2d2e316b9ac6498b37a385425d43562a7953.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
+- Test *by-count*: expected row 5 to read “AB  CDEFGHIJ”; row 5 read “ABCDEFGHIJ”
+- Test *no-parameter*: expected row 5 to read “AB CDEFGHIJ”; row 5 read “ABCDEFGHIJ”
+- Test *demo*: expected row 8 to read “Terminal's result:   ABCDEFGHI     JKLMNOPQRSTUVWXYZ”; row 8 read “Terminal's result:   ABCDEFGHIJKLMNOPQRSTUVWXYZ”
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/edit/ich-inserts-blank-characters/README.md)
 
-<sub>`ecma-48/edit/ich-inserts-blank-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/ich-inserts-blank-characters#by-count` ❔, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ❔, `ecma-48/edit/ich-inserts-blank-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/ich-inserts-blank-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/ich-inserts-blank-characters#by-count` ❌, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ❌, `ecma-48/edit/ich-inserts-blank-characters#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: Readback: cursor position report (CPR)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: Readback: screen grid
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: Readback: screen grid
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-dch-deletes-characters"></a>
 
-## ❔ Deleting characters from a row
+## ❌ Deleting characters from a row
 
 A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. Editors and shells use it when you press Delete or Backspace in the middle of a line.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
-![Deleting characters from a row on Genuine VT100 firmware (emulated) (test demo)](../media/5b/5bc55e465a16871289a490980f1020f6f3391565aa0d6ef192423816c2ec2bff.png)
+![Deleting characters from a row on Genuine VT100 firmware (emulated) (test demo)](../media/fe/fec9435f5a41688ac7c226428504be7a545b3a0a96a5a5bb5d63b1bb9aef765a.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
+- Test *by-count*: expected row 5 to read “ABEFGHIJ”; row 5 read “ABCDEFGHIJ”; expected the cell at row 5, column 10 to hold an empty cell; the cell at row 5, column 10 held “J”
+- Test *no-parameter*: expected row 5 to read “ABDEFGHIJ”; row 5 read “ABCDEFGHIJ”; expected the cell at row 5, column 10 to hold an empty cell; the cell at row 5, column 10 held “J”
+- Test *demo*: expected row 8 to read “Terminal's result:   ABCDEFGHIOPQRSTUVWXYZ”; row 8 read “Terminal's result:   ABCDEFGHIJKLMNOPQRSTUVWXYZ”
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/edit/dch-deletes-characters/README.md)
 
-<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ❔, `ecma-48/edit/dch-deletes-characters#no-parameter` ❔, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ❌, `ecma-48/edit/dch-deletes-characters#no-parameter` ❌, `ecma-48/edit/dch-deletes-characters#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: cursor position report (CPR)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: Readback: screen grid
+- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: Readback: screen grid
+- Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-il-inserts-blank-lines"></a>
 
-## ❔ Inserting blank rows
+## ❌ Inserting blank rows
 
 A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. Editors and mail readers use it to make room for new lines in the middle of the screen without redrawing everything below.
 
 **What you should see:** Five numbered lines were written on rows 8 to 12 and two blank rows were inserted at row 10. Line 1 and line 2 stay on rows 8 and 9, rows 10 and 11 are empty, and lines 3, 4 and 5 now sit on rows 12, 13 and 14, each still saying the row it was written on. When insertion fails the five lines are still together on rows 8 to 12; when the wrong number of rows opens, the gap has a different height.
 
-![Inserting blank rows on Genuine VT100 firmware (emulated) (test demo)](../media/8f/8fabdf67aa2c5c13877ee031e7c6973a4d2a35507ba6ce4e21cc8b8790f8c1bc.png)
+![Inserting blank rows on Genuine VT100 firmware (emulated) (test demo)](../media/27/2703523e396aee6444e2c22a1dc0844d5270b16d99c98671e9808409cfb4ef07.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+- Test *by-count*: expected row 4 to read “”; row 4 read “two”; expected row 5 to read “”; row 5 read “three”; expected row 6 to read “two”; row 6 read “four”; expected row 7 to read “three”; row 7 was blank; expected row 8 to read “four”; row 8 was blank
+- Test *no-parameter*: expected row 4 to read “”; row 4 read “two”; expected row 5 to read “two”; row 5 read “three”; expected row 6 to read “three”; row 6 read “four”; expected row 7 to read “four”; row 7 was blank
+- Test *demo*: expected row 10 to read “”; row 10 read “line 3 (written on row 10)”; expected row 11 to read “”; row 11 read “line 4 (written on row 11)”; expected row 12 to read “line 3 (written on row 10)”; row 12 read “line 5 (written on row 12)”; expected row 14 to read “line 5 (written on row 12)”; row 14 was blank
 
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/edit/il-inserts-blank-lines/README.md)
 
-<sub>`ecma-48/edit/il-inserts-blank-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ❔, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ❔, `ecma-48/edit/il-inserts-blank-lines#demo` ❔</sub>
+<sub>`ecma-48/edit/il-inserts-blank-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ❌, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ❌, `ecma-48/edit/il-inserts-blank-lines#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/il-inserts-blank-lines#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/il-inserts-blank-lines#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/il-inserts-blank-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-dl-deletes-lines"></a>
 
-## ❔ Deleting rows
+## ❌ Deleting rows
 
 A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. Editors and mail readers use it to remove lines from the middle of the screen without redrawing everything below.
 
 **What you should see:** Seven numbered lines were written on rows 8 to 14 and two rows were deleted at row 10. Lines 1 and 2 stay on rows 8 and 9, lines 3 and 4 are gone, and lines 5, 6 and 7 now sit on rows 10, 11 and 12, each still saying the row it was written on; rows 13 and 14 are empty. When deletion fails, lines 3 and 4 are still there; when the wrong number of rows goes, a different line follows line 2.
 
-![Deleting rows on Genuine VT100 firmware (emulated) (test demo)](../media/5e/5e468b7b39db89ab0a817dacfadeb835cfb3eef2bab47b97a1b67d786341a416.png)
+![Deleting rows on Genuine VT100 firmware (emulated) (test demo)](../media/24/245488fb970ba13c0378bbc79d658a927e22941077b79898c88f27608c364f60.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+- Test *by-count*: expected row 4 to read “four”; row 4 read “two”; expected row 5 to read “”; row 5 read “three”; expected row 6 to read “”; row 6 read “four”
+- Test *no-parameter*: expected row 4 to read “three”; row 4 read “two”; expected row 5 to read “four”; row 5 read “three”; expected row 6 to read “”; row 6 read “four”
+- Test *demo*: expected row 10 to read “line 5 (written on row 12)”; row 10 read “line 3 (written on row 10)”; expected row 12 to read “line 7 (written on row 14)”; row 12 read “line 5 (written on row 12)”; expected row 13 to read “”; row 13 read “line 6 (written on row 13)”; expected row 14 to read “”; row 14 read “line 7 (written on row 14)”
 
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/edit/dl-deletes-lines/README.md)
 
-<sub>`ecma-48/edit/dl-deletes-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dl-deletes-lines#by-count` ❔, `ecma-48/edit/dl-deletes-lines#no-parameter` ❔, `ecma-48/edit/dl-deletes-lines#demo` ❔</sub>
+<sub>`ecma-48/edit/dl-deletes-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dl-deletes-lines#by-count` ❌, `ecma-48/edit/dl-deletes-lines#no-parameter` ❌, `ecma-48/edit/dl-deletes-lines#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/dl-deletes-lines#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/dl-deletes-lines#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/dl-deletes-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-irm-inserts-written-characters"></a>
 
-## ❔ Typing in insert mode
+## ❌ Typing in insert mode
 
 A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. Some editors and line editors switch insert mode on so that typing in the middle of a line does not destroy the rest of it.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
-![Typing in insert mode on Genuine VT100 firmware (emulated) (test demo)](../media/25/25f0a5c5e5bd6a34cb0b47f187822608d96d5d1cf163bf9dedcef4a9a108f09c.png)
+![Typing in insert mode on Genuine VT100 firmware (emulated) (test demo)](../media/99/99119f1c89f4b958f57fdd742e67217ea42633464204181bd0e665f35c7c875e.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-- Test *insert*: the test could not read the screen to check this
-- Test *reset-replaces*: the test could not read the screen to check this
+- Test *insert*: expected row 5 to read “ABxyCDEFGHIJ”; row 5 read “ABxyEFGHIJ”
+- Test *demo*: expected row 8 to read “Terminal's result:   ABCDEFGHIJ123KLMNOPQRSTUVWXYZ”; row 8 read “Terminal's result:   ABCDEFGHIJ123NOPQRSTUVWXYZ”
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/edit/irm-inserts-written-characters/README.md)
 
-<sub>`ecma-48/edit/irm-inserts-written-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/irm-inserts-written-characters#insert` ❔, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ❔, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/irm-inserts-written-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/irm-inserts-written-characters#insert` ❌, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ✅, `ecma-48/edit/irm-inserts-written-characters#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: cursor position report (CPR)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: Readback: screen grid
+- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: Readback: screen grid
+- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-ed-zero-erases-to-end-of-screen"></a>
 
-## ❔ Erasing from the cursor to the end of the screen
+## ✅ Erasing from the cursor to the end of the screen
 
 A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. Full-screen programs use it to clear the rest of the screen before redrawing it.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on Genuine VT100 firmware (emulated) (test demo)](../media/8b/8b91c33532c9d3caaf5da3c65314e6950e6198fb35614452e4738fe042d019d4.png)
+![Erasing from the cursor to the end of the screen on Genuine VT100 firmware (emulated) (test demo)](../media/f4/f44e00c86bb02367b79b5f623b2483b600a93869d44c6f344756cd84b33a0f50.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *zero-parameter*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/ed-zero-erases-to-end-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ❔, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ❔, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-ed-one-erases-from-start-of-screen"></a>
 
-## ❔ Erasing from the top of the screen to the cursor
+## ✅ Erasing from the top of the screen to the cursor
 
 A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. It is the mirror image of erasing to the end of the screen.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on Genuine VT100 firmware (emulated) (test demo)](../media/e0/e07169bc002afdf187ac10295977585642442b41f2c48700d8b96084c4bfa7e1.png)
+![Erasing from the top of the screen to the cursor on Genuine VT100 firmware (emulated) (test demo)](../media/c0/c0ab053261fb0b2a901f27ff8de174d3f20d2b4d34721568037e27b1e08f8e04.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *erases-before*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ❔, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-ed-two-erases-whole-screen"></a>
 
-## ❔ Clearing the whole screen
+## ✅ Clearing the whole screen
 
 A program can wipe the entire screen in one step. This is what the clear command and full-screen programs do when they start, so that they draw on an empty screen.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on Genuine VT100 firmware (emulated) (test demo)](../media/03/03a89b5775cd6ae7380ad31d39af35033a6dbb1d6110e4bc9db947b04563a673.png)
+![Clearing the whole screen on Genuine VT100 firmware (emulated) (test demo)](../media/3a/3a39e1ee414bff180405b41571012abfe6679de320b1791bcb18ea726087165c.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *erases-all*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/ed-two-erases-whole-screen/README.md)
 
-<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ❔, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#erases-all`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-el-zero-erases-to-end-of-line"></a>
 
-## ❔ Erasing from the cursor to the end of the row
+## ✅ Erasing from the cursor to the end of the row
 
 A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. Shells and editors use it constantly to clear what is left of a line after rewriting its start.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on Genuine VT100 firmware (emulated) (test demo)](../media/db/db8e92656523f99d74ea94f72d004acfb22788064aa5dd77c49ee75dbab04d9a.png)
+![Erasing from the cursor to the end of the row on Genuine VT100 firmware (emulated) (test demo)](../media/8d/8d6caa42a6b69cbd6b73270c7f954dfad0f89ecdd9388bbd1be2d094b1cc4aea.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *zero-parameter*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
 
-<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ❔, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ❔, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-el-one-erases-from-start-of-line"></a>
 
-## ❔ Erasing from the start of the row to the cursor
+## ✅ Erasing from the start of the row to the cursor
 
 A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. It is the mirror image of erasing to the end of the row.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on Genuine VT100 firmware (emulated) (test demo)](../media/87/870ce23420307bddd6313555229df0e96a0897a14f35c5a0385fbfa73d65aad1.png)
+![Erasing from the start of the row to the cursor on Genuine VT100 firmware (emulated) (test demo)](../media/b8/b874a50d1fe509307cd70a44e0095a233026f6aa92f10a56832e58e10448d7f6.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *erases-before*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/el-one-erases-from-start-of-line/README.md)
 
-<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ❔, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#erases-before`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-el-two-erases-whole-line"></a>
 
-## ❔ Erasing the whole row
+## ✅ Erasing the whole row
 
 A program can wipe the entire row the cursor is on without touching any other row. Programs that update a status line or a progress bar in place use it to clear the old text first.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on Genuine VT100 firmware (emulated) (test demo)](../media/b4/b47b253046ad3f32ac8fe4079bd04cd4f5a781bad1f1155d9129596e3975eec3.png)
+![Erasing the whole row on Genuine VT100 firmware (emulated) (test demo)](../media/48/4847a9bca1155412999b4e7c1425b2ed35cd16e00c0ae929a186f4ff12984955.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *erases-line*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
 
-<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ❔, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/el-two-erases-whole-line#erases-line`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-ech-erases-characters-at-cursor"></a>
 
-## ❔ Blanking out a few characters
+## ❌ Blanking out a few characters
 
 A program can blank out a given number of characters from the cursor onwards, without moving the rest of the row. Editors and screen libraries use it to clear a short field quickly instead of printing spaces over it.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, and on row 7 ten characters were erased starting at column 20. Row 7 shows 19 E, a gap of 10 blanks, then the remaining 31 E, which have not moved; the other rows are complete. When erasing fails, row 7 has no gap; when the gap has the wrong width, the E after it start in the wrong place or the letters after the gap have moved left.
 
-![Blanking out a few characters on Genuine VT100 firmware (emulated) (test demo)](../media/95/95e39c197ed525cb67359c997664b87781075d10fd0097830c9ba9648918d232.png)
+![Blanking out a few characters on Genuine VT100 firmware (emulated) (test demo)](../media/fa/fa132ba8124246a7e85a5f977728cc641fcc5c460928fbaf9598c90b3f8a9189.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
+- Test *by-count*: expected row 4 to read “AB    GHIJ”; row 4 read “ABCDEFGHIJ”
+- Test *no-parameter*: expected row 4 to read “AB DEFGHIJ”; row 4 read “ABCDEFGHIJ”
+- Test *demo*: expected row 7 to read “EEEEEEEEEEEEEEEEEEE          EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE”; row 7 read “EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE”
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/erase/ech-erases-characters-at-cursor/README.md)
 
-<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ❔, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ❔, `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅</sub>
+<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ❌, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ❌, `ecma-48/erase/ech-erases-characters-at-cursor#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1022,9 +1057,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1085,95 +1120,91 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-scroll-su-moves-content-up"></a>
 
-## ❔ Scrolling the screen content up
+## ❌ Scrolling the screen content up
 
 A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom. Programs that show a scrolling log or chat in part of the screen use it to make room for new lines without moving the cursor.
 
 **What you should see:** Four lines, each saying which row it was written on (rows 10, 12, 14 and 24), were written and the screen content was then moved up 3 rows. Each line now sits 3 rows higher, next to a marker on its right that names the row it is on: row 7, 9, 11 and 21. Rows 22 to 24 are new and empty. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll in the wrong direction or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content up on Genuine VT100 firmware (emulated) (test demo)](../media/4d/4d2ccfe49ea27f2c626b485b07addf17b6523d2cdfbd9952646f31bb23b0fea3.png)
+![Scrolling the screen content up on Genuine VT100 firmware (emulated) (test demo)](../media/35/3545100784acc42d7293b5857c40738eef757d7973faa687af9b2429b21934c5.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+- Test *by-count*: expected row 1 to read “Alpha”; row 1 was blank; expected row 2 to read “Bravo”; row 2 was blank; expected row 3 to read “Charlie”; row 3 read “Alpha”; expected row 4 to read “”; row 4 read “Bravo”; expected row 18 to read “Zulu”; row 18 was blank; expected row 20 to read “”; row 20 read “Zulu”
+- Test *no-parameter*: expected row 2 to read “Alpha”; row 2 was blank; expected row 3 to read “Bravo”; row 3 read “Alpha”; expected row 4 to read “Charlie”; row 4 read “Bravo”; expected row 5 to read “”; row 5 read “Charlie”; expected row 19 to read “Zulu”; row 19 was blank; expected row 20 to read “”; row 20 read “Zulu”
+- Test *demo*: expected row 7 to read “This line was written on row 10”; row 7 was blank; expected row 9 to read “This line was written on row 12”; row 9 was blank; expected row 11 to read “This line was written on row 14”; row 11 was blank; expected row 21 to read “This line was written on row 24”; row 21 was blank; expected row 10 to read “”; row 10 read “This line was written on row 10”; expected row 24 to read “”; row 24 read “This line was written on row 24”
 
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+One behaviour on this card relies on this one and was not scored: [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place).
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/scroll/su-moves-content-up/README.md)
 
-<sub>`ecma-48/scroll/su-moves-content-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-moves-content-up#by-count` ❔, `ecma-48/scroll/su-moves-content-up#no-parameter` ❔, `ecma-48/scroll/su-moves-content-up#demo` ❔</sub>
+<sub>`ecma-48/scroll/su-moves-content-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-moves-content-up#by-count` ❌, `ecma-48/scroll/su-moves-content-up#no-parameter` ❌, `ecma-48/scroll/su-moves-content-up#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/scroll/su-moves-content-up#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/scroll/su-moves-content-up#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/scroll/su-moves-content-up#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-scroll-sd-moves-content-down"></a>
 
-## ❔ Scrolling the screen content down
+## ❌ Scrolling the screen content down
 
 A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. Pagers and editors use it when you scroll back towards the start of a file, so that only the new top rows have to be drawn.
 
 **What you should see:** Four lines, each saying which row it was written on (rows 5, 7, 9 and 23), were written and the screen content was then moved down 3 rows. The first three lines now sit 3 rows lower, next to markers on their right naming rows 8, 10 and 12; the line written on row 23 was pushed off the bottom and is gone. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll the wrong way or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content down on Genuine VT100 firmware (emulated) (test demo)](../media/6f/6f14ccc1308c66a0d60d9fa55b9de305ec6741f8db97fb69377578dd7e756fa4.png)
+![Scrolling the screen content down on Genuine VT100 firmware (emulated) (test demo)](../media/6d/6de1cf8f0c63fec5930ea7cf09b96405b265ccedaa7821a064a08828bf1c7a3c.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+- Test *by-count*: expected row 1 to read “”; row 1 read “Alpha”; expected row 2 to read “”; row 2 read “Bravo”; expected row 3 to read “Alpha”; row 3 was blank; expected row 4 to read “Bravo”; row 4 was blank; expected row 10 to read “”; row 10 read “Charlie”; expected row 12 to read “Charlie”; row 12 was blank
+- Test *no-parameter*: expected row 1 to read “”; row 1 read “Alpha”; expected row 2 to read “Alpha”; row 2 read “Bravo”; expected row 3 to read “Bravo”; row 3 was blank; expected row 11 to read “Charlie”; row 11 was blank
+- Test *demo*: expected row 8 to read “This line was written on row 5”; row 8 was blank; expected row 10 to read “This line was written on row 7”; row 10 was blank; expected row 12 to read “This line was written on row 9”; row 12 was blank; expected row 5 to read “”; row 5 read “This line was written on row 5”; expected row 7 to read “”; row 7 read “This line was written on row 7”; expected row 23 to read “”; row 23 read “This line was written on row 23”
 
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/scroll/sd-moves-content-down/README.md)
 
-<sub>`ecma-48/scroll/sd-moves-content-down` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/sd-moves-content-down#by-count` ❔, `ecma-48/scroll/sd-moves-content-down#no-parameter` ❔, `ecma-48/scroll/sd-moves-content-down#demo` ❔</sub>
+<sub>`ecma-48/scroll/sd-moves-content-down` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/sd-moves-content-down#by-count` ❌, `ecma-48/scroll/sd-moves-content-down#no-parameter` ❌, `ecma-48/scroll/sd-moves-content-down#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/scroll/sd-moves-content-down#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/scroll/sd-moves-content-down#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/scroll/sd-moves-content-down#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-scroll-su-sd-leave-cursor-in-place"></a>
 
-## ❔ Scrolling the content leaves the cursor where it was
+## ⏸️ Scrolling the content leaves the cursor where it was
 
 When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. Programs rely on this to keep writing at the place they expect after scrolling part of the display.
 
 **What you should see:** The cursor was put on row 12, column 40, the content was moved up 5 rows, and the terminal was asked where the cursor is: the line "Terminal answered:" matches "Correct answer: row 12, column 40". Then the content was moved up 3 and down 3 rows and an X was written at the cursor; the X sits between the brackets, which were drawn afterwards around row 12, column 40. When the scroll drags the cursor along, the answer names another row and the X lands above or below the brackets.
 
-![Scrolling the content leaves the cursor where it was on Genuine VT100 firmware (emulated) (test demo)](../media/22/22ae0667681131e4f84ed668e1c7dcd9aa045a4226495f32fb72f887d5a4560e.png)
+*No screenshot was captured for this behaviour in this run.*
 
 **Why this could not be scored**
 
-It depends on [“Scrolling the screen content up”](#ecma-48-scroll-su-moves-content-up), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+It depends on [“Scrolling the screen content up”](#ecma-48-scroll-su-moves-content-up), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
 
 [Compare with the original](../../library/ecma-48/scroll/su-sd-leave-cursor-in-place/README.md)
 
-<sub>`ecma-48/scroll/su-sd-leave-cursor-in-place` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-up` ❔, `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-down` ❔, `ecma-48/scroll/su-sd-leave-cursor-in-place#demo` ❔</sub>
+<sub>`ecma-48/scroll/su-sd-leave-cursor-in-place` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-up` ⏸️, `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-down` ⏸️, `ecma-48/scroll/su-sd-leave-cursor-in-place#demo` ⏸️</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
 
 </details>
 
@@ -1239,7 +1270,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on Genuine VT100 firmware (emulated) (test demo)](../media/fd/fd39d35f881b1a7a07b5058b0de4d4fc8e000bac0201ff4046d4bedf1719fc02.png)
+![Bold text on Genuine VT100 firmware (emulated) (test demo)](../media/01/01f37a4183a2d315b86389d3bfe6164ac3af6c61a908294dbd23bbbf612dbd73.png)
 
 **Why this could not be scored**
 
@@ -1248,17 +1279,20 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *sets-bold*: the test could not read the screen attributes this check needs
 - Test *demo*: the test could not read the screen attributes this check needs
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
 <sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ❔, `ecma-48/sgr/sgr-one-selects-bold#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
 - Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: no route: needs one of :decrqss, :checksum
 - Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: no route: needs one of :decrqss, :checksum
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1270,7 +1304,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on Genuine VT100 firmware (emulated) (test demo)](../media/88/8859adc3d4ba3ace796fffe69275148332687f41ba73527dfd40de861ec50f02.png)
+![Underlined text on Genuine VT100 firmware (emulated) (test demo)](../media/40/402538d42b639fa86a18a340dac8cc6c4966e2f51852d6753a6bbd2d52cdacfb.png)
 
 **Why this could not be scored**
 
@@ -1279,17 +1313,20 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *sets-underline*: the test could not read the screen attributes this check needs
 - Test *demo*: the test could not read the screen attributes this check needs
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
 <sub>`ecma-48/sgr/sgr-four-selects-underline` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ❔, `ecma-48/sgr/sgr-four-selects-underline#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
 - Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: no route: needs one of :decrqss, :checksum
 - Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: no route: needs one of :decrqss, :checksum
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1301,7 +1338,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on Genuine VT100 firmware (emulated) (test demo)](../media/aa/aac14a4e971747ec9299aa8c201fabac9a5b09e0acb113bf0f7927657b7d3787.gif)
+![Blinking text on Genuine VT100 firmware (emulated) (test demo)](../media/e3/e3b960993de04f2a935ba15ab1cd9e593bf59217d43e7823b2d413f0c7ec8fc7.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -1312,17 +1349,20 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *sets-blink*: the test could not read the screen attributes this check needs
 - Test *demo*: the test could not read the screen attributes this check needs
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
 
 <sub>`ecma-48/sgr/sgr-five-selects-blink` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ❔, `ecma-48/sgr/sgr-five-selects-blink#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
 - Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: no route: needs one of :decrqss, :checksum
 - Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: no route: needs one of :decrqss, :checksum
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1334,7 +1374,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on Genuine VT100 firmware (emulated) (test demo)](../media/2b/2ba975d9430b8097defa652471a6ab51226222f500584d2e3c97914b36a7f98d.png)
+![Reverse-video text on Genuine VT100 firmware (emulated) (test demo)](../media/98/98370b7eb22316832e5fe9adcd78075de60dec01f63ae25e0e0da53d7a8daea5.png)
 
 **Why this could not be scored**
 
@@ -1343,17 +1383,20 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *sets-negative-image*: the test could not read the screen attributes this check needs
 - Test *demo*: the test could not read the screen attributes this check needs
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
 <sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ❔, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
 - Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: no route: needs one of :decrqss, :checksum
 - Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: no route: needs one of :decrqss, :checksum
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1365,7 +1408,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on Genuine VT100 firmware (emulated) (test demo)](../media/81/818ee086858a59d2bc198329a90cc6381840362fde3d03bb40bd3cae7b7f6524.gif)
+![Switching all text styles off at once on Genuine VT100 firmware (emulated) (test demo)](../media/43/43954737bf5cacfd6d58a009ff05a3088fe7fd900eecae9f1254167184cd804c.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -1377,18 +1420,21 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *no-parameter*: the test could not read the screen attributes this check needs
 - Test *demo*: the test could not read the screen attributes this check needs
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
 <sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ❔, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ❔, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143456Z-ef72`, single session with resets between cases, recorded 2026-12-19T14:34:56Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: no route: needs one of :decrqss, :checksum
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: no route: needs one of :decrqss, :checksum
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: no route: needs one of :decrqss, :checksum
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1400,7 +1446,7 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on Genuine VT100 firmware (emulated) (test demo)](../media/c4/c4805887b48daa777cb88bd385f7bde251ae88e1be85aab134beba91e9fb4c7d.gif)
+![Switching one text style off on Genuine VT100 firmware (emulated) (test demo)](../media/07/07fac9cebc2cd922c589ebd04e5d460c3608bb38022adb58a5ecbd550d1bd6c8.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -1414,20 +1460,23 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *code-27*: the test could not read the screen attributes this check needs
 - Test *demo*: the test could not read the screen attributes this check needs
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)
 
 <sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-19T143456Z-ef72`, single session with resets between cases, recorded 2026-12-19T14:34:56Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: no route: needs one of :decrqss, :checksum
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: no route: needs one of :decrqss, :checksum
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: no route: needs one of :decrqss, :checksum
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: no route: needs one of :decrqss, :checksum
 - Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: no route: needs one of :decrqss, :checksum
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1451,9 +1500,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1557,8 +1606,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| ecma-48 | 70% (21/30) | 58.8% (30/51) | 51 | 21 | 9 | 0 | 0 | 21 | 0 | 0 |
-| ecma-48 (own) | 70% (21/30) | 58.8% (30/51) | 51 | 21 | 9 | 0 | 0 | 21 | 0 | 0 |
+| ecma-48 | 61.4% (27/44) | 86.3% (44/51) | 51 | 27 | 17 | 0 | 0 | 7 | 0 | 0 |
+| ecma-48 (own) | 61.4% (27/44) | 86.3% (44/51) | 51 | 27 | 17 | 0 | 0 | 7 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1571,11 +1620,29 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-03T041531Z-2a1a`: primary cold run of a paired acquisition · no level limit · 21 behaviours
+- Run `2026-12-19T153350Z-b409`: single session with resets between cases · no level limit · 17 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- terminal's own plain text copy: `:vt100`
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
+- Run `2026-12-19T143456Z-ef72`: single session with resets between cases · no level limit · 2 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -1591,7 +1658,55 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-15T235157Z-9206`: whole run · no level limit · 30 behaviours
+- Run `2026-12-19T143352Z-ce6f`: single session with resets between cases · no level limit · 14 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T110510Z-e6c0`: single session with resets between cases · no level limit · 1 behaviour
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T100805Z-9678`: single session with resets between cases · no level limit · 4 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-03T041531Z-2a1a`: primary cold run of a paired acquisition · no level limit · 18 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

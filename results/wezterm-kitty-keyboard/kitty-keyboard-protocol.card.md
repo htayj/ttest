@@ -2,28 +2,38 @@
 
 The same WezTerm program as the default WezTerm subject, on a private display with a fixed font and a fresh configuration, except that its configuration turns on enable\_kitty\_keyboard. WezTerm leaves that protocol off unless asked, so this subject shows what WezTerm does when it is enabled. Results here are never merged with the default WezTerm subject.
 
-The newest results recorded outcomes for 17 behaviours: 2 pass, 15 fail.
+The newest results recorded outcomes for 38 behaviours: 17 pass, 21 fail.
 
-<sub>Verification of the rules themselves: 5 verified; 12 draft.</sub>
+<sub>Verification of the rules themselves: 24 verified; 14 draft.</sub>
 
 <sub>ttest scorecard · terminal `wezterm-kitty-keyboard` 0-unstable-2026-11-08 · standard `kitty-keyboard-protocol`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 17 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). The other 22 have not been run on WezTerm with the kitty keyboard protocol turned on for this card.
+This card covers 38 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). The other one has not been run on WezTerm with the kitty keyboard protocol turned on for this card.
 
 ## Summary
 
 | outcome | behaviour | what it means |
 |---|---|---|
+| ❌ fail | [Reporting a letter as a key rather than text](#kitty-keyboard-protocol-keyboard-all-keys-as-escape) | Instead of receiving a typed letter, a program can ask to receive the identity of the key. |
+| ✅ pass | [Including a shifted shortcut identity](#kitty-keyboard-protocol-keyboard-alternate-key-identity) | A shortcut can have both an ordinary and a shifted identity. |
+| ❌ fail | [Including the typed letter inside a key report](#kitty-keyboard-protocol-keyboard-associated-text) | A program can ask for both the key identity and the letter it would type in one report. |
 | ✅ pass | [A shortcut can report its US key position](#kitty-keyboard-protocol-keyboard-base-layout-alternate-key) | Changing the active layout changes which letter the key produces. |
+| ✅ pass | [Turning off selected keyboard settings](#kitty-keyboard-protocol-keyboard-clear-selected-flags) | A program can turn off selected keyboard features without disturbing the others. |
+| ✅ pass | [Does the terminal answer the keyboard question first?](#kitty-keyboard-protocol-keyboard-detect-before-da1) | Two questions go out together. |
 | ❌ fail | [Distinguishing shortcuts from typed text](#kitty-keyboard-protocol-keyboard-disambiguated-ascii-chords) | Disambiguation gives shortcuts and Escape explicit reports, so programs can distinguish them from characters with the same legacy bytes. |
+| ✅ pass | [Telling Control-I apart from Tab](#kitty-keyboard-protocol-keyboard-disambiguated-control-i) | Control-I and Tab usually send the same character. |
+| ❌ fail | [Telling Escape apart from the start of a command](#kitty-keyboard-protocol-keyboard-disambiguated-escape) | An Escape key can otherwise look like the beginning of a terminal command. |
 | ❌ fail | [When Enter, Tab and Backspace report releases](#kitty-keyboard-protocol-keyboard-editing-key-release-gated) | Turning on event reporting alone does not make the editing keys report releases. |
 | ❌ fail | [Codes for keys that do not type text](#kitty-keyboard-protocol-keyboard-functional-key-codes) | With ambiguous key encodings turned off, the terminal sends the defined code for each function, navigation, editing or media key. |
+| ❌ fail | [Keeping function-key endings distinct](#kitty-keyboard-protocol-keyboard-functional-key-table) | Not every key report ends in the letter u. |
+| ✅ pass | [Keeping main and alternate screen settings separate](#kitty-keyboard-protocol-keyboard-independent-screen-stacks) | A full-screen program has its own saved keyboard settings, separate from the normal screen. |
 | ❌ fail | [The number pad can report its own keys](#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) | The same number-pad key can type a number or act as navigation. |
 | ❌ fail | [Traditional Enter, Escape and Tab bytes](#kitty-keyboard-protocol-keyboard-legacy-c0-keys) | Enter, Escape, Backspace, Tab and Space can send a single byte rather than a named key report. |
 | ❌ fail | [Which bytes Control shortcuts send](#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | Control changes selected letters, punctuation and digits into control bytes. |
 | ❌ fail | [Arrow keys in application mode](#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | Application cursor mode changes the bytes of plain arrow, Home and End keys, but not their modified forms. |
+| ✅ pass | [Keeping Enter usable with disambiguation](#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | Making ambiguous shortcuts distinct should still let Enter submit a command. |
 | ❌ fail | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands. |
 | ❌ fail | [Traditional editing-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde. |
 | ❌ fail | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports. |
@@ -31,8 +41,110 @@ This card covers 17 of the 39 behaviours in [kitty comprehensive keyboard protoc
 | ❌ fail | [Traditional shortcuts on printable keys](#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. |
 | ❌ fail | [Caps Lock and Num Lock in key reports](#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | An escape-code report can name the active locks. |
 | ❌ fail | [When a modifier reports itself](#kitty-keyboard-protocol-keyboard-modifier-as-key) | Tapping a modifier is normally silent. |
+| ✅ pass | [Combining Shift and Control in a key report](#kitty-keyboard-protocol-keyboard-modifier-mask) | A key report can identify several held modifier keys together. |
+| ✅ pass | [Restoring several saved settings at once](#kitty-keyboard-protocol-keyboard-multi-pop) | A program can discard several temporary keyboard settings in one operation. |
+| ✅ pass | [Restoring nested keyboard settings in order](#kitty-keyboard-protocol-keyboard-nested-stack) | Programs can save settings inside other temporary settings, like putting one bookmark inside another. |
+| ✅ pass | [Adding keyboard settings without clearing others](#kitty-keyboard-protocol-keyboard-or-flags) | A program can enable additional keyboard features without losing those already enabled. |
+| ✅ pass | [Restoring one saved keyboard setting](#kitty-keyboard-protocol-keyboard-pop-default-one) | A program can restore its last saved keyboard settings. |
+| ✅ pass | [Saving settings with a temporary empty mask](#kitty-keyboard-protocol-keyboard-push-default-zero) | A program can save the current keyboard settings and temporarily turn all extra features off. |
+| ✅ pass | [Reading the current keyboard settings](#kitty-keyboard-protocol-keyboard-query-current-flags) | Programs can ask which keyboard features are enabled without changing them. |
+| ❌ fail | [Reporting when Escape is released](#kitty-keyboard-protocol-keyboard-release-event) | A program can ask when a key is released, not just when it is pressed. |
+| ❌ fail | [Distinguishing a repeated key from its first press](#kitty-keyboard-protocol-keyboard-repeat-event) | Holding Escape sends a first press, then repeats, then a release. |
+| ✅ pass | [Replacing keyboard settings](#kitty-keyboard-protocol-keyboard-replace-flags) | A program can replace its keyboard settings instead of adding to them. |
 | ✅ pass | [How Shift changes a shortcut report](#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | Kitty reports both lowercase i and uppercase I for Ctrl+Shift+I, but only lowercase i for Ctrl+I. |
+| ✅ pass | [Resetting settings after popping past saved levels](#kitty-keyboard-protocol-keyboard-stack-underflow) | Restoring more saved keyboard settings than exist should turn all extra features off. |
 | ❌ fail | [Separate bits for Super, Hyper and Meta](#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | Super, Hyper and Meta each have their own modifier bit. |
+
+<a id="kitty-keyboard-protocol-keyboard-all-keys-as-escape"></a>
+
+## ❌ Reporting a letter as a key rather than text
+
+Instead of receiving a typed letter, a program can ask to receive the identity of the key. The demo taps the A key without Shift; the expected report contains 97, the number for lowercase a.
+
+**What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Reporting a letter as a key rather than text on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/cc/cc4b1a3959c0df872b30779d59f1771c8b3e65ad30a2c4059298f3002fb14c8d.png)
+
+**What went wrong**
+
+- Test *scored*: expected the terminal to send `ESC [ 9 7 u`; it sent `a`
+- Test *demo*: expected the terminal to send `ESC [ 9 7 u`; it sent `a`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/all-keys-as-escape/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/all-keys-as-escape` · status verified · tests `kitty-keyboard-protocol/keyboard/all-keys-as-escape#scored` ❌, `kitty-keyboard-protocol/keyboard/all-keys-as-escape#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Exact check for test `kitty-keyboard-protocol/keyboard/all-keys-as-escape#scored`: expected `(:INPUT (:BYTES 27 91 57 55 117))`; input bytes `a (fail) [hex: 61] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/all-keys-as-escape#demo`: expected `(:INPUT (:BYTES 27 91 57 55 117))`; input bytes `a (fail) [hex: 61] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-alternate-key-identity"></a>
+
+## ✅ Including a shifted shortcut identity
+
+A shortcut can have both an ordinary and a shifted identity. The demo taps Control-Shift-I using the US keyboard layout; the report keeps lowercase i as 105 and may also include uppercase I as 73.
+
+**What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The shifted identity may be absent; a redundant US base identity is also accepted.
+
+![Including a shifted shortcut identity on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/82/826f783927d84a68cf5f7a5df99487c0a7c0c61f95a89fc5e7a127dceafa7165.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/alternate-key-identity/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/alternate-key-identity` · status verified · tests `kitty-keyboard-protocol/keyboard/alternate-key-identity#scored` ✅, `kitty-keyboard-protocol/keyboard/alternate-key-identity#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-associated-text"></a>
+
+## ❌ Including the typed letter inside a key report
+
+A program can ask for both the key identity and the letter it would type in one report. The demo taps A without Shift; the expected report contains 97 twice, for the key and for lowercase a.
+
+**What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
+
+![Including the typed letter inside a key report on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/75/75f0973ed59b1421e861e32e31144f6fd3b788ce956b99e0f8c67506b65a3d7d.png)
+
+**What went wrong**
+
+- Test *scored*: expected the terminal to send `ESC [ 9 7 ; ; 9 7 u` or `ESC [ 9 7 ; 1 ; 9 7 u`; it sent `a`
+- Test *demo*: expected the terminal to send `ESC [ 9 7 ; ; 9 7 u` or `ESC [ 9 7 ; 1 ; 9 7 u`; it sent `a`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/associated-text/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/associated-text` · status verified · tests `kitty-keyboard-protocol/keyboard/associated-text#scored` ❌, `kitty-keyboard-protocol/keyboard/associated-text#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Exact check for test `kitty-keyboard-protocol/keyboard/associated-text#scored`: expected `(:INPUT  (:ONE-OF (:BYTES 27 91 57 55 59 59 57 55 117)   (:BYTES 27 91 57 55 59 49 59 57 55 117)))`; input bytes `a (fail) [hex: 61] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/associated-text#demo`: expected `(:INPUT  (:ONE-OF (:BYTES 27 91 57 55 59 59 57 55 117)   (:BYTES 27 91 57 55 59 49 59 57 55 117)))`; input bytes `a (fail) [hex: 61] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
 
 <a id="kitty-keyboard-protocol-keyboard-base-layout-alternate-key"></a>
 
@@ -59,6 +171,60 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-27T145755Z-8554`, primary cold run of a paired acquisition, recorded 2026-11-27T14:57:55Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7fdfd41d6be087a88335f893a1797185a0e30a4b70cae9aabd6da029e8963082.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-clear-selected-flags"></a>
+
+## ✅ Turning off selected keyboard settings
+
+A program can turn off selected keyboard features without disturbing the others. The demo enables all five features, then removes features 1 and 2; the remaining settings add up to 28.
+
+**What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 2 8 u.
+
+![Turning off selected keyboard settings on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/65/65816467ac5016252b1c10de97bcbefd91e9a59d7261da4e21afbc6a2a6eefd5.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/clear-selected-flags/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/clear-selected-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/clear-selected-flags#scored` ✅, `kitty-keyboard-protocol/keyboard/clear-selected-flags#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-detect-before-da1"></a>
+
+## ✅ Does the terminal answer the keyboard question first?
+
+Two questions go out together. A terminal that understands the keyboard question should answer it before giving its identity. An identity alone means no keyboard answer was seen within the window.
+
+**What you should see:** The demo shows the two questions in words and the actual reply bytes. Look for a number followed by u before the identity ending in c. Zero is a valid answer.
+
+![Does the terminal answer the keyboard question first? on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/36/36e48233814b86d649e080c2c72eda994a1184f0b8a911ae955b0cebcaf16c22.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/detect-before-da1/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/detect-before-da1` · status draft · tests `kitty-keyboard-protocol/keyboard/detect-before-da1#scored` ✅, `kitty-keyboard-protocol/keyboard/detect-before-da1#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -104,6 +270,65 @@ The picture has not been compared with an approved picture for this terminal.
 - Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#i`: expected `(:INPUT (:BYTES 27 9))`; input bytes `ESC ESC 0x09 (fail) [hex: 1B 1B 09] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#digit-3`: expected `(:INPUT (:BYTES 27 27))`; input bytes `ESC ESC ESC (fail) [hex: 1B 1B 1B] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#space`: expected `(:INPUT (:BYTES 0))`; input bytes `ESC [ 3 2 ; 5 u (fail) [hex: 1B 5B 33 32 3B 35 75] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-disambiguated-control-i"></a>
+
+## ✅ Telling Control-I apart from Tab
+
+Control-I and Tab usually send the same character. The demo asks to tell them apart, then taps Control-I; the report should identify lowercase i as 105 and Control as 5.
+
+**What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Telling Control-I apart from Tab on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/02/024214468117a0e6ff602307c5342e2171d68e4127aca64361095b078a895b72.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/disambiguated-control-i/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/disambiguated-control-i` · status verified · tests `kitty-keyboard-protocol/keyboard/disambiguated-control-i#scored` ✅, `kitty-keyboard-protocol/keyboard/disambiguated-control-i#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-disambiguated-escape"></a>
+
+## ❌ Telling Escape apart from the start of a command
+
+An Escape key can otherwise look like the beginning of a terminal command. The demo requests an unmistakable key report and taps Escape; the report should contain 27 instead of sending a lone escape byte.
+
+**What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Telling Escape apart from the start of a command on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/06/06804a610bd139ed025e6f6d8fb0f41bce50d6df0c64d075907bda632b770fa8.png)
+
+**What went wrong**
+
+- Test *scored*: expected the terminal to send `ESC [ 2 7 u`; it sent `ESC [ 2 7 ; 1 u`
+- Test *demo*: expected the terminal to send `ESC [ 2 7 u`; it sent `ESC [ 2 7 ; 1 u`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/disambiguated-escape/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/disambiguated-escape` · status verified · tests `kitty-keyboard-protocol/keyboard/disambiguated-escape#scored` ❌, `kitty-keyboard-protocol/keyboard/disambiguated-escape#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-escape#scored`: expected `(:INPUT (:BYTES 27 91 50 55 117))`; input bytes `ESC [ 2 7 ; 1 u (fail) [hex: 1B 5B 32 37 3B 31 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-escape#demo`: expected `(:INPUT (:BYTES 27 91 50 55 117))`; input bytes `ESC [ 2 7 ; 1 u (fail) [hex: 1B 5B 32 37 3B 31 75] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -201,6 +426,65 @@ The picture has not been compared with an approved picture for this terminal.
 
 </details>
 
+<a id="kitty-keyboard-protocol-keyboard-functional-key-table"></a>
+
+## ❌ Keeping function-key endings distinct
+
+Not every key report ends in the letter u. The demo taps F3 with unambiguous reporting enabled; its report should contain 13 and end with a tilde.
+
+**What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Keeping function-key endings distinct on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/93/93f46564b6491cd420a99a4fabefc21051b0e470378d703ac7b128e81a850521.png)
+
+**What went wrong**
+
+- Test *scored*: expected the terminal to send `ESC [ 1 3 ~`; it sent `ESC [ 1 3 ; 1 ~`
+- Test *demo*: expected the terminal to send `ESC [ 1 3 ~`; it sent `ESC [ 1 3 ; 1 ~`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/functional-key-table/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/functional-key-table` · status verified · tests `kitty-keyboard-protocol/keyboard/functional-key-table#scored` ❌, `kitty-keyboard-protocol/keyboard/functional-key-table#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-table#scored`: expected `(:INPUT (:BYTES 27 91 49 51 126))`; input bytes `ESC [ 1 3 ; 1 ~ (fail) [hex: 1B 5B 31 33 3B 31 7E] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-table#demo`: expected `(:INPUT (:BYTES 27 91 49 51 126))`; input bytes `ESC [ 1 3 ; 1 ~ (fail) [hex: 1B 5B 31 33 3B 31 7E] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-independent-screen-stacks"></a>
+
+## ✅ Keeping main and alternate screen settings separate
+
+A full-screen program has its own saved keyboard settings, separate from the normal screen. The demo temporarily switches screens and changes both settings, then returns and restores the normal screen setting to 1.
+
+**What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
+
+![Keeping main and alternate screen settings separate on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/8c/8cedf873b58e5a4c1d05aaf2574c262da3117c280067bc1c9b4fec364f2f3e23.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/independent-screen-stacks/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/independent-screen-stacks` · status verified · tests `kitty-keyboard-protocol/keyboard/independent-screen-stacks#scored` ✅, `kitty-keyboard-protocol/keyboard/independent-screen-stacks#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
 <a id="kitty-keyboard-protocol-keyboard-keypad-distinct-identity"></a>
 
 ## ❌ The number pad can report its own keys
@@ -240,7 +524,7 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 
 **Why this could not be scored**
 
-- Test *kp-5*: the test could not confirm delivery of the input this check needs
+- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
@@ -405,6 +689,33 @@ Rows expected: 6. Stimuli admitted: 6. Stimuli proven delivered: 6. Rows matched
 
 </details>
 
+<a id="kitty-keyboard-protocol-keyboard-legacy-enter-exception"></a>
+
+## ✅ Keeping Enter usable with disambiguation
+
+Making ambiguous shortcuts distinct should still let Enter submit a command. The demo taps Enter with that feature enabled; it should send the ordinary carriage-return byte, displayed as 0x0D.
+
+**What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Keeping Enter usable with disambiguation on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/02/0228bed53b668b2db510ffd31ad1a3e1632392004350aa112d79b85e8060defe.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-enter-exception/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/legacy-enter-exception` · status verified · tests `kitty-keyboard-protocol/keyboard/legacy-enter-exception#scored` ✅, `kitty-keyboard-protocol/keyboard/legacy-enter-exception#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
 <a id="kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys"></a>
 
 ## ❌ Arrow keys in normal mode
@@ -434,7 +745,7 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 **Why this could not be scored**
 
-- Test *end*: the test could not confirm delivery of the input this check needs
+- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
@@ -579,8 +890,8 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 **Why this could not be scored**
 
-- Test *kp-1*: the test could not confirm delivery of the input this check needs
-- Test *kp-5*: the test could not confirm delivery of the input this check needs
+- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
@@ -759,6 +1070,286 @@ Rows expected: 16. Stimuli admitted: 38. Stimuli proven delivered: 38. Rows matc
 
 </details>
 
+<a id="kitty-keyboard-protocol-keyboard-modifier-mask"></a>
+
+## ✅ Combining Shift and Control in a key report
+
+A key report can identify several held modifier keys together. The demo taps Control-Shift-I; it should identify lowercase i as 105 and the two held modifiers together as 6.
+
+**What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Combining Shift and Control in a key report on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/fc/fc908b31bcb170f582c1ad80691fc2f3adbcfe658a94f161aad27777971882b5.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/modifier-mask/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/modifier-mask` · status verified · tests `kitty-keyboard-protocol/keyboard/modifier-mask#scored` ✅, `kitty-keyboard-protocol/keyboard/modifier-mask#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-multi-pop"></a>
+
+## ✅ Restoring several saved settings at once
+
+A program can discard several temporary keyboard settings in one operation. The demo saves 1 and then 3, uses 9, and restores two levels at once; the answer should contain 1.
+
+**What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
+
+![Restoring several saved settings at once on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/8f/8f2a2c927d7e2fbca0774bbe554f4a4ab46895c0680b3fa68916a20d8e8f6a9f.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/multi-pop/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/multi-pop` · status verified · tests `kitty-keyboard-protocol/keyboard/multi-pop#scored` ✅, `kitty-keyboard-protocol/keyboard/multi-pop#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-nested-stack"></a>
+
+## ✅ Restoring nested keyboard settings in order
+
+Programs can save settings inside other temporary settings, like putting one bookmark inside another. The demo saves 1 and then 3, uses 9, and restores 3 followed by 1.
+
+**What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
+
+![Restoring nested keyboard settings in order on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/87/87bf9ebc91cceeabdf86b29d7deece1177d887f70c8bed421c5de38b22af080c.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/nested-stack/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/nested-stack` · status verified · tests `kitty-keyboard-protocol/keyboard/nested-stack#scored` ✅, `kitty-keyboard-protocol/keyboard/nested-stack#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-or-flags"></a>
+
+## ✅ Adding keyboard settings without clearing others
+
+A program can enable additional keyboard features without losing those already enabled. The demo starts with feature 1 and adds features 2 and 8; the answer should contain their combined value, 11.
+
+**What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 1 u.
+
+![Adding keyboard settings without clearing others on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/4e/4e8f19eda75cd6656af7e02399179c221b9e48f643a7e9f6ec81a16952ec20a0.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/or-flags/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/or-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/or-flags#scored` ✅, `kitty-keyboard-protocol/keyboard/or-flags#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-pop-default-one"></a>
+
+## ✅ Restoring one saved keyboard setting
+
+A program can restore its last saved keyboard settings. The demo saves setting 1, temporarily uses 8, and restores one saved setting without specifying a count; the answer should contain 1.
+
+**What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
+
+![Restoring one saved keyboard setting on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/78/788815357a6e4874a3a6f33bafe3f0047533b515d54c795f7cac9bd0cb6b00fe.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/pop-default-one/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/pop-default-one` · status verified · tests `kitty-keyboard-protocol/keyboard/pop-default-one#scored` ✅, `kitty-keyboard-protocol/keyboard/pop-default-one#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-push-default-zero"></a>
+
+## ✅ Saving settings with a temporary empty mask
+
+A program can save the current keyboard settings and temporarily turn all extra features off. The demo saves setting 9, checks that the temporary setting is 0, then restores 9.
+
+**What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
+
+![Saving settings with a temporary empty mask on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/aa/aa1245cf73c45cee5ce03e9f570a017bd91824a95318371b556e08d57e94e9db.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/push-default-zero/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/push-default-zero` · status verified · tests `kitty-keyboard-protocol/keyboard/push-default-zero#scored` ✅, `kitty-keyboard-protocol/keyboard/push-default-zero#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-query-current-flags"></a>
+
+## ✅ Reading the current keyboard settings
+
+Programs can ask which keyboard features are enabled without changing them. The demo selects setting 9 and asks twice; the final answer should still contain 9.
+
+**What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
+
+![Reading the current keyboard settings on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/e5/e527b493c67848a90f022eec50dcfd16bec56c27e7d13bdf53ecd950b1816f24.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/query-current-flags/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/query-current-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/query-current-flags#scored` ✅, `kitty-keyboard-protocol/keyboard/query-current-flags#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-release-event"></a>
+
+## ❌ Reporting when Escape is released
+
+A program can ask when a key is released, not just when it is pressed. The demo taps Escape; the expected bytes contain a press report followed by a release report whose event number is 3.
+
+**What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Reporting when Escape is released on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/30/30bb34f6a5809319ce267d200affbf5977d2831213f4a8013a73aaaa33f4e795.png)
+
+**What went wrong**
+
+- Test *scored*: expected the terminal to send `ESC [ 2 7 u + ESC [ 2 7 ; 1 : 3 u` or `ESC [ 2 7 ; 1 : 1 u + ESC [ 2 7 ; 1 : 3 u`; it sent `ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u`
+- Test *demo*: expected the terminal to send `ESC [ 2 7 u + ESC [ 2 7 ; 1 : 3 u` or `ESC [ 2 7 ; 1 : 1 u + ESC [ 2 7 ; 1 : 3 u`; it sent `ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/release-event/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/release-event` · status verified · tests `kitty-keyboard-protocol/keyboard/release-event#scored` ❌, `kitty-keyboard-protocol/keyboard/release-event#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Exact check for test `kitty-keyboard-protocol/keyboard/release-event#scored`: expected `(:INPUT  (:ONE-OF (:BYTES 27 91 50 55 117 27 91 50 55 59 49 58 51 117)   (:BYTES 27 91 50 55 59 49 58 49 117 27 91 50 55 59 49 58 51 117)))`; input bytes `ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u (fail) [hex: 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/release-event#demo`: expected `(:INPUT  (:ONE-OF (:BYTES 27 91 50 55 117 27 91 50 55 59 49 58 51 117)   (:BYTES 27 91 50 55 59 49 58 49 117 27 91 50 55 59 49 58 51 117)))`; input bytes `ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u (fail) [hex: 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-repeat-event"></a>
+
+## ❌ Distinguishing a repeated key from its first press
+
+Holding Escape sends a first press, then repeats, then a release. With event types enabled a program can tell them apart. The library cross-check encodes explicit events; it does not measure a physical hold.
+
+**What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
+
+![Distinguishing a repeated key from its first press on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/bd/bdd14eb24ef698322281c522b82ea3381265ee361ecb07519f71e3ccb5d80da4.png)
+
+**What went wrong**
+
+- Test *scored*: expected the terminal to send `ESC [ 2 7 u + ESC [ 2 7 ; 1 : 3 u` or `ESC [ 2 7 ; 1 : 1 u + ESC [ 2 7 ; 1 : 3 u`; it sent `ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u`
+- Test *demo*: expected the terminal to send `ESC [ 2 7 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 3 u` or `ESC [ 2 7 ; 1 : 1 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 3 u`; it sent `ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/repeat-event/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/repeat-event` · status draft · tests `kitty-keyboard-protocol/keyboard/repeat-event#scored` ❌, `kitty-keyboard-protocol/keyboard/repeat-event#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T235909Z-efcc`, single cold capture, recorded 2026-12-19T23:59:09Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 79cc3f7cc06dabd4971c594e373b52311953a5a05938892a4c392924122a34db.
+- Exact check for test `kitty-keyboard-protocol/keyboard/repeat-event#scored`: expected `(:INPUT  (:ONE-OF (:BYTES 27 91 50 55 117 27 91 50 55 59 49 58 51 117)   (:BYTES 27 91 50 55 59 49 58 49 117 27 91 50 55 59 49 58 51 117)))`; input bytes `ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u (fail) [hex: 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/repeat-event#demo`: expected `(:INPUT  (:ONE-OF   (:BYTES 27 91 50 55 117 27 91 50 55 59 49 58 50 117 27 91 50 55 59 49 58 50    117 27 91 50 55 59 49 58 50 117 27 91 50 55 59 49 58 50 117 27 91 50 55 59    49 58 50 117 27 91 50 55 59 49 58 50 117 27 91 50 55 59 49 58 50 117 27 91    50 55 59 49 58 50 117 27 91 50 55 59 49 58 50 117 27 91 50 55 59 49 58 50    117 27 91 50 55 59 49 58 51 117)   (:BYTES 27 91 50 55 59 49 58 49 117 27 91 50 55 59 49 58 50 117 27 91 50 55    59 49 58 50 117 27 91 50 55 59 49 58 50 117 27 91 50 55 59 49 58 50 117 27    91 50 55 59 49 58 50 117 27 91 50 55 59 49 58 50 117 27 91 50 55 59 49 58 50    117 27 91 50 55 59 49 58 50 117 27 91 50 55 59 49 58 50 117 27 91 50 55 59    49 58 50 117 27 91 50 55 59 49 58 51 117)))`; input bytes `ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u + ESC [ 2 7 ; 1 u + ESC [ 2 7 ; 1 : 3 u (fail) [hex: 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75 1B 5B 32 37 3B 31 75 1B 5B 32 37 3B 31 3A 33 75] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-replace-flags"></a>
+
+## ✅ Replacing keyboard settings
+
+A program can replace its keyboard settings instead of adding to them. The demo tries several settings, including turning them all off, and finishes with setting 8; the answer should contain 8.
+
+**What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 8 u.
+
+![Replacing keyboard settings on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/e1/e1197e21a0f26d88e0b6517e71640312a0a769ea4ff570a5661fdee1474b19e0.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/replace-flags/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/replace-flags` · status verified · tests `kitty-keyboard-protocol/keyboard/replace-flags#scored` ✅, `kitty-keyboard-protocol/keyboard/replace-flags#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
 <a id="kitty-keyboard-protocol-keyboard-shifted-alternate-key"></a>
 
 ## ✅ How Shift changes a shortcut report
@@ -784,6 +1375,33 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-27T151856Z-92d9`, primary cold run of a paired acquisition, recorded 2026-11-27T15:18:56Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7fdfd41d6be087a88335f893a1797185a0e30a4b70cae9aabd6da029e8963082.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-stack-underflow"></a>
+
+## ✅ Resetting settings after popping past saved levels
+
+Restoring more saved keyboard settings than exist should turn all extra features off. The demo saves one level, restores two, and tries once more; both final answers should contain 0.
+
+**What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 0 u.
+
+![Resetting settings after popping past saved levels on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/02/02e00beae3b233d60aa06684a163ede434ad7505cf536a073795b7e413e1a8e4.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/stack-underflow/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/stack-underflow` · status verified · tests `kitty-keyboard-protocol/keyboard/stack-underflow#scored` ✅, `kitty-keyboard-protocol/keyboard/stack-underflow#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T132015Z-592a`, single session with resets between cases, recorded 2026-12-19T13:20:15Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d6121089e0673f648025902867c1f1f59148bd6fee3dcc2c261f7cc3537d5f64.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -854,8 +1472,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-keyboard-protocol | 11.8% (2/17) | 100% (17/17) | 17 | 2 | 15 | 0 | 0 | 0 | 0 | 0 |
-| kitty-keyboard-protocol (own) | 11.8% (2/17) | 100% (17/17) | 17 | 2 | 15 | 0 | 0 | 0 | 0 | 0 |
+| kitty-keyboard-protocol | 44.7% (17/38) | 100% (38/38) | 38 | 17 | 21 | 0 | 0 | 0 | 0 | 0 |
+| kitty-keyboard-protocol (own) | 44.7% (17/38) | 100% (38/38) | 38 | 17 | 21 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -863,15 +1481,47 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-keyboard-protocol | — (2/5, n<10) | 100% (5/5) | 5 | 2 | 3 | 0 | 0 | 0 | 0 | 0 |
-| kitty-keyboard-protocol (own) | — (2/5, n<10) | 100% (5/5) | 5 | 2 | 3 | 0 | 0 | 0 | 0 | 0 |
+| kitty-keyboard-protocol | 66.7% (16/24) | 100% (24/24) | 24 | 16 | 8 | 0 | 0 | 0 | 0 | 0 |
+| kitty-keyboard-protocol (own) | 66.7% (16/24) | 100% (24/24) | 24 | 16 | 8 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-19T235909Z-efcc`: single cold capture · no level limit · 1 behaviour
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T132015Z-592a`: single session with resets between cases · no level limit · 20 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-27T151856Z-92d9`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
@@ -1105,46 +1755,40 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 
 | test | expected | got |
 |---|---|---|
+| `kitty-keyboard-protocol/keyboard/repeat-event#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/repeat-event#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/all-keys-as-escape#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/all-keys-as-escape#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/associated-text#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/associated-text#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/disambiguated-escape#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/disambiguated-escape#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/functional-key-table#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/functional-key-table#demo` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/release-event#scored` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/release-event#demo` | pass | fail |
 | `kitty-keyboard-protocol/keyboard/modifier-as-key#scroll-lock` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/modifier-as-key#both-control-keys` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/modifier-as-key#demo` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#demo` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#delete` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#down` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#end` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#escape` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f1` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f10` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f11` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f12` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f2` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f3` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f4` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f5` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f6` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f7` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f8` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#f9` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#home` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#insert` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#left` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#media-fast-forward` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#media-pause` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#media-play` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#media-rewind` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#media-stop` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#menu` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#page-down` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#page-up` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#pause` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#print-screen` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#right` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/functional-key-codes#up` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/editing-key-release-gated#demo` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#at-sign` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#caret` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-0` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#question-mark` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#tilde` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#demo` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#delete` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#insert` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-down` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-up` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f10` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f3` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f4` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f5` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f6` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f7` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f8` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f9` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#a` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#apostrophe` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#b` | fail | missing |
@@ -1188,26 +1832,44 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#x` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#y` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#z` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f10` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f3` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f4` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f5` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f6` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f7` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f8` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f9` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#delete` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#insert` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-down` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-up` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#at-sign` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#caret` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-0` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#question-mark` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#tilde` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#demo` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/editing-key-release-gated#demo` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#delete` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#down` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#end` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#escape` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f1` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f10` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f11` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f12` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f2` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f3` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f4` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f5` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f6` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f7` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f8` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#f9` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#home` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#insert` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#left` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#media-fast-forward` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#media-pause` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#media-play` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#media-rewind` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#media-stop` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#menu` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#page-down` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#page-up` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#pause` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#print-screen` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#right` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/functional-key-codes#up` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#demo` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/modifier-as-key#both-control-keys` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/modifier-as-key#demo` | fail | missing |
 
 Prerequisite-blocked: 0. These cases did not execute; they are neither passes nor measured terminal failures.

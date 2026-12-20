@@ -2,13 +2,13 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-The newest results recorded outcomes for 20 behaviours: 20 pass.
+The newest results counted 22 behaviours: 22 pass. 17 more were measured only in part and are not counted.
 
-<sub>Verification of the rules themselves: 19 verified; 1 draft.</sub>
+<sub>Verification of the rules themselves: 24 verified; 15 draft.</sub>
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `kitty-keyboard-protocol`</sub>
 
-This card covers 20 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). The other 19 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card.
+This card covers 22 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). 17 more were measured only in part and are not counted.
 
 ## Summary
 
@@ -17,12 +17,28 @@ This card covers 20 of the 39 behaviours in [kitty comprehensive keyboard protoc
 | ✅ pass | [Reporting a letter as a key rather than text](#kitty-keyboard-protocol-keyboard-all-keys-as-escape) | Instead of receiving a typed letter, a program can ask to receive the identity of the key. |
 | ✅ pass | [Including a shifted shortcut identity](#kitty-keyboard-protocol-keyboard-alternate-key-identity) | A shortcut can have both an ordinary and a shifted identity. |
 | ✅ pass | [Including the typed letter inside a key report](#kitty-keyboard-protocol-keyboard-associated-text) | A program can ask for both the key identity and the letter it would type in one report. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A shortcut can report its US key position](#kitty-keyboard-protocol-keyboard-base-layout-alternate-key) | Changing the active layout changes which letter the key produces.<br>*The two runs did not measure every required step for this rule.* |
 | ✅ pass | [Turning off selected keyboard settings](#kitty-keyboard-protocol-keyboard-clear-selected-flags) | A program can turn off selected keyboard features without disturbing the others. |
+| ✅ pass | [Does the terminal answer the keyboard question first?](#kitty-keyboard-protocol-keyboard-detect-before-da1) | Two questions go out together. |
+| ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Distinguishing shortcuts from typed text](#kitty-keyboard-protocol-keyboard-disambiguated-ascii-chords) | Disambiguation gives shortcuts and Escape explicit reports, so programs can distinguish them from characters with the same legacy bytes. |
 | ✅ pass | [Telling Control-I apart from Tab](#kitty-keyboard-protocol-keyboard-disambiguated-control-i) | Control-I and Tab usually send the same character. |
 | ✅ pass | [Telling Escape apart from the start of a command](#kitty-keyboard-protocol-keyboard-disambiguated-escape) | An Escape key can otherwise look like the beginning of a terminal command. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [When Enter, Tab and Backspace report releases](#kitty-keyboard-protocol-keyboard-editing-key-release-gated) | Turning on event reporting alone does not make the editing keys report releases.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
+| ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Codes for keys that do not type text](#kitty-keyboard-protocol-keyboard-functional-key-codes) | With ambiguous key encodings turned off, the terminal sends the defined code for each function, navigation, editing or media key. |
 | ✅ pass | [Keeping function-key endings distinct](#kitty-keyboard-protocol-keyboard-functional-key-table) | Not every key report ends in the letter u. |
 | ✅ pass | [Keeping main and alternate screen settings separate](#kitty-keyboard-protocol-keyboard-independent-screen-stacks) | A full-screen program has its own saved keyboard settings, separate from the normal screen. |
+| ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [The number pad can report its own keys](#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) | The same number-pad key can type a number or act as navigation. |
+| ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Traditional Enter, Escape and Tab bytes](#kitty-keyboard-protocol-keyboard-legacy-c0-keys) | Enter, Escape, Backspace, Tab and Space can send a single byte rather than a named key report. |
+| ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Which bytes Control shortcuts send](#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | Control changes selected letters, punctuation and digits into control bytes. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in application mode](#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | Application cursor mode changes the bytes of plain arrow, Home and End keys, but not their modified forms.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
 | ✅ pass | [Keeping Enter usable with disambiguation](#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | Making ambiguous shortcuts distinct should still let Enter submit a command. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional editing-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
+| ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Traditional shortcuts on printable keys](#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Caps Lock and Num Lock in key reports](#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | An escape-code report can name the active locks.<br>*The two runs did not measure every required step for this rule.* |
+| ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [When a modifier reports itself](#kitty-keyboard-protocol-keyboard-modifier-as-key) | Tapping a modifier is normally silent. |
 | ✅ pass | [Combining Shift and Control in a key report](#kitty-keyboard-protocol-keyboard-modifier-mask) | A key report can identify several held modifier keys together. |
 | ✅ pass | [Restoring several saved settings at once](#kitty-keyboard-protocol-keyboard-multi-pop) | A program can discard several temporary keyboard settings in one operation. |
 | ✅ pass | [Restoring nested keyboard settings in order](#kitty-keyboard-protocol-keyboard-nested-stack) | Programs can save settings inside other temporary settings, like putting one bookmark inside another. |
@@ -33,7 +49,10 @@ This card covers 20 of the 39 behaviours in [kitty comprehensive keyboard protoc
 | ✅ pass | [Reporting when Escape is released](#kitty-keyboard-protocol-keyboard-release-event) | A program can ask when a key is released, not just when it is pressed. |
 | ✅ pass | [Distinguishing a repeated key from its first press](#kitty-keyboard-protocol-keyboard-repeat-event) | Holding Escape sends a first press, then repeats, then a release. |
 | ✅ pass | [Replacing keyboard settings](#kitty-keyboard-protocol-keyboard-replace-flags) | A program can replace its keyboard settings instead of adding to them. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [How Shift changes a shortcut report](#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | Kitty reports both lowercase i and uppercase I for Ctrl+Shift+I, but only lowercase i for Ctrl+I.<br>*The two runs did not measure every required step for this rule.* |
+| ✅ pass | [Which keyboard settings survive when the history fills up?](#kitty-keyboard-protocol-keyboard-stack-full-evicts-oldest) | Think of eight spaces for saved settings. |
 | ✅ pass | [Resetting settings after popping past saved levels](#kitty-keyboard-protocol-keyboard-stack-underflow) | Restoring more saved keyboard settings than exist should turn all extra features off. |
+| ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Separate bits for Super, Hyper and Meta](#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | Super, Hyper and Meta each have their own modifier bit. |
 
 <a id="kitty-keyboard-protocol-keyboard-all-keys-as-escape"></a>
 
@@ -91,8 +110,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -154,8 +173,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -217,8 +236,73 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-base-layout-alternate-key"></a>
+
+## ❔ A shortcut can report its US key position
+
+Changing the active layout changes which letter the key produces. The demo holds Ctrl and taps the US Y position while German is active. The report gives both letters, even though Shift is not held.
+
+**What you should see:** The first byte line shows Kitty's expected report: 122 names lowercase Z and 121 names lowercase Y. The empty slot between the two colons means there is no shifted letter. The second line shows what the terminal actually sent. ESC names the escape byte.
+
+![A shortcut can report its US key position on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/ed/ed70bc6ab3b25fffc111b88098c1a7b9587ac2ec88bfb385aff35c7bce0a957d.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 44
++--------------------------------------------------------------------------------+
+|A shortcut can report its US key position                                       |
+|                                                                                |
+|Gesture: Ctrl and the US Y position, with German active                         |
+|                                                                                |
+|Kitty reference bytes: ESC [ 1 2 2 : : 1 2 1 ; 5 u                              |
+|                                                                                |
+|Captured bytes: ESC [ 1 2 2 : : 1 2 1 ; 5 u                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 1. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/base-layout-alternate-key/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/base-layout-alternate-key` · status verified · tests `kitty-keyboard-protocol/keyboard/base-layout-alternate-key#y` ✅, `kitty-keyboard-protocol/keyboard/base-layout-alternate-key#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -280,9 +364,149 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-detect-before-da1"></a>
+
+## ✅ Does the terminal answer the keyboard question first?
+
+Two questions go out together. A terminal that understands the keyboard question should answer it before giving its identity. An identity alone means no keyboard answer was seen within the window.
+
+**What you should see:** The demo shows the two questions in words and the actual reply bytes. Look for a number followed by u before the identity ending in c. Zero is a valid answer.
+
+![Does the terminal answer the keyboard question first? on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/d0/d0dc8a0b10566f92f58baa889c5cbb4baca4271e6a72d1e82508aaf56663a803.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 5, column 47
++--------------------------------------------------------------------------------+
+|Keyboard flags first, device identity second                                    |
+|                                                                                |
+|Expected: flags ending in u, identity ending in c; then 100 ms quiet            |
+|                                                                                |
+|Reply bytes: ESC [ ? 0 u + ESC [ ? 6 2 ; 2 2 c                                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/detect-before-da1/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/detect-before-da1` · status draft · tests `kitty-keyboard-protocol/keyboard/detect-before-da1#scored` ✅, `kitty-keyboard-protocol/keyboard/detect-before-da1#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-disambiguated-ascii-chords"></a>
+
+## ❌ Distinguishing shortcuts from typed text
+
+Disambiguation gives shortcuts and Escape explicit reports, so programs can distinguish them from characters with the same legacy bytes. Plain text and the default Enter, Tab and Backspace bytes stay unchanged. The demo uses one key tap: Tap Control+Space with disambiguation.
+
+**What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![Distinguishing shortcuts from typed text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/67/6752e42a6af453f7979e0bb94765f2fb6e398714fad6b61eb55ba72d14a745a5.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 32
++--------------------------------------------------------------------------------+
+|Distinguishing shortcuts from typed text                                        |
+|                                                                                |
+|Gesture: Tap Control+Space with disambiguation                                  |
+|                                                                                |
+|Kitty reference bytes: ESC [ 3 2 ; 5 u                                          |
+|                                                                                |
+|Captured bytes: ESC [ 3 2 ; 5 u                                                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *i*: expected the terminal to send `0x09`; it sent `ESC [ 1 0 5 ; 5 u`
+- Test *semicolon*: expected the terminal to send `;`; it sent `ESC [ 5 9 ; 5 u`
+
+**Why this could not be scored**
+
+- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 8. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords` · status verified · tests `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#escape` ✅, `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#i` ❌, `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#semicolon` ❌, `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#digit-3` ✅, `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#space` ✅, `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#enter` ✅, `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#tab` ✅, `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#backspace` ❔, `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#backspace`: No pinned terminfo bytes for this key chord
+- Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#i`: expected `(:INPUT (:BYTES 9))`; input bytes `ESC [ 1 0 5 ; 5 u (fail) [hex: 1B 5B 31 30 35 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#semicolon`: expected `(:INPUT (:BYTES 59))`; input bytes `ESC [ 5 9 ; 5 u (fail) [hex: 1B 5B 35 39 3B 35 75] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -343,8 +567,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -406,9 +630,200 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-editing-key-release-gated"></a>
+
+## ❔ When Enter, Tab and Backspace report releases
+
+Turning on event reporting alone does not make the editing keys report releases. They need both escape-code reporting for all keys and event reporting to send the extra release bytes. The demo uses one key tap: Tap and release Enter with both options on.
+
+**What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![When Enter, Tab and Backspace report releases on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/42/4234ddabc7f56d54feea5b7e130c36d4e4f791bcdcb0d5039918b4414da4dd70.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 50
++--------------------------------------------------------------------------------+
+|When Enter, Tab and Backspace report releases                                   |
+|                                                                                |
+|Gesture: Tap and release Enter with both options on                             |
+|                                                                                |
+|Kitty reference bytes: ESC [ 1 3 u ESC [ 1 3 ; 1 : 3 u                          |
+|                                                                                |
+|Captured bytes: ESC [ 1 3 u + ESC [ 1 3 ; 1 : 3 u                               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 3. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/editing-key-release-gated/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/editing-key-release-gated` · status verified · tests `kitty-keyboard-protocol/keyboard/editing-key-release-gated#enter` ✅, `kitty-keyboard-protocol/keyboard/editing-key-release-gated#tab` ✅, `kitty-keyboard-protocol/keyboard/editing-key-release-gated#backspace` ❔, `kitty-keyboard-protocol/keyboard/editing-key-release-gated#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/editing-key-release-gated#backspace`: No pinned terminfo bytes for this key chord
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-functional-key-codes"></a>
+
+## ❌ Codes for keys that do not type text
+
+With ambiguous key encodings turned off, the terminal sends the defined code for each function, navigation, editing or media key. The demo uses one key tap: Tap and release F6.
+
+**What you should see:** The gesture is shown above two byte lines. The reference line lists the bytes expected from Kitty, and the captured line lists the bytes the terminal sent. ESC names the escape byte.
+
+![Codes for keys that do not type text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/5c/5cc253bb246bd49d3ad4d14eeecc03b7ef835d043cb91ead1ef908b0e4dbe44a.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 28
++--------------------------------------------------------------------------------+
+|Codes for keys that do not type text                                            |
+|                                                                                |
+|Gesture: Tap and release F6                                                     |
+|                                                                                |
+|Kitty reference bytes: ESC [ 1 7 ~                                              |
+|                                                                                |
+|Captured bytes: ESC [ 1 7 ~                                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *menu*: expected the terminal to send `ESC [ 5 7 3 6 3 u`; it sent nothing
+- Test *media-play-pause*: expected the terminal to send `ESC [ 5 7 4 3 0 u`; it sent nothing
+- Test *media-stop*: expected the terminal to send `ESC [ 5 7 4 3 2 u`; it sent nothing
+- Test *media-track-next*: expected the terminal to send `ESC [ 5 7 4 3 5 u`; it sent nothing
+- Test *media-track-previous*: expected the terminal to send `ESC [ 5 7 4 3 6 u`; it sent nothing
+- Test *lower-volume*: expected the terminal to send `ESC [ 5 7 4 3 8 u`; it sent nothing
+- Test *raise-volume*: expected the terminal to send `ESC [ 5 7 4 3 9 u`; it sent nothing
+- Test *mute-volume*: expected the terminal to send `ESC [ 5 7 4 4 0 u`; it sent nothing
+
+**Why this could not be scored**
+
+- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f26*: this could not be checked
+- Test *f27*: this could not be checked
+- Test *f28*: this could not be checked
+- Test *f29*: this could not be checked
+- Test *f30*: this could not be checked
+- Test *f31*: this could not be checked
+- Test *f32*: this could not be checked
+- Test *f33*: this could not be checked
+- Test *f34*: this could not be checked
+- Test *f35*: this could not be checked
+- Test *media-play*: this could not be checked
+- Test *media-pause*: this could not be checked
+- Test *media-reverse*: this could not be checked
+- Test *media-fast-forward*: this could not be checked
+- Test *media-rewind*: this could not be checked
+- Test *media-record*: this could not be checked
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 65. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/functional-key-codes/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/functional-key-codes` · status draft · tests `kitty-keyboard-protocol/keyboard/functional-key-codes#escape` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#enter` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#tab` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#backspace` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#insert` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#delete` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#page-up` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#page-down` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#up` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#down` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#right` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#left` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#home` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#end` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#print-screen` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#pause` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#menu` ❌, `kitty-keyboard-protocol/keyboard/functional-key-codes#f1` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f2` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f3` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f4` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f5` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f6` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f7` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f8` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f9` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f10` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f11` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f12` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f13` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f14` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f15` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f16` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f17` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f18` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f19` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f20` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f21` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f22` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f23` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f24` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f25` ✅, `kitty-keyboard-protocol/keyboard/functional-key-codes#f26` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#f27` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#f28` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#f29` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#f30` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#f31` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#f32` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#f33` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#f34` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#f35` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-play` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-pause` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-play-pause` ❌, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-reverse` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-stop` ❌, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-fast-forward` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-rewind` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-track-next` ❌, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-track-previous` ❌, `kitty-keyboard-protocol/keyboard/functional-key-codes#media-record` ❔, `kitty-keyboard-protocol/keyboard/functional-key-codes#lower-volume` ❌, `kitty-keyboard-protocol/keyboard/functional-key-codes#raise-volume` ❌, `kitty-keyboard-protocol/keyboard/functional-key-codes#mute-volume` ❌, `kitty-keyboard-protocol/keyboard/functional-key-codes#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#backspace`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#f26`: No GhosttyKey for f26 in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#f27`: No GhosttyKey for f27 in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#f28`: No GhosttyKey for f28 in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#f29`: No GhosttyKey for f29 in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#f30`: No GhosttyKey for f30 in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#f31`: No GhosttyKey for f31 in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#f32`: No GhosttyKey for f32 in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#f33`: No GhosttyKey for f33 in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#f34`: No GhosttyKey for f34 in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#f35`: No GhosttyKey for f35 in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#media-play`: No GhosttyKey for media-play in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#media-pause`: No GhosttyKey for media-pause in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#media-reverse`: No GhosttyKey for media-reverse in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#media-fast-forward`: No GhosttyKey for media-fast-forward in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#media-rewind`: No GhosttyKey for media-rewind in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#media-record`: No GhosttyKey for media-record in the pinned libghostty-vt header (22d13172)
+- Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-codes#menu`: expected `(:INPUT (:BYTES 27 91 53 55 51 54 51 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-codes#media-play-pause`: expected `(:INPUT (:BYTES 27 91 53 55 52 51 48 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-codes#media-stop`: expected `(:INPUT (:BYTES 27 91 53 55 52 51 50 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-codes#media-track-next`: expected `(:INPUT (:BYTES 27 91 53 55 52 51 53 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-codes#media-track-previous`: expected `(:INPUT (:BYTES 27 91 53 55 52 51 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-codes#lower-volume`: expected `(:INPUT (:BYTES 27 91 53 55 52 51 56 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-codes#raise-volume`: expected `(:INPUT (:BYTES 27 91 53 55 52 51 57 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-codes#mute-volume`: expected `(:INPUT (:BYTES 27 91 53 55 52 52 48 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -469,8 +884,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -532,9 +947,353 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-keypad-distinct-identity"></a>
+
+## ❌ The number pad can report its own keys
+
+The same number-pad key can type a number or act as navigation. Reporting every key as an escape code keeps the keypad identity distinct at either Num Lock setting. The demo shows one gesture: Tap keypad 1 with Num Lock off.
+
+**What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
+
+![The number pad can report its own keys on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/14/149dcec9ca0680dbbe57cfc3ad8bf615193b4c7c482f5341f1b4f397c5c9760e.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 41
++--------------------------------------------------------------------------------+
+|The number pad can report its own keys                                          |
+|                                                                                |
+|Gesture: Tap keypad 1 with Num Lock off                                         |
+|                                                                                |
+|Kitty reference bytes: ESC [ 5 7 4 2 4 u                                        |
+|                                                                                |
+|Captured bytes: ESC [ 5 7 4 0 0 u (fail)                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *demo*: expected the terminal to send `ESC [ 5 7 4 2 4 u`; it sent `ESC [ 5 7 4 0 0 u`
+
+**Why this could not be scored**
+
+- Test *kp-0*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-2*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-3*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-4*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-6*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-7*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-decimal*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 18. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/keypad-distinct-identity` · status draft · tests `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-divide` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-multiply` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-subtract` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-add` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-enter` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-equal` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal`: No pinned terminfo bytes for this key chord
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#demo`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 52 117))`; input bytes `ESC [ 5 7 4 0 0 u (fail) [hex: 1B 5B 35 37 34 30 30 75] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-legacy-c0-keys"></a>
+
+## ❌ Traditional Enter, Escape and Tab bytes
+
+Enter, Escape, Backspace, Tab and Space can send a single byte rather than a named key report. The modifier combinations have their own legacy meanings. The demo uses one key tap: Tap Shift+Tab.
+
+**What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![Traditional Enter, Escape and Tab bytes on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/78/78aac35e63303cb40bbfeeaa3f546145de41c7e88d7ef6fafd436eb13a9e5d07.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 24
++--------------------------------------------------------------------------------+
+|Traditional Enter, Escape and Tab bytes                                         |
+|                                                                                |
+|Gesture: Tap Shift+Tab                                                          |
+|                                                                                |
+|Kitty reference bytes: ESC [ Z                                                  |
+|                                                                                |
+|Captured bytes: ESC [ Z                                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *enter*: expected the terminal to send `0x0D`; it sent `ESC [ 2 7 ; 5 ; 1 3 ~`
+- Test *escape*: expected the terminal to send `ESC`; it sent `ESC [ 2 7 ; 5 ; 2 7 ~`
+- Test *tab*: expected the terminal to send `0x09`; it sent `ESC [ 2 7 ; 5 ; 9 ~`
+
+**Why this could not be scored**
+
+- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 5. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-c0-keys/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/legacy-c0-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-c0-keys#enter` ❌, `kitty-keyboard-protocol/keyboard/legacy-c0-keys#escape` ❌, `kitty-keyboard-protocol/keyboard/legacy-c0-keys#backspace` ❔, `kitty-keyboard-protocol/keyboard/legacy-c0-keys#tab` ❌, `kitty-keyboard-protocol/keyboard/legacy-c0-keys#space` ✅, `kitty-keyboard-protocol/keyboard/legacy-c0-keys#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-c0-keys#backspace`: No pinned terminfo bytes for this key chord
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-c0-keys#enter`: expected `(:INPUT (:BYTES 13))`; input bytes `ESC [ 2 7 ; 5 ; 1 3 ~ (fail) [hex: 1B 5B 32 37 3B 35 3B 31 33 7E] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-c0-keys#escape`: expected `(:INPUT (:BYTES 27))`; input bytes `ESC [ 2 7 ; 5 ; 2 7 ~ (fail) [hex: 1B 5B 32 37 3B 35 3B 32 37 7E] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-c0-keys#tab`: expected `(:INPUT (:BYTES 9))`; input bytes `ESC [ 2 7 ; 5 ; 9 ~ (fail) [hex: 1B 5B 32 37 3B 35 3B 39 7E] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map"></a>
+
+## ❌ Which bytes Control shortcuts send
+
+Control changes selected letters, punctuation and digits into control bytes. Some digits retain their printable byte. The demo uses one key tap: Tap Control+I.
+
+**What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![Which bytes Control shortcuts send on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/1f/1f7b9d336774d4973a62d6ab9c36ad4d00e813875bcb798fbe8232c3ac1ec233.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 41
++--------------------------------------------------------------------------------+
+|Which bytes Control shortcuts send                                              |
+|                                                                                |
+|Gesture: Tap Control+I                                                          |
+|                                                                                |
+|Kitty reference bytes: 0x09                                                     |
+|                                                                                |
+|Captured bytes: ESC [ 1 0 5 ; 5 u (fail)                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *bracket-left*: expected the terminal to send `ESC`; it sent `ESC [ 9 1 ; 5 u`
+- Test *question-mark*: expected the terminal to send `ESC [ 4 7 ; 6 u`; it sent `0x7F`
+- Test *at-sign*: expected the terminal to send `ESC [ 5 0 ; 6 u`; it sent `ESC [ 6 4 ; 5 u`
+- Test *caret*: expected the terminal to send `ESC [ 5 4 ; 6 u`; it sent `0x1E`
+- Test *underscore*: expected the terminal to send `ESC [ 4 5 ; 6 u`; it sent `0x1F`
+- Test *tilde*: expected the terminal to send `ESC [ 9 6 ; 6 u`; it sent `0x1E`
+- Test *i*: expected the terminal to send `0x09`; it sent `ESC [ 1 0 5 ; 5 u`
+- Test *m*: expected the terminal to send `0x0D`; it sent `ESC [ 1 0 9 ; 5 u`
+- Test *demo*: expected the terminal to send `0x09`; it sent `ESC [ 1 0 5 ; 5 u`
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 46. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#slash` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-0` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-1` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-2` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-3` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-4` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-5` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-6` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-7` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-8` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#digit-9` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#bracket-left` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#backslash` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#bracket-right` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#question-mark` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#at-sign` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#caret` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#underscore` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#tilde` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#a` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#b` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#c` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#d` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#e` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#f` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#g` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#h` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#i` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#j` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#k` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#l` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#m` ❌, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#n` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#o` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#p` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#q` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#r` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#s` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#t` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#u` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#v` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#w` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#x` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#y` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#z` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#space` ✅, `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#bracket-left`: expected `(:INPUT (:BYTES 27))`; input bytes `ESC [ 9 1 ; 5 u (fail) [hex: 1B 5B 39 31 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#question-mark`: expected `(:INPUT (:BYTES 27 91 52 55 59 54 117))`; input bytes `0x7F (fail) [hex: 7F] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#at-sign`: expected `(:INPUT (:BYTES 27 91 53 48 59 54 117))`; input bytes `ESC [ 6 4 ; 5 u (fail) [hex: 1B 5B 36 34 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#caret`: expected `(:INPUT (:BYTES 27 91 53 52 59 54 117))`; input bytes `0x1E (fail) [hex: 1E] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#underscore`: expected `(:INPUT (:BYTES 27 91 52 53 59 54 117))`; input bytes `0x1F (fail) [hex: 1F] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#tilde`: expected `(:INPUT (:BYTES 27 91 57 54 59 54 117))`; input bytes `0x1E (fail) [hex: 1E] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#i`: expected `(:INPUT (:BYTES 9))`; input bytes `ESC [ 1 0 5 ; 5 u (fail) [hex: 1B 5B 31 30 35 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#m`: expected `(:INPUT (:BYTES 13))`; input bytes `ESC [ 1 0 9 ; 5 u (fail) [hex: 1B 5B 31 30 39 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#demo`: expected `(:INPUT (:BYTES 9))`; input bytes `ESC [ 1 0 5 ; 5 u (fail) [hex: 1B 5B 31 30 35 3B 35 75] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode"></a>
+
+## ❔ Arrow keys in application mode
+
+Application cursor mode changes the bytes of plain arrow, Home and End keys, but not their modified forms. The demo uses one key tap: Tap Up.
+
+**What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![Arrow keys in application mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/6d/6d444f8fc3b01fe5f7b38a7bdfbad5d3c24adb0ff559f9a7c39f7e934cd8a729.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 80
++--------------------------------------------------------------------------------+
+|Arrow keys in application mode                                                  |
+|                                                                                |
+|Gesture: Tap Up                                                                 |
+|                                                                                |
+|Kitty reference bytes: ESC O A                                                  |
+|                                                                                |
+|Captured bytes: (input unavailable: No pinned terminfo bytes for this key chord)|
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *up*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *down*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *left*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *right*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *home*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 6. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#up` ❔, `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#down` ❔, `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#left` ❔, `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#right` ❔, `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#home` ❔, `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#end` ❔, `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#up`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#down`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#left`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#right`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#home`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#end`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#demo`: No pinned terminfo bytes for this key chord
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -595,9 +1354,625 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys"></a>
+
+## ❔ Arrow keys in normal mode
+
+Without enhanced key reporting, the arrow, Home and End keys send cursor commands. A modifier adds a number to that command. The demo uses one key tap: Tap Up.
+
+**What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![Arrow keys in normal mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/0e/0e71ad9c95a18b6e55f1f3bb13425d10db7ece9a03853e418227949bed2f495c.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 80
++--------------------------------------------------------------------------------+
+|Arrow keys in normal mode                                                       |
+|                                                                                |
+|Gesture: Tap Up                                                                 |
+|                                                                                |
+|Kitty reference bytes: ESC [ A                                                  |
+|                                                                                |
+|Captured bytes: (input unavailable: No pinned terminfo bytes for this key chord)|
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *up*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *down*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *left*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *right*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *home*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 6. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo`: No pinned terminfo bytes for this key chord
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys"></a>
+
+## ❔ Traditional editing-key reports
+
+Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde. A modifier adds a second number. The demo uses one key tap: Tap Insert.
+
+**What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![Traditional editing-key reports on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/7a/7aacc2d4c0b5ac2fdb91e7b85574e083d7a8964d2db6231323dc54a0eaf15c60.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 80
++--------------------------------------------------------------------------------+
+|Traditional editing-key reports                                                 |
+|                                                                                |
+|Gesture: Tap Insert                                                             |
+|                                                                                |
+|Kitty reference bytes: ESC [ 2 ~                                                |
+|                                                                                |
+|Captured bytes: (input unavailable: No pinned terminfo bytes for this key chord)|
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *insert*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *delete*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *page-up*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *page-down*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *menu*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 5. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#insert` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#delete` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-up` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-down` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#menu` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#insert`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#delete`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-up`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-down`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#menu`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#demo`: No pinned terminfo bytes for this key chord
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12"></a>
+
+## ❔ Traditional function-key reports
+
+The twelve function keys send short legacy reports. Depending on the key, the report ends in a letter or a tilde. The demo uses one key tap: Tap F3.
+
+**What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![Traditional function-key reports on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/40/406e56d8258ff3a9c60237772236ddaf6029a13e96640e32b31f0162fc94e72d.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 80
++--------------------------------------------------------------------------------+
+|Traditional function-key reports                                                |
+|                                                                                |
+|Gesture: Tap F3                                                                 |
+|                                                                                |
+|Kitty reference bytes: ESC O R                                                  |
+|                                                                                |
+|Captured bytes: (input unavailable: No pinned terminfo bytes for this key chord)|
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *f1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f2*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f3*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f4*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f6*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f7*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f10*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f11*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f12*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 12. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f3` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f4` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f5` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f6` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f7` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f8` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f9` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f10` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f11` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f12` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f3`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f4`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f5`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f6`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f7`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f8`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f9`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f10`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f11`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f12`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#demo`: No pinned terminfo bytes for this key chord
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence"></a>
+
+## ❔ Typing with the keypad in legacy mode
+
+In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row. With Num Lock off it acts like the left arrow instead.
+
+**What you should see:** The demo names the Num Lock-on gesture, shows 4 on the reference line, then shows what the terminal actually sent on the captured line.
+
+![Typing with the keypad in legacy mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/f4/f4910d80649f442f6a362f6b8eb767f66000df4288172e5753fab4bd38f253cb.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 18
++--------------------------------------------------------------------------------+
+|Typing a digit on the keypad                                                    |
+|                                                                                |
+|Gesture: Tap keypad 4 with Num Lock on                                          |
+|                                                                                |
+|Kitty reference bytes: 4                                                        |
+|                                                                                |
+|Captured bytes: 4                                                               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+- Test *kp-0*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-2*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-3*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-4*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-6*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-7*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-decimal*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 18. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-0` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-3` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-6` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-7` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-8` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-9` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-decimal` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-divide` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-multiply` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-subtract` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-add` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-enter` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-equal` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-separator` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-0`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-3`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-6`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-7`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-8`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-9`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-decimal`: No pinned terminfo bytes for this key chord
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix"></a>
+
+## ❌ Traditional shortcuts on printable keys
+
+A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. Control and Shift together are checked as a contrast. The demo uses one key tap: Tap Shift+4.
+
+**What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![Traditional shortcuts on printable keys on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/bc/bccdda68db03de48dc60fbf95e102bc14a34a6c73ece4a44e4695b47dddd7a14.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 18
++--------------------------------------------------------------------------------+
+|Traditional shortcuts on printable keys                                         |
+|                                                                                |
+|Gesture: Tap Shift+4                                                            |
+|                                                                                |
+|Kitty reference bytes: $                                                        |
+|                                                                                |
+|Captured bytes: $                                                               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *i*: expected the terminal to send `0x09`; it sent `ESC [ 1 0 5 ; 5 u`
+- Test *m*: expected the terminal to send `0x0D`; it sent `ESC [ 1 0 9 ; 5 u`
+- Test *digit-0*: expected the terminal to send `ESC [ 4 8 ; 6 u`; it sent `ESC [ 4 1 ; 5 u`
+- Test *digit-1*: expected the terminal to send `ESC [ 4 9 ; 6 u`; it sent `ESC [ 3 3 ; 5 u`
+- Test *digit-2*: expected the terminal to send `ESC [ 5 0 ; 6 u`; it sent `ESC [ 6 4 ; 5 u`
+- Test *digit-3*: expected the terminal to send `ESC [ 5 1 ; 6 u`; it sent `ESC [ 3 5 ; 5 u`
+- Test *digit-4*: expected the terminal to send `ESC [ 5 2 ; 6 u`; it sent `ESC [ 3 6 ; 5 u`
+- Test *digit-5*: expected the terminal to send `ESC [ 5 3 ; 6 u`; it sent `ESC [ 3 7 ; 5 u`
+- Test *digit-6*: expected the terminal to send `ESC [ 5 4 ; 6 u`; it sent `0x1E`
+- Test *digit-7*: expected the terminal to send `ESC [ 5 5 ; 6 u`; it sent `ESC [ 3 8 ; 5 u`
+- Test *digit-8*: expected the terminal to send `ESC [ 5 6 ; 6 u`; it sent `ESC [ 4 2 ; 5 u`
+- Test *digit-9*: expected the terminal to send `ESC [ 5 7 ; 6 u`; it sent `ESC [ 4 0 ; 5 u`
+- Test *grave*: expected the terminal to send `````; it sent `ESC [ 9 6 ; 5 u`
+- Test *minus*: expected the terminal to send `-`; it sent `ESC [ 4 5 ; 5 u`
+- Test *equal*: expected the terminal to send `=`; it sent `ESC [ 6 1 ; 5 u`
+- Test *bracket-left*: expected the terminal to send `ESC`; it sent `ESC [ 9 1 ; 5 u`
+- Test *bracket-right*: expected the terminal to send `ESC [ 9 3 ; 6 u`; it sent `ESC [ 1 2 5 ; 5 u`
+- Test *backslash*: expected the terminal to send `ESC [ 9 2 ; 6 u`; it sent `ESC [ 1 2 4 ; 5 u`
+- Test *semicolon*: expected the terminal to send `;`; it sent `ESC [ 5 9 ; 5 u`
+- Test *apostrophe*: expected the terminal to send `'`; it sent `ESC [ 3 9 ; 5 u`
+- Test *comma*: expected the terminal to send `,`; it sent `ESC [ 4 4 ; 5 u`
+- Test *period*: expected the terminal to send `.`; it sent `ESC [ 4 6 ; 5 u`
+- Test *slash*: expected the terminal to send `ESC [ 4 7 ; 6 u`; it sent `0x7F`
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 47. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#a` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#b` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#c` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#d` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#e` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#f` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#g` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#h` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#i` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#j` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#k` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#l` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#m` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#n` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#o` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#p` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#q` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#r` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#s` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#t` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#u` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#v` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#w` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#x` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#y` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#z` ✅, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-0` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-1` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-2` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-3` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-4` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-5` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-6` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-7` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-8` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-9` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#grave` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#minus` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#equal` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#bracket-left` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#bracket-right` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#backslash` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#semicolon` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#apostrophe` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#comma` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#period` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#slash` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#i`: expected `(:INPUT (:BYTES 9))`; input bytes `ESC [ 1 0 5 ; 5 u (fail) [hex: 1B 5B 31 30 35 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#m`: expected `(:INPUT (:BYTES 13))`; input bytes `ESC [ 1 0 9 ; 5 u (fail) [hex: 1B 5B 31 30 39 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-0`: expected `(:INPUT (:BYTES 27 91 52 56 59 54 117))`; input bytes `ESC [ 4 1 ; 5 u (fail) [hex: 1B 5B 34 31 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-1`: expected `(:INPUT (:BYTES 27 91 52 57 59 54 117))`; input bytes `ESC [ 3 3 ; 5 u (fail) [hex: 1B 5B 33 33 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-2`: expected `(:INPUT (:BYTES 27 91 53 48 59 54 117))`; input bytes `ESC [ 6 4 ; 5 u (fail) [hex: 1B 5B 36 34 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-3`: expected `(:INPUT (:BYTES 27 91 53 49 59 54 117))`; input bytes `ESC [ 3 5 ; 5 u (fail) [hex: 1B 5B 33 35 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-4`: expected `(:INPUT (:BYTES 27 91 53 50 59 54 117))`; input bytes `ESC [ 3 6 ; 5 u (fail) [hex: 1B 5B 33 36 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-5`: expected `(:INPUT (:BYTES 27 91 53 51 59 54 117))`; input bytes `ESC [ 3 7 ; 5 u (fail) [hex: 1B 5B 33 37 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-6`: expected `(:INPUT (:BYTES 27 91 53 52 59 54 117))`; input bytes `0x1E (fail) [hex: 1E] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-7`: expected `(:INPUT (:BYTES 27 91 53 53 59 54 117))`; input bytes `ESC [ 3 8 ; 5 u (fail) [hex: 1B 5B 33 38 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-8`: expected `(:INPUT (:BYTES 27 91 53 54 59 54 117))`; input bytes `ESC [ 4 2 ; 5 u (fail) [hex: 1B 5B 34 32 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-9`: expected `(:INPUT (:BYTES 27 91 53 55 59 54 117))`; input bytes `ESC [ 4 0 ; 5 u (fail) [hex: 1B 5B 34 30 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#grave`: expected `(:INPUT (:BYTES 96))`; input bytes `ESC [ 9 6 ; 5 u (fail) [hex: 1B 5B 39 36 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#minus`: expected `(:INPUT (:BYTES 45))`; input bytes `ESC [ 4 5 ; 5 u (fail) [hex: 1B 5B 34 35 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#equal`: expected `(:INPUT (:BYTES 61))`; input bytes `ESC [ 6 1 ; 5 u (fail) [hex: 1B 5B 36 31 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#bracket-left`: expected `(:INPUT (:BYTES 27))`; input bytes `ESC [ 9 1 ; 5 u (fail) [hex: 1B 5B 39 31 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#bracket-right`: expected `(:INPUT (:BYTES 27 91 57 51 59 54 117))`; input bytes `ESC [ 1 2 5 ; 5 u (fail) [hex: 1B 5B 31 32 35 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#backslash`: expected `(:INPUT (:BYTES 27 91 57 50 59 54 117))`; input bytes `ESC [ 1 2 4 ; 5 u (fail) [hex: 1B 5B 31 32 34 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#semicolon`: expected `(:INPUT (:BYTES 59))`; input bytes `ESC [ 5 9 ; 5 u (fail) [hex: 1B 5B 35 39 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#apostrophe`: expected `(:INPUT (:BYTES 39))`; input bytes `ESC [ 3 9 ; 5 u (fail) [hex: 1B 5B 33 39 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#comma`: expected `(:INPUT (:BYTES 44))`; input bytes `ESC [ 4 4 ; 5 u (fail) [hex: 1B 5B 34 34 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#period`: expected `(:INPUT (:BYTES 46))`; input bytes `ESC [ 4 6 ; 5 u (fail) [hex: 1B 5B 34 36 3B 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#slash`: expected `(:INPUT (:BYTES 27 91 52 55 59 54 117))`; input bytes `0x7F (fail) [hex: 7F] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-lock-modifier-bits"></a>
+
+## ❔ Caps Lock and Num Lock in key reports
+
+An escape-code report can name the active locks. A regular text key can still type ordinary text with a lock on. Turning the locks on and off also tests the lock keys themselves. The demo shows one gesture: Tap A with both locks off.
+
+**What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
+
+![Caps Lock and Num Lock in key reports on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/20/20870a4ca8eb50e6d16f1f3a953bcf0bafa15b1a6a5837c414660a1fa9b572ab.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 28
++--------------------------------------------------------------------------------+
+|Caps Lock and Num Lock in key reports                                           |
+|                                                                                |
+|Gesture: Tap A with both locks off                                              |
+|                                                                                |
+|Kitty reference bytes: ESC [ 9 7 u                                              |
+|                                                                                |
+|Captured bytes: ESC [ 9 7 u                                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 3. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/lock-modifier-bits/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/lock-modifier-bits` · status draft · tests `kitty-keyboard-protocol/keyboard/lock-modifier-bits#caps-lock` ✅, `kitty-keyboard-protocol/keyboard/lock-modifier-bits#num-lock` ✅, `kitty-keyboard-protocol/keyboard/lock-modifier-bits#caps-lock-and-num-lock` ✅, `kitty-keyboard-protocol/keyboard/lock-modifier-bits#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-modifier-as-key"></a>
+
+## ❌ When a modifier reports itself
+
+Tapping a modifier is normally silent. Asking for every key as an escape code can report the modifier itself, and enabling event types can report its release too. The demo shows one gesture: Tap and release left Shift.
+
+**What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
+
+![When a modifier reports itself on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/01/018d49e43930fa558dfb8ade4ecc077e3f832cc31286e80c2bf8ec70164e9e7f.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 66
++--------------------------------------------------------------------------------+
+|When a modifier reports itself                                                  |
+|                                                                                |
+|Gesture: Tap and release left Shift                                             |
+|                                                                                |
+|Kitty reference bytes: ESC [ 5 7 4 4 1 ; 2 u ESC [ 5 7 4 4 1 ; 1 : 3 u          |
+|                                                                                |
+|Captured bytes: ESC [ 5 7 4 4 1 ; 2 u + ESC [ 5 7 4 4 1 ; 1 : 3 u               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *both-control-keys*: expected the terminal to send `ESC [ 5 7 4 4 2 ; 5 u + ESC [ 5 7 4 4 8 ; 5 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u` or `ESC [ 5 7 4 4 2 ; 5 u + ESC [ 5 7 4 4 8 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u` or `ESC [ 5 7 4 4 2 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u` or `ESC [ 5 7 4 4 2 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u`; it sent `ESC [ 5 7 4 4 8 ; 5 u + ESC [ 5 7 4 4 8 ; 5 : 3 u`
+
+**Why this could not be scored**
+
+- Test *hyper-left*: this could not be checked
+- Test *hyper-right*: this could not be checked
+- Test *meta-left*: this could not be checked
+- Test *meta-right*: this could not be checked
+- Test *iso-level3-shift*: this could not be checked
+- Test *iso-level5-shift*: this could not be checked
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 16. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/modifier-as-key/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/modifier-as-key` · status draft · tests `kitty-keyboard-protocol/keyboard/modifier-as-key#both-control-keys` ❌, `kitty-keyboard-protocol/keyboard/modifier-as-key#shift-left` ✅, `kitty-keyboard-protocol/keyboard/modifier-as-key#shift-right` ✅, `kitty-keyboard-protocol/keyboard/modifier-as-key#control-left` ✅, `kitty-keyboard-protocol/keyboard/modifier-as-key#control-right` ✅, `kitty-keyboard-protocol/keyboard/modifier-as-key#alt-left` ✅, `kitty-keyboard-protocol/keyboard/modifier-as-key#alt-right` ✅, `kitty-keyboard-protocol/keyboard/modifier-as-key#super-left` ✅, `kitty-keyboard-protocol/keyboard/modifier-as-key#super-right` ✅, `kitty-keyboard-protocol/keyboard/modifier-as-key#hyper-left` ❔, `kitty-keyboard-protocol/keyboard/modifier-as-key#hyper-right` ❔, `kitty-keyboard-protocol/keyboard/modifier-as-key#meta-left` ❔, `kitty-keyboard-protocol/keyboard/modifier-as-key#meta-right` ❔, `kitty-keyboard-protocol/keyboard/modifier-as-key#iso-level3-shift` ❔, `kitty-keyboard-protocol/keyboard/modifier-as-key#iso-level5-shift` ❔, `kitty-keyboard-protocol/keyboard/modifier-as-key#scroll-lock` ✅, `kitty-keyboard-protocol/keyboard/modifier-as-key#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/modifier-as-key#hyper-left`: No GhosttyKey for hyper-left in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/modifier-as-key#hyper-right`: The pinned libghostty-vt key API (22d13172) takes layout, keymap and repeat from its caller; no hyper-meta fixture is defined on the library route
+- Note from test `kitty-keyboard-protocol/keyboard/modifier-as-key#meta-left`: No GhosttyKey for meta-left in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/modifier-as-key#meta-right`: The pinned libghostty-vt key API (22d13172) takes layout, keymap and repeat from its caller; no hyper-meta fixture is defined on the library route
+- Note from test `kitty-keyboard-protocol/keyboard/modifier-as-key#iso-level3-shift`: No GhosttyKey for iso-level3-shift in the pinned libghostty-vt header (22d13172)
+- Note from test `kitty-keyboard-protocol/keyboard/modifier-as-key#iso-level5-shift`: No GhosttyKey for iso-level5-shift in the pinned libghostty-vt header (22d13172)
+- Exact check for test `kitty-keyboard-protocol/keyboard/modifier-as-key#both-control-keys`: expected `(:INPUT  (:ONE-OF   (:BYTES 27 91 53 55 52 52 50 59 53 117 27 91 53 55 52 52 56 59 53 117 27 91    53 55 52 52 56 59 53 58 51 117 27 91 53 55 52 52 50 59 49 58 51 117)   (:BYTES 27 91 53 55 52 52 50 59 53 117 27 91 53 55 52 52 56 59 53 58 49 117    27 91 53 55 52 52 56 59 53 58 51 117 27 91 53 55 52 52 50 59 49 58 51 117)   (:BYTES 27 91 53 55 52 52 50 59 53 58 49 117 27 91 53 55 52 52 56 59 53 117    27 91 53 55 52 52 56 59 53 58 51 117 27 91 53 55 52 52 50 59 49 58 51 117)   (:BYTES 27 91 53 55 52 52 50 59 53 58 49 117 27 91 53 55 52 52 56 59 53 58 49    117 27 91 53 55 52 52 56 59 53 58 51 117 27 91 53 55 52 52 50 59 49 58 51    117)))`; input bytes `ESC [ 5 7 4 4 8 ; 5 u + ESC [ 5 7 4 4 8 ; 5 : 3 u (fail) [hex: 1B 5B 35 37 34 34 38 3B 35 75 1B 5B 35 37 34 34 38 3B 35 3A 33 75] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -658,8 +2033,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -721,8 +2096,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -784,8 +2159,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -847,8 +2222,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -910,8 +2285,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -973,8 +2348,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1036,8 +2411,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1099,8 +2474,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1114,22 +2489,22 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 **What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
 
-![Distinguishing a repeated key from its first press on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/94/942654fad52b1bb79cbfe3639de3c0ebec825ab8c65ebed70d2383ff451377a2.svg)
+![Distinguishing a repeated key from its first press on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/00/008fff86001d364bc8f1b8408c4a2fe3cf1999a564d684a6e99f06a750846b4f.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
 <details><summary>The screen as text (test demo)</summary>
 
 ```
-24 rows x 80 columns; cursor at row 7, column 66
+24 rows x 80 columns; cursor at row 7, column 80
 +--------------------------------------------------------------------------------+
 |Distinguishing a repeated key from its first press                              |
 |                                                                                |
-|Gesture: Hold Escape, request one repeat, then release                          |
+|Gesture: Hold Escape once, then release                                         |
 |                                                                                |
-|Expected escaped bytes: ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 3 u               |
+|Expected escaped bytes: ESC [ 27 u, then repeats (:2u), then release (:3u)      |
 |                                                                                |
-|Observed escaped bytes: ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 3 u               |
+|Observed escaped bytes: ESC [ 2 7 u + ESC [ 2 7 ; 1 : 2 u + ESC [ 2 7 ; 1 : 3 u |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -1162,8 +2537,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1225,8 +2600,136 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-shifted-alternate-key"></a>
+
+## ❔ How Shift changes a shortcut report
+
+Kitty reports both lowercase i and uppercase I for Ctrl+Shift+I, but only lowercase i for Ctrl+I. Other terminals may omit the uppercase letter. The demo uses one key tap: Tap and release I while holding Ctrl and Shift.
+
+**What you should see:** The gesture is shown above two byte lines. The reference line lists the bytes expected from Kitty, and the captured line lists the bytes the terminal sent. ESC names the escape byte.
+
+![How Shift changes a shortcut report on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/78/78bd2e40238d388b3f4e7cd7855907e6694ba5914352fdab90d3c0e0cd2f2aa2.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 40
++--------------------------------------------------------------------------------+
+|How Shift changes a shortcut report                                             |
+|                                                                                |
+|Gesture: Tap and release I while holding Ctrl and Shift                         |
+|                                                                                |
+|Kitty reference bytes: ESC [ 1 0 5 : 7 3 ; 6 u                                  |
+|                                                                                |
+|Captured bytes: ESC [ 1 0 5 : 7 3 ; 6 u                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 1. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/shifted-alternate-key/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/shifted-alternate-key` · status verified · tests `kitty-keyboard-protocol/keyboard/shifted-alternate-key#i` ✅, `kitty-keyboard-protocol/keyboard/shifted-alternate-key#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-stack-full-evicts-oldest"></a>
+
+## ✅ Which keyboard settings survive when the history fills up?
+
+Think of eight spaces for saved settings. Adding a ninth should keep the newest eight in order and forget the oldest. The test also checks ordinary restoration while there is still room.
+
+**What you should see:** The demo labels the expected countdown. Each reply is checked on the way down from 9 to 2. The final line should show a zero instead of 1.
+
+![Which keyboard settings survive when the history fills up? on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/05/05e3f2ccd89fe448c13e287ced6f6b9804eb2e0afa7d7f6afb3940f068a5f5a6.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 5, column 25
++--------------------------------------------------------------------------------+
+|Nine keyboard settings in eight spaces                                          |
+|                                                                                |
+|Expected on restore: 9 8 7 6 5 4 3 2 then 0 (not 1)                             |
+|                                                                                |
+|Final reply: ESC [ ? 0 u                                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/stack-full-evicts-oldest/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/stack-full-evicts-oldest` · status draft · tests `kitty-keyboard-protocol/keyboard/stack-full-evicts-oldest#scored` ✅, `kitty-keyboard-protocol/keyboard/stack-full-evicts-oldest#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1288,9 +2791,90 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="kitty-keyboard-protocol-keyboard-super-hyper-meta-mask"></a>
+
+## ❌ Separate bits for Super, Hyper and Meta
+
+Super, Hyper and Meta each have their own modifier bit. Pressing them together combines those bits, and reporting all keys also identifies the modifier keys themselves. The demo shows one gesture: Tap A while holding Super.
+
+**What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
+
+![Separate bits for Super, Hyper and Meta on libghostty-vt, Ghostty's terminal library (no window) (test demo)](../media/72/728bfe1846dbfb57fbf57680921624a80f912c98e5caaea64310ee39ac508312.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 7, column 39
++--------------------------------------------------------------------------------+
+|Separate bits for Super, Hyper and Meta                                         |
+|                                                                                |
+|Gesture: Tap A while holding Super                                              |
+|                                                                                |
+|Kitty reference bytes: ESC [ 5 7 4 4 4 ; 9 u ESC [ 9 7 ; 9 u                    |
+|                                                                                |
+|Captured bytes: ESC [ 9 7 ; 9 u (fail)                                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *super*: expected the terminal to send `ESC [ 5 7 4 4 4 ; 9 u + ESC [ 9 7 ; 9 u`; it sent `ESC [ 9 7 ; 9 u`
+- Test *demo*: expected the terminal to send `ESC [ 5 7 4 4 4 ; 9 u + ESC [ 9 7 ; 9 u`; it sent `ESC [ 9 7 ; 9 u`
+
+**Why this could not be scored**
+
+- Test *hyper*: this could not be checked
+- Test *meta*: this could not be checked
+- Test *super-and-hyper-and-meta*: this could not be checked
+
+The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+
+Rows expected: 4. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/super-hyper-meta-mask/README.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/super-hyper-meta-mask` · status verified · tests `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#super` ❌, `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#hyper` ❔, `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#meta` ❔, `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#super-and-hyper-and-meta` ❔, `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T111742Z-4322`, reference run, recorded 2026-12-19T11:17:42Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Legacy capture: rendering environment unpinned.
+- Note from test `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#hyper`: The pinned libghostty-vt key API (22d13172) takes layout, keymap and repeat from its caller; no hyper-meta fixture is defined on the library route
+- Note from test `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#meta`: The pinned libghostty-vt key API (22d13172) takes layout, keymap and repeat from its caller; no hyper-meta fixture is defined on the library route
+- Note from test `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#super-and-hyper-and-meta`: The pinned libghostty-vt key API (22d13172) takes layout, keymap and repeat from its caller; no hyper-meta fixture is defined on the library route
+- Exact check for test `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#super`: expected `(:INPUT (:BYTES 27 91 53 55 52 52 52 59 57 117 27 91 57 55 59 57 117))`; input bytes `ESC [ 9 7 ; 9 u (fail) [hex: 1B 5B 39 37 3B 39 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#demo`: expected `(:INPUT (:BYTES 27 91 53 55 52 52 52 59 57 117 27 91 57 55 59 57 117))`; input bytes `ESC [ 9 7 ; 9 u (fail) [hex: 1B 5B 39 37 3B 39 75] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1313,8 +2897,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-keyboard-protocol | 100% (20/20) | 100% (20/20) | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
-| kitty-keyboard-protocol (own) | 100% (20/20) | 100% (20/20) | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| kitty-keyboard-protocol | 100% (22/22) | 100% (22/22) | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
+| kitty-keyboard-protocol (own) | 100% (22/22) | 100% (22/22) | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1327,11 +2911,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-19T004344Z-16bc`: reference run · no level limit · 20 behaviours
+- Run `2026-12-19T111742Z-4322`: reference run · no level limit · 39 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`

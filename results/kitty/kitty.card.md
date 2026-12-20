@@ -2,15 +2,15 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 30 behaviours: 29 pass, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 29 behaviours: 29 pass.
 
-<sub>Verification of the rules themselves: 28 verified; 2 draft.</sub>
+<sub>Verification of the rules themselves: 28 verified; 1 draft.</sub>
 
 <sub>ttest scorecard · terminal `kitty` 0.50.0 · standard `kitty`</sub>
 
 Scope: declared claim.
 
-This card covers 30 of the 49 behaviours in [kitty terminal protocol extensions](../../library/README.md#kitty). The other 19 have not been run on kitty in an isolated X11 window for this card. The overview compares only this standard's own rules; this card covers all 2 of them.
+This card covers 29 of the 49 behaviours in [kitty terminal protocol extensions](../../library/README.md#kitty). The other 20 have not been run on kitty in an isolated X11 window for this card. The overview compares only this standard's own rules; this card covers all 2 of them.
 
 ## Summary
 
@@ -35,7 +35,6 @@ This card covers 30 of the 49 behaviours in [kitty terminal protocol extensions]
 | ✅ pass | [Saving settings with a temporary empty mask](#kitty-keyboard-protocol-keyboard-push-default-zero) | A program can save the current keyboard settings and temporarily turn all extra features off. |
 | ✅ pass | [Reading the current keyboard settings](#kitty-keyboard-protocol-keyboard-query-current-flags) | Programs can ask which keyboard features are enabled without changing them. |
 | ✅ pass | [Reporting when Escape is released](#kitty-keyboard-protocol-keyboard-release-event) | A program can ask when a key is released, not just when it is pressed. |
-| ❔ not checked yet | [Distinguishing a repeated key from its first press](#kitty-keyboard-protocol-keyboard-repeat-event) | Holding Escape sends a first press, then repeats, then a release.<br>*The test could not confirm delivery of the input this check needs.* |
 | ✅ pass | [Replacing keyboard settings](#kitty-keyboard-protocol-keyboard-replace-flags) | A program can replace its keyboard settings instead of adding to them. |
 | ✅ pass | [Resetting settings after popping past saved levels](#kitty-keyboard-protocol-keyboard-stack-underflow) | Restoring more saved keyboard settings than exist should turn all extra features off. |
 | ✅ pass | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
@@ -564,40 +563,6 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 </details>
 
-<a id="kitty-keyboard-protocol-keyboard-repeat-event"></a>
-
-## ❔ Distinguishing a repeated key from its first press
-
-Holding Escape sends a first press, then repeats, then a release. With event types enabled a program can tell them apart. The library cross-check encodes explicit events; it does not measure a physical hold.
-
-**What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
-
-![Distinguishing a repeated key from its first press on kitty in an isolated X11 window (test demo)](../media/5c/5c7eae6f0b4c892300dc8fc81db4058e83b5580d00efd98e27fdb88d0f9e6f27.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: the test could not confirm delivery of the input this check needs
-- Test *demo*: the test could not confirm delivery of the input this check needs
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/kitty-keyboard-protocol/keyboard/repeat-event/README.md)
-
-<sub>`kitty-keyboard-protocol/keyboard/repeat-event` · status draft · tests `kitty-keyboard-protocol/keyboard/repeat-event#scored` ❔, `kitty-keyboard-protocol/keyboard/repeat-event#demo` ❔</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-20T214055Z-a7e5`, primary cold run of a paired acquisition, recorded 2026-11-20T21:40:55Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8f2d25777e1af09fce3fd594eeea17f43527c5a3ca7b781e9aaae3436c2f0c98.
-- Note from test `kitty-keyboard-protocol/keyboard/repeat-event#scored`: Controller action capability :KEY-REPEAT is unavailable
-- Note from test `kitty-keyboard-protocol/keyboard/repeat-event#demo`: Controller action capability :KEY-REPEAT is unavailable
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
 <a id="kitty-keyboard-protocol-keyboard-replace-flags"></a>
 
 ## ✅ Replacing keyboard settings
@@ -913,9 +878,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty | 100% (29/29) | 96.7% (29/30) | 30 | 29 | 0 | 0 | 0 | 1 | 0 | 0 |
+| kitty | 100% (29/29) | 100% (29/29) | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
 | kitty (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| kitty-keyboard-protocol (own) | 100% (19/19) | 95% (19/20) | 20 | 19 | 0 | 0 | 0 | 1 | 0 | 0 |
+| kitty-keyboard-protocol (own) | 100% (19/19) | 100% (19/19) | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 |
 | kitty-graphics-protocol (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
@@ -931,7 +896,7 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
@@ -951,7 +916,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-20T214055Z-a7e5`: primary cold run of a paired acquisition · no level limit · 29 behaviours
+- Run `2026-11-20T214055Z-a7e5`: primary cold run of a paired acquisition · no level limit · 28 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`

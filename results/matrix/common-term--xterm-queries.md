@@ -1,0 +1,23 @@
+# common-term--xterm-queries
+
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
+
+Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Generation links open the raw results of that run.
+
+## Cross-check; draft-inclusive
+
+| Case | Outcomes | Observation | Evidence | Source generation |
+|---|---|---|---|---|
+| [Switching how the screen checksum is worked out](../../library/xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md) · plain-total <sub>Awaiting re-verification (recorded: verified)</sub> | unsupported ×2 | no reply before the sentinel |  | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| demo <sub>Awaiting re-verification (recorded: verified)</sub> | unsupported ×2 | no reply before the sentinel | <img src="../media/92/9252a900eb132e25d3b4876583d60957693ae11cfc3688613cf41abb92d4739d.png" alt="Captured terminal output" width="240"> | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| [Asking the terminal for one of its capabilities by name](../../library/xterm-queries/queries/xtgettcap-answers-known-capability/README.md) · colours <sub>Awaiting re-verification (recorded: verified)</sub> | fail ×2 | expected an answer like `ESC P 4 3 6 f = … ESC \ (ST terminator)`; it answered `ESC P 0 + r 4 3 6 f ESC \` |  | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| terminal-name <sub>Awaiting re-verification (recorded: verified)</sub> | fail ×2 | expected an answer like `ESC P 5 4 4 e = … ESC \ (ST terminator)`; it answered `ESC P 0 + r 5 4 4 e ESC \` |  | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| demo <sub>Awaiting re-verification (recorded: verified)</sub> | fail ×2 | expected an answer like `ESC P 4 3 6 f = … ESC \ (ST terminator)`; it answered `ESC P 0 + r 4 3 6 f ESC \` | <img src="../media/3e/3e6720cd62394549ef42eea0619b7dc9e3b3994bde4f8ffab5dc413038ca1fbc.png" alt="Captured terminal output" width="240"> | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| [Being told plainly that a capability is unknown](../../library/xterm-queries/queries/xtgettcap-rejects-unknown-capability/README.md) · unknown-name <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| demo <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  | <img src="../media/9e/9ed973ff8d94fe355ee0e556bef4f8269b9b15ec92e0b6c1072f73ddec836fed.png" alt="Captured terminal output" width="240"> | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| [Asking which text styles a stretch of the screen has](../../library/xterm-queries/queries/xtreportsgr-reports-common-attributes/README.md) · shared-attributes <sub>Awaiting re-verification (recorded: verified)</sub> | unsupported ×2 | no reply before the sentinel |  | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| nothing-in-common <sub>Awaiting re-verification (recorded: verified)</sub> | unsupported ×2 | no reply before the sentinel |  | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| demo <sub>Awaiting re-verification (recorded: verified)</sub> | unsupported ×2 | no reply before the sentinel | <img src="../media/90/90ca4e5ed0dce3a7e16d0b63e242ce80361c8366cedda91a1440cc8516d0fbfb.png" alt="Captured terminal output" width="240"> | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| [Asking the terminal for its name and version](../../library/xterm-queries/queries/xtversion-reports-name-and-version/README.md) · no-parameter <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| zero-parameter <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |
+| demo <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  | <img src="../media/7d/7d42f40dda110983a804c4055355beff4ccc3c794267dbcb33c8cbac436c52c8.png" alt="Captured terminal output" width="240"> | [2026-12-19T174753Z-ff01](../common-term/pairs/2026-12-19T174753Z-ff01.tar.zst) |

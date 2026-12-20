@@ -2,15 +2,15 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT520 (decTerminalID 520), in an 80×24 window. It stands in for a real VT520, which ttest cannot run.
 
-The newest results recorded outcomes for 133 behaviours: 127 pass, 3 fail, 1 unobservable, 2 not-applicable. Of the unobservable ones: 1 blocked by another check.
+The newest results recorded outcomes for 135 behaviours: 128 pass, 4 fail, 1 unobservable, 2 not-applicable. Of the unobservable ones: 1 blocked by another check.
 
-<sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 101 awaiting re-verification; 1 draft.</sub>
+<sub>Verification of the rules themselves: 23 verified; 9 verified-provisional; 101 awaiting re-verification; 2 draft.</sub>
 
 <sub>ttest scorecard · terminal `xterm-520` 412 · standard `dec-vt220`</sub>
 
 Scope: declared claim.
 
-This card covers 133 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../library/README.md#dec-vt220). The other 31 have not been run on xterm acting as a VT520 for this card.
+This card covers 135 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../library/README.md#dec-vt220). The other 29 have not been run on xterm acting as a VT520 for this card.
 
 ## Summary
 
@@ -135,6 +135,7 @@ This card covers 133 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../li
 | ✅ pass | [Selective erasing leaves the cursor where it is](#dec-vt220-erase-selective-erase-leaves-cursor-in-place) | Erasing parts of the screen must not move the cursor: a program that clears the rest of a form field expects to keep typing at the same place afterwards. |
 | ✅ pass | [Erasing a few characters leaves the cursor where it is](#dec-vt220-erase-ech-leaves-cursor-in-place) | A program can blank out a few characters starting at the cursor, for example to clear the old contents of a short field before typing new ones. |
 | ✅ pass | [Erasing "zero" characters erases one](#dec-vt220-erase-ech-zero-parameter-erases-one) | When a program asks to erase zero characters, DEC terminals treat the zero as one and erase the character at the cursor. |
+| ❌ fail | [A loaded Shift-function key sends its text](#dec-vt220-keyboard-decudk-invokes-loaded-string) | The program loads UDK into Shift-F6, presses Shift-F6 and then clears the user-defined keys. |
 | ✅ pass | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
 | ✅ pass | [Asking for a compatibility level that does not exist changes nothing](#dec-vt220-level-decscl-ignores-unsupported-level) | If a program asks a terminal for a compatibility level it does not have, the request must be ignored, not half-obeyed: in particular the terminal must not reset its settings. |
 | ➖ not-applicable | [The one-byte form of the command prefix works](#dec-vt220-level-c1-csi-byte-starts-control-sequence) | Most terminal commands start with the two characters ESC and \[. |
@@ -149,6 +150,7 @@ This card covers 133 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../li
 | ✅ pass | [A soft reset does not move the cursor](#dec-vt220-reset-decstr-keeps-cursor-position) | A program can ask the terminal for a "soft reset", which puts its settings back to their defaults without clearing the screen. |
 | ✅ pass | [A soft reset undoes a scrolling region and relative addressing](#dec-vt220-reset-decstr-resets-origin-mode-and-margins) | Programs can fence off a band of rows as a scrolling region and tell the terminal to count cursor positions from the top of that band. |
 | ✅ pass | [A soft reset forgets a saved cursor position](#dec-vt220-reset-decstr-resets-saved-cursor) | A program can save the cursor position and later jump back to it. |
+| ✅ pass | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. |
 
 <a id="ecma-48-controls-bs-moves-back-one-position"></a>
 
@@ -1102,9 +1104,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T193345Z-dffc`, primary cold run of a paired acquisition, recorded 2026-11-28T19:33:45Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6a886c82028d8168b26dcf60128458d9b32dd26b0bf6b1ea3e931efac2cf2175.
+- Run `2026-12-20T032440Z-0f5f`, primary cold run of a paired acquisition, recorded 2026-12-20T03:24:40Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 0a4534526e1858e3310ecc466cf51deb8cfada0c1297a0011ededa37b0e9a346.
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: checksum route cannot read U+2500
@@ -1192,9 +1194,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T193345Z-dffc`, primary cold run of a paired acquisition, recorded 2026-11-28T19:33:45Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6a886c82028d8168b26dcf60128458d9b32dd26b0bf6b1ea3e931efac2cf2175.
+- Run `2026-12-20T032440Z-0f5f`, primary cold run of a paired acquisition, recorded 2026-12-20T03:24:40Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 0a4534526e1858e3310ecc466cf51deb8cfada0c1297a0011ededa37b0e9a346.
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: checksum route cannot read U+2500
@@ -3176,6 +3178,38 @@ When a program asks to erase zero characters, DEC terminals treat the zero as on
 
 </details>
 
+<a id="dec-vt220-keyboard-decudk-invokes-loaded-string"></a>
+
+## ❌ A loaded Shift-function key sends its text
+
+The program loads UDK into Shift-F6, presses Shift-F6 and then clears the user-defined keys. Only one unlocked key definition is tested, not the whole programmable keyboard.
+
+**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
+
+![A loaded Shift-function key sends its text on xterm acting as a VT520 (test demo)](../media/8d/8d960f054acd1bdb9c5155c864ae6ce80d87827aad4271f276a345027981ad3a.png)
+
+**What went wrong**
+
+- Test *scored*: expected the terminal to send `U D K`; it sent `ESC [ 1 7 ; 2 ~`
+- Test *demo*: expected the terminal to send `U D K`; it sent `ESC [ 1 7 ; 2 ~`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt220/keyboard/decudk-invokes-loaded-string/README.md)
+
+<sub>`dec-vt220/keyboard/decudk-invokes-loaded-string` · status verified-provisional · tests `dec-vt220/keyboard/decudk-invokes-loaded-string#scored` ❌, `dec-vt220/keyboard/decudk-invokes-loaded-string#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-19T150231Z-9404`, single session with resets between cases, recorded 2026-12-19T15:02:31Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 0bc7fb1458f4603f91e7c6536907bd94160d212b7eef99ca454ad451fcefb9e8.
+- Exact check for test `dec-vt220/keyboard/decudk-invokes-loaded-string#scored`: expected `(:INPUT (:BYTES 85 68 75))`; input bytes `ESC [ 1 7 ; 2 ~ (fail) [hex: 1B 5B 31 37 3B 32 7E] (gui)`
+- Exact check for test `dec-vt220/keyboard/decudk-invokes-loaded-string#demo`: expected `(:INPUT (:BYTES 85 68 75))`; input bytes `ESC [ 1 7 ; 2 ~ (fail) [hex: 1B 5B 31 37 3B 32 7E] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
 <a id="dec-vt220-level-decscl-performs-soft-reset"></a>
 
 ## ✅ Choosing a compatibility level also tidies up the terminal
@@ -3503,6 +3537,65 @@ A program can save the cursor position and later jump back to it. A soft reset m
 
 </details>
 
+<a id="dec-vt220-reset-decstr-resets-character-sets"></a>
+
+## ✅ A soft reset brings back ordinary letters
+
+Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. A soft reset must switch back to the ordinary alphabet, or a program that crashed while drawing boxes would leave every later letter turned into lines.
+
+**What you should see:** Row 2 contains a small box top: the letters lqqk as they look while the line-drawing alphabet is on, before any reset. Rows 4 and 5 must both show the plain letters lqqk. Row 4 was typed after a soft reset that followed redefining the normal alphabet; row 5 after another soft reset that followed switching to a second alphabet. A terminal that keeps the line-drawing alphabet draws box pieces on row 4 or row 5 instead.
+
+![A soft reset brings back ordinary letters on xterm acting as a VT520, enlarged (test g0-designation)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+![A soft reset brings back ordinary letters on xterm acting as a VT520, enlarged (test locking-shift)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+![A soft reset brings back ordinary letters on xterm acting as a VT520, enlarged (test designation-and-shift)](../media/95/9583c30242fed40d94fed5a8af042390b46e49da7f7778eef60cc851df04238e.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+![A soft reset brings back ordinary letters on xterm acting as a VT520 (test demo)](../media/04/041c3b63e281e4a01908e379516eaac8151e7419d53f375230d534fac740b727.png)
+
+*The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
+
+![A soft reset brings back ordinary letters on xterm acting as a VT520, enlarged (test demo)](../media/95/9583c30242fed40d94fed5a8af042390b46e49da7f7778eef60cc851df04238e.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+Whole-screen captures for test g0-designation: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bb/bb2f76b20be1333eca4c25093e26b5ca3510ac8dd317748bd451a798177e1149.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d6/d67629989438f7b52e0095f56b331cbab8251adf8367b22e076a60819b484461.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test locking-shift: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bb/bb2f76b20be1333eca4c25093e26b5ca3510ac8dd317748bd451a798177e1149.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d6/d67629989438f7b52e0095f56b331cbab8251adf8367b22e076a60819b484461.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test designation-and-shift: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/55/5506ac3fbb82a92dfb2350d017ac0188ee07c148b414067fa572ab1354a4f829.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/a0/a05d7e93409f17f2afe04cff24f97a51505e25ea6e1fdad2d8e75abd1d3a5803.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test demo: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/04/041c3b63e281e4a01908e379516eaac8151e7419d53f375230d534fac740b727.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/25/2554a7e18459d9ac2dbf69d2afd817bd7a0d013c1dae01029e596cd95f193a25.png" alt="Whole screen with the reference characters added" width="240">.
+
+- Test *g0-designation*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
+- Test *locking-shift*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
+- Test *designation-and-shift*: The rows the test wrote look exactly like this terminal's own lqqk / lqqk, pixel for pixel, and not like its ┌──┐ / lqqk or its lqqk / ┌──┐ or its ┌──┐ / ┌──┐. The lqqk / lqqk was also checked against the pinned font.
+- Test *demo*: The rows the test wrote look exactly like this terminal's own lqqk / lqqk, pixel for pixel, and not like its ┌──┐ / lqqk or its lqqk / ┌──┐ or its ┌──┐ / ┌──┐. The lqqk / lqqk was also checked against the pinned font.
+
+This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+
+[Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-sets/README.md)
+
+<sub>`dec-vt220/reset/decstr-resets-character-sets` · status draft · tests `dec-vt220/reset/decstr-resets-character-sets#g0-designation` ✅, `dec-vt220/reset/decstr-resets-character-sets#locking-shift` ✅, `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift` ✅, `dec-vt220/reset/decstr-resets-character-sets#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-20T032440Z-0f5f`, primary cold run of a paired acquisition, recorded 2026-12-20T03:24:40Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 0a4534526e1858e3310ecc466cf51deb8cfada0c1297a0011ededa37b0e9a346.
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#g0-designation`: Readback: glyph comparison
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#locking-shift`: Readback: glyph comparison
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift`: Readback: glyph comparison
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#demo`: Readback: glyph comparison
+
+</details>
+
 ## The numbers
 
 **Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
@@ -3523,8 +3616,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 97.7% (127/130) | 99.2% (130/131) | 133 | 127 | 3 | 0 | 0 | 1 | 2 | 0 |
-| dec-vt220 (own) | 100% (22/22) | 100% (22/22) | 24 | 22 | 0 | 0 | 0 | 0 | 2 | 0 |
+| dec-vt220 | 97.0% (128/132) | 99.2% (132/133) | 135 | 128 | 4 | 0 | 0 | 1 | 2 | 0 |
+| dec-vt220 (own) | 95.8% (23/24) | 100% (24/24) | 26 | 23 | 1 | 0 | 0 | 0 | 2 | 0 |
 | dec-vt102 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | 93.9% (46/49) | 98% (49/50) | 50 | 46 | 3 | 0 | 0 | 1 | 0 | 0 |
 | ecma-48 (own) | 100% (39/39) | 100% (39/39) | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -3536,8 +3629,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 97.1% (102/105) | 99.1% (105/106) | 107 | 102 | 3 | 0 | 0 | 1 | 1 | 0 |
-| L2 dec-vt220 | 100% (25/25) | 100% (25/25) | 26 | 25 | 0 | 0 | 0 | 0 | 1 | 0 |
-| cumulative L1–L2 | 97.7% (127/130) | 99.2% (130/131) | 133 | 127 | 3 | 0 | 0 | 1 | 2 | 0 |
+| L2 dec-vt220 | 96.3% (26/27) | 100% (27/27) | 28 | 26 | 1 | 0 | 0 | 0 | 1 | 0 |
+| cumulative L1–L2 | 97.0% (128/132) | 99.2% (132/133) | 135 | 128 | 4 | 0 | 0 | 1 | 2 | 0 |
 
 ### Verified-only set
 
@@ -3560,10 +3653,49 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-20T032440Z-0f5f`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>64;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-12-19T150231Z-9404`: single session with resets between cases · no level limit · 1 behaviour
+- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>64;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-12-03T000223Z-6cd6`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>64;412;0c`
@@ -3583,7 +3715,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-28T193345Z-dffc`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- Run `2026-11-28T193345Z-dffc`: primary cold run of a paired acquisition · no level limit · 5 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>64;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -3627,16 +3759,18 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 
 | test | expected | got |
 |---|---|---|
+| `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` | unobservable | pass |
+| `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` | unobservable | pass |
+| `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` | unobservable | pass |
+| `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` | unobservable | pass |
+| `dec-vt220/keyboard/decudk-invokes-loaded-string#scored` | pass | fail |
+| `dec-vt220/keyboard/decudk-invokes-loaded-string#demo` | pass | fail |
 | `dec-vt100/charset/special-graphics-draws-lines#line-pieces` | unobservable | pass |
 | `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` | unobservable | pass |
 | `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` | unobservable | pass |
 | `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` | unobservable | pass |
-| `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` | unobservable | pass |
-| `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` | unobservable | pass |
 | `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` | unobservable | pass |
 | `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` | unobservable | pass |
-| `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` | unobservable | pass |
-| `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` | unobservable | pass |
 | `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` | unobservable | pass |
 | `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` | unobservable | pass |
 

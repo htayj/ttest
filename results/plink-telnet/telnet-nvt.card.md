@@ -58,8 +58,8 @@ client sent:
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-07T113542Z-6a80`, primary cold run of a paired acquisition, recorded 2026-12-07T11:35:42Z.
-- Terminal `plink-telnet 0.85` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `929828d085cde3030e4e1ae9fb8e9bfb0339bdf5`
+- Run `2026-12-19T100910Z-b1ff`, primary cold run of a paired acquisition, recorded 2026-12-19T10:09:10Z.
+- Terminal `plink-telnet 0.85` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: PLINK; no window, so no picture was taken; grid 24 × 80; environment ecd589843c1f9629b73498ad758d93079202fb3a56865e4d6b18a0f71a3e7589.
 
 </details>
@@ -84,8 +84,8 @@ When Return is set to end a line, the client sends the network's two-byte newlin
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-07T113542Z-6a80`, primary cold run of a paired acquisition, recorded 2026-12-07T11:35:42Z.
-- Terminal `plink-telnet 0.85` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `929828d085cde3030e4e1ae9fb8e9bfb0339bdf5`
+- Run `2026-12-19T100910Z-b1ff`, primary cold run of a paired acquisition, recorded 2026-12-19T10:09:10Z.
+- Terminal `plink-telnet 0.85` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: PLINK; no window, so no picture was taken; grid 24 × 80; environment ecd589843c1f9629b73498ad758d93079202fb3a56865e4d6b18a0f71a3e7589.
 - Note from test `telnet-nvt/input/return-sends-nvt-newline#demo`: the client's terminal passes Return as a bare carriage return, so no independent newline mapping exists
 
@@ -111,8 +111,8 @@ The client normally uses byte 255 to start a command. When the same byte is part
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-07T113542Z-6a80`, primary cold run of a paired acquisition, recorded 2026-12-07T11:35:42Z.
-- Terminal `plink-telnet 0.85` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `929828d085cde3030e4e1ae9fb8e9bfb0339bdf5`
+- Run `2026-12-19T100910Z-b1ff`, primary cold run of a paired acquisition, recorded 2026-12-19T10:09:10Z.
+- Terminal `plink-telnet 0.85` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: PLINK; no window, so no picture was taken; grid 24 × 80; environment ecd589843c1f9629b73498ad758d93079202fb3a56865e4d6b18a0f71a3e7589.
 - Note from test `telnet-nvt/input/doubles-iac-in-binary-data#demo`: the client's terminal does not pass 8-bit input unchanged
 
@@ -150,11 +150,11 @@ Statuses counted: verified.
 
 ### Where these results come from
 
-This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+Each case uses its latest compatible result. A behaviour can combine cases from several captures. The terminal settings, readback method and DEC level limit for each capture are listed below.
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-07T113542Z-6a80`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-12-19T100910Z-b1ff`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): —
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
