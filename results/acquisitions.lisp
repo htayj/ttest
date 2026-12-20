@@ -7392,3 +7392,5 @@
 ("terminal-simulator-vt100/pairs/2026-12-20T110034Z-3685/run.lisp" :pair :cross-check)
 ("terminal-simulator-vt100/pairs/2026-12-20T110348Z-cb49/run.lisp" :pair :cross-check)
 ("terminal-simulator-vt100/pairs/2026-12-20T110501Z-dce0/run.lisp" :pair :cross-check)
+("st/pairs/2026-12-20T110729Z-57f7/run.lisp" :pair :cross-check)
+("urxvt/pairs/2026-12-20T110840Z-4f11/run.lisp" :pair :cross-check)
