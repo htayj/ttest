@@ -7186,3 +7186,8 @@
 ("xterm-420/pairs/2026-12-20T045314Z-acd1/run.lisp" :pair :cross-check)
 ("xterm-420/pairs/2026-12-20T045752Z-5f6f/run.lisp" :pair :cross-check)
 ("xterm-420/pairs/2026-12-20T050417Z-e8a8/run.lisp" :pair :cross-check)
+("xterm-420/pairs/2026-12-20T051215Z-5608/run.lisp" :pair :cross-check)
+("xterm-420/pairs/2026-12-20T051800Z-bddf/run.lisp" :pair :cross-check)
+("xterm-420/pairs/2026-12-20T052254Z-6a76/run.lisp" :pair :cross-check)
+("xterm-420/pairs/2026-12-20T052900Z-a2d5/run.lisp" :pair :cross-check)
+("xterm-420/pairs/2026-12-20T053410Z-eb71/run.lisp" :pair :cross-check)
