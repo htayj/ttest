@@ -76,6 +76,36 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual([j.cases for j in jobs], [('one', 'two'), ('three', 'four', 'five')])
         self.assertEqual([r[2] for r in gaps], ['setup', 'via'])
 
+    def test_recheck_grids_only_owns_direct_passes_with_a_missing_reader(self):
+        reason = 'grid assertions skipped: no route: needs one of :grid, :checksum'
+        rows = [case('asked', 'a'), case('other', 'b'), case('shared', 'c'),
+                case('failed', 'd'), case('blocked', 'e'), case('policy', 'f'),
+                case('isolated', 'g', assumes='setup'), case('prerequisite', 'setup', isolation='ris')]
+        changes = [{}, {'reason': ''}, {'recorded_standard': 'base'}, {'outcome': 'fail'},
+                   {'state': 'prerequisite'}, {'reason': 'grid assertions skipped: policy refusal'},
+                   {}, {'reason': ''}]
+        base = dict(state='executed', outcome='pass', run='r', standard='target',
+                    recorded_standard='target', reason=reason, kind='session', paired_row='')
+        coverage = {matrix['selection_key'](row): matrix['Coverage'].from_audit(dict(base, **delta))
+                    for row, delta in zip(rows, changes)}
+        jobs, gaps = plan(rows, coverage=coverage, recheck_grids=True)
+        self.assertEqual([(j.route, j.cases) for j in jobs], [('session', ('asked',)), ('single', ('isolated',))])
+        self.assertEqual(len(gaps), len(rows) - 2)
+        self.assertEqual([j.cases for j in plan(rows, coverage=coverage)[0]], [('blocked',)])
+        for opts in ({}, {'coverage': coverage, 'unrecorded': True}, {'coverage': coverage, 'upgrade_rows': True}):
+            with self.assertRaises(ValueError):
+                plan(rows, recheck_grids=True, **opts)
+
+    def test_recheck_preserves_each_direct_grid_record_and_render_profile(self):
+        rows = [case('x', standard=target, origin='base', acquisition='glyph') for target in ('profile', 'base')]
+        covered = {matrix['selection_key'](r): matrix['Coverage']('executed', 'r', 'pair', skipped_grid=True)
+                   for r in rows}
+        options = dict(coverage=covered, recheck_grids=True)
+        jobs, gaps = plan(rows, **options)
+        self.assertEqual([(j.standard, j.route) for j in jobs], [('profile', 'glyph'), ('base', 'glyph')])
+        self.assertFalse(gaps)
+        self.assertEqual([j.standard for j in plan(rows, distinct=True, **options)[0]], ['base'])
+
     def test_upgrade_only_executed_keyboard_rows_without_pairs(self):
         rows = [case('survey', family='rows'), case('isolated', family='rows', isolation='ris'),
                 case('early-failure', family='rows'), case('blocked', family='rows'),

@@ -277,6 +277,13 @@
                    (not (matrix-glyph-profile-needed-p target entry run result)))
           (setf (gethash (result-test-id result) entries) entry))))))
 
+(defun matrix-skipped-grid-note (result)
+  ;; A cursor check can pass even when the reader could not inspect
+  ;; the screen. Keep the explicit reason on this otherwise executed case.
+  (when (eq :pass (result-shown-outcome result))
+    (find-if (lambda (part) (uiop:string-prefix-p "grid assertions skipped: no route:" part))
+             (note-parts (result-note result)))))
+
 (defun matrix-observe-case (index target entry run repeat kind candidate result)
   (let* ((test (result-test-id result))
          (standard (run-standard-id run))
@@ -290,7 +297,8 @@
             :state state
             :required-row (not (null (matrix-required-row entry test)))
             :paired-row (matrix-paired-row-p entry test run repeat)
-            :reason (or (when (or (unobservable-result-p result)
+            :reason (or (matrix-skipped-grid-note result)
+                        (when (or (unobservable-result-p result)
                                   (member (result-outcome result) '(:needs-interaction :not-applicable
                                                                     :unsupported :error)))
                           (or (result-note result) (second (result-unobservable-reason result))))

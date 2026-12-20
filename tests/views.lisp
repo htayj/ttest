@@ -68,6 +68,20 @@
     (setf (getf row :shared) 5)
     (fail (t::matrix-open-count row))))
 
+(define-test (views matrix-keeps-reason-for-skipped-screen-check)
+  (let* ((note (t::no-grid-note nil))
+         (result (t::make-result :outcome :pass :observed '(:cursor 8 41)
+                                 :note (t::join-notes (list "checked cursor" note "restored")))))
+    (is equal note (t::matrix-skipped-grid-note result))
+    (is eq :executed (t::matrix-result-state result))
+    (setf (t::result-outcome result) :fail)
+    (false (t::matrix-skipped-grid-note result))
+    (setf (t::result-outcome result) :pass
+          (t::result-note result) "grid assertions skipped: the terminal's policy refuses DECRQCRA")
+    (false (t::matrix-skipped-grid-note result))
+    (setf (t::result-note result) nil)
+    (false (t::matrix-skipped-grid-note result))))
+
 (define-test (views matrix-sharing-requires-identical-context)
   (let* ((catalog (t::load-catalog))
          (index (t::make-matrix-index :catalog catalog :root (t::system-root))))

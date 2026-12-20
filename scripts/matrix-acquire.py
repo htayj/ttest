@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -92,29 +93,55 @@ def batch_cases(families, dependencies, limit):
         start = ends[start]
 
 
+class Coverage(NamedTuple):
+    state: str
+    run: str
+    kind: str = ''
+    paired_row: str = ''
+    skipped_grid: bool = False
+
+    @classmethod
+    def from_audit(cls, row):
+        # Refresh the owning target only. Replaying the same test on every
+        # inheriting target would leave the old direct record in place.
+        skipped = (row['state'] == 'executed' and row['outcome'] == 'pass'
+                   and row['recorded_standard'] == row['standard']
+                   and row['reason'].startswith('grid assertions skipped: no route:'))
+        return cls(row['state'], row['run'], row['kind'], row['paired_row'], skipped)
+
+
+def coverage_for(coverage, row):
+    key = selection_key(row)
+    if key not in coverage:
+        raise ValueError(f'Catalogue and evidence selections differ at {key}')
+    return Coverage(*coverage[key])
+
+
 def mixed_row_families(by_behaviour, coverage):
     """Find measured siblings worth replaying under the new capture policy."""
     refresh = set()
     for behaviour, members in by_behaviour.items():
-        required = [coverage.get(selection_key(row)) for row in members if row['family']]
+        required = [coverage_for(coverage, row) for row in members if row['family']]
         # An earlier failure may have prevented a complete measurement.
         # Repeating its siblings cannot repair that gap or a missing row.
-        if not all(r and len(r) == 4 and r[0] == 'executed' for r in required):
+        if not all(r.state == 'executed' for r in required):
             continue
-        pairs = [measured for _, _, kind, measured in required if kind == 'pair']
+        pairs = [r.paired_row for r in required if r.kind == 'pair']
         if (pairs and all(measured == 'yes' for measured in pairs)
-                and any(r[2] in ('session', 'single') for r in required)):
+                and any(r.kind in ('session', 'single') for r in required)):
             refresh.add(behaviour)
     return refresh
 
 
 def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded=False,
-         upgrade_rows=False, refresh_siblings=False):
+         upgrade_rows=False, refresh_siblings=False, recheck_grids=False):
     """Route each case independently. A key gap must not drop its siblings."""
     if refresh_siblings and not upgrade_rows:
         raise ValueError('Refreshing siblings requires a row upgrade')
     if upgrade_rows and (coverage is None or survey or unrecorded):
         raise ValueError('Row upgrades require verified coverage and two launches')
+    if recheck_grids and (coverage is None or upgrade_rows or unrecorded):
+        raise ValueError('Grid rechecks require verified coverage and a separate selection')
     cells = defaultdict(list)
     dependencies = defaultdict(dict)
     for row in rows:
@@ -152,7 +179,7 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
                 return route, ''
             if route not in ('session', 'single', 'pair', 'glyph') or profile not in ('m3-static', 'm4-glyph'):
                 raise ValueError(f'{subject} {standard} invalid acquisition {route} with {profile}')
-            # Survey and both evidence-based retry modes need a controller
+            # Survey and evidence-based retries need a controller
             # receipt for unavailable keys. Keep the requested replay count.
             if row['unmapped_key'] and not survey and coverage is None:
                 return 'blocked', 'no admitted key for ' + row['unmapped_key']
@@ -180,20 +207,21 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
             if coverage is not None:
                 # Keep the full roster for dependency and isolation checks,
                 # even when all cases of a prerequisite have already run.
-                key = selection_key(row)
-                if key not in coverage:
-                    raise ValueError(f'Catalogue and evidence selections differ at {key}')
-                state, run, *capture = coverage[key]
+                receipt = coverage_for(coverage, row)
+                state, run = receipt.state, receipt.run
+                if recheck_grids and not receipt.skipped_grid:
+                    gaps.append((subject, standard, case, 'outside-grid-recheck', run))
+                    continue
                 # The audit only admits a pair after checking both launches.
                 # Failure at an early step can prevent a complete measurement
                 # for scoring even when both launches exercised the test.
                 needs_pair = (row['family'] and route in ('pair', 'glyph')
                               and not survey and not unrecorded
-                              and (capture[:1] != ['pair'] or row['behaviour'] in refresh))
+                              and (receipt.kind != 'pair' or row['behaviour'] in refresh))
                 if upgrade_rows and not (state == 'executed' and needs_pair):
                     gaps.append((subject, standard, case, 'outside-row-upgrade', run))
                     continue
-                if state == 'not-applicable' or (state == 'executed' and not needs_pair):
+                if state == 'not-applicable' or (state == 'executed' and not needs_pair and not recheck_grids):
                     gaps.append((subject, standard, case, 'already-run' if state == 'executed' else state, run))
                     continue
                 if unrecorded and state in ('unobserved', 'prerequisite'):
@@ -247,7 +275,7 @@ def verified_coverage():
             key = selection_key(row)
             if key in index:
                 raise ValueError(f'Duplicate audited selection {key}')
-            index[key] = row['state'], row['run'], row['kind'], row['paired_row']
+            index[key] = Coverage.from_audit(row)
         if reader.wait():
             raise subprocess.CalledProcessError(reader.returncode, args)
     return index
@@ -336,6 +364,8 @@ def main():
     remaining = parser.add_mutually_exclusive_group()
     remaining.add_argument('--missing', action='store_true', help='retry open cases including recorded blockers')
     remaining.add_argument('--unrecorded', action='store_true', help='run only cases with missing records or errors')
+    remaining.add_argument('--recheck-grids', action='store_true',
+                           help='retry direct passes that explicitly skipped a screen check for lack of a reader')
     remaining.add_argument('--upgrade-rows', action='store_true',
                            help='repeat previously exercised keyboard rows that lack a cold pair')
     parser.add_argument('--refresh-siblings', action='store_true',
@@ -353,9 +383,10 @@ def main():
     if args.limit < 1:
         parser.error('--limit must be positive')
     rows = catalogue(list(dict.fromkeys(args.subject)), args.standard)
-    coverage = verified_coverage() if args.missing or args.unrecorded or args.upgrade_rows else None
+    retry = args.missing or args.unrecorded or args.upgrade_rows or args.recheck_grids
+    coverage = verified_coverage() if retry else None
     jobs, gaps = plan(rows, args.limit, args.distinct, coverage, args.survey, args.unrecorded,
-                      args.upgrade_rows, args.refresh_siblings)
+                      args.upgrade_rows, args.refresh_siblings, args.recheck_grids)
     if args.route:
         gaps.extend((j.subject, j.standard, c, 'route-filter', j.route)
                     for j in jobs if j.route not in args.route for c in j.cases)
