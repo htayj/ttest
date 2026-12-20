@@ -1639,6 +1639,31 @@
       (inlines " · " (list :em (if (eq outcome (getf entry :outcome)) *scaled-class-row-label*
                                     (format nil "~A: ~(~A~)" *scaled-class-row-label* outcome)))))))
 
+(defun other-row-capture (record)
+  (ecase (getf record :kind)
+    (:pair (cond ((getf record :measured) "Measured twice")
+                 ((getf record :required) "Two launches, incomplete measurement")
+                 (t "Two launches")))
+    (:single "Single launch")
+    (:session "Shared session")
+    (:standard "Standard run")))
+
+(defun other-row-blocks (records)
+  (when records
+    (list (list :paragraph
+                (inlines '(:strong "Other recorded cases")
+                         " These cases come from separate runs. They do not contribute to the rule’s score or delivery counts."))
+          (list :table (mapcar #'inlines '("Case" "Result" "Capture" "Target" "Run"))
+                (loop for record in records
+                      collect (list (inlines (list :code (test-slug-text (getf record :test))))
+                                    (ecase (getf record :state)
+                                      (:executed (inlines (list :outcome (getf record :outcome))))
+                                      (:unobserved (inlines "Input unconfirmed"))
+                                      (:prerequisite (inlines "Blocked by prerequisite")))
+                                    (inlines (other-row-capture record))
+                                    (inlines (getf record :standard))
+                                    (inlines (list :code (getf record :run)))))))))
+
 (defun behaviour-section-blocks (score entry card-directory directory)
   (let ((id (getf entry :id))
         (info (let ((source (getf entry :source)))
@@ -1678,9 +1703,10 @@
      (when (getf entry :partial-family)
        (list (list :paragraph (inlines (if (getf entry :decided-failure)
                                            "The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail."
-                                           "The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.")))))
+                                           "The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.")))))
      (when (getf entry :row-coverage)
        (list (list :paragraph (inlines (row-coverage-text (getf entry :row-coverage))))))
+     (other-row-blocks (getf entry :other-row-records))
      (glyph-card-blocks results)
      (glyph-scaled-card-blocks results)
      (rgb-placement-card-blocks results)

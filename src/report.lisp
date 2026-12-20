@@ -1788,7 +1788,7 @@
   (let ((distinct (remove-duplicates values :test #'equal)))
     (and (= 1 (length distinct)) (first distinct))))
 
-(defun current-score (catalog sources)
+(defun current-score (catalog sources &optional matrix)
   (let* ((runs (sort (remove-duplicates (loop for (nil . source) in sources append (selected-behaviour-sources source)))
                      #'newer-scored-p))
          (base (first runs))
@@ -1804,7 +1804,10 @@
                    append (list key (if (eq key :behaviours)
                                         (loop for entry in value
                                               for source = (cdr (assoc (getf entry :id) sources :test #'equal))
-                                              collect (if source (list* :source source entry) entry))
+                                              for other = (matrix-other-row-records matrix run entry)
+                                              collect (append (when source (list :source source))
+                                                              (when other (list :other-row-records other))
+                                                              entry))
                                         value)))))))
 
 (defun card-standard-target (catalog standard-id sections)
@@ -1938,7 +1941,7 @@
     (dolist (card cards cards)
       (nconc (getf card :score) (list :coverage-blocks (card-coverage-blocks catalog card cells sections))))))
 
-(defun scorecards-from-groups (catalog root groups history)
+(defun scorecards-from-groups (catalog root groups history &optional matrix)
   (add-card-coverage
    catalog root
    (sort (loop for key being the hash-keys of groups using (hash-value behaviours)
@@ -1946,7 +1949,8 @@
                                catalog root (load-selected-runs (current-selections behaviours)))
                for score = (and selected
                                 (current-score catalog (loop for (id current) in selected
-                                                             collect (cons id current))))
+                                                             collect (cons id current))
+                                               matrix))
                for path = (current-card-path key)
                when selected
                  collect (list :run (getf (getf score :source) :run) :path (getf (getf score :source) :path)
@@ -1971,7 +1975,7 @@
     (let* ((*retain-run-snapshots* nil)
            (index (make-matrix-index :catalog catalog :root root))
            (groups (current-result-groups catalog root index))
-           (cards (scorecards-from-groups catalog root groups history))
+           (cards (scorecards-from-groups catalog root groups history index))
            (survey (matrix-survey index)))
       ;; Share counts and the names of open cases across the report.
       (when survey

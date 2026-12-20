@@ -362,6 +362,28 @@
                 do (setf best item)
               finally (return best)))))
 
+(defun matrix-other-row-records (index run entry)
+  ;; A partial keyboard family may come from just one batch. Keep the
+  ;; other cases visible without mixing deliveries across capture policies.
+  ;; Collect only survey fields, never results that could enter a score.
+  (when (and index (getf entry :row-coverage))
+    (let* ((target (matrix-target-for index (run-subject run) (run-standard-id run)))
+           (scope (and target (first (gethash (getf entry :id) (matrix-target-scopes target))))))
+      (when (and scope (not (matrix-inapplicable-reason scope (matrix-target-subject target)
+                                                        (matrix-target-version target))))
+        (loop for case in (resolved-tests scope)
+              for test = (ttest-case-id case)
+              for record = (unless (find test (getf entry :results) :key #'result-test-id :test #'equal)
+                             (matrix-find-observation index target scope test))
+              when (and record (member (matrix-observation-state record) '(:executed :unobserved :prerequisite)))
+                collect (list :test test :state (matrix-observation-state record)
+                              :outcome (matrix-observation-outcome record)
+                              :kind (matrix-observation-kind record)
+                              :required (matrix-observation-required-row record)
+                              :measured (matrix-observation-paired-row record)
+                              :standard (matrix-observation-standard record)
+                              :run (matrix-observation-run record)))))))
+
 (defun matrix-execution-category (outcome)
   (ecase outcome
     (:pass :passed)
