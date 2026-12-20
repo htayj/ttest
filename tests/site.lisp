@@ -1335,6 +1335,37 @@
                         :output :string :error-output :string :ignore-error-status t)
     (values code output error-text)))
 
+(define-test check-site-case-links-and-anchors
+  :parent "site"
+  (with-results-directory (directory)
+    (let ((site (merge-pathnames "site/" directory)))
+      (flet ((page (path body)
+               (t::write-text-file
+                (merge-pathnames path site)
+                (format nil "<!doctype html>~%<html lang='en'><head><meta charset='utf-8'>~
+                             <meta name='viewport' content='width=device-width'>~
+                             <meta name='ttest-revision' content='abc1234'>~
+                             <title>Case</title></head><body>~A</body></html>" body))))
+        ;; The first page points to a later page which links back.
+        (page "index.html" "<div id='start'><a href='tests/key+%20one.html#A%26B'>Key</a></div>")
+        (page "tests/key+ one.html" "<h1 id='A&amp;B'>Key</h1><a href='../index.html#start'>Back</a>")
+        (multiple-value-bind (code output errors) (check-site site)
+          (is = 0 code "~A" errors)
+          (true (search "2 pages, 2 references checked" output)))
+        (page "tests/key+ one.html"
+              "<span id='dup'></span><p id='dup'></p><a href='#missing'>Next</a>
+               <img src='none.png'><a href='%2e%2e/%2e%2e/out.html'>Out</a>
+               <a href='/index.html'>Root</a><a href='file:out.html'>Local</a>
+               <a href='https://203.0.113.1/'>IP</a><img src=''>")
+        (multiple-value-bind (code output errors) (check-site site)
+          (declare (ignore output))
+          (is = 1 code)
+          (dolist (message '("more than one element" "missing anchor: tests/key+%20one.html#A%26B"
+                             "missing anchor: #missing" "missing file: none.png"
+                             "reaches outside the site" "root-relative" "unexpected scheme"
+                             "bare IP address" "empty href or src"))
+            (true (search message errors) "~A~%~A" message errors)))))))
+
 (define-test check-site-flags-private-terms-listed-by-hash
   :parent "site"
   (with-results-directory (directory)
