@@ -76,6 +76,19 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual([j.cases for j in jobs], [('one', 'two'), ('three', 'four', 'five')])
         self.assertEqual([r[2] for r in gaps], ['setup', 'via'])
 
+    def test_recheck_absolute_cursor_preserves_direct_pairs(self):
+        rows = [case('direct', 'a'), case('shared', 'b'), case('failure', 'c'), case('policy', 'd')]
+        base = dict(state='executed', outcome='pass', run='r', standard='target',
+                    recorded_standard='target', kind='pair', paired_row='',
+                    reason='absolute cursor unavailable: check skipped in origin mode')
+        changes = [{}, {'recorded_standard': 'base'}, {'outcome': 'fail'},
+                   {'reason': "grid assertions skipped: the terminal's policy refuses DECRQCRA"}]
+        coverage = {matrix['selection_key'](row): matrix['Coverage'].from_audit(dict(base, **delta))
+                    for row, delta in zip(rows, changes)}
+        jobs, gaps = plan(rows, coverage=coverage, recheck_grids=True)
+        self.assertEqual([(j.route, j.cases) for j in jobs], [('pair', ('direct',))])
+        self.assertEqual(len(gaps), 3)
+
     def test_recheck_grids_only_owns_direct_passes_with_a_missing_reader(self):
         reason = 'grid assertions skipped: no route: needs one of :grid, :checksum'
         rows = [case('asked', 'a'), case('other', 'b'), case('shared', 'c'),

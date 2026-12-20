@@ -356,13 +356,13 @@
    :sha256 "648b479a5e10530dcd84334b138f76a8f234b2baeab78a08d346c4522ac6fe99"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/link-readback.lisp"
-   :sha256 "f6b8a5e3ea52f0ceb51f6bf09678a7f8fba284ea3d00f3bb415297978ec9b92b"
+   :sha256 "a3b9a7627a574597cec76e4229e5ce926c1abc55c304f0328863375efe9bed3b"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "x11:static-union"))
   ("src/cursor-readback.lisp"
    :sha256 "fcef30b3fe654cd5e2864ea6b46b7440a6a34625abd587c4d1b0c2bc4221365d"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static" "foot" "x11:static-union"))
   ("src/native-sgr.lisp"
-   :sha256 "08bc81f4b315077e7bf2ecd55607660988bda0e2a2353386035a71d31c4976dc"
+   :sha256 "860526da4301721d6dfa2e106cf631c37964df9e6ed8b9bc7e8950cd9dbad967"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph" "x11:static-union"))
   ("src/pixels.lisp"
    :sha256 "ffc0a0436095ed039bf9e33826b73efd8efd8f805a68eb7affed36f0d62c09f4"

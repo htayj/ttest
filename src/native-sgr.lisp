@@ -95,7 +95,7 @@
         (and (eq adapter :wezterm)
              (find :cursor clauses :key #'first)
              (print-origin-set-p *selected-text-session*)
-             "native text readback cannot establish an absolute cursor in origin mode"))))
+             *native-relative-cursor-note*))))
 
 (defun native-sgr-token-p (token)
   ;; Consume a colon colour as a single parameter without interpreting

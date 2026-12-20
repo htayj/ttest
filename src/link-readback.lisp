@@ -988,6 +988,9 @@
          '(:grid))
         (t (call-next-method))))
 
+(defparameter *native-relative-cursor-note*
+  "native text readback cannot establish an absolute cursor in origin mode")
+
 (defmethod transport-grid-refusal :around (transport clauses)
   (when (selected-text-transport-p transport)
     (return-from transport-grid-refusal
@@ -1001,7 +1004,7 @@
                    (find :cursor clauses :key #'first)
                    (print-origin-set-p *selected-text-session*)
                    (not (eq (first *selected-text-observer*) *native-absolute-cursor*))
-                   "native text readback cannot establish an absolute cursor in origin mode")))))
+                   *native-relative-cursor-note*)))))
   (if (and *selected-link-grid* (selected-link-transport-p transport)
            (not (every (lambda (c) (and (eq :row (first c)) (eql 6 (second c)))) clauses)))
       "native OSC 8 screen observer is limited to the authored text row" (call-next-method)))

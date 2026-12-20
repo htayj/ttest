@@ -278,11 +278,16 @@
           (setf (gethash (result-test-id result) entries) entry))))))
 
 (defun matrix-skipped-grid-note (result)
-  ;; A cursor check can pass even when the reader could not inspect
-  ;; the screen. Keep the explicit reason on this otherwise executed case.
+  ;; A report can pass without a screen reader, or a reader can verify
+  ;; the cells but lack an absolute cursor. Keep the two gaps distinct.
   (when (eq :pass (result-shown-outcome result))
-    (find-if (lambda (part) (uiop:string-prefix-p "grid assertions skipped: no route:" part))
-             (note-parts (result-note result)))))
+    (loop for part in (note-parts (result-note result))
+          when (uiop:string-prefix-p "grid assertions skipped: no route:" part)
+            return part
+          when (or (member part (list *relative-cursor-note* *print-relative-cursor-note*
+                                      *native-relative-cursor-note*) :test #'equal)
+                   (uiop:string-prefix-p "cursor image calibration failed: " part))
+            return (format nil "absolute cursor unavailable: ~A" part))))
 
 (defun matrix-observe-case (index target entry run repeat kind candidate result)
   (let* ((test (result-test-id result))

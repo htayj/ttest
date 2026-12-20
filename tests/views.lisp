@@ -79,8 +79,14 @@
     (setf (t::result-outcome result) :pass
           (t::result-note result) "grid assertions skipped: the terminal's policy refuses DECRQCRA")
     (false (t::matrix-skipped-grid-note result))
-    (setf (t::result-note result) nil)
-    (false (t::matrix-skipped-grid-note result))))
+    (dolist (part (list t::*relative-cursor-note* t::*print-relative-cursor-note*
+                        t::*native-relative-cursor-note* "cursor image calibration failed: no stable image"))
+      (setf (t::result-note result) (t::join-notes (list "measured" part "restored")))
+      (is equal (format nil "absolute cursor unavailable: ~A" part) (t::matrix-skipped-grid-note result))
+      (is eq :executed (t::matrix-result-state result)))
+    (dolist (other (list nil "terminal checked the absolute cursor" "cursor clauses skipped for another reason"))
+      (setf (t::result-note result) other)
+      (false (t::matrix-skipped-grid-note result)))))
 
 (define-test (views separate-keyboard-records-stay-out-of-the-score)
   (let* ((index (t::make-matrix-index :catalog (t::load-catalog)))
