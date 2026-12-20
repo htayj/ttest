@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 24
++--------------------------------------------------------------------------------+
+|Traditional Enter, Escape and Tab bytes                                         |
+|                                                                                |
+|Gesture: Tap Shift+Tab                                                          |
+|                                                                                |
+|Kitty reference bytes: ESC [ Z                                                  |
+|                                                                                |
+|Captured bytes: ESC [ Z                                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

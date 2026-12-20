@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 8, column 38
++--------------------------------------------------------------------------------+
+|Drawing commands still run while updates are held                               |
+|                                                                                |
+|ABC is drawn at row 5, column 10 while the visible picture is held.             |
+|                                                                                |
+|         ABC                                                                    |
+|                                                                                |
+|Correct answer:      row 5, column 13                                           |
+|Terminal answered:   row 5, column 13                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

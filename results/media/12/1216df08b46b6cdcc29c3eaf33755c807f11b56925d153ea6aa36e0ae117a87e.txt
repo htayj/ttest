@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 9, column 26
++--------------------------------------------------------------------------------+
+|A shortcut can report its US key position                                       |
+|                                                                                |
+|Gesture: Ctrl and the US Y position, with German active                         |
+|                                                                                |
+|Kitty reference bytes: ESC [ 1 2 2 : : 1 2 1 ; 5 u                              |
+|                                                                                |
+|Captured bytes: (input unavailable: The pinned libghostty-vt key API (22d13172) |
+|takes layout, keymap and repeat from its caller; no second-group fixture is defi|
+|ned on the library route)                                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

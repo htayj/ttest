@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 41
++--------------------------------------------------------------------------------+
+|The number pad can report its own keys                                          |
+|                                                                                |
+|Gesture: Tap keypad 1 with Num Lock off                                         |
+|                                                                                |
+|Kitty reference bytes: ESC [ 5 7 4 2 4 u                                        |
+|                                                                                |
+|Captured bytes: ESC [ 5 7 4 0 0 u (fail)                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

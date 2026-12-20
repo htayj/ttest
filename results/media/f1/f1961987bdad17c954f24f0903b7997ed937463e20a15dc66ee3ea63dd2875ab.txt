@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 39
++--------------------------------------------------------------------------------+
+|Separate bits for Super, Hyper and Meta                                         |
+|                                                                                |
+|Gesture: Tap A while holding Super                                              |
+|                                                                                |
+|Kitty reference bytes: ESC [ 5 7 4 4 4 ; 9 u ESC [ 9 7 ; 9 u                    |
+|                                                                                |
+|Captured bytes: ESC [ 9 7 ; 9 u (fail)                                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

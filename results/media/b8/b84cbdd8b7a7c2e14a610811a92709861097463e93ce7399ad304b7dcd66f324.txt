@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 5, column 5
++--------------------------------------------------------------------------------+
+|Hold keeps WAIT; explicit release shows DONE                                    |
+|                                                                                |
+|Before / held / released captures show the same labelled patch.                 |
+|                                                                                |
+|WAIT                                                                            |
+|                                                                                |
+|Short sampling window only; no universal timeout is asserted.                   |
+|                                                                                |
+|Pixel meaning needs review; mode-state success is not visual proof.             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

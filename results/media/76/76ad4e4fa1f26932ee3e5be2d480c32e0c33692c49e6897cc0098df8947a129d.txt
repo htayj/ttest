@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 5, column 47
++--------------------------------------------------------------------------------+
+|Keyboard flags first, device identity second                                    |
+|                                                                                |
+|Expected: flags ending in u, identity ending in c; then 100 ms quiet            |
+|                                                                                |
+|Reply bytes: ESC [ ? 0 u + ESC [ ? 6 2 ; 2 2 c                                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

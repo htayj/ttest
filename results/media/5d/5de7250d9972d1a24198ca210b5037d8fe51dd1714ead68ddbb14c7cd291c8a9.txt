@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 40
++--------------------------------------------------------------------------------+
+|How Shift changes a shortcut report                                             |
+|                                                                                |
+|Gesture: Tap and release I while holding Ctrl and Shift                         |
+|                                                                                |
+|Kitty reference bytes: ESC [ 1 0 5 : 7 3 ; 6 u                                  |
+|                                                                                |
+|Captured bytes: ESC [ 1 0 5 : 7 3 ; 6 u                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
