@@ -7709,3 +7709,6 @@
 ("xterm-220-nrcs/pairs/2026-12-21T073156Z-5d7f/run.lisp" :pair :cross-check)
 ("xterm-220-nrcs/pairs/2026-12-21T073324Z-112e/run.lisp" :pair :cross-check)
 ("xterm-220-nrcs/pairs/2026-12-21T073505Z-1ca6/run.lisp" :pair :cross-check)
+("common-term/pairs/2026-12-21T073808Z-f43e/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-21T073953Z-41f1/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-21T074525Z-3dff/run.lisp" :pair :cross-check)
