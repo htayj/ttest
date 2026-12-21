@@ -7539,3 +7539,4 @@
 ("terminal-simulator-vt100/pairs/2026-12-21T025735Z-d61a/run.lisp" :pair :cross-check)
 ("terminal-simulator-vt100/pairs/2026-12-21T031709Z-2542/run.lisp" :pair :cross-check)
 ("terminal-simulator-vt100/pairs/2026-12-21T034700Z-a50f/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-21T041756Z-e215/run.lisp" :pair :cross-check)
