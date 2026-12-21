@@ -34,6 +34,7 @@
                              (:file "glyph")
                              (:file "glyph-scaled")
                              (:file "cursor-readback")
+                             (:file "xterm-print")
                              (:file "runner")
                              (:file "rgb-placement")
                              (:file "bell-observation")

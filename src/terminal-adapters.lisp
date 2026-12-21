@@ -34,12 +34,21 @@
   (and (member :m4-glyph (adapter-render-profiles adapter))
        (or (glyph-case-group (case-steps case)) (glyph-scaled-test-p case))))
 
-(defun adapter-case-acquisition (adapter case isolation)
+(defun xterm-eight-bit-p (subject-id)
+  (member subject-id '("xterm-220-8bit" "xterm-220-nrcs") :test #'equal))
+
+(defun adapter-case-acquisition (adapter case isolation &key subject-id entry)
   (ecase (adapter-acquisition adapter)
     (:library :library)
     (:telnet :telnet)
     ((:pair :session)
-     (cond ((adapter-glyph-case-p adapter case) :glyph)
+     ;; Eight-bit xterm prints graphics as shifted ASCII. A grid-only
+     ;; demonstration also needs the measured tiles of the glyph profile.
+     ;; This choice does not make the case a glyph oracle.
+     (cond ((or (adapter-glyph-case-p adapter case)
+                (and (eq adapter :xterm) (xterm-eight-bit-p subject-id) entry
+                     (native-text-graphics adapter case) (native-text-case-p entry case adapter)))
+            :glyph)
            ((eq (adapter-acquisition adapter) :pair) :pair)
            (isolation :single)
            (t :session)))))

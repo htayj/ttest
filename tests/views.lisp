@@ -79,6 +79,18 @@
     (setf (t::result-outcome result) :pass
           (t::result-note result) "grid assertions skipped: the terminal's policy refuses DECRQCRA")
     (false (t::matrix-skipped-grid-note result))
+    (dolist (part '("checksum route cannot read U+2500"
+                    "screen print cannot read U+250C"
+                    "screen print cannot show attributes on this terminal"
+                    "screen print failed: row 6 of the dump is malformed"
+                    "tmux capture cannot read U+2500: the capture holds printable ASCII only"
+                    "attribute expectations skipped: the grid backend reports no attributes"))
+      (setf (t::result-note result) (t::join-notes (list part "(:route :print)")))
+      (is equal (format nil "grid reader unavailable: ~A" part) (t::matrix-skipped-grid-note result))
+      (is eq :executed (t::matrix-result-state result))
+      (setf (t::result-outcome result) :fail)
+      (false (t::matrix-skipped-grid-note result))
+      (setf (t::result-outcome result) :pass))
     (dolist (part (list t::*relative-cursor-note* t::*print-relative-cursor-note*
                         t::*native-relative-cursor-note* "cursor image calibration failed: no stable image"))
       (setf (t::result-note result) (t::join-notes (list "measured" part "restored")))

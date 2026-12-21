@@ -278,12 +278,18 @@
           (setf (gethash (result-test-id result) entries) entry))))))
 
 (defun matrix-skipped-grid-note (result)
-  ;; A report can pass without a screen reader, or a reader can verify
-  ;; the cells but lack an absolute cursor. Keep the two gaps distinct.
+  ;; A report can pass while part of the screen check remains open.
+  ;; Retain specific reader limitations separately from a policy refusal.
   (when (eq :pass (result-shown-outcome result))
     (loop for part in (note-parts (result-note result))
           when (uiop:string-prefix-p "grid assertions skipped: no route:" part)
             return part
+          when (some (lambda (prefix) (uiop:string-prefix-p prefix part))
+                     '("checksum route cannot read " "screen print cannot read "
+                       "screen print cannot show " "screen print failed: "
+                       "tmux capture cannot read " "tmux capture cannot show "
+                       "attribute expectations skipped: "))
+            return (format nil "grid reader unavailable: ~A" part)
           when (or (member part (list *relative-cursor-note* *print-relative-cursor-note*
                                       *native-relative-cursor-note*) :test #'equal)
                    (uiop:string-prefix-p "cursor image calibration failed: " part))

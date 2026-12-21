@@ -89,6 +89,15 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual([(j.route, j.cases) for j in jobs], [('pair', ('direct',))])
         self.assertEqual(len(gaps), 3)
 
+    def test_recheck_partial_grid_readers(self):
+        base = dict(state='executed', outcome='pass', run='r', standard='target',
+                    recorded_standard='target', kind='pair', paired_row='',
+                    reason='grid reader unavailable: screen print cannot read U+2500')
+        for changes, expected in [({}, True), ({'recorded_standard': 'base'}, False),
+                                  ({'outcome': 'fail'}, False), ({'state': 'prerequisite'}, False)]:
+            receipt = matrix['Coverage'].from_audit(dict(base, **changes))
+            self.assertEqual(receipt.skipped_grid, expected)
+
     def test_recheck_grids_only_owns_direct_passes_with_a_missing_reader(self):
         reason = 'grid assertions skipped: no route: needs one of :grid, :checksum'
         rows = [case('asked', 'a'), case('other', 'b'), case('shared', 'c'),

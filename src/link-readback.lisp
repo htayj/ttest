@@ -2,8 +2,10 @@
 
 (declaim (ftype function native-sgr-case-p native-sgr-observer-p native-sgr-refusal
                 native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes
-                show-observation-arguments-p vt100-grid-frame tab-selection-view read-tab-selection))
+                show-observation-arguments-p vt100-grid-frame tab-selection-view read-tab-selection
+                xterm-print-encoding parse-xterm-graphics-print calibrate-xterm-view xterm-verified-print))
 
+(defvar *xterm-print-view* nil)
 (defvar *native-sgr-probe* nil)
 (defvar *selected-link-observer* nil)
 (defvar *selected-link-stimulus* nil)
@@ -331,6 +333,12 @@
         (values (map 'string #'code-char bytes) receipt)))))
 
 (defmethod native-link-dump ((session session) observer)
+  (when (and (eq :xterm (first observer)) (eq :text (third observer)))
+    (when (or (print-route-refusal session) (not (equal *native-text-graphics* (fourth observer))))
+      (grid-readback-fail "no independent character set screen print"))
+    (multiple-value-bind (bytes problem) (session-print-screen session)
+      (when problem (grid-readback-fail "~A" problem))
+      (return-from native-link-dump (map 'string #'code-char bytes))))
   (when (and (member (first observer) '(:st :urxvt)) (eq :text (third observer)))
     ;; st.c:tdumpline encodes each stored rune, and rxvt-unicode's
     ;; scr_printscreen writes the stored row with wctomb. Keep the
@@ -428,14 +436,14 @@
 (defun native-text-profile-p (adapter profile)
   (case adapter
     ((:vt100 :ghostty) (eq :m4-glyph profile))
-    ((:alacritty :foot :kitty :wezterm :st :urxvt) (member profile '(:m3-static :m4-glyph)))
+    ((:alacritty :foot :kitty :wezterm :st :urxvt :xterm) (member profile '(:m3-static :m4-glyph)))
     (t (eq :m3-static profile))))
 
 (defun native-text-graphics (adapter case)
   ;; Cases offering a grid alternative must also distinguish a failed
   ;; return to ASCII (e.g. q still draws a horizontal line). Keep the
   ;; repertoire of other text tests and all OSC 8 link reads unchanged.
-  (when (or (member adapter '(:common-term :alacritty :rio :foot :kitty :wezterm :tmux :st :urxvt :ghostty :contour))
+  (when (or (member adapter '(:common-term :alacritty :rio :foot :kitty :wezterm :tmux :st :urxvt :ghostty :contour :xterm))
             (and (eq adapter :vt100) (demo-case-p case) (not (glyph-case-group (case-steps case)))))
     (let ((steps (case-steps case)))
       (and (or (glyph-case-group steps)
@@ -534,7 +542,7 @@
          (absolute (native-absolute-cursor-reader adapter steps))
          (extra (native-text-graphics adapter case))
          (chart (and (eq adapter :vt100) extra))
-         (graphics-only (or chart (member adapter '(:st :urxvt :ghostty :contour))))
+         (graphics-only (or chart (member adapter '(:st :urxvt :ghostty :contour :xterm))))
          (vt52 (and (member adapter '(:alacritty :rio :foot :vt100 :common-term :kitty :wezterm))
                     (native-text-vt52-restore-p entry steps))))
     (labels ((printable (form)
@@ -605,6 +613,8 @@
          (flags (getf semantic-config :terminal-flags))
          (case (first (resolved-tests entry)))
          (extra (native-text-graphics adapter case))
+         (print-encoding (when (and (eq adapter :xterm) extra)
+                           (xterm-print-encoding subject case probe environment flags)))
          (mode (cond ((native-text-case-p entry case adapter) :text)
                      ((native-sgr-case-p entry case adapter) :sgr))))
     (when (and pin (not cap) mode
@@ -629,13 +639,14 @@
                               (not (getf flags :avo))))
                  (:common-term (and (eq :feed-done (getf flags :text-reader))
                                     (or (null extra) (equal extra (getf flags :text-graphics)))))
+                 (:xterm print-encoding)
                  (:wezterm t))
                (equal '(24 80) (getf probe :geometry))
-               (or (member adapter '(:st :urxvt)) (not (print-calibration probe)))
-               (or (member adapter '(:contour :ghostty)) (not (decrqcra-calibration probe))))
-      (if (eq mode :sgr)
-          (list adapter (second pin) :sgr)
-          (list* adapter (second pin) :text (when extra (list extra)))))))
+               (or (member adapter '(:st :urxvt :xterm)) (not (print-calibration probe)))
+               (or (member adapter '(:contour :ghostty :xterm)) (not (decrqcra-calibration probe))))
+      (cond (print-encoding (list adapter (second pin) :text extra print-encoding))
+            ((eq mode :sgr) (list adapter (second pin) :sgr))
+            (t (list* adapter (second pin) :text (when extra (list extra))))))))
 
 (defun native-text-characters (raw extra)
   ;; RAW is the original byte string recorded in the control receipt.
@@ -840,6 +851,7 @@
       (multiple-value-bind (raw request) (capture)
         (ecase terminal
           ((:alacritty :rio :contour :ghostty) (parse-selection-text-dump raw extra terminal))
+          (:xterm (parse-xterm-graphics-print raw (fifth *selected-text-observer*)))
           ((:st :urxvt) (parse-print-text-dump raw))
           (:kitty (parse-kitty-text-dump raw extra (eq phase :read)))
           (:foot (parse-foot-text-dump raw extra))
@@ -870,6 +882,9 @@
           (:wezterm (parse-wezterm-text-dump raw extra)))))))
 
 (defun native-text-dump (session phase &optional challenge)
+  (when (and *xterm-print-view* (eq phase :read))
+    (return-from native-text-dump
+      (xterm-verified-print *xterm-print-view* (lambda () (native-text-copy session phase)))))
   (if (and (eq *native-absolute-cursor* :wezterm) (eq (first *selected-text-observer*) :wezterm))
       (let* ((before (wezterm-cursor-receipt session))
              (grid (native-text-copy session phase challenge))
@@ -890,6 +905,9 @@
       (sb-posix:syscall-error () (values nil (wrap "native dump instance disappeared"))))))
 
 (defun calibrate-native-text (session)
+  (when *xterm-print-view*
+    (multiple-value-bind (ok reason) (calibrate-xterm-view *xterm-print-view*)
+      (unless ok (return-from calibrate-native-text (values nil reason)))))
   (when (native-sgr-observer-p)
     (multiple-value-bind (ok problem) (calibrate-native-sgr session)
       (let ((terminal (first *selected-text-observer*)))
@@ -902,7 +920,8 @@
         (control (cond (*tmux-text-proof* *tmux-text-plain-control*)
                        ((member (first *selected-text-observer*) '(:st :urxvt)) *print-text-plain-control*)
                        (t *native-text-plain-control*)))
-        (extra (unless *vt100-grid-proof* (fourth *selected-text-observer*))))
+        (extra (cond (*xterm-print-view* "jklmnqtuvwx}#1ABC")
+                     ((not *vt100-grid-proof*) (fourth *selected-text-observer*)))))
     (flet ((check (phase cursor marker)
              (if *native-absolute-cursor*
                  (native-absolute-fence session)
@@ -930,8 +949,9 @@
          (unwind-protect
               (progn
                 (session-send session '(:csi "2" #\J) '(:csi "1;1" #\H) '(:text "A B"))
-                ;; Send literal UTF-8. Calibration must not rely on the
-                ;; designation or shift controls that the test exercises.
+                ;; Send literal UTF-8 where available. On eight-bit
+                ;; xterm use only ASCII controls and independent tiles.
+                ;; Never use the designation or shift under test.
                 (when extra
                   (session-send session '(:csi "2;1" #\H) (list :text extra))
                   (unless (equal (list 2 (1+ (length extra))) (multiple-value-list (session-cpr session)))

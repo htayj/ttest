@@ -2302,6 +2302,10 @@
                                           (selected-text-observer (subject-id subject) entry max-level probe
                                                                   environment semantic-config)))
            (*selected-text-session* (and *selected-text-observer* session))
+           (*xterm-print-view*
+             (when (and (eq :xterm (first *selected-text-observer*)) (eq :8-bit (fifth *selected-text-observer*)))
+               (make-cursor-view :session session :case-id case-id :size (getf environment :cell-size)
+                                 :crop (getf environment :crop) :epoch (session-geometry-epoch session))))
            (*native-absolute-cursor*
              (and (eq :text (third *selected-text-observer*))
                   (native-absolute-cursor-reader (first *selected-text-observer*)
@@ -2342,6 +2346,7 @@
               for result = (find (ttest-case-id case) results :key #'result-test-id :test #'equal)
               when result do (check-glyph-demo-picture case result)))
       (let ((frames (cond (*cursor-view* (reverse (cursor-view-frames *cursor-view*)))
+                          (*xterm-print-view* (reverse (cursor-view-frames *xterm-print-view*)))
                           (*tmux-text-proof* (nreverse (tmux-text-proof-evidence *tmux-text-proof*)))
                           (*vt100-grid-proof* (vt100-grid-proof-evidence *vt100-grid-proof*)))))
         (when frames
@@ -2362,6 +2367,8 @@
                 :probe (append (remove-plist-key probe :da1-control)
                                (when (and *selected-text-observer* (not (native-sgr-observer-p)))
                                  (list :native-text (first *selected-text-observer*)))
+                               (when (eq :xterm (first *selected-text-observer*))
+                                 (list :print-encoding (fifth *selected-text-observer*)))
                                (when *native-absolute-cursor* (list :absolute-cursor *native-absolute-cursor*))
                                (when (and *cursor-view* (cursor-view-reference *cursor-view*))
                                  (list :absolute-cursor (if (cursor-view-firmware-p *cursor-view*) :vt100 :steady)))

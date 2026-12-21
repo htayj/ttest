@@ -1837,7 +1837,7 @@
     (t (format nil "found by ~(~A~)" source))))
 
 (defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text
-                                   :native-sgr :text-graphics :absolute-cursor :policy :max-level))
+                                   :native-sgr :text-graphics :absolute-cursor :print-encoding :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -1954,15 +1954,21 @@
              (loop for (key mnemonic checks level) in *report-routes*
                    collect (report-route-sentence mnemonic checks (getf probe key) max-level level))
              (list (unless (engine-screen-readback-p score)
-                     (if (and (member (getf probe :native-text) '(:contour :ghostty))
+                     (if (and (member (getf probe :native-text) '(:contour :ghostty :xterm))
                               (calibrated-p (getf probe :decrqcra)))
                          "The terminal answers DECRQCRA checksums. Character set checks use a text copy because the stored code alone cannot identify the displayed character."
                          (checksum-route-sentence (getf probe :decrqcra) max-level
                                                   (and (eq :tty (getf score :backend))
                                                        (alternate-screen-readback-p probe)))))
-                   (print-route-sentence (getf probe :print)
-                                         (and (member (getf probe :native-text) '(:st :urxvt))
-                                              (equal (getf probe :text-graphics) *print-text-graphics*)))
+                   (case (and (eq (getf probe :native-text) :xterm) (getf probe :print-encoding))
+                     (:8-bit
+                      "On eight-bit xterm, ttest checks each character in the screen print against two stable pictures. The print marks line-drawing characters with shift bytes. Their strokes must match xterm’s built-in shapes. The runner checks ordinary characters against a fresh ASCII chart and the pound sign against the reviewed bitmap.")
+                     (:utf-8
+                      "For these xterm character checks, ttest reads the visible rows from a private screen print. It verifies literal UTF-8 line-drawing characters and a pound sign against plain ASCII, then checks a cleared screen.")
+                     (otherwise
+                      (print-route-sentence (getf probe :print)
+                                            (and (member (getf probe :native-text) '(:st :urxvt))
+                                                 (equal (getf probe :text-graphics) *print-text-graphics*)))))
                    (pane-route-sentence (getf probe :pane))
                    (native-dump-route-sentence (getf probe :native-dump))
                    (native-sgr-route-sentence (getf probe :native-sgr))

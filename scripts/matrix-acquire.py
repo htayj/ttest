@@ -108,6 +108,7 @@ class Coverage(NamedTuple):
         skipped = (row['state'] == 'executed' and row['outcome'] == 'pass'
                    and row['recorded_standard'] == row['standard']
                    and row['reason'].startswith(('grid assertions skipped: no route:',
+                                                 'grid reader unavailable: ',
                                                  'absolute cursor unavailable: ')))
         shared = row['state'] == 'executed' and row['recorded_standard'] != row['standard']
         return cls(row['state'], row['run'], row['kind'], row['paired_row'], skipped, shared)
@@ -389,7 +390,7 @@ def main():
     remaining.add_argument('--missing', action='store_true', help='retry open cases including recorded blockers')
     remaining.add_argument('--unrecorded', action='store_true', help='run only cases with missing records or errors')
     remaining.add_argument('--recheck-grids', action='store_true',
-                           help='retry direct passes that lacked a screen reader or absolute cursor position')
+                           help='retry direct passes with unread cells, attributes or absolute cursor positions')
     remaining.add_argument('--upgrade-rows', action='store_true',
                            help='repeat previously exercised keyboard rows that lack a cold pair')
     parser.add_argument('--refresh-siblings', action='store_true',

@@ -270,7 +270,7 @@
         (when pairs (setf prefix (if (member char '(#\R #\w)) char #\Space)))))
     (or found (grid-readback-fail "cursor not visible in image"))))
 
-(defun cursor-view-read (view read)
+(defun cursor-view-read (view read &optional decode)
   ;; Fence a second reader between captures. Do not use the expected
   ;; position, the reported position or the tab stops to decode the image.
   (let ((tiles nil))
@@ -283,6 +283,7 @@
                (unless (pixel-images-equal-p before after)
                  (grid-readback-fail "cursor images disagree across the grid check"))
                (setf tiles (cursor-tiles after (cursor-view-size view)))
+               (when decode (setf tiles (funcall decode tiles (cursor-view-reference view))))
                (cursor-view-position tiles (cursor-view-reference view) (cursor-view-tab-pairs view))))))
       (session-observe-io (cursor-view-session view) :control :data
                           (list :cursor-grid :read :position position :reason problem) nil)

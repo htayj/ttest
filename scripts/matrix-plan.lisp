@@ -45,7 +45,7 @@
                         (when (matrix-required-row entry test) :rows)
                         (format nil "~{~A~^,~}" (behaviour-assumes behaviour))
                         (or (resolved-overridden-in entry) (behaviour-home behaviour))
-                        (adapter-case-acquisition adapter case isolation)
+                        (adapter-case-acquisition adapter case isolation :subject-id (subject-id subject) :entry entry)
                         (standard-session-profile adapter))))))
     (unless (plusp (hash-table-count seen))
       (error "Empty matrix selection ~A ~A" (subject-id subject) id))))
