@@ -3,7 +3,8 @@
 (declaim (ftype function native-sgr-case-p native-sgr-observer-p native-sgr-refusal
                 native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes
                 show-observation-arguments-p vt100-grid-frame tab-selection-view read-tab-selection
-                xterm-print-encoding parse-xterm-graphics-print calibrate-xterm-view xterm-verified-print))
+                xterm-print-encoding parse-xterm-graphics-print calibrate-xterm-view xterm-verified-print
+                printer-screen-view printer-screen-reading))
 
 (defvar *xterm-print-view* nil)
 (defvar *native-sgr-probe* nil)
@@ -1039,6 +1040,8 @@
       "native OSC 8 screen observer is limited to the authored text row" (call-next-method)))
 
 (defmethod session-grid-reading :around (transport session)
+  (let ((view (printer-screen-view session)))
+    (when view (return-from session-grid-reading (printer-screen-reading view))))
   (when (and (eq session *selected-text-session*) (selected-text-transport-p transport))
     (return-from session-grid-reading (native-text-reading session)))
   (if (and *selected-link-grid* (eq session *selected-link-session*) (selected-link-transport-p transport))

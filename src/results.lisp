@@ -626,6 +626,7 @@
                       ((numbered "vt100-grid-read-") :vt100-read)
                       ((numbered "cursor-grid-space-") :cursor-space)
                       ((numbered "cursor-grid-letter-") :cursor-letter)
+                      ((numbered "cursor-grid-ink-") :cursor-ink)
                       ((numbered "cursor-grid-cleared-") :cursor-cleared)
                       ((numbered "cursor-grid-before-") :cursor-before)
                       ((numbered "cursor-grid-after-") :cursor-after))))))))))

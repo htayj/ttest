@@ -1153,9 +1153,10 @@
     (:vt100-read "VT100 cursor blink")
     (:cursor-space "cursor on a space")
     (:cursor-letter "cursor on A")
+    (:cursor-ink "cursor on a printed character")
     (:cursor-cleared "cleared screen")
-    (:cursor-before "before the position check")
-    (:cursor-after "after the position check")))
+    (:cursor-before "before reading the screen")
+    (:cursor-after "after reading the screen")))
 
 (defun reader-frame-blocks (results directory)
   (loop for result in results
@@ -1837,7 +1838,7 @@
     (t (format nil "found by ~(~A~)" source))))
 
 (defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text
-                                   :native-sgr :text-graphics :absolute-cursor :print-encoding :policy :max-level))
+                                   :native-sgr :text-graphics :absolute-cursor :print-encoding :printer-grid :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -1976,7 +1977,11 @@
                      "For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.")
                    (when (member (getf probe :native-text) '(:kitty :wezterm))
                      "For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.")
+                   (when (eq :ascii (getf probe :printer-grid))
+                     "To check the screen independently while testing the printer, ttest records each printable ASCII character on that terminal. Every cell must match its reference in two stable pictures. The separate printer sink records the printed bytes.")
                    (case (getf probe :absolute-cursor)
+                     (:tabs
+                      "For tab checks, ttest finds physical columns in two matching images. It checks each copied character in its own cell and requires every tab to span only blank cells.")
                      (:vt100
                       "On the flat VT100 display, ttest finds the blinking cursor by comparing images. Only one cell may change. It must alternate between a space or the letter A and the reverse image of that same character. Two matching frames must show the cursor off, and the screen must still match after the check.")
                      (:steady

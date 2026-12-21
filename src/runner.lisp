@@ -174,9 +174,10 @@
   (when (typep (session-transport session) 'transcript-transport)
     (return-from session-routes (transcript-routes (session-transport session))))
   (append '(:cpr)
-          (transport-grid-routes (session-transport session) probe)
+          (if (printer-screen-view session) '(:grid)
+              (transport-grid-routes (session-transport session) probe))
           (and (decrqcra-calibration probe) (probe-level-allows-p probe 4) '(:checksum))
-          (and (print-calibration probe) '(:print))
+          (and (not (printer-screen-view session)) (print-calibration probe) '(:print))
           (loop for route in *report-route-keys*
                 when (and (eq :answered (getf probe route)) (probe-level-allows-p probe 3))
                   collect route)
@@ -1525,6 +1526,12 @@
              (if form-note
                  (values :no-grid nil nil form-note)
                  (multiple-value-bind (bytes available reason) (session-read-printer session since timeout-ms)
+                   ;; A later grid check can replace the displayed observation.
+                   ;; Keep the exact suffix and its origin in the transcript.
+                   (when available
+                     (session-observe-io session :control :data
+                                         (list :printer-suffix since :offset (gethash since (session-printer-marks session))
+                                               :bytes bytes) nil))
                    (values (if available (if (match-input expectation bytes) :pass :fail) :unobservable)
                            (list :printer :bytes bytes :available available :reason reason)
                            (list :printer expectation) reason 1))))))
@@ -2371,7 +2378,10 @@
                                  (list :print-encoding (fifth *selected-text-observer*)))
                                (when *native-absolute-cursor* (list :absolute-cursor *native-absolute-cursor*))
                                (when (and *cursor-view* (cursor-view-reference *cursor-view*))
-                                 (list :absolute-cursor (if (cursor-view-firmware-p *cursor-view*) :vt100 :steady)))
+                                 (cond ((cursor-view-printer-letters *cursor-view*) '(:printer-grid :ascii))
+                                       ((cursor-view-tab-adapter *cursor-view*) '(:absolute-cursor :tabs))
+                                       ((cursor-view-firmware-p *cursor-view*) '(:absolute-cursor :vt100))
+                                       (t '(:absolute-cursor :steady))))
                                (when *native-sgr-probe* (list :native-sgr *native-sgr-probe*))
                                (when (fourth *selected-text-observer*)
                                  (list :text-graphics (fourth *selected-text-observer*)))
