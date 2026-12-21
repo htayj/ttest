@@ -7759,3 +7759,8 @@
 ("terminal-simulator-vt100/pairs/2026-12-21T094745Z-1115/run.lisp" :pair :cross-check)
 ("kitty/pairs/2026-12-21T100053Z-77db/run.lisp" :pair :cross-check)
 ("kitty/pairs/2026-12-21T100921Z-2856/run.lisp" :pair :cross-check)
+("kitty/pairs/2026-12-21T101806Z-90be/run.lisp" :pair :cross-check)
+("kitty/pairs/2026-12-21T102033Z-dfa4/run.lisp" :pair :cross-check)
+("kitty/pairs/2026-12-21T102838Z-8076/run.lisp" :pair :cross-check)
+("kitty/pairs/2026-12-21T103548Z-6259/run.lisp" :pair :cross-check)
+("kitty/pairs/2026-12-21T103745Z-5848/run.lisp" :pair :cross-check)
