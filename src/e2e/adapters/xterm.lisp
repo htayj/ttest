@@ -220,7 +220,7 @@
         (setf (e2e-context-value context :xinput-process) nil)))))
 
 (defun e2e-x11-request (context args &optional (deadline (deadline-after 5)))
-  (let* ((scope (unless (member (first args) '("capture" "capture-stable") :test #'equal) *e2e-display-scope*))
+  (let* ((scope (unless (member (first args) '("capture" "capture-stable" "capture-compact") :test #'equal) *e2e-display-scope*))
          (owner (or scope (e2e-context-value context :xinput-owner) context)))
     (when (e2e-context-value owner :xinput-failure)
       (control-fail "Instance X11 helper failed: ~A" (e2e-context-value owner :xinput-failure)))
@@ -757,10 +757,14 @@
     (unless (sha256-string-p digest) (control-fail "Invalid capture helper reply"))
     digest))
 
-(defun e2e-x11-capture-stable (context id crop deadline)
+(defun e2e-x11-capture-stable (context id crop deadline name)
   (let* ((budget (floor (* 1000 (seconds-until deadline))))
          (window (e2e-context-value context :window))
-         (args (append (list "capture-stable" id) crop (list budget (getf window :pid) (getf window :class))))
+         ;; Calibration charts contain a fresh nonce on each launch.
+         ;; This hint affects PNG storage only. Both commands use the
+         ;; same stability test and return a digest of the RGBA samples.
+         (command (if (search "-cursor-grid-" name) "capture-compact" "capture-stable"))
+         (args (append (list command id) crop (list budget (getf window :pid) (getf window :class))))
          (reply (uiop:split-string (e2e-x11-request context args deadline)))
          (frames (and (= 2 (length reply)) (plusp (length (second reply))) (every #'digit-char-p (second reply))
                      (parse-integer (second reply)))))
@@ -792,7 +796,7 @@
       (if (eq (getf request :settle) :immediate)
           (setf hash (e2e-x11-capture-frame context id crop deadline))
           (progn
-            (multiple-value-setq (hash attempts) (e2e-x11-capture-stable context id crop deadline))
+            (multiple-value-setq (hash attempts) (e2e-x11-capture-stable context id crop deadline name))
             (handler-case (e2e-x11-check-window context)
               (error (condition) (delete-file sample) (error condition))))))
     (rename-file sample path)

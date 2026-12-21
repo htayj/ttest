@@ -297,8 +297,8 @@ def png_rgba(path):
         elif kind == b'IEND':
             break
     width, height, depth, color, _, _, interlace = header
-    assert depth == 8 and color in (2, 6) and interlace == 0, (path, header)
-    channels = 4 if color == 6 else 3
+    assert depth == 8 and color in (0, 2, 6) and interlace == 0, (path, header)
+    channels = {0: 1, 2: 3, 6: 4}[color]
     stride = width * channels
     raw = zlib.decompress(idat)
     assert len(raw) == height * (stride + 1)
@@ -326,7 +326,8 @@ def png_rgba(path):
             out += line
         else:
             expanded = bytearray(width * 4)
-            expanded[0::4], expanded[1::4], expanded[2::4] = line[0::3], line[1::3], line[2::3]
+            for i in range(3):
+                expanded[i::4] = line if channels == 1 else line[i::3]
             expanded[3::4] = b'\xff' * width
             out += expanded
         previous = line
@@ -380,12 +381,12 @@ def old_path(helper, window, pid, name, crop):
         time.sleep(0.05)
 
 
-def new_path(helper, window, pid, name, crop):
+def new_path(helper, window, pid, name, crop, command='capture-stable'):
     start = time.monotonic()
     deadline = start + 2
     if helper.ask('check-window', window, pid, name) != 'yes':
         return {'verdict': 'window', 'frames': 0}
-    reply = helper.ask('capture-stable', window, *crop, math.floor((deadline - time.monotonic()) * 1000), pid, name).split()
+    reply = helper.ask(command, window, *crop, math.floor((deadline - time.monotonic()) * 1000), pid, name).split()
     assert len(reply) == 2 and reply[1].isdigit(), reply
     after = helper.ask('check-window', window, pid, name)
     if re.fullmatch('[0-9a-f]{64}', reply[0]):
@@ -416,8 +417,11 @@ def capture_lane(directory, script, scenario, lane, helper_argv):
         try:
             ready = json.loads(child.stdout.readline())
             helper = Helper(helper_argv, work / '.xinput-frame')
-            path = old_path if lane.endswith('old-protocol') else new_path
-            result = path(helper, ready['window'], ready['pid'], 'TTESTSETTLE', crop)
+            args = (helper, ready['window'], ready['pid'], 'TTESTSETTLE', crop)
+            if lane.endswith('old-protocol'):
+                result = old_path(*args)
+            else:
+                result = new_path(*args, command='capture-compact' if lane == 'compact' else 'capture-stable')
             result['helper-alive'], result['helper-exit'] = helper.close()
             child.stdin.write(f"report {result['frames']}\n")
             child.stdin.flush()
@@ -532,6 +536,27 @@ def capture_differential(directory, script, recorded, reference):
         if scenario['name'].endswith('late-change') or scenario['name'].endswith('late-one-level'):
             assert new['seen'][-1] == 1, (scenario['name'], new)
         print(scenario['name'], summary)
+    # Exercise all 256 sample values. A single different channel in the
+    # very last pixel must preserve the full original colour PNG.
+    ramp = pattern('gray', lambda x, y: ((x + width * y) % 256,) * 3)
+    tint = synthetic / 'tint.rgba'
+    tinted = bytearray(Path(ramp).read_bytes())
+    tinted[-2] ^= 1
+    tint.write_bytes(tinted)
+    for name, content, color in [('gray', ramp, 0), ('tint', str(tint), 6)]:
+        scene = dict(name=name, contents=[content], schedule=[0], width=width, height=height)
+        trials = {lane: capture_lane(directory, script, scene, lane, ['ttest-e2e-xinput'])
+                  for lane in ('regular', 'compact')}
+        full, compact = trials['regular'], trials['compact']
+        assert full['verdict'] == compact['verdict'] == 'stable'
+        assert full['digest'] == compact['digest']
+        png = directory / name / 'compact' / 'settled.png'
+        assert png.read_bytes()[25] == color
+        if color:
+            assert full['png-sha256'] == compact['png-sha256']
+        else:
+            assert png.stat().st_size < (directory / name / 'regular' / 'settled.png').stat().st_size
+        report[name] = trials
     (directory / 'capture-differential.json').write_text(json.dumps(report, indent=1, sort_keys=True))
     return report
 

@@ -65,11 +65,24 @@ static unsigned char *grab(Display *display, Window window, int x, int y, int w,
     return rgba;
 }
 
-static int write_png(const char *path, const unsigned char *rgba, int w, int h) {
+/* Called only after hashing the original RGBA pixels. Validate every
+   sample before reusing the buffer so even one coloured pixel retains
+   the entire original image. No quantization or luminance conversion. */
+static int pack_gray(unsigned char *rgba, size_t pixels) {
+    for (size_t i = 0; i < pixels; i++) {
+        const unsigned char *p = rgba + 4 * i;
+        if (p[0] != p[1] || p[1] != p[2] || p[3] != 255) return 0;
+    }
+    for (size_t i = 0; i < pixels; i++) rgba[i] = rgba[4 * i];
+    return 1;
+}
+
+static int write_png(const char *path, const unsigned char *data, int w, int h, int gray) {
     png_image png = {.version = PNG_IMAGE_VERSION, .width = w, .height = h,
-                     .format = PNG_FORMAT_RGBA, .flags = PNG_IMAGE_FLAG_FAST};
+                     .format = gray ? PNG_FORMAT_GRAY : PNG_FORMAT_RGBA,
+                     .flags = gray ? 0 : PNG_IMAGE_FLAG_FAST};
     FILE *out = fopen(path, "wbx");
-    int ok = out && png_image_write_to_stdio(&png, out, 0, rgba, 0, NULL);
+    int ok = out && png_image_write_to_stdio(&png, out, 0, data, 0, NULL);
     if (out && fclose(out)) ok = 0;
     png_image_free(&png);
     return ok;
@@ -84,7 +97,7 @@ static int capture(Display *display, Window window, int x, int y, int w, int h,
     unsigned char *rgba = grab(display, window, x, y, w, h);
     if (!rgba) return 0;
     unsigned char digest[SHA256_DIGEST_LENGTH];
-    int ok = write_png(path, rgba, w, h);
+    int ok = write_png(path, rgba, w, h, 0);
     if (ok) ok = SHA256(rgba, (size_t)w * h * 4, digest) != NULL;
     free(rgba);
     if (!ok) return 0;
@@ -141,7 +154,8 @@ static int window_matches(Display *display, Window window, unsigned long pid, co
 }
 
 static int capture_stable(Display *display, Window window, int x, int y, int w, int h,
-                          unsigned long budget_ms, unsigned long pid, const char *name, const char *path) {
+                          unsigned long budget_ms, unsigned long pid, const char *name, const char *path,
+                          int compact) {
     struct timespec start;
     if (clock_gettime(CLOCK_MONOTONIC, &start)) return 0;
     long long limit = (long long)budget_ms * 1000000;
@@ -167,7 +181,8 @@ static int capture_stable(Display *display, Window window, int x, int y, int w, 
         long long elapsed = elapsed_ns(&start);
         if (elapsed > limit) { free(rgba); break; }
         if (equal >= 3 && elapsed >= 200000000LL) {
-            int ok = write_png(path, rgba, w, h);
+            int gray = compact && pack_gray(rgba, (size_t)w * h);
+            int ok = write_png(path, rgba, w, h, gray);
             free(rgba);
             if (!ok) return 0;
             if (elapsed_ns(&start) > limit) {
@@ -509,13 +524,13 @@ static int command(Display *d, xdo_t *xdo, char **v, int n, const char *path, Wi
         if (!*bound) *bound = id;
         return id == *bound && capture(d, id, number(v[2], INT_MAX), number(v[3], INT_MAX),
                                        number(v[4], INT_MAX), number(v[5], INT_MAX), path);
-    } else if (!strcmp(op, "capture-stable") && n == 9 && path) {
+    } else if ((!strcmp(op, "capture-stable") || !strcmp(op, "capture-compact")) && n == 9 && path) {
         id = number(v[1], UINT_MAX);
         if (!*bound) *bound = id;
         unsigned long pid = number(v[7], INT_MAX);
         return pid && id == *bound && capture_stable(d, id, number(v[2], INT_MAX), number(v[3], INT_MAX),
                                               number(v[4], INT_MAX), number(v[5], INT_MAX),
-                                              number(v[6], 2000), pid, v[8], path);
+                                              number(v[6], 2000), pid, v[8], path, !strcmp(op, "capture-compact"));
     } else {
         if (!strcmp(op, "focus-set") && n == 2) {
             id = number(v[1], UINT_MAX);
