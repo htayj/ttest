@@ -2,7 +2,7 @@
 
 Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 44 behaviours: 29 pass, 3 fail, 1 unsupported, 11 unobservable. Of the unobservable ones: 6 blocked by another check, 5 not checked yet.
+The newest results recorded outcomes for 44 behaviours: 31 pass, 4 fail, 1 unsupported, 8 unobservable. Of the unobservable ones: 6 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 2 verified; 1 verified-provisional; 33 awaiting re-verification; 8 draft.</sub>
 
@@ -21,8 +21,8 @@ This card covers 44 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. |
 | ✅ pass | [Blanking out a few characters](#ecma-48-erase-ech-erases-characters-at-cursor) | A program can blank out a given number of characters from the cursor onwards, without moving the rest of the row. |
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
-| ❔ not checked yet | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0.<br>*This could not be checked.* |
-| ❔ not checked yet | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back.<br>*This could not be checked.* |
+| ✅ pass | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0. |
+| ✅ pass | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
 | ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
 | 🚫 unsupported | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
@@ -54,7 +54,7 @@ This card covers 44 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [A soft reset switches typing over back on](#dec-vt220-reset-decstr-resets-insert-mode) | In insert mode, each new character pushes the rest of the line to the right; in the normal replace mode it simply overwrites what is there. |
 | ✅ pass (animation not verified) | [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. |
 | ✅ pass | [A soft reset forgets a saved cursor position](#dec-vt220-reset-decstr-resets-saved-cursor) | A program can save the cursor position and later jump back to it. |
-| ❔ not checked yet | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes.<br>*It relies on “Switching the main character set”, which has not been decided on this terminal yet.* |
+| ❌ fail | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. |
 
 <a id="ecma-48-cursor-cup"></a>
 
@@ -193,16 +193,16 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T194711Z-5690`, single cold capture, recorded 2026-12-19T19:47:11Z.
+- Run `2026-12-21T042128Z-eb24`, primary cold run of a paired acquisition, recorded 2026-12-21T04:21:28Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment c8fea22bd651fe9674c15b339415d3436f755f5f423e9353c008c8c0a868f3b9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-35-designation-scs-into-g0-takes-effect-at-once"></a>
 
-## ❔ Switching the main character set
+## ✅ Switching the main character set
 
 A terminal has a few slots for character sets, and the one in use for ordinary text is called G0. A program can put a different set into G0, such as the DEC line-drawing set, and the very next characters it sends are shown from that set; putting ASCII back returns to ordinary letters.
 
@@ -210,34 +210,28 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 ![Switching the main character set on Contour in an isolated X11 window (test demo)](../media/81/81810ed4c2fdf26977953d550a062901a98c80273bb5060d25eb089412408daf.png)
 
-**Why this could not be scored**
-
-- Test *designate-special-graphics*: this could not be checked
-- Test *designate-ascii-again*: this could not be checked
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
-<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T194711Z-5690`, single cold capture, recorded 2026-12-19T19:47:11Z.
+- Run `2026-12-20T073429Z-5257`, primary cold run of a paired acquisition, recorded 2026-12-20T07:34:29Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: no route: needs one of :grid, :glyph; glyph calibration failed: no integral UTF-8 glyph capture profile
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: no route: needs one of :grid, :glyph; glyph calibration failed: no integral UTF-8 glyph capture profile
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: checksum route cannot read U+2500
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment da02b636ea95fe013224823a3003418d4a2602097851a24a03cffaa75a94a121.
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: screen grid
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-35-designation-locking-shifts-invoke-g0-and-g1"></a>
 
-## ❔ Flipping between the two character sets
+## ✅ Flipping between the two character sets
 
 With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. The switch stays in effect for every following character, so a program can draw a whole frame and then return to text with two single-byte controls.
 
@@ -245,27 +239,21 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 ![Flipping between the two character sets on Contour in an isolated X11 window (test demo)](../media/d0/d0de684fa0a73c5bce9bcf1eca7dcd3910a40814a0b22e125e090e211ef452ea.png)
 
-**Why this could not be scored**
-
-- Test *so-then-si*: this could not be checked
-- Test *shift-lasts*: this could not be checked
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T194711Z-5690`, single cold capture, recorded 2026-12-19T19:47:11Z.
+- Run `2026-12-20T073429Z-5257`, primary cold run of a paired acquisition, recorded 2026-12-20T07:34:29Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: no route: needs one of :grid, :glyph; glyph calibration failed: no integral UTF-8 glyph capture profile
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: no route: needs one of :grid, :glyph; glyph calibration failed: no integral UTF-8 glyph capture profile
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: checksum route cannot read U+2500
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment da02b636ea95fe013224823a3003418d4a2602097851a24a03cffaa75a94a121.
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: screen grid
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -362,6 +350,8 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
+Screen measurements for test after-margin-clamp <img src="../media/29/29b4cb83e89096f30503f57a4f28d3f0b27a1af20a926235203582422f78d9a1.png" alt="cursor on a space" width="240"> <img src="../media/67/6739d2ac632da0980e7c01d819b33445aa0c88064aabe955e3bad9f49c27b052.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+
 ![Cursor reports inside a scrolling region (origin mode) on Contour in an isolated X11 window (test demo)](../media/9a/9af1a05280c2b653085b3ec14483ee61958adf0c1ab806bb3ee8d3a1a7e4add7.png)
 
 **What went wrong**
@@ -379,16 +369,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❔, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❔, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#demo` 🚫</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❔, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❔, `dec-vt100/reports/cpr-honours-origin-mode#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T194711Z-5690`, single cold capture, recorded 2026-12-19T19:47:11Z.
+- Run `2026-12-21T042128Z-eb24`, primary cold run of a paired acquisition, recorded 2026-12-21T04:21:28Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment c8fea22bd651fe9674c15b339415d3436f755f5f423e9353c008c8c0a868f3b9.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: no CPR reply
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: no CPR reply
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1330,27 +1319,37 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-reset-decstr-resets-character-sets"></a>
 
-## ❔ A soft reset brings back ordinary letters
+## ❌ A soft reset brings back ordinary letters
 
 Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. A soft reset must switch back to the ordinary alphabet, or a program that crashed while drawing boxes would leave every later letter turned into lines.
 
 **What you should see:** Row 2 contains a small box top: the letters lqqk as they look while the line-drawing alphabet is on, before any reset. Rows 4 and 5 must both show the plain letters lqqk. Row 4 was typed after a soft reset that followed redefining the normal alphabet; row 5 after another soft reset that followed switching to a second alphabet. A terminal that keeps the line-drawing alphabet draws box pieces on row 4 or row 5 instead.
 
-*No screenshot was captured for this behaviour in this run.*
+![A soft reset brings back ordinary letters on Contour in an isolated X11 window (test demo)](../media/02/021546555e0d66e1fdbb8f77cd445c7cdb015b8497e30701cb801df8b8e6d12c.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-It depends on [“Switching the main character set”](#ecma-35-designation-scs-into-g0-takes-effect-at-once), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
+- Test *g0-designation*: expected row 3 to read “qx”; row 3 read “─│”
+- Test *locking-shift*: expected row 3 to read “qx”; row 3 read “─│”
+- Test *designation-and-shift*: expected row 8 to read “lqqk”; row 8 read “┌──┐”; expected row 9 to read “lqqk”; row 9 read “┌──┐”
+- Test *demo*: expected row 4 to read “lqqk”; row 4 read “┌──┐”; expected row 5 to read “lqqk”; row 5 read “┌──┐”
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-sets/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-character-sets` · status draft · tests `dec-vt220/reset/decstr-resets-character-sets#g0-designation` ❔, `dec-vt220/reset/decstr-resets-character-sets#locking-shift` ❔, `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift` ❔, `dec-vt220/reset/decstr-resets-character-sets#demo` ❔</sub>
+<sub>`dec-vt220/reset/decstr-resets-character-sets` · status draft · tests `dec-vt220/reset/decstr-resets-character-sets#g0-designation` ❌, `dec-vt220/reset/decstr-resets-character-sets#locking-shift` ❌, `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift` ❌, `dec-vt220/reset/decstr-resets-character-sets#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T194711Z-5690`, single cold capture, recorded 2026-12-19T19:47:11Z.
+- Run `2026-12-20T073429Z-5257`, primary cold run of a paired acquisition, recorded 2026-12-20T07:34:29Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment da02b636ea95fe013224823a3003418d4a2602097851a24a03cffaa75a94a121.
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#g0-designation`: Readback: screen grid
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#locking-shift`: Readback: screen grid
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift`: Readback: screen grid
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#demo`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1374,19 +1373,19 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 87.9% (29/33) | 75% (33/44) | 44 | 29 | 3 | 0 | 1 | 11 | 0 | 0 |
-| dec-vt220 (own) | 87.5% (21/24) | 75% (24/32) | 32 | 21 | 3 | 0 | 0 | 8 | 0 | 0 |
+| dec-vt220 | 86.1% (31/36) | 81.8% (36/44) | 44 | 31 | 4 | 0 | 1 | 8 | 0 | 0 |
+| dec-vt220 (own) | 84% (21/25) | 78.1% (25/32) | 32 | 21 | 4 | 0 | 0 | 7 | 0 | 0 |
 | dec-vt100 (own) | — (3/4, n<10) | 80% (4/5) | 5 | 3 | 0 | 0 | 1 | 1 | 0 | 0 |
 | ecma-48 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
-| ecma-35 (own) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| ecma-35 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Measured set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — (6/8, n<10) | 72.7% (8/11) | 11 | 6 | 1 | 0 | 1 | 3 | 0 | 0 |
-| L2 dec-vt220 | 92% (23/25) | 75.8% (25/33) | 33 | 23 | 2 | 0 | 0 | 8 | 0 | 0 |
-| cumulative L1–L2 | 87.9% (29/33) | 75% (33/44) | 44 | 29 | 3 | 0 | 1 | 11 | 0 | 0 |
+| L1 dec-vt102 | 80% (8/10) | 90.9% (10/11) | 11 | 8 | 1 | 0 | 1 | 1 | 0 | 0 |
+| L2 dec-vt220 | 88.5% (23/26) | 78.8% (26/33) | 33 | 23 | 3 | 0 | 0 | 7 | 0 | 0 |
+| cumulative L1–L2 | 86.1% (31/36) | 81.8% (36/44) | 44 | 31 | 4 | 0 | 1 | 8 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1412,7 +1411,45 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T194711Z-5690`: single cold capture · no level limit · 13 behaviours
+- Run `2026-12-21T042128Z-eb24`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
+- secondary device attributes (DA2): `>65;800;0c`
+- version (XTVERSION): `contour 0.8.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("1200;DejaVu Sans Mono;auto;auto;auto;emoji"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-12-20T073429Z-5257`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
+- secondary device attributes (DA2): `>65;800;0c`
+- version (XTVERSION): `contour 0.8.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("1200;DejaVu Sans Mono;auto;auto;auto;emoji"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- terminal's own plain text copy: `:contour`
+- : `"┘┐┌└┼─├┤┴┬│£"`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums. Character set checks use a text copy because the stored code alone cannot identify the displayed character.
+- For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.
+- The reader accepts printable ASCII. For character set tests that allow a grid check, it can also read eleven line-drawing characters and the pound sign after verifying their values and widths with literal UTF-8.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-12-19T194711Z-5690`: single cold capture · no level limit · 9 behaviours
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
 - version (XTVERSION): `contour 0.8.0`

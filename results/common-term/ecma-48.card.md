@@ -223,9 +223,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T151543Z-bc36`, primary cold run of a paired acquisition, recorded 2026-12-19T15:15:43Z.
+- Run `2026-12-21T001705Z-08cd`, primary cold run of a paired acquisition, recorded 2026-12-21T00:17:05Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -797,9 +797,9 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Erasing from the cursor to the end of the screen on common-term in an isolated X11 window (test demo)](../media/86/8655a8753fe5c8330ee3b1e29ca0f2d876d7b728c5a00aa53b6a8ed5f7f3e2c6.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -807,14 +807,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ed-zero-erases-to-end-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T151543Z-bc36`, primary cold run of a paired acquisition, recorded 2026-12-19T15:15:43Z.
+- Run `2026-12-21T001705Z-08cd`, primary cold run of a paired acquisition, recorded 2026-12-21T00:17:05Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -827,9 +826,9 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Erasing from the top of the screen to the cursor on common-term in an isolated X11 window (test demo)](../media/e8/e8103b271964be1006c62b7443c60df33f51aec793696ae23e590a3bfd5f6051.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -837,14 +836,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T151543Z-bc36`, primary cold run of a paired acquisition, recorded 2026-12-19T15:15:43Z.
+- Run `2026-12-21T001705Z-08cd`, primary cold run of a paired acquisition, recorded 2026-12-21T00:17:05Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -857,9 +855,9 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Clearing the whole screen on common-term in an isolated X11 window (test demo)](../media/6b/6b4b5f2a3d1c826d5abab23bbb87dd3df294d8dc58dd07097fe890d280e93b27.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -867,14 +865,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ed-two-erases-whole-screen/README.md)
 
-<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅, `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T151543Z-bc36`, primary cold run of a paired acquisition, recorded 2026-12-19T15:15:43Z.
+- Run `2026-12-21T001705Z-08cd`, primary cold run of a paired acquisition, recorded 2026-12-21T00:17:05Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -887,9 +884,9 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Erasing from the cursor to the end of the row on common-term in an isolated X11 window (test demo)](../media/56/569134581dd3e06f58ce59539b3b228c0739c0d85a6c40ff5d8e0f76314189a5.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -897,14 +894,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
 
-<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T151543Z-bc36`, primary cold run of a paired acquisition, recorded 2026-12-19T15:15:43Z.
+- Run `2026-12-21T001705Z-08cd`, primary cold run of a paired acquisition, recorded 2026-12-21T00:17:05Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -917,9 +913,9 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Erasing from the start of the row to the cursor on common-term in an isolated X11 window (test demo)](../media/7d/7db6be7318319c05f287d00bd93e2cab3c6cf4532532dc5a4ce5ac01c58df929.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -927,14 +923,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/el-one-erases-from-start-of-line/README.md)
 
-<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T151543Z-bc36`, primary cold run of a paired acquisition, recorded 2026-12-19T15:15:43Z.
+- Run `2026-12-21T001705Z-08cd`, primary cold run of a paired acquisition, recorded 2026-12-21T00:17:05Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -947,9 +942,9 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Erasing the whole row on common-term in an isolated X11 window (test demo)](../media/00/00d3fa9a0e6a5c8d0521caba790fcf01b8ef740b8fadfdbc6600f8763f3139d9.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -957,14 +952,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
 
-<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#demo` ✅, `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T151543Z-bc36`, primary cold run of a paired acquisition, recorded 2026-12-19T15:15:43Z.
+- Run `2026-12-21T001705Z-08cd`, primary cold run of a paired acquisition, recorded 2026-12-21T00:17:05Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -977,9 +971,9 @@ A program can blank out a given number of characters from the cursor onwards, wi
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, and on row 7 ten characters were erased starting at column 20. Row 7 shows 19 E, a gap of 10 blanks, then the remaining 31 E, which have not moved; the other rows are complete. When erasing fails, row 7 has no gap; when the gap has the wrong width, the E after it start in the wrong place or the letters after the gap have moved left.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Blanking out a few characters on common-term in an isolated X11 window (test demo)](../media/3b/3b9c51456b26c2a94b4ef91a444f55e12f6887bb78bf590a6872e0fcf02e1c4b.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -987,14 +981,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ech-erases-characters-at-cursor/README.md)
 
-<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅</sub>
+<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T151543Z-bc36`, primary cold run of a paired acquisition, recorded 2026-12-19T15:15:43Z.
+- Run `2026-12-21T001705Z-08cd`, primary cold run of a paired acquisition, recorded 2026-12-21T00:17:05Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1019,9 +1012,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T151543Z-bc36`, primary cold run of a paired acquisition, recorded 2026-12-19T15:15:43Z.
+- Run `2026-12-21T001705Z-08cd`, primary cold run of a paired acquisition, recorded 2026-12-21T00:17:05Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1545,7 +1538,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T151543Z-bc36`: primary cold run of a paired acquisition · no level limit · 17 behaviours
+- Run `2026-12-21T001705Z-08cd`: primary cold run of a paired acquisition · no level limit · 9 behaviours
+- device attributes (DA1): `?1;2c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level inferred from DA1 (not a declared claim): Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T151543Z-bc36`: primary cold run of a paired acquisition · no level limit · 15 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`
@@ -1593,7 +1602,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T102355Z-ee32`: primary cold run of a paired acquisition · no level limit · 10 behaviours
+- Run `2026-12-19T102355Z-ee32`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`

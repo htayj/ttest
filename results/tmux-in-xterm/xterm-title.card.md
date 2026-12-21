@@ -8,6 +8,8 @@ The newest results recorded outcomes for 4 behaviours: 4 unsupported.
 
 <sub>ttest scorecard · terminal `tmux-in-xterm` 3.8 · standard `xterm-title`</sub>
 
+Scope: cross-check only; this terminal does not declare this claim.
+
 This card covers all 4 behaviours in [XTerm window and icon titles (OSC 0/1/2, title stack, title modes)](../../library/README.md#xterm-title).
 
 ## Summary
@@ -27,7 +29,7 @@ A program can give the terminal window a title, the text the desktop shows in th
 
 **What you should see:** The window title was set to ttest-title and the terminal was then asked what its title is. The line "Terminal answered:" must read ESC \] l t t e s t - t i t l e ESC \\, like the line "Correct answer:" above it: the small letter l marks a window title. Another title means it was not set; "(no answer)" means the terminal does not report its title, so the setting could not be checked.
 
-![Setting the window title on tmux inside xterm (test demo)](../media/b2/b21ec6c95707f5b72e82cdb302298d81b3f05de399881752d147fe3d74f48320.png)
+![Setting the window title on tmux inside xterm (test demo)](../media/9b/9b5b539f448a771a715f162bd3b45186d86dc6b41f46d79dd6da2edfb483d586.png)
 
 **What went wrong**
 
@@ -42,9 +44,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T100906Z-c129`, reference run, recorded 2026-12-19T10:09:06Z.
+- Run `2026-12-20T072051Z-aaae`, single session with resets between cases, recorded 2026-12-20T07:20:51Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Legacy capture: rendering environment unpinned.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c9bee01b15aebb52c1e35da9ce90c7e96fa79e86ac82de32666c5c7ccae8ab4.
 - Note from test `xterm-title/title/osc-two-sets-window-title#reported`: no reply before the sentinel
 - Note from test `xterm-title/title/osc-two-sets-window-title#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -59,7 +61,7 @@ Besides the window title, a terminal keeps a second, shorter name for when the w
 
 **What you should see:** Both names were set to ttest-both in one go, then the terminal was asked for each. For the icon name the line "Terminal answered:" must read ESC \] L t t e s t - b o t h ESC \\ (capital L), and for the window title ESC \] l t t e s t - b o t h ESC \\ (small l), each matching the "Correct answer:" line above it. A different name on either line means only one of the two was set; "(no answer)" means the terminal does not report the name.
 
-![Setting the window title and the icon name together on tmux inside xterm (test demo)](../media/c6/c661b9a4e2009ae2bc0730cefb128764d0e61d0b3848834939bc933aaa02bcf3.png)
+![Setting the window title and the icon name together on tmux inside xterm (test demo)](../media/08/088fed222df8dbcb2ed4a83748579f5b738a58531e91664ad078179c352e996e.png)
 
 **What went wrong**
 
@@ -75,9 +77,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T100906Z-c129`, reference run, recorded 2026-12-19T10:09:06Z.
+- Run `2026-12-20T072051Z-aaae`, single session with resets between cases, recorded 2026-12-20T07:20:51Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Legacy capture: rendering environment unpinned.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c9bee01b15aebb52c1e35da9ce90c7e96fa79e86ac82de32666c5c7ccae8ab4.
 - Note from test `xterm-title/title/osc-zero-sets-title-and-icon-label#icon-label`: no reply before the sentinel
 - Note from test `xterm-title/title/osc-zero-sets-title-and-icon-label#window-title`: no reply before the sentinel
 - Note from test `xterm-title/title/osc-zero-sets-title-and-icon-label#demo`: no reply before the sentinel
@@ -93,7 +95,7 @@ A program that changes the window title, such as an editor showing the file name
 
 **What you should see:** The title was set to ttest-first and saved, then changed to ttest-second, then the saved one was put back. Asked in between, the terminal must answer ESC \] l t t e s t - s e c o n d ESC \\; asked at the end, ESC \] l t t e s t - f i r s t ESC \\. Each "Terminal answered:" line must match the "Correct answer:" line above it. If the last answer still says ttest-second, the saved title was not put back; "(no answer)" means the terminal does not report its title.
 
-![Saving the window title and putting it back later on tmux inside xterm (test demo)](../media/40/40f5c9a9c56f9e03716f8584820340fa247d37ccfee6cd7ed8bf5f7b4e50ee26.png)
+![Saving the window title and putting it back later on tmux inside xterm (test demo)](../media/30/300145ab9839d5d87872c4c5fa373834b4e712ac8fa46e5a575a843b15d5a789.png)
 
 **What went wrong**
 
@@ -108,9 +110,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T100906Z-c129`, reference run, recorded 2026-12-19T10:09:06Z.
+- Run `2026-12-20T072051Z-aaae`, single session with resets between cases, recorded 2026-12-20T07:20:51Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Legacy capture: rendering environment unpinned.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c9bee01b15aebb52c1e35da9ce90c7e96fa79e86ac82de32666c5c7ccae8ab4.
 - Note from test `xterm-title/title/title-stack-push-and-pop#pop-restores`: no reply before the sentinel
 - Note from test `xterm-title/title/title-stack-push-and-pop#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -125,7 +127,7 @@ A window title can contain characters that would confuse a program reading the t
 
 **What you should see:** The title was set to abc. With the hexadecimal setting on, asking for the title must give ESC \] l 6 1 6 2 6 3 ESC \\ (61, 62 and 63 are the codes of a, b and c); with it off again, ESC \] l a b c ESC \\. Each "Terminal answered:" line must match the "Correct answer:" line above it. Plain abc in the first answer means the setting was ignored; "(no answer)" means the terminal does not report its title.
 
-![Getting the window title back as hexadecimal digits on tmux inside xterm (test demo)](../media/fc/fcc9430b27489f64a4eeac165540b76e250dfea84e3e0ed8f09a7b768bd07f57.png)
+![Getting the window title back as hexadecimal digits on tmux inside xterm (test demo)](../media/a7/a734a7c9fe045cbc59ec32f9fa73775a1899700f73f1d260ca28059d4fa2bedf.png)
 
 **What went wrong**
 
@@ -141,9 +143,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T100906Z-c129`, reference run, recorded 2026-12-19T10:09:06Z.
+- Run `2026-12-20T072051Z-aaae`, single session with resets between cases, recorded 2026-12-20T07:20:51Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Legacy capture: rendering environment unpinned.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c9bee01b15aebb52c1e35da9ce90c7e96fa79e86ac82de32666c5c7ccae8ab4.
 - Note from test `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#hex-report`: no reply before the sentinel
 - Note from test `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#status-report`: DECRQSS cannot report this setting
 - Note from test `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#demo`: no reply before the sentinel
@@ -187,7 +189,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T100906Z-c129`: reference run · no level limit · 4 behaviours
+- Run `2026-12-20T072051Z-aaae`: single session with resets between cases · no level limit · 4 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -198,7 +200,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
-- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3629692)`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 770121)`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.

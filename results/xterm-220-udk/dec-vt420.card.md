@@ -172,9 +172,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T231003Z-64dd`, single cold capture, recorded 2026-12-19T23:10:03Z.
+- Run `2026-12-21T044631Z-835a`, primary cold run of a paired acquisition, recorded 2026-12-21T04:46:31Z.
 - Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ec43b48174e7b86992ea9d15a8beff81f91c9e763cecd2ee8044e97a1ea142ea.
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 15bc1d28c3c2ce34dc6639a6de300affab7b15442f070da7d2cd5aec6ffcfa2d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -219,6 +219,12 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on xterm with a VT220 programmable keyboard (test demo)](../media/94/949667f84d6415ea8c9758a28641be9fa89345f40b34bf5c3a915d0cf2f51ed1.png)
 
+Screen measurements for test relative-line <img src="../media/0b/0ba6ec6168d4b258124e51a76de26e69861e2993263e4e80c92e3ce620d07749.png" alt="cursor on a space" width="240"> <img src="../media/96/969edb91e698d46254dde1ac4824afa2cb703930e4184aa3658b5c4817a0c88e.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
+
+Screen measurements for test clamped-to-region <img src="../media/59/5925f01cbf89316944bcdac0920f53d68f9ee5affe4c8b29cef250987d4e2fd0.png" alt="cursor on a space" width="240"> <img src="../media/62/62858c812c1fb05af0daa10ebec4ea5a4076a5cac5b978a8c558305efc0a3aa6.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/80/80d6a75b6648cf4c40f88f39be8e8144d32a221dbb6caeeb88493d7b382bf882.png" alt="before reading the screen" width="240"> <img src="../media/80/80d6a75b6648cf4c40f88f39be8e8144d32a221dbb6caeeb88493d7b382bf882.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/3b/3b88ca4e5e658bd2e054b60fcf0a932094e857ace14f5bb1c6bb097a8a97bfc6.png" alt="cursor on a space" width="240"> <img src="../media/be/be44b3e841e54d8e9a10384840975da8c478820d470302199d8fdfcf71a68068.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/31/31d4402ec7ac41988afe078b58bd68616205499ad61fde6a280876374e3f0385.png" alt="before reading the screen" width="240"> <img src="../media/31/31d4402ec7ac41988afe078b58bd68616205499ad61fde6a280876374e3f0385.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -229,12 +235,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T231003Z-64dd`, single cold capture, recorded 2026-12-19T23:10:03Z.
+- Run `2026-12-21T044631Z-835a`, primary cold run of a paired acquisition, recorded 2026-12-21T04:46:31Z.
 - Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ec43b48174e7b86992ea9d15a8beff81f91c9e763cecd2ee8044e97a1ea142ea.
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Readback: printed screen contents; cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 15bc1d28c3c2ce34dc6639a6de300affab7b15442f070da7d2cd5aec6ffcfa2d.
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -249,6 +253,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on xterm with a VT220 programmable keyboard (test demo)](../media/6e/6eca16a6c9fb3f2fdeb6878ec804754879238a8c114975c01099768d1be1d074.png)
 
+Screen measurements for test home-of-region <img src="../media/87/8717f217d75d780e159805f2e760e1dd87f76384330f16dd553ab9b67a985a88.png" alt="cursor on a space" width="240"> <img src="../media/00/00d086d1b550e7bf203489885602d57aa328b3f61108d89992b107ec48406ce4.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/70/70a896e21687e76dc60f926d91c0ca18f29710a2806fa66f0a3cd0782daf0069.png" alt="cursor on a space" width="240"> <img src="../media/b6/b6c44d377b9e76e9261817d7dd0329d7fc62a51b27d24d698cbcb0d6385bf737.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/56/56f9fe934e7ce27cd2fc4758121f8f91813c6d213b3fbc40cf73c45f70b0db6b.png" alt="cursor on a space" width="240"> <img src="../media/65/65893038a935d060e72b76db46cafaf3bdecd7c5b5201ebd5945708f8c52af5f.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/02/0259ee6d586e714f2767bb29c52674c59dda26cc76ecccf6d68169d212fc3626.png" alt="cursor on a space" width="240"> <img src="../media/d0/d03b07c557e6461a8f538afb9b36d93246acb67a3cb7958c4a31163c14d294a1.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/61/61b4ed9dbf45d5257a57ac4159af33c3a7356931638d2c03decab6997097e876.png" alt="before reading the screen" width="240"> <img src="../media/61/61b4ed9dbf45d5257a57ac4159af33c3a7356931638d2c03decab6997097e876.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -259,13 +271,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T231003Z-64dd`, single cold capture, recorded 2026-12-19T23:10:03Z.
+- Run `2026-12-21T044631Z-835a`, primary cold run of a paired acquisition, recorded 2026-12-21T04:46:31Z.
 - Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ec43b48174e7b86992ea9d15a8beff81f91c9e763cecd2ee8044e97a1ea142ea.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 15bc1d28c3c2ce34dc6639a6de300affab7b15442f070da7d2cd5aec6ffcfa2d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1678,7 +1686,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T231003Z-64dd`: single cold capture · no level limit · 10 behaviours
+- Run `2026-12-21T044631Z-835a`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
+- secondary device attributes (DA2): `>1;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-19T231003Z-64dd`: single cold capture · no level limit · 7 behaviours
 - device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`

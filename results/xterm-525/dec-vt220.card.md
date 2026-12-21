@@ -196,9 +196,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T233503Z-2a6e`, single cold capture, recorded 2026-12-19T23:35:03Z.
+- Run `2026-12-21T045051Z-48f0`, primary cold run of a paired acquisition, recorded 2026-12-21T04:50:51Z.
 - Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6840a298cce8a3df11ab152243f4375ddd396864a98dafcfc75f63816c9e9cc0.
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6bd0b103a898b9657d1b579ed6c7c403507479af5248e90633ffd96b5703a2fa.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -211,6 +211,8 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
+![Switching the main character set on xterm acting as a colour VT525 (test demo)](../media/d3/d3ccfd5ed8316a5b108b3eb982709fa6736779ca0fdacf32420dbcacbfcf8d90.png)
+
 ![Switching the main character set on xterm acting as a colour VT525, enlarged (test designate-special-graphics)](../media/16/16a4c1fdc93b92c2711fad5dac95ea8f5f1f2dac59a7c79b619cc0183904249b.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
@@ -218,8 +220,6 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 ![Switching the main character set on xterm acting as a colour VT525, enlarged (test designate-ascii-again)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-![Switching the main character set on xterm acting as a colour VT525 (test demo)](../media/c2/c23577b68b50a9cde169a283cf790216d41fc9e1286aa143d2b94119b31d150c.png)
 
 Whole-screen captures for test designate-special-graphics: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e9/e9ff7532ab44cf26a6bf9e06e8d25898471d2fb3c7a63db47caa125942b36e3a.png" alt="Whole screen with the reference characters added" width="240">.
 
@@ -234,16 +234,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
-<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T033827Z-42cd`, primary cold run of a paired acquisition, recorded 2026-12-20T03:38:27Z.
+- Run `2026-12-21T072505Z-5701`, primary cold run of a paired acquisition, recorded 2026-12-21T07:25:05Z.
 - Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c94c063f40937a40ca8a58269e53f90b3f3261d83d1bc9c8a6db7f88b8d3481.
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6266e89e596e1402e8b16fd5c0509dfdeecd3ed205c2de7dc3130117d2872b01.
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -256,6 +255,8 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
+![Flipping between the two character sets on xterm acting as a colour VT525 (test demo)](../media/32/3246e10a168b6ec39cae83cb3411453c38fbfef57f2a85e27549cbac7127e86c.png)
+
 ![Flipping between the two character sets on xterm acting as a colour VT525, enlarged (test so-then-si)](../media/25/25e4b84b4981868bad8abaa0960236c8349144a78e96713ffcc4adf22da7f2a0.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
@@ -263,8 +264,6 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 ![Flipping between the two character sets on xterm acting as a colour VT525, enlarged (test shift-lasts)](../media/0f/0fcc05be0e724fb02cd1d82cd85cf9dcb2a19863b736e806ef29ae64b25aeefd.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-![Flipping between the two character sets on xterm acting as a colour VT525 (test demo)](../media/85/85ba0318a7a9b85d7a3b32436a7d79f4a3daec64ea439fd1ac7c10385118b7cc.png)
 
 Whole-screen captures for test so-then-si: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/85/859911c4ef39da8895ff495b60cf1f71e0526b9646b29de21aab8e5af5d756f2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/9d/9d78ae091ba224fff30c371a6d6cd4923f43efb1a0b1fa1e1ed2639610cb9227.png" alt="Whole screen with the reference characters added" width="240">.
 
@@ -279,16 +278,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T033827Z-42cd`, primary cold run of a paired acquisition, recorded 2026-12-20T03:38:27Z.
+- Run `2026-12-21T072505Z-5701`, primary cold run of a paired acquisition, recorded 2026-12-21T07:25:05Z.
 - Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c94c063f40937a40ca8a58269e53f90b3f3261d83d1bc9c8a6db7f88b8d3481.
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6266e89e596e1402e8b16fd5c0509dfdeecd3ed205c2de7dc3130117d2872b01.
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -333,6 +331,12 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a colour VT525 (test demo)](../media/94/949667f84d6415ea8c9758a28641be9fa89345f40b34bf5c3a915d0cf2f51ed1.png)
 
+Screen measurements for test relative-line <img src="../media/b1/b1c5bd60e3c9930055389c2e9d1a2da5c9a49bf055af553cd75a84922e8f0a5d.png" alt="cursor on a space" width="240"> <img src="../media/1f/1fd9962fefe05a751c169f06eb495940d936aa304bae0cf4bc74d5bf54a55861.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
+
+Screen measurements for test clamped-to-region <img src="../media/c2/c24bea835e74793a094444f85be5788c81354b28af2c51447ef971e75ea21fe9.png" alt="cursor on a space" width="240"> <img src="../media/ec/ec7a658d52d1c2dc87fad90a5d7936efddf5de50748ea01966f13a3c850b3e57.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/80/80d6a75b6648cf4c40f88f39be8e8144d32a221dbb6caeeb88493d7b382bf882.png" alt="before reading the screen" width="240"> <img src="../media/80/80d6a75b6648cf4c40f88f39be8e8144d32a221dbb6caeeb88493d7b382bf882.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/17/1739d154e2009b12d18793ed74bfd154c337f5cfb3853a34db684066afd1c42b.png" alt="cursor on a space" width="240"> <img src="../media/a0/a09dcfd410d30b7a53bfd58c4229e1c1127a9b34dede4b84ce424a6436fd5f00.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/31/31d4402ec7ac41988afe078b58bd68616205499ad61fde6a280876374e3f0385.png" alt="before reading the screen" width="240"> <img src="../media/31/31d4402ec7ac41988afe078b58bd68616205499ad61fde6a280876374e3f0385.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -343,12 +347,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T233503Z-2a6e`, single cold capture, recorded 2026-12-19T23:35:03Z.
+- Run `2026-12-21T045051Z-48f0`, primary cold run of a paired acquisition, recorded 2026-12-21T04:50:51Z.
 - Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6840a298cce8a3df11ab152243f4375ddd396864a98dafcfc75f63816c9e9cc0.
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Readback: printed screen contents; cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6bd0b103a898b9657d1b579ed6c7c403507479af5248e90633ffd96b5703a2fa.
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -391,6 +393,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on xterm acting as a colour VT525 (test demo)](../media/6e/6eca16a6c9fb3f2fdeb6878ec804754879238a8c114975c01099768d1be1d074.png)
 
+Screen measurements for test home-of-region <img src="../media/74/74b8db6928b710e423540e9864b8b7fc2e78e06e1f730bf5e90cc8e06db075b6.png" alt="cursor on a space" width="240"> <img src="../media/37/37cf532e9bc1abc403db031a345ec13e3f94ffc33e04bbc38f6a588935c2e843.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/f0/f0e677d954076e8bf0fb6d290b621ca579c4861f9c3357ddd13ac454d125581e.png" alt="cursor on a space" width="240"> <img src="../media/c6/c60635aaf870986ee9ff3645072f4315aff2cceafcc2b61cb01aecc00a2da5bf.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/63/63f5fe2207d3dba7ef6242e16eabe825f34e0083b6afde26968bcf8a5e59f844.png" alt="cursor on a space" width="240"> <img src="../media/87/870055d5a51c8cce1ce52512a0ddfb7f371288afc0d7501f39d96b5a67e111a3.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/97/97145dee61ff39561989baf32406855fe7fd2170d70d55e17a65d8ad8b2d478a.png" alt="cursor on a space" width="240"> <img src="../media/5b/5bb2dad0332c467fa964a3d5fd5cfb4716039db9505ef8ce35a6324db7726afb.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/61/61b4ed9dbf45d5257a57ac4159af33c3a7356931638d2c03decab6997097e876.png" alt="before reading the screen" width="240"> <img src="../media/61/61b4ed9dbf45d5257a57ac4159af33c3a7356931638d2c03decab6997097e876.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -401,13 +411,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T233503Z-2a6e`, single cold capture, recorded 2026-12-19T23:35:03Z.
+- Run `2026-12-21T045051Z-48f0`, primary cold run of a paired acquisition, recorded 2026-12-21T04:50:51Z.
 - Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6840a298cce8a3df11ab152243f4375ddd396864a98dafcfc75f63816c9e9cc0.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6bd0b103a898b9657d1b579ed6c7c403507479af5248e90633ffd96b5703a2fa.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1446,6 +1452,46 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-21T072505Z-5701`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>65;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:refused`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- terminal's own plain text copy: `:xterm`
+- : `:utf-8`
+- : `"┘┐┌└┼─├┤┴┬│£"`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
+- For these xterm character checks, ttest reads the visible rows from a private screen print. It verifies literal UTF-8 line-drawing characters and a pound sign against plain ASCII, then checks a cleared screen.
+- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
+- Run `2026-12-21T045051Z-48f0`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>65;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:refused`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-20T033827Z-42cd`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
@@ -1465,7 +1511,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
-- Run `2026-12-19T233503Z-2a6e`: single cold capture · no level limit · 10 behaviours
+- Run `2026-12-19T233503Z-2a6e`: single cold capture · no level limit · 7 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
 - version (XTVERSION): `XTerm(412)`

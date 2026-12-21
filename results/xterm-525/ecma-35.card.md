@@ -33,6 +33,8 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
+![Switching the main character set on xterm acting as a colour VT525 (test demo)](../media/d3/d3ccfd5ed8316a5b108b3eb982709fa6736779ca0fdacf32420dbcacbfcf8d90.png)
+
 ![Switching the main character set on xterm acting as a colour VT525, enlarged (test designate-special-graphics)](../media/16/16a4c1fdc93b92c2711fad5dac95ea8f5f1f2dac59a7c79b619cc0183904249b.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
@@ -45,8 +47,6 @@ Whole-screen captures for test designate-special-graphics: before the test <img 
 
 Whole-screen captures for test designate-ascii-again: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bb/bb2f76b20be1333eca4c25093e26b5ca3510ac8dd317748bd451a798177e1149.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/d6/d67629989438f7b52e0095f56b331cbab8251adf8367b22e076a60819b484461.png" alt="Whole screen with the reference characters added" width="240">.
 
-![Switching the main character set on xterm acting as a colour VT525 (test demo)](../media/d3/d3ccfd5ed8316a5b108b3eb982709fa6736779ca0fdacf32420dbcacbfcf8d90.png)
-
 - Test *designate-special-graphics*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
 - Test *designate-ascii-again*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
 
@@ -56,16 +56,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
-<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T032835Z-8d10`, primary cold run of a paired acquisition, recorded 2026-12-20T03:28:35Z.
+- Run `2026-12-21T072521Z-5c83`, primary cold run of a paired acquisition, recorded 2026-12-21T07:25:21Z.
 - Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c94c063f40937a40ca8a58269e53f90b3f3261d83d1bc9c8a6db7f88b8d3481.
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6266e89e596e1402e8b16fd5c0509dfdeecd3ed205c2de7dc3130117d2872b01.
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -77,6 +76,8 @@ The picture has not been compared with an approved picture for this terminal.
 The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time. Loading it changes nothing on its own; the terminal switches to it only when the program sends the "shift out" control. Programs load G1 once at start-up and then flip between the two sets cheaply.
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
+
+![Loading the second character set does not switch to it on xterm acting as a colour VT525 (test demo)](../media/d6/d6f1284b740e1950141129c859ca388933df0a0018a2701ab89a49539dc5077b.png)
 
 ![Loading the second character set does not switch to it on xterm acting as a colour VT525, enlarged (test no-effect-before-so)](../media/57/57418a0a2dd082ac132810a16eccc6b8eae59b1ba602eef28c78948ea0593457.png)
 
@@ -90,8 +91,6 @@ Whole-screen captures for test no-effect-before-so: before the test <img src="..
 
 Whole-screen captures for test effect-after-so: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e9/e9ff7532ab44cf26a6bf9e06e8d25898471d2fb3c7a63db47caa125942b36e3a.png" alt="Whole screen with the reference characters added" width="240">.
 
-![Loading the second character set does not switch to it on xterm acting as a colour VT525 (test demo)](../media/d6/d6f1284b740e1950141129c859ca388933df0a0018a2701ab89a49539dc5077b.png)
-
 - Test *no-effect-before-so*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
 - Test *effect-after-so*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
 
@@ -101,16 +100,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
-<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T032835Z-8d10`, primary cold run of a paired acquisition, recorded 2026-12-20T03:28:35Z.
+- Run `2026-12-21T072521Z-5c83`, primary cold run of a paired acquisition, recorded 2026-12-21T07:25:21Z.
 - Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c94c063f40937a40ca8a58269e53f90b3f3261d83d1bc9c8a6db7f88b8d3481.
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6266e89e596e1402e8b16fd5c0509dfdeecd3ed205c2de7dc3130117d2872b01.
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -122,6 +120,8 @@ The picture has not been compared with an approved picture for this terminal.
 With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. The switch stays in effect for every following character, so a program can draw a whole frame and then return to text with two single-byte controls.
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
+
+![Flipping between the two character sets on xterm acting as a colour VT525 (test demo)](../media/32/3246e10a168b6ec39cae83cb3411453c38fbfef57f2a85e27549cbac7127e86c.png)
 
 ![Flipping between the two character sets on xterm acting as a colour VT525, enlarged (test so-then-si)](../media/25/25e4b84b4981868bad8abaa0960236c8349144a78e96713ffcc4adf22da7f2a0.png)
 
@@ -135,8 +135,6 @@ Whole-screen captures for test so-then-si: before the test <img src="../media/12
 
 Whole-screen captures for test shift-lasts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/05/05b7d02a66f77f3aef2771d14c8901a495a58deb1a396a0b2d2370048d26081e.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/0c/0c59e4aae8c03d75157c6bee7d45792666df0a56d49683fca64239ae82d5bf07.png" alt="Whole screen with the reference characters added" width="240">.
 
-![Flipping between the two character sets on xterm acting as a colour VT525 (test demo)](../media/32/3246e10a168b6ec39cae83cb3411453c38fbfef57f2a85e27549cbac7127e86c.png)
-
 - Test *so-then-si*: The cells the test wrote look exactly like this terminal's own ─q, pixel for pixel, and not like its qq or its ──. The ─q was also checked against the pinned font.
 - Test *shift-lasts*: The rows the test wrote look exactly like this terminal's own ─── / │, pixel for pixel, and not like its qqq / x. The ─── / │ was also checked against the pinned font.
 
@@ -146,16 +144,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T032835Z-8d10`, primary cold run of a paired acquisition, recorded 2026-12-20T03:28:35Z.
+- Run `2026-12-21T072521Z-5c83`, primary cold run of a paired acquisition, recorded 2026-12-21T07:25:21Z.
 - Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c94c063f40937a40ca8a58269e53f90b3f3261d83d1bc9c8a6db7f88b8d3481.
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6266e89e596e1402e8b16fd5c0509dfdeecd3ed205c2de7dc3130117d2872b01.
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -167,6 +164,8 @@ The picture has not been compared with an approved picture for this terminal.
 Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else. Programs load the set once and rely on it staying loaded.
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
+
+![Switching sets does not forget what was loaded on xterm acting as a colour VT525 (test demo)](../media/37/37b4cb1a746b2beedda5e56ebec51326f293b8d70b3b38cecb4eed1cbedfeba3.png)
 
 ![Switching sets does not forget what was loaded on xterm acting as a colour VT525, enlarged (test after-several-shifts)](../media/11/11e730bc102df79d8b3c47f3cc866d52c4595cd5cb6371e27927137d70ead427.png)
 
@@ -180,8 +179,6 @@ Whole-screen captures for test after-several-shifts: before the test <img src=".
 
 Whole-screen captures for test until-redesignated: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/90/9026193a597de18861768044eab6c48951e123861347603329c56833d3d3fd92.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/2d/2df437a689390816b79e7cf3ad33da8a8c1a54ea64f5c5c236e1987c65e37488.png" alt="Whole screen with the reference characters added" width="240">.
 
-![Switching sets does not forget what was loaded on xterm acting as a colour VT525 (test demo)](../media/37/37b4cb1a746b2beedda5e56ebec51326f293b8d70b3b38cecb4eed1cbedfeba3.png)
-
 - Test *after-several-shifts*: The cell the test wrote looks exactly like this terminal's own ─, pixel for pixel, and not like its q. The ─ was also checked against the pinned font.
 - Test *until-redesignated*: The cell the test wrote looks exactly like this terminal's own q, pixel for pixel, and not like its ─. The q was also checked against the pinned font.
 
@@ -191,16 +188,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
-<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
+<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#demo` ✅, `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T032835Z-8d10`, primary cold run of a paired acquisition, recorded 2026-12-20T03:28:35Z.
+- Run `2026-12-21T072521Z-5c83`, primary cold run of a paired acquisition, recorded 2026-12-21T07:25:21Z.
 - Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c94c063f40937a40ca8a58269e53f90b3f3261d83d1bc9c8a6db7f88b8d3481.
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6266e89e596e1402e8b16fd5c0509dfdeecd3ed205c2de7dc3130117d2872b01.
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: glyph comparison
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: glyph comparison
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -413,45 +409,29 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-21T072521Z-5c83`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>65;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:refused`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- terminal's own plain text copy: `:xterm`
+- : `:utf-8`
+- : `"┘┐┌└┼─├┤┴┬│£"`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
+- For these xterm character checks, ttest reads the visible rows from a private screen print. It verifies literal UTF-8 line-drawing characters and a pound sign against plain ASCII, then checks a cleared screen.
+- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
 - Run `2026-12-20T032835Z-8d10`: primary cold run of a paired acquisition · no level limit · 8 behaviours
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>65;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:refused`
-- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
-- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
-- Run `2026-12-19T232746Z-dec4`: single cold capture · no level limit · 1 behaviour
-- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>65;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:refused`
-- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
-- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
-- Run `2026-12-19T121743Z-e14c`: single session with resets between cases · no level limit · 3 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
 - version (XTVERSION): `XTerm(412)`

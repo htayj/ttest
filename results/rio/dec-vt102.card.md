@@ -284,9 +284,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -475,9 +475,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Note from test `ecma-48/edit/dch-deletes-characters#by-count`: Readback: screen grid
 - Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: Readback: screen grid
 - Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: cursor position report (CPR)
@@ -501,13 +501,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/edit/il-inserts-blank-lines/README.md)
 
-<sub>`ecma-48/edit/il-inserts-blank-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ✅, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ✅, `ecma-48/edit/il-inserts-blank-lines#demo` ✅</sub>
+<sub>`ecma-48/edit/il-inserts-blank-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ✅, `ecma-48/edit/il-inserts-blank-lines#demo` ✅, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -528,13 +528,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/edit/dl-deletes-lines/README.md)
 
-<sub>`ecma-48/edit/dl-deletes-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dl-deletes-lines#by-count` ✅, `ecma-48/edit/dl-deletes-lines#no-parameter` ✅, `ecma-48/edit/dl-deletes-lines#demo` ✅</sub>
+<sub>`ecma-48/edit/dl-deletes-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dl-deletes-lines#by-count` ✅, `ecma-48/edit/dl-deletes-lines#demo` ✅, `ecma-48/edit/dl-deletes-lines#no-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -561,9 +561,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: Readback: screen grid
 - Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: Readback: screen grid
 - Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: cursor position report (CPR)
@@ -593,10 +593,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -623,10 +622,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -653,10 +651,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -683,10 +680,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -713,10 +709,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -743,10 +738,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -771,9 +765,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1348,30 +1342,29 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![The VT52 erase to the end of the screen on Rio in an isolated X11 window (test demo)](../media/13/13076ca5dfad7acfd464e050d7fed7b7c937db380701eb7bf57c44006ccba973.png)
 
 **What went wrong**
 
+- Test *erases*: expected row 5 to read “abcdefghi”; row 5 read “abcdefghijkl”; expected row 6 to read “”; row 6 read “gone$)”
 - Test *cursor-stays*: expected the terminal to report the cursor at row 5, column 10; it reported row 1, column 3
 - Test *demo*: expected the terminal to report the cursor at row 9, column 40; it reported row 4, column 71
-
-**Why this could not be scored**
-
-- Test *erases*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/erase/esc-j-erases-to-end-of-screen/README.md)
 
-<sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · status draft · tests `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays` ❌, `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` ❔, `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo` ❌</sub>
+<sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · status draft · tests `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` ❌, `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays` ❌, `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T003506Z-1dec`, primary cold run of a paired acquisition, recorded 2026-12-19T00:35:06Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
+- Run `2026-12-20T075851Z-2f21`, primary cold run of a paired acquisition, recorded 2026-12-20T07:58:51Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 75cfe5bad1f0b3f69db526ce0f902e7c120dd8e9f85b028b18c969abac04c422.
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays`: reprobed after DECSCL: level 2
-- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
 - Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo`: reprobed after DECSCL: level 2
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1385,30 +1378,29 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![The VT52 erase to the end of the line on Rio in an isolated X11 window (test demo)](../media/8c/8c5ad658ecdb1c5ca65e8ff04505944675b5c1fc5bab175c5933f9335f9befdb.png)
 
 **What went wrong**
 
+- Test *erases*: expected row 5 to read “abcdefghi”; row 5 read “abcdefghijkl”; expected row 6 to read “keep”; row 6 read “keep$)”
 - Test *cursor-stays*: expected the terminal to report the cursor at row 5, column 10; it reported row 1, column 3
 - Test *demo*: expected the terminal to report the cursor at row 6, column 40; it reported row 8, column 2
-
-**Why this could not be scored**
-
-- Test *erases*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/erase/esc-k-erases-to-end-of-line/README.md)
 
-<sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · status draft · tests `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays` ❌, `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` ❔, `dec-vt52/erase/esc-k-erases-to-end-of-line#demo` ❌</sub>
+<sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · status draft · tests `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` ❌, `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays` ❌, `dec-vt52/erase/esc-k-erases-to-end-of-line#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T003506Z-1dec`, primary cold run of a paired acquisition, recorded 2026-12-19T00:35:06Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
+- Run `2026-12-20T075851Z-2f21`, primary cold run of a paired acquisition, recorded 2026-12-20T07:58:51Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 75cfe5bad1f0b3f69db526ce0f902e7c120dd8e9f85b028b18c969abac04c422.
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays`: reprobed after DECSCL: level 2
-- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
 - Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`: reprobed after DECSCL: level 2
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1524,9 +1516,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1658,20 +1650,21 @@ When a program moves the cursor right by more columns than are left on the line,
 
 ![Moving the cursor right stops at the right edge on Rio in an isolated X11 window (test demo)](../media/2f/2ffe10e343559029a1d098d8e304bf3aee28be746e5840424c9c5a9a33e84389.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/cuf-stops-at-right-margin/README.md)
 
-<sub>`dec-vt100/cursor/cuf-stops-at-right-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cuf-stops-at-right-margin#from-start-of-line` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#near-the-edge` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cuf-stops-at-right-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cuf-stops-at-right-margin#demo` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#from-start-of-line` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#near-the-edge` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T014840Z-ac81`, primary cold run of a paired acquisition, recorded 2026-12-19T01:48:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/cursor/cuf-stops-at-right-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1686,20 +1679,21 @@ When a program moves the cursor left by more columns than there are, the termina
 
 ![Moving the cursor left stops at the left edge on Rio in an isolated X11 window (test demo)](../media/5c/5c7dac80ae81199774e48cc49f23eb54abd6b0bb8ac7218c6a1964cc5ad8a88b.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/cub-stops-at-left-margin/README.md)
 
-<sub>`dec-vt100/cursor/cub-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cub-stops-at-left-margin#far-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#just-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cub-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cub-stops-at-left-margin#demo` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#far-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#just-past-the-edge` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T014840Z-ac81`, primary cold run of a paired acquisition, recorded 2026-12-19T01:48:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/cursor/cub-stops-at-left-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1714,20 +1708,21 @@ DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" mo
 
 ![A cursor move of zero steps moves one step on Rio in an isolated X11 window (test demo)](../media/56/5636f9db72283cc11b5dd5a73b4d69472a1d4e4429eab52c0d941a51c1e19955.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-treat-zero-as-one/README.md)
 
-<sub>`dec-vt100/cursor/cursor-moves-treat-zero-as-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuu-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cud-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuf-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cub-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cursor-moves-treat-zero-as-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuu-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cud-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuf-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cub-zero` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T014840Z-ac81`, primary cold run of a paired acquisition, recorded 2026-12-19T01:48:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1754,10 +1749,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1772,20 +1766,21 @@ Backspace moves the cursor one place to the left. In the first column there is n
 
 ![Backspace in the first column stays put on Rio in an isolated X11 window (test demo)](../media/19/192c3872153ae973242670001cf3d8f2f390f90a53ab2db9fe99d1796ff4e39a.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/bs-stops-at-left-margin/README.md)
 
-<sub>`dec-vt100/cursor/bs-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/bs-stops-at-left-margin#at-column-one` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#several-past-the-edge` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#demo` ✅</sub>
+<sub>`dec-vt100/cursor/bs-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/bs-stops-at-left-margin#demo` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#at-column-one` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#several-past-the-edge` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T014840Z-ac81`, primary cold run of a paired acquisition, recorded 2026-12-19T01:48:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/cursor/bs-stops-at-left-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1800,21 +1795,21 @@ Two old printer controls, vertical tab and form feed, mean "skip to the next mar
 
 ![Vertical tab and form feed act as a line feed on Rio in an isolated X11 window (test demo)](../media/a3/a3a9ce57914e15fd9308f3a16dd8919bd6c6852dfd2591679b69e044a2a615c2.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/vt-and-ff-act-as-line-feed/README.md)
 
-<sub>`dec-vt100/cursor/vt-and-ff-act-as-line-feed` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/vt-and-ff-act-as-line-feed#vt` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo` ✅</sub>
+<sub>`dec-vt100/cursor/vt-and-ff-act-as-line-feed` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#vt` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T014840Z-ac81`, primary cold run of a paired acquisition, recorded 2026-12-19T01:48:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1829,20 +1824,21 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 ![Saving and restoring the cursor position on Rio in an isolated X11 window (test demo)](../media/2b/2bebed837053744e96a8ba44c78bbddb530109f3cff468cc394327b5d7cd2ebc.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-cursor-position/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-cursor-position` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-cursor-position#restores-position` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#after-writing` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-cursor-position` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-cursor-position#demo` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#restores-position` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#after-writing` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T012338Z-31f1`, primary cold run of a paired acquisition, recorded 2026-12-19T01:23:38Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/cursor/decsc-saves-cursor-position#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1922,20 +1918,21 @@ A program can erase everything after the cursor, or everything before it, to cle
 
 ![Erasing part of the screen leaves the cursor where it is on Rio in an isolated X11 window (test demo)](../media/67/67a5d16dbe1a7c4a8cc71a7dab2e8abf49825da03005023f42762d49d5346032.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/erase/ed-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt100/erase/ed-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-leaves-cursor-in-place#ed-default` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-zero` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-one` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt100/erase/ed-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-leaves-cursor-in-place#demo` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-default` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-zero` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-one` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T012338Z-31f1`, primary cold run of a paired acquisition, recorded 2026-12-19T01:23:38Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/erase/ed-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1950,20 +1947,21 @@ Clearing the whole screen on a DEC terminal does not send the cursor to the top-
 
 ![Clearing the whole screen does not move the cursor on Rio in an isolated X11 window (test demo)](../media/d5/d5d5c3ebaf3fa85f064673e357a8c99dc493348d79ec0d831a8862114e7bcd01.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/erase/ed-two-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt100/erase/ed-two-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-two-leaves-cursor-in-place#mid-screen` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#last-line` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt100/erase/ed-two-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#mid-screen` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#last-line` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T012338Z-31f1`, primary cold run of a paired acquisition, recorded 2026-12-19T01:23:38Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1978,20 +1976,21 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 
 ![Erasing part of a line leaves the cursor where it is on Rio in an isolated X11 window (test demo)](../media/fc/fc752b954132f50911e911fa3fb8c62e82d476a0a40f5a840b9d80642b1b024a.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/erase/el-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt100/erase/el-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/el-leaves-cursor-in-place#el-zero` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-one` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-two` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt100/erase/el-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/el-leaves-cursor-in-place#demo` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-zero` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-one` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-two` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T012338Z-31f1`, primary cold run of a paired acquisition, recorded 2026-12-19T01:23:38Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/erase/el-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2447,10 +2446,16 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
+Screen measurements for test home-of-region <img src="../media/02/02f96fe8ad3d08d4af5a41882b9bfb61e8e9fd85853892e20d73cbb67851a6b6.png" alt="cursor on a space" width="240"> <img src="../media/41/4147cf702720173af7c9ba2a2a54a015c22513994f6ebc37c725cae3489ca0f8.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="before reading the screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/75/75b33dbbfa888ce6d44281ee2c45a03b7a46ae48f52fb8daab8a4726ee9cadf0.png" alt="cursor on a space" width="240"> <img src="../media/d7/d7032e3ec253d7fe506ed7ffcbfe1dda853e10a4143bff09a986378775147533.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="before reading the screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="after reading the screen" width="240">
+
 ![Cursor reports inside a scrolling region (origin mode) on Rio in an isolated X11 window (test demo)](../media/a5/a5d22b402c8fd10c6fa4c7e5f7c069e790c9f1854ece537b3427eaa2a35ad052.png)
 
 **What went wrong**
 
+- Test *home-of-region*: expected the cursor at row 5, column 1; the cursor was at row 1, column 1
+- Test *after-margin-clamp*: expected the cursor at row 5, column 1; the cursor was at row 1, column 1
 - Test *after-relative-motion*: expected the terminal to report the cursor at row 3, column 4; it reported row 7, column 4
 - Test *demo*: expected an answer like `ESC [ 3 ; 4 R`; it answered `ESC [ 7 ; 4 R`
 
@@ -2460,15 +2465,13 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#demo` ❌</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T014840Z-ac81`, primary cold run of a paired acquisition, recorded 2026-12-19T01:48:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2537,6 +2540,8 @@ The full-reset command puts the terminal back as it was at power-on: the screen 
 
 **What you should see:** The screen was reset with a scrolling region (rows 5 to 10) and origin mode on; afterwards this explanation was drawn and the letter A written after a jump to row 99. A covers the dot at the start of the bottom row. When the region or origin mode survives the reset, A lands on row 10 or is mixed into the explanation, and the dot stays visible.
 
+Screen measurements for test margins-and-origin <img src="../media/28/281c0644e3f46cbdd78d8ec482fd865a2818d2a39e37aa63b4909c1ec3e6a057.png" alt="cursor on a space" width="240"> <img src="../media/b0/b00dbd8aff9ccbb27b7d0aa88be4ec1a1baa0ab272fa5a7e46c50d3f36efd18e.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/17/178d5acfc247c115df31bf1561dac90f207812552e6bc41a648060029f86ef3d.png" alt="before reading the screen" width="240"> <img src="../media/17/178d5acfc247c115df31bf1561dac90f207812552e6bc41a648060029f86ef3d.png" alt="after reading the screen" width="240">
+
 ![A full reset removes the scrolling region on Rio in an isolated X11 window (test demo)](../media/81/81491491fdfe000984b65e810c4cf3da4c25d2b7795b3325baa10f6bdbf4247f.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -2549,11 +2554,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T012338Z-31f1`, primary cold run of a paired acquisition, recorded 2026-12-19T01:23:38Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2583,9 +2586,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2640,9 +2643,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2735,20 +2738,21 @@ With the terminal's new-line setting off, index moves the cursor straight down o
 
 ![Index: moving down one row on Rio in an isolated X11 window (test demo)](../media/93/9379570d817191c729e0d4d534c1b74fb1a98eb6ed94d1d8d30f43a0b2a51139.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-moves-down-one-line/README.md)
 
-<sub>`dec-vt100/scroll/ind-moves-down-one-line` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-moves-down-one-line#one-step` ✅, `dec-vt100/scroll/ind-moves-down-one-line#two-steps` ✅, `dec-vt100/scroll/ind-moves-down-one-line#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-moves-down-one-line` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-moves-down-one-line#demo` ✅, `dec-vt100/scroll/ind-moves-down-one-line#one-step` ✅, `dec-vt100/scroll/ind-moves-down-one-line#two-steps` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T010040Z-f680`, primary cold run of a paired acquisition, recorded 2026-12-19T01:00:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/scroll/ind-moves-down-one-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2763,20 +2767,21 @@ When the cursor is on the last row of the scrolling region and the program moves
 
 ![Moving down at the bottom of the region keeps the cursor there on Rio in an isolated X11 window (test demo)](../media/bb/bb54dd3171fdebc39a40c12644d79d0a5c8e4d7f238211b8de61d93f6606ba4d.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-stays-on-bottom-margin/README.md)
 
-<sub>`dec-vt100/scroll/ind-stays-on-bottom-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-stays-on-bottom-margin#ind` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#nel` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#lf` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#screen-bottom` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-stays-on-bottom-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-stays-on-bottom-margin#demo` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#ind` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#nel` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#lf` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#screen-bottom` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T010040Z-f680`, primary cold run of a paired acquisition, recorded 2026-12-19T01:00:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/scroll/ind-stays-on-bottom-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2799,14 +2804,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2821,20 +2825,21 @@ Reverse index moves the cursor up one row. When the cursor is already on the fir
 
 ![Moving up at the top of the region keeps the cursor there on Rio in an isolated X11 window (test demo)](../media/f2/f263874a62d214bcc8054adca6bd3130c4757b8f263bd054495cb5052cd277dc.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-stays-on-top-margin/README.md)
 
-<sub>`dec-vt100/scroll/ri-stays-on-top-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ri-stays-on-top-margin#at-top-margin` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#screen-top` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ri-stays-on-top-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ri-stays-on-top-margin#demo` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#at-top-margin` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#screen-top` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T010040Z-f680`, primary cold run of a paired acquisition, recorded 2026-12-19T01:00:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/scroll/ri-stays-on-top-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2861,10 +2866,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2879,22 +2883,21 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 ![Outside the scrolling region nothing scrolls on Rio in an isolated X11 window (test demo)](../media/19/1954d21532a305479e8d614b47ddc6b993ff398d0e9bbd35636996d39a385cf6.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/index-outside-region-never-scrolls/README.md)
 
-<sub>`dec-vt100/scroll/index-outside-region-never-scrolls` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ind-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#demo` ✅</sub>
+<sub>`dec-vt100/scroll/index-outside-region-never-scrolls` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#demo` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ind-below-region` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T010040Z-f680`, primary cold run of a paired acquisition, recorded 2026-12-19T01:00:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2977,6 +2980,8 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 ![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test demo)](../media/bb/bbea3d71063aa45b419cf53c690f2b3d0a3f34c032b64197bbc9be73ee366b30.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 **Why this could not be scored**
 
 - Test *el*: the test could not read the screen attributes this check needs
@@ -2986,16 +2991,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T010040Z-f680`, primary cold run of a paired acquisition, recorded 2026-12-19T01:00:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum, :grid-attributes
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3010,21 +3014,25 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 ![A tab past the last tab stop stops at the right edge on Rio in an isolated X11 window (test demo)](../media/2c/2c5fd0f745f89ca879e18c3135efe3a2eaa8eb03815701b6eae5c405e9140af6.png)
 
+Screen measurements for test never-wraps <img src="../media/a2/a2af192796384b7bf9508b4f03ba411ed4b9e6b12ffa955063b5739c7ffc5ce5.png" alt="cursor on a space" width="240"> <img src="../media/b9/b9145a8e584c8e069d37efc22642fc50a466733ed2ebb3286747510bb062fa4d.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/35/35e5798162903a81980d8a0830854e1ef53502222a06f61f229021e5121adc41.png" alt="before reading the screen" width="240"> <img src="../media/35/35e5798162903a81980d8a0830854e1ef53502222a06f61f229021e5121adc41.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/f8/f854b45cf24ac869e6696fffff93338a5393355b1e57fb0761a1d04dd59f9709.png" alt="cursor on a space" width="240"> <img src="../media/4e/4e0ac6abc514756320ba002060ba8860da6c50b7b6d3a0089d99cc7b9ec79a84.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/2c/2c5fd0f745f89ca879e18c3135efe3a2eaa8eb03815701b6eae5c405e9140af6.png" alt="before reading the screen" width="240"> <img src="../media/2c/2c5fd0f745f89ca879e18c3135efe3a2eaa8eb03815701b6eae5c405e9140af6.png" alt="after reading the screen" width="240">
+
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/tabs/ht-stops-at-last-column/README.md)
 
-<sub>`dec-vt100/tabs/ht-stops-at-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/tabs/ht-stops-at-last-column#no-stops` ✅, `dec-vt100/tabs/ht-stops-at-last-column#past-last-stop` ✅, `dec-vt100/tabs/ht-stops-at-last-column#never-wraps` ✅, `dec-vt100/tabs/ht-stops-at-last-column#demo` ✅</sub>
+<sub>`dec-vt100/tabs/ht-stops-at-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/tabs/ht-stops-at-last-column#never-wraps` ✅, `dec-vt100/tabs/ht-stops-at-last-column#demo` ✅, `dec-vt100/tabs/ht-stops-at-last-column#no-stops` ✅, `dec-vt100/tabs/ht-stops-at-last-column#past-last-stop` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T010040Z-f680`, primary cold run of a paired acquisition, recorded 2026-12-19T01:00:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/tabs/ht-stops-at-last-column#never-wraps`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/tabs/ht-stops-at-last-column#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3049,12 +3057,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T014840Z-ac81`, primary cold run of a paired acquisition, recorded 2026-12-19T01:48:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#advance`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#mid-screen`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3079,13 +3084,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T010040Z-f680`, primary cold run of a paired acquisition, recorded 2026-12-19T01:00:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3100,21 +3101,21 @@ Changing the text style, for example switching reverse video off, does not move 
 
 ![Changing the text style keeps a waiting wrap on Rio in an isolated X11 window (test demo)](../media/16/16b590cabe169f5013a47cdae9b5cc537d50fd8d12390736420b9ff5ecda3fbf.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-survives-sgr/README.md)
 
-<sub>`dec-vt100/wrap/pending-wrap-survives-sgr` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-on-and-off` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#demo` ✅</sub>
+<sub>`dec-vt100/wrap/pending-wrap-survives-sgr` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#demo` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-on-and-off` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T010040Z-f680`, primary cold run of a paired acquisition, recorded 2026-12-19T01:00:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3129,21 +3130,21 @@ With automatic wrapping switched off, text that runs past the right edge does no
 
 ![With wrapping off, the last column is overwritten on Rio in an isolated X11 window (test demo)](../media/d9/d96db70e47a1fbf212bed9587002c58cc46c0b4a4a761898a95d4f1587a7b9da.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-reset-overwrites-last-column/README.md)
 
-<sub>`dec-vt100/wrap/decawm-reset-overwrites-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-reset-overwrites-last-column#overwrites` ✅, `dec-vt100/wrap/decawm-reset-overwrites-last-column#long-line` ✅, `dec-vt100/wrap/decawm-reset-overwrites-last-column#demo` ✅</sub>
+<sub>`dec-vt100/wrap/decawm-reset-overwrites-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-reset-overwrites-last-column#overwrites` ✅, `dec-vt100/wrap/decawm-reset-overwrites-last-column#demo` ✅, `dec-vt100/wrap/decawm-reset-overwrites-last-column#long-line` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T010040Z-f680`, primary cold run of a paired acquisition, recorded 2026-12-19T01:00:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt100/wrap/decawm-reset-overwrites-last-column#overwrites`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/wrap/decawm-reset-overwrites-last-column#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3162,22 +3163,22 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 **What went wrong**
 
-- Test *past-line-end*: expected row 3 to read “ABCD”; row 3 was blank
 - Test *near-right-edge*: expected the cell at row 3, column 77 to hold “B”; the cell at row 3, column 77 held an empty cell
+- Test *past-line-end*: expected row 3 to read “ABCD”; row 3 was blank
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/edit/dch-clamps-at-line-end/README.md)
 
-<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ❌, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ❌, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ❌, `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ❌, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: Readback: screen grid
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: Readback: screen grid
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: Readback: screen grid
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3229,13 +3230,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/dch-il-dl-zero-means-one/README.md)
 
-<sub>`dec-vt102/edit/dch-il-dl-zero-means-one` · status draft · tests `dec-vt102/edit/dch-il-dl-zero-means-one#dch` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#il` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#dl` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-il-dl-zero-means-one` · status draft · tests `dec-vt102/edit/dch-il-dl-zero-means-one#dch` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#dl` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#il` ✅, `dec-vt102/edit/dch-il-dl-zero-means-one#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: Readback: screen grid
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -3293,14 +3294,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3323,14 +3323,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
-- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3355,14 +3354,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T014840Z-ac81`, primary cold run of a paired acquisition, recorded 2026-12-19T01:48:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3389,9 +3383,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T135602Z-a987`, single session with resets between cases, recorded 2026-12-19T13:56:02Z.
+- Run `2026-12-21T090229Z-1630`, primary cold run of a paired acquisition, recorded 2026-12-21T09:02:29Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 130d02e74ece0a5b5e93409f6e6bd74df2f49536ee1019f5bdcfee7dd1fd7d58.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: Readback: screen grid
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: Readback: screen grid
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: cursor position report (CPR)
@@ -3608,21 +3602,22 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 ![A full reset turns insert mode off on Rio in an isolated X11 window (test demo)](../media/44/44e260df28562399be68860ae8ccb04e477503695165e28bf3dc1d72008acef7.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt102/reset/ris-resets-insert-mode/README.md)
 
-<sub>`dec-vt102/reset/ris-resets-insert-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ✅, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
+<sub>`dec-vt102/reset/ris-resets-insert-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/reset/ris-resets-insert-mode#demo` ✅, `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T014840Z-ac81`, primary cold run of a paired acquisition, recorded 2026-12-19T01:48:40Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
+- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
 - Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: Readback: mode report (DECRQM)
-- Note from test `dec-vt102/reset/ris-resets-insert-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3684,13 +3679,12 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T135602Z-a987`: single session with resets between cases · no level limit · 23 behaviours
+- Run `2026-12-21T090229Z-1630`: primary cold run of a paired acquisition · no level limit · 23 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`
 - screen size: 24 rows × 80 columns, found by asking the window size
 - DEC level claimed on the wire: Level 2
-- terminal's own plain text copy: `:rio`
 - mode report (DECRQM): `:answered`
 - setting report (DECRQSS): `:unanswered`
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
@@ -3700,9 +3694,42 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-21T062631Z-6b6a`: primary cold run of a paired acquisition · no level limit · 34 behaviours
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T075851Z-2f21`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:rio`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.
-- Run `2026-12-19T014840Z-ac81`: primary cold run of a paired acquisition · no level limit · 27 behaviours
+- Run `2026-12-19T014840Z-ac81`: primary cold run of a paired acquisition · no level limit · 22 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`
@@ -3734,7 +3761,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T010040Z-f680`: primary cold run of a paired acquisition · no level limit · 25 behaviours
+- Run `2026-12-19T010040Z-f680`: primary cold run of a paired acquisition · no level limit · 22 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`
@@ -3750,7 +3777,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T003506Z-1dec`: primary cold run of a paired acquisition · no level limit · 32 behaviours
+- Run `2026-12-19T003506Z-1dec`: primary cold run of a paired acquisition · no level limit · 26 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`

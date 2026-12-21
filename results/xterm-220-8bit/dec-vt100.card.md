@@ -2,7 +2,7 @@
 
 xterm set to identify itself as a DEC VT220, in an 80×24 window, with UTF-8 disabled so raw eight-bit control bytes work. It stands in for a real VT220, which ttest cannot run.
 
-The newest results counted 13 behaviours: 5 pass, 3 fail, 1 unsupported, 4 unobservable. 4 more were measured only in part and are not counted. Of the unobservable ones: 1 blocked by another check, 3 not checked yet.
+The newest results counted 13 behaviours: 5 pass, 4 fail, 1 unsupported, 3 unobservable. 4 more were measured only in part and are not counted. Of the unobservable ones: 1 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 2 verified; 3 verified-provisional; 4 awaiting re-verification; 8 draft.</sub>
 
@@ -17,11 +17,11 @@ This card covers 13 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | outcome | behaviour | what it means |
 |---|---|---|
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set.<br>*Not all required rows were checked.* |
+| ❌ fail | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
 | ✅ pass | [Moving the cursor up stops at the top of the scrolling region](#dec-vt100-cursor-cuu-stops-at-top-margin) | When a program moves the cursor up by more rows than there are, the terminal stops it instead of wrapping around or scrolling. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*The test could not determine which glyph the terminal drew.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*Not all required rows were checked.* |
 | ✅ pass | [Arrow keys switch their reports](#dec-vt100-keyboard-decckm-selects-cursor-encoding) | The four arrow keys send cursor movements in normal mode and application reports in application mode. |
 | ❌ fail | [The keypad can send application reports](#dec-vt100-keyboard-deckpam-selects-application-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. |
 | ❌ fail | [The keypad returns to numbers](#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting numeric mode. |
@@ -54,9 +54,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T025203Z-17d8`, primary cold run of a paired acquisition, recorded 2026-12-20T02:52:03Z.
+- Run `2026-12-21T072550Z-6cba`, primary cold run of a paired acquisition, recorded 2026-12-21T07:25:50Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 933af30d312f22b13a60b873aff857b86ca26af30d3bbdcd01feea1fd7b5e2b4.
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c05bee0ae83eb31aabe13fcb794c29d300a692c0059f321271d4dd01fb703dce.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -69,31 +69,29 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
+Screen measurements for test line-pieces <img src="../media/30/30d959f32390c962fe7f9914dcec959854a024138e95687d493f10260fb8e1c7.png" alt="cursor on a space" width="240"> <img src="../media/61/617c323a65da238b409e0eb8caac5b282d06cd627cb5d4133f04f559e992d84a.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/36/36d625d5def40d001238c12e95bba9b2c2f71d119cd2f372e4c46f9167009fc5.png" alt="before reading the screen" width="240"> <img src="../media/36/36d625d5def40d001238c12e95bba9b2c2f71d119cd2f372e4c46f9167009fc5.png" alt="after reading the screen" width="240">
+
 *No screenshot was captured for this behaviour in this run.*
 
 1 required case still lack a current result. This partial selection cannot establish a pass.
 
-**Why this could not be scored**
-
-- Test *line-pieces*: the test could not determine which glyph the terminal drew
-
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ❔, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T025203Z-17d8`, primary cold run of a paired acquisition, recorded 2026-12-20T02:52:03Z.
+- Run `2026-12-21T072550Z-6cba`, primary cold run of a paired acquisition, recorded 2026-12-21T07:25:50Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 933af30d312f22b13a60b873aff857b86ca26af30d3bbdcd01feea1fd7b5e2b4.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: screen grid read through the screen print route; screen print cannot read U+2518; Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c05bee0ae83eb31aabe13fcb794c29d300a692c0059f321271d4dd01fb703dce.
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: screen grid
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 
 </details>
 
 <a id="dec-vt100-charset-scs-uk-set-shows-pound"></a>
 
-## ❔ The British character set shows a pound sign for #
+## ❌ The British character set shows a pound sign for #
 
 The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. British users and programs written for them select it so that prices come out right.
 
@@ -101,26 +99,28 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 ![The British character set shows a pound sign for # on xterm acting as an eight-bit VT220 (test demo)](../media/1f/1f20aceb873b3c15c25ff78c3349d3149f8106aa84c28dfbc339d4dea32bd413.png)
 
-**Why this could not be scored**
+Screen measurements for test pound <img src="../media/17/17639028942b28687083f27364f241e79c728e0213b0c8a1069b5eaf4ffe7b76.png" alt="cursor on a space" width="240"> <img src="../media/7b/7be582a2814a7aa2908594c0432c862db2d0651925f6d92955d8a07e208fdedf.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/bb/bb70574e0e84f513188892f4ba1b58a7b6027e7a5cfd495e535c71c95f8f1310.png" alt="before reading the screen" width="240"> <img src="../media/bb/bb70574e0e84f513188892f4ba1b58a7b6027e7a5cfd495e535c71c95f8f1310.png" alt="after reading the screen" width="240">
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+Screen measurements for test demo <img src="../media/a6/a61c37ec8eebf477b4189956fc952e0e8ddcb0d2bf369e4dfa0df03fcb9cf94a.png" alt="cursor on a space" width="240"> <img src="../media/c1/c1daf48e372fed759520f5122c8c8250ded4335e048a3ba80bd70cc1592dd19b.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/92/929fe3f22549f2ed90c8ea2ed7ccfe2ab1a91dfa603752f5bea4934bb62c0bd1.png" alt="before reading the screen" width="240"> <img src="../media/92/929fe3f22549f2ed90c8ea2ed7ccfe2ab1a91dfa603752f5bea4934bb62c0bd1.png" alt="after reading the screen" width="240">
 
-- Test *pound*: the test could not determine which glyph the terminal drew
-- Test *demo*: the test could not determine which glyph the terminal drew
+**What went wrong**
+
+- Test *pound*: expected row 3 to read “£1£”; row 3 read “#1#”
+- Test *demo*: expected row 6 to read “£1ABC”; row 6 read “#1ABC”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❔, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ❔</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❌, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T150746Z-1801`, primary cold run of a paired acquisition, recorded 2026-12-19T15:07:46Z.
+- Run `2026-12-21T072550Z-6cba`, primary cold run of a paired acquisition, recorded 2026-12-21T07:25:50Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4a9502006b6e7fda634396c1df815e537ab7e58eab5da4d283e441560353a28b.
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: screen grid read through the screen print route; screen print cannot read U+00A3; Readback: screen grid read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: screen grid read through the screen print route; screen print cannot read U+00A3; Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c05bee0ae83eb31aabe13fcb794c29d300a692c0059f321271d4dd01fb703dce.
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: screen grid
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -191,24 +191,22 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
+Screen measurements for test restores-line-drawing <img src="../media/a1/a125c6f5f5d761db03f6820b28c3a89a3dc4695dc253a7f98b72c54734c4561d.png" alt="cursor on a space" width="240"> <img src="../media/76/7606e737c37ae71a5e012c599e1826bcdde24b41885f2c00776ae235bd108663.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/38/38ff28b116b4957d9042538a746d086d1119cdd5d03eae8a73234b0f668b5257.png" alt="before reading the screen" width="240"> <img src="../media/38/38ff28b116b4957d9042538a746d086d1119cdd5d03eae8a73234b0f668b5257.png" alt="after reading the screen" width="240">
+
 *No screenshot was captured for this behaviour in this run.*
 
 1 required case still lack a current result. This partial selection cannot establish a pass.
 
-**Why this could not be scored**
-
-- Test *restores-line-drawing*: the test could not determine which glyph the terminal drew
-
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ❔, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T025203Z-17d8`, primary cold run of a paired acquisition, recorded 2026-12-20T02:52:03Z.
+- Run `2026-12-21T072550Z-6cba`, primary cold run of a paired acquisition, recorded 2026-12-21T07:25:50Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 933af30d312f22b13a60b873aff857b86ca26af30d3bbdcd01feea1fd7b5e2b4.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: screen grid read through the screen print route; screen print cannot read U+2500; Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c05bee0ae83eb31aabe13fcb794c29d300a692c0059f321271d4dd01fb703dce.
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: screen grid
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 
 </details>
@@ -572,8 +570,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | — (5/9, n<10) | 69.2% (9/13) | 13 | 5 | 3 | 0 | 1 | 4 | 0 | 0 |
-| dec-vt100 (own) | — (4/8, n<10) | 66.7% (8/12) | 12 | 4 | 3 | 0 | 1 | 4 | 0 | 0 |
+| dec-vt100 | 50% (5/10) | 76.9% (10/13) | 13 | 5 | 4 | 0 | 1 | 3 | 0 | 0 |
+| dec-vt100 (own) | — (4/9, n<10) | 75% (9/12) | 12 | 4 | 4 | 0 | 1 | 3 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
@@ -592,7 +590,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-20T025203Z-17d8`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- Run `2026-12-21T072550Z-6cba`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
+- secondary device attributes (DA2): `>1;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-20T025203Z-17d8`: primary cold run of a paired acquisition · no level limit · 6 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -611,24 +627,6 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-19T223810Z-c88a`: single cold capture · no level limit · 3 behaviours
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
-- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T150746Z-1801`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`

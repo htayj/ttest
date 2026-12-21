@@ -2,15 +2,15 @@
 
 Ghostty GUI running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 13 behaviours: 2 pass, 4 fail, 1 unsupported, 6 unobservable. 4 more were measured only in part and are not counted. Of the unobservable ones: 4 blocked by another check, 2 not checked yet.
+The newest results counted 16 behaviours: 5 pass, 4 fail, 1 unsupported, 6 unobservable. 2 more were measured only in part and are not counted. Of the unobservable ones: 4 blocked by another check, 2 not checked yet.
 
-<sub>Verification of the rules themselves: 3 verified; 2 verified-provisional; 8 awaiting re-verification; 4 draft.</sub>
+<sub>Verification of the rules themselves: 3 verified; 3 verified-provisional; 8 awaiting re-verification; 4 draft.</sub>
 
 <sub>ttest scorecard · terminal `ghostty` 1.4.0 · standard `dec-vt100`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 13 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). 4 more were measured only in part and are not counted. The remaining 91 have not been run on Ghostty GUI in an isolated X11 window for this card. 3 cannot be run on this route: [Arrow keys switch their reports](../../library/dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md), [The keypad can send application reports](../../library/dec-vt100/keyboard/deckpam-selects-application-keypad/README.md), [The keypad returns to numbers](../../library/dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) (The X11 test setup can send a key press but cannot confirm that Ghostty received it). Excluded from passed/total.
+This card covers 16 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). 2 more were measured only in part and are not counted. The remaining 90 have not been run on Ghostty GUI in an isolated X11 window for this card. 3 cannot be run on this route: [Arrow keys switch their reports](../../library/dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md), [The keypad can send application reports](../../library/dec-vt100/keyboard/deckpam-selects-application-keypad/README.md), [The keypad returns to numbers](../../library/dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) (The X11 test setup can send a key press but cannot confirm that Ghostty received it). Excluded from passed/total.
 
 ## Summary
 
@@ -19,9 +19,10 @@ This card covers 13 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
 | ❌ fail | [The VT52 jump to a row and column](#dec-vt52-cursor-esc-y-addresses-line-and-column) | The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. |
 | ⏸️ blocked by another check | [A VT52 jump past the edge keeps that coordinate](#dec-vt52-cursor-esc-y-ignores-out-of-range-values), [Leaving VT52 mode](#dec-vt52-modes-esc-less-than-returns-to-ansi-mode) | Not scored: they rely on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-addresses-line-and-column), which came out fail on this terminal. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set.<br>*Not all required rows were checked.* |
+| ✅ pass | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set. |
+| ✅ pass | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*Not all required rows were checked.* |
+| ✅ pass | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. |
 | ❌ fail | [Double-width lines hold half as many characters](#dec-vt100-lines-decdwl-halves-line-width) | A DEC terminal can show a whole line in characters twice as wide, for headings. |
 | ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
 | ❌ fail | [Switching between 80 and 132 columns](#dec-vt100-modes-deccolm-selects-column-count) | A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. |
@@ -53,9 +54,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T201903Z-a7ee`, single cold capture, recorded 2026-12-19T20:19:03Z.
+- Run `2026-12-20T074128Z-239e`, primary cold run of a paired acquisition, recorded 2026-12-20T07:41:28Z.
 - Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 95c942d1893c3bfe4b6970dc398f5dc6b5095fd8f34fdad301fa1a98ee709ed8.
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment f3e4fe881edbf19aca72fa5e43ae5d6b80eb2508b52384098eeed552f884647f.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -152,28 +153,58 @@ It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-a
 
 <a id="dec-vt100-charset-special-graphics-draws-lines"></a>
 
-## ❔ Drawing boxes with the line-drawing characters
+## ✅ Drawing boxes with the line-drawing characters
 
 DEC terminals have a line-drawing character set. After switching to it, some lowercase letters appear as pieces of lines and corners, which programs use to draw boxes, menus and tables. A terminal that gets the mapping wrong draws broken frames or plain letters.
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on Ghostty GUI in an isolated X11 window (test demo)](../media/f8/f892ba602351f89858b81d631016f2815c0c799d810802df553710aabc4197c9.png)
-
-2 required cases still lack a current result. This partial selection cannot establish a pass.
+![Drawing boxes with the line-drawing characters on Ghostty GUI in an isolated X11 window (test demo)](../media/78/7893911f3f7485568359a3f31379d9f8eb170693e6c8a4bd375c2f2ea530af63.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110951Z-950d`, single session with resets between cases, recorded 2026-12-19T11:09:51Z.
+- Run `2026-12-20T074128Z-239e`, primary cold run of a paired acquisition, recorded 2026-12-20T07:41:28Z.
 - Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b998c2b1614396a04b261dc041bf7abf22f4457294e2f084db6656e8a4d902c1.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#demo`: checksum route cannot read U+250C
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment f3e4fe881edbf19aca72fa5e43ae5d6b80eb2508b52384098eeed552f884647f.
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: screen grid
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt100-charset-scs-uk-set-shows-pound"></a>
+
+## ✅ The British character set shows a pound sign for #
+
+The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. British users and programs written for them select it so that prices come out right.
+
+**What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
+
+![The British character set shows a pound sign for # on Ghostty GUI in an isolated X11 window (test demo)](../media/15/153ef335fce16b38ffff3d42e47c12a6ff44384d3d28a374c4cbabbca63b006c.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
+
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-20T074128Z-239e`, primary cold run of a paired acquisition, recorded 2026-12-20T07:41:28Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment f3e4fe881edbf19aca72fa5e43ae5d6b80eb2508b52384098eeed552f884647f.
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: screen grid
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -210,28 +241,29 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-cursor-decsc-saves-character-set"></a>
 
-## ❔ Saving and restoring the character set
+## ✅ Saving and restoring the character set
 
 The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. A program can switch to plain letters to write a label and return to drawing lines just by restoring.
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on Ghostty GUI in an isolated X11 window (test demo)](../media/61/619b1d38f439534f1207168f2c3a712c7cb816f918692d763ef9e48b0065b28c.png)
-
-2 required cases still lack a current result. This partial selection cannot establish a pass.
+![Saving and restoring the character set on Ghostty GUI in an isolated X11 window (test demo)](../media/77/77a06275c8da1e84ecdea8093abee3217d8da298be46130d49207b4f1529191c.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110951Z-950d`, single session with resets between cases, recorded 2026-12-19T11:09:51Z.
+- Run `2026-12-20T074128Z-239e`, primary cold run of a paired acquisition, recorded 2026-12-20T07:41:28Z.
 - Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b998c2b1614396a04b261dc041bf7abf22f4457294e2f084db6656e8a4d902c1.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#demo`: checksum route cannot read U+2500
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment f3e4fe881edbf19aca72fa5e43ae5d6b80eb2508b52384098eeed552f884647f.
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: screen grid
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -565,8 +597,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | — (2/7, n<10) | 53.8% (7/13) | 13 | 2 | 4 | 0 | 1 | 6 | 0 | 0 |
-| dec-vt100 (own) | — (1/5, n<10) | 55.6% (5/9) | 9 | 1 | 3 | 0 | 1 | 4 | 0 | 0 |
+| dec-vt100 | 50% (5/10) | 62.5% (10/16) | 16 | 5 | 4 | 0 | 1 | 6 | 0 | 0 |
+| dec-vt100 (own) | — (4/8, n<10) | 66.7% (8/12) | 12 | 4 | 3 | 0 | 1 | 4 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/1, n<10) | 33.3% (1/3) | 3 | 0 | 1 | 0 | 0 | 2 | 0 | 0 |
 
@@ -586,6 +618,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-20T074128Z-239e`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?62;22;52c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `ghostty 1.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-12-20T012326Z-6a25`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
@@ -603,7 +652,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-12-19T201903Z-a7ee`: single cold capture · no level limit · 7 behaviours
+- Run `2026-12-19T201903Z-a7ee`: single cold capture · no level limit · 6 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`
@@ -637,7 +686,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-12-19T110951Z-950d`: single session with resets between cases · no level limit · 8 behaviours
+- Run `2026-12-19T110951Z-950d`: single session with resets between cases · no level limit · 6 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`

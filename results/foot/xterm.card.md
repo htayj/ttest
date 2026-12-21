@@ -214,20 +214,21 @@ When a long command wraps onto a second line, deleting characters with backspace
 
 ![Backspacing from the start of a line into the line above on foot on an isolated Wayland display (test demo)](../media/6b/6bb392c5461eef314d5c5f326a2e135c01e310bea63a0eac84377fc5d7ffffab.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line/README.md)
 
-<sub>`xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line` · status Awaiting re-verification (recorded: verified) · tests `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#back-across-wrap` ✅, `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#demo` ✅</sub>
+<sub>`xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line` · status Awaiting re-verification (recorded: verified) · tests `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#demo` ✅, `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#back-across-wrap` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110257Z-6cfc`, single session with resets between cases, recorded 2026-12-19T11:02:57Z.
+- Run `2026-12-20T222608Z-b054`, single session with resets between cases, recorded 2026-12-20T22:26:08Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
-- Note from test `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment fbf37ccf1730461bc88185f4e61738d5199898316dcce58075f20e49c0b80b09.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -268,6 +269,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-20T222608Z-b054`: single session with resets between cases · no level limit · 1 behaviour
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:foot`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For text checks, Foot sends the visible screen through pipe-visible to a private file. Before each test ttest checks a fresh marker, the right edge and the cleared screen. This reader covers 24 rows and cannot verify cell attributes.
 - Run `2026-12-19T110257Z-6cfc`: single session with resets between cases · no level limit · 7 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`

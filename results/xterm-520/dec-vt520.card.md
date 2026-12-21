@@ -2,7 +2,7 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT520 (decTerminalID 520), in an 80×24 window. It stands in for a real VT520, which ttest cannot run.
 
-The newest results counted 221 behaviours: 199 pass, 9 fail, 1 unsupported, 7 unobservable, 5 not-applicable. 11 more were measured only in part and are not counted. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 1 blocked by another check, 6 not checked yet.
+The newest results counted 220 behaviours: 198 pass, 9 fail, 1 unsupported, 7 unobservable, 5 not-applicable. 12 more were measured only in part and are not counted. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 1 blocked by another check, 6 not checked yet.
 
 <sub>Verification of the rules themselves: 24 verified; 16 verified-provisional; 162 awaiting re-verification; 30 draft; 1 disputed.</sub>
 
@@ -10,7 +10,7 @@ The newest results counted 221 behaviours: 199 pass, 9 fail, 1 unsupported, 7 un
 
 Scope: declared claim.
 
-This card covers 220 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. 11 more were measured only in part and are not counted. The remaining 10 have not been run on xterm acting as a VT520 for this card. The card has 221 recorded outcomes in all, including 1 for behaviours outside this standard.
+This card covers 219 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. 12 more were measured only in part and are not counted. The remaining 10 have not been run on xterm acting as a VT520 for this card. The card has 220 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 
@@ -97,7 +97,7 @@ This card covers 220 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](
 | ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
 | ✅ pass | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*Not all required rows were checked.* |
-| ✅ pass | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region.<br>*Not all required rows were checked.* |
 | ✅ pass | [Erasing part of the screen leaves the cursor where it is](#dec-vt100-erase-ed-leaves-cursor-in-place) | A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. |
 | ✅ pass | [Clearing the whole screen does not move the cursor](#dec-vt100-erase-ed-two-leaves-cursor-in-place) | Clearing the whole screen on a DEC terminal does not send the cursor to the top-left corner; programs that want that send a separate "go home" command. |
 | ✅ pass | [Erasing part of a line leaves the cursor where it is](#dec-vt100-erase-el-leaves-cursor-in-place) | A program can erase the rest of a line, the start of it, or all of it, for example to clear an old status message before writing a new one. |
@@ -1193,9 +1193,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T121937Z-8104`, single session with resets between cases, recorded 2026-12-19T12:19:37Z.
+- Run `2026-12-21T072318Z-6b78`, primary cold run of a paired acquisition, recorded 2026-12-21T07:23:18Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dbad3e71647151df60014fa53e423b11bbbc1fbf3c6ed9a3a0cb86d8935c3578.
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a3d90e2ade09f5d4d8782560c621968e732025910c806cb22b4560e7f67517fd.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1707,10 +1707,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T222500Z-479a`, primary cold run of a paired acquisition, recorded 2026-11-22T22:25:00Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment e51600d98b39a1c5f4f0683c477429d12fcacba6ed561d3de7320c9be1b2162d.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: checksum route cannot read U+2500
+- Run `2026-12-21T072318Z-6b78`, primary cold run of a paired acquisition, recorded 2026-12-21T07:23:18Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a3d90e2ade09f5d4d8782560c621968e732025910c806cb22b4560e7f67517fd.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1735,10 +1734,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T222500Z-479a`, primary cold run of a paired acquisition, recorded 2026-11-22T22:25:00Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment e51600d98b39a1c5f4f0683c477429d12fcacba6ed561d3de7320c9be1b2162d.
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo`: checksum route cannot read U+2500
+- Run `2026-12-21T072318Z-6b78`, primary cold run of a paired acquisition, recorded 2026-12-21T07:23:18Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a3d90e2ade09f5d4d8782560c621968e732025910c806cb22b4560e7f67517fd.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1763,10 +1761,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T222500Z-479a`, primary cold run of a paired acquisition, recorded 2026-11-22T22:25:00Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment e51600d98b39a1c5f4f0683c477429d12fcacba6ed561d3de7320c9be1b2162d.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: checksum route cannot read U+2500
+- Run `2026-12-21T072318Z-6b78`, primary cold run of a paired acquisition, recorded 2026-12-21T07:23:18Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a3d90e2ade09f5d4d8782560c621968e732025910c806cb22b4560e7f67517fd.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1791,10 +1788,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T222500Z-479a`, primary cold run of a paired acquisition, recorded 2026-11-22T22:25:00Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment e51600d98b39a1c5f4f0683c477429d12fcacba6ed561d3de7320c9be1b2162d.
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#demo`: checksum route cannot read U+2500
+- Run `2026-12-21T072318Z-6b78`, primary cold run of a paired acquisition, recorded 2026-12-21T07:23:18Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a3d90e2ade09f5d4d8782560c621968e732025910c806cb22b4560e7f67517fd.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2119,10 +2115,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T222500Z-479a`, primary cold run of a paired acquisition, recorded 2026-11-22T22:25:00Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment e51600d98b39a1c5f4f0683c477429d12fcacba6ed561d3de7320c9be1b2162d.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#demo`: checksum route cannot read U+250C
+- Run `2026-12-21T072318Z-6b78`, primary cold run of a paired acquisition, recorded 2026-12-21T07:23:18Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a3d90e2ade09f5d4d8782560c621968e732025910c806cb22b4560e7f67517fd.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2225,6 +2220,12 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a VT520 (test demo)](../media/94/949667f84d6415ea8c9758a28641be9fa89345f40b34bf5c3a915d0cf2f51ed1.png)
 
+Screen measurements for test relative-line <img src="../media/af/afc006a2aeecce46093b7356ac154e7af77bc337f3212907a549d81aad13325c.png" alt="cursor on a space" width="240"> <img src="../media/63/638fd12b06cd1350a466ea15fbd53c598e313e9e70f283bd0b4a81953853aa81.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="before reading the screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="after reading the screen" width="240">
+
+Screen measurements for test clamped-to-region <img src="../media/1c/1c92f1c6660fcc039ff8c2d0ddbdfd687b9de538789bf473a9c8f688407da0bc.png" alt="cursor on a space" width="240"> <img src="../media/5c/5c5e8926496375f8835bdb339f18668c940aec2f9309f4608dfa0167c0718cfd.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/0c/0c080d286dbd047a5e5d170723cc4a65ac5afc9cbe8d86ac4cdd75ef739059e0.png" alt="before reading the screen" width="240"> <img src="../media/0c/0c080d286dbd047a5e5d170723cc4a65ac5afc9cbe8d86ac4cdd75ef739059e0.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/05/05ff0b7e17c5639ac9e74768918b56432ddbd5fc3caf9a3306abd4d9e563bef6.png" alt="cursor on a space" width="240"> <img src="../media/c6/c601d01d61f0e8b191c77684c821a444826d1a04f8d576cf720ba227f7e4084f.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/4a/4a79bea02dfdbc17378096537631528c9cfd99b2f4888ec4211e126180c9988e.png" alt="before reading the screen" width="240"> <img src="../media/4a/4a79bea02dfdbc17378096537631528c9cfd99b2f4888ec4211e126180c9988e.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -2235,12 +2236,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T222500Z-479a`, primary cold run of a paired acquisition, recorded 2026-11-22T22:25:00Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment e51600d98b39a1c5f4f0683c477429d12fcacba6ed561d3de7320c9be1b2162d.
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Readback: screen checksum (DECRQCRA); cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
+- Run `2026-12-21T013921Z-4a4d`, primary cold run of a paired acquisition, recorded 2026-12-21T01:39:21Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 98208b35c19552d6690e4515a86e419170228a382839f78cb6343849d5e62be8.
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2548,40 +2547,34 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T222500Z-479a`, primary cold run of a paired acquisition, recorded 2026-11-22T22:25:00Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment e51600d98b39a1c5f4f0683c477429d12fcacba6ed561d3de7320c9be1b2162d.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#demo`: checksum route cannot read U+2500
+- Run `2026-12-21T072318Z-6b78`, primary cold run of a paired acquisition, recorded 2026-12-21T07:23:18Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a3d90e2ade09f5d4d8782560c621968e732025910c806cb22b4560e7f67517fd.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-cursor-decsc-saves-origin-mode"></a>
 
-## ✅ Saving and restoring origin mode
+## ❔ Saving and restoring origin mode
 
 When origin mode is on, cursor jumps count from the top of the scrolling region. The terminal remembers whether that mode was on when a program saves the cursor and switches it back on restore, so a program that saved its place inside the region can return to it with its counting unchanged.
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. The letter A covers the dot on row 10, the region's last row: it was written after restoring a cursor saved with origin mode on (origin mode was switched off in between) and jumping to row 99, which stops at the region's bottom only while origin mode is on. When origin mode is not restored, A lands on the bottom row of the screen and the dot stays visible.
 
-![Saving and restoring origin mode on xterm acting as a VT520 (test demo)](../media/0f/0f0396e03ec701d9e291ef286d6bbe6ae40cdfc5341cea5b714b828c93d97a69.png)
+Screen measurements for test restores-origin-mode-set <img src="../media/4f/4ffdc394ea7db057dba66030d5b2eec3e34fa2f0ade63abc5b218756c1c294ac.png" alt="cursor on a space" width="240"> <img src="../media/1e/1e48e6dd0e409c6cf18b20ca53f99fb4d86815eca4b82e4c2b7e3cc1a22e4f01.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/0c/0c080d286dbd047a5e5d170723cc4a65ac5afc9cbe8d86ac4cdd75ef739059e0.png" alt="before reading the screen" width="240"> <img src="../media/0c/0c080d286dbd047a5e5d170723cc4a65ac5afc9cbe8d86ac4cdd75ef739059e0.png" alt="after reading the screen" width="240">
 
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-origin-mode/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T222500Z-479a`, primary cold run of a paired acquisition, recorded 2026-11-22T22:25:00Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment e51600d98b39a1c5f4f0683c477429d12fcacba6ed561d3de7320c9be1b2162d.
-- Note from test `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/cursor/decsc-saves-origin-mode#demo`: Readback: screen checksum (DECRQCRA)
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-12-21T013921Z-4a4d`, primary cold run of a paired acquisition, recorded 2026-12-21T01:39:21Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 98208b35c19552d6690e4515a86e419170228a382839f78cb6343849d5e62be8.
 
 </details>
 
@@ -3009,6 +3002,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on xterm acting as a VT520 (test demo)](../media/6e/6eca16a6c9fb3f2fdeb6878ec804754879238a8c114975c01099768d1be1d074.png)
 
+Screen measurements for test home-of-region <img src="../media/88/88a91089a8ec8434608b5feefa26fd5e85e842e8de5550368b059822da88a124.png" alt="cursor on a space" width="240"> <img src="../media/23/238d2509c719a5bfd9f09d9a3e73a91722ee6fb855f2cce06e709c45f19244ce.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="before reading the screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/1b/1b35c1174f28f32c1f81a2b97af5c02d5414ae91a5f283a3a65d009432d0f877.png" alt="cursor on a space" width="240"> <img src="../media/32/32be48ffb0ad1ea59a66b3a424d0088647f89206ede005447c5b01a9e4188a7c.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="before reading the screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/dd/ddd957727e430d2bb25f3b889979d31b995b6ba9e68edcefdf80b5387e1d07c9.png" alt="cursor on a space" width="240"> <img src="../media/b9/b974403c966c461a605adfa4ed538596c2dcfbb0da8c9a67af44b9e2c2104c5d.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="before reading the screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/bb/bb5b5a40ba0429a6d91a029692f4959bd40dbef9b73c3e14f868e7097834582f.png" alt="cursor on a space" width="240"> <img src="../media/ac/ac6b432ac3637301f038882af9fbceb04f063f7f2cc5b54c644a9a6de4db9cca.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/36/36eb8a7f3bacd36406e70935285c17ed35ccde30db910aafb9644be32ea60ae2.png" alt="before reading the screen" width="240"> <img src="../media/36/36eb8a7f3bacd36406e70935285c17ed35ccde30db910aafb9644be32ea60ae2.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -3019,13 +3020,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T001356Z-107b`, primary cold run of a paired acquisition, recorded 2026-12-03T00:13:56Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f672d8b9bb61a75d0bdbe4a007f8d9317a608e545d1191df289cc081efc1a747.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
+- Run `2026-12-21T013921Z-4a4d`, primary cold run of a paired acquisition, recorded 2026-12-21T01:39:21Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 98208b35c19552d6690e4515a86e419170228a382839f78cb6343849d5e62be8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3213,6 +3210,8 @@ Origin mode makes the screen act as if it started at the top of the scrolling re
 
 **What you should see:** Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the start of row 5, the first row of the region: it was written right after the region was set with origin mode on while the cursor was near the bottom-right corner. When setting a region leaves the cursor where it was, or homes it to the top of the screen, O appears elsewhere and the dot stays visible.
 
+Screen measurements for test origin-mode-set <img src="../media/9a/9aae238e0d753c18aa6392d08a85606f150c7a4bcc61cb4c365eb1e065694201.png" alt="cursor on a space" width="240"> <img src="../media/54/54b13161ea2635ff1d38a4e9c1fa62349bde1ecad794bd820ea0b918c770a9b3.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="before reading the screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="after reading the screen" width="240">
+
 ![Setting a scrolling region with origin mode on sends the cursor to the top of the region on xterm acting as a VT520 (test demo)](../media/af/afb2eef2ea38d21c0aff6e9eef6dcc687d77cafde07b81ceadbd27c7f23f5a9f.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -3225,10 +3224,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T001356Z-107b`, primary cold run of a paired acquisition, recorded 2026-12-03T00:13:56Z.
-- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f672d8b9bb61a75d0bdbe4a007f8d9317a608e545d1191df289cc081efc1a747.
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
+- Run `2026-12-21T013921Z-4a4d`, primary cold run of a paired acquisition, recorded 2026-12-21T01:39:21Z.
+- Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 98208b35c19552d6690e4515a86e419170228a382839f78cb6343849d5e62be8.
 - Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6970,13 +6968,13 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt520 | 95.2% (199/209) | 96.8% (209/216) | 221 | 199 | 9 | 0 | 1 | 7 | 5 | 0 |
+| dec-vt520 | 95.2% (198/208) | 96.7% (208/215) | 220 | 198 | 9 | 0 | 1 | 7 | 5 | 0 |
 | dec-vt520 (own) | 100% (10/10) | 90.9% (10/11) | 13 | 10 | 0 | 0 | 0 | 1 | 2 | 0 |
 | dec-vt420 (own) | 100% (32/32) | 100% (32/32) | 34 | 32 | 0 | 0 | 0 | 0 | 2 | 0 |
 | dec-vt320 (own) | 78.9% (15/19) | 100% (19/19) | 19 | 15 | 4 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt220 (own) | 89.3% (25/28) | 90.3% (28/31) | 32 | 25 | 3 | 0 | 0 | 3 | 1 | 0 |
 | dec-vt102 (own) | 100% (15/15) | 100% (15/15) | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt100 (own) | 93.2% (41/44) | 93.6% (44/47) | 47 | 41 | 2 | 0 | 1 | 3 | 0 | 0 |
+| dec-vt100 (own) | 93.0% (40/43) | 93.5% (43/46) | 46 | 40 | 2 | 0 | 1 | 3 | 0 | 0 |
 | ecma-48 (own) | 100% (51/51) | 100% (51/51) | 51 | 51 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -6984,12 +6982,12 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 97.2% (103/106) | 97.2% (106/109) | 109 | 103 | 2 | 0 | 1 | 3 | 0 | 0 |
+| L1 dec-vt102 | 97.1% (102/105) | 97.2% (105/108) | 108 | 102 | 2 | 0 | 1 | 3 | 0 | 0 |
 | L2 dec-vt220 | 90.3% (28/31) | 91.2% (31/34) | 35 | 28 | 3 | 0 | 0 | 3 | 1 | 0 |
 | L3 dec-vt320 | 80% (16/20) | 100% (20/20) | 20 | 16 | 4 | 0 | 0 | 0 | 0 | 0 |
 | L4 dec-vt420 | 100% (50/50) | 98.0% (50/51) | 53 | 50 | 0 | 0 | 0 | 1 | 2 | 0 |
 | L5 dec-vt520 | — (2/2, n<10) | 100% (2/2) | 4 | 2 | 0 | 0 | 0 | 0 | 2 | 0 |
-| cumulative L1–L5 | 95.2% (199/209) | 96.8% (209/216) | 221 | 199 | 9 | 0 | 1 | 7 | 5 | 0 |
+| cumulative L1–L5 | 95.2% (198/208) | 96.7% (208/215) | 220 | 198 | 9 | 0 | 1 | 7 | 5 | 0 |
 
 ### Verified-only set
 
@@ -7019,7 +7017,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T121937Z-8104`: single session with resets between cases · no level limit · 10 behaviours
+- Run `2026-12-21T072318Z-6b78`: primary cold run of a paired acquisition · no level limit · 7 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>64;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -7038,7 +7036,45 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-12-03T001356Z-107b`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- Run `2026-12-21T013921Z-4a4d`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>64;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-12-19T121937Z-8104`: single session with resets between cases · no level limit · 9 behaviours
+- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>64;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-12-03T001356Z-107b`: primary cold run of a paired acquisition · no level limit · 6 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>64;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -7074,7 +7110,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-22T222500Z-479a`: primary cold run of a paired acquisition · no level limit · 207 behaviours
+- Run `2026-11-22T222500Z-479a`: primary cold run of a paired acquisition · no level limit · 199 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>64;412;0c`
 - version (XTVERSION): `XTerm(412)`

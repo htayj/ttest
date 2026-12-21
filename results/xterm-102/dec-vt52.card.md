@@ -2,7 +2,7 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT102 (decTerminalID 102), in an 80×24 window.
 
-The newest results recorded outcomes for 10 behaviours: 10 pass.
+The newest results counted 6 behaviours: 6 pass. 4 more were measured only in part and are not counted.
 
 <sub>Verification of the rules themselves: 8 awaiting re-verification; 2 draft.</sub>
 
@@ -10,17 +10,17 @@ The newest results recorded outcomes for 10 behaviours: 10 pass.
 
 Scope: declared claim.
 
-This card covers all 10 behaviours in [DEC VT52 DECscope](../../library/README.md#dec-vt52).
+This card covers 6 of the 10 behaviours in [DEC VT52 DECscope](../../library/README.md#dec-vt52). 4 more were measured only in part and are not counted.
 
 ## Summary
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ✅ pass | [VT52 arrow commands move one step and stop at the edge](#dec-vt52-cursor-cursor-moves-stop-at-edges) | The VT52 moves the cursor one step at a time with four short commands, one per direction, the same codes its arrow keys send. |
-| ✅ pass | [The VT52 home command](#dec-vt52-cursor-esc-h-homes-cursor) | The VT52 has a one-step command that sends the cursor to the top-left corner of the screen. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [VT52 arrow commands move one step and stop at the edge](#dec-vt52-cursor-cursor-moves-stop-at-edges) | The VT52 moves the cursor one step at a time with four short commands, one per direction, the same codes its arrow keys send.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [The VT52 home command](#dec-vt52-cursor-esc-h-homes-cursor) | The VT52 has a one-step command that sends the cursor to the top-left corner of the screen.<br>*Not all required rows were checked.* |
 | ✅ pass | [The VT52 jump to a row and column](#dec-vt52-cursor-esc-y-addresses-line-and-column) | The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. |
-| ✅ pass | [A VT52 jump past the edge keeps that coordinate](#dec-vt52-cursor-esc-y-ignores-out-of-range-values) | If a VT52 program asks for a row or column that does not exist, the terminal ignores just that number: a row past the bottom leaves the cursor on its current row but still changes its column, and the other way round. |
-| ✅ pass | [The VT52 reverse line feed moves up a row](#dec-vt52-cursor-esc-i-moves-cursor-up) | The VT52's reverse line feed moves the cursor up one row, keeping its column; it differs from the plain "cursor up" command only at the top of the screen, where it scrolls instead of stopping. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A VT52 jump past the edge keeps that coordinate](#dec-vt52-cursor-esc-y-ignores-out-of-range-values) | If a VT52 program asks for a row or column that does not exist, the terminal ignores just that number: a row past the bottom leaves the cursor on its current row but still changes its column, and the other way round.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [The VT52 reverse line feed moves up a row](#dec-vt52-cursor-esc-i-moves-cursor-up) | The VT52's reverse line feed moves the cursor up one row, keeping its column; it differs from the plain "cursor up" command only at the top of the screen, where it scrolls instead of stopping.<br>*Not all required rows were checked.* |
 | ✅ pass | [The VT52 erase to the end of the screen](#dec-vt52-erase-esc-j-erases-to-end-of-screen) | The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was. |
 | ✅ pass | [The VT52 erase to the end of the line](#dec-vt52-erase-esc-k-erases-to-end-of-line) | The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending. |
 | ✅ pass | [Leaving VT52 mode](#dec-vt52-modes-esc-less-than-returns-to-ansi-mode) | A terminal in VT52 mode returns to its normal command set when it receives a short "enter ANSI mode" command. |
@@ -29,7 +29,7 @@ This card covers all 10 behaviours in [DEC VT52 DECscope](../../library/README.m
 
 <a id="dec-vt52-cursor-cursor-moves-stop-at-edges"></a>
 
-## ✅ VT52 arrow commands move one step and stop at the edge
+## ❔ VT52 arrow commands move one step and stop at the edge
 
 The VT52 moves the cursor one step at a time with four short commands, one per direction, the same codes its arrow keys send. At the edge of the screen the cursor simply stays put, so a program can push it against an edge without wrapping or scrolling.
 
@@ -37,33 +37,28 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 ![VT52 arrow commands move one step and stop at the edge on xterm acting as a VT102 (test demo)](../media/32/326be96f6693dd84d5e1ccd575d18aacf80b411b8860b0eafcd56d6c6fd9a49d.png)
 
-The picture has not been compared with an approved picture for this terminal.
+5 required cases still lack a current result. This partial selection cannot establish a pass.
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/cursor/cursor-moves-stop-at-edges/README.md)
 
-<sub>`dec-vt52/cursor/cursor-moves-stop-at-edges` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/cursor-moves-stop-at-edges#up` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#down` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#right` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#left` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#demo` ✅</sub>
+<sub>`dec-vt52/cursor/cursor-moves-stop-at-edges` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T005501Z-d91e`, primary cold run of a paired acquisition, recorded 2026-11-21T00:55:01Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f26ea9343eec2ee81c0994b4c71cce717bd12736845fd4e6fd70ea339890a421.
-- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#up`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#down`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#right`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#left`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Run `2026-12-21T002816Z-4733`, primary cold run of a paired acquisition, recorded 2026-12-21T00:28:16Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge`: Readback: printed screen contents; reprobed after DECSCL: level 1
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#demo`: Readback: printed screen contents; reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt52-cursor-esc-h-homes-cursor"></a>
 
-## ✅ The VT52 home command
+## ❔ The VT52 home command
 
 The VT52 has a one-step command that sends the cursor to the top-left corner of the screen. Programs written for it use it before redrawing the screen.
 
@@ -71,21 +66,20 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 ![The VT52 home command on xterm acting as a VT102 (test demo)](../media/6e/6e36c2d9c5ba0c346d4e2b656fd3f126ead8949d6be27fb9d704df3a606a8fa7.png)
 
-The picture has not been compared with an approved picture for this terminal.
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-h-homes-cursor/README.md)
 
-<sub>`dec-vt52/cursor/esc-h-homes-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-h-homes-cursor#from-middle` ✅, `dec-vt52/cursor/esc-h-homes-cursor#demo` ✅</sub>
+<sub>`dec-vt52/cursor/esc-h-homes-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-h-homes-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T005501Z-d91e`, primary cold run of a paired acquisition, recorded 2026-11-21T00:55:01Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f26ea9343eec2ee81c0994b4c71cce717bd12736845fd4e6fd70ea339890a421.
-- Note from test `dec-vt52/cursor/esc-h-homes-cursor#from-middle`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/esc-h-homes-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Run `2026-12-21T002816Z-4733`, primary cold run of a paired acquisition, recorded 2026-12-21T00:28:16Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
+- Note from test `dec-vt52/cursor/esc-h-homes-cursor#demo`: Readback: printed screen contents; reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -110,20 +104,20 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T005501Z-d91e`, primary cold run of a paired acquisition, recorded 2026-11-21T00:55:01Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f26ea9343eec2ee81c0994b4c71cce717bd12736845fd4e6fd70ea339890a421.
+- Run `2026-12-21T002816Z-4733`, primary cold run of a paired acquisition, recorded 2026-12-21T00:28:16Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right`: Readback: printed screen contents; reprobed after DECSCL: level 1
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#demo`: Readback: printed screen contents; reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt52-cursor-esc-y-ignores-out-of-range-values"></a>
 
-## ✅ A VT52 jump past the edge keeps that coordinate
+## ❔ A VT52 jump past the edge keeps that coordinate
 
 If a VT52 program asks for a row or column that does not exist, the terminal ignores just that number: a row past the bottom leaves the cursor on its current row but still changes its column, and the other way round. This differs from the ANSI cursor jump, which stops at the edge.
 
@@ -131,29 +125,27 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 ![A VT52 jump past the edge keeps that coordinate on xterm acting as a VT102 (test demo)](../media/d6/d64f8b130e87f0df35240c8a0cb345e4ea8827d1afeccf423200cf57d7f4cd6d.png)
 
-The picture has not been compared with an approved picture for this terminal.
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
 
-<sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range` ✅, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range` ✅, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo` ✅</sub>
+<sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T005501Z-d91e`, primary cold run of a paired acquisition, recorded 2026-11-21T00:55:01Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f26ea9343eec2ee81c0994b4c71cce717bd12736845fd4e6fd70ea339890a421.
-- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Run `2026-12-21T002816Z-4733`, primary cold run of a paired acquisition, recorded 2026-12-21T00:28:16Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
+- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: Readback: printed screen contents; reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt52-cursor-esc-i-moves-cursor-up"></a>
 
-## ✅ The VT52 reverse line feed moves up a row
+## ❔ The VT52 reverse line feed moves up a row
 
 The VT52's reverse line feed moves the cursor up one row, keeping its column; it differs from the plain "cursor up" command only at the top of the screen, where it scrolls instead of stopping.
 
@@ -161,21 +153,20 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 ![The VT52 reverse line feed moves up a row on xterm acting as a VT102 (test demo)](../media/67/6777f8ea49eef4c2770b809748b9b11f2b798ec6aa2490d9b7c725a75f31e7b0.png)
 
-The picture has not been compared with an approved picture for this terminal.
+1 required case still lack a current result. This partial selection cannot establish a pass.
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-i-moves-cursor-up/README.md)
 
-<sub>`dec-vt52/cursor/esc-i-moves-cursor-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-i-moves-cursor-up#one-line` ✅, `dec-vt52/cursor/esc-i-moves-cursor-up#demo` ✅</sub>
+<sub>`dec-vt52/cursor/esc-i-moves-cursor-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-i-moves-cursor-up#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T005501Z-d91e`, primary cold run of a paired acquisition, recorded 2026-11-21T00:55:01Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f26ea9343eec2ee81c0994b4c71cce717bd12736845fd4e6fd70ea339890a421.
-- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#one-line`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Run `2026-12-21T002816Z-4733`, primary cold run of a paired acquisition, recorded 2026-12-21T00:28:16Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
+- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#demo`: Readback: printed screen contents; reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -260,11 +251,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T005501Z-d91e`, primary cold run of a paired acquisition, recorded 2026-11-21T00:55:01Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f26ea9343eec2ee81c0994b4c71cce717bd12736845fd4e6fd70ea339890a421.
-- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Run `2026-12-21T002816Z-4733`, primary cold run of a paired acquisition, recorded 2026-12-21T00:28:16Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works`: Readback: printed screen contents; reprobed after DECSCL: level 1
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: Readback: printed screen contents; reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -318,11 +309,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-21T005501Z-d91e`, primary cold run of a paired acquisition, recorded 2026-11-21T00:55:01Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f26ea9343eec2ee81c0994b4c71cce717bd12736845fd4e6fd70ea339890a421.
-- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Run `2026-12-21T002816Z-4733`, primary cold run of a paired acquisition, recorded 2026-12-21T00:28:16Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls`: Readback: printed screen contents; reprobed after DECSCL: level 1
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo`: Readback: printed screen contents; reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -345,8 +336,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt52 | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt52 (own) | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt52 | — (6/6, n<10) | 100% (6/6) | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt52 (own) | — (6/6, n<10) | 100% (6/6) | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -363,6 +354,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-21T002816Z-4733`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-01T160109Z-8d5d`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
@@ -381,7 +390,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-11-21T005501Z-d91e`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- Run `2026-11-21T005501Z-d91e`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`

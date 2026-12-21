@@ -2,7 +2,7 @@
 
 rxvt-unicode running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 21 behaviours: 8 pass, 4 fail, 9 unobservable. 7 more were measured only in part and are not counted. Of the unobservable ones: 5 blocked by another check, 4 not checked yet.
+The newest results counted 23 behaviours: 9 pass, 6 fail, 8 unobservable. 5 more were measured only in part and are not counted. Of the unobservable ones: 5 blocked by another check, 3 not checked yet.
 
 <sub>Verification of the rules themselves: 3 verified; 6 verified-provisional; 10 awaiting re-verification; 9 draft.</sub>
 
@@ -10,19 +10,19 @@ The newest results counted 21 behaviours: 8 pass, 4 fail, 9 unobservable. 7 more
 
 Scope: declared claim.
 
-This card covers 21 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). 7 more were measured only in part and are not counted. The remaining 83 have not been run on rxvt-unicode in an isolated X11 window for this card.
+This card covers 23 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). 5 more were measured only in part and are not counted. The remaining 83 have not been run on rxvt-unicode in an isolated X11 window for this card.
 
 ## Summary
 
 | outcome | behaviour | what it means |
 |---|---|---|
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set.<br>*The test could not determine which glyph the terminal drew. The test could not read the screen to check this.* |
-| ❔ not checked yet | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £.<br>*The test could not determine which glyph the terminal drew.* |
+| ❌ fail | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set. |
+| ❌ fail | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
 | ✅ pass | [Moving the cursor up stops at the top of the scrolling region](#dec-vt100-cursor-cuu-stops-at-top-margin) | When a program moves the cursor up by more rows than there are, the terminal stops it instead of wrapping around or scrolling. |
 | ❔ not checked yet | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*The test could not determine which glyph the terminal drew.* |
+| ✅ pass | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. |
 | ✅ pass | [Arrow keys switch their reports](#dec-vt100-keyboard-decckm-selects-cursor-encoding) | The four arrow keys send cursor movements in normal mode and application reports in application mode. |
 | ✅ pass | [The keypad can send application reports](#dec-vt100-keyboard-deckpam-selects-application-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. |
 | ❌ fail | [The keypad returns to numbers](#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting numeric mode. |
@@ -63,47 +63,47 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T023102Z-3282`, primary cold run of a paired acquisition, recorded 2026-12-20T02:31:02Z.
+- Run `2026-12-20T070254Z-e95d`, primary cold run of a paired acquisition, recorded 2026-12-20T07:02:54Z.
 - Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d3bf04b0bdae1b96d0c9515022b21f89e5ef96b36ca8fdc3d35fb098e35e26d4.
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 73a77e06b25da2b0b9213fce4560f2fcb164da1c8c1002c0c15cebbf26382773.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-charset-special-graphics-draws-lines"></a>
 
-## ❔ Drawing boxes with the line-drawing characters
+## ❌ Drawing boxes with the line-drawing characters
 
 DEC terminals have a line-drawing character set. After switching to it, some lowercase letters appear as pieces of lines and corners, which programs use to draw boxes, menus and tables. A terminal that gets the mapping wrong draws broken frames or plain letters.
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-*No screenshot was captured for this behaviour in this run.*
+![Drawing boxes with the line-drawing characters on rxvt-unicode in an isolated X11 window (test demo)](../media/25/2525d3e78b24412307cc77c5988066df47c840544fbdbeb6d384b7b1acf754e1.png)
 
-1 required case still lack a current result. This partial selection cannot establish a pass.
+**What went wrong**
 
-**Why this could not be scored**
+- Test *ascii-unaffected*: expected row 3 to read “ABC”; row 3 read “↑↓→”
 
-- Test *line-pieces*: the test could not determine which glyph the terminal drew
-- Test *ascii-unaffected*: the test could not read the screen to check this
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ❔, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ❔</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ❌, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T023102Z-3282`, primary cold run of a paired acquisition, recorded 2026-12-20T02:31:02Z.
+- Run `2026-12-20T070254Z-e95d`, primary cold run of a paired acquisition, recorded 2026-12-20T07:02:54Z.
 - Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d3bf04b0bdae1b96d0c9515022b21f89e5ef96b36ca8fdc3d35fb098e35e26d4.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: screen grid read through the screen print route; screen print cannot read U+2518; Readback: screen grid read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: screen grid read through the screen print route; screen print cannot read row 3 from column 1: a character outside printable ASCII is in or next to those cells; Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 73a77e06b25da2b0b9213fce4560f2fcb164da1c8c1002c0c15cebbf26382773.
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: screen grid
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-charset-scs-uk-set-shows-pound"></a>
 
-## ❔ The British character set shows a pound sign for #
+## ❌ The British character set shows a pound sign for #
 
 The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. British users and programs written for them select it so that prices come out right.
 
@@ -111,26 +111,24 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 ![The British character set shows a pound sign for # on rxvt-unicode in an isolated X11 window (test demo)](../media/1f/1f20aceb873b3c15c25ff78c3349d3149f8106aa84c28dfbc339d4dea32bd413.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *pound*: the test could not determine which glyph the terminal drew
-- Test *demo*: the test could not determine which glyph the terminal drew
+- Test *pound*: expected row 3 to read “£1£”; row 3 read “#1#”
+- Test *demo*: expected row 6 to read “£1ABC”; row 6 read “#1ABC”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❔, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ❔</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❌, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T150636Z-d6d8`, primary cold run of a paired acquisition, recorded 2026-12-19T15:06:36Z.
+- Run `2026-12-20T070254Z-e95d`, primary cold run of a paired acquisition, recorded 2026-12-20T07:02:54Z.
 - Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d787e8dc1299e0d8a2df8552909b6e6197e2466b1bdea4f56ecd3edb64faf1f1.
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: screen grid read through the screen print route; screen print cannot read U+00A3; Readback: screen grid read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: screen grid read through the screen print route; screen print cannot read U+00A3; Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 73a77e06b25da2b0b9213fce4560f2fcb164da1c8c1002c0c15cebbf26382773.
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: screen grid
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -258,31 +256,30 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt100-cursor-decsc-saves-character-set"></a>
 
-## ❔ Saving and restoring the character set
+## ✅ Saving and restoring the character set
 
 The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. A program can switch to plain letters to write a label and return to drawing lines just by restoring.
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-*No screenshot was captured for this behaviour in this run.*
+![Saving and restoring the character set on rxvt-unicode in an isolated X11 window (test demo)](../media/d9/d9b993b86d89fcb899519f986f4334faccccc1abad55e00d338095c203477519.png)
 
-1 required case still lack a current result. This partial selection cannot establish a pass.
+The picture has not been compared with an approved picture for this terminal.
 
-**Why this could not be scored**
-
-- Test *restores-line-drawing*: the test could not determine which glyph the terminal drew
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ❔, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T023102Z-3282`, primary cold run of a paired acquisition, recorded 2026-12-20T02:31:02Z.
+- Run `2026-12-20T070254Z-e95d`, primary cold run of a paired acquisition, recorded 2026-12-20T07:02:54Z.
 - Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d3bf04b0bdae1b96d0c9515022b21f89e5ef96b36ca8fdc3d35fb098e35e26d4.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: screen grid read through the screen print route; screen print cannot read U+2500; Readback: screen grid read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 73a77e06b25da2b0b9213fce4560f2fcb164da1c8c1002c0c15cebbf26382773.
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: screen grid
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -897,8 +894,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 66.7% (8/12) | 57.1% (12/21) | 21 | 8 | 4 | 0 | 0 | 9 | 0 | 0 |
-| dec-vt100 (own) | 63.6% (7/11) | 55% (11/20) | 20 | 7 | 4 | 0 | 0 | 9 | 0 | 0 |
+| dec-vt100 | 60% (9/15) | 65.2% (15/23) | 23 | 9 | 6 | 0 | 0 | 8 | 0 | 0 |
+| dec-vt100 (own) | 57.1% (8/14) | 63.6% (14/22) | 22 | 8 | 6 | 0 | 0 | 8 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
@@ -917,7 +914,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-20T023102Z-3282`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- Run `2026-12-20T070254Z-e95d`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?1;2c`
+- secondary device attributes (DA2): `>85;95;0c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-20T023102Z-3282`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —
@@ -936,24 +951,6 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-19T212148Z-6ba3`: single cold capture · no level limit · 5 behaviours
-- device attributes (DA1): `?1;2c`
-- secondary device attributes (DA2): `>85;95;0c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
-- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T150636Z-d6d8`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —

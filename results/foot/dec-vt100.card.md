@@ -60,9 +60,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T200116Z-2ca4`, single cold capture, recorded 2026-12-19T20:01:16Z.
+- Run `2026-12-20T225439Z-bdc1`, single cold capture, recorded 2026-12-20T22:54:39Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 432eb9d0d24b66baaf7bf0c7c9dfa65ab30b416ace780d21ff1c8327c6e852b0.
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0e88b1f207453f5e3f5d146f4c1d77d169bad0f3f7ac7351f469387d97473486.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -177,10 +177,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110552Z-99fe`, single session with resets between cases, recorded 2026-12-19T11:05:52Z.
+- Run `2026-12-20T225439Z-bdc1`, single cold capture, recorded 2026-12-20T22:54:39Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0e88b1f207453f5e3f5d146f4c1d77d169bad0f3f7ac7351f469387d97473486.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -326,10 +325,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110552Z-99fe`, single session with resets between cases, recorded 2026-12-19T11:05:52Z.
+- Run `2026-12-20T225439Z-bdc1`, single cold capture, recorded 2026-12-20T22:54:39Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0e88b1f207453f5e3f5d146f4c1d77d169bad0f3f7ac7351f469387d97473486.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -691,11 +689,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110552Z-99fe`, single session with resets between cases, recorded 2026-12-19T11:05:52Z.
+- Run `2026-12-20T225439Z-bdc1`, single cold capture, recorded 2026-12-20T22:54:39Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0e88b1f207453f5e3f5d146f4c1d77d169bad0f3f7ac7351f469387d97473486.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -821,6 +817,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-20T225439Z-bdc1`: single cold capture · no level limit · 4 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-20T012108Z-5cdb`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
@@ -837,7 +849,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T200116Z-2ca4`: single cold capture · no level limit · 9 behaviours
+- Run `2026-12-19T200116Z-2ca4`: single cold capture · no level limit · 8 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`
@@ -869,7 +881,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T110552Z-99fe`: single session with resets between cases · no level limit · 14 behaviours
+- Run `2026-12-19T110552Z-99fe`: single session with resets between cases · no level limit · 11 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`

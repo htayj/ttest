@@ -33,6 +33,28 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
+![Switching the main character set on Genuine VT100 firmware (emulated) (test demo)](../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png)
+
+Screen measurements for test demo <img src="../media/20/20555dc868618d3f8aa7ad3e19f7b74db1cd3276271ae24393e6e1d48b0eb5ef.png" alt="VT100 character reference" width="240"> <img src="../media/20/20555dc868618d3f8aa7ad3e19f7b74db1cd3276271ae24393e6e1d48b0eb5ef.png" alt="VT100 character reference" width="240"> <img src="../media/f1/f10b29c448e5fdf921f109b54534e11f39961bc2bdb35ad2d6a6e53f70d44115.png" alt="VT100 character reference" width="240"> <img src="../media/20/20555dc868618d3f8aa7ad3e19f7b74db1cd3276271ae24393e6e1d48b0eb5ef.png" alt="VT100 character reference" width="240"> <img src="../media/20/20555dc868618d3f8aa7ad3e19f7b74db1cd3276271ae24393e6e1d48b0eb5ef.png" alt="VT100 character reference" width="240"> <img src="../media/f1/f10b29c448e5fdf921f109b54534e11f39961bc2bdb35ad2d6a6e53f70d44115.png" alt="VT100 character reference" width="240"> <img src="../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png" alt="VT100 cursor blink" width="240"> <img src="../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png" alt="VT100 cursor blink" width="240"> <img src="../media/9e/9e60e709e898c92f3eb39dc5722ee21265df7b68576d206cee60ab1f08f48942.png" alt="VT100 cursor blink" width="240"> <img src="../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png" alt="VT100 cursor blink" width="240"> <img src="../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png" alt="VT100 cursor blink" width="240"> <img src="../media/9e/9e60e709e898c92f3eb39dc5722ee21265df7b68576d206cee60ab1f08f48942.png" alt="VT100 cursor blink" width="240">
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/e0/e0dd510cda3a734373e199be76efcbf96664c54fe42edd3149cc0ac9b4936f03.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/b2/b2d38321fc4aa94be16b98cd304312fe32802501c9ce09708454e13ea7e1f866.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/e4/e48a56b20495186606388c53ef51ec1de9883f3c228bda2da663e743c28cfef0.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/5c/5c627b7d484ddc56088030c7175112a9ae4d2f036ed3ad02e2d6fc7b1778a46c.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated), enlarged (test designate-ascii-again)](../media/91/91dfa2dfb6e0beba89389fb94cfcb200e1d5381762c9dc1ea2176676e2c0fa66.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+Whole-screen captures for test designate-ascii-again: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/e0/e0dd510cda3a734373e199be76efcbf96664c54fe42edd3149cc0ac9b4936f03.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e4/e48a56b20495186606388c53ef51ec1de9883f3c228bda2da663e743c28cfef0.png" alt="Whole screen with the reference characters added" width="240">.
+
 ![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-special-graphics)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
 ![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-special-graphics)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
@@ -51,8 +73,7 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 Whole-screen captures for test designate-special-graphics: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/e9/e9964712c80a10a44ade63bedee78b9d1bc9e0c590ce63394547aaf07d01b1a3.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/3e/3e4deb782a298d80db723becaa17a6e3da588d88c322cf3094799e48aedfc4f9.png" alt="Whole screen with the reference characters added" width="240">.
 
-![Switching the main character set on Genuine VT100 firmware (emulated) (test demo)](../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png)
-
+- Test *designate-ascii-again*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
 - Test *designate-special-graphics*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
 
 This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
@@ -61,16 +82,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
-<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T034223Z-68be`, primary cold run of a paired acquisition, recorded 2026-12-20T03:42:23Z.
+- Run `2026-12-20T110501Z-dce0`, primary cold run of a paired acquisition, recorded 2026-12-20T11:05:01Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 972f9f597eaf502b9f1f086980828efda35ccf5c6be6f087ef8090bef020e9ef.
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: screen grid
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -82,6 +102,28 @@ The picture has not been compared with an approved picture for this terminal.
 The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time. Loading it changes nothing on its own; the terminal switches to it only when the program sends the "shift out" control. Programs load G1 once at start-up and then flip between the two sets cheaply.
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
+
+![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated) (test demo)](../media/c4/c481c0f173901e38fbca7c6e19c977b58c27613b05cc9bb2ff6821be4ffa9688.png)
+
+Screen measurements for test demo <img src="../media/6b/6bdfa5d6b9fba143f573b3e55c709b7da7c02152c62f262d420efcfbb4a1c332.png" alt="VT100 character reference" width="240"> <img src="../media/6b/6bdfa5d6b9fba143f573b3e55c709b7da7c02152c62f262d420efcfbb4a1c332.png" alt="VT100 character reference" width="240"> <img src="../media/25/2553a4da2d1034c3f765d53a64287f3886171068a74325d5762c8aad676b8a66.png" alt="VT100 character reference" width="240"> <img src="../media/6b/6bdfa5d6b9fba143f573b3e55c709b7da7c02152c62f262d420efcfbb4a1c332.png" alt="VT100 character reference" width="240"> <img src="../media/6b/6bdfa5d6b9fba143f573b3e55c709b7da7c02152c62f262d420efcfbb4a1c332.png" alt="VT100 character reference" width="240"> <img src="../media/25/2553a4da2d1034c3f765d53a64287f3886171068a74325d5762c8aad676b8a66.png" alt="VT100 character reference" width="240"> <img src="../media/c4/c481c0f173901e38fbca7c6e19c977b58c27613b05cc9bb2ff6821be4ffa9688.png" alt="VT100 cursor blink" width="240"> <img src="../media/c4/c481c0f173901e38fbca7c6e19c977b58c27613b05cc9bb2ff6821be4ffa9688.png" alt="VT100 cursor blink" width="240"> <img src="../media/c3/c394a82d3adfec17d199f462964aab7aabe5f2cc2e0b3c4e3d6249b31d03f257.png" alt="VT100 cursor blink" width="240"> <img src="../media/c4/c481c0f173901e38fbca7c6e19c977b58c27613b05cc9bb2ff6821be4ffa9688.png" alt="VT100 cursor blink" width="240"> <img src="../media/c4/c481c0f173901e38fbca7c6e19c977b58c27613b05cc9bb2ff6821be4ffa9688.png" alt="VT100 cursor blink" width="240"> <img src="../media/c3/c394a82d3adfec17d199f462964aab7aabe5f2cc2e0b3c4e3d6249b31d03f257.png" alt="VT100 cursor blink" width="240">
+
+![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated) (test no-effect-before-so)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated) (test no-effect-before-so)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated) (test no-effect-before-so)](../media/e0/e0dd510cda3a734373e199be76efcbf96664c54fe42edd3149cc0ac9b4936f03.png)
+
+![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated) (test no-effect-before-so)](../media/b2/b2d38321fc4aa94be16b98cd304312fe32802501c9ce09708454e13ea7e1f866.png)
+
+![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated) (test no-effect-before-so)](../media/e4/e48a56b20495186606388c53ef51ec1de9883f3c228bda2da663e743c28cfef0.png)
+
+![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated) (test no-effect-before-so)](../media/5c/5c627b7d484ddc56088030c7175112a9ae4d2f036ed3ad02e2d6fc7b1778a46c.png)
+
+![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated), enlarged (test no-effect-before-so)](../media/91/91dfa2dfb6e0beba89389fb94cfcb200e1d5381762c9dc1ea2176676e2c0fa66.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+Whole-screen captures for test no-effect-before-so: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/e0/e0dd510cda3a734373e199be76efcbf96664c54fe42edd3149cc0ac9b4936f03.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e4/e48a56b20495186606388c53ef51ec1de9883f3c228bda2da663e743c28cfef0.png" alt="Whole screen with the reference characters added" width="240">.
 
 ![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated) (test effect-after-so)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
@@ -101,8 +143,7 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 Whole-screen captures for test effect-after-so: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/e9/e9964712c80a10a44ade63bedee78b9d1bc9e0c590ce63394547aaf07d01b1a3.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/3e/3e4deb782a298d80db723becaa17a6e3da588d88c322cf3094799e48aedfc4f9.png" alt="Whole screen with the reference characters added" width="240">.
 
-![Loading the second character set does not switch to it on Genuine VT100 firmware (emulated) (test demo)](../media/c4/c481c0f173901e38fbca7c6e19c977b58c27613b05cc9bb2ff6821be4ffa9688.png)
-
+- Test *no-effect-before-so*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
 - Test *effect-after-so*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
 
 This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
@@ -111,16 +152,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
-<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T034223Z-68be`, primary cold run of a paired acquisition, recorded 2026-12-20T03:42:23Z.
+- Run `2026-12-20T110501Z-dce0`, primary cold run of a paired acquisition, recorded 2026-12-20T11:05:01Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: screen grid
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 972f9f597eaf502b9f1f086980828efda35ccf5c6be6f087ef8090bef020e9ef.
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -132,6 +172,10 @@ The picture has not been compared with an approved picture for this terminal.
 With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. The switch stays in effect for every following character, so a program can draw a whole frame and then return to text with two single-byte controls.
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
+
+![Flipping between the two character sets on Genuine VT100 firmware (emulated) (test demo)](../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png)
+
+Screen measurements for test demo <img src="../media/26/2603e4d7f84c901d01b86618c8599b526058abf94ae58316e9364c9a8308719d.png" alt="VT100 character reference" width="240"> <img src="../media/26/2603e4d7f84c901d01b86618c8599b526058abf94ae58316e9364c9a8308719d.png" alt="VT100 character reference" width="240"> <img src="../media/fd/fd2bcee729eb39fc3c2562fd20f895083cb12669a45031461b0aa7c8e5dcfbaa.png" alt="VT100 character reference" width="240"> <img src="../media/26/2603e4d7f84c901d01b86618c8599b526058abf94ae58316e9364c9a8308719d.png" alt="VT100 character reference" width="240"> <img src="../media/26/2603e4d7f84c901d01b86618c8599b526058abf94ae58316e9364c9a8308719d.png" alt="VT100 character reference" width="240"> <img src="../media/fd/fd2bcee729eb39fc3c2562fd20f895083cb12669a45031461b0aa7c8e5dcfbaa.png" alt="VT100 character reference" width="240"> <img src="../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png" alt="VT100 cursor blink" width="240"> <img src="../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png" alt="VT100 cursor blink" width="240"> <img src="../media/be/bed8a3ed7514c9910039754b4cdec7312b70aab35e12b4bd7ce0095262220927.png" alt="VT100 cursor blink" width="240"> <img src="../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png" alt="VT100 cursor blink" width="240"> <img src="../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png" alt="VT100 cursor blink" width="240"> <img src="../media/be/bed8a3ed7514c9910039754b4cdec7312b70aab35e12b4bd7ce0095262220927.png" alt="VT100 cursor blink" width="240">
 
 ![Flipping between the two character sets on Genuine VT100 firmware (emulated) (test so-then-si)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
@@ -169,8 +213,6 @@ Whole-screen captures for test so-then-si: before the test <img src="../media/de
 
 Whole-screen captures for test shift-lasts: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/30/30960f806faf59f6fb8a2f36a74357e6c00a491dee67884d49f52701383b64e1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/c6/c6f95c41125b03670e35ffa12f137c9a4bf7d6ed824b1541d437a6b9820e2bda.png" alt="Whole screen with the reference characters added" width="240">.
 
-![Flipping between the two character sets on Genuine VT100 firmware (emulated) (test demo)](../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png)
-
 - Test *so-then-si*: The cells the test wrote look exactly like this terminal's own ─q, pixel for pixel, and not like its qq or its ──. The ─q was also checked against the pinned font.
 - Test *shift-lasts*: The rows the test wrote look exactly like this terminal's own ─── / │, pixel for pixel, and not like its qqq / x. The ─── / │ was also checked against the pinned font.
 
@@ -180,16 +222,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T034223Z-68be`, primary cold run of a paired acquisition, recorded 2026-12-20T03:42:23Z.
+- Run `2026-12-20T110501Z-dce0`, primary cold run of a paired acquisition, recorded 2026-12-20T11:05:01Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 972f9f597eaf502b9f1f086980828efda35ccf5c6be6f087ef8090bef020e9ef.
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -201,6 +242,28 @@ The picture has not been compared with an approved picture for this terminal.
 Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else. Programs load the set once and rely on it staying loaded.
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
+
+![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated) (test demo)](../media/d8/d8431076a1ad38dd681d95d82a1698142296805ce552b1b22c7774ce689e05e3.png)
+
+Screen measurements for test demo <img src="../media/4e/4eda402e0dd04ad8f1a793ede615877af332a82bbd5d292539f93fe453e24985.png" alt="VT100 character reference" width="240"> <img src="../media/4e/4eda402e0dd04ad8f1a793ede615877af332a82bbd5d292539f93fe453e24985.png" alt="VT100 character reference" width="240"> <img src="../media/87/87fa3031834cb2ccb0f350279d0bfb16c8c82ea94c08fe79dd89b443978e94d3.png" alt="VT100 character reference" width="240"> <img src="../media/4e/4eda402e0dd04ad8f1a793ede615877af332a82bbd5d292539f93fe453e24985.png" alt="VT100 character reference" width="240"> <img src="../media/4e/4eda402e0dd04ad8f1a793ede615877af332a82bbd5d292539f93fe453e24985.png" alt="VT100 character reference" width="240"> <img src="../media/87/87fa3031834cb2ccb0f350279d0bfb16c8c82ea94c08fe79dd89b443978e94d3.png" alt="VT100 character reference" width="240"> <img src="../media/d8/d8431076a1ad38dd681d95d82a1698142296805ce552b1b22c7774ce689e05e3.png" alt="VT100 cursor blink" width="240"> <img src="../media/d8/d8431076a1ad38dd681d95d82a1698142296805ce552b1b22c7774ce689e05e3.png" alt="VT100 cursor blink" width="240"> <img src="../media/fd/fd1bbac39e561bd041664c40f4cdb212ac1b14e114c99523155372680d75b89a.png" alt="VT100 cursor blink" width="240"> <img src="../media/d8/d8431076a1ad38dd681d95d82a1698142296805ce552b1b22c7774ce689e05e3.png" alt="VT100 cursor blink" width="240"> <img src="../media/d8/d8431076a1ad38dd681d95d82a1698142296805ce552b1b22c7774ce689e05e3.png" alt="VT100 cursor blink" width="240"> <img src="../media/fd/fd1bbac39e561bd041664c40f4cdb212ac1b14e114c99523155372680d75b89a.png" alt="VT100 cursor blink" width="240">
+
+![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated) (test until-redesignated)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated) (test until-redesignated)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated) (test until-redesignated)](../media/2e/2edf26bf4308f44b7be9f613c3a4942cd80942ada40d1c6dae4bdb0f0555ba1c.png)
+
+![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated) (test until-redesignated)](../media/bb/bbbcb90d2a6ba551a6e29821f8381cfeba25864f84396482e88c56e8ea537b1d.png)
+
+![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated) (test until-redesignated)](../media/6d/6df3b1d0129d2b290e083fc591959a726560fe51ebb124ea3cc559d105681992.png)
+
+![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated) (test until-redesignated)](../media/43/43115520468947c9145ef0166e43467ad6cd319c28920729dbe239a0cf0a6312.png)
+
+![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated), enlarged (test until-redesignated)](../media/64/64b47386e9b7bf840ffd0e9a87117abc6869008928f48826e8245b3cccd0ceb5.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+Whole-screen captures for test until-redesignated: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/2e/2edf26bf4308f44b7be9f613c3a4942cd80942ada40d1c6dae4bdb0f0555ba1c.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/6d/6df3b1d0129d2b290e083fc591959a726560fe51ebb124ea3cc559d105681992.png" alt="Whole screen with the reference characters added" width="240">.
 
 ![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated) (test after-several-shifts)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
@@ -220,8 +283,7 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 Whole-screen captures for test after-several-shifts: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/bc/bc3b7146e12a8f0b982fb93b7e79251fc51670bdd0f928856be520809d4d7225.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/79/79b7ec368b69de97d66519f5c8c7d2acdefe96522c379c1bcea9575b48ce3713.png" alt="Whole screen with the reference characters added" width="240">.
 
-![Switching sets does not forget what was loaded on Genuine VT100 firmware (emulated) (test demo)](../media/d8/d8431076a1ad38dd681d95d82a1698142296805ce552b1b22c7774ce689e05e3.png)
-
+- Test *until-redesignated*: The cell the test wrote looks exactly like this terminal's own q, pixel for pixel, and not like its ─. The q was also checked against the pinned font.
 - Test *after-several-shifts*: The cell the test wrote looks exactly like this terminal's own ─, pixel for pixel, and not like its q. The ─ was also checked against the pinned font.
 
 This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
@@ -230,16 +292,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
-<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
+<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#demo` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅, `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T034223Z-68be`, primary cold run of a paired acquisition, recorded 2026-12-20T03:42:23Z.
+- Run `2026-12-20T110501Z-dce0`, primary cold run of a paired acquisition, recorded 2026-12-20T11:05:01Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 972f9f597eaf502b9f1f086980828efda35ccf5c6be6f087ef8090bef020e9ef.
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: glyph comparison
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: glyph comparison
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: screen grid
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -556,41 +617,45 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-20T110501Z-dce0`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:vt100`
+- : `"┘┐┌└┼─├┤┴┬│£"`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For line-drawing demos on the flat VT100 simulator, ttest matches exact cell bitmaps against a live ASCII reference and the reviewed DEC dot chart. It checks both cursor blink phases and decodes the screen with the cursor off. An unknown or ambiguous bitmap leaves the screen check unmeasured.
+- For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
+- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
+- Run `2026-12-20T065756Z-93d3`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
 - Run `2026-12-20T034223Z-68be`: primary cold run of a paired acquisition · no level limit · 8 behaviours
-- device attributes (DA1): `?1;0c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
-- Run `2026-12-20T002242Z-ea53`: single cold capture · no level limit · 1 behaviour
-- device attributes (DA1): `?1;0c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
-- Run `2026-12-19T143532Z-e6ab`: single session with resets between cases · no level limit · 3 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

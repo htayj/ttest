@@ -58,9 +58,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T214741Z-0c23`, single cold capture, recorded 2026-12-19T21:47:41Z.
+- Run `2026-12-20T234544Z-9712`, primary cold run of a paired acquisition, recorded 2026-12-20T23:45:44Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9862686082766d2dd3cd50944b1d30f713c4200bb27bd2d41a73d12f70bc3c1c.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -85,9 +85,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T214741Z-0c23`, single cold capture, recorded 2026-12-19T21:47:41Z.
+- Run `2026-12-20T234544Z-9712`, primary cold run of a paired acquisition, recorded 2026-12-20T23:45:44Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9862686082766d2dd3cd50944b1d30f713c4200bb27bd2d41a73d12f70bc3c1c.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -114,9 +114,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T190059Z-6590`, primary cold run of a paired acquisition, recorded 2026-12-19T19:00:59Z.
+- Run `2026-12-20T234544Z-9712`, primary cold run of a paired acquisition, recorded 2026-12-20T23:45:44Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b9a4b943cf999b5cd20a74479bb0efa0b57b129dc4733cbffa93c9f36cc698f4.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -171,9 +171,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122739Z-a20b`, single session with resets between cases, recorded 2026-12-19T12:27:39Z.
+- Run `2026-12-20T234544Z-9712`, primary cold run of a paired acquisition, recorded 2026-12-20T23:45:44Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -341,9 +341,9 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Inserting lines inside a scrolling region on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/0c/0cdbe0e06529fd6d8d5e30f844dbaf6871c39dd7b2a298579e10c78b87cae326.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -351,14 +351,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122739Z-a20b`, single session with resets between cases, recorded 2026-12-19T12:27:39Z.
+- Run `2026-12-20T234544Z-9712`, primary cold run of a paired acquisition, recorded 2026-12-20T23:45:44Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -371,9 +370,9 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Deleting lines inside a scrolling region on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/74/7461a22a2bf7902f3d6516eb366f08dc7d2f90c2abc6fc675a56db2c02146f4c.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -381,14 +380,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122739Z-a20b`, single session with resets between cases, recorded 2026-12-19T12:27:39Z.
+- Run `2026-12-20T234544Z-9712`, primary cold run of a paired acquisition, recorded 2026-12-20T23:45:44Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -413,14 +411,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114300Z-817d`, single session with resets between cases, recorded 2026-12-19T11:43:00Z.
+- Run `2026-12-20T234544Z-9712`, primary cold run of a paired acquisition, recorded 2026-12-20T23:45:44Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -741,7 +734,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T214741Z-0c23`: single cold capture · no level limit · 3 behaviours
+- Run `2026-12-20T234544Z-9712`: primary cold run of a paired acquisition · no level limit · 7 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -757,7 +750,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T190059Z-6590`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-19T214741Z-0c23`: single cold capture · no level limit · 1 behaviour
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -773,7 +766,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T122739Z-a20b`: single session with resets between cases · no level limit · 4 behaviours
+- Run `2026-12-19T122739Z-a20b`: single session with resets between cases · no level limit · 3 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -791,7 +784,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
-- Run `2026-12-19T114300Z-817d`: single session with resets between cases · no level limit · 16 behaviours
+- Run `2026-12-19T114300Z-817d`: single session with resets between cases · no level limit · 13 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

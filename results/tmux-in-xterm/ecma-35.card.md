@@ -33,17 +33,13 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on tmux inside xterm (test designate-special-graphics)](../media/12/124c0675ffb7b52276ddbd6ed93a28c49ef5ce143fba7fb7d9715316e8c5ca01.png)
-
-![Switching the main character set on tmux inside xterm (test designate-special-graphics)](../media/84/84406ba8c6ea0b17fdf972d354acccd38ca2d794ef316e687b1fb0d18ba98e07.png)
-
-![Switching the main character set on tmux inside xterm (test designate-ascii-again)](../media/ae/aed92f17e93abc22f3218a6b34648f8993ba594abeb093f5ea95f498a56848a1.png)
-
 ![Switching the main character set on tmux inside xterm (test demo)](../media/d3/d3ccfd5ed8316a5b108b3eb982709fa6736779ca0fdacf32420dbcacbfcf8d90.png)
 
-![Switching the main character set on tmux inside xterm (test demo)](../media/bb/bb211676af94e68d08aef6cd88c1422843b27755ad3e58355627c6cc8724f528.png)
+Screen measurements for test designate-special-graphics <img src="../media/12/124c0675ffb7b52276ddbd6ed93a28c49ef5ce143fba7fb7d9715316e8c5ca01.png" alt="tmux character comparison" width="240"> <img src="../media/84/84406ba8c6ea0b17fdf972d354acccd38ca2d794ef316e687b1fb0d18ba98e07.png" alt="tmux character comparison" width="240">
 
-![Switching the main character set on tmux inside xterm (test demo)](../media/d3/d3ccfd5ed8316a5b108b3eb982709fa6736779ca0fdacf32420dbcacbfcf8d90.png)
+Screen measurements for test designate-ascii-again <img src="../media/ae/aed92f17e93abc22f3218a6b34648f8993ba594abeb093f5ea95f498a56848a1.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test demo <img src="../media/bb/bb211676af94e68d08aef6cd88c1422843b27755ad3e58355627c6cc8724f528.png" alt="tmux character comparison" width="240"> <img src="../media/d3/d3ccfd5ed8316a5b108b3eb982709fa6736779ca0fdacf32420dbcacbfcf8d90.png" alt="tmux character comparison" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -72,13 +68,13 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on tmux inside xterm (test no-effect-before-so)](../media/0b/0bf7a0b0933d3ed38191993081bf7ed994fce355a388c58d81ad32c0c2a52e29.png)
-
-![Loading the second character set does not switch to it on tmux inside xterm (test effect-after-so)](../media/8d/8ded2681bac11864cd24dcad500974731b3f96e25ef8841139b953bad46ab95e.png)
-
-![Loading the second character set does not switch to it on tmux inside xterm (test effect-after-so)](../media/84/84406ba8c6ea0b17fdf972d354acccd38ca2d794ef316e687b1fb0d18ba98e07.png)
-
 ![Loading the second character set does not switch to it on tmux inside xterm (test demo)](../media/d6/d6f1284b740e1950141129c859ca388933df0a0018a2701ab89a49539dc5077b.png)
+
+Screen measurements for test demo <img src="../media/69/699e06390aa3b30c9e3fbb2e6875a6ae12e5f4aa48421bb198653c986331243a.png" alt="tmux character comparison" width="240"> <img src="../media/d6/d6f1284b740e1950141129c859ca388933df0a0018a2701ab89a49539dc5077b.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test no-effect-before-so <img src="../media/0b/0bf7a0b0933d3ed38191993081bf7ed994fce355a388c58d81ad32c0c2a52e29.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test effect-after-so <img src="../media/8d/8ded2681bac11864cd24dcad500974731b3f96e25ef8841139b953bad46ab95e.png" alt="tmux character comparison" width="240"> <img src="../media/84/84406ba8c6ea0b17fdf972d354acccd38ca2d794ef316e687b1fb0d18ba98e07.png" alt="tmux character comparison" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -86,16 +82,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
-<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T220522Z-ecdd`, primary cold run of a paired acquisition, recorded 2026-12-19T22:05:22Z.
+- Run `2026-12-21T070058Z-4620`, primary cold run of a paired acquisition, recorded 2026-12-21T07:00:58Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 14e8687eddaa7785cee418f4e06c2ef9075c95035a66a406102ac4a4c60c093f.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f24acf8bcf541c8b6f8795b6dcb076928da091352cc8ddd98f319a53458819a0.
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: screen grid
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: screen grid
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo`: tmux capture cannot read U+2500: the capture holds printable ASCII only
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -108,15 +103,13 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on tmux inside xterm (test so-then-si)](../media/11/1114700b1b1df1b7120e4a0ac1b624ad77af4df641d9231300d437bc05af5c86.png)
-
-![Flipping between the two character sets on tmux inside xterm (test so-then-si)](../media/3d/3dbb865393ac85b13ffe6cf2a7b404e292fe7638e01371a6a79139bb36ea221b.png)
-
-![Flipping between the two character sets on tmux inside xterm (test shift-lasts)](../media/c5/c5a89062fb40347e9dd7201e1d1831427b279a26f7a6d65bef850f7c5f58b3b3.png)
-
-![Flipping between the two character sets on tmux inside xterm (test shift-lasts)](../media/3b/3bc9d2dea21341153aa659cda463fd7e2ca415acff8d8c360ab731ee55835e5e.png)
-
 ![Flipping between the two character sets on tmux inside xterm (test demo)](../media/69/699dd3389aed213bb212b8c5a9df3e99da7a7b7c6a8d9a69c5acb32fbc6ada18.png)
+
+Screen measurements for test demo <img src="../media/1a/1a24f5b44595f434c4a6cc61ac2a53c25b008a076f91a6c943c95b486d59f5aa.png" alt="tmux character comparison" width="240"> <img src="../media/69/699dd3389aed213bb212b8c5a9df3e99da7a7b7c6a8d9a69c5acb32fbc6ada18.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test so-then-si <img src="../media/11/1114700b1b1df1b7120e4a0ac1b624ad77af4df641d9231300d437bc05af5c86.png" alt="tmux character comparison" width="240"> <img src="../media/3d/3dbb865393ac85b13ffe6cf2a7b404e292fe7638e01371a6a79139bb36ea221b.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test shift-lasts <img src="../media/c5/c5a89062fb40347e9dd7201e1d1831427b279a26f7a6d65bef850f7c5f58b3b3.png" alt="tmux character comparison" width="240"> <img src="../media/3b/3bc9d2dea21341153aa659cda463fd7e2ca415acff8d8c360ab731ee55835e5e.png" alt="tmux character comparison" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -124,16 +117,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T220522Z-ecdd`, primary cold run of a paired acquisition, recorded 2026-12-19T22:05:22Z.
+- Run `2026-12-21T070058Z-4620`, primary cold run of a paired acquisition, recorded 2026-12-21T07:00:58Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 14e8687eddaa7785cee418f4e06c2ef9075c95035a66a406102ac4a4c60c093f.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f24acf8bcf541c8b6f8795b6dcb076928da091352cc8ddd98f319a53458819a0.
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: screen grid
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: screen grid
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: tmux capture cannot read U+2500: the capture holds printable ASCII only
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -146,13 +138,13 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on tmux inside xterm (test after-several-shifts)](../media/7b/7bd6798ec24d0ea507dc23dfcc0431e93c2d0f1b683438cf98baefc48023f938.png)
-
-![Switching sets does not forget what was loaded on tmux inside xterm (test after-several-shifts)](../media/56/56d263ccc4ef07be30575e895ddb1d8d629c2053c68f181ce1ccfe0308d52c61.png)
-
-![Switching sets does not forget what was loaded on tmux inside xterm (test until-redesignated)](../media/ba/badbe43085c0543a2e445448a321eb5927d1ac6b3a9387c361b2d8da064ba71c.png)
-
 ![Switching sets does not forget what was loaded on tmux inside xterm (test demo)](../media/37/37b4cb1a746b2beedda5e56ebec51326f293b8d70b3b38cecb4eed1cbedfeba3.png)
+
+Screen measurements for test demo <img src="../media/51/5111561a2c5ae42eabffb8e064900f4b6c3c334d674bc579205110d1a13c32c0.png" alt="tmux character comparison" width="240"> <img src="../media/37/37b4cb1a746b2beedda5e56ebec51326f293b8d70b3b38cecb4eed1cbedfeba3.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test after-several-shifts <img src="../media/7b/7bd6798ec24d0ea507dc23dfcc0431e93c2d0f1b683438cf98baefc48023f938.png" alt="tmux character comparison" width="240"> <img src="../media/56/56d263ccc4ef07be30575e895ddb1d8d629c2053c68f181ce1ccfe0308d52c61.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test until-redesignated <img src="../media/ba/badbe43085c0543a2e445448a321eb5927d1ac6b3a9387c361b2d8da064ba71c.png" alt="tmux character comparison" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -160,16 +152,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
-<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
+<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#demo` ✅, `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T220522Z-ecdd`, primary cold run of a paired acquisition, recorded 2026-12-19T22:05:22Z.
+- Run `2026-12-21T070058Z-4620`, primary cold run of a paired acquisition, recorded 2026-12-21T07:00:58Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 14e8687eddaa7785cee418f4e06c2ef9075c95035a66a406102ac4a4c60c093f.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f24acf8bcf541c8b6f8795b6dcb076928da091352cc8ddd98f319a53458819a0.
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: screen grid
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: screen grid
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#demo`: tmux capture cannot read U+2500: the capture holds printable ASCII only
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -182,11 +173,11 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 until switching back on tmux inside xterm (test scored)](../media/09/0942e53f6d916673008e568f1a058d2ef890665727b199bcbdc6ee2df11754ba.png)
-
 ![Using character slot G2 until switching back on tmux inside xterm (test demo)](../media/ec/ecb26d2e3d5c04722112e7c9844c04c612e6ea4dd2e074238d192186d6ee8109.png)
 
-![Using character slot G2 until switching back on tmux inside xterm (test demo)](../media/0a/0a16c2b6888e34fe6a85a4cb2698d0ecfe1731cf438620e22a8a8e4b1ca4ad82.png)
+Screen measurements for test scored <img src="../media/09/0942e53f6d916673008e568f1a058d2ef890665727b199bcbdc6ee2df11754ba.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test demo <img src="../media/0a/0a16c2b6888e34fe6a85a4cb2698d0ecfe1731cf438620e22a8a8e4b1ca4ad82.png" alt="tmux character comparison" width="240">
 
 **What went wrong**
 
@@ -218,11 +209,11 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 for just one character on tmux inside xterm (test scored)](../media/5d/5dc6edd25ba773cd0595b66183866936187e07a74c81351b1521c974d246470e.png)
-
 ![Using character slot G2 for just one character on tmux inside xterm (test demo)](../media/e7/e76e3f432b0e6f61f318aa4698e5cbe17f3bb9ce1c7dc58e238caed483ad9494.png)
 
-![Using character slot G2 for just one character on tmux inside xterm (test demo)](../media/bd/bd4101c52a23eaf38b563adc794e54a39c3fff576a60d9f009e2b29abb918784.png)
+Screen measurements for test scored <img src="../media/5d/5dc6edd25ba773cd0595b66183866936187e07a74c81351b1521c974d246470e.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test demo <img src="../media/bd/bd4101c52a23eaf38b563adc794e54a39c3fff576a60d9f009e2b29abb918784.png" alt="tmux character comparison" width="240">
 
 **What went wrong**
 
@@ -254,11 +245,11 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 until switching back on tmux inside xterm (test scored)](../media/55/55cb5980146d3f83fb80cb4983a367c5151aa94f8ad8a2751585a6827fa27718.png)
-
 ![Using character slot G3 until switching back on tmux inside xterm (test demo)](../media/0a/0afb2f62c4b6b9d4461bb60b68468288688964671dcb3c8fd864f66c99215475.png)
 
-![Using character slot G3 until switching back on tmux inside xterm (test demo)](../media/79/79f1ae1ad10dceee0d4daaffa3b9e6fe2dc7118ac47590a64cef9667ca4af737.png)
+Screen measurements for test scored <img src="../media/55/55cb5980146d3f83fb80cb4983a367c5151aa94f8ad8a2751585a6827fa27718.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test demo <img src="../media/79/79f1ae1ad10dceee0d4daaffa3b9e6fe2dc7118ac47590a64cef9667ca4af737.png" alt="tmux character comparison" width="240">
 
 **What went wrong**
 
@@ -290,11 +281,11 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 for just one character on tmux inside xterm (test scored)](../media/fc/fcbe599c1fa030c3e882de1d006329f84ac7f45c2c7562ca1c5f5b6953e4ebfe.png)
-
 ![Using character slot G3 for just one character on tmux inside xterm (test demo)](../media/78/786de990e28e9ce4e3ac9588b549da5ebdea5c59c75edb9aee3af3edf990297d.png)
 
-![Using character slot G3 for just one character on tmux inside xterm (test demo)](../media/cf/cf072aaa50eadabc0979109cafdd89e9321a80cd96c4d6b6117bd87763a95a37.png)
+Screen measurements for test scored <img src="../media/fc/fcbe599c1fa030c3e882de1d006329f84ac7f45c2c7562ca1c5f5b6953e4ebfe.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test demo <img src="../media/cf/cf072aaa50eadabc0979109cafdd89e9321a80cd96c4d6b6117bd87763a95a37.png" alt="tmux character comparison" width="240">
 
 **What went wrong**
 
@@ -354,6 +345,28 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-21T070058Z-4620`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 533431)`
+- terminal's own plain text copy: `:tmux`
+- : `"┘┐┌└┼─├┤┴┬│£"`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- For character set checks, ttest reads two matching copies of the tmux pane. For each cell marked as using the alternate character set, the host window must also show an exact pixel match to an independently drawn literal character.
+- The reader accepts printable ASCII. For character set tests that allow a grid check, it can also read eleven line-drawing characters and the pound sign after verifying their values and widths with literal UTF-8.
 - Run `2026-12-19T220522Z-ecdd`: primary cold run of a paired acquisition · no level limit · 8 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
@@ -376,23 +389,5 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
 - For character set checks, ttest reads two matching copies of the tmux pane. For each cell marked as using the alternate character set, the host window must also show an exact pixel match to an independently drawn literal character.
 - The reader accepts printable ASCII. For character set tests that allow a grid check, it can also read eleven line-drawing characters and the pound sign after verifying their values and widths with literal UTF-8.
-- Run `2026-12-19T112134Z-03ca`: single session with resets between cases · no level limit · 3 behaviours
-- device attributes (DA1): `?1;2;4c`
-- secondary device attributes (DA2): `>84;0;0c`
-- version (XTVERSION): `tmux 3.8`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3832948)`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
-- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
 
 </details>

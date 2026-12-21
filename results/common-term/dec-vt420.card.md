@@ -2,7 +2,7 @@
 
 common-term, a Common Lisp terminal, running on a private display with its built-in Terminus bitmap font, its own colour palette and its CPU renderer. Screenshots are its own output. common-term declares no standard, so every result here is a cross-check. Asked for its primary device attributes (DA1) it answers CSI ? 1 ; 2 c, which reads as a VT100 with the Advanced Video Option; asked for its secondary device attributes (DA2) it answers CSI &gt; 1 ; 10 ; 0 c, whose first parameter xterm's table reads as a VT220-class terminal. The two replies disagree; both are shown and neither is treated as a claim. Colours are scored as common-term draws them. When asked for its colours it reports different values (it draws dark red as aa0000 but reports 800000, and draws its default text colour as aaaaaa but reports ffffff); the reported values are recorded separately as a finding. The protocol roster does not cover the full DEC or ECMA suites. The separate ECMA-48 cross-check covers cursor-position reports only. The same person owns and maintains ttest and common-term.
 
-The newest results recorded outcomes for 51 behaviours: 17 pass, 19 fail, 1 unsupported, 14 unobservable. Of the unobservable ones: 6 blocked by another check, 8 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 17 pass, 22 fail, 1 unsupported, 11 unobservable. Of the unobservable ones: 6 blocked by another check, 5 not checked yet.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 37 awaiting re-verification; 3 draft.</sub>
 
@@ -54,9 +54,9 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ✅ pass | [Filling a block of the screen with one character](#dec-vt420-rectangles-decfra-fills-rectangle) | A program can ask the terminal to fill a rectangular block of the screen with one repeated character, such as a shading pattern or the background of a window, by sending a single short request instead of every character. |
 | ✅ pass | [Erasing a block of the screen](#dec-vt420-rectangles-decera-erases-rectangle) | A program can blank out a rectangular block of the screen, such as the inside of a window, in one request, leaving everything around it as it was. |
 | ❔ not checked yet | [Erasing a block but keeping protected text](#dec-vt420-rectangles-decsera-skips-protected-cells) | Text can be marked as protected when it is written.<br>*It relies on “Selective erase of the screen spares protected text”, which has not been decided on this terminal yet.* |
-| ❔ not checked yet | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.<br>*The test could not read the screen attributes this check needs.* |
+| ❌ fail | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. |
+| ❌ fail | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. |
+| ❌ fail | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose. |
 | 🚫 unsupported | [Asking how much of the page is on view](#dec-vt420-reports-decrqde-reports-displayed-extent) | A program can ask the terminal how many lines and columns of the current page are on the screen, which part of the page is showing, and which page it is. |
 | ⏸️ blocked by another check | [Showing more lines on the screen](#dec-vt420-geometry-decsnls-sets-lines-per-screen) | Not scored: it relies on [“Asking how much of the page is on view”](#dec-vt420-reports-decrqde-reports-displayed-extent), which came out unsupported on this terminal. |
 | ❌ fail | [Asking where the cursor is, including the page](#dec-vt420-reports-decxcpr-reports-page) | Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory. |
@@ -172,9 +172,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T172750Z-d135`, primary cold run of a paired acquisition, recorded 2026-12-19T17:27:50Z.
+- Run `2026-12-21T000924Z-3e3d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:09:24Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -199,9 +199,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T171716Z-c427`, primary cold run of a paired acquisition, recorded 2026-12-19T17:17:16Z.
+- Run `2026-12-21T000924Z-3e3d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:09:24Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -216,6 +216,12 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on common-term in an isolated X11 window (test demo)](../media/37/372bd5d8d4482b086ed88317587274562d3ed428afcc908934bf380faa8b07dd.png)
 
+Screen measurements for test relative-line <img src="../media/05/05cd3129cf7d6e19107234b72d437ae3637328e4c026563081adf81ad0ee2017.png" alt="cursor on a space" width="240"> <img src="../media/22/22795771551c7720e95af32b0d1a51bcfd3e604a5fabe1549e5a8758c361bcf7.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/9c/9c6a1e7c2c57b05ff7bf1b5a88225a645657a76ef0b57e0b2b8c74c4867cfe1d.png" alt="before reading the screen" width="240"> <img src="../media/9c/9c6a1e7c2c57b05ff7bf1b5a88225a645657a76ef0b57e0b2b8c74c4867cfe1d.png" alt="after reading the screen" width="240">
+
+Screen measurements for test clamped-to-region <img src="../media/a6/a61264778d8ab0f62b531124e1db347ad4574ef7d497b9f67a190c5038004469.png" alt="cursor on a space" width="240"> <img src="../media/07/07502818cbe0d2e7f47b4b4548645aa3aa66d108427a4813ab9b1110721ab36c.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/aa/aa201c2b05e7bb3d2eae436c478553f35d1b90a639410fb671a0922aea6c0255.png" alt="before reading the screen" width="240"> <img src="../media/aa/aa201c2b05e7bb3d2eae436c478553f35d1b90a639410fb671a0922aea6c0255.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/59/59323ff38af693cd4bcbd98aff987baa486d5ad6863c3601e2c16d1953208c07.png" alt="cursor on a space" width="240"> <img src="../media/4c/4c885289a8146fd0840fbddb15d7adfe8d2e3f5603a48ea902c2fd5432ff495c.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/ee/ee995707baa922c70223ef18650dbfa6db1a24d3e72321d2c26bdef70225233a.png" alt="before reading the screen" width="240"> <img src="../media/ee/ee995707baa922c70223ef18650dbfa6db1a24d3e72321d2c26bdef70225233a.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -226,12 +232,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T172750Z-d135`, primary cold run of a paired acquisition, recorded 2026-12-19T17:27:50Z.
+- Run `2026-12-21T000924Z-3e3d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:09:24Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: native text readback cannot establish an absolute cursor in origin mode
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -246,6 +249,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on common-term in an isolated X11 window (test demo)](../media/fa/fa8a31bda65d1c752b6e0fd42108f8a130df57cb558db11101618fe00531b244.png)
 
+Screen measurements for test home-of-region <img src="../media/bd/bdf2f7ecb1212d6f130aca123270edd15a8fdb935052f80830ea258ccf6b6c44.png" alt="cursor on a space" width="240"> <img src="../media/79/79286f8cf571c4aacb4d2896ccd46c6b6bc539d36842f85fdc1088e94e3ba006.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/8f/8f5e0351c3d7b865889f818f23c656c6b589a6ecb5483bb8b24d20dadf2b70ad.png" alt="before reading the screen" width="240"> <img src="../media/8f/8f5e0351c3d7b865889f818f23c656c6b589a6ecb5483bb8b24d20dadf2b70ad.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/85/85ce0b1974741351dd1bf79572153d2a86656fce7a3c013be1a98a97ee50ba48.png" alt="cursor on a space" width="240"> <img src="../media/bd/bd1455025979af65bf8d44ac41ce028a452d227abff3900207987015f6dca55a.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/9c/9c6a1e7c2c57b05ff7bf1b5a88225a645657a76ef0b57e0b2b8c74c4867cfe1d.png" alt="before reading the screen" width="240"> <img src="../media/9c/9c6a1e7c2c57b05ff7bf1b5a88225a645657a76ef0b57e0b2b8c74c4867cfe1d.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/d7/d7b0c6291c095828c4cb9bca2e55f382b58ef1e80256994def6820281c961615.png" alt="cursor on a space" width="240"> <img src="../media/d1/d1bc0c944da5ca1ff0e51293265caec3abb5f52c3b6da5800872c6a7d1242745.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/8f/8f5e0351c3d7b865889f818f23c656c6b589a6ecb5483bb8b24d20dadf2b70ad.png" alt="before reading the screen" width="240"> <img src="../media/8f/8f5e0351c3d7b865889f818f23c656c6b589a6ecb5483bb8b24d20dadf2b70ad.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/3a/3a1b4ae3497d0aa81fbc0a11bbad40d7db0366769b738c747a0a5cae612375d0.png" alt="cursor on a space" width="240"> <img src="../media/09/092ac23df08e17eef76d753fc87ea1724ee5f73a02140f27e5ea20582ef9f0f6.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/91/91cbbb6d8483c417fd013d70dc26916dc0d20b97cce422be67e31e8750809a93.png" alt="before reading the screen" width="240"> <img src="../media/91/91cbbb6d8483c417fd013d70dc26916dc0d20b97cce422be67e31e8750809a93.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -256,13 +267,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T172750Z-d135`, primary cold run of a paired acquisition, recorded 2026-12-19T17:27:50Z.
+- Run `2026-12-21T000924Z-3e3d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:09:24Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -361,20 +368,21 @@ With automatic wrapping on, a character written in the last column of a line sta
 
 ![Writing in the last column waits before wrapping on common-term in an isolated X11 window (test demo)](../media/aa/aace3886dc3abd120e3c9fdb8bcec2e33b8f9cc4e0886d3e9d6d1f5fb1e84db3.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
 
-<sub>`dec-vt100/wrap/decawm-pending-wrap` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-pending-wrap#advance` ✅, `dec-vt100/wrap/decawm-pending-wrap#mid-screen` ✅, `dec-vt100/wrap/decawm-pending-wrap#demo` ✅</sub>
+<sub>`dec-vt100/wrap/decawm-pending-wrap` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-pending-wrap#demo` ✅, `dec-vt100/wrap/decawm-pending-wrap#advance` ✅, `dec-vt100/wrap/decawm-pending-wrap#mid-screen` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T171716Z-c427`, primary cold run of a paired acquisition, recorded 2026-12-19T17:17:16Z.
+- Run `2026-12-21T000924Z-3e3d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:09:24Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1343,85 +1351,81 @@ It depends on [“Selective erase of the screen spares protected text”](#dec-v
 
 <a id="dec-vt420-rectangles-deccara-changes-attributes"></a>
 
-## ❔ Highlighting a block of text that is already on the screen
+## ❌ Highlighting a block of text that is already on the screen
 
 A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. Menus and forms use it to highlight the current choice.
 
 **What you should see:** Row 8 has THESE ARE REVERSED in reversed colours, with the words around it plain; the sentence was written plain and only the middle words were then highlighted. Row 14 was written blinking, then blinking was cleared only from STEADY: BLINKING flashes on and off while STEADY stays visible. Neither change rewrote the words.
 
-![Highlighting a block of text that is already on the screen on common-term in an isolated X11 window (test demo)](../media/50/504b958f166daf85c77ea2e67dc6984ca0965e16a4433a53691d9be194cb85de.gif)
+![Highlighting a block of text that is already on the screen on common-term in an isolated X11 window (test demo)](../media/7d/7dabd85fae7032c3fdbb56989e205f9d310130347d7002e37e7f1ed2e1874d7a.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *set-clear-blink*: the test could not read the screen attributes this check needs
-- Test *bold*: the test could not read the screen attributes this check needs
-- Test *clear-then-reverse*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *set-clear-blink*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”
+- Test *bold*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”
+- Test *clear-then-reverse*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 14 to hold “E”; the cell at row 5, column 14 held “E”
+- Test *demo*: expected the cell at row 8, column 34 to hold “T”; the cell at row 8, column 34 held “T”; expected the cell at row 8, column 51 to hold “D”; the cell at row 8, column 51 held “D”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/deccara-changes-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❔, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❔, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❔, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❌, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❌, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❌, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T172750Z-d135`, primary cold run of a paired acquisition, recorded 2026-12-19T17:27:50Z.
+- Run `2026-12-21T000924Z-3e3d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:09:24Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: no route: needs one of :checksum, :grid-attributes
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decrara-reverses-attributes"></a>
 
-## ❔ Flipping highlighting on and off over a block of text
+## ❌ Flipping highlighting on and off over a block of text
 
 A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. It is a quick way to show a selection, and to undo the same flip later.
 
 **What you should see:** Rows 8 and 10 contain the same sentence, but row 10 has the reverse effect flipped: the outer words are highlighted and REVERSED WORDS is plain. On row 15, STEADY stays visible and BLINKING flashes on and off: blinking was first selected only for STEADY, then flipped over both words, turning it off on the first and on on the second.
 
-![Flipping highlighting on and off over a block of text on common-term in an isolated X11 window (test demo)](../media/06/06e2ee780a181cbd447e796fb0301d8bde01cf2b815ff89d48e8f6fc67fa800a.gif)
+![Flipping highlighting on and off over a block of text on common-term in an isolated X11 window (test demo)](../media/fa/fa9e0758e7026fe63e4ac3f150191de9ac269f0165d74ac08f7d5974cb81ccbe.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *toggle-blink*: the test could not read the screen attributes this check needs
-- Test *toggle-bold*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *toggle-blink*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”
+- Test *toggle-bold*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 13 to hold “D”; the cell at row 5, column 13 held “D”
+- Test *demo*: expected the cell at row 10, column 10 to hold “p”; the cell at row 10, column 10 held “p”; expected the cell at row 10, column 23 to hold “R”; the cell at row 10, column 23 held “R”; expected the cell at row 10, column 36 to hold “S”; the cell at row 10, column 36 held “S”; expected the cell at row 10, column 49 to hold “s”; the cell at row 10, column 49 held “s”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decrara-reverses-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T172750Z-d135`, primary cold run of a paired acquisition, recorded 2026-12-19T17:27:50Z.
+- Run `2026-12-21T000924Z-3e3d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:09:24Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: no route: needs one of :checksum, :grid-attributes
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decsace-selects-rectangle-or-stream"></a>
 
-## ❔ Highlighting a rectangle or a run of text
+## ❌ Highlighting a rectangle or a run of text
 
 When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.
 
@@ -1429,28 +1433,26 @@ When a program highlights a block of text that is already on the screen, it can 
 
 ![Highlighting a rectangle or a run of text on common-term in an isolated X11 window (test demo)](../media/c0/c03544350ce9481e1c512554c3901eae104b42a0b1d6ccf92606799d6e40cffc.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *rectangle*: the test could not read the screen attributes this check needs
-- Test *stream*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *rectangle*: expected the cell at row 5, column 4 to hold “D”; the cell at row 5, column 4 held “D”; expected the cell at row 5, column 6 to hold “F”; the cell at row 5, column 6 held “F”; expected the cell at row 6, column 5 to hold “E”; the cell at row 6, column 5 held “E”
+- Test *stream*: expected the cell at row 5, column 4 to hold “D”; the cell at row 5, column 4 held “D”; expected the cell at row 5, column 8 to hold “H”; the cell at row 5, column 8 held “H”; expected the cell at row 6, column 2 to hold “B”; the cell at row 6, column 2 held “B”; expected the cell at row 6, column 6 to hold “F”; the cell at row 6, column 6 held “F”
+- Test *demo*: expected the cell at row 8, column 12 to hold “h”; the cell at row 8, column 12 held “h”; expected the cell at row 12, column 46 to hold “b”; the cell at row 12, column 46 held “b”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decsace-selects-rectangle-or-stream/README.md)
 
-<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❌, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❌, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T172750Z-d135`, primary cold run of a paired acquisition, recorded 2026-12-19T17:27:50Z.
+- Run `2026-12-21T000924Z-3e3d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:09:24Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: no route: needs one of :checksum, :grid-attributes
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1632,8 +1634,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 45.9% (17/37) | 72.5% (37/51) | 51 | 17 | 19 | 0 | 1 | 14 | 0 | 0 |
-| dec-vt420 (own) | — | — | 36 | 5 | 18 | 0 | 1 | 12 | 0 | 0 |
+| dec-vt420 | 42.5% (17/40) | 78.4% (40/51) | 51 | 17 | 22 | 0 | 1 | 11 | 0 | 0 |
+| dec-vt420 (own) | — | — | 36 | 5 | 21 | 0 | 1 | 9 | 0 | 0 |
 | dec-vt320 (own) | — | — | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — | — | 2 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt102 (own) | — | — | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1647,8 +1649,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | 91.7% (11/12) | 100% (12/12) | 12 | 11 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 (not claimed on the wire) | — (1/2, n<10) | 66.7% (2/3) | 3 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | 21.7% (5/23) | 67.6% (23/34) | 34 | 5 | 17 | 0 | 1 | 11 | 0 | 0 |
-| cumulative L1–L4 | 45.9% (17/37) | 72.5% (37/51) | 51 | 17 | 19 | 0 | 1 | 14 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | 19.2% (5/26) | 76.5% (26/34) | 34 | 5 | 20 | 0 | 1 | 8 | 0 | 0 |
+| cumulative L1–L4 | 42.5% (17/40) | 78.4% (40/51) | 51 | 17 | 22 | 0 | 1 | 11 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1677,7 +1679,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T172750Z-d135`: primary cold run of a paired acquisition · no level limit · 14 behaviours
+- Run `2026-12-21T000924Z-3e3d`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- device attributes (DA1): `?1;2c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level inferred from DA1 (not a declared claim): Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own formatted screen copy: `(:calibrated :terminal :common-term :attributes (:bold :underline :blink :reverse :invisible))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- Common-Term’s private reader copied the characters and stored attribute flags of all 1,920 visible cells after the engine finished processing the input. After a cursor query, ttest checked a fresh marker, the screen edges, a one-cell attribute change and the cleared screen. This reader covers printable ASCII, bold, underline, blink, reverse and invisible. It cannot verify colours or protected cells.
+- Run `2026-12-19T172750Z-d135`: primary cold run of a paired acquisition · no level limit · 8 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`
@@ -1693,7 +1713,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T171716Z-c427`: primary cold run of a paired acquisition · no level limit · 23 behaviours
+- Run `2026-12-19T171716Z-c427`: primary cold run of a paired acquisition · no level limit · 22 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`

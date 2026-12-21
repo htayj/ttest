@@ -2,7 +2,7 @@
 
 Ghostty GUI running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 44 behaviours: 27 pass, 6 fail, 3 unsupported, 8 unobservable. Of the unobservable ones: 3 blocked by another check, 5 not checked yet.
+The newest results recorded outcomes for 44 behaviours: 30 pass, 6 fail, 3 unsupported, 5 unobservable. Of the unobservable ones: 3 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 2 verified; 1 verified-provisional; 33 awaiting re-verification; 8 draft.</sub>
 
@@ -21,8 +21,8 @@ This card covers 44 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. |
 | ✅ pass | [Blanking out a few characters](#ecma-48-erase-ech-erases-characters-at-cursor) | A program can blank out a given number of characters from the cursor onwards, without moving the rest of the row. |
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
-| ❔ not checked yet | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0.<br>*The test could not determine which glyph the terminal drew.* |
-| ❔ not checked yet | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back.<br>*The test could not determine which glyph the terminal drew.* |
+| ✅ pass | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0. |
+| ✅ pass | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
 | ✅ pass | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode) | A program can set aside a band of rows as a scrolling region, so that only those rows scroll, and switch on origin mode; cursor jumps then count rows from the top of the band, and a jump past its bottom stops on its last row. |
 | ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
@@ -58,7 +58,7 @@ This card covers 44 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [A soft reset switches typing over back on](#dec-vt220-reset-decstr-resets-insert-mode) | In insert mode, each new character pushes the rest of the line to the right; in the normal replace mode it simply overwrites what is there. |
 | ✅ pass (animation not verified) | [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. |
 | ✅ pass | [A soft reset forgets a saved cursor position](#dec-vt220-reset-decstr-resets-saved-cursor) | A program can save the cursor position and later jump back to it. |
-| ❔ not checked yet | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes.<br>*It relies on “Switching the main character set”, which has not been decided on this terminal yet.* |
+| ✅ pass | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. |
 
 <a id="ecma-48-cursor-cup"></a>
 
@@ -197,103 +197,67 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T202018Z-859c`, single cold capture, recorded 2026-12-19T20:20:18Z.
+- Run `2026-12-21T042428Z-3f4e`, primary cold run of a paired acquisition, recorded 2026-12-21T04:24:28Z.
 - Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 95c942d1893c3bfe4b6970dc398f5dc6b5095fd8f34fdad301fa1a98ee709ed8.
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d37c39ae65bb979ae53dee1af3fa818f1dfde4d3c27b82cd4840f35f66256c6b.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-35-designation-scs-into-g0-takes-effect-at-once"></a>
 
-## ❔ Switching the main character set
+## ✅ Switching the main character set
 
 A terminal has a few slots for character sets, and the one in use for ordinary text is called G0. A program can put a different set into G0, such as the DEC line-drawing set, and the very next characters it sends are shown from that set; putting ASCII back returns to ordinary letters.
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on Ghostty GUI in an isolated X11 window, enlarged (test designate-special-graphics)](../media/fb/fb09eca7e1e66f1e15a44b1f3f642822b2394d2f55d5050b5d9adb0245770aa4.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-![Switching the main character set on Ghostty GUI in an isolated X11 window, enlarged (test designate-ascii-again)](../media/4d/4d62ad84ab0478de1055990a53d288b0b8d36ea3a1ceea6bd18464e23495a4d5.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-![Switching the main character set on Ghostty GUI in an isolated X11 window (test demo)](../media/d4/d4a7246178afa06e71dae3d045b895f2b26bf93e6a0e3482be6d2541abb4ecf6.png)
-
-Whole-screen captures for test designate-special-graphics: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/c1/c13cc46c57cf23355348ff906323f4ba84eddd7bf7f52f899edd0c420686d4b5.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/a8/a8ab1b7261e8b4d92d6ff0c120d15e038a432ba5d4f3347a354dcfb3cc71657e.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test designate-ascii-again: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/29/295c20cdeea79d0cb623b3038de414acdc758c7a503105792ce36c314abbf902.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/95/95dc8c6aeb8e71f40b17b186efbf1a2eeb5537a56f741b103fde25878fcca1f6.png" alt="Whole screen with the reference characters added" width="240">.
-
-**Why this could not be scored**
-
-- Test *designate-special-graphics*: The cells the test wrote are the same picture this terminal draws for ─│, and not the one it draws for qx. Whether that picture has the intended shape has not been reviewed. It is not scored.
-- Test *designate-ascii-again*: The cells the test wrote are the same picture this terminal draws for qx, and not the one it draws for ─│. Whether that picture has the intended shape has not been reviewed. It is not scored.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+![Switching the main character set on Ghostty GUI in an isolated X11 window (test demo)](../media/dd/dd2bd00e1e7e3c0ec64135e59417aef733a005585c43a45e51827cf06959fd74.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
-<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T012346Z-966d`, primary cold run of a paired acquisition, recorded 2026-12-20T01:23:46Z.
+- Run `2026-12-20T074844Z-53c2`, primary cold run of a paired acquisition, recorded 2026-12-20T07:48:44Z.
 - Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4dac271da4e8cd4b0a9ed5e5fe6f8d4fa134f0fea8cc71bbec0abea9f8d9e13a.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: checksum route cannot read U+2500
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment f3e4fe881edbf19aca72fa5e43ae5d6b80eb2508b52384098eeed552f884647f.
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: screen grid
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-35-designation-locking-shifts-invoke-g0-and-g1"></a>
 
-## ❔ Flipping between the two character sets
+## ✅ Flipping between the two character sets
 
 With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. The switch stays in effect for every following character, so a program can draw a whole frame and then return to text with two single-byte controls.
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on Ghostty GUI in an isolated X11 window, enlarged (test so-then-si)](../media/d9/d98c586efe7b2ec0e1b2afb486c172cea7fca82efca809fd77a04c7bd6193159.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-![Flipping between the two character sets on Ghostty GUI in an isolated X11 window, enlarged (test shift-lasts)](../media/bf/bf5ad19a6c225788b64ba9d473d29aa862c7bdd258d33680fda8cb7c05199da3.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot.*
-
-![Flipping between the two character sets on Ghostty GUI in an isolated X11 window (test demo)](../media/48/48e7dd658f3c4626a9f8091ecbd39bb014fd73f909a4abb0edd4e4f9fb61cbf5.png)
-
-Whole-screen captures for test so-then-si: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/f0/f03aba6186d00a2dae18fc6d00c0d3f8516c0180a0dd3fcd5464c8bb74cad227.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/46/46f8d56223c2987a07002f96000a1809aa2cdfb88e4d014cca213bd02f0e394e.png" alt="Whole screen with the reference characters added" width="240">.
-
-Whole-screen captures for test shift-lasts: before the test <img src="../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/05/05b7d02a66f77f3aef2771d14c8901a495a58deb1a396a0b2d2370048d26081e.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/35/35c96faf2f4ffd17e7e05185e8959ae8cacc066e5577dde47f6d92898d0aff05.png" alt="Whole screen with the reference characters added" width="240">.
-
-**Why this could not be scored**
-
-- Test *so-then-si*: The cells the test wrote are the same picture this terminal draws for ─q, and not the one it draws for qq or ──. Whether that picture has the intended shape has not been reviewed. It is not scored.
-- Test *shift-lasts*: The rows the test wrote are the same picture this terminal draws for ─── / │, and not the one it draws for qqq / x. Whether that picture has the intended shape has not been reviewed. It is not scored.
-
-This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
+![Flipping between the two character sets on Ghostty GUI in an isolated X11 window (test demo)](../media/ff/ffa525213ee68ba671ccc8096725e130a3e9d1ebf8cb57c2f2e1fb21915d6bbd.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T012346Z-966d`, primary cold run of a paired acquisition, recorded 2026-12-20T01:23:46Z.
+- Run `2026-12-20T074844Z-53c2`, primary cold run of a paired acquisition, recorded 2026-12-20T07:48:44Z.
 - Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4dac271da4e8cd4b0a9ed5e5fe6f8d4fa134f0fea8cc71bbec0abea9f8d9e13a.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: checksum route cannot read U+2500
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment f3e4fe881edbf19aca72fa5e43ae5d6b80eb2508b52384098eeed552f884647f.
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: screen grid
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -338,6 +302,12 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on Ghostty GUI in an isolated X11 window (test demo)](../media/7b/7b954ffeec3647adc9ab78cf30a5cd6cf831228c123849c7e392db7fb64450f4.png)
 
+Screen measurements for test relative-line <img src="../media/73/73a286d8759f6122da8c9f04abe6f5e56e53f3477ecb50d3ec3ff2ba95257f2b.png" alt="cursor on a space" width="240"> <img src="../media/e2/e23ee50d561bd3a3cfebce6efde497b719e5be41baf9d8bd2a5f6a63eeefabd8.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
+
+Screen measurements for test clamped-to-region <img src="../media/1e/1e23fddfb60b5901e648b2c180a3b1909282195b6f9cf859365f163ef499bbb3.png" alt="cursor on a space" width="240"> <img src="../media/70/708619a9671292dbf0f541eb31a11a51ea2222778e5d590fc0432f0b59a8757f.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/80/80d6a75b6648cf4c40f88f39be8e8144d32a221dbb6caeeb88493d7b382bf882.png" alt="before reading the screen" width="240"> <img src="../media/80/80d6a75b6648cf4c40f88f39be8e8144d32a221dbb6caeeb88493d7b382bf882.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/bb/bb6c5e7c96ae73650076793a6f11a83c095c1624ef8bcc2885c09b25f91d6eb0.png" alt="cursor on a space" width="240"> <img src="../media/79/7935109034926dcfe8495aced637e21a19f05fe42cca128bab2fa90ff326df02.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/5f/5ffc7cbddd9aad7e5089ad1730a0c244726137e5a1cccc0b1bbc28b2f5dd92ef.png" alt="before reading the screen" width="240"> <img src="../media/5f/5ffc7cbddd9aad7e5089ad1730a0c244726137e5a1cccc0b1bbc28b2f5dd92ef.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -348,12 +318,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T202018Z-859c`, single cold capture, recorded 2026-12-19T20:20:18Z.
+- Run `2026-12-21T042428Z-3f4e`, primary cold run of a paired acquisition, recorded 2026-12-21T04:24:28Z.
 - Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 95c942d1893c3bfe4b6970dc398f5dc6b5095fd8f34fdad301fa1a98ee709ed8.
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Readback: screen checksum (DECRQCRA); cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d37c39ae65bb979ae53dee1af3fa818f1dfde4d3c27b82cd4840f35f66256c6b.
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -396,6 +364,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on Ghostty GUI in an isolated X11 window (test demo)](../media/9a/9a699508b7611394c4cced31eda923e1b996270128303bd5712a05060caeb382.png)
 
+Screen measurements for test home-of-region <img src="../media/ab/abc5c904e504cfa670b474af23c29bd7d77dd383d9b6498710e1b023356f6410.png" alt="cursor on a space" width="240"> <img src="../media/f1/f14e610520b30012186b21d8d5d3d5463502e09126f2fff9bdce3939e69c1702.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/be/be6c14cb5730df6981f9715d7a3e54974e15a8fbbe301be1c1af49d07771f40f.png" alt="cursor on a space" width="240"> <img src="../media/2a/2a709a869679c1cd8276fdbf726d61c5fddbe23cb474195d29343cc75900ecfd.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/71/718f167597cfbe9746ff357cbd78f87106701e8d9c0b61328025222ee540634f.png" alt="cursor on a space" width="240"> <img src="../media/f7/f792720209ba286141d0f6b71cc666d4c52d10497dd376c1bb236ab8a9c5602f.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/2d/2df870bd90e9306309c0736af20f8ff038da4c71242726e3629361c6cfb5fcc9.png" alt="cursor on a space" width="240"> <img src="../media/34/34e7d0d8beb84f3b5489959199eaf15dbbf957b262c92ef24f863f4a556e4e1a.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/e2/e210d5ae68e522367a7a48fd16b7eba21d04240db4bebf8d49dde6d32e34e1a6.png" alt="before reading the screen" width="240"> <img src="../media/e2/e210d5ae68e522367a7a48fd16b7eba21d04240db4bebf8d49dde6d32e34e1a6.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -406,13 +382,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T202018Z-859c`, single cold capture, recorded 2026-12-19T20:20:18Z.
+- Run `2026-12-21T042428Z-3f4e`, primary cold run of a paired acquisition, recorded 2026-12-21T04:24:28Z.
 - Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 95c942d1893c3bfe4b6970dc398f5dc6b5095fd8f34fdad301fa1a98ee709ed8.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d37c39ae65bb979ae53dee1af3fa818f1dfde4d3c27b82cd4840f35f66256c6b.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1381,27 +1353,32 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-reset-decstr-resets-character-sets"></a>
 
-## ❔ A soft reset brings back ordinary letters
+## ✅ A soft reset brings back ordinary letters
 
 Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. A soft reset must switch back to the ordinary alphabet, or a program that crashed while drawing boxes would leave every later letter turned into lines.
 
 **What you should see:** Row 2 contains a small box top: the letters lqqk as they look while the line-drawing alphabet is on, before any reset. Rows 4 and 5 must both show the plain letters lqqk. Row 4 was typed after a soft reset that followed redefining the normal alphabet; row 5 after another soft reset that followed switching to a second alphabet. A terminal that keeps the line-drawing alphabet draws box pieces on row 4 or row 5 instead.
 
-*No screenshot was captured for this behaviour in this run.*
+![A soft reset brings back ordinary letters on Ghostty GUI in an isolated X11 window (test demo)](../media/7e/7e3ab69b8f64047c728a1532c7959e111c2981b73b4992aba9327a32f60f432a.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Switching the main character set”](#ecma-35-designation-scs-into-g0-takes-effect-at-once), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-sets/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-character-sets` · status draft · tests `dec-vt220/reset/decstr-resets-character-sets#g0-designation` ❔, `dec-vt220/reset/decstr-resets-character-sets#locking-shift` ❔, `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift` ❔, `dec-vt220/reset/decstr-resets-character-sets#demo` ❔</sub>
+<sub>`dec-vt220/reset/decstr-resets-character-sets` · status draft · tests `dec-vt220/reset/decstr-resets-character-sets#g0-designation` ✅, `dec-vt220/reset/decstr-resets-character-sets#locking-shift` ✅, `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift` ✅, `dec-vt220/reset/decstr-resets-character-sets#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T012346Z-966d`, primary cold run of a paired acquisition, recorded 2026-12-20T01:23:46Z.
+- Run `2026-12-20T074844Z-53c2`, primary cold run of a paired acquisition, recorded 2026-12-20T07:48:44Z.
 - Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4dac271da4e8cd4b0a9ed5e5fe6f8d4fa134f0fea8cc71bbec0abea9f8d9e13a.
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment f3e4fe881edbf19aca72fa5e43ae5d6b80eb2508b52384098eeed552f884647f.
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#g0-designation`: Readback: screen grid
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#locking-shift`: Readback: screen grid
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift`: Readback: screen grid
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#demo`: Readback: screen grid
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1425,19 +1402,19 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 75% (27/36) | 81.8% (36/44) | 44 | 27 | 6 | 0 | 3 | 8 | 0 | 0 |
-| dec-vt220 (own) | 65.4% (17/26) | 81.3% (26/32) | 32 | 17 | 6 | 0 | 3 | 6 | 0 | 0 |
+| dec-vt220 | 76.9% (30/39) | 88.6% (39/44) | 44 | 30 | 6 | 0 | 3 | 5 | 0 | 0 |
+| dec-vt220 (own) | 66.7% (18/27) | 84.4% (27/32) | 32 | 18 | 6 | 0 | 3 | 5 | 0 | 0 |
 | dec-vt100 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
-| ecma-35 (own) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| ecma-35 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Measured set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — (9/9, n<10) | 81.8% (9/11) | 11 | 9 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L2 dec-vt220 | 66.7% (18/27) | 81.8% (27/33) | 33 | 18 | 6 | 0 | 3 | 6 | 0 | 0 |
-| cumulative L1–L2 | 75% (27/36) | 81.8% (36/44) | 44 | 27 | 6 | 0 | 3 | 8 | 0 | 0 |
+| L1 dec-vt102 | 100% (11/11) | 100% (11/11) | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| L2 dec-vt220 | 67.9% (19/28) | 84.8% (28/33) | 33 | 19 | 6 | 0 | 3 | 5 | 0 | 0 |
+| cumulative L1–L2 | 76.9% (30/39) | 88.6% (39/44) | 44 | 30 | 6 | 0 | 3 | 5 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1463,7 +1440,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-20T012346Z-966d`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-12-21T042428Z-3f4e`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`
@@ -1479,9 +1456,29 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. These pictures have not been independently verified, so the comparisons are not scored.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-12-19T202018Z-859c`: single cold capture · no level limit · 10 behaviours
+- Run `2026-12-20T074844Z-53c2`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?62;22;52c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `ghostty 1.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- terminal's own plain text copy: `:ghostty`
+- : `"┘┐┌└┼─├┤┴┬│£"`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal answers DECRQCRA checksums. Character set checks use a text copy because the stored code alone cannot identify the displayed character.
+- For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.
+- The reader accepts printable ASCII. For character set tests that allow a grid check, it can also read eleven line-drawing characters and the pound sign after verifying their values and widths with literal UTF-8.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-12-19T202018Z-859c`: single cold capture · no level limit · 7 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`

@@ -2,7 +2,7 @@
 
 The same WezTerm program as the default WezTerm subject, on a private display with a fixed font and a fresh configuration, except that its configuration turns on enable\_kitty\_keyboard. WezTerm leaves that protocol off unless asked, so this subject shows what WezTerm does when it is enabled. Results here are never merged with the default WezTerm subject.
 
-The newest results recorded outcomes for 72 behaviours: 40 pass, 15 fail, 1 unsupported, 16 unobservable. Of the unobservable ones: 7 blocked by another check, 9 not checked yet.
+The newest results recorded outcomes for 72 behaviours: 43 pass, 16 fail, 1 unsupported, 12 unobservable. Of the unobservable ones: 7 blocked by another check, 5 not checked yet.
 
 <sub>Verification of the rules themselves: 5 verified; 8 verified-provisional; 47 awaiting re-verification; 12 draft.</sub>
 
@@ -41,7 +41,7 @@ This card covers 72 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Backspace in the first column stays put](#dec-vt100-cursor-bs-stops-at-left-margin) | Backspace moves the cursor one place to the left. |
 | ✅ pass | [Vertical tab and form feed act as a line feed](#dec-vt100-cursor-vt-and-ff-act-as-line-feed) | Two old printer controls, vertical tab and form feed, mean "skip to the next marked line" and "start a new page" on a printer. |
 | ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
-| ❔ not checked yet | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore.<br>*The test could not read the screen attributes this check needs.* |
+| ✅ pass (animation not verified) | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. |
 | ✅ pass | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. |
 | ✅ pass | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
 | ✅ pass | [Erasing part of the screen leaves the cursor where it is](#dec-vt100-erase-ed-leaves-cursor-in-place) | A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. |
@@ -76,9 +76,9 @@ This card covers 72 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Moving up at the top of the region keeps the cursor there](#dec-vt100-scroll-ri-stays-on-top-margin) | Reverse index moves the cursor up one row. |
 | ✅ pass | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. |
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
-| ❔ not checked yet | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The test could not read the screen attributes this check needs.* |
+| ✅ pass (animation not verified) | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
+| ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
+| ❌ fail | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
@@ -93,7 +93,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/88/8856d2d578ca32329c3fc441ed4a75160ce8817c2694f87811921e6047c9ff4c.png)
+![Asking the terminal where the cursor is on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/db/db1355a6f81a80d44292211bb2a5f8671c6e99388bc3f083371d04f0a6d3b8a0.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -105,9 +105,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T023707Z-cfc4`, primary cold run of a paired acquisition, recorded 2026-12-20T02:37:07Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 471a787900530721f60a9c92dd5fe9c0819a6f4a35845fd72815a794a0dbc8c1.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -290,30 +290,29 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![The VT52 erase to the end of the screen on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/60/60330e86fbd65d75e2b6862c19a14489b7c217a45e889bbd8070093a77d84a4c.png)
 
 **What went wrong**
 
+- Test *erases*: expected row 5 to read “abcdefghi”; row 5 read “abcdefghijkl”; expected row 6 to read “”; row 6 read “gone$)”
 - Test *cursor-stays*: expected the terminal to report the cursor at row 5, column 10; it reported row 1, column 3
 - Test *demo*: expected the terminal to report the cursor at row 9, column 40; it reported row 4, column 71
-
-**Why this could not be scored**
-
-- Test *erases*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/erase/esc-j-erases-to-end-of-screen/README.md)
 
-<sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · status draft · tests `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays` ❌, `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` ❔, `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo` ❌</sub>
+<sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · status draft · tests `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` ❌, `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays` ❌, `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T214450Z-0fd0`, single cold capture, recorded 2026-12-19T21:44:50Z.
+- Run `2026-12-20T080538Z-7a4e`, single cold capture, recorded 2026-12-20T08:05:38Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9862686082766d2dd3cd50944b1d30f713c4200bb27bd2d41a73d12f70bc3c1c.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b28ef8809d90c33b6a04ed0e1b67055e496e1ff0773fa1d4dad4efebae625bb8.
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: reprobed after DECSCL: level 5
 - Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays`: reprobed after DECSCL: level 5
-- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 5
 - Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo`: reprobed after DECSCL: level 5
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -327,30 +326,29 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![The VT52 erase to the end of the line on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/8f/8fc1bcb7a22fd36378acdded2b59fa09e88338ebb2136d352b6964fb8a0296a3.png)
 
 **What went wrong**
 
+- Test *erases*: expected row 5 to read “abcdefghi”; row 5 read “abcdefghijkl”; expected row 6 to read “keep”; row 6 read “keep$)”
 - Test *cursor-stays*: expected the terminal to report the cursor at row 5, column 10; it reported row 1, column 3
 - Test *demo*: expected the terminal to report the cursor at row 6, column 40; it reported row 8, column 2
-
-**Why this could not be scored**
-
-- Test *erases*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/erase/esc-k-erases-to-end-of-line/README.md)
 
-<sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · status draft · tests `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays` ❌, `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` ❔, `dec-vt52/erase/esc-k-erases-to-end-of-line#demo` ❌</sub>
+<sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · status draft · tests `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` ❌, `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays` ❌, `dec-vt52/erase/esc-k-erases-to-end-of-line#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T214450Z-0fd0`, single cold capture, recorded 2026-12-19T21:44:50Z.
+- Run `2026-12-20T080538Z-7a4e`, single cold capture, recorded 2026-12-20T08:05:38Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9862686082766d2dd3cd50944b1d30f713c4200bb27bd2d41a73d12f70bc3c1c.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b28ef8809d90c33b6a04ed0e1b67055e496e1ff0773fa1d4dad4efebae625bb8.
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: reprobed after DECSCL: level 5
 - Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays`: reprobed after DECSCL: level 5
-- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 5
 - Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`: reprobed after DECSCL: level 5
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -454,9 +452,9 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Drawing boxes with the line-drawing characters on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/05/05b54eb682d29a1147d378de079f21e4695895e61443bf06cbf06b8e2b3ea87e.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -464,16 +462,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#demo` ✅, `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T023707Z-cfc4`, primary cold run of a paired acquisition, recorded 2026-12-20T02:37:07Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 471a787900530721f60a9c92dd5fe9c0819a6f4a35845fd72815a794a0dbc8c1.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: screen grid
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: screen grid
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -531,9 +528,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T214450Z-0fd0`, single cold capture, recorded 2026-12-19T21:44:50Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9862686082766d2dd3cd50944b1d30f713c4200bb27bd2d41a73d12f70bc3c1c.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -585,12 +582,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -642,10 +636,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/cursor/cud-stops-at-bottom-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -660,20 +653,21 @@ When a program moves the cursor right by more columns than are left on the line,
 
 ![Moving the cursor right stops at the right edge on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/07/0782eba8fd9034cebf389e43d10f58f20ed98426477ceac317e012ec33d091f9.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/cuf-stops-at-right-margin/README.md)
 
-<sub>`dec-vt100/cursor/cuf-stops-at-right-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cuf-stops-at-right-margin#from-start-of-line` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#near-the-edge` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cuf-stops-at-right-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cuf-stops-at-right-margin#demo` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#from-start-of-line` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#near-the-edge` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/cursor/cuf-stops-at-right-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -688,20 +682,21 @@ When a program moves the cursor left by more columns than there are, the termina
 
 ![Moving the cursor left stops at the left edge on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/75/756eed32a246232fb8a4f78ced70f819ef953b6ef9139bb21db2641c5a7b9095.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/cub-stops-at-left-margin/README.md)
 
-<sub>`dec-vt100/cursor/cub-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cub-stops-at-left-margin#far-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#just-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cub-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cub-stops-at-left-margin#demo` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#far-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#just-past-the-edge` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/cursor/cub-stops-at-left-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -716,20 +711,21 @@ DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" mo
 
 ![A cursor move of zero steps moves one step on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/5a/5adbf75cdaf016c4b094c5e3e484780cdba60877e21d19e838e8c8629970fd13.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-treat-zero-as-one/README.md)
 
-<sub>`dec-vt100/cursor/cursor-moves-treat-zero-as-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuu-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cud-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuf-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cub-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cursor-moves-treat-zero-as-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuu-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cud-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuf-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cub-zero` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -742,9 +738,9 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 **What you should see:** The title stays on the top row and the line "bottom row: this text must stay on row 24" stays on the bottom row, with the letters T and B covering the dots that mark where the cursor ended after moving 5 rows up from the top and 5 rows down from the bottom. When cursor movement scrolls, the title or the bottom line moves off its row and a blank row appears.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Moving the cursor never scrolls the screen on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/36/365c073caae4935c869cc1eccca59846a17f29eb43a4b586b9c949d464475ed9.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -752,14 +748,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
 
-<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122733Z-10aa`, single session with resets between cases, recorded 2026-12-19T12:27:33Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -774,20 +769,21 @@ Backspace moves the cursor one place to the left. In the first column there is n
 
 ![Backspace in the first column stays put on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/fb/fbff45afc9541f2da36fb270b5e5e42b9567238c1ef4977ab7d04d036d4fa60e.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/bs-stops-at-left-margin/README.md)
 
-<sub>`dec-vt100/cursor/bs-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/bs-stops-at-left-margin#at-column-one` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#several-past-the-edge` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#demo` ✅</sub>
+<sub>`dec-vt100/cursor/bs-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/bs-stops-at-left-margin#demo` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#at-column-one` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#several-past-the-edge` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/cursor/bs-stops-at-left-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -802,21 +798,21 @@ Two old printer controls, vertical tab and form feed, mean "skip to the next mar
 
 ![Vertical tab and form feed act as a line feed on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/c8/c81ea30567f73e87590c08ecfb8fe86490dd04033ca66524425ed29e3ccdc5d3.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/vt-and-ff-act-as-line-feed/README.md)
 
-<sub>`dec-vt100/cursor/vt-and-ff-act-as-line-feed` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/vt-and-ff-act-as-line-feed#vt` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo` ✅</sub>
+<sub>`dec-vt100/cursor/vt-and-ff-act-as-line-feed` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#vt` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -831,57 +827,55 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 ![Saving and restoring the cursor position on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/fb/fbe9abfc22770cc7607635f8c879284fc48f117b6d0a644df813e30839887f3d.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-cursor-position/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-cursor-position` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-cursor-position#restores-position` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#after-writing` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-cursor-position` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-cursor-position#demo` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#restores-position` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#after-writing` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/cursor/decsc-saves-cursor-position#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-cursor-decsc-saves-graphic-rendition"></a>
 
-## ❔ Saving and restoring the text style
+## ✅ (animation not verified) Saving and restoring the text style
 
 Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. A program can therefore draw something in a different style elsewhere and return without having to remember how it was writing before.
 
 **What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
 
-![Saving and restoring the text style on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/aa/aaac36fc2ea9fd85556e00923e6ffbb0bcbc0ad630b48ceea6e2b5298a14c818.gif)
+![Saving and restoring the text style on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/76/76c4c92b51a1baf6f779c719a9ef5e5dd4c0c949d81997560e7c905555f948cb.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
-
-- Test *restores-blink*: the test could not read the screen attributes this check needs
-- Test *restores-reverse*: the test could not read the screen attributes this check needs
-- Test *restores-plain*: the test could not read the screen attributes this check needs
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: Readback: screen grid attributes
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: Readback: screen grid attributes
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -894,9 +888,9 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Saving and restoring the character set on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/dd/ddb5fff60dfe29b4b3b2895b694876adc8bd446cc6e23d1927c85c312bbbecd8.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -904,16 +898,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#demo` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T023707Z-cfc4`, primary cold run of a paired acquisition, recorded 2026-12-20T02:37:07Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 471a787900530721f60a9c92dd5fe9c0819a6f4a35845fd72815a794a0dbc8c1.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: screen grid
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: screen grid
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -928,21 +921,23 @@ When origin mode is on, cursor jumps count from the top of the scrolling region.
 
 ![Saving and restoring origin mode on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/a5/a5a647ed0a979d4a74928caede47a0833864299905184ae1ecb80605a61333e6.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-origin-mode/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-origin-mode#demo` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/decsc-saves-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -957,20 +952,21 @@ A program can erase everything after the cursor, or everything before it, to cle
 
 ![Erasing part of the screen leaves the cursor where it is on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/e7/e7c853d310f01b9feba8b4f1c2d228239870d43134c77f73a732eaa40b7ec368.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/erase/ed-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt100/erase/ed-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-leaves-cursor-in-place#ed-default` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-zero` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-one` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt100/erase/ed-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-leaves-cursor-in-place#demo` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-default` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-zero` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-one` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/erase/ed-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -985,20 +981,21 @@ Clearing the whole screen on a DEC terminal does not send the cursor to the top-
 
 ![Clearing the whole screen does not move the cursor on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/9d/9d95737b8b65283aaa439caad5be8dc38e328c9467695d75db3367990785f78a.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/erase/ed-two-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt100/erase/ed-two-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-two-leaves-cursor-in-place#mid-screen` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#last-line` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt100/erase/ed-two-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#mid-screen` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#last-line` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1013,20 +1010,21 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 
 ![Erasing part of a line leaves the cursor where it is on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/b4/b4177483dbe6f8739c537f1ffd461feaf8f4a0a300e0aa4bfbc6e3750454c6e0.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/erase/el-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt100/erase/el-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/el-leaves-cursor-in-place#el-zero` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-one` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-two` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt100/erase/el-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/el-leaves-cursor-in-place#demo` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-zero` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-one` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-two` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114149Z-8248`, single session with resets between cases, recorded 2026-12-19T11:41:49Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/erase/el-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1276,20 +1274,21 @@ On a DEC terminal in new-line mode, a line feed also returns the cursor to the s
 
 ![New-line mode also applies to vertical tab and form feed on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/9a/9a45d2df812ec12cbb96d3e2bfbdef466867e2f95eae4574d0becdb8bff8667b.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md)
 
-<sub>`dec-vt100/modes/lnm-applies-to-vt-and-ff` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/lnm-applies-to-vt-and-ff#vt` ✅, `dec-vt100/modes/lnm-applies-to-vt-and-ff#ff` ✅, `dec-vt100/modes/lnm-applies-to-vt-and-ff#demo` ✅</sub>
+<sub>`dec-vt100/modes/lnm-applies-to-vt-and-ff` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/lnm-applies-to-vt-and-ff#demo` ✅, `dec-vt100/modes/lnm-applies-to-vt-and-ff#vt` ✅, `dec-vt100/modes/lnm-applies-to-vt-and-ff#ff` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/modes/lnm-applies-to-vt-and-ff#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1561,13 +1560,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1689,9 +1684,11 @@ DEC service engineers used a test pattern that fills the whole screen with the l
 
 **What you should see:** The whole screen is filled with the letter E, except for a box in the middle holding this explanation. A star sits in the top-left corner: it was written right after the pattern was drawn, so the cursor was at home. When the pattern is not supported, the screen is empty around the box; when the cursor stays where it was, the star is elsewhere.
 
+![The screen-alignment test pattern on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/25/25cc047669b8c2fd7af00a709d39c997fcd506702b72541e4e450503cb2086bf.png)
+
 *No screenshot was captured for this behaviour in this run.*
 
-![The screen-alignment test pattern on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/25/25cc047669b8c2fd7af00a709d39c997fcd506702b72541e4e450503cb2086bf.png)
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1699,14 +1696,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/reset/decaln-fills-screen-with-e/README.md)
 
-<sub>`dec-vt100/reset/decaln-fills-screen-with-e` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/decaln-fills-screen-with-e#fills` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#homes` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#demo` ✅</sub>
+<sub>`dec-vt100/reset/decaln-fills-screen-with-e` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/decaln-fills-screen-with-e#demo` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#fills` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#homes` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122733Z-10aa`, single session with resets between cases, recorded 2026-12-19T12:27:33Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1721,20 +1717,21 @@ Drawing the screen-alignment pattern puts the terminal back into whole-screen ad
 
 ![The test pattern also removes the scrolling region on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/a0/a06eb321f893c14a1de28ae46c8595411c954f97e4a6e339a3cf73468dc59b49.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/reset/decaln-resets-margins-and-origin-mode/README.md)
 
-<sub>`dec-vt100/reset/decaln-resets-margins-and-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reset/decaln-resets-margins-and-origin-mode#origin-mode-reset` ✅, `dec-vt100/reset/decaln-resets-margins-and-origin-mode#margins-removed` ✅, `dec-vt100/reset/decaln-resets-margins-and-origin-mode#demo` ✅</sub>
+<sub>`dec-vt100/reset/decaln-resets-margins-and-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reset/decaln-resets-margins-and-origin-mode#demo` ✅, `dec-vt100/reset/decaln-resets-margins-and-origin-mode#origin-mode-reset` ✅, `dec-vt100/reset/decaln-resets-margins-and-origin-mode#margins-removed` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/reset/decaln-resets-margins-and-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1759,11 +1756,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1778,21 +1773,21 @@ Origin mode makes the screen act as if it started at the top of the scrolling re
 
 ![Setting a scrolling region with origin mode on sends the cursor to the top of the region on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/b7/b7442104128faa926b0adee5a45953240770dc1ac8dcbe54c807cdea61662757.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ✅</sub>
+<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ✅, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1807,20 +1802,21 @@ The smallest scrolling region a DEC terminal accepts is two rows. A request for 
 
 ![A scrolling region must be at least two rows on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/14/149148d267c38a7d160df29c24412205ad18b93bde61449a9c87e1943a3b1d13.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-rejects-single-line-region/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-rejects-single-line-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-rejects-single-line-region#one-line` ✅, `dec-vt100/scroll/decstbm-rejects-single-line-region#bottom-above-top` ✅, `dec-vt100/scroll/decstbm-rejects-single-line-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/decstbm-rejects-single-line-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-rejects-single-line-region#demo` ✅, `dec-vt100/scroll/decstbm-rejects-single-line-region#one-line` ✅, `dec-vt100/scroll/decstbm-rejects-single-line-region#bottom-above-top` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/scroll/decstbm-rejects-single-line-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1835,20 +1831,21 @@ When a program sets a scrolling region but leaves out its top or bottom row, the
 
 ![Leaving out the region's limits means the whole screen on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/5f/5f88d1abe2d9ff31598b2920efa9a613a0304638321b623b340d4b5c515e7aa2.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-defaults-to-full-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-defaults-to-full-screen#no-parameters` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#top-only` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#bottom-only` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo` ✅</sub>
+<sub>`dec-vt100/scroll/decstbm-defaults-to-full-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#no-parameters` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#top-only` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#bottom-only` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1863,20 +1860,21 @@ With the terminal's new-line setting off, index moves the cursor straight down o
 
 ![Index: moving down one row on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/67/67690aeeed86f6df4c7c890636a40078c55673d6555a5cc02bbad22908813f48.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-moves-down-one-line/README.md)
 
-<sub>`dec-vt100/scroll/ind-moves-down-one-line` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-moves-down-one-line#one-step` ✅, `dec-vt100/scroll/ind-moves-down-one-line#two-steps` ✅, `dec-vt100/scroll/ind-moves-down-one-line#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-moves-down-one-line` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-moves-down-one-line#demo` ✅, `dec-vt100/scroll/ind-moves-down-one-line#one-step` ✅, `dec-vt100/scroll/ind-moves-down-one-line#two-steps` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/scroll/ind-moves-down-one-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1891,20 +1889,21 @@ When the cursor is on the last row of the scrolling region and the program moves
 
 ![Moving down at the bottom of the region keeps the cursor there on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/28/281e65751ebc86222f3dd0202bcfe2fcb5c6bd63b602f2bf209e52fa83a0f845.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-stays-on-bottom-margin/README.md)
 
-<sub>`dec-vt100/scroll/ind-stays-on-bottom-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-stays-on-bottom-margin#ind` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#nel` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#lf` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#screen-bottom` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-stays-on-bottom-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-stays-on-bottom-margin#demo` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#ind` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#nel` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#lf` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#screen-bottom` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/scroll/ind-stays-on-bottom-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1917,9 +1916,9 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Scrolling up moves only the rows of the scrolling region on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/7d/7daf654236447f9e66ffd834cc46f206c520cbcac3b5d388b29405ad6559248e.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1927,14 +1926,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122733Z-10aa`, single session with resets between cases, recorded 2026-12-19T12:27:33Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1949,20 +1947,21 @@ Reverse index moves the cursor up one row. When the cursor is already on the fir
 
 ![Moving up at the top of the region keeps the cursor there on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/88/888d721f25e10bfbd94d874cb28fad9f16788575beec7dde86b8250d82a99bab.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-stays-on-top-margin/README.md)
 
-<sub>`dec-vt100/scroll/ri-stays-on-top-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ri-stays-on-top-margin#at-top-margin` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#screen-top` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ri-stays-on-top-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ri-stays-on-top-margin#demo` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#at-top-margin` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#screen-top` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/scroll/ri-stays-on-top-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1975,9 +1974,9 @@ Reverse index at the top of a scrolling region pushes the region's rows down by 
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them rows 5 and 6 are empty and "region row 5" to "region row 8" now sit on rows 7 to 10, because the region scrolled down twice. When the whole screen scrolls instead, the outside lines move down too; when nothing scrolls, the region still starts with "region row 5" on row 5.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Scrolling down moves only the rows of the scrolling region on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/7b/7b63fb6762b21d469b68196e76104ed449a9d89ad94011ae7da34e24f09966fd.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1985,14 +1984,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122733Z-10aa`, single session with resets between cases, recorded 2026-12-19T12:27:33Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2007,64 +2005,61 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 ![Outside the scrolling region nothing scrolls on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/e1/e1b099046650eee87cb27b372b7f6eb490b54ec0f6938c5c1158f871d9eafdf6.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/index-outside-region-never-scrolls/README.md)
 
-<sub>`dec-vt100/scroll/index-outside-region-never-scrolls` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ind-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#demo` ✅</sub>
+<sub>`dec-vt100/scroll/index-outside-region-never-scrolls` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#demo` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ind-below-region` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-sgr-sgr-attributes-combine"></a>
 
-## ❔ Text styles add up
+## ✅ (animation not verified) Text styles add up
 
 With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. Turning one on does not turn another off, so a program can show a word both bold and underlined. The base VT100 without that add-on cannot display these combinations.
 
 **What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
-![Text styles add up on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/8d/8d43262deda73f7f695f3e186f440081245073290f87642111ee0f7d094936e2.gif)
+![Text styles add up on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/52/529b687a6221a139faacac6444ed057d096a1bde9283a955362fcb52c18cd02b.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
-
-- Test *one-sgr*: the test could not read the screen attributes this check needs
-- Test *separate-sgrs*: the test could not read the screen attributes this check needs
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#demo` ✅, `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ✅, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-sgr-sgr-persists-across-cursor-moves"></a>
 
-## ❔ A text style stays on when the cursor moves
+## ✅ A text style stays on when the cursor moves
 
 Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. Programs that draw a highlighted block line by line depend on not having to repeat the style each time.
 
@@ -2072,32 +2067,30 @@ Once a style such as reverse video is on, every character written gets it until 
 
 ![A text style stays on when the cursor moves on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/6f/6ff06f31e5d5daa69924e16f5407885f833db27abc562f98b53bed36898447d2.png)
 
-**Why this could not be scored**
-
-- Test *after-cup*: the test could not read the screen attributes this check needs
-- Test *after-cr-lf*: the test could not read the screen attributes this check needs
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
-<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
 
-## ❔ Erasing leaves plain blanks, whatever the style
+## ❌ Erasing leaves plain blanks, whatever the style
 
 When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
 
@@ -2105,25 +2098,26 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 ![Erasing leaves plain blanks, whatever the style on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/c2/c2dd7c25505a670b7f022ce56d285f04d88e14fb9b8b742937854fa4c08268d1.png)
 
-**Why this could not be scored**
+*No screenshot was captured for this behaviour in this run.*
 
-- Test *el*: the test could not read the screen attributes this check needs
-- Test *ed*: the test could not read the screen attributes this check needs
+**What went wrong**
+
+- Test *el*: expected the cell at row 3, column 3 to hold an empty cell; the cell at row 3, column 3 held an empty cell; expected the cell at row 3, column 4 to hold an empty cell; the cell at row 3, column 4 held an empty cell
+- Test *ed*: expected the cell at row 3, column 3 to hold an empty cell; the cell at row 3, column 3 held an empty cell; expected the cell at row 4, column 1 to hold an empty cell; the cell at row 4, column 1 held an empty cell
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❌, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2138,21 +2132,21 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 ![A tab past the last tab stop stops at the right edge on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/27/27d062f8becedd22d2d892de7ab229da144ba99db42f9b32368bb166ab5dae03.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/tabs/ht-stops-at-last-column/README.md)
 
-<sub>`dec-vt100/tabs/ht-stops-at-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/tabs/ht-stops-at-last-column#no-stops` ✅, `dec-vt100/tabs/ht-stops-at-last-column#past-last-stop` ✅, `dec-vt100/tabs/ht-stops-at-last-column#never-wraps` ✅, `dec-vt100/tabs/ht-stops-at-last-column#demo` ✅</sub>
+<sub>`dec-vt100/tabs/ht-stops-at-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/tabs/ht-stops-at-last-column#never-wraps` ✅, `dec-vt100/tabs/ht-stops-at-last-column#demo` ✅, `dec-vt100/tabs/ht-stops-at-last-column#no-stops` ✅, `dec-vt100/tabs/ht-stops-at-last-column#past-last-stop` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114253Z-a127`, single session with resets between cases, recorded 2026-12-19T11:42:53Z.
+- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/tabs/ht-stops-at-last-column#never-wraps`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/tabs/ht-stops-at-last-column#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2294,8 +2288,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 71.4% (40/56) | 77.8% (56/72) | 72 | 40 | 15 | 0 | 1 | 16 | 0 | 0 |
-| dec-vt100 (own) | 83.0% (39/47) | 77.0% (47/61) | 61 | 39 | 8 | 0 | 0 | 14 | 0 | 0 |
+| dec-vt100 | 71.7% (43/60) | 83.3% (60/72) | 72 | 43 | 16 | 0 | 1 | 12 | 0 | 0 |
+| dec-vt100 (own) | 82.4% (42/51) | 83.6% (51/61) | 61 | 42 | 9 | 0 | 0 | 10 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
 
@@ -2315,7 +2309,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-20T023707Z-cfc4`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- Run `2026-12-20T233734Z-bf0a`: primary cold run of a paired acquisition · no level limit · 36 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -2331,7 +2325,73 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T214450Z-0fd0`: single cold capture · no level limit · 17 behaviours
+- Run `2026-12-20T105356Z-40f8`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T102538Z-1886`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T080538Z-7a4e`: single cold capture · no level limit · 2 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:wezterm`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
+- Run `2026-12-20T023707Z-cfc4`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T214450Z-0fd0`: single cold capture · no level limit · 16 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -2381,7 +2441,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T114223Z-6f95`: single session with resets between cases · no level limit · 28 behaviours
+- Run `2026-12-19T114223Z-6f95`: single session with resets between cases · no level limit · 19 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -2397,7 +2457,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T114149Z-8248`: single session with resets between cases · no level limit · 20 behaviours
+- Run `2026-12-19T114149Z-8248`: single session with resets between cases · no level limit · 15 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

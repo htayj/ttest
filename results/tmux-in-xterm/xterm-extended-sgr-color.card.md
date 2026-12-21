@@ -8,6 +8,8 @@ The newest results recorded outcomes for 3 behaviours: 3 unsupported.
 
 <sub>ttest scorecard · terminal `tmux-in-xterm` 3.8 · standard `xterm-extended-sgr-color`</sub>
 
+Scope: cross-check only; this terminal does not declare this claim.
+
 This card covers all 3 behaviours in [Indexed (88/256) and direct-colour SGR 38/48](../../library/README.md#xterm-extended-sgr-color).
 
 ## Summary
@@ -26,7 +28,7 @@ The original colour codes offer only eight colours. Most terminals also have a p
 
 **What you should see:** Three blocks are coloured from the 256-colour palette: bright red (colour 196) on row 5, deep blue (21) on row 6 and green (46) on row 7, each after a label saying which colour to expect. A missing, grey or wrongly coloured block means the colour number was not understood. Below, the terminal was asked for its current text colour after choosing colour 196; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Picking text and background colours from a 256-colour palette on tmux inside xterm (test demo)](../media/e8/e80951e3f367c0ff2b4aada7e94ec9cd94f2914223b05db2d9f19e8a3d77a019.png)
+![Picking text and background colours from a 256-colour palette on tmux inside xterm (test demo)](../media/1a/1ad5cf6ba890e6d62556dfb5ea645e77bf318f238dff3bff4d01c9d9f43eeab1.png)
 
 **What went wrong**
 
@@ -42,9 +44,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T100901Z-51a5`, reference run, recorded 2026-12-19T10:09:01Z.
+- Run `2026-12-20T072045Z-1bcf`, single session with resets between cases, recorded 2026-12-20T07:20:45Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Legacy capture: rendering environment unpinned.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c9bee01b15aebb52c1e35da9ce90c7e96fa79e86ac82de32666c5c7ccae8ab4.
 - Note from test `xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour#indexed-foreground`: DECRQSS cannot report this setting
 - Note from test `xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour#indexed-background`: DECRQSS cannot report this setting
 - Note from test `xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour#demo`: DECRQSS cannot report this setting
@@ -60,7 +62,7 @@ Beyond a palette of fixed colours, a program can ask for any of about sixteen mi
 
 **What you should see:** Three blocks are painted with colours given as red, green and blue amounts: orange on row 5, teal on row 6 and purple on row 7, each after a label naming the colour. A missing or grey block, or one in a clearly different colour, means the amounts were not understood. Below, the terminal was asked for its current text colour after choosing orange; the line "Terminal answered:" must match the line "Correct answer:" above it (the colons in the answer are another spelling of the same colour).
 
-![Picking any colour by its red, green and blue amounts on tmux inside xterm (test demo)](../media/68/688cbaeb81f9686a794fe03822c8c33f007665ed2e4e3527da0155dc59b30eb6.png)
+![Picking any colour by its red, green and blue amounts on tmux inside xterm (test demo)](../media/9f/9f4cb5421e8d7e1c9d04195dba5c6fae8ba89422763d8f61b3c7331f8d859576.png)
 
 **What went wrong**
 
@@ -76,9 +78,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T100901Z-51a5`, reference run, recorded 2026-12-19T10:09:01Z.
+- Run `2026-12-20T072045Z-1bcf`, single session with resets between cases, recorded 2026-12-20T07:20:45Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Legacy capture: rendering environment unpinned.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c9bee01b15aebb52c1e35da9ce90c7e96fa79e86ac82de32666c5c7ccae8ab4.
 - Note from test `xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour#direct-foreground`: DECRQSS cannot report this setting
 - Note from test `xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour#direct-background`: DECRQSS cannot report this setting
 - Note from test `xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour#demo`: DECRQSS cannot report this setting
@@ -94,7 +96,7 @@ The international standard that defines the extended colour codes separates thei
 
 **What you should see:** Three blocks are painted with colours given in the colon spelling: orange from the palette (colour 208) on row 5, sky blue by red, green and blue amounts on row 6, and the same sky blue with the optional colour-space number on row 7. A missing, grey or wrongly coloured block means that spelling was not understood. Below, the terminal was asked for its current text colour after choosing palette colour 100 in the colon spelling; the line "Terminal answered:" must match the line "Correct answer:" above it.
 
-![Picking colours with the standard colon spelling on tmux inside xterm (test demo)](../media/aa/aab8ed2cda4f557907ed64bdc5c65d3a377e17b3566caa40a0dbd1e80ee37147.png)
+![Picking colours with the standard colon spelling on tmux inside xterm (test demo)](../media/25/25f00e87830a077b901b5f9086230846d823b21e12d69d142dc5c86be9394466.png)
 
 **What went wrong**
 
@@ -111,9 +113,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T100901Z-51a5`, reference run, recorded 2026-12-19T10:09:01Z.
+- Run `2026-12-20T072045Z-1bcf`, single session with resets between cases, recorded 2026-12-20T07:20:45Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Legacy capture: rendering environment unpinned.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c9bee01b15aebb52c1e35da9ce90c7e96fa79e86ac82de32666c5c7ccae8ab4.
 - Note from test `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#indexed-colon`: DECRQSS cannot report this setting
 - Note from test `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#direct-empty-colour-space`: DECRQSS cannot report this setting
 - Note from test `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#direct-colour-space-zero`: DECRQSS cannot report this setting
@@ -158,7 +160,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T100901Z-51a5`: reference run · no level limit · 3 behaviours
+- Run `2026-12-20T072045Z-1bcf`: single session with resets between cases · no level limit · 3 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -169,7 +171,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
-- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3629301)`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 769871)`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.

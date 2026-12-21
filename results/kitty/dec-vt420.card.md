@@ -2,7 +2,7 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 51 behaviours: 12 pass, 22 fail, 2 unsupported, 15 unobservable. Of the unobservable ones: 7 blocked by another check, 8 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 14 pass, 23 fail, 2 unsupported, 12 unobservable. Of the unobservable ones: 7 blocked by another check, 5 not checked yet.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 37 awaiting re-verification; 3 draft.</sub>
 
@@ -54,9 +54,9 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ❌ fail | [Filling a block of the screen with one character](#dec-vt420-rectangles-decfra-fills-rectangle) | A program can ask the terminal to fill a rectangular block of the screen with one repeated character, such as a shading pattern or the background of a window, by sending a single short request instead of every character. |
 | ❌ fail | [Erasing a block of the screen](#dec-vt420-rectangles-decera-erases-rectangle) | A program can blank out a rectangular block of the screen, such as the inside of a window, in one request, leaving everything around it as it was. |
 | ❔ not checked yet | [Erasing a block but keeping protected text](#dec-vt420-rectangles-decsera-skips-protected-cells) | Text can be marked as protected when it is written.<br>*It relies on “Selective erase of the screen spares protected text”, which has not been decided on this terminal yet.* |
-| ❔ not checked yet | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.<br>*The test could not read the screen attributes this check needs.* |
+| ✅ pass (animation not verified) | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. |
+| ❌ fail | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. |
+| ✅ pass | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose. |
 | 🚫 unsupported | [Asking how much of the page is on view](#dec-vt420-reports-decrqde-reports-displayed-extent) | A program can ask the terminal how many lines and columns of the current page are on the screen, which part of the page is showing, and which page it is. |
 | ⏸️ blocked by another check | [Showing more lines on the screen](#dec-vt420-geometry-decsnls-sets-lines-per-screen) | Not scored: it relies on [“Asking how much of the page is on view”](#dec-vt420-reports-decrqde-reports-displayed-extent), which came out unsupported on this terminal. |
 | ❌ fail | [Asking where the cursor is, including the page](#dec-vt420-reports-decxcpr-reports-page) | Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory. |
@@ -85,9 +85,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122611Z-5a8b`, single session with resets between cases, recorded 2026-12-19T12:26:11Z.
+- Run `2026-12-21T094238Z-a3d7`, primary cold run of a paired acquisition, recorded 2026-12-21T09:42:38Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8cd2a80e5a054ca8b84751e7640a1d9a84f701f5b373d49c1dbb959bbe4636df.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -102,22 +102,24 @@ A program can open a gap of blank characters at the cursor, pushing the rest of 
 
 ![Opening a gap in a row on kitty in an isolated X11 window (test demo)](../media/53/5350172c6d21069cfad8b3774b7b496ed2896560f7da883750bf97efc49fb171.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/edit/ich-inserts-blank-characters/README.md)
 
-<sub>`ecma-48/edit/ich-inserts-blank-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/ich-inserts-blank-characters#by-count` ✅, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ✅, `ecma-48/edit/ich-inserts-blank-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/ich-inserts-blank-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/ich-inserts-blank-characters#demo` ✅, `ecma-48/edit/ich-inserts-blank-characters#by-count` ✅, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122611Z-5a8b`, single session with resets between cases, recorded 2026-12-19T12:26:11Z.
+- Run `2026-12-21T094238Z-a3d7`, primary cold run of a paired acquisition, recorded 2026-12-21T09:42:38Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8cd2a80e5a054ca8b84751e7640a1d9a84f701f5b373d49c1dbb959bbe4636df.
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: Readback: screen grid
 - Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: Readback: screen grid
 - Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: Readback: screen grid
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -132,22 +134,24 @@ A program can delete a given number of characters at the cursor, pulling the res
 
 ![Deleting characters from a row on kitty in an isolated X11 window (test demo)](../media/9a/9aa41f4cbaf3aca8d77db343211534a97ccfde4654d9ac374ce07e8deeb89585.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/edit/dch-deletes-characters/README.md)
 
-<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#demo` ✅, `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122611Z-5a8b`, single session with resets between cases, recorded 2026-12-19T12:26:11Z.
+- Run `2026-12-21T094238Z-a3d7`, primary cold run of a paired acquisition, recorded 2026-12-21T09:42:38Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8cd2a80e5a054ca8b84751e7640a1d9a84f701f5b373d49c1dbb959bbe4636df.
+- Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: screen grid
 - Note from test `ecma-48/edit/dch-deletes-characters#by-count`: Readback: screen grid
 - Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: Readback: screen grid
-- Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -172,9 +176,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T203434Z-8552`, single cold capture, recorded 2026-12-19T20:34:34Z.
+- Run `2026-12-21T094238Z-a3d7`, primary cold run of a paired acquisition, recorded 2026-12-21T09:42:38Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4d5eb21a73fcb5205cf598d1b2f6259542f33a29baf8cfc389155eae64265e31.
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8cd2a80e5a054ca8b84751e7640a1d9a84f701f5b373d49c1dbb959bbe4636df.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -189,22 +193,21 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 ![Jumping past the edge of the screen stops at the edge on kitty in an isolated X11 window (test demo)](../media/74/745563af6d5aa7221decca6245836c37378ba96541305ecba6a46d53ae97c99e.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-clamps-to-screen/README.md)
 
-<sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ✅, `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111318Z-ba46`, single session with resets between cases, recorded 2026-12-19T11:13:18Z.
+- Run `2026-12-20T231629Z-8923`, primary cold run of a paired acquisition, recorded 2026-12-20T23:16:29Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#row-overflow`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#both-overflow`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2c0268efe9df484e789bf67cb8ffa73396e2f137f8f1fd393f0d4847bc9c7886.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -246,20 +249,21 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on kitty in an isolated X11 window (test demo)](../media/3a/3ac00e5e462d639c7a7474896c4863999d9d701eae831f89fb8efd94468ba050.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#demo` ✅</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#demo` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T203434Z-8552`, single cold capture, recorded 2026-12-19T20:34:34Z.
+- Run `2026-12-20T104527Z-005d`, primary cold run of a paired acquisition, recorded 2026-12-20T10:45:27Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4d5eb21a73fcb5205cf598d1b2f6259542f33a29baf8cfc389155eae64265e31.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9c08c0bd28726b06f548f20fd1fc7447753af6f33fe2f5daf1e91620daf14845.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -314,9 +318,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122611Z-5a8b`, single session with resets between cases, recorded 2026-12-19T12:26:11Z.
+- Run `2026-12-21T085625Z-5803`, primary cold run of a paired acquisition, recorded 2026-12-21T08:56:25Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8cd2a80e5a054ca8b84751e7640a1d9a84f701f5b373d49c1dbb959bbe4636df.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -329,6 +333,8 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Scrolling up moves only the rows of the scrolling region on kitty in an isolated X11 window (test demo)](../media/d1/d1e8c6b6274f7ee4058f6f0623370fb3687e3bea787f11b8b9a10e97bfc95153.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -337,13 +343,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122611Z-5a8b`, single session with resets between cases, recorded 2026-12-19T12:26:11Z.
+- Run `2026-12-21T085625Z-5803`, primary cold run of a paired acquisition, recorded 2026-12-21T08:56:25Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8cd2a80e5a054ca8b84751e7640a1d9a84f701f5b373d49c1dbb959bbe4636df.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -389,6 +395,8 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Inserting lines inside a scrolling region on kitty in an isolated X11 window (test demo)](../media/0d/0d9cba00c278549215e9445e9ec6deeb4054e41df1a45d6ddda5b90e0021f70f.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -397,13 +405,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122611Z-5a8b`, single session with resets between cases, recorded 2026-12-19T12:26:11Z.
+- Run `2026-12-21T085625Z-5803`, primary cold run of a paired acquisition, recorded 2026-12-21T08:56:25Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8cd2a80e5a054ca8b84751e7640a1d9a84f701f5b373d49c1dbb959bbe4636df.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -416,6 +424,8 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Deleting lines inside a scrolling region on kitty in an isolated X11 window (test demo)](../media/77/77183c825533756cb054d7bd7a565600b79e385138ef5413f8d3d5762c12590a.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -424,13 +434,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122611Z-5a8b`, single session with resets between cases, recorded 2026-12-19T12:26:11Z.
+- Run `2026-12-21T085625Z-5803`, primary cold run of a paired acquisition, recorded 2026-12-21T08:56:25Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8cd2a80e5a054ca8b84751e7640a1d9a84f701f5b373d49c1dbb959bbe4636df.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -883,6 +893,8 @@ A VT420 can keep text inside a band of columns between a left and a right margin
 
 **What you should see:** Two long sentences, on rows 6 and 12, each run in one unbroken line from column 10 to near the right edge. The first was written after side margins at columns 10 to 30 were requested while the feature was off; the second after margins were switched on, set and switched off again. If the margins took hold either time, that sentence breaks at column 30 and its end continues on the line below, starting at column 10.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Side margins only work after they are switched on on kitty in an isolated X11 window (test demo)](../media/24/249413186ef5fafb84cbfc50e37b03a89cc1ecf3e1ff9f6897bd5e510caad713.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -895,11 +907,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111318Z-ba46`, single session with resets between cases, recorded 2026-12-19T11:13:18Z.
+- Run `2026-12-20T231629Z-8923`, primary cold run of a paired acquisition, recorded 2026-12-20T23:16:29Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
-- Note from test `dec-vt420/margins/declrmm-gates-left-right-margins#ignored-while-off`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt420/margins/declrmm-gates-left-right-margins#switching-off-clears`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2c0268efe9df484e789bf67cb8ffa73396e2f137f8f1fd393f0d4847bc9c7886.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1354,85 +1364,76 @@ It depends on [“Selective erase of the screen spares protected text”](#dec-v
 
 <a id="dec-vt420-rectangles-deccara-changes-attributes"></a>
 
-## ❔ Highlighting a block of text that is already on the screen
+## ✅ (animation not verified) Highlighting a block of text that is already on the screen
 
 A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. Menus and forms use it to highlight the current choice.
 
 **What you should see:** Row 8 has THESE ARE REVERSED in reversed colours, with the words around it plain; the sentence was written plain and only the middle words were then highlighted. Row 14 was written blinking, then blinking was cleared only from STEADY: BLINKING flashes on and off while STEADY stays visible. Neither change rewrote the words.
 
-![Highlighting a block of text that is already on the screen on kitty in an isolated X11 window (test demo)](../media/a7/a7336db31436cc160033cdea5033dca464a43bacaa3cf2e828a97e1fee321fde.gif)
+![Highlighting a block of text that is already on the screen on kitty in an isolated X11 window (test demo)](../media/c3/c321c531e18a362b23c269fd21ff2ed443ad1cb6a0c5fc34a87f5d3b51720f28.gif)
 
-*No change seen during 4.0 seconds (target region).*
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *set-clear-blink*: the test could not read the screen attributes this check needs
-- Test *bold*: the test could not read the screen attributes this check needs
-- Test *clear-then-reverse*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+*No change seen during 4.1 seconds (target region).*
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt420/rectangles/deccara-changes-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❔, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❔, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❔, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ✅, `dec-vt420/rectangles/deccara-changes-attributes#bold` ✅, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ✅, `dec-vt420/rectangles/deccara-changes-attributes#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111318Z-ba46`, single session with resets between cases, recorded 2026-12-19T11:13:18Z.
+- Run `2026-12-20T101349Z-7823`, primary cold run of a paired acquisition, recorded 2026-12-20T10:13:49Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: no route: needs one of :checksum, :grid-attributes
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dd95911352bf3dbe5025bb30856b1e0632b5eeb68a8d751f129163046acc67a6.
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decrara-reverses-attributes"></a>
 
-## ❔ Flipping highlighting on and off over a block of text
+## ❌ Flipping highlighting on and off over a block of text
 
 A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. It is a quick way to show a selection, and to undo the same flip later.
 
 **What you should see:** Rows 8 and 10 contain the same sentence, but row 10 has the reverse effect flipped: the outer words are highlighted and REVERSED WORDS is plain. On row 15, STEADY stays visible and BLINKING flashes on and off: blinking was first selected only for STEADY, then flipped over both words, turning it off on the first and on on the second.
 
-![Flipping highlighting on and off over a block of text on kitty in an isolated X11 window (test demo)](../media/18/18231f743160454aeabbff627061b708229c81a0c746f63875ec11fbc178d458.gif)
+![Flipping highlighting on and off over a block of text on kitty in an isolated X11 window (test demo)](../media/40/4029e3fe2ceb367f562b6e3c2fc4f6902d4929f1a229b42e8572179a990c04ec.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *toggle-blink*: the test could not read the screen attributes this check needs
-- Test *toggle-bold*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *toggle-blink*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”
+- Test *toggle-bold*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 13 to hold “D”; the cell at row 5, column 13 held “D”
+- Test *demo*: expected the cell at row 10, column 10 to hold “p”; the cell at row 10, column 10 held “p”; expected the cell at row 10, column 23 to hold “R”; the cell at row 10, column 23 held “R”; expected the cell at row 10, column 36 to hold “S”; the cell at row 10, column 36 held “S”; expected the cell at row 10, column 49 to hold “s”; the cell at row 10, column 49 held “s”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decrara-reverses-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111318Z-ba46`, single session with resets between cases, recorded 2026-12-19T11:13:18Z.
+- Run `2026-12-20T101349Z-7823`, primary cold run of a paired acquisition, recorded 2026-12-20T10:13:49Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: no route: needs one of :checksum, :grid-attributes
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dd95911352bf3dbe5025bb30856b1e0632b5eeb68a8d751f129163046acc67a6.
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decsace-selects-rectangle-or-stream"></a>
 
-## ❔ Highlighting a rectangle or a run of text
+## ✅ Highlighting a rectangle or a run of text
 
 When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.
 
@@ -1440,28 +1441,22 @@ When a program highlights a block of text that is already on the screen, it can 
 
 ![Highlighting a rectangle or a run of text on kitty in an isolated X11 window (test demo)](../media/ab/ab3ad21001ed379b6c923626325022e73dfe5c9cbfa110ec3cad02e3de79c312.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *rectangle*: the test could not read the screen attributes this check needs
-- Test *stream*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decsace-selects-rectangle-or-stream/README.md)
 
-<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ✅, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ✅, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111318Z-ba46`, single session with resets between cases, recorded 2026-12-19T11:13:18Z.
+- Run `2026-12-20T101349Z-7823`, primary cold run of a paired acquisition, recorded 2026-12-20T10:13:49Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: no route: needs one of :checksum, :grid-attributes
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dd95911352bf3dbe5025bb30856b1e0632b5eeb68a8d751f129163046acc67a6.
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1574,12 +1569,15 @@ This request moves the cursor one column to the right; when the cursor is alread
 
 **What you should see:** Three rows of a frame, with arrows outside the bars on both sides. Inside the frame the text slid three columns to the left: it starts with 3 instead of 0, and three blank columns stand before the right bar. The arrows and bars did not move. If the text inside is still 0123456789ABCDEFGHIJK, the sideways scroll did not happen; if the arrows moved, it ignored the margins.
 
+![Stepping right, or scrolling sideways at the right margin on kitty in an isolated X11 window (test demo)](../media/3a/3a2a7d5ab28e6e1a123fd7d6a033ebf2d5d423058c09ee9fe76af333c22d5a89.png)
+
 *No screenshot was captured for this behaviour in this run.*
 
-![Stepping right, or scrolling sideways at the right margin on kitty in an isolated X11 window (test demo)](../media/3a/3a2a7d5ab28e6e1a123fd7d6a033ebf2d5d423058c09ee9fe76af333c22d5a89.png)
+*No screenshot was captured for this behaviour in this run.*
 
 **What went wrong**
 
+- Test *demo*: expected row 7 to read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|3456789ABCDEFGHIJK   |&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; row 7 read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|0123456789ABCDEFGHIJK|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; expected row 9 to read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|3456789ABCDEFGHIJK   |&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; row 9 read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|0123456789ABCDEFGHIJK|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”
 - Test *scrolls-at-right-margin*: expected row 5 to read “ABCDEFGHIKLMNOPQRST UVWXYZ”; row 5 read “ABCDEFGHIJKLMNOPQRSTUVWXYZ”; expected row 6 to read “ABCDEFGHIKLMNOPQRST UVWXYZ”; row 6 read “ABCDEFGHIJKLMNOPQRSTUVWXYZ”
 - Test *moves-right*: expected the terminal to report the cursor at row 5, column 11; it reported row 5, column 10
 
@@ -1587,14 +1585,13 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/scroll/decfi-scrolls-left-at-right-margin/README.md)
 
-<sub>`dec-vt420/scroll/decfi-scrolls-left-at-right-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#scrolls-at-right-margin` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#moves-right` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#demo` ✅</sub>
+<sub>`dec-vt420/scroll/decfi-scrolls-left-at-right-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#demo` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#scrolls-at-right-margin` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#moves-right` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122611Z-5a8b`, single session with resets between cases, recorded 2026-12-19T12:26:11Z.
+- Run `2026-12-20T231629Z-8923`, primary cold run of a paired acquisition, recorded 2026-12-20T23:16:29Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
-- Note from test `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2c0268efe9df484e789bf67cb8ffa73396e2f137f8f1fd393f0d4847bc9c7886.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1607,12 +1604,15 @@ This request moves the cursor one column to the left; when the cursor is already
 
 **What you should see:** Three rows of a frame, with arrows outside the bars on both sides. Inside the frame the text slid three columns to the right: three blank columns stand after the left bar, then 0123456789ABCDEFGH; the last three characters, I, J and K, were pushed out at the right bar. The arrows and bars did not move. If the text inside still starts with 0 right after the left bar, the sideways scroll did not happen.
 
+![Stepping left, or scrolling sideways at the left margin on kitty in an isolated X11 window (test demo)](../media/b3/b329035a7ea69ee9eb6e324d0ed0211b1d1779fa9738f5d30ccf44753a1fbc7e.png)
+
 *No screenshot was captured for this behaviour in this run.*
 
-![Stepping left, or scrolling sideways at the left margin on kitty in an isolated X11 window (test demo)](../media/b3/b329035a7ea69ee9eb6e324d0ed0211b1d1779fa9738f5d30ccf44753a1fbc7e.png)
+*No screenshot was captured for this behaviour in this run.*
 
 **What went wrong**
 
+- Test *demo*: expected row 7 to read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|   0123456789ABCDEFGH|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; row 7 read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|0123456789ABCDEFGHIJK|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; expected row 9 to read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|   0123456789ABCDEFGH|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; row 9 read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|0123456789ABCDEFGHIJK|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”
 - Test *scrolls-at-left-margin*: expected row 5 to read “ABCDEFGHI JKLMNOPQRSUVWXYZ”; row 5 read “ABCDEFGHIJKLMNOPQRSTUVWXYZ”; expected row 6 to read “ABCDEFGHI JKLMNOPQRSUVWXYZ”; row 6 read “ABCDEFGHIJKLMNOPQRSTUVWXYZ”
 - Test *moves-left*: expected the terminal to report the cursor at row 5, column 9; it reported row 5, column 10
 
@@ -1620,14 +1620,13 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/scroll/decbi-scrolls-right-at-left-margin/README.md)
 
-<sub>`dec-vt420/scroll/decbi-scrolls-right-at-left-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#scrolls-at-left-margin` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#moves-left` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#demo` ✅</sub>
+<sub>`dec-vt420/scroll/decbi-scrolls-right-at-left-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#demo` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#scrolls-at-left-margin` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#moves-left` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122611Z-5a8b`, single session with resets between cases, recorded 2026-12-19T12:26:11Z.
+- Run `2026-12-20T231629Z-8923`, primary cold run of a paired acquisition, recorded 2026-12-20T23:16:29Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4a776176521a9d370b85ba9173b52b9ca04e3141f6d92d9ce90a83296c57393.
-- Note from test `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2c0268efe9df484e789bf67cb8ffa73396e2f137f8f1fd393f0d4847bc9c7886.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1652,8 +1651,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 33.3% (12/36) | 70.6% (36/51) | 51 | 12 | 22 | 0 | 2 | 15 | 0 | 0 |
-| dec-vt420 (own) | 4.3% (1/23) | 63.9% (23/36) | 36 | 1 | 20 | 0 | 2 | 13 | 0 | 0 |
+| dec-vt420 | 35.9% (14/39) | 76.5% (39/51) | 51 | 14 | 23 | 0 | 2 | 12 | 0 | 0 |
+| dec-vt420 (own) | 11.5% (3/26) | 72.2% (26/36) | 36 | 3 | 21 | 0 | 2 | 10 | 0 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (0/1, n<10) | 50% (1/2) | 2 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt102 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1667,8 +1666,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | 83.3% (10/12) | 100% (12/12) | 12 | 10 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (1/2, n<10) | 66.7% (2/3) | 3 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | 4.5% (1/22) | 64.7% (22/34) | 34 | 1 | 19 | 0 | 2 | 12 | 0 | 0 |
-| cumulative L1–L4 | 33.3% (12/36) | 70.6% (36/51) | 51 | 12 | 22 | 0 | 2 | 15 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | 12% (3/25) | 73.5% (25/34) | 34 | 3 | 20 | 0 | 2 | 9 | 0 | 0 |
+| cumulative L1–L4 | 35.9% (14/39) | 76.5% (39/51) | 51 | 14 | 23 | 0 | 2 | 12 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1697,7 +1696,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T203434Z-8552`: single cold capture · no level limit · 11 behaviours
+- Run `2026-12-21T094238Z-a3d7`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -1713,7 +1712,89 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T122611Z-5a8b`: single session with resets between cases · no level limit · 18 behaviours
+- Run `2026-12-21T085625Z-5803`: primary cold run of a paired acquisition · no level limit · 6 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T231629Z-8923`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T104527Z-005d`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T101349Z-7823`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own formatted screen copy: `(:calibrated :terminal :kitty :attributes (:bold :underline :blink :reverse))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal’s get-text command supplied a formatted copy of the 24 visible rows over a private socket. After a cursor query, ttest checked a fresh marker, the screen edges, a one-cell attribute change and the cleared screen. This reader covers printable ASCII, bold, underline, blink and reverse. It cannot verify colours or protected cells.
+- Run `2026-12-19T203434Z-8552`: single cold capture · no level limit · 10 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T122611Z-5a8b`: single session with resets between cases · no level limit · 14 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -1747,7 +1828,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T111318Z-ba46`: single session with resets between cases · no level limit · 21 behaviours
+- Run `2026-12-19T111318Z-ba46`: single session with resets between cases · no level limit · 18 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`

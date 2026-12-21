@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 43 behaviours: 13 pass, 10 fail, 3 unsupported, 17 unobservable. Of the unobservable ones: 7 blocked by another check, 10 not checked yet.
+The newest results recorded outcomes for 43 behaviours: 12 pass, 12 fail, 3 unsupported, 16 unobservable. Of the unobservable ones: 7 blocked by another check, 9 not checked yet.
 
 <sub>Verification of the rules themselves: 2 verified; 1 verified-provisional; 32 awaiting re-verification; 8 draft.</sub>
 
@@ -37,7 +37,7 @@ This card covers 43 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [Ordinary erasing removes protected text too](#dec-vt220-erase-ed-and-el-ignore-protection) | Protecting text only shields it from the special "selective" erase. |
 | ❔ not checked yet | [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state) | When a program saves the cursor, the terminal also remembers whether text written next should be protected from selective erasing.<br>*It relies on “Selective erase of a line spares protected text”, which has not been decided on this terminal yet.* |
 | ✅ pass | [Selective erasing leaves the cursor where it is](#dec-vt220-erase-selective-erase-leaves-cursor-in-place) | Erasing parts of the screen must not move the cursor: a program that clears the rest of a form field expects to keep typing at the same place afterwards. |
-| ✅ pass | [Erasing a few characters leaves the cursor where it is](#dec-vt220-erase-ech-leaves-cursor-in-place) | A program can blank out a few characters starting at the cursor, for example to clear the old contents of a short field before typing new ones. |
+| ❌ fail | [Erasing a few characters leaves the cursor where it is](#dec-vt220-erase-ech-leaves-cursor-in-place) | A program can blank out a few characters starting at the cursor, for example to clear the old contents of a short field before typing new ones. |
 | ❔ not checked yet | [A loaded Shift-function key sends its text](#dec-vt220-keyboard-decudk-invokes-loaded-string) | The program loads UDK into Shift-F6, presses Shift-F6 and then clears the user-defined keys.<br>*This could not be checked.* |
 | ❌ fail | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
 | ⏸️ blocked by another check | [Asking for a compatibility level that does not exist changes nothing](#dec-vt220-level-decscl-ignores-unsupported-level), [In VT100 mode the soft reset is ignored](#dec-vt220-level-decstr-ignored-at-level-one) | Not scored: they rely on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal. |
@@ -57,7 +57,7 @@ This card covers 43 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ❌ fail | [A soft reset turns automatic wrapping off](#dec-vt220-reset-decstr-turns-autowrap-off) | With automatic wrapping off, text that reaches the right edge of the screen does not continue on the next line: each further character overwrites the last column. |
 | ❔ not checked yet | [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on.<br>*It relies on “Selective erase of a line spares protected text”, which has not been decided on this terminal yet.* |
 | ❌ fail | [A soft reset forgets a saved cursor position](#dec-vt220-reset-decstr-resets-saved-cursor) | A program can save the cursor position and later jump back to it. |
-| ❔ not checked yet | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes.<br>*This could not be checked.* |
+| ❌ fail | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. |
 
 <a id="ecma-48-cursor-cup"></a>
 
@@ -210,9 +210,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T004920Z-07f3`, single cold capture, recorded 2026-12-20T00:49:20Z.
+- Run `2026-12-21T020423Z-66d0`, primary cold run of a paired acquisition, recorded 2026-12-21T02:04:23Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment e73f039c90183cffa587676273c1a03b5ce2f66b4a449a9c9d9292235c639888.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -224,6 +224,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 A terminal has a few slots for character sets, and the one in use for ordinary text is called G0. A program can put a different set into G0, such as the DEC line-drawing set, and the very next characters it sends are shown from that set; putting ASCII back returns to ordinary letters.
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test demo)](../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png)
+
+Screen measurements for test demo <img src="../media/09/095ec8ab722635e06001432efd57638b773af357ee8262652cee23ee88190b9d.png" alt="VT100 character reference" width="240"> <img src="../media/09/095ec8ab722635e06001432efd57638b773af357ee8262652cee23ee88190b9d.png" alt="VT100 character reference" width="240"> <img src="../media/2c/2c4846563999b767a033e9e42b1f623d04d8e2e52cff8b9969dc5fec0df3bfca.png" alt="VT100 character reference" width="240"> <img src="../media/09/095ec8ab722635e06001432efd57638b773af357ee8262652cee23ee88190b9d.png" alt="VT100 character reference" width="240"> <img src="../media/09/095ec8ab722635e06001432efd57638b773af357ee8262652cee23ee88190b9d.png" alt="VT100 character reference" width="240"> <img src="../media/2c/2c4846563999b767a033e9e42b1f623d04d8e2e52cff8b9969dc5fec0df3bfca.png" alt="VT100 character reference" width="240"> <img src="../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png" alt="VT100 cursor blink" width="240"> <img src="../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png" alt="VT100 cursor blink" width="240"> <img src="../media/9e/9e60e709e898c92f3eb39dc5722ee21265df7b68576d206cee60ab1f08f48942.png" alt="VT100 cursor blink" width="240"> <img src="../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png" alt="VT100 cursor blink" width="240"> <img src="../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png" alt="VT100 cursor blink" width="240"> <img src="../media/9e/9e60e709e898c92f3eb39dc5722ee21265df7b68576d206cee60ab1f08f48942.png" alt="VT100 cursor blink" width="240">
 
 ![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-special-graphics)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
@@ -241,11 +245,28 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Switching the main character set on Genuine VT100 firmware (emulated) (test demo)](../media/27/272d723dc9303bcedebd2bbf69f9b3c30ffec7c940f6f8c205d042bd2f48d8f2.png)
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/e0/e0dd510cda3a734373e199be76efcbf96664c54fe42edd3149cc0ac9b4936f03.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/b2/b2d38321fc4aa94be16b98cd304312fe32802501c9ce09708454e13ea7e1f866.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/e4/e48a56b20495186606388c53ef51ec1de9883f3c228bda2da663e743c28cfef0.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated) (test designate-ascii-again)](../media/5c/5c627b7d484ddc56088030c7175112a9ae4d2f036ed3ad02e2d6fc7b1778a46c.png)
+
+![Switching the main character set on Genuine VT100 firmware (emulated), enlarged (test designate-ascii-again)](../media/91/91dfa2dfb6e0beba89389fb94cfcb200e1d5381762c9dc1ea2176676e2c0fa66.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
 Whole-screen captures for test designate-special-graphics: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/e9/e9964712c80a10a44ade63bedee78b9d1bc9e0c590ce63394547aaf07d01b1a3.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/3e/3e4deb782a298d80db723becaa17a6e3da588d88c322cf3094799e48aedfc4f9.png" alt="Whole screen with the reference characters added" width="240">.
 
+Whole-screen captures for test designate-ascii-again: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/e0/e0dd510cda3a734373e199be76efcbf96664c54fe42edd3149cc0ac9b4936f03.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e4/e48a56b20495186606388c53ef51ec1de9883f3c228bda2da663e743c28cfef0.png" alt="Whole screen with the reference characters added" width="240">.
+
 - Test *designate-special-graphics*: The cells the test wrote look exactly like this terminal's own ─│, pixel for pixel, and not like its qx. The ─│ was also checked against the pinned font.
+- Test *designate-ascii-again*: The cells the test wrote look exactly like this terminal's own qx, pixel for pixel, and not like its ─│. The qx was also checked against the pinned font.
 
 This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
 
@@ -253,16 +274,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
-<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T040846Z-1270`, primary cold run of a paired acquisition, recorded 2026-12-20T04:08:46Z.
+- Run `2026-12-20T110348Z-cb49`, primary cold run of a paired acquisition, recorded 2026-12-20T11:03:48Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 972f9f597eaf502b9f1f086980828efda35ccf5c6be6f087ef8090bef020e9ef.
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: screen grid
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -274,6 +294,10 @@ The picture has not been compared with an approved picture for this terminal.
 With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. The switch stays in effect for every following character, so a program can draw a whole frame and then return to text with two single-byte controls.
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
+
+![Flipping between the two character sets on Genuine VT100 firmware (emulated) (test demo)](../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png)
+
+Screen measurements for test demo <img src="../media/de/de40c89608794190c68944fba961d36d26d8916cb91fb70ed7b7e13eea47bf87.png" alt="VT100 character reference" width="240"> <img src="../media/de/de40c89608794190c68944fba961d36d26d8916cb91fb70ed7b7e13eea47bf87.png" alt="VT100 character reference" width="240"> <img src="../media/a6/a6c4b5baeefa66b0c1f81acbd8f8a9d35601d9069f5186ef1430b590e93d4b04.png" alt="VT100 character reference" width="240"> <img src="../media/de/de40c89608794190c68944fba961d36d26d8916cb91fb70ed7b7e13eea47bf87.png" alt="VT100 character reference" width="240"> <img src="../media/de/de40c89608794190c68944fba961d36d26d8916cb91fb70ed7b7e13eea47bf87.png" alt="VT100 character reference" width="240"> <img src="../media/a6/a6c4b5baeefa66b0c1f81acbd8f8a9d35601d9069f5186ef1430b590e93d4b04.png" alt="VT100 character reference" width="240"> <img src="../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png" alt="VT100 cursor blink" width="240"> <img src="../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png" alt="VT100 cursor blink" width="240"> <img src="../media/be/bed8a3ed7514c9910039754b4cdec7312b70aab35e12b4bd7ce0095262220927.png" alt="VT100 cursor blink" width="240"> <img src="../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png" alt="VT100 cursor blink" width="240"> <img src="../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png" alt="VT100 cursor blink" width="240"> <img src="../media/be/bed8a3ed7514c9910039754b4cdec7312b70aab35e12b4bd7ce0095262220927.png" alt="VT100 cursor blink" width="240">
 
 ![Flipping between the two character sets on Genuine VT100 firmware (emulated) (test so-then-si)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
@@ -307,8 +331,6 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Flipping between the two character sets on Genuine VT100 firmware (emulated) (test demo)](../media/52/52a0b7cb1ee87bf393905e0baffebb554f826086604f91be39ae1bdd15ab523d.png)
-
 Whole-screen captures for test so-then-si: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/04/04535ff286e6cbc35664292b0860049362ff1d31c1173b107756136ade9e12e9.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/5e/5e28ffe7e5bcfb15d7b1118c5d641b59f800f2f0609e6b6c83608fdeab99e7ab.png" alt="Whole screen with the reference characters added" width="240">.
 
 Whole-screen captures for test shift-lasts: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/30/30960f806faf59f6fb8a2f36a74357e6c00a491dee67884d49f52701383b64e1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/c6/c6f95c41125b03670e35ffa12f137c9a4bf7d6ed824b1541d437a6b9820e2bda.png" alt="Whole screen with the reference characters added" width="240">.
@@ -322,16 +344,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T040846Z-1270`, primary cold run of a paired acquisition, recorded 2026-12-20T04:08:46Z.
+- Run `2026-12-20T110348Z-cb49`, primary cold run of a paired acquisition, recorded 2026-12-20T11:03:48Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 972f9f597eaf502b9f1f086980828efda35ccf5c6be6f087ef8090bef020e9ef.
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -356,9 +377,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153655Z-21b4`, single session with resets between cases, recorded 2026-12-19T15:36:55Z.
+- Run `2026-12-21T020423Z-66d0`, primary cold run of a paired acquisition, recorded 2026-12-21T02:04:23Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment e73f039c90183cffa587676273c1a03b5ce2f66b4a449a9c9d9292235c639888.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -373,6 +394,12 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on Genuine VT100 firmware (emulated) (test demo)](../media/1f/1f91322ec9a73858d6c16ec43db23ec0ac3aab43529e89871e60a0d4a0a0ae6e.png)
 
+Screen measurements for test relative-line <img src="../media/72/72741c8abb7c246c4df496a145ca3d5a6a32b29c2d23052e8386227d183baf44.png" alt="cursor on a space" width="240"> <img src="../media/72/72741c8abb7c246c4df496a145ca3d5a6a32b29c2d23052e8386227d183baf44.png" alt="cursor on a space" width="240"> <img src="../media/c8/c8afecefdc11ae54ee5b938df742143721f0852086e20acd7d5a99531c75890d.png" alt="cursor on a space" width="240"> <img src="../media/72/72741c8abb7c246c4df496a145ca3d5a6a32b29c2d23052e8386227d183baf44.png" alt="cursor on a space" width="240"> <img src="../media/72/72741c8abb7c246c4df496a145ca3d5a6a32b29c2d23052e8386227d183baf44.png" alt="cursor on a space" width="240"> <img src="../media/c8/c8afecefdc11ae54ee5b938df742143721f0852086e20acd7d5a99531c75890d.png" alt="cursor on a space" width="240"> <img src="../media/19/1935acfb7721814566a72cb7fa1781a2e5f7566d7e3096be9f96429c81d09906.png" alt="cursor on A" width="240"> <img src="../media/19/1935acfb7721814566a72cb7fa1781a2e5f7566d7e3096be9f96429c81d09906.png" alt="cursor on A" width="240"> <img src="../media/c8/c8afecefdc11ae54ee5b938df742143721f0852086e20acd7d5a99531c75890d.png" alt="cursor on A" width="240"> <img src="../media/19/1935acfb7721814566a72cb7fa1781a2e5f7566d7e3096be9f96429c81d09906.png" alt="cursor on A" width="240"> <img src="../media/19/1935acfb7721814566a72cb7fa1781a2e5f7566d7e3096be9f96429c81d09906.png" alt="cursor on A" width="240"> <img src="../media/c8/c8afecefdc11ae54ee5b938df742143721f0852086e20acd7d5a99531c75890d.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240">
+
+Screen measurements for test clamped-to-region <img src="../media/b0/b010c113f732bbd5dabc9625d063fc7e3464422130f8b7804e649cf46ee6f396.png" alt="cursor on a space" width="240"> <img src="../media/b0/b010c113f732bbd5dabc9625d063fc7e3464422130f8b7804e649cf46ee6f396.png" alt="cursor on a space" width="240"> <img src="../media/19/19ebdd844c7cf6d36c8641fa73f2775a3d81376f0231ab3465e067e46436b866.png" alt="cursor on a space" width="240"> <img src="../media/b0/b010c113f732bbd5dabc9625d063fc7e3464422130f8b7804e649cf46ee6f396.png" alt="cursor on a space" width="240"> <img src="../media/b0/b010c113f732bbd5dabc9625d063fc7e3464422130f8b7804e649cf46ee6f396.png" alt="cursor on a space" width="240"> <img src="../media/19/19ebdd844c7cf6d36c8641fa73f2775a3d81376f0231ab3465e067e46436b866.png" alt="cursor on a space" width="240"> <img src="../media/0f/0f6a914f39c10c8a624ce61d5e7969d4f723520e3616cf37f15ddef5cef379cd.png" alt="cursor on A" width="240"> <img src="../media/0f/0f6a914f39c10c8a624ce61d5e7969d4f723520e3616cf37f15ddef5cef379cd.png" alt="cursor on A" width="240"> <img src="../media/19/19ebdd844c7cf6d36c8641fa73f2775a3d81376f0231ab3465e067e46436b866.png" alt="cursor on A" width="240"> <img src="../media/0f/0f6a914f39c10c8a624ce61d5e7969d4f723520e3616cf37f15ddef5cef379cd.png" alt="cursor on A" width="240"> <img src="../media/0f/0f6a914f39c10c8a624ce61d5e7969d4f723520e3616cf37f15ddef5cef379cd.png" alt="cursor on A" width="240"> <img src="../media/19/19ebdd844c7cf6d36c8641fa73f2775a3d81376f0231ab3465e067e46436b866.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/4c/4c48f214af7e0a878935cdc33202495b600b8a4ec8a6b6a7014265cf9cd68f08.png" alt="cursor on a space" width="240"> <img src="../media/4c/4c48f214af7e0a878935cdc33202495b600b8a4ec8a6b6a7014265cf9cd68f08.png" alt="cursor on a space" width="240"> <img src="../media/52/528513f626005ecfd7e87aee0a7595a96c17b3294bc318584e63c228fd769c3d.png" alt="cursor on a space" width="240"> <img src="../media/4c/4c48f214af7e0a878935cdc33202495b600b8a4ec8a6b6a7014265cf9cd68f08.png" alt="cursor on a space" width="240"> <img src="../media/4c/4c48f214af7e0a878935cdc33202495b600b8a4ec8a6b6a7014265cf9cd68f08.png" alt="cursor on a space" width="240"> <img src="../media/52/528513f626005ecfd7e87aee0a7595a96c17b3294bc318584e63c228fd769c3d.png" alt="cursor on a space" width="240"> <img src="../media/cc/cc3bd7ce7508a7d6988cee384e2d3bac31e74dc553d45ffcd6758d5070ea2dea.png" alt="cursor on A" width="240"> <img src="../media/cc/cc3bd7ce7508a7d6988cee384e2d3bac31e74dc553d45ffcd6758d5070ea2dea.png" alt="cursor on A" width="240"> <img src="../media/52/528513f626005ecfd7e87aee0a7595a96c17b3294bc318584e63c228fd769c3d.png" alt="cursor on A" width="240"> <img src="../media/cc/cc3bd7ce7508a7d6988cee384e2d3bac31e74dc553d45ffcd6758d5070ea2dea.png" alt="cursor on A" width="240"> <img src="../media/cc/cc3bd7ce7508a7d6988cee384e2d3bac31e74dc553d45ffcd6758d5070ea2dea.png" alt="cursor on A" width="240"> <img src="../media/52/528513f626005ecfd7e87aee0a7595a96c17b3294bc318584e63c228fd769c3d.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="before reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="before reading the screen" width="240"> <img src="../media/bb/bb3478fc2413d4c2240a29b00bd41c3843ec4fb2d9be3d70e542811168ff8394.png" alt="before reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="before reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="before reading the screen" width="240"> <img src="../media/bb/bb3478fc2413d4c2240a29b00bd41c3843ec4fb2d9be3d70e542811168ff8394.png" alt="before reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="after reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="after reading the screen" width="240"> <img src="../media/bb/bb3478fc2413d4c2240a29b00bd41c3843ec4fb2d9be3d70e542811168ff8394.png" alt="after reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="after reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="after reading the screen" width="240"> <img src="../media/bb/bb3478fc2413d4c2240a29b00bd41c3843ec4fb2d9be3d70e542811168ff8394.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -383,12 +410,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T004920Z-07f3`, single cold capture, recorded 2026-12-20T00:49:20Z.
+- Run `2026-12-21T020423Z-66d0`, primary cold run of a paired acquisition, recorded 2026-12-21T02:04:23Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: native text readback cannot establish an absolute cursor in origin mode
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment e73f039c90183cffa587676273c1a03b5ce2f66b4a449a9c9d9292235c639888.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -432,6 +456,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on Genuine VT100 firmware (emulated) (test demo)](../media/b1/b1f6ad233404e80b24a5d8fb864d00221752798b7bb65e2be94b0d5040d599d1.png)
 
+Screen measurements for test home-of-region <img src="../media/e3/e3abeb8b90999bbdfb38f01145b1a73e2241bee94750a9ae7eca1675dd6bbe31.png" alt="cursor on a space" width="240"> <img src="../media/e3/e3abeb8b90999bbdfb38f01145b1a73e2241bee94750a9ae7eca1675dd6bbe31.png" alt="cursor on a space" width="240"> <img src="../media/23/236af90ed9c94f9ec1f98dcc798a2fdec8f653a9562c94c3d028495b4cca226d.png" alt="cursor on a space" width="240"> <img src="../media/e3/e3abeb8b90999bbdfb38f01145b1a73e2241bee94750a9ae7eca1675dd6bbe31.png" alt="cursor on a space" width="240"> <img src="../media/e3/e3abeb8b90999bbdfb38f01145b1a73e2241bee94750a9ae7eca1675dd6bbe31.png" alt="cursor on a space" width="240"> <img src="../media/23/236af90ed9c94f9ec1f98dcc798a2fdec8f653a9562c94c3d028495b4cca226d.png" alt="cursor on a space" width="240"> <img src="../media/47/479ff2aa307be107f65578f814d643cf1560157af6f516d60e5e22ad3afd5266.png" alt="cursor on A" width="240"> <img src="../media/47/479ff2aa307be107f65578f814d643cf1560157af6f516d60e5e22ad3afd5266.png" alt="cursor on A" width="240"> <img src="../media/23/236af90ed9c94f9ec1f98dcc798a2fdec8f653a9562c94c3d028495b4cca226d.png" alt="cursor on A" width="240"> <img src="../media/47/479ff2aa307be107f65578f814d643cf1560157af6f516d60e5e22ad3afd5266.png" alt="cursor on A" width="240"> <img src="../media/47/479ff2aa307be107f65578f814d643cf1560157af6f516d60e5e22ad3afd5266.png" alt="cursor on A" width="240"> <img src="../media/23/236af90ed9c94f9ec1f98dcc798a2fdec8f653a9562c94c3d028495b4cca226d.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/1a/1a40661dfe9b1749a3afd6bc4357081377cf44aa61d52a8da6baa2429cbe7af1.png" alt="cursor on a space" width="240"> <img src="../media/1a/1a40661dfe9b1749a3afd6bc4357081377cf44aa61d52a8da6baa2429cbe7af1.png" alt="cursor on a space" width="240"> <img src="../media/df/df0aeb7080dea1b497d6560fd9e1bf82fc23226dfe437a011df11eb21ac55a5c.png" alt="cursor on a space" width="240"> <img src="../media/1a/1a40661dfe9b1749a3afd6bc4357081377cf44aa61d52a8da6baa2429cbe7af1.png" alt="cursor on a space" width="240"> <img src="../media/1a/1a40661dfe9b1749a3afd6bc4357081377cf44aa61d52a8da6baa2429cbe7af1.png" alt="cursor on a space" width="240"> <img src="../media/df/df0aeb7080dea1b497d6560fd9e1bf82fc23226dfe437a011df11eb21ac55a5c.png" alt="cursor on a space" width="240"> <img src="../media/2b/2bf87984cee514a43182283572a1b17a8d5d2b163991b0c5228196a3819885ec.png" alt="cursor on A" width="240"> <img src="../media/2b/2bf87984cee514a43182283572a1b17a8d5d2b163991b0c5228196a3819885ec.png" alt="cursor on A" width="240"> <img src="../media/df/df0aeb7080dea1b497d6560fd9e1bf82fc23226dfe437a011df11eb21ac55a5c.png" alt="cursor on A" width="240"> <img src="../media/2b/2bf87984cee514a43182283572a1b17a8d5d2b163991b0c5228196a3819885ec.png" alt="cursor on A" width="240"> <img src="../media/2b/2bf87984cee514a43182283572a1b17a8d5d2b163991b0c5228196a3819885ec.png" alt="cursor on A" width="240"> <img src="../media/df/df0aeb7080dea1b497d6560fd9e1bf82fc23226dfe437a011df11eb21ac55a5c.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/72/72a41ae990986feae96db88a3656c096fa5c34a3c09acd84f40198aa0520eaae.png" alt="cursor on a space" width="240"> <img src="../media/72/72a41ae990986feae96db88a3656c096fa5c34a3c09acd84f40198aa0520eaae.png" alt="cursor on a space" width="240"> <img src="../media/17/17a51f26b65fa533a0cbb957872a9e879ccdbda3cb162ad027456fd8d00b8d60.png" alt="cursor on a space" width="240"> <img src="../media/72/72a41ae990986feae96db88a3656c096fa5c34a3c09acd84f40198aa0520eaae.png" alt="cursor on a space" width="240"> <img src="../media/72/72a41ae990986feae96db88a3656c096fa5c34a3c09acd84f40198aa0520eaae.png" alt="cursor on a space" width="240"> <img src="../media/17/17a51f26b65fa533a0cbb957872a9e879ccdbda3cb162ad027456fd8d00b8d60.png" alt="cursor on a space" width="240"> <img src="../media/a7/a73209b13a599f001b6dd2ce4b4965775bd1db897d279417b254929ec13e4cd5.png" alt="cursor on A" width="240"> <img src="../media/a7/a73209b13a599f001b6dd2ce4b4965775bd1db897d279417b254929ec13e4cd5.png" alt="cursor on A" width="240"> <img src="../media/17/17a51f26b65fa533a0cbb957872a9e879ccdbda3cb162ad027456fd8d00b8d60.png" alt="cursor on A" width="240"> <img src="../media/a7/a73209b13a599f001b6dd2ce4b4965775bd1db897d279417b254929ec13e4cd5.png" alt="cursor on A" width="240"> <img src="../media/a7/a73209b13a599f001b6dd2ce4b4965775bd1db897d279417b254929ec13e4cd5.png" alt="cursor on A" width="240"> <img src="../media/17/17a51f26b65fa533a0cbb957872a9e879ccdbda3cb162ad027456fd8d00b8d60.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/72/72a31843e22e1a3f70ff8d2d1d6664267541033345841598a8e71a0d0a038611.png" alt="cursor on a space" width="240"> <img src="../media/72/72a31843e22e1a3f70ff8d2d1d6664267541033345841598a8e71a0d0a038611.png" alt="cursor on a space" width="240"> <img src="../media/e0/e078e49ceaa5282d9db0da2e72849a3a5a1448b5b1ec1c207f6bf01d5ff36ada.png" alt="cursor on a space" width="240"> <img src="../media/72/72a31843e22e1a3f70ff8d2d1d6664267541033345841598a8e71a0d0a038611.png" alt="cursor on a space" width="240"> <img src="../media/72/72a31843e22e1a3f70ff8d2d1d6664267541033345841598a8e71a0d0a038611.png" alt="cursor on a space" width="240"> <img src="../media/e0/e078e49ceaa5282d9db0da2e72849a3a5a1448b5b1ec1c207f6bf01d5ff36ada.png" alt="cursor on a space" width="240"> <img src="../media/0c/0c39be54112e3d56829c2024959d16103dfe6e4d0a145a53da0de7d4ad25ab7f.png" alt="cursor on A" width="240"> <img src="../media/0c/0c39be54112e3d56829c2024959d16103dfe6e4d0a145a53da0de7d4ad25ab7f.png" alt="cursor on A" width="240"> <img src="../media/e0/e078e49ceaa5282d9db0da2e72849a3a5a1448b5b1ec1c207f6bf01d5ff36ada.png" alt="cursor on A" width="240"> <img src="../media/0c/0c39be54112e3d56829c2024959d16103dfe6e4d0a145a53da0de7d4ad25ab7f.png" alt="cursor on A" width="240"> <img src="../media/0c/0c39be54112e3d56829c2024959d16103dfe6e4d0a145a53da0de7d4ad25ab7f.png" alt="cursor on A" width="240"> <img src="../media/e0/e078e49ceaa5282d9db0da2e72849a3a5a1448b5b1ec1c207f6bf01d5ff36ada.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/ba/ba793ff72e6b43d2eaf02c91985d1ac941f7c02b3547443c8d6a370ec1d048cf.png" alt="before reading the screen" width="240"> <img src="../media/ba/ba793ff72e6b43d2eaf02c91985d1ac941f7c02b3547443c8d6a370ec1d048cf.png" alt="before reading the screen" width="240"> <img src="../media/c4/c48f83a7bb48049b750447147c595288f09243428c2b5b02f57158516b341055.png" alt="before reading the screen" width="240"> <img src="../media/ba/ba793ff72e6b43d2eaf02c91985d1ac941f7c02b3547443c8d6a370ec1d048cf.png" alt="before reading the screen" width="240"> <img src="../media/ba/ba793ff72e6b43d2eaf02c91985d1ac941f7c02b3547443c8d6a370ec1d048cf.png" alt="before reading the screen" width="240"> <img src="../media/c4/c48f83a7bb48049b750447147c595288f09243428c2b5b02f57158516b341055.png" alt="before reading the screen" width="240"> <img src="../media/ba/ba793ff72e6b43d2eaf02c91985d1ac941f7c02b3547443c8d6a370ec1d048cf.png" alt="after reading the screen" width="240"> <img src="../media/ba/ba793ff72e6b43d2eaf02c91985d1ac941f7c02b3547443c8d6a370ec1d048cf.png" alt="after reading the screen" width="240"> <img src="../media/c4/c48f83a7bb48049b750447147c595288f09243428c2b5b02f57158516b341055.png" alt="after reading the screen" width="240"> <img src="../media/ba/ba793ff72e6b43d2eaf02c91985d1ac941f7c02b3547443c8d6a370ec1d048cf.png" alt="after reading the screen" width="240"> <img src="../media/ba/ba793ff72e6b43d2eaf02c91985d1ac941f7c02b3547443c8d6a370ec1d048cf.png" alt="after reading the screen" width="240"> <img src="../media/c4/c48f83a7bb48049b750447147c595288f09243428c2b5b02f57158516b341055.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -442,13 +474,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T004920Z-07f3`, single cold capture, recorded 2026-12-20T00:49:20Z.
+- Run `2026-12-21T020423Z-66d0`, primary cold run of a paired acquisition, recorded 2026-12-21T02:04:23Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment e73f039c90183cffa587676273c1a03b5ce2f66b4a449a9c9d9292235c639888.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -463,20 +491,21 @@ With automatic wrapping on, a character written in the last column of a line sta
 
 ![Writing in the last column waits before wrapping on Genuine VT100 firmware (emulated) (test demo)](../media/25/25faa5f7548ac7b01e1fc0424859c7e505cdc272974058c4f5f36b4e8a39ec17.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
 
-<sub>`dec-vt100/wrap/decawm-pending-wrap` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-pending-wrap#advance` ✅, `dec-vt100/wrap/decawm-pending-wrap#mid-screen` ✅, `dec-vt100/wrap/decawm-pending-wrap#demo` ✅</sub>
+<sub>`dec-vt100/wrap/decawm-pending-wrap` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-pending-wrap#demo` ✅, `dec-vt100/wrap/decawm-pending-wrap#advance` ✅, `dec-vt100/wrap/decawm-pending-wrap#mid-screen` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153655Z-21b4`, single session with resets between cases, recorded 2026-12-19T15:36:55Z.
+- Run `2026-12-21T020423Z-66d0`, primary cold run of a paired acquisition, recorded 2026-12-21T02:04:23Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment e73f039c90183cffa587676273c1a03b5ce2f66b4a449a9c9d9292235c639888.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -692,7 +721,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-erase-ech-leaves-cursor-in-place"></a>
 
-## ✅ Erasing a few characters leaves the cursor where it is
+## ❌ Erasing a few characters leaves the cursor where it is
 
 A program can blank out a few characters starting at the cursor, for example to clear the old contents of a short field before typing new ones. The cursor must stay at the start of the blanked area, so the new text goes where the old one was.
 
@@ -700,20 +729,23 @@ A program can blank out a few characters starting at the cursor, for example to 
 
 ![Erasing a few characters leaves the cursor where it is on Genuine VT100 firmware (emulated) (test demo)](../media/6d/6d0d2d11f9d7889c900de39662b8b2f576b1bc6111a15cca760b91a7d842bc3f.png)
 
-The picture has not been compared with an approved picture for this terminal.
+*No screenshot was captured for this behaviour in this run.*
 
-This pass checks what the terminal stored and reported, not how the screen looks.
+**What went wrong**
+
+- Test *demo*: expected row 6 to read “0123\*   89ABCDEF”; row 6 read “0123\*56789ABCDEF”
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/erase/ech-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt220/erase/ech-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ech-leaves-cursor-in-place#cursor` ✅, `dec-vt220/erase/ech-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt220/erase/ech-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ech-leaves-cursor-in-place#demo` ❌, `dec-vt220/erase/ech-leaves-cursor-in-place#cursor` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153003Z-cd6b`, single session with resets between cases, recorded 2026-12-19T15:30:03Z.
+- Run `2026-12-21T020423Z-66d0`, primary cold run of a paired acquisition, recorded 2026-12-21T02:04:23Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt220/erase/ech-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment e73f039c90183cffa587676273c1a03b5ce2f66b4a449a9c9d9292235c639888.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1401,41 +1433,113 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt220-reset-decstr-resets-character-sets"></a>
 
-## ❔ A soft reset brings back ordinary letters
+## ❌ A soft reset brings back ordinary letters
 
 Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. A soft reset must switch back to the ordinary alphabet, or a program that crashed while drawing boxes would leave every later letter turned into lines.
 
 **What you should see:** Row 2 contains a small box top: the letters lqqk as they look while the line-drawing alphabet is on, before any reset. Rows 4 and 5 must both show the plain letters lqqk. Row 4 was typed after a soft reset that followed redefining the normal alphabet; row 5 after another soft reset that followed switching to a second alphabet. A terminal that keeps the line-drawing alphabet draws box pieces on row 4 or row 5 instead.
 
-![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test demo)](../media/bc/bc58764834281b5dc924776db1a4e3ab5662515ab13ed6193f4e8654f2715dd6.png)
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test g0-designation)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test g0-designation)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test g0-designation)](../media/d7/d71a304254c8405d49c7da0b31e2a8a99bc9b19ab802881ae6ec1e53d87da98e.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test g0-designation)](../media/7f/7fe3ac496558551d1e50505f076659f6c24baa3c7e260e573a58766a60164f73.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test g0-designation)](../media/e1/e16ae5f484221d6dd7f5dce228bac20b5488bb20f3f7b6b3ad5ee52f7e5953fd.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test g0-designation)](../media/af/af2a67f3736821f0f3de563879460a4dd5e1cc6aaf0bba1d0b8ca4d94380dfe6.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated), enlarged (test g0-designation)](../media/6a/6a2555984329cf97500b3f7e84960176e75d4a2f222b012f57141d40d92ea8d9.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test locking-shift)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test locking-shift)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test locking-shift)](../media/d7/d71a304254c8405d49c7da0b31e2a8a99bc9b19ab802881ae6ec1e53d87da98e.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test locking-shift)](../media/7f/7fe3ac496558551d1e50505f076659f6c24baa3c7e260e573a58766a60164f73.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test locking-shift)](../media/e1/e16ae5f484221d6dd7f5dce228bac20b5488bb20f3f7b6b3ad5ee52f7e5953fd.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test locking-shift)](../media/af/af2a67f3736821f0f3de563879460a4dd5e1cc6aaf0bba1d0b8ca4d94380dfe6.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated), enlarged (test locking-shift)](../media/6a/6a2555984329cf97500b3f7e84960176e75d4a2f222b012f57141d40d92ea8d9.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test designation-and-shift)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test designation-and-shift)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test designation-and-shift)](../media/cb/cb4fd76b52c3b2bd01f69c15639917873872f059d8f157928efcae4b700b47a7.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test designation-and-shift)](../media/48/489bbc9bd53d97c1a19df2059229221559f053ebf86142ca35643476d2f3f099.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test designation-and-shift)](../media/44/44f9a2db79f7d4d97e5ebe3c62ad4dbab9d2ab2eb39a804895587f9b710377cb.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test designation-and-shift)](../media/65/6555f4f8b7a2d3d88971abd838bc21460b246dc84b592bbea817b4e5673da411.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated), enlarged (test designation-and-shift)](../media/4d/4dda545ea5f62a5b715c776539046d663648c1f638886ec471da410b5d83e7df.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test demo)](../media/50/507b6763a531e1df85e806795c9ee0fee41d1011defcd00d0a8923dde00310a0.png)
+
+*The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test demo)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test demo)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test demo)](../media/50/507b6763a531e1df85e806795c9ee0fee41d1011defcd00d0a8923dde00310a0.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test demo)](../media/85/8570bd1578c7237573572e46c4c1ac7c789ccd0dffed945b96cedf1a8c8e9b79.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test demo)](../media/59/59fccf53da4f33fd5af1ef54be4c1fbb9547b2d9c2831eb7d6c46b443d4b9946.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated) (test demo)](../media/86/86c8035b51ec87b38dba4372aee227c9d5cda85560427770f04bc1ca64cfdfcd.png)
+
+![A soft reset brings back ordinary letters on Genuine VT100 firmware (emulated), enlarged (test demo)](../media/4d/4dda545ea5f62a5b715c776539046d663648c1f638886ec471da410b5d83e7df.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
+
+Whole-screen captures for test g0-designation: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/d7/d71a304254c8405d49c7da0b31e2a8a99bc9b19ab802881ae6ec1e53d87da98e.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e1/e16ae5f484221d6dd7f5dce228bac20b5488bb20f3f7b6b3ad5ee52f7e5953fd.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test locking-shift: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/d7/d71a304254c8405d49c7da0b31e2a8a99bc9b19ab802881ae6ec1e53d87da98e.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/e1/e16ae5f484221d6dd7f5dce228bac20b5488bb20f3f7b6b3ad5ee52f7e5953fd.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test designation-and-shift: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/cb/cb4fd76b52c3b2bd01f69c15639917873872f059d8f157928efcae4b700b47a7.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/44/44f9a2db79f7d4d97e5ebe3c62ad4dbab9d2ab2eb39a804895587f9b710377cb.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test demo: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/50/507b6763a531e1df85e806795c9ee0fee41d1011defcd00d0a8923dde00310a0.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/59/59fccf53da4f33fd5af1ef54be4c1fbb9547b2d9c2831eb7d6c46b443d4b9946.png" alt="Whole screen with the reference characters added" width="240">.
+
+**What went wrong**
+
+- Test *g0-designation*: The cells show the same picture this terminal draws for ─│, where qx was expected. The pinned font agrees.
+- Test *locking-shift*: The cells show the same picture this terminal draws for ─│, where qx was expected. The pinned font agrees.
 
 **Why this could not be scored**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *g0-designation*: this could not be checked
-- Test *locking-shift*: this could not be checked
-- Test *designation-and-shift*: this could not be checked
-- Test *demo*: this could not be checked
+- Test *designation-and-shift*: The rows match neither this terminal's lqqk / lqqk nor its ┌──┐ / lqqk nor its lqqk / ┌──┐ nor its ┌──┐ / ┌──┐; this needs a look (see the enlarged picture).
+- Test *demo*: The rows match neither this terminal's lqqk / lqqk nor its ┌──┐ / lqqk nor its lqqk / ┌──┐ nor its ┌──┐ / ┌──┐; this needs a look (see the enlarged picture).
 
 This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
 
-The picture has not been compared with an approved picture for this terminal.
-
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-sets/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-character-sets` · status draft · tests `dec-vt220/reset/decstr-resets-character-sets#g0-designation` ❔, `dec-vt220/reset/decstr-resets-character-sets#locking-shift` ❔, `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift` ❔, `dec-vt220/reset/decstr-resets-character-sets#demo` ❔</sub>
+<sub>`dec-vt220/reset/decstr-resets-character-sets` · status draft · tests `dec-vt220/reset/decstr-resets-character-sets#g0-designation` ❌, `dec-vt220/reset/decstr-resets-character-sets#locking-shift` ❌, `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift` ❔, `dec-vt220/reset/decstr-resets-character-sets#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T040846Z-1270`, primary cold run of a paired acquisition, recorded 2026-12-20T04:08:46Z.
+- Run `2026-12-20T064255Z-6898`, primary cold run of a paired acquisition, recorded 2026-12-20T06:42:55Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `dec-vt220/reset/decstr-resets-character-sets#g0-designation`: Readback: screen grid unavailable: observer did not return a fresh 24 by 80 screen in the admitted character set; no route: needs one of :grid, :glyph
-- Note from test `dec-vt220/reset/decstr-resets-character-sets#locking-shift`: Readback: screen grid unavailable: observer did not return a fresh 24 by 80 screen in the admitted character set; no route: needs one of :grid, :glyph
-- Note from test `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift`: Readback: screen grid unavailable: observer did not return a fresh 24 by 80 screen in the admitted character set; no route: needs one of :grid, :glyph
-- Note from test `dec-vt220/reset/decstr-resets-character-sets#demo`: Readback: screen grid unavailable: observer did not return a fresh 24 by 80 screen in the admitted character set; no route: needs one of :grid, :glyph
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 9b47f505302577176a8754e4d24aa090a9e83d93cfe54f66767c62ac67b445d3.
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#g0-designation`: Readback: glyph comparison
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#locking-shift`: Readback: glyph comparison
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift`: Readback: glyph comparison
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#demo`: Readback: glyph comparison
 
 </details>
 
@@ -1459,8 +1563,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 50% (13/26) | 60.5% (26/43) | 43 | 13 | 10 | 0 | 3 | 17 | 0 | 0 |
-| dec-vt220 (own) | 28.6% (4/14) | 45.2% (14/31) | 31 | 4 | 7 | 0 | 3 | 17 | 0 | 0 |
+| dec-vt220 | 44.4% (12/27) | 62.8% (27/43) | 43 | 12 | 12 | 0 | 3 | 16 | 0 | 0 |
+| dec-vt220 (own) | 20% (3/15) | 48.4% (15/31) | 31 | 3 | 9 | 0 | 3 | 16 | 0 | 0 |
 | dec-vt100 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (2/5, n<10) | 100% (5/5) | 5 | 2 | 3 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1470,8 +1574,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 90% (9/10) | 100% (10/10) | 10 | 9 | 1 | 0 | 0 | 0 | 0 | 0 |
-| L2 dec-vt220 (not claimed on the wire) | 25% (4/16) | 48.5% (16/33) | 33 | 4 | 9 | 0 | 3 | 17 | 0 | 0 |
-| cumulative L1–L2 | 50% (13/26) | 60.5% (26/43) | 43 | 13 | 10 | 0 | 3 | 17 | 0 | 0 |
+| L2 dec-vt220 (not claimed on the wire) | 17.6% (3/17) | 51.5% (17/33) | 33 | 3 | 11 | 0 | 3 | 16 | 0 | 0 |
+| cumulative L1–L2 | 44.4% (12/27) | 62.8% (27/43) | 43 | 12 | 12 | 0 | 3 | 16 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1497,7 +1601,44 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-20T040846Z-1270`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-12-21T020423Z-66d0`: primary cold run of a paired acquisition · no level limit · 6 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T110348Z-cb49`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:vt100`
+- : `"┘┐┌└┼─├┤┴┬│£"`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For line-drawing demos on the flat VT100 simulator, ttest matches exact cell bitmaps against a live ASCII reference and the reviewed DEC dot chart. It checks both cursor blink phases and decodes the screen with the cursor off. An unknown or ambiguous bitmap leaves the screen check unmeasured.
+- For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
+- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
+- Run `2026-12-20T064255Z-6898`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -1514,7 +1655,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
-- Run `2026-12-20T004920Z-07f3`: single cold capture · no level limit · 10 behaviours
+- Run `2026-12-20T004920Z-07f3`: single cold capture · no level limit · 7 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -1530,7 +1671,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T153655Z-21b4`: single session with resets between cases · no level limit · 13 behaviours
+- Run `2026-12-19T153655Z-21b4`: single session with resets between cases · no level limit · 12 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

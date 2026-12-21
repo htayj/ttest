@@ -38,9 +38,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111500Z-2cbd`, single session with resets between cases, recorded 2026-12-19T11:15:00Z.
+- Run `2026-12-20T111223Z-7ad3`, single cold capture, recorded 2026-12-20T11:12:23Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment d775645833d42aae9a51a759a6ac92984da01f1d480fa0e5edae279b791adf00.
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 71beed60f5ed1d2a07c1f8a5520cc84b630a84f2810c5ab1af143d6428b2f0d1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -81,7 +81,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T111500Z-2cbd`: single session with resets between cases · no level limit · 1 behaviour
+- Run `2026-12-20T111223Z-7ad3`: single cold capture · no level limit · 1 behaviour
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`

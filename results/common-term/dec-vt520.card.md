@@ -55,9 +55,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T173352Z-047e`, primary cold run of a paired acquisition, recorded 2026-12-19T17:33:52Z.
+- Run `2026-12-21T001516Z-3c5d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:15:16Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -99,6 +99,12 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on common-term in an isolated X11 window (test demo)](../media/37/372bd5d8d4482b086ed88317587274562d3ed428afcc908934bf380faa8b07dd.png)
 
+Screen measurements for test relative-line <img src="../media/57/578aa9bfe0f43a9bcb5da30fb46c8f2cfd3fd4a50545ef357ce2bb3a7cf6bed2.png" alt="cursor on a space" width="240"> <img src="../media/29/29cf34872d16b542524756d64a2869850cd3aab43daa989ae4a988b7e8c4c6f7.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/9c/9c6a1e7c2c57b05ff7bf1b5a88225a645657a76ef0b57e0b2b8c74c4867cfe1d.png" alt="before reading the screen" width="240"> <img src="../media/9c/9c6a1e7c2c57b05ff7bf1b5a88225a645657a76ef0b57e0b2b8c74c4867cfe1d.png" alt="after reading the screen" width="240">
+
+Screen measurements for test clamped-to-region <img src="../media/28/281ee4139f0b47d658529f9dcbc502c1e6a2eb05f5beafaed6c29b1be8137b5c.png" alt="cursor on a space" width="240"> <img src="../media/12/12b00a7f31cd0709beef1ac6b000a8bf61e2171d59baa2faa6f488ef82acd9e1.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/aa/aa201c2b05e7bb3d2eae436c478553f35d1b90a639410fb671a0922aea6c0255.png" alt="before reading the screen" width="240"> <img src="../media/aa/aa201c2b05e7bb3d2eae436c478553f35d1b90a639410fb671a0922aea6c0255.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/a4/a443b0adfa2c82a3d20f19b1dbe1fd765f5a53832ee87bb324331907a280eafd.png" alt="cursor on a space" width="240"> <img src="../media/72/721f629b1fbc62c5f081ce103ea2e947c4961ccd3b9adc5aa8f9ddc80514b9b9.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/ee/ee995707baa922c70223ef18650dbfa6db1a24d3e72321d2c26bdef70225233a.png" alt="before reading the screen" width="240"> <img src="../media/ee/ee995707baa922c70223ef18650dbfa6db1a24d3e72321d2c26bdef70225233a.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -109,12 +115,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T173352Z-047e`, primary cold run of a paired acquisition, recorded 2026-12-19T17:33:52Z.
+- Run `2026-12-21T001516Z-3c5d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:15:16Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: native text readback cannot establish an absolute cursor in origin mode
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -129,6 +132,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on common-term in an isolated X11 window (test demo)](../media/fa/fa8a31bda65d1c752b6e0fd42108f8a130df57cb558db11101618fe00531b244.png)
 
+Screen measurements for test home-of-region <img src="../media/86/8614f894902d9cecb8759e7093edd441b3b7a97b9ed637ac7e364edcd3775a68.png" alt="cursor on a space" width="240"> <img src="../media/81/814ec13c3eda58012e727edab9f2247053c6921b51b7344192800bfead7ab054.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/8f/8f5e0351c3d7b865889f818f23c656c6b589a6ecb5483bb8b24d20dadf2b70ad.png" alt="before reading the screen" width="240"> <img src="../media/8f/8f5e0351c3d7b865889f818f23c656c6b589a6ecb5483bb8b24d20dadf2b70ad.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/fc/fc1ae6d71cfeca767a9bbaf5c963941af2784f31e531fae9c6a6b11271f29ac6.png" alt="cursor on a space" width="240"> <img src="../media/4d/4ded2162eb4b6e8816fc6c01b28ae0d87f6d6e6ed664885407898133463c90ff.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/9c/9c6a1e7c2c57b05ff7bf1b5a88225a645657a76ef0b57e0b2b8c74c4867cfe1d.png" alt="before reading the screen" width="240"> <img src="../media/9c/9c6a1e7c2c57b05ff7bf1b5a88225a645657a76ef0b57e0b2b8c74c4867cfe1d.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/55/5579152082fa7fe583681024fb2494142d96bbd0ed411f05ded4cb6b658a2759.png" alt="cursor on a space" width="240"> <img src="../media/a6/a646be8fd044302d7151aea489b32a1b1a14dac71b3081e9274ec495e3761716.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/8f/8f5e0351c3d7b865889f818f23c656c6b589a6ecb5483bb8b24d20dadf2b70ad.png" alt="before reading the screen" width="240"> <img src="../media/8f/8f5e0351c3d7b865889f818f23c656c6b589a6ecb5483bb8b24d20dadf2b70ad.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/f3/f3d15144a8b901ef801f5e7484cc7af457616cb3abc5f2590d0ab8b49abaa61c.png" alt="cursor on a space" width="240"> <img src="../media/15/153df7ad3e002769e2389bfbdd25b4246d26e503f591cd339b0911834237fb2c.png" alt="cursor on A" width="240"> <img src="../media/58/581dece941d93d66092dcb369969d58f2fc7b2dfaa25378ea5681e8fa8462414.png" alt="cleared screen" width="240"> <img src="../media/91/91cbbb6d8483c417fd013d70dc26916dc0d20b97cce422be67e31e8750809a93.png" alt="before reading the screen" width="240"> <img src="../media/91/91cbbb6d8483c417fd013d70dc26916dc0d20b97cce422be67e31e8750809a93.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -139,13 +150,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T173352Z-047e`, primary cold run of a paired acquisition, recorded 2026-12-19T17:33:52Z.
+- Run `2026-12-21T001516Z-3c5d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:15:16Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -698,7 +705,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T173352Z-047e`: primary cold run of a paired acquisition · no level limit · 20 behaviours
+- Run `2026-12-21T001516Z-3c5d`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?1;2c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level inferred from DA1 (not a declared claim): Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T173352Z-047e`: primary cold run of a paired acquisition · no level limit · 17 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`

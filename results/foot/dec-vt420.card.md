@@ -85,9 +85,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123627Z-ed51`, single session with resets between cases, recorded 2026-12-19T12:36:27Z.
+- Run `2026-12-21T094012Z-7dbc`, primary cold run of a paired acquisition, recorded 2026-12-21T09:40:12Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment ebd87224ef2d4f3bbb482ce0bd836d867c569db7a1f215953c64bd19de84c5cb.
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -102,22 +102,24 @@ A program can open a gap of blank characters at the cursor, pushing the rest of 
 
 ![Opening a gap in a row on foot on an isolated Wayland display (test demo)](../media/7f/7f20cc86f80d3df0646af777dbdf0a8e1dfd459a2840d31b5417b33499730668.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/edit/ich-inserts-blank-characters/README.md)
 
-<sub>`ecma-48/edit/ich-inserts-blank-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/ich-inserts-blank-characters#by-count` ✅, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ✅, `ecma-48/edit/ich-inserts-blank-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/ich-inserts-blank-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/ich-inserts-blank-characters#demo` ✅, `ecma-48/edit/ich-inserts-blank-characters#by-count` ✅, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123627Z-ed51`, single session with resets between cases, recorded 2026-12-19T12:36:27Z.
+- Run `2026-12-21T094012Z-7dbc`, primary cold run of a paired acquisition, recorded 2026-12-21T09:40:12Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment ebd87224ef2d4f3bbb482ce0bd836d867c569db7a1f215953c64bd19de84c5cb.
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: Readback: screen grid
 - Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: Readback: screen grid
 - Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: Readback: screen grid
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -132,22 +134,24 @@ A program can delete a given number of characters at the cursor, pulling the res
 
 ![Deleting characters from a row on foot on an isolated Wayland display (test demo)](../media/64/6460101f443eef742feb45d1a9510ca91787c426594bf694c9d0ae17d14ca46e.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/edit/dch-deletes-characters/README.md)
 
-<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#demo` ✅, `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123627Z-ed51`, single session with resets between cases, recorded 2026-12-19T12:36:27Z.
+- Run `2026-12-21T094012Z-7dbc`, primary cold run of a paired acquisition, recorded 2026-12-21T09:40:12Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment ebd87224ef2d4f3bbb482ce0bd836d867c569db7a1f215953c64bd19de84c5cb.
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
+- Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: screen grid
 - Note from test `ecma-48/edit/dch-deletes-characters#by-count`: Readback: screen grid
 - Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: Readback: screen grid
-- Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -172,9 +176,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T201157Z-666a`, single cold capture, recorded 2026-12-19T20:11:57Z.
+- Run `2026-12-21T094012Z-7dbc`, primary cold run of a paired acquisition, recorded 2026-12-21T09:40:12Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 432eb9d0d24b66baaf7bf0c7c9dfa65ab30b416ace780d21ff1c8327c6e852b0.
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -199,12 +203,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110720Z-0267`, single session with resets between cases, recorded 2026-12-19T11:07:20Z.
+- Run `2026-12-20T230011Z-5580`, single cold capture, recorded 2026-12-20T23:00:11Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#row-overflow`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#both-overflow`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0e88b1f207453f5e3f5d146f4c1d77d169bad0f3f7ac7351f469387d97473486.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -219,6 +220,12 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on foot on an isolated Wayland display (test demo)](../media/a2/a25ff7dcd8946b79eb450f7098c2a45d4fb8c2c753ca87179a3bed0076e9c1bf.png)
 
+Screen measurements for test relative-line <img src="../media/5c/5c2ba2665e64b5cc85c253f031b68e7a4f5ce41dc3cf145d997f0d998441dbb5.png" alt="cursor on a space" width="240"> <img src="../media/29/2971bc412ac90b305760778773ff56718f3f34e6bfa6d067f69d8c7c5fef3875.png" alt="cursor on A" width="240"> <img src="../media/16/16e03bd1cd3cf74526ef25911feef92bc24c3a7c24674cf70ab1704ebcccb649.png" alt="cleared screen" width="240"> <img src="../media/6a/6a9c22bce385bc2817d71ccb18f979cefb6985c1635632628a85198e6239bf94.png" alt="before reading the screen" width="240"> <img src="../media/6a/6a9c22bce385bc2817d71ccb18f979cefb6985c1635632628a85198e6239bf94.png" alt="after reading the screen" width="240">
+
+Screen measurements for test clamped-to-region <img src="../media/be/bea9ff6b744172240d025b7f3e3675f904d07987918fe93130bd2be7407a9fb7.png" alt="cursor on a space" width="240"> <img src="../media/4c/4c417d6c8b0d598eac052081f351acc820469e3c30fbba31702b4c768509c83b.png" alt="cursor on A" width="240"> <img src="../media/16/16e03bd1cd3cf74526ef25911feef92bc24c3a7c24674cf70ab1704ebcccb649.png" alt="cleared screen" width="240"> <img src="../media/cd/cd8e5ec054fdea6878c59feee30aac51639c9eafa88252b8a3d59cfcaa916f09.png" alt="before reading the screen" width="240"> <img src="../media/cd/cd8e5ec054fdea6878c59feee30aac51639c9eafa88252b8a3d59cfcaa916f09.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/26/263e88e078cf78b0e7fa1b82aeafa0cc94c830a7079e7fdb70d79af934cdc0cb.png" alt="cursor on a space" width="240"> <img src="../media/65/658a6206d4312c46ee356389765bd93faf5df36a90b1a615da716ab71a1a99b5.png" alt="cursor on A" width="240"> <img src="../media/16/16e03bd1cd3cf74526ef25911feef92bc24c3a7c24674cf70ab1704ebcccb649.png" alt="cleared screen" width="240"> <img src="../media/65/65fe6e811640dd0b7c81f6dc68c02f75b3e275e1823a36387e28a9fe0dbe5c14.png" alt="before reading the screen" width="240"> <img src="../media/65/65fe6e811640dd0b7c81f6dc68c02f75b3e275e1823a36387e28a9fe0dbe5c14.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -229,12 +236,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T201157Z-666a`, single cold capture, recorded 2026-12-19T20:11:57Z.
+- Run `2026-12-20T230011Z-5580`, single cold capture, recorded 2026-12-20T23:00:11Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 432eb9d0d24b66baaf7bf0c7c9dfa65ab30b416ace780d21ff1c8327c6e852b0.
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: native text readback cannot establish an absolute cursor in origin mode
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0e88b1f207453f5e3f5d146f4c1d77d169bad0f3f7ac7351f469387d97473486.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -249,6 +253,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on foot on an isolated Wayland display (test demo)](../media/ac/ac1a4c64c9d662d35256a3050412acee1dc03c4d02b2473c100396257391e500.png)
 
+Screen measurements for test home-of-region <img src="../media/b9/b9734c17d9d815994bed8a905cfa9a60c679c52f7d0ef54d19d1fab0a8cbdcda.png" alt="cursor on a space" width="240"> <img src="../media/b3/b339196e78ab3f2d0c5eb29cda26bc9b7c6e9137aeff9fe0ba7d7b3fcb1d26fd.png" alt="cursor on A" width="240"> <img src="../media/16/16e03bd1cd3cf74526ef25911feef92bc24c3a7c24674cf70ab1704ebcccb649.png" alt="cleared screen" width="240"> <img src="../media/b1/b10f75744976ca497f2c1dcdd41493e92928d3283631ce54f12e7d0bf5a024d4.png" alt="before reading the screen" width="240"> <img src="../media/b1/b10f75744976ca497f2c1dcdd41493e92928d3283631ce54f12e7d0bf5a024d4.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/9c/9ceda237c317c21c4c18f2f2800ab5692d5ba0e5f9df1d7bd09e181673f10500.png" alt="cursor on a space" width="240"> <img src="../media/83/836d085b8bd9026763de44f80db7fd5b272ae0357f3b7e0613bed1f1c7c09c8b.png" alt="cursor on A" width="240"> <img src="../media/16/16e03bd1cd3cf74526ef25911feef92bc24c3a7c24674cf70ab1704ebcccb649.png" alt="cleared screen" width="240"> <img src="../media/6a/6a9c22bce385bc2817d71ccb18f979cefb6985c1635632628a85198e6239bf94.png" alt="before reading the screen" width="240"> <img src="../media/6a/6a9c22bce385bc2817d71ccb18f979cefb6985c1635632628a85198e6239bf94.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/6e/6ee628dfa14f8f1cd82d3069f687489e0d31344e15f324c668f63064b31b8646.png" alt="cursor on a space" width="240"> <img src="../media/32/3252b65c28b8cb8def0dd190a6792e2b90dd309098db932195f9a7f4a4083d3e.png" alt="cursor on A" width="240"> <img src="../media/16/16e03bd1cd3cf74526ef25911feef92bc24c3a7c24674cf70ab1704ebcccb649.png" alt="cleared screen" width="240"> <img src="../media/b1/b10f75744976ca497f2c1dcdd41493e92928d3283631ce54f12e7d0bf5a024d4.png" alt="before reading the screen" width="240"> <img src="../media/b1/b10f75744976ca497f2c1dcdd41493e92928d3283631ce54f12e7d0bf5a024d4.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/34/34a250473dfab10f94e490535017bc9dfc2558ff94d4e3bf00d35a2a273ff309.png" alt="cursor on a space" width="240"> <img src="../media/40/40032d9d86a0a0ae5f007dd1eced9288892e6d13c0adc4cf1fcfd04136be8ddd.png" alt="cursor on A" width="240"> <img src="../media/16/16e03bd1cd3cf74526ef25911feef92bc24c3a7c24674cf70ab1704ebcccb649.png" alt="cleared screen" width="240"> <img src="../media/1f/1f6b968c6c7bc955be0d607883be27aa1949b83eb8b961a907a94b2f1979c390.png" alt="before reading the screen" width="240"> <img src="../media/1f/1f6b968c6c7bc955be0d607883be27aa1949b83eb8b961a907a94b2f1979c390.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -259,13 +271,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T201157Z-666a`, single cold capture, recorded 2026-12-19T20:11:57Z.
+- Run `2026-12-20T230011Z-5580`, single cold capture, recorded 2026-12-20T23:00:11Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 432eb9d0d24b66baaf7bf0c7c9dfa65ab30b416ace780d21ff1c8327c6e852b0.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0e88b1f207453f5e3f5d146f4c1d77d169bad0f3f7ac7351f469387d97473486.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -320,9 +328,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123627Z-ed51`, single session with resets between cases, recorded 2026-12-19T12:36:27Z.
+- Run `2026-12-21T083659Z-69d0`, primary cold run of a paired acquisition, recorded 2026-12-21T08:36:59Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment ebd87224ef2d4f3bbb482ce0bd836d867c569db7a1f215953c64bd19de84c5cb.
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -335,6 +343,8 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Scrolling up moves only the rows of the scrolling region on foot on an isolated Wayland display (test demo)](../media/cd/cd23cb233b57a6f3b5fbe86717526d8c392dfdfec5cf066479053fa839099ef1.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -343,13 +353,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123627Z-ed51`, single session with resets between cases, recorded 2026-12-19T12:36:27Z.
+- Run `2026-12-21T083659Z-69d0`, primary cold run of a paired acquisition, recorded 2026-12-21T08:36:59Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment ebd87224ef2d4f3bbb482ce0bd836d867c569db7a1f215953c64bd19de84c5cb.
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -374,12 +384,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110720Z-0267`, single session with resets between cases, recorded 2026-12-19T11:07:20Z.
+- Run `2026-12-20T230011Z-5580`, single cold capture, recorded 2026-12-20T23:00:11Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#advance`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#mid-screen`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0e88b1f207453f5e3f5d146f4c1d77d169bad0f3f7ac7351f469387d97473486.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -392,6 +399,8 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Inserting lines inside a scrolling region on foot on an isolated Wayland display (test demo)](../media/1e/1ecda62fa5ced1b9e4c6a2511891b5d2344fa4bbcd3682d2baf7363e92ec0ec6.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -400,13 +409,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123627Z-ed51`, single session with resets between cases, recorded 2026-12-19T12:36:27Z.
+- Run `2026-12-21T083659Z-69d0`, primary cold run of a paired acquisition, recorded 2026-12-21T08:36:59Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment ebd87224ef2d4f3bbb482ce0bd836d867c569db7a1f215953c64bd19de84c5cb.
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -419,6 +428,8 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Deleting lines inside a scrolling region on foot on an isolated Wayland display (test demo)](../media/89/89032fd54673b231416bbc1b78eb258d0f0b320ec7cfe1089b4e009b5b0b6c44.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -427,13 +438,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123627Z-ed51`, single session with resets between cases, recorded 2026-12-19T12:36:27Z.
+- Run `2026-12-21T083659Z-69d0`, primary cold run of a paired acquisition, recorded 2026-12-21T08:36:59Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment ebd87224ef2d4f3bbb482ce0bd836d867c569db7a1f215953c64bd19de84c5cb.
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -886,6 +897,8 @@ A VT420 can keep text inside a band of columns between a left and a right margin
 
 **What you should see:** Two long sentences, on rows 6 and 12, each run in one unbroken line from column 10 to near the right edge. The first was written after side margins at columns 10 to 30 were requested while the feature was off; the second after margins were switched on, set and switched off again. If the margins took hold either time, that sentence breaks at column 30 and its end continues on the line below, starting at column 10.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Side margins only work after they are switched on on foot on an isolated Wayland display (test demo)](../media/c8/c87455562d737637aef9a81feede1461648f1770921b245fd2b7e090b2edffb0.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -898,11 +911,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110720Z-0267`, single session with resets between cases, recorded 2026-12-19T11:07:20Z.
+- Run `2026-12-20T230011Z-5580`, single cold capture, recorded 2026-12-20T23:00:11Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
-- Note from test `dec-vt420/margins/declrmm-gates-left-right-margins#ignored-while-off`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt420/margins/declrmm-gates-left-right-margins#switching-off-clears`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0e88b1f207453f5e3f5d146f4c1d77d169bad0f3f7ac7351f469387d97473486.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1567,12 +1578,15 @@ This request moves the cursor one column to the right; when the cursor is alread
 
 **What you should see:** Three rows of a frame, with arrows outside the bars on both sides. Inside the frame the text slid three columns to the left: it starts with 3 instead of 0, and three blank columns stand before the right bar. The arrows and bars did not move. If the text inside is still 0123456789ABCDEFGHIJK, the sideways scroll did not happen; if the arrows moved, it ignored the margins.
 
+![Stepping right, or scrolling sideways at the right margin on foot on an isolated Wayland display (test demo)](../media/c5/c55becb69c24a4757340b79c95d3cec95ac8cfbbd211f60e35f35c6fa121c51c.png)
+
 *No screenshot was captured for this behaviour in this run.*
 
-![Stepping right, or scrolling sideways at the right margin on foot on an isolated Wayland display (test demo)](../media/c5/c55becb69c24a4757340b79c95d3cec95ac8cfbbd211f60e35f35c6fa121c51c.png)
+*No screenshot was captured for this behaviour in this run.*
 
 **What went wrong**
 
+- Test *demo*: expected row 7 to read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|3456789ABCDEFGHIJK   |&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; row 7 read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|0123456789ABCDEFGHIJK|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; expected row 9 to read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|3456789ABCDEFGHIJK   |&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; row 9 read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|0123456789ABCDEFGHIJK|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”
 - Test *scrolls-at-right-margin*: expected row 5 to read “ABCDEFGHIKLMNOPQRST UVWXYZ”; row 5 read “ABCDEFGHIJKLMNOPQRSTUVWXYZ”; expected row 6 to read “ABCDEFGHIKLMNOPQRST UVWXYZ”; row 6 read “ABCDEFGHIJKLMNOPQRSTUVWXYZ”
 - Test *moves-right*: expected the terminal to report the cursor at row 5, column 11; it reported row 5, column 10
 
@@ -1580,14 +1594,13 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/scroll/decfi-scrolls-left-at-right-margin/README.md)
 
-<sub>`dec-vt420/scroll/decfi-scrolls-left-at-right-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#scrolls-at-right-margin` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#moves-right` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#demo` ✅</sub>
+<sub>`dec-vt420/scroll/decfi-scrolls-left-at-right-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#demo` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#scrolls-at-right-margin` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#moves-right` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123627Z-ed51`, single session with resets between cases, recorded 2026-12-19T12:36:27Z.
+- Run `2026-12-21T075246Z-e7aa`, primary cold run of a paired acquisition, recorded 2026-12-21T07:52:46Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment ebd87224ef2d4f3bbb482ce0bd836d867c569db7a1f215953c64bd19de84c5cb.
-- Note from test `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1600,12 +1613,15 @@ This request moves the cursor one column to the left; when the cursor is already
 
 **What you should see:** Three rows of a frame, with arrows outside the bars on both sides. Inside the frame the text slid three columns to the right: three blank columns stand after the left bar, then 0123456789ABCDEFGH; the last three characters, I, J and K, were pushed out at the right bar. The arrows and bars did not move. If the text inside still starts with 0 right after the left bar, the sideways scroll did not happen.
 
+![Stepping left, or scrolling sideways at the left margin on foot on an isolated Wayland display (test demo)](../media/f5/f578c8f650aac7a3885799975d5c9d8f16be0a6b4f1cc3e572b421103f306c3c.png)
+
 *No screenshot was captured for this behaviour in this run.*
 
-![Stepping left, or scrolling sideways at the left margin on foot on an isolated Wayland display (test demo)](../media/f5/f578c8f650aac7a3885799975d5c9d8f16be0a6b4f1cc3e572b421103f306c3c.png)
+*No screenshot was captured for this behaviour in this run.*
 
 **What went wrong**
 
+- Test *demo*: expected row 7 to read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|   0123456789ABCDEFGH|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; row 7 read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|0123456789ABCDEFGHIJK|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; expected row 9 to read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|   0123456789ABCDEFGH|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”; row 9 read “          &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;|0123456789ABCDEFGHIJK|&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;”
 - Test *scrolls-at-left-margin*: expected row 5 to read “ABCDEFGHI JKLMNOPQRSUVWXYZ”; row 5 read “ABCDEFGHIJKLMNOPQRSTUVWXYZ”; expected row 6 to read “ABCDEFGHI JKLMNOPQRSUVWXYZ”; row 6 read “ABCDEFGHIJKLMNOPQRSTUVWXYZ”
 - Test *moves-left*: expected the terminal to report the cursor at row 5, column 9; it reported row 5, column 10
 
@@ -1613,14 +1629,13 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/scroll/decbi-scrolls-right-at-left-margin/README.md)
 
-<sub>`dec-vt420/scroll/decbi-scrolls-right-at-left-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#scrolls-at-left-margin` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#moves-left` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#demo` ✅</sub>
+<sub>`dec-vt420/scroll/decbi-scrolls-right-at-left-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#demo` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#scrolls-at-left-margin` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#moves-left` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123627Z-ed51`, single session with resets between cases, recorded 2026-12-19T12:36:27Z.
+- Run `2026-12-21T075246Z-e7aa`, primary cold run of a paired acquisition, recorded 2026-12-21T07:52:46Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment ebd87224ef2d4f3bbb482ce0bd836d867c569db7a1f215953c64bd19de84c5cb.
-- Note from test `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1690,7 +1705,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T201157Z-666a`: single cold capture · no level limit · 11 behaviours
+- Run `2026-12-21T094012Z-7dbc`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`
@@ -1706,7 +1721,71 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T123627Z-ed51`: single session with resets between cases · no level limit · 18 behaviours
+- Run `2026-12-21T083659Z-69d0`: primary cold run of a paired acquisition · no level limit · 6 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-21T075246Z-e7aa`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T230011Z-5580`: single cold capture · no level limit · 5 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T201157Z-666a`: single cold capture · no level limit · 8 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T123627Z-ed51`: single session with resets between cases · no level limit · 14 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`
@@ -1740,7 +1819,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T110720Z-0267`: single session with resets between cases · no level limit · 21 behaviours
+- Run `2026-12-19T110720Z-0267`: single session with resets between cases · no level limit · 19 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`

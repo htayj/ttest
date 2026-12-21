@@ -2,7 +2,7 @@
 
 The same WezTerm program as the default WezTerm subject, on a private display with a fixed font and a fresh configuration, except that its configuration turns on enable\_kitty\_keyboard. WezTerm leaves that protocol off unless asked, so this subject shows what WezTerm does when it is enabled. Results here are never merged with the default WezTerm subject.
 
-The newest results recorded outcomes for 51 behaviours: 45 pass, 6 unobservable. Of the unobservable ones: 6 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 51 pass.
 
 <sub>Verification of the rules themselves: 21 verified; 30 awaiting re-verification.</sub>
 
@@ -57,12 +57,12 @@ This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Chara
 | ✅ pass | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. |
 | ✅ pass | [Going to the start of the next row in one step](#ecma-48-scroll-nel-moves-to-start-of-next-line) | A program can move the cursor to the start of the next row with a single code, doing the work of a carriage return and a line feed together. |
 | ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
-| ❔ not checked yet | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold.<br>*The test could not read the screen attributes this check needs.* |
+| ✅ pass | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
+| ✅ pass | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again. |
+| ✅ pass (animation not verified) | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
+| ✅ pass | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back. |
+| ✅ pass (animation not verified) | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. |
+| ✅ pass (animation not verified) | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold. |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 | ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
 | ✅ pass | [Removing one tab stop with the short form](#ecma-48-tabs-tbc-no-parameter-means-zero) | When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. |
@@ -223,9 +223,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122723Z-6e5b`, single session with resets between cases, recorded 2026-12-19T12:27:23Z.
+- Run `2026-12-20T235332Z-31fa`, primary cold run of a paired acquisition, recorded 2026-12-20T23:53:32Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -793,9 +793,9 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Erasing from the cursor to the end of the screen on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/f7/f72abe3c3a8a4e4ae550f12544ad3629a5765383d182b653bfd642b5680276d0.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -803,14 +803,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ed-zero-erases-to-end-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122723Z-6e5b`, single session with resets between cases, recorded 2026-12-19T12:27:23Z.
+- Run `2026-12-20T235332Z-31fa`, primary cold run of a paired acquisition, recorded 2026-12-20T23:53:32Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -823,9 +822,9 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Erasing from the top of the screen to the cursor on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/33/333a18db7f8cf6b37318e3797055034a4dd7bc72b81126f1b0c50be6b8b64f2e.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -833,14 +832,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122723Z-6e5b`, single session with resets between cases, recorded 2026-12-19T12:27:23Z.
+- Run `2026-12-20T235332Z-31fa`, primary cold run of a paired acquisition, recorded 2026-12-20T23:53:32Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -853,9 +851,9 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Clearing the whole screen on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/b0/b0bfe775cb833d9d5e269f70ddad81c500009c8740f736f667fac24e96b8e432.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -863,14 +861,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ed-two-erases-whole-screen/README.md)
 
-<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅, `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122723Z-6e5b`, single session with resets between cases, recorded 2026-12-19T12:27:23Z.
+- Run `2026-12-20T235332Z-31fa`, primary cold run of a paired acquisition, recorded 2026-12-20T23:53:32Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -883,9 +880,9 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Erasing from the cursor to the end of the row on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/47/473102f9c484bcdc2b35c4104b47a6ad398c7f93ca7e8aa4c0252766c363eac5.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -893,14 +890,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
 
-<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122723Z-6e5b`, single session with resets between cases, recorded 2026-12-19T12:27:23Z.
+- Run `2026-12-20T235332Z-31fa`, primary cold run of a paired acquisition, recorded 2026-12-20T23:53:32Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -913,9 +909,9 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Erasing from the start of the row to the cursor on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/2a/2af5d40e3363fa64f6a614d35f438f898aed4ddb3cf7180b498b391ef901b2bd.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -923,14 +919,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/el-one-erases-from-start-of-line/README.md)
 
-<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122723Z-6e5b`, single session with resets between cases, recorded 2026-12-19T12:27:23Z.
+- Run `2026-12-20T235332Z-31fa`, primary cold run of a paired acquisition, recorded 2026-12-20T23:53:32Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -943,9 +938,9 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Erasing the whole row on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/eb/ebd28cc3e74ce7919f0379e6088064c1d2b0e65dc922207e510046db4d17a7e6.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -953,14 +948,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
 
-<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#demo` ✅, `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122723Z-6e5b`, single session with resets between cases, recorded 2026-12-19T12:27:23Z.
+- Run `2026-12-20T235332Z-31fa`, primary cold run of a paired acquisition, recorded 2026-12-20T23:53:32Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -973,9 +967,9 @@ A program can blank out a given number of characters from the cursor onwards, wi
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, and on row 7 ten characters were erased starting at column 20. Row 7 shows 19 E, a gap of 10 blanks, then the remaining 31 E, which have not moved; the other rows are complete. When erasing fails, row 7 has no gap; when the gap has the wrong width, the E after it start in the wrong place or the letters after the gap have moved left.
 
-*No screenshot was captured for this behaviour in this run.*
-
 ![Blanking out a few characters on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/73/73d9ac9eaf7cb7d5364776a4dacca86979f8bf8d1330ca08b2bb10465d4c4d60.png)
+
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -983,14 +977,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ech-erases-characters-at-cursor/README.md)
 
-<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅</sub>
+<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122723Z-6e5b`, single session with resets between cases, recorded 2026-12-19T12:27:23Z.
+- Run `2026-12-20T235332Z-31fa`, primary cold run of a paired acquisition, recorded 2026-12-20T23:53:32Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1015,9 +1008,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122723Z-6e5b`, single session with resets between cases, recorded 2026-12-19T12:27:23Z.
+- Run `2026-12-20T235332Z-31fa`, primary cold run of a paired acquisition, recorded 2026-12-20T23:53:32Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8399855c67fd97e579de04832d207a34d4f818537b6f8c220255676aa5b13ae7.
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1213,7 +1206,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-sgr-sgr-one-selects-bold"></a>
 
-## ❔ Bold text
+## ✅ Bold text
 
 A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. Programs use it for headings, warnings and the names of things you should notice.
 
@@ -1221,33 +1214,28 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 ![Bold text on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/7c/7c3173c46a56a49d574a84b087c95b17242a8cb2887d42ac8859b87ad14fc064.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *sets-bold*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
-<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ❔, `ecma-48/sgr/sgr-one-selects-bold#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ✅, `ecma-48/sgr/sgr-one-selects-bold#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113710Z-6ea5`, single session with resets between cases, recorded 2026-12-19T11:37:10Z.
+- Run `2026-12-20T102915Z-55b4`, primary cold run of a paired acquisition, recorded 2026-12-20T10:29:15Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9944d7b0be670134eccf65d0328f503748e892902ca91b1951a5abf21ea26bb8.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8eab89d6f56d7cb2132808a8d7594c99bafd7680ca6764b578255ff8d30bfadf.
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-four-selects-underline"></a>
 
-## ❔ Underlined text
+## ✅ Underlined text
 
 A program can switch on underlining for whatever it writes next, until it switches it off again. Programs use it to mark links, file names and the current choice in a menu.
 
@@ -1255,69 +1243,59 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 ![Underlined text on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/dd/ddc74aeabd87a763f876a73e044dcba6194e8ff0f396634e6a920e3fba11ccd7.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *sets-underline*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
-<sub>`ecma-48/sgr/sgr-four-selects-underline` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ❔, `ecma-48/sgr/sgr-four-selects-underline#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-four-selects-underline` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ✅, `ecma-48/sgr/sgr-four-selects-underline#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113710Z-6ea5`, single session with resets between cases, recorded 2026-12-19T11:37:10Z.
+- Run `2026-12-20T102915Z-55b4`, primary cold run of a paired acquisition, recorded 2026-12-20T10:29:15Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9944d7b0be670134eccf65d0328f503748e892902ca91b1951a5abf21ea26bb8.
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8eab89d6f56d7cb2132808a8d7594c99bafd7680ca6764b578255ff8d30bfadf.
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-five-selects-blink"></a>
 
-## ❔ Blinking text
+## ✅ (animation not verified) Blinking text
 
 A program can make whatever it writes next blink, until it switches blinking off again. It is used sparingly for alarms and urgent messages.
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/63/63ba80dd0f8f166155cd0753d0031a68d8d55c70e28db25329391ba06a498a6b.gif)
+![Blinking text on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/87/8752ac581b37ef9ea1b85f60dd86fded4d53072891852b1feb09774db761da6c.gif)
 
 *Change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *sets-blink*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
 
-<sub>`ecma-48/sgr/sgr-five-selects-blink` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ❔, `ecma-48/sgr/sgr-five-selects-blink#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-five-selects-blink` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ✅, `ecma-48/sgr/sgr-five-selects-blink#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113710Z-6ea5`, single session with resets between cases, recorded 2026-12-19T11:37:10Z.
+- Run `2026-12-20T102915Z-55b4`, primary cold run of a paired acquisition, recorded 2026-12-20T10:29:15Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9944d7b0be670134eccf65d0328f503748e892902ca91b1951a5abf21ea26bb8.
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8eab89d6f56d7cb2132808a8d7594c99bafd7680ca6764b578255ff8d30bfadf.
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-seven-selects-negative-image"></a>
 
-## ❔ Reverse-video text
+## ✅ Reverse-video text
 
 A program can swap the text and background colours for whatever it writes next, until it switches back. Menus, status bars and selected items are usually drawn this way so they stand out as a solid block.
 
@@ -1325,106 +1303,87 @@ A program can swap the text and background colours for whatever it writes next, 
 
 ![Reverse-video text on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/98/989e8d0392250e1615918a7b05223f6e1ee748c89d45fd98c200486420a351c3.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *sets-negative-image*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
-<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ❔, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ✅, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113710Z-6ea5`, single session with resets between cases, recorded 2026-12-19T11:37:10Z.
+- Run `2026-12-20T102915Z-55b4`, primary cold run of a paired acquisition, recorded 2026-12-20T10:29:15Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9944d7b0be670134eccf65d0328f503748e892902ca91b1951a5abf21ea26bb8.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8eab89d6f56d7cb2132808a8d7594c99bafd7680ca6764b578255ff8d30bfadf.
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-zero-cancels-all-renditions"></a>
 
-## ❔ Switching all text styles off at once
+## ✅ (animation not verified) Switching all text styles off at once
 
 A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. Nearly every program that uses styled text sends it after each styled word, so a terminal that misses it leaves everything after highlighted.
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/38/383addafc77957c682a605048ccec7a2e9a5b9b13466f1ed95751d28d8328a57.gif)
+![Switching all text styles off at once on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/f0/f00bc3c5b9f6043a3aaf3c464f5b2b8bb18e37721b1cd9440acb4cc022ae1cba.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *zero-parameter*: the test could not read the screen attributes this check needs
-- Test *no-parameter*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
-<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ❔, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ❔, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113710Z-6ea5`, single session with resets between cases, recorded 2026-12-19T11:37:10Z.
+- Run `2026-12-20T102915Z-55b4`, primary cold run of a paired acquisition, recorded 2026-12-20T10:29:15Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9944d7b0be670134eccf65d0328f503748e892902ca91b1951a5abf21ea26bb8.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8eab89d6f56d7cb2132808a8d7594c99bafd7680ca6764b578255ff8d30bfadf.
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-cancel-codes-clear-one-rendition"></a>
 
-## ❔ Switching one text style off
+## ✅ (animation not verified) Switching one text style off
 
 A program can switch off just one style, such as underline, while keeping the others, such as bold. Programs that nest styles, for example an underlined link inside bold text, rely on these codes to end one style without starting over.
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/d7/d7aca450597b4dd3b6ddbcbdeedf91b3f13464ad29bf57358807a527ff65f2eb.gif)
+![Switching one text style off on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/db/db787e86f4d478c1b8cff23e7eee412db481e459059883f716a7afd04a9ee12e.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *code-22*: the test could not read the screen attributes this check needs
-- Test *code-24*: the test could not read the screen attributes this check needs
-- Test *code-25*: the test could not read the screen attributes this check needs
-- Test *code-27*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)
 
-<sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113710Z-6ea5`, single session with resets between cases, recorded 2026-12-19T11:37:10Z.
+- Run `2026-12-20T102915Z-55b4`, primary cold run of a paired acquisition, recorded 2026-12-20T10:29:15Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9944d7b0be670134eccf65d0328f503748e892902ca91b1951a5abf21ea26bb8.
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; no route: needs one of :decrqss, :checksum
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8eab89d6f56d7cb2132808a8d7594c99bafd7680ca6764b578255ff8d30bfadf.
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1555,8 +1514,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| ecma-48 | 100% (45/45) | 88.2% (45/51) | 51 | 45 | 0 | 0 | 0 | 6 | 0 | 0 |
-| ecma-48 (own) | 100% (45/45) | 88.2% (45/51) | 51 | 45 | 0 | 0 | 0 | 6 | 0 | 0 |
+| ecma-48 | 100% (51/51) | 100% (51/51) | 51 | 51 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | 100% (51/51) | 100% (51/51) | 51 | 51 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1573,7 +1532,39 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T122723Z-6e5b`: single session with resets between cases · no level limit · 17 behaviours
+- Run `2026-12-20T235332Z-31fa`: primary cold run of a paired acquisition · no level limit · 9 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T102915Z-55b4`: primary cold run of a paired acquisition · no level limit · 6 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T122723Z-6e5b`: single session with resets between cases · no level limit · 15 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -1591,7 +1582,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
-- Run `2026-12-19T113710Z-6ea5`: single session with resets between cases · no level limit · 21 behaviours
+- Run `2026-12-19T113710Z-6ea5`: single session with resets between cases · no level limit · 8 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

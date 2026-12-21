@@ -368,7 +368,31 @@ A case can match twice without testing every key in its rule. A shortcut used by
 | tab <sub>verified</sub> | pass ×2 | input bytes `ESC [ 9 u + ESC [ 9 ; 1 : 3 u [hex: 1B 5B 39 75 1B 5B 39 3B 31 3A 33 75] (gui)` |  | [2026-11-27T042120Z-6ff4](../contour/pairs/2026-11-27T042120Z-6ff4.tar.zst) |
 | backspace <sub>verified</sub> | pass ×2 | input bytes `ESC [ 1 2 7 u + ESC [ 1 2 7 ; 1 : 3 u [hex: 1B 5B 31 32 37 75 1B 5B 31 32 37 3B 31 3A 33 75] (gui)` |  | [2026-11-27T042120Z-6ff4](../contour/pairs/2026-11-27T042120Z-6ff4.tar.zst) |
 | demo <sub>verified</sub> | pass ×2 | input bytes `ESC [ 1 3 u + ESC [ 1 3 ; 1 : 3 u [hex: 1B 5B 31 33 75 1B 5B 31 33 3B 31 3A 33 75] (gui)` | <img src="../media/73/730a0d37a3ec0599eb92d26a44d7e909445363109c94305be93592b386eda933.png" alt="Captured terminal output" width="240"> | [2026-11-27T042120Z-6ff4](../contour/pairs/2026-11-27T042120Z-6ff4.tar.zst) |
-| [Codes for keys that do not type text](../../library/kitty-keyboard-protocol/keyboard/functional-key-codes/README.md) · media-stop <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 3 2 u [hex: 1B 5B 35 37 34 33 32 75] (gui)` |  | [2026-11-27T043325Z-ebef](../contour/pairs/2026-11-27T043325Z-ebef.tar.zst) |
+| [Codes for keys that do not type text](../../library/kitty-keyboard-protocol/keyboard/functional-key-codes/README.md) · f13 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 7 6 u [hex: 1B 5B 35 37 33 37 36 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f14 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 7 7 u [hex: 1B 5B 35 37 33 37 37 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f15 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 7 8 u [hex: 1B 5B 35 37 33 37 38 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f16 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 7 9 u [hex: 1B 5B 35 37 33 37 39 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f17 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 8 0 u [hex: 1B 5B 35 37 33 38 30 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f18 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 8 1 u [hex: 1B 5B 35 37 33 38 31 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f19 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 8 2 u [hex: 1B 5B 35 37 33 38 32 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f20 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 8 3 u [hex: 1B 5B 35 37 33 38 33 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f21 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 8 4 u [hex: 1B 5B 35 37 33 38 34 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f22 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 8 5 u [hex: 1B 5B 35 37 33 38 35 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f23 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 8 6 u [hex: 1B 5B 35 37 33 38 36 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f24 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 8 7 u [hex: 1B 5B 35 37 33 38 37 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f25 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 8 8 u [hex: 1B 5B 35 37 33 38 38 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f26 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 8 9 u [hex: 1B 5B 35 37 33 38 39 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f27 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 9 0 u [hex: 1B 5B 35 37 33 39 30 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f28 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 9 1 u [hex: 1B 5B 35 37 33 39 31 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f29 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 9 2 u [hex: 1B 5B 35 37 33 39 32 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f30 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 9 3 u [hex: 1B 5B 35 37 33 39 33 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f31 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 9 4 u [hex: 1B 5B 35 37 33 39 34 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f32 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 9 5 u [hex: 1B 5B 35 37 33 39 35 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f33 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 9 6 u [hex: 1B 5B 35 37 33 39 36 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f34 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 9 7 u [hex: 1B 5B 35 37 33 39 37 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f35 <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 9 8 u [hex: 1B 5B 35 37 33 39 38 75] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| media-play-pause <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 3 0 u`; it sent nothing |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| media-stop <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 3 2 u [hex: 1B 5B 35 37 34 33 32 75] (gui)` |  | [2026-11-27T043325Z-ebef](../contour/pairs/2026-11-27T043325Z-ebef.tar.zst) |
 | media-fast-forward <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 3 3 u`; it sent nothing |  | [2026-11-27T043325Z-ebef](../contour/pairs/2026-11-27T043325Z-ebef.tar.zst) |
 | media-rewind <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 3 4 u`; it sent nothing |  | [2026-11-27T043325Z-ebef](../contour/pairs/2026-11-27T043325Z-ebef.tar.zst) |
 | media-track-next <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 3 5 u [hex: 1B 5B 35 37 34 33 35 75] (gui)` |  | [2026-11-27T043325Z-ebef](../contour/pairs/2026-11-27T043325Z-ebef.tar.zst) |
@@ -413,7 +437,8 @@ A case can match twice without testing every key in its rule. A shortcut used by
 | demo <sub>verified</sub> | pass ×2 | input bytes `ESC [ 1 3 ~ [hex: 1B 5B 31 33 7E] (gui)` | <img src="../media/ef/ef4b26c0653f115b8dd3b8f11933db4e989b1fb7b850ed456744ddb660e08158.png" alt="Captured terminal output" width="240"> | [2026-11-27T043325Z-ebef](../contour/pairs/2026-11-27T043325Z-ebef.tar.zst) |
 | [Keeping main and alternate screen settings separate](../../library/kitty-keyboard-protocol/keyboard/independent-screen-stacks/README.md) · scored <sub>verified</sub> | fail ×2 | expected an answer like `ESC [ ? 9 u`; it answered `ESC [ ? 2 u` |  | [2026-11-27T043325Z-ebef](../contour/pairs/2026-11-27T043325Z-ebef.tar.zst) |
 | demo <sub>verified</sub> | fail ×2 | expected an answer like `ESC [ ? 9 u`; it answered `ESC [ ? 2 u` | <img src="../media/08/0840e9547844ea1e840298941f5d56b786c9e90e65843a0042d3d5271fa7bb0a.png" alt="Captured terminal output" width="240"> | [2026-11-27T043325Z-ebef](../contour/pairs/2026-11-27T043325Z-ebef.tar.zst) |
-| [The number pad can report its own keys](../../library/kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) · kp-equal <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 5 u`; it sent `ESC [ 6 5 4 6 9 u` |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
+| [The number pad can report its own keys](../../library/kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) · kp-separator <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 6 u`; it sent `ESC [ 6 5 4 5 2 u` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| kp-equal <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 5 u`; it sent `ESC [ 6 5 4 6 9 u` |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
 | demo <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 2 4 u`; it sent `ESC [ F` | <img src="../media/42/42fd78e957e9fd00bcb739327e5adc35a6dd39c4dbe330a3e9b7e8540369284f.png" alt="Captured terminal output" width="240"> | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
 | kp-1 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 46] (gui)` |  | [2026-11-27T043629Z-e547](../contour/pairs/2026-11-27T043629Z-e547.tar.zst) |
 | kp-2 <sub>draft</sub> | fail ×2 | expected the terminal to send `0x0A`; it sent `ESC [ B` |  | [2026-11-27T043629Z-e547](../contour/pairs/2026-11-27T043629Z-e547.tar.zst) |
@@ -431,57 +456,59 @@ A case can match twice without testing every key in its rule. A shortcut used by
 | kp-add <sub>draft</sub> | fail ×2 | expected the terminal to send `+`; it sent `ESC [ 5 7 4 1 3 ; 1 2 9 u` |  | [2026-11-27T043629Z-e547](../contour/pairs/2026-11-27T043629Z-e547.tar.zst) |
 | kp-enter <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 4 u`; it sent `ESC [ 5 7 4 1 4 ; 1 2 9 u` |  | [2026-11-27T043629Z-e547](../contour/pairs/2026-11-27T043629Z-e547.tar.zst) |
 | kp-0 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 2 5 u`; it sent `ESC [ 2 ~` |  | [2026-11-27T043325Z-ebef](../contour/pairs/2026-11-27T043325Z-ebef.tar.zst) |
-| [Traditional Enter, Escape and Tab bytes](../../library/kitty-keyboard-protocol/keyboard/legacy-c0-keys/README.md) · enter <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x0D`; it sent nothing |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
-| escape <sub>draft</sub> | pass ×2 | input bytes `ESC ESC [hex: 1B 1B] (gui)` |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
-| backspace <sub>draft</sub> | pass ×2 | input bytes `ESC 0x08 [hex: 1B 08] (gui)` |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
-| tab <sub>draft</sub> | fail ×2 | expected the terminal to send `0x09`; it sent nothing |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
-| demo <sub>draft</sub> | pass ×2 | input bytes `ESC [ Z [hex: 1B 5B 5A] (gui)` | <img src="../media/fd/fd535fcf8f0360f4390cf709f089c1e9e7e170355be513ad032194ffb4f69f07.png" alt="Captured terminal output" width="240"> | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
-| [Which bytes Control shortcuts send](../../library/kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map/README.md) · s <sub>draft</sub> | pass ×2 | input bytes `0x13 [hex: 13] (gui)` |  | [2026-11-27T045100Z-5e3a](../contour/pairs/2026-11-27T045100Z-5e3a.tar.zst) |
-| t <sub>draft</sub> | pass ×2 | input bytes `0x14 [hex: 14] (gui)` |  | [2026-11-27T045100Z-5e3a](../contour/pairs/2026-11-27T045100Z-5e3a.tar.zst) |
-| u <sub>draft</sub> | pass ×2 | input bytes `0x15 [hex: 15] (gui)` |  | [2026-11-27T045100Z-5e3a](../contour/pairs/2026-11-27T045100Z-5e3a.tar.zst) |
-| v <sub>draft</sub> | pass ×2 | input bytes `0x16 [hex: 16] (gui)` |  | [2026-11-27T045100Z-5e3a](../contour/pairs/2026-11-27T045100Z-5e3a.tar.zst) |
-| w <sub>draft</sub> | pass ×2 | input bytes `0x17 [hex: 17] (gui)` |  | [2026-11-27T045100Z-5e3a](../contour/pairs/2026-11-27T045100Z-5e3a.tar.zst) |
-| x <sub>draft</sub> | pass ×2 | input bytes `0x18 [hex: 18] (gui)` |  | [2026-11-27T045100Z-5e3a](../contour/pairs/2026-11-27T045100Z-5e3a.tar.zst) |
-| y <sub>draft</sub> | pass ×2 | input bytes `0x19 [hex: 19] (gui)` |  | [2026-11-27T045100Z-5e3a](../contour/pairs/2026-11-27T045100Z-5e3a.tar.zst) |
-| z <sub>draft</sub> | pass ×2 | input bytes `0x1A [hex: 1A] (gui)` |  | [2026-11-27T045100Z-5e3a](../contour/pairs/2026-11-27T045100Z-5e3a.tar.zst) |
-| space <sub>draft</sub> | pass ×2 | input bytes `0x00 [hex: 00] (gui)` |  | [2026-11-27T045100Z-5e3a](../contour/pairs/2026-11-27T045100Z-5e3a.tar.zst) |
+| [Traditional Enter, Escape and Tab bytes](../../library/kitty-keyboard-protocol/keyboard/legacy-c0-keys/README.md) · enter <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x0D`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| escape <sub>draft</sub> | pass ×2 | input bytes `ESC ESC [hex: 1B 1B] (gui)` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| backspace <sub>draft</sub> | pass ×2 | input bytes `ESC 0x08 [hex: 1B 08] (gui)` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| tab <sub>draft</sub> | fail ×2 | expected the terminal to send `0x09`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| space <sub>draft</sub> | fail ×2 | expected the terminal to send `0x00`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| demo <sub>draft</sub> | pass ×2 | input bytes `ESC [ Z [hex: 1B 5B 5A] (gui)` | <img src="../media/fd/fd535fcf8f0360f4390cf709f089c1e9e7e170355be513ad032194ffb4f69f07.png" alt="Captured terminal output" width="240"> | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| [Which bytes Control shortcuts send](../../library/kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map/README.md) · underscore <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 4 5 ; 6 u`; it sent nothing |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| slash <sub>draft</sub> | pass ×2 | input bytes `0x1F [hex: 1F] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| digit-0 <sub>draft</sub> | fail ×2 | expected the terminal to send `0`; it sent nothing |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| digit-1 <sub>draft</sub> | pass ×2 | input bytes `1 [hex: 31] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| digit-2 <sub>draft</sub> | pass ×2 | input bytes `0x00 [hex: 00] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| digit-3 <sub>draft</sub> | pass ×2 | input bytes `ESC [hex: 1B] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| digit-4 <sub>draft</sub> | pass ×2 | input bytes `0x1C [hex: 1C] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| digit-5 <sub>draft</sub> | pass ×2 | input bytes `0x1D [hex: 1D] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| digit-6 <sub>draft</sub> | pass ×2 | input bytes `0x1E [hex: 1E] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| digit-7 <sub>draft</sub> | pass ×2 | input bytes `0x1F [hex: 1F] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| digit-8 <sub>draft</sub> | pass ×2 | input bytes `0x7F [hex: 7F] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| digit-9 <sub>draft</sub> | pass ×2 | input bytes `9 [hex: 39] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| bracket-left <sub>draft</sub> | pass ×2 | input bytes `ESC [hex: 1B] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| backslash <sub>draft</sub> | pass ×2 | input bytes `0x1C [hex: 1C] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| bracket-right <sub>draft</sub> | pass ×2 | input bytes `0x1D [hex: 1D] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| question-mark <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 4 7 ; 6 u`; it sent `0x1F` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| at-sign <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 0 ; 6 u`; it sent `0x00` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| caret <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 4 ; 6 u`; it sent `0x1E` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| tilde <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 6 ; 6 u`; it sent `0x1E` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| a <sub>draft</sub> | pass ×2 | input bytes `0x01 [hex: 01] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| b <sub>draft</sub> | pass ×2 | input bytes `0x02 [hex: 02] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| c <sub>draft</sub> | pass ×2 | input bytes `0x03 [hex: 03] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| d <sub>draft</sub> | pass ×2 | input bytes `0x04 [hex: 04] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| e <sub>draft</sub> | pass ×2 | input bytes `0x05 [hex: 05] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| f <sub>draft</sub> | pass ×2 | input bytes `0x06 [hex: 06] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| g <sub>draft</sub> | pass ×2 | input bytes `0x07 [hex: 07] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| h <sub>draft</sub> | pass ×2 | input bytes `0x08 [hex: 08] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| i <sub>draft</sub> | pass ×2 | input bytes `0x09 [hex: 09] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| j <sub>draft</sub> | pass ×2 | input bytes `0x0A [hex: 0A] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| k <sub>draft</sub> | pass ×2 | input bytes `0x0B [hex: 0B] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| l <sub>draft</sub> | pass ×2 | input bytes `0x0C [hex: 0C] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| m <sub>draft</sub> | pass ×2 | input bytes `0x0D [hex: 0D] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| n <sub>draft</sub> | pass ×2 | input bytes `0x0E [hex: 0E] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| o <sub>draft</sub> | pass ×2 | input bytes `0x0F [hex: 0F] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| p <sub>draft</sub> | pass ×2 | input bytes `0x10 [hex: 10] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| q <sub>draft</sub> | pass ×2 | input bytes `0x11 [hex: 11] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| r <sub>draft</sub> | pass ×2 | input bytes `0x12 [hex: 12] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| s <sub>draft</sub> | pass ×2 | input bytes `0x13 [hex: 13] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| t <sub>draft</sub> | pass ×2 | input bytes `0x14 [hex: 14] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| u <sub>draft</sub> | pass ×2 | input bytes `0x15 [hex: 15] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| v <sub>draft</sub> | pass ×2 | input bytes `0x16 [hex: 16] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| w <sub>draft</sub> | pass ×2 | input bytes `0x17 [hex: 17] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| x <sub>draft</sub> | pass ×2 | input bytes `0x18 [hex: 18] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| y <sub>draft</sub> | pass ×2 | input bytes `0x19 [hex: 19] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| z <sub>draft</sub> | pass ×2 | input bytes `0x1A [hex: 1A] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
+| space <sub>draft</sub> | pass ×2 | input bytes `0x00 [hex: 00] (gui)` |  | [2026-12-20T080711Z-efb6](../contour/pairs/2026-12-20T080711Z-efb6.tar.zst) |
 | demo <sub>draft</sub> | pass ×2 | input bytes `0x09 [hex: 09] (gui)` | <img src="../media/95/95dcf2911a572c7d89786bc8a6530ce13b9e3178609f5a1f3924dff4a149a811.png" alt="Captured terminal output" width="240"> | [2026-11-27T045100Z-5e3a](../contour/pairs/2026-11-27T045100Z-5e3a.tar.zst) |
-| d <sub>draft</sub> | pass ×2 | input bytes `0x04 [hex: 04] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| e <sub>draft</sub> | pass ×2 | input bytes `0x05 [hex: 05] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| f <sub>draft</sub> | pass ×2 | input bytes `0x06 [hex: 06] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| g <sub>draft</sub> | pass ×2 | input bytes `0x07 [hex: 07] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| h <sub>draft</sub> | pass ×2 | input bytes `0x08 [hex: 08] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| i <sub>draft</sub> | pass ×2 | input bytes `0x09 [hex: 09] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| j <sub>draft</sub> | pass ×2 | input bytes `0x0A [hex: 0A] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| k <sub>draft</sub> | pass ×2 | input bytes `0x0B [hex: 0B] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| l <sub>draft</sub> | pass ×2 | input bytes `0x0C [hex: 0C] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| m <sub>draft</sub> | pass ×2 | input bytes `0x0D [hex: 0D] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| n <sub>draft</sub> | pass ×2 | input bytes `0x0E [hex: 0E] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| o <sub>draft</sub> | pass ×2 | input bytes `0x0F [hex: 0F] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| p <sub>draft</sub> | pass ×2 | input bytes `0x10 [hex: 10] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| q <sub>draft</sub> | pass ×2 | input bytes `0x11 [hex: 11] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| r <sub>draft</sub> | pass ×2 | input bytes `0x12 [hex: 12] (gui)` |  | [2026-11-27T044754Z-186e](../contour/pairs/2026-11-27T044754Z-186e.tar.zst) |
-| digit-6 <sub>draft</sub> | pass ×2 | input bytes `0x1E [hex: 1E] (gui)` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| digit-7 <sub>draft</sub> | pass ×2 | input bytes `0x1F [hex: 1F] (gui)` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| digit-8 <sub>draft</sub> | pass ×2 | input bytes `0x7F [hex: 7F] (gui)` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| digit-9 <sub>draft</sub> | pass ×2 | input bytes `9 [hex: 39] (gui)` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| bracket-left <sub>draft</sub> | pass ×2 | input bytes `ESC [hex: 1B] (gui)` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| backslash <sub>draft</sub> | pass ×2 | input bytes `0x1C [hex: 1C] (gui)` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| bracket-right <sub>draft</sub> | pass ×2 | input bytes `0x1D [hex: 1D] (gui)` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| question-mark <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 4 7 ; 6 u`; it sent `0x1F` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| at-sign <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 0 ; 6 u`; it sent `0x00` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| caret <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 4 ; 6 u`; it sent `0x1E` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| tilde <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 6 ; 6 u`; it sent `0x1E` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| a <sub>draft</sub> | pass ×2 | input bytes `0x01 [hex: 01] (gui)` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| b <sub>draft</sub> | pass ×2 | input bytes `0x02 [hex: 02] (gui)` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| c <sub>draft</sub> | pass ×2 | input bytes `0x03 [hex: 03] (gui)` |  | [2026-11-27T044457Z-c074](../contour/pairs/2026-11-27T044457Z-c074.tar.zst) |
-| slash <sub>draft</sub> | pass ×2 | input bytes `0x1F [hex: 1F] (gui)` |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
-| digit-0 <sub>draft</sub> | fail ×2 | expected the terminal to send `0`; it sent nothing |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
-| digit-1 <sub>draft</sub> | pass ×2 | input bytes `1 [hex: 31] (gui)` |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
-| digit-2 <sub>draft</sub> | pass ×2 | input bytes `0x00 [hex: 00] (gui)` |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
-| digit-3 <sub>draft</sub> | pass ×2 | input bytes `ESC [hex: 1B] (gui)` |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
-| digit-4 <sub>draft</sub> | pass ×2 | input bytes `0x1C [hex: 1C] (gui)` |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
-| digit-5 <sub>draft</sub> | pass ×2 | input bytes `0x1D [hex: 1D] (gui)` |  | [2026-11-27T044039Z-d6e6](../contour/pairs/2026-11-27T044039Z-d6e6.tar.zst) |
 | [Arrow keys in application mode](../../library/kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode/README.md) · end <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 ; 2 F` or `ESC [ 8 ; 2 ~`; it sent nothing |  | [2026-11-27T045446Z-aa66](../contour/pairs/2026-11-27T045446Z-aa66.tar.zst) |
 | demo <sub>draft</sub> | pass ×2 | input bytes `ESC O A [hex: 1B 4F 41] (gui)` | <img src="../media/99/99a479f6035c2e398ac8e32d2724167df5b00f4327ff44945762cbc33495d499.png" alt="Captured terminal output" width="240"> | [2026-11-27T045446Z-aa66](../contour/pairs/2026-11-27T045446Z-aa66.tar.zst) |
 | up <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 ; 2 A`; it sent nothing |  | [2026-11-27T045100Z-5e3a](../contour/pairs/2026-11-27T045100Z-5e3a.tar.zst) |
@@ -504,8 +531,8 @@ A case can match twice without testing every key in its rule. A shortcut used by
 | delete <sub>draft</sub> | pass ×2 | input bytes `ESC [ 3 ; 7 ~ [hex: 1B 5B 33 3B 37 7E] (gui)` |  | [2026-11-27T045446Z-aa66](../contour/pairs/2026-11-27T045446Z-aa66.tar.zst) |
 | page-up <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 ; 5 ~`; it sent nothing |  | [2026-11-27T045446Z-aa66](../contour/pairs/2026-11-27T045446Z-aa66.tar.zst) |
 | page-down <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 6 ; 5 ~`; it sent nothing |  | [2026-11-27T045446Z-aa66](../contour/pairs/2026-11-27T045446Z-aa66.tar.zst) |
-| [Traditional function-key reports](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12/README.md) · f1 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No passive delivery proof for the focused terminal) (gui)` |  | [2026-11-27T045809Z-cc27](../contour/pairs/2026-11-27T045809Z-cc27.tar.zst) |
-| f2 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No passive delivery proof for the focused terminal) (gui)` |  | [2026-11-27T045809Z-cc27](../contour/pairs/2026-11-27T045809Z-cc27.tar.zst) |
+| [Traditional function-key reports](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12/README.md) · f1 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 37 50] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| f2 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 37 51] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
 | f3 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 ; 5 R`; it sent `ESC [ 1 3 ; 5 ~` |  | [2026-11-27T045809Z-cc27](../contour/pairs/2026-11-27T045809Z-cc27.tar.zst) |
 | f4 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 34 53] (gui)` |  | [2026-11-27T045809Z-cc27](../contour/pairs/2026-11-27T045809Z-cc27.tar.zst) |
 | f5 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 35 3B 34 7E] (gui)` |  | [2026-11-27T045809Z-cc27](../contour/pairs/2026-11-27T045809Z-cc27.tar.zst) |
@@ -517,7 +544,8 @@ A case can match twice without testing every key in its rule. A shortcut used by
 | f11 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 32 33 3B 34 7E] (gui)` |  | [2026-11-27T045809Z-cc27](../contour/pairs/2026-11-27T045809Z-cc27.tar.zst) |
 | f12 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 32 34 3B 34 7E] (gui)` |  | [2026-11-27T045809Z-cc27](../contour/pairs/2026-11-27T045809Z-cc27.tar.zst) |
 | demo <sub>draft</sub> | pass ×2 | input bytes `ESC O R [hex: 1B 4F 52] (gui)` | <img src="../media/d2/d28832911d3fd0db8d8aa556e863a272f959a2b5d2cdf53da9d1844a8cee40a1.png" alt="Captured terminal output" width="240"> | [2026-11-27T045809Z-cc27](../contour/pairs/2026-11-27T045809Z-cc27.tar.zst) |
-| [Typing with the keypad in legacy mode](../../library/kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) · kp-enter <sub>draft</sub> | pass ×2 | input bytes `0x0D [hex: 0D] (gui)` |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
+| [Typing with the keypad in legacy mode](../../library/kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) · kp-separator <sub>draft</sub> | pass ×2 | input bytes `, [hex: 2C] (gui)` |  | [2026-12-20T084004Z-6819](../contour/pairs/2026-12-20T084004Z-6819.tar.zst) |
+| kp-enter <sub>draft</sub> | pass ×2 | input bytes `0x0D [hex: 0D] (gui)` |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
 | kp-equal <sub>draft</sub> | pass ×2 | input bytes `= [hex: 3D] (gui)` |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
 | demo <sub>draft</sub> | pass ×2 | input bytes `4 [hex: 34] (gui)` | <img src="../media/b4/b477c3cab589de4c768ab6365b9bb2575795db79c61a36c5ccc919c2481e5e82.png" alt="Captured terminal output" width="240"> | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
 | kp-0 <sub>draft</sub> | pass ×2 | input bytes `0 [hex: 30] (gui)` |  | [2026-11-27T050157Z-5cd7](../contour/pairs/2026-11-27T050157Z-5cd7.tar.zst) |
@@ -535,67 +563,72 @@ A case can match twice without testing every key in its rule. A shortcut used by
 | kp-multiply <sub>draft</sub> | pass ×2 | input bytes `* [hex: 2A] (gui)` |  | [2026-11-27T050157Z-5cd7](../contour/pairs/2026-11-27T050157Z-5cd7.tar.zst) |
 | kp-subtract <sub>draft</sub> | pass ×2 | input bytes `- [hex: 2D] (gui)` |  | [2026-11-27T050157Z-5cd7](../contour/pairs/2026-11-27T050157Z-5cd7.tar.zst) |
 | kp-add <sub>draft</sub> | pass ×2 | input bytes `+ [hex: 2B] (gui)` |  | [2026-11-27T050157Z-5cd7](../contour/pairs/2026-11-27T050157Z-5cd7.tar.zst) |
-| [Traditional shortcuts on printable keys](../../library/kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) · semicolon <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC ;`; it sent `;` |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
-| apostrophe <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC '`; it sent `'` |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
-| comma <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC ,`; it sent nothing |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
-| slash <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 4 7 ; 6 u`; it sent `0x1F` |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
-| demo <sub>draft</sub> | pass ×2 | input bytes `$ [hex: 24] (gui)` | <img src="../media/6d/6d76196275368f47a7fdf4c734f0e4a5f740feb99574ccfb766803f7a5926071.png" alt="Captured terminal output" width="240"> | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
-| digit-1 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 1`; it sent nothing |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| digit-2 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 2`; it sent nothing |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| digit-3 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 3`; it sent nothing |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| digit-4 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 4`; it sent nothing |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| digit-5 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 5`; it sent nothing |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| digit-6 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 6`; it sent nothing |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| digit-7 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 7`; it sent nothing |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| digit-8 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 8`; it sent nothing |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| digit-9 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 9`; it sent nothing |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| grave <sub>draft</sub> | fail ×2 | expected the terminal to send ``ESC ```; it sent ````` |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| minus <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC -`; it sent `-` |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| equal <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC =`; it sent `=` |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| bracket-left <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 1 ; 6 u`; it sent `{` |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| bracket-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 3 ; 6 u`; it sent `}` |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| backslash <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 2 ; 6 u`; it sent nothing |  | [2026-11-27T052220Z-5204](../contour/pairs/2026-11-27T052220Z-5204.tar.zst) |
-| m <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 9 ; 6 u`; it sent `M` |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
+| [Traditional shortcuts on printable keys](../../library/kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) · a <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 7 ; 6 u`; it sent `A` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| b <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 8 ; 6 u`; it sent `B` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| c <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 9 ; 6 u`; it sent `C` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| d <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 0 ; 6 u`; it sent `D` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| f <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 2 ; 6 u`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| g <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 3 ; 6 u`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| h <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 4 ; 6 u`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| i <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 5 ; 6 u`; it sent `I` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| j <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x0A`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| k <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x0B`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| l <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 8 ; 6 u`; it sent `L` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| m <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 9 ; 6 u`; it sent `M` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| p <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 1 2 ; 6 u`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| r <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 1 4 ; 6 u`; it sent `R` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| s <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x13`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| u <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 1 7 ; 6 u`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| v <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x16`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| w <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 1 9 ; 6 u`; it sent `W` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| y <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 2 1 ; 6 u`; it sent `Y` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| z <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 2 2 ; 6 u`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| digit-0 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| digit-1 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 1`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| digit-2 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 2`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| digit-3 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 3`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| digit-4 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 4`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| digit-5 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 5`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| digit-6 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 6`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| digit-7 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 7`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| digit-8 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 8`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| digit-9 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 9`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| grave <sub>draft</sub> | fail ×2 | expected the terminal to send ``ESC ```; it sent ````` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| minus <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC -`; it sent `-` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| equal <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC =`; it sent `=` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| bracket-left <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 1 ; 6 u`; it sent `{` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| bracket-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 3 ; 6 u`; it sent `}` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| backslash <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 2 ; 6 u`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| semicolon <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC ;`; it sent `;` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| apostrophe <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC '`; it sent `'` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| comma <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC ,`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| period <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC .`; it sent nothing |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| slash <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 4 7 ; 6 u`; it sent `0x1F` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| demo <sub>draft</sub> | pass ×2 | input bytes `$ [hex: 24] (gui)` | <img src="../media/6d/6d76196275368f47a7fdf4c734f0e4a5f740feb99574ccfb766803f7a5926071.png" alt="Captured terminal output" width="240"> | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
 | n <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 1 0 ; 6 u`; it sent nothing |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
 | o <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x0F`; it sent nothing |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
-| p <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 1 2 ; 6 u`; it sent nothing |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
-| r <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 1 4 ; 6 u`; it sent `R` |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
-| s <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x13`; it sent nothing |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
 | t <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 1 6 ; 6 u`; it sent nothing |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
-| v <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x16`; it sent nothing |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
-| w <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 1 9 ; 6 u`; it sent `W` |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
-| y <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 2 1 ; 6 u`; it sent `Y` |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
-| z <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 2 2 ; 6 u`; it sent nothing |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
-| digit-0 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0`; it sent nothing |  | [2026-11-27T051922Z-b5aa](../contour/pairs/2026-11-27T051922Z-b5aa.tar.zst) |
-| a <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 7 ; 6 u`; it sent `A` |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
-| b <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 8 ; 6 u`; it sent `B` |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
-| c <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 9 ; 6 u`; it sent `C` |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
-| d <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 0 ; 6 u`; it sent `D` |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
-| f <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 2 ; 6 u`; it sent nothing |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
-| g <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 3 ; 6 u`; it sent nothing |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
-| h <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 4 ; 6 u`; it sent nothing |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
-| i <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 5 ; 6 u`; it sent `I` |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
-| j <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x0A`; it sent nothing |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
-| k <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x0B`; it sent nothing |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
-| l <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 8 ; 6 u`; it sent `L` |  | [2026-11-27T050623Z-1138](../contour/pairs/2026-11-27T050623Z-1138.tar.zst) |
 | [Caps Lock and Num Lock in key reports](../../library/kitty-keyboard-protocol/keyboard/lock-modifier-bits/README.md) · caps-lock <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 3 5 8 ; 6 5 u + ESC [ 9 7 ; 6 5 u + ESC [ 5 7 3 5 8 u`; it sent `ESC [ 5 7 3 5 8 u + ESC [ 9 7 ; 6 5 u + ESC [ 5 7 3 5 8 ; 6 5 u` |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
 | num-lock <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 3 6 0 ; 1 2 9 u + ESC [ 9 7 ; 1 2 9 u + ESC [ 5 7 3 6 0 u`; it sent `ESC [ 5 7 3 6 0 u + ESC [ 9 7 ; 1 2 9 u + ESC [ 5 7 3 6 0 ; 1 2 9 u` |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
 | caps-lock-and-num-lock <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 3 5 8 ; 6 5 u + ESC [ 5 7 3 6 0 ; 1 9 3 u + ESC [ 9 7 ; 1 9 3 u + ESC [ 5 7 3 6 0 ; 6 5 u + ESC [ 5 7 3 5 8 u`; it sent `ESC [ 5 7 3 5 8 u + ESC [ 5 7 3 6 0 ; 6 5 u + ESC [ 9 7 ; 1 9 3 u + ESC [ 5 7 3 6 0 ; 1 9 3 u + ESC [ 5 7 3 5 8 ; 6 5 u` |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
 | demo <sub>draft</sub> | pass ×2 | input bytes `ESC [ 9 7 u [hex: 1B 5B 39 37 75] (gui)` | <img src="../media/42/42674a8137c4e4aa7d0d7d5b3b41f1e40bbfc445877a792d39f456549558a624.png" alt="Captured terminal output" width="240"> | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
-| [When a modifier reports itself](../../library/kitty-keyboard-protocol/keyboard/modifier-as-key/README.md) · alt-left <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 4 3 ; 3 u + ESC [ 5 7 4 4 3 ; 1 : 3 u [hex: 1B 5B 35 37 34 34 33 3B 33 75 1B 5B 35 37 34 34 33 3B 31 3A 33 75] (gui)` |  | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |
-| alt-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 9 ; 3 u`; it sent `ESC [ 5 7 4 4 3 ; 3 u` |  | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |
-| super-left <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 4 ; 9 u`; it sent `ESC [ 5 7 4 4 6 ; 9 u` |  | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |
-| super-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 5 0 ; 9 u`; it sent `ESC [ 5 7 4 4 6 ; 9 u` |  | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |
-| hyper-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 5 1 ; 1 7 u`; it sent `ESC [ 5 7 4 5 1 u` |  | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |
-| meta-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 5 2 ; 3 3 u`; it sent `ESC [ 5 7 4 4 6 ; 9 u` |  | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |
-| iso-level3-shift <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 5 3 u`; it sent nothing |  | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |
-| iso-level5-shift <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 5 4 u`; it sent nothing |  | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |
-| demo <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 4 1 ; 2 u + ESC [ 5 7 4 4 1 ; 1 : 3 u [hex: 1B 5B 35 37 34 34 31 3B 32 75 1B 5B 35 37 34 34 31 3B 31 3A 33 75] (gui)` | <img src="../media/96/964babb7a2ef815b5beaa6460ff2185ce09d09a4f05d0fd14aa962e681214e10.png" alt="Captured terminal output" width="240"> | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |
-| both-control-keys <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 2 ; 5 u + ESC [ 5 7 4 4 8 ; 5 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u` or `ESC [ 5 7 4 4 2 ; 5 u + ESC [ 5 7 4 4 8 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u` or `ESC [ 5 7 4 4 2 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u` or `ESC [ 5 7 4 4 2 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u`; it sent `ESC [ 5 7 4 4 2 ; 5 u + ESC [ 5 7 4 4 2 u + ESC [ 5 7 4 4 2 ; 1 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u` |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
-| shift-left <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 4 1 ; 2 u + ESC [ 5 7 4 4 1 ; 1 : 3 u [hex: 1B 5B 35 37 34 34 31 3B 32 75 1B 5B 35 37 34 34 31 3B 31 3A 33 75] (gui)` |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
-| shift-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 7 ; 2 u`; it sent `ESC [ 5 7 4 4 1 ; 2 u` |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
-| control-left <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 4 2 ; 5 u + ESC [ 5 7 4 4 2 ; 1 : 3 u [hex: 1B 5B 35 37 34 34 32 3B 35 75 1B 5B 35 37 34 34 32 3B 31 3A 33 75] (gui)` |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
-| control-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 8 ; 5 u`; it sent `ESC [ 5 7 4 4 2 ; 5 u` |  | [2026-11-27T052617Z-94fe](../contour/pairs/2026-11-27T052617Z-94fe.tar.zst) |
+| [When a modifier reports itself](../../library/kitty-keyboard-protocol/keyboard/modifier-as-key/README.md) · both-control-keys <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 2 ; 5 u + ESC [ 5 7 4 4 8 ; 5 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u` or `ESC [ 5 7 4 4 2 ; 5 u + ESC [ 5 7 4 4 8 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u` or `ESC [ 5 7 4 4 2 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u` or `ESC [ 5 7 4 4 2 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 : 1 u + ESC [ 5 7 4 4 8 ; 5 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u`; it sent `ESC [ 5 7 4 4 2 ; 5 u + ESC [ 5 7 4 4 2 u + ESC [ 5 7 4 4 2 ; 1 : 3 u + ESC [ 5 7 4 4 2 ; 1 : 3 u` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| shift-left <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 4 1 ; 2 u + ESC [ 5 7 4 4 1 ; 1 : 3 u [hex: 1B 5B 35 37 34 34 31 3B 32 75 1B 5B 35 37 34 34 31 3B 31 3A 33 75] (gui)` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| shift-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 7 ; 2 u`; it sent `ESC [ 5 7 4 4 1 ; 2 u` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| control-left <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 4 2 ; 5 u + ESC [ 5 7 4 4 2 ; 1 : 3 u [hex: 1B 5B 35 37 34 34 32 3B 35 75 1B 5B 35 37 34 34 32 3B 31 3A 33 75] (gui)` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| control-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 8 ; 5 u`; it sent `ESC [ 5 7 4 4 2 ; 5 u` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| alt-left <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 4 3 ; 3 u + ESC [ 5 7 4 4 3 ; 1 : 3 u [hex: 1B 5B 35 37 34 34 33 3B 33 75 1B 5B 35 37 34 34 33 3B 31 3A 33 75] (gui)` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| alt-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 9 ; 3 u`; it sent `ESC [ 5 7 4 4 3 ; 3 u` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| super-left <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 4 ; 9 u`; it sent `ESC [ 5 7 4 4 6 ; 9 u` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| super-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 5 0 ; 9 u`; it sent `ESC [ 5 7 4 4 6 ; 9 u` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| hyper-left <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 5 ; 1 7 u`; it sent `ESC [ 5 7 4 4 5 u` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| hyper-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 5 1 ; 1 7 u`; it sent `ESC [ 5 7 4 5 1 u` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| meta-left <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 4 6 ; 3 3 u`; it sent `ESC [ 5 7 4 4 6 ; 9 u` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| meta-right <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 5 2 ; 3 3 u`; it sent `ESC [ 5 7 4 4 6 ; 9 u` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| iso-level3-shift <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 5 3 u`; it sent nothing |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| iso-level5-shift <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 5 4 u`; it sent nothing |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| scroll-lock <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 3 5 9 u + ESC [ 5 7 3 5 9 ; 1 : 3 u [hex: 1B 5B 35 37 33 35 39 75 1B 5B 35 37 33 35 39 3B 31 3A 33 75] (gui)` |  | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
+| demo <sub>draft</sub> | pass ×2 | input bytes `ESC [ 5 7 4 4 1 ; 2 u + ESC [ 5 7 4 4 1 ; 1 : 3 u [hex: 1B 5B 35 37 34 34 31 3B 32 75 1B 5B 35 37 34 34 31 3B 31 3A 33 75] (gui)` | <img src="../media/96/964babb7a2ef815b5beaa6460ff2185ce09d09a4f05d0fd14aa962e681214e10.png" alt="Captured terminal output" width="240"> | [2026-12-21T105859Z-a2a1](../contour/pairs/2026-12-21T105859Z-a2a1.tar.zst) |
 | [Combining Shift and Control in a key report](../../library/kitty-keyboard-protocol/keyboard/modifier-mask/README.md) · scored <sub>verified</sub> | pass ×2 | input bytes `ESC [ 1 0 5 ; 6 u [hex: 1B 5B 31 30 35 3B 36 75] (gui)` |  | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |
 | demo <sub>verified</sub> | pass ×2 | input bytes `ESC [ 1 0 5 ; 6 u [hex: 1B 5B 31 30 35 3B 36 75] (gui)` | <img src="../media/df/dfa7336dfc377719de99c564f82b953ca175777112f8fb8b3b0b0fb909f24eb6.png" alt="Captured terminal output" width="240"> | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |
 | [Restoring several saved settings at once](../../library/kitty-keyboard-protocol/keyboard/multi-pop/README.md) · scored <sub>verified</sub> | pass ×2 |  |  | [2026-11-27T052930Z-3b9c](../contour/pairs/2026-11-27T052930Z-3b9c.tar.zst) |

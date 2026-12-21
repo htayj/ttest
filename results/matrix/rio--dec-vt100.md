@@ -1,0 +1,16 @@
+# rio--dec-vt100
+
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
+
+Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Generation links open the raw results of that run.
+
+## Cross-check; draft-inclusive
+
+| Case | Outcomes | Observation | Evidence | Source generation |
+|---|---|---|---|---|
+| [Cursor reports inside a scrolling region (origin mode)](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md) · after-margin-clamp <sub>Awaiting re-verification (recorded: verified)</sub> | fail ×2 | expected the cursor at row 5, column 1; the cursor was at row 1, column 1 |  <sub>Screen measurements</sub> <img src="../media/68/681d6e7bb7e330034b0cac9f085f441a585ecfe3ae992d600b5fe2af72e67e3c.png" alt="cursor on a space" width="240"><img src="../media/fc/fc21410f1394895c8c8b1cc72719c3b773f7ee3c8c9a3a6bb8c18501d8f8e39e.png" alt="cursor on A" width="240"><img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"><img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="before reading the screen" width="240"><img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="after reading the screen" width="240"> | [2026-12-21T075352Z-d2dc](../rio/pairs/2026-12-21T075352Z-d2dc.tar.zst) |
+| home-of-region <sub>Awaiting re-verification (recorded: verified)</sub> | fail ×2 | expected the cursor at row 5, column 1; the cursor was at row 1, column 1 |  <sub>Screen measurements</sub> <img src="../media/61/61eace849700d0029a929a0fd002ea59e1a5337e1f9d2cb66953a251bb8cb5e8.png" alt="cursor on a space" width="240"><img src="../media/15/15dd054469aef92dd4be5c69ba8d53e44eb07fe65809833ad7c1cd850cd2824c.png" alt="cursor on A" width="240"><img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"><img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="before reading the screen" width="240"><img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="after reading the screen" width="240"> | [2026-12-21T075352Z-d2dc](../rio/pairs/2026-12-21T075352Z-d2dc.tar.zst) |
+| [Asking the terminal where the cursor is](../../library/ecma-48/reports/cpr-reply/README.md) · answered <sub>verified</sub> | pass ×2 |  |  | [2026-12-21T075352Z-d2dc](../rio/pairs/2026-12-21T075352Z-d2dc.tar.zst) |
+| home-is-one-one <sub>verified</sub> | pass ×2 |  |  | [2026-12-21T075352Z-d2dc](../rio/pairs/2026-12-21T075352Z-d2dc.tar.zst) |
+| reports-position <sub>verified</sub> | pass ×2 |  |  | [2026-12-21T075352Z-d2dc](../rio/pairs/2026-12-21T075352Z-d2dc.tar.zst) |
+| demo <sub>verified</sub> | pass ×2 |  | <img src="../media/59/5960b36786470052b65233f26d6e89165ab08b4a23959d9f226ac65edf293d51.png" alt="Captured terminal output" width="240"> | [2026-12-21T075352Z-d2dc](../rio/pairs/2026-12-21T075352Z-d2dc.tar.zst) |

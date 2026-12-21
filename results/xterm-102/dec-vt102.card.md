@@ -2,7 +2,7 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT102 (decTerminalID 102), in an 80×24 window.
 
-The newest results recorded outcomes for 117 behaviours: 84 pass, 2 fail, 31 unobservable. Of the unobservable ones: 1 blocked by another check, 30 not checked yet.
+The newest results recorded outcomes for 117 behaviours: 85 pass, 2 fail, 30 unobservable. Of the unobservable ones: 1 blocked by another check, 29 not checked yet.
 
 <sub>Verification of the rules themselves: 24 verified; 8 verified-provisional; 76 awaiting re-verification; 9 draft.</sub>
 
@@ -129,7 +129,7 @@ This card covers 115 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | In insert mode the terminal makes room for each new character, but the cursor still steps one column to the right after every character, just as when typing over text. |
 | ✅ pass | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. |
 | ✅ pass | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text. |
-| ❔ not checked yet | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER. |
 | ✅ pass | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside. |
 | ✅ pass | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice. |
 | ✅ pass | [A full reset turns insert mode off](#dec-vt102-reset-ris-resets-insert-mode) | A full reset puts the terminal back to how it was when it was switched on. |
@@ -3087,34 +3087,33 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt102-printer-mc-four-resumes-display"></a>
 
-## ❔ Returning from the printer to the screen
+## ✅ Returning from the printer to the screen
 
 The screen starts with EARLIER. Printer-controller mode sends RAW to the printer without changing that line. After printer-controller mode is turned off, DISPLAY replaces EARLIER on screen and does not go to the printer.
 
 **What you should see:** DISPLAY replaces EARLIER at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
 
-![Returning from the printer to the screen on xterm acting as a VT102 (test demo)](../media/3b/3bf94d7cf997def6522688269810d885028e77fdca59b1d99cbdfea7183536af.png)
+![Returning from the printer to the screen on xterm acting as a VT102 (test demo)](../media/c4/c43856fbc4b54119f29e82812de3a0909e4529b7bae3d034c05e309564f4633f.png)
 
-**Why this could not be scored**
+Screen measurements for test scored <img src="../media/12/12b2344b6d22d27cba0fcf9b206d7025906d91f7adeac87a0939debed17db79e.png" alt="cursor on a space" width="240"> <img src="../media/cd/cd92f850a9fc8b6efed7238e0936322ef71858b99c4bbb07659e122f9b1b9710.png" alt="cursor on A" width="240"> <img src="../media/99/9909c4ab6994565f42ec29e708ad021500dd74bebecf86514ae2f88e34c6864b.png" alt="cursor on a printed character" width="240"> <img src="../media/82/826e744e63d7fae51213db9b059662ce571b296d03e9f57acf324e87412ea4b7.png" alt="cursor on a printed character" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/10/10b02d539f22cd67d484246b6298ba31fbccb4d06783845fa327f3b0016d6b3d.png" alt="before reading the screen" width="240"> <img src="../media/10/10b02d539f22cd67d484246b6298ba31fbccb4d06783845fa327f3b0016d6b3d.png" alt="after reading the screen" width="240"> <img src="../media/10/10b02d539f22cd67d484246b6298ba31fbccb4d06783845fa327f3b0016d6b3d.png" alt="before reading the screen" width="240"> <img src="../media/10/10b02d539f22cd67d484246b6298ba31fbccb4d06783845fa327f3b0016d6b3d.png" alt="after reading the screen" width="240"> <img src="../media/71/7178dd4d388ca64f54266c48a6e388f3872b185768ffbb6a5b22722cd77f38ab.png" alt="before reading the screen" width="240"> <img src="../media/71/7178dd4d388ca64f54266c48a6e388f3872b185768ffbb6a5b22722cd77f38ab.png" alt="after reading the screen" width="240">
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+Screen measurements for test demo <img src="../media/ac/ac2748be6a01d84c17e4d25048062211a08d91f81b93406c91d3931ca0719b1c.png" alt="cursor on a space" width="240"> <img src="../media/68/684bfd1abd540a89918088cff2848801c13351882f0d07759646c7a3672e8654.png" alt="cursor on A" width="240"> <img src="../media/4a/4a0f7f10a7538d0a5cde0da896f32bed98f250365f6a839c17b5be55cf8bbe07.png" alt="cursor on a printed character" width="240"> <img src="../media/79/795010629923de10c3f6cd9cba8698856449e98fbcfc55d3701443ecf37cfeef.png" alt="cursor on a printed character" width="240"> <img src="../media/46/46931f21f5e5bc8db8c7f11a4e9ea10ff8aef4657570df1997ed7becf2a12aea.png" alt="cursor on a printed character" width="240"> <img src="../media/f9/f9f3bb73dc7095af3924f0eeda83246784212c5d32690ab288cf60381cd6295f.png" alt="cursor on a printed character" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/10/10b02d539f22cd67d484246b6298ba31fbccb4d06783845fa327f3b0016d6b3d.png" alt="before reading the screen" width="240"> <img src="../media/10/10b02d539f22cd67d484246b6298ba31fbccb4d06783845fa327f3b0016d6b3d.png" alt="after reading the screen" width="240"> <img src="../media/10/10b02d539f22cd67d484246b6298ba31fbccb4d06783845fa327f3b0016d6b3d.png" alt="before reading the screen" width="240"> <img src="../media/10/10b02d539f22cd67d484246b6298ba31fbccb4d06783845fa327f3b0016d6b3d.png" alt="after reading the screen" width="240"> <img src="../media/22/223a5aa87eb9b9b013791396b6b859988a92dd3b15955d49665c3146dc5bc61e.png" alt="before reading the screen" width="240"> <img src="../media/22/223a5aa87eb9b9b013791396b6b859988a92dd3b15955d49665c3146dc5bc61e.png" alt="after reading the screen" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt102/printer/mc-four-resumes-display/README.md)
 
-<sub>`dec-vt102/printer/mc-four-resumes-display` · status draft · tests `dec-vt102/printer/mc-four-resumes-display#scored` ❔, `dec-vt102/printer/mc-four-resumes-display#demo` ❔</sub>
+<sub>`dec-vt102/printer/mc-four-resumes-display` · status draft · tests `dec-vt102/printer/mc-four-resumes-display#scored` ✅, `dec-vt102/printer/mc-four-resumes-display#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114929Z-04c5`, single session with resets between cases, recorded 2026-12-19T11:49:29Z.
+- Run `2026-12-21T065002Z-885e`, primary cold run of a paired acquisition, recorded 2026-12-21T06:50:02Z.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
-- Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: Readback: screen grid read through the screen print route; screen print refused: this case uses Media Copy, so the printer is not an independent observer; Readback: screen grid read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: Readback: screen grid read through the screen print route; screen print refused: this case uses Media Copy, so the printer is not an independent observer; Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4fbe734272f8d998c628519abafabb77de77d751fe1dc0755bc7d1fe436efcd0.
+- Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: Readback: screen grid
+- Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3226,8 +3225,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 97.7% (84/86) | 73.5% (86/117) | 117 | 84 | 2 | 0 | 0 | 31 | 0 | 0 |
-| dec-vt102 (own) | 100% (15/15) | 93.8% (15/16) | 16 | 15 | 0 | 0 | 0 | 1 | 0 | 0 |
+| dec-vt102 | 97.7% (85/87) | 74.4% (87/117) | 117 | 85 | 2 | 0 | 0 | 30 | 0 | 0 |
+| dec-vt102 (own) | 100% (16/16) | 100% (16/16) | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | 94.6% (35/37) | 74% (37/50) | 50 | 35 | 2 | 0 | 0 | 13 | 0 | 0 |
 | ecma-48 (own) | 100% (26/26) | 70.3% (26/37) | 37 | 26 | 0 | 0 | 0 | 11 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -3237,9 +3236,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 97.7% (84/86) | 74.1% (86/116) | 116 | 84 | 2 | 0 | 0 | 30 | 0 | 0 |
+| L1 dec-vt102 | 97.7% (85/87) | 75% (87/116) | 116 | 85 | 2 | 0 | 0 | 29 | 0 | 0 |
 | L2 dec-vt220 (not claimed on the wire) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| cumulative L1–L2 | 97.7% (84/86) | 73.5% (86/117) | 117 | 84 | 2 | 0 | 0 | 31 | 0 | 0 |
+| cumulative L1–L2 | 97.7% (85/87) | 74.4% (87/117) | 117 | 85 | 2 | 0 | 0 | 30 | 0 | 0 |
 
 ### Verified-only set
 
@@ -3266,6 +3265,26 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-21T065002Z-885e`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- : `:ascii`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- To check the screen independently while testing the printer, ttest records each printable ASCII character on that terminal. Every cell must match its reference in two stable pictures. The separate printer sink records the printed bytes.
 - Run `2026-12-19T221927Z-998a`: single cold capture · no level limit · 3 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
@@ -3284,7 +3303,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T114929Z-04c5`: single session with resets between cases · no level limit · 18 behaviours
+- Run `2026-12-19T114929Z-04c5`: single session with resets between cases · no level limit · 17 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`

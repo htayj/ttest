@@ -2,7 +2,7 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 1 behaviour: 1 fail.
+The newest results recorded outcomes for 1 behaviour: 1 unsupported.
 
 <sub>Verification of the rules themselves: 1 awaiting re-verification.</sub>
 
@@ -16,11 +16,11 @@ This card covers the only behaviour in [OSC 52 Manipulate Selection Data](../../
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❌ fail | [Copying to the clipboard from a program, and reading it back](#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard. |
+| 🚫 unsupported | [Copying to the clipboard from a program, and reading it back](#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard. |
 
 <a id="osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection"></a>
 
-## ❌ Copying to the clipboard from a program, and reading it back
+## 🚫 Copying to the clipboard from a program, and reading it back
 
 A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard. A program can also ask what is on the clipboard. Because this lets programs read the clipboard, many terminals switch the reading half off by default.
 
@@ -31,21 +31,23 @@ A program running in the terminal, even on another computer over ssh, can put te
 **What went wrong**
 
 - Test *clipboard*: the terminal did not answer at all, so it does not support this
-- Test *primary*: expected an answer like `ESC ] 5 2 ; p ; d 2 9 y b G Q = ESC \ (ST terminator)`; it answered `ESC ] 5 2 ; p ; ESC \`
-- Test *demo*: expected an answer like `ESC ] 5 2 ; c ; d H R l c 3 Q = ESC \ (ST terminator)`; it answered `ESC ] 5 2 ; c ; ESC \`
+- Test *primary*: the terminal did not answer at all, so it does not support this
+- Test *demo*: the terminal did not answer at all, so it does not support this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md)
 
-<sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · status Awaiting re-verification (recorded: verified) · tests `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#clipboard` 🚫, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#primary` ❌, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo` ❌</sub>
+<sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · status Awaiting re-verification (recorded: verified) · tests `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#clipboard` 🚫, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#primary` 🚫, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111152Z-844f`, single session with resets between cases, recorded 2026-12-19T11:11:52Z.
+- Run `2026-12-20T111056Z-a654`, primary cold run of a paired acquisition, recorded 2026-12-20T11:10:56Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4a67f8eedad59779957a31980090d055856ec84671acd774ccfaf81b05f0f6e2.
 - Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#clipboard`: no reply before the sentinel
+- Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#primary`: no reply before the sentinel
+- Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -68,8 +70,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| osc-52-clipboard | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| osc-52-clipboard (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| osc-52-clipboard | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| osc-52-clipboard (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -86,7 +88,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T111152Z-844f`: single session with resets between cases · no level limit · 1 behaviour
+- Run `2026-12-20T111056Z-a654`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`

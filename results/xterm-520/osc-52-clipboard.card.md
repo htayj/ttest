@@ -38,9 +38,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T121454Z-8df9`, single session with resets between cases, recorded 2026-12-19T12:14:54Z.
+- Run `2026-12-20T111748Z-2e8e`, single cold capture, recorded 2026-12-20T11:17:48Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dbad3e71647151df60014fa53e423b11bbbc1fbf3c6ed9a3a0cb86d8935c3578.
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f849c97b4d88c41e1b52a8291f0d140d318f5320347d4e3ea0bb33a2f4a104ef.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -81,7 +81,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T121454Z-8df9`: single session with resets between cases · no level limit · 1 behaviour
+- Run `2026-12-20T111748Z-2e8e`: single cold capture · no level limit · 1 behaviour
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>64;412;0c`
 - version (XTVERSION): `XTerm(412)`

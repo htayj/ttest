@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 107 behaviours: 76 pass, 2 fail, 29 unobservable. Of the unobservable ones: 29 not checked yet.
+The newest results recorded outcomes for 107 behaviours: 79 pass, 2 fail, 26 unobservable. Of the unobservable ones: 26 not checked yet.
 
 <sub>Verification of the rules themselves: 25 verified; 8 verified-provisional; 62 awaiting re-verification; 12 draft.</sub>
 
@@ -57,8 +57,8 @@ This card covers 107 of the 111 behaviours in [DEC VT100 (strict; AVO optional)]
 | ✅ pass | [The VT52 jump to a row and column](#dec-vt52-cursor-esc-y-addresses-line-and-column) | The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. |
 | ✅ pass | [A VT52 jump past the edge keeps that coordinate](#dec-vt52-cursor-esc-y-ignores-out-of-range-values) | If a VT52 program asks for a row or column that does not exist, the terminal ignores just that number: a row past the bottom leaves the cursor on its current row but still changes its column, and the other way round. |
 | ✅ pass | [The VT52 reverse line feed moves up a row](#dec-vt52-cursor-esc-i-moves-cursor-up) | The VT52's reverse line feed moves the cursor up one row, keeping its column; it differs from the plain "cursor up" command only at the top of the screen, where it scrolls instead of stopping. |
-| ❔ not checked yet | [The VT52 erase to the end of the screen](#dec-vt52-erase-esc-j-erases-to-end-of-screen) | The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [The VT52 erase to the end of the line](#dec-vt52-erase-esc-k-erases-to-end-of-line) | The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [The VT52 erase to the end of the screen](#dec-vt52-erase-esc-j-erases-to-end-of-screen) | The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was. |
+| ✅ pass | [The VT52 erase to the end of the line](#dec-vt52-erase-esc-k-erases-to-end-of-line) | The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending. |
 | ✅ pass | [Leaving VT52 mode](#dec-vt52-modes-esc-less-than-returns-to-ansi-mode) | A terminal in VT52 mode returns to its normal command set when it receives a short "enter ANSI mode" command. |
 | ✅ pass | [Identifying VT52 compatibility mode](#dec-vt52-reports-esc-z-identifies-as-vt52) | A program can ask whether a terminal is using the older VT52 commands. |
 | ✅ pass | [The VT52 reverse line feed scrolls back at the top](#dec-vt52-scroll-esc-i-at-top-scrolls-down) | On the top row, the VT52's reverse line feed pushes the whole screen down one row and opens an empty row at the top, keeping the cursor there. |
@@ -89,7 +89,7 @@ This card covers 107 of the 111 behaviours in [DEC VT100 (strict; AVO optional)]
 | ✅ pass | [Double-height lines hold half as many characters](#dec-vt100-lines-decdhl-halves-line-width) | A DEC terminal can show a heading in characters twice as tall and twice as wide, drawn on two rows: one row shows the top half and the next row the bottom half. |
 | ✅ pass | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | When the screen, or the part holding a double-width line, is erased, the line goes back to ordinary width. |
 | ✅ pass | [Switching between 80 and 132 columns](#dec-vt100-modes-deccolm-selects-column-count) | A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. |
-| ❔ not checked yet | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner.<br>*This could not be checked.* |
+| ✅ pass | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. |
 | ✅ pass | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
 | ❔ not checked yet | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back.<br>*The terminal did not answer a question the test needed to check this.* |
 | ✅ pass | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
@@ -580,9 +580,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-21T094745Z-1115`, primary cold run of a paired acquisition, recorded 2026-12-21T09:47:45Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 845470c5bb2d44dd6a4cd315a0b0ac0fda59746085b27bae03230ea3666a4b62.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1046,26 +1046,28 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 ![VT52 arrow commands move one step and stop at the edge on Genuine VT100 firmware (emulated) (test demo)](../media/18/186646a333b332f347e40a7a8f6c251c4191d89a3a0bcb743a0ea9d2ec6ce919.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt52/cursor/cursor-moves-stop-at-edges/README.md)
 
-<sub>`dec-vt52/cursor/cursor-moves-stop-at-edges` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/cursor-moves-stop-at-edges#up` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#down` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#right` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#left` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#demo` ✅</sub>
+<sub>`dec-vt52/cursor/cursor-moves-stop-at-edges` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#demo` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#up` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#down` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#right` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#left` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-21T024234Z-22d2`, single cold capture, recorded 2026-12-21T02:42:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment a9f24fe9b1608912cdad6d852bfafb91d303f4dc3a997feeed0c9a89e8e4dae1.
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge`: reprobed after DECSCL: level 1
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#demo`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#up`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#down`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#right`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#left`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1080,21 +1082,23 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 ![The VT52 home command on Genuine VT100 firmware (emulated) (test demo)](../media/84/84f8a04b2bab9aae612c5e30e7e5142f13ae6c366f84775bd10962b2609221e8.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-h-homes-cursor/README.md)
 
-<sub>`dec-vt52/cursor/esc-h-homes-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-h-homes-cursor#from-middle` ✅, `dec-vt52/cursor/esc-h-homes-cursor#demo` ✅</sub>
+<sub>`dec-vt52/cursor/esc-h-homes-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-h-homes-cursor#demo` ✅, `dec-vt52/cursor/esc-h-homes-cursor#from-middle` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-21T024234Z-22d2`, single cold capture, recorded 2026-12-21T02:42:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment a9f24fe9b1608912cdad6d852bfafb91d303f4dc3a997feeed0c9a89e8e4dae1.
+- Note from test `dec-vt52/cursor/esc-h-homes-cursor#demo`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-h-homes-cursor#from-middle`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/esc-h-homes-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1119,13 +1123,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-21T024234Z-22d2`, single cold capture, recorded 2026-12-21T02:42:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment a9f24fe9b1608912cdad6d852bfafb91d303f4dc3a997feeed0c9a89e8e4dae1.
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right`: reprobed after DECSCL: level 1
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#demo`: reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1140,22 +1144,24 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 ![A VT52 jump past the edge keeps that coordinate on Genuine VT100 firmware (emulated) (test demo)](../media/1b/1b10f7620d56c4f3f6a9ca3981695f0bbbc6b252a52c7954247f0472d2b5aab7.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
 
-<sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range` ✅, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range` ✅, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo` ✅</sub>
+<sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo` ✅, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range` ✅, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-21T024234Z-22d2`, single cold capture, recorded 2026-12-21T02:42:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment a9f24fe9b1608912cdad6d852bfafb91d303f4dc3a997feeed0c9a89e8e4dae1.
+- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1170,28 +1176,30 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 ![The VT52 reverse line feed moves up a row on Genuine VT100 firmware (emulated) (test demo)](../media/7c/7c5093e126b29ef5e3e9aa698d2de053ffd08728873214aafcc1c7d7b2e5411f.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-i-moves-cursor-up/README.md)
 
-<sub>`dec-vt52/cursor/esc-i-moves-cursor-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-i-moves-cursor-up#one-line` ✅, `dec-vt52/cursor/esc-i-moves-cursor-up#demo` ✅</sub>
+<sub>`dec-vt52/cursor/esc-i-moves-cursor-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-i-moves-cursor-up#demo` ✅, `dec-vt52/cursor/esc-i-moves-cursor-up#one-line` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-21T024234Z-22d2`, single cold capture, recorded 2026-12-21T02:42:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment a9f24fe9b1608912cdad6d852bfafb91d303f4dc3a997feeed0c9a89e8e4dae1.
+- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#demo`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#one-line`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt52-erase-esc-j-erases-to-end-of-screen"></a>
 
-## ❔ The VT52 erase to the end of the screen
+## ✅ The VT52 erase to the end of the screen
 
 The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was. Programs use it to clear the area below a menu before redrawing it.
 
@@ -1199,31 +1207,31 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 ![The VT52 erase to the end of the screen on Genuine VT100 firmware (emulated) (test demo)](../media/02/02f829dce1a34cee3d21996703d748a4f6e4ab0b66e8081ff32ec5c0715ac2b6.png)
 
-**Why this could not be scored**
-
-- Test *erases*: the test could not read the screen to check this
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt52/erase/esc-j-erases-to-end-of-screen/README.md)
 
-<sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · status draft · tests `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays` ✅, `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` ❔, `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo` ✅</sub>
+<sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · status draft · tests `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` ✅, `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo` ✅, `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-20T080237Z-d207`, single cold capture, recorded 2026-12-20T08:02:37Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 9414a3154c5abea2a9437b8becdd78e9b9697e9d982a9e9c682a6b9983d99d9a.
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: reprobed after DECSCL: level 1
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt52-erase-esc-k-erases-to-end-of-line"></a>
 
-## ❔ The VT52 erase to the end of the line
+## ✅ The VT52 erase to the end of the line
 
 The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending. Programs use it to replace a message that may be longer than the new one.
 
@@ -1231,24 +1239,24 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 ![The VT52 erase to the end of the line on Genuine VT100 firmware (emulated) (test demo)](../media/92/92eac378b6da722f6bec6b00aed2f624f8d25e4113e02ba99b70dcb45c1500ed.png)
 
-**Why this could not be scored**
-
-- Test *erases*: the test could not read the screen to check this
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt52/erase/esc-k-erases-to-end-of-line/README.md)
 
-<sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · status draft · tests `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays` ✅, `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` ❔, `dec-vt52/erase/esc-k-erases-to-end-of-line#demo` ✅</sub>
+<sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · status draft · tests `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` ✅, `dec-vt52/erase/esc-k-erases-to-end-of-line#demo` ✅, `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-20T080237Z-d207`, single cold capture, recorded 2026-12-20T08:02:37Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 9414a3154c5abea2a9437b8becdd78e9b9697e9d982a9e9c682a6b9983d99d9a.
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: reprobed after DECSCL: level 1
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`: reprobed after DECSCL: level 1
 - Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays`: reprobed after DECSCL: level 1
-- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1273,11 +1281,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-21T024234Z-22d2`, single cold capture, recorded 2026-12-21T02:42:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment a9f24fe9b1608912cdad6d852bfafb91d303f4dc3a997feeed0c9a89e8e4dae1.
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works`: reprobed after DECSCL: level 1
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1331,11 +1339,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-20T080237Z-d207`, single cold capture, recorded 2026-12-20T08:02:37Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
-- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 9414a3154c5abea2a9437b8becdd78e9b9697e9d982a9e9c682a6b9983d99d9a.
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls`: reprobed after DECSCL: level 1
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo`: reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1347,6 +1355,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 DEC terminals have a line-drawing character set. After switching to it, some lowercase letters appear as pieces of lines and corners, which programs use to draw boxes, menus and tables. A terminal that gets the mapping wrong draws broken frames or plain letters.
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test demo)](../media/70/70117fedde61c583b698e746970ad673f0e16501835d2b6d7d21ec42ce3bbdf5.png)
+
+Screen measurements for test demo <img src="../media/11/11dd7d6430b5fc7caa2397499e0dc465c1624c0730f2db5eeefe93396f4497d6.png" alt="VT100 character reference" width="240"> <img src="../media/11/11dd7d6430b5fc7caa2397499e0dc465c1624c0730f2db5eeefe93396f4497d6.png" alt="VT100 character reference" width="240"> <img src="../media/ad/ad0b5ce5742b778a7a4e3237362a9452bd513f745f3856434a2017d5d3d6bc79.png" alt="VT100 character reference" width="240"> <img src="../media/11/11dd7d6430b5fc7caa2397499e0dc465c1624c0730f2db5eeefe93396f4497d6.png" alt="VT100 character reference" width="240"> <img src="../media/11/11dd7d6430b5fc7caa2397499e0dc465c1624c0730f2db5eeefe93396f4497d6.png" alt="VT100 character reference" width="240"> <img src="../media/ad/ad0b5ce5742b778a7a4e3237362a9452bd513f745f3856434a2017d5d3d6bc79.png" alt="VT100 character reference" width="240"> <img src="../media/70/70117fedde61c583b698e746970ad673f0e16501835d2b6d7d21ec42ce3bbdf5.png" alt="VT100 cursor blink" width="240"> <img src="../media/70/70117fedde61c583b698e746970ad673f0e16501835d2b6d7d21ec42ce3bbdf5.png" alt="VT100 cursor blink" width="240"> <img src="../media/19/1909ba1932608fb85bc40b0da03bbb324336a4f1f201d1f2ef399ca93cfd875e.png" alt="VT100 cursor blink" width="240"> <img src="../media/70/70117fedde61c583b698e746970ad673f0e16501835d2b6d7d21ec42ce3bbdf5.png" alt="VT100 cursor blink" width="240"> <img src="../media/70/70117fedde61c583b698e746970ad673f0e16501835d2b6d7d21ec42ce3bbdf5.png" alt="VT100 cursor blink" width="240"> <img src="../media/19/1909ba1932608fb85bc40b0da03bbb324336a4f1f201d1f2ef399ca93cfd875e.png" alt="VT100 cursor blink" width="240">
 
 ![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
@@ -1380,8 +1392,6 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test demo)](../media/70/70117fedde61c583b698e746970ad673f0e16501835d2b6d7d21ec42ce3bbdf5.png)
-
 Whole-screen captures for test line-pieces: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/e2/e24f0009459acf7962084f7f66fd0213664a2c1c3c8185eed72b4122e160c3cb.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/a6/a6f637b1b526db216c46cd000417ce1a7217e39dd6373e3753fe83ed7538120c.png" alt="Whole screen with the reference characters added" width="240">.
 
 Whole-screen captures for test ascii-unaffected: before the test <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="Whole screen before the test" width="240">; as the test left it <img src="../media/78/7829c3b31b243fd24028efb46c8f6edc98d47f10f7e0f32da97f6179f4cb1356.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="../media/44/4461fe50ebac822c93f570724270b14b106476506d1656b9618fa7036cf58d81.png" alt="Whole screen with the reference characters added" width="240">.
@@ -1395,16 +1405,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#demo` ✅, `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-03T035538Z-b3b4`, primary cold run of a paired acquisition, recorded 2026-12-03T03:55:38Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Run `2026-12-20T110034Z-3685`, primary cold run of a paired acquisition, recorded 2026-12-20T11:00:34Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 7a2ec35949e23e62e5e6640eac46caef89e15119282535374149415f9fad8d49.
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: glyph comparison
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: glyph comparison
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1496,9 +1505,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-21T073953Z-41f1`, primary cold run of a paired acquisition, recorded 2026-12-21T07:39:53Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 155ac2c85ab201e5837bfe26c3e16bae9e880cd66617f5939a5922195ac7eeeb.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1540,6 +1549,12 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on Genuine VT100 firmware (emulated) (test demo)](../media/1f/1f91322ec9a73858d6c16ec43db23ec0ac3aab43529e89871e60a0d4a0a0ae6e.png)
 
+Screen measurements for test relative-line <img src="../media/2a/2ab7bf1b88b285765406262d0308f5317e15a240bdde863ab6d6d67674a5099e.png" alt="cursor on a space" width="240"> <img src="../media/2a/2ab7bf1b88b285765406262d0308f5317e15a240bdde863ab6d6d67674a5099e.png" alt="cursor on a space" width="240"> <img src="../media/8f/8f6579689581f126d7c83267f8c98880e5449029da73c7c5b44c6d2f395f0f7c.png" alt="cursor on a space" width="240"> <img src="../media/2a/2ab7bf1b88b285765406262d0308f5317e15a240bdde863ab6d6d67674a5099e.png" alt="cursor on a space" width="240"> <img src="../media/2a/2ab7bf1b88b285765406262d0308f5317e15a240bdde863ab6d6d67674a5099e.png" alt="cursor on a space" width="240"> <img src="../media/8f/8f6579689581f126d7c83267f8c98880e5449029da73c7c5b44c6d2f395f0f7c.png" alt="cursor on a space" width="240"> <img src="../media/4e/4e8c53d4eaeb5a8ab5d06d267aa8cc3141bb628d03a2fa28e010554ca3815cee.png" alt="cursor on A" width="240"> <img src="../media/4e/4e8c53d4eaeb5a8ab5d06d267aa8cc3141bb628d03a2fa28e010554ca3815cee.png" alt="cursor on A" width="240"> <img src="../media/8f/8f6579689581f126d7c83267f8c98880e5449029da73c7c5b44c6d2f395f0f7c.png" alt="cursor on A" width="240"> <img src="../media/4e/4e8c53d4eaeb5a8ab5d06d267aa8cc3141bb628d03a2fa28e010554ca3815cee.png" alt="cursor on A" width="240"> <img src="../media/4e/4e8c53d4eaeb5a8ab5d06d267aa8cc3141bb628d03a2fa28e010554ca3815cee.png" alt="cursor on A" width="240"> <img src="../media/8f/8f6579689581f126d7c83267f8c98880e5449029da73c7c5b44c6d2f395f0f7c.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/49/492ecca03f1ed63c38768590d39353763085ea8b396e2ba1e8c8012c89b9ac2b.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240">
+
+Screen measurements for test clamped-to-region <img src="../media/40/40a1b862814f32db7fbdc3d67f730f14903deae34d9afbba0a4ebde158c9e540.png" alt="cursor on a space" width="240"> <img src="../media/40/40a1b862814f32db7fbdc3d67f730f14903deae34d9afbba0a4ebde158c9e540.png" alt="cursor on a space" width="240"> <img src="../media/f5/f5c7958b7d8e7e815b067654adebebd8726beaf7390f9299fd3043f2ad3b6ff9.png" alt="cursor on a space" width="240"> <img src="../media/40/40a1b862814f32db7fbdc3d67f730f14903deae34d9afbba0a4ebde158c9e540.png" alt="cursor on a space" width="240"> <img src="../media/40/40a1b862814f32db7fbdc3d67f730f14903deae34d9afbba0a4ebde158c9e540.png" alt="cursor on a space" width="240"> <img src="../media/f5/f5c7958b7d8e7e815b067654adebebd8726beaf7390f9299fd3043f2ad3b6ff9.png" alt="cursor on a space" width="240"> <img src="../media/d8/d8646494aa8fc862ed354ad5eab7796d67b5f12c27478eb56ac787414a1b07ea.png" alt="cursor on A" width="240"> <img src="../media/d8/d8646494aa8fc862ed354ad5eab7796d67b5f12c27478eb56ac787414a1b07ea.png" alt="cursor on A" width="240"> <img src="../media/f5/f5c7958b7d8e7e815b067654adebebd8726beaf7390f9299fd3043f2ad3b6ff9.png" alt="cursor on A" width="240"> <img src="../media/d8/d8646494aa8fc862ed354ad5eab7796d67b5f12c27478eb56ac787414a1b07ea.png" alt="cursor on A" width="240"> <img src="../media/d8/d8646494aa8fc862ed354ad5eab7796d67b5f12c27478eb56ac787414a1b07ea.png" alt="cursor on A" width="240"> <img src="../media/f5/f5c7958b7d8e7e815b067654adebebd8726beaf7390f9299fd3043f2ad3b6ff9.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/61/61030b9c5bbfc37041935643a53ed2b90c98892895164c9566925415a1a0cd87.png" alt="cursor on a space" width="240"> <img src="../media/61/61030b9c5bbfc37041935643a53ed2b90c98892895164c9566925415a1a0cd87.png" alt="cursor on a space" width="240"> <img src="../media/b4/b47cb49a297e06966bdd3bb679db89cc145e7e7a6cec57b0c4cb120104773502.png" alt="cursor on a space" width="240"> <img src="../media/61/61030b9c5bbfc37041935643a53ed2b90c98892895164c9566925415a1a0cd87.png" alt="cursor on a space" width="240"> <img src="../media/61/61030b9c5bbfc37041935643a53ed2b90c98892895164c9566925415a1a0cd87.png" alt="cursor on a space" width="240"> <img src="../media/b4/b47cb49a297e06966bdd3bb679db89cc145e7e7a6cec57b0c4cb120104773502.png" alt="cursor on a space" width="240"> <img src="../media/ec/ecacbc0f57f96414cf81bb8f2d0c92c1b13ec66db5e90afdaf1d5571b3bbf79c.png" alt="cursor on A" width="240"> <img src="../media/ec/ecacbc0f57f96414cf81bb8f2d0c92c1b13ec66db5e90afdaf1d5571b3bbf79c.png" alt="cursor on A" width="240"> <img src="../media/b4/b47cb49a297e06966bdd3bb679db89cc145e7e7a6cec57b0c4cb120104773502.png" alt="cursor on A" width="240"> <img src="../media/ec/ecacbc0f57f96414cf81bb8f2d0c92c1b13ec66db5e90afdaf1d5571b3bbf79c.png" alt="cursor on A" width="240"> <img src="../media/ec/ecacbc0f57f96414cf81bb8f2d0c92c1b13ec66db5e90afdaf1d5571b3bbf79c.png" alt="cursor on A" width="240"> <img src="../media/b4/b47cb49a297e06966bdd3bb679db89cc145e7e7a6cec57b0c4cb120104773502.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="before reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="before reading the screen" width="240"> <img src="../media/bb/bb3478fc2413d4c2240a29b00bd41c3843ec4fb2d9be3d70e542811168ff8394.png" alt="before reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="before reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="before reading the screen" width="240"> <img src="../media/bb/bb3478fc2413d4c2240a29b00bd41c3843ec4fb2d9be3d70e542811168ff8394.png" alt="before reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="after reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="after reading the screen" width="240"> <img src="../media/bb/bb3478fc2413d4c2240a29b00bd41c3843ec4fb2d9be3d70e542811168ff8394.png" alt="after reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="after reading the screen" width="240"> <img src="../media/26/26cfab2e6f35335a935562edc7403ed0de09483166bfc8630e1832567f527c2b.png" alt="after reading the screen" width="240"> <img src="../media/bb/bb3478fc2413d4c2240a29b00bd41c3843ec4fb2d9be3d70e542811168ff8394.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -1550,12 +1565,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153437Z-9389`, single session with resets between cases, recorded 2026-12-19T15:34:37Z.
+- Run `2026-12-21T014623Z-a962`, primary cold run of a paired acquisition, recorded 2026-12-21T01:46:23Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: native text readback cannot establish an absolute cursor in origin mode
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment e73f039c90183cffa587676273c1a03b5ce2f66b4a449a9c9d9292235c639888.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1864,6 +1876,8 @@ The terminal also remembers which character set is in use when a program saves t
 
 ![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test demo)](../media/49/492fbe301f8f36342640b762b90643ecaa1736b93c348f24f52e36aabd9f4009.png)
 
+Screen measurements for test demo <img src="../media/ef/ef4e46c1ee279528455924fbad1aeab30b29db230a9eb3f8d886292ffd37a6fc.png" alt="VT100 character reference" width="240"> <img src="../media/ef/ef4e46c1ee279528455924fbad1aeab30b29db230a9eb3f8d886292ffd37a6fc.png" alt="VT100 character reference" width="240"> <img src="../media/ad/adf9c386147c509c4cc3653095942df108b3f685be57150b2ea0128e43d71f34.png" alt="VT100 character reference" width="240"> <img src="../media/ef/ef4e46c1ee279528455924fbad1aeab30b29db230a9eb3f8d886292ffd37a6fc.png" alt="VT100 character reference" width="240"> <img src="../media/ef/ef4e46c1ee279528455924fbad1aeab30b29db230a9eb3f8d886292ffd37a6fc.png" alt="VT100 character reference" width="240"> <img src="../media/ad/adf9c386147c509c4cc3653095942df108b3f685be57150b2ea0128e43d71f34.png" alt="VT100 character reference" width="240"> <img src="../media/ed/ed7a8cb181673fd131dbb715c425fcc6dc13a8f23e84e1dc7b8dc35083decade.png" alt="VT100 cursor blink" width="240"> <img src="../media/ed/ed7a8cb181673fd131dbb715c425fcc6dc13a8f23e84e1dc7b8dc35083decade.png" alt="VT100 cursor blink" width="240"> <img src="../media/b4/b4759def97b1915e3cff3aa7d1a7477073c4e59823550ef6ec0f81e175f5c4a1.png" alt="VT100 cursor blink" width="240"> <img src="../media/ed/ed7a8cb181673fd131dbb715c425fcc6dc13a8f23e84e1dc7b8dc35083decade.png" alt="VT100 cursor blink" width="240"> <img src="../media/ed/ed7a8cb181673fd131dbb715c425fcc6dc13a8f23e84e1dc7b8dc35083decade.png" alt="VT100 cursor blink" width="240"> <img src="../media/b4/b4759def97b1915e3cff3aa7d1a7477073c4e59823550ef6ec0f81e175f5c4a1.png" alt="VT100 cursor blink" width="240">
+
 ![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
 
 ![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](../media/c6/c662f0b7627a46f97b7bfa273c086d149dff30ae1f60964293a1937dfa689067.png)
@@ -1913,10 +1927,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T144128Z-ad99`, single session with resets between cases, recorded 2026-12-19T14:41:28Z.
+- Run `2026-12-20T110034Z-3685`, primary cold run of a paired acquisition, recorded 2026-12-20T11:00:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 7a2ec35949e23e62e5e6640eac46caef89e15119282535374149415f9fad8d49.
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: glyph comparison
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: glyph comparison
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1930,6 +1943,8 @@ The picture has not been compared with an approved picture for this terminal.
 When origin mode is on, cursor jumps count from the top of the scrolling region. The terminal remembers whether that mode was on when a program saves the cursor and switches it back on restore, so a program that saved its place inside the region can return to it with its counting unchanged.
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. The letter A covers the dot on row 10, the region's last row: it was written after restoring a cursor saved with origin mode on (origin mode was switched off in between) and jumping to row 99, which stops at the region's bottom only while origin mode is on. When origin mode is not restored, A lands on the bottom row of the screen and the dot stays visible.
+
+Screen measurements for test restores-origin-mode-set <img src="../media/33/335f879976c1cdead65ff0c190f56f2d0fa373321014489540f8e47dad73e94d.png" alt="cursor on a space" width="240"> <img src="../media/33/335f879976c1cdead65ff0c190f56f2d0fa373321014489540f8e47dad73e94d.png" alt="cursor on a space" width="240"> <img src="../media/37/377a7981a821f838913719d43005c311939ca37695e5dd8b2d38dc43b59b8fbe.png" alt="cursor on a space" width="240"> <img src="../media/33/335f879976c1cdead65ff0c190f56f2d0fa373321014489540f8e47dad73e94d.png" alt="cursor on a space" width="240"> <img src="../media/33/335f879976c1cdead65ff0c190f56f2d0fa373321014489540f8e47dad73e94d.png" alt="cursor on a space" width="240"> <img src="../media/37/377a7981a821f838913719d43005c311939ca37695e5dd8b2d38dc43b59b8fbe.png" alt="cursor on a space" width="240"> <img src="../media/07/072905ef7db9599be6dd0a7cc424fc9af0c99abbfcdf98568f8c04a74b7fdb98.png" alt="cursor on A" width="240"> <img src="../media/07/072905ef7db9599be6dd0a7cc424fc9af0c99abbfcdf98568f8c04a74b7fdb98.png" alt="cursor on A" width="240"> <img src="../media/37/377a7981a821f838913719d43005c311939ca37695e5dd8b2d38dc43b59b8fbe.png" alt="cursor on A" width="240"> <img src="../media/07/072905ef7db9599be6dd0a7cc424fc9af0c99abbfcdf98568f8c04a74b7fdb98.png" alt="cursor on A" width="240"> <img src="../media/07/072905ef7db9599be6dd0a7cc424fc9af0c99abbfcdf98568f8c04a74b7fdb98.png" alt="cursor on A" width="240"> <img src="../media/37/377a7981a821f838913719d43005c311939ca37695e5dd8b2d38dc43b59b8fbe.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/4e/4e7acdb9f2ff29177c5b8f9c128f755606566bd65ce9af9c08b81e8858f41baf.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240">
 
 ![Saving and restoring origin mode on Genuine VT100 firmware (emulated) (test demo)](../media/67/67d349b8ef30ac507289913f6489ef89fd39175b042376a77a42a615ac8d81c8.png)
 
@@ -1945,10 +1960,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153437Z-9389`, single session with resets between cases, recorded 2026-12-19T15:34:37Z.
+- Run `2026-12-21T014623Z-a962`, primary cold run of a paired acquisition, recorded 2026-12-21T01:46:23Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set`: native text readback cannot establish an absolute cursor in origin mode
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment e73f039c90183cffa587676273c1a03b5ce2f66b4a449a9c9d9292235c639888.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2210,11 +2224,13 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 
 **What you should see:** The screen is in 132-column mode, so the characters are narrower and the ruler of digits along row 5 reaches the right edge. The letter Z sits at the far right of row 7, in column 132, where a jump to column 999 stopped. When the terminal stays at 80 columns, the ruler wraps onto row 6 and Z sits in column 80, in the middle of the line of dots.
 
-![Switching between 80 and 132 columns on Genuine VT100 firmware (emulated) (test demo)](../media/e7/e75d7c0e10dae69b9e38f2c0d73fde766b754cab098c02d566f864f518f06cb2.png)
+![Switching between 80 and 132 columns on Genuine VT100 firmware (emulated) (test demo)](../media/50/508206443fdd153f3bf94804e2fb82c7b8af53b63f55a947b3ec8da3a3799fe9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
+
+This capture changes from run to run, so it cannot be compared with an approved picture.
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-selects-column-count/README.md)
 
@@ -2222,39 +2238,38 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-21T073953Z-41f1`, primary cold run of a paired acquisition, recorded 2026-12-21T07:39:53Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 155ac2c85ab201e5837bfe26c3e16bae9e880cd66617f5939a5922195ac7eeeb.
+- Picture check for snapshot default: visual-unconfirmed (Independent cold-start captures differ).
 
 </details>
 
 <a id="dec-vt100-modes-deccolm-clears-screen-and-homes"></a>
 
-## ❔ Switching the line width clears the screen
+## ✅ Switching the line width clears the screen
 
 Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. Programs that switch width must redraw everything afterwards, and they can rely on starting from a clean screen.
 
 **What you should see:** The screen is in 132-column mode and shows only this explanation: the rows of x's drawn before the switch are gone. The letter H is in the top-left corner (written right after the switch, so the cursor was at home), and the letter B is four places to its right on the same top row: it was written after moving up 99 rows from row 7, which shows that the scrolling region set before the switch (rows 5 to 10) is gone. When the screen is not cleared, x's remain; when the cursor stays put, H appears in the middle of the screen; when the scrolling region survives, B stops on row 5.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Switching the line width clears the screen on Genuine VT100 firmware (emulated) (test demo)](../media/8f/8f1bf9f326c47e21e75846591e9451b6927ffd5387f3331b83c6368ee8a71703.png)
-
-**Why this could not be scored**
-
-- Test *clears-screen*: this could not be checked
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/modes/deccolm-clears-screen-and-homes/README.md)
 
-<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ❔, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ✅</sub>
+<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T015107Z-1f53`, single cold capture, recorded 2026-12-20T01:51:07Z.
+- Run `2026-12-21T073953Z-41f1`, primary cold run of a paired acquisition, recorded 2026-12-21T07:39:53Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen`: observer did not return a fresh 24 by 80 screen in the admitted character set
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 155ac2c85ab201e5837bfe26c3e16bae9e880cd66617f5939a5922195ac7eeeb.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2330,21 +2345,23 @@ A VT100 can pretend to be its predecessor, the VT52, which used a different and 
 
 ![Switching to the older VT52 command set on Genuine VT100 firmware (emulated) (test demo)](../media/30/30138edc3818e5fc9e253e43f7b1b4da49143733cc5ad77ea9ef7ed33d3f1e2e.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md)
 
-<sub>`dec-vt100/modes/decanm-reset-enters-vt52-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up` ✅, `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo` ✅</sub>
+<sub>`dec-vt100/modes/decanm-reset-enters-vt52-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo` ✅, `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T014551Z-eed3`, primary cold run of a paired acquisition, recorded 2026-12-20T01:45:51Z.
+- Run `2026-12-21T014623Z-a962`, primary cold run of a paired acquisition, recorded 2026-12-21T01:46:23Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment e73f039c90183cffa587676273c1a03b5ce2f66b4a449a9c9d9292235c639888.
+- Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo`: reprobed after DECSCL: level 1
 - Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up`: reprobed after DECSCL: level 1
-- Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2542,6 +2559,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on Genuine VT100 firmware (emulated) (test demo)](../media/b1/b1f6ad233404e80b24a5d8fb864d00221752798b7bb65e2be94b0d5040d599d1.png)
 
+Screen measurements for test home-of-region <img src="../media/69/691febcddd902256d50422e8666f7eecdb0e6f0b50c2f88560f57ff774ae3cd8.png" alt="cursor on a space" width="240"> <img src="../media/69/691febcddd902256d50422e8666f7eecdb0e6f0b50c2f88560f57ff774ae3cd8.png" alt="cursor on a space" width="240"> <img src="../media/39/39a22ef47a748591bbee8fc056d7ef04c64aa7d4b157235711c7c312acdded81.png" alt="cursor on a space" width="240"> <img src="../media/69/691febcddd902256d50422e8666f7eecdb0e6f0b50c2f88560f57ff774ae3cd8.png" alt="cursor on a space" width="240"> <img src="../media/69/691febcddd902256d50422e8666f7eecdb0e6f0b50c2f88560f57ff774ae3cd8.png" alt="cursor on a space" width="240"> <img src="../media/39/39a22ef47a748591bbee8fc056d7ef04c64aa7d4b157235711c7c312acdded81.png" alt="cursor on a space" width="240"> <img src="../media/c7/c798012c577ef2fa00de8e9e884ebf27475dae216c8e87c2cd83e0f8f256458f.png" alt="cursor on A" width="240"> <img src="../media/c7/c798012c577ef2fa00de8e9e884ebf27475dae216c8e87c2cd83e0f8f256458f.png" alt="cursor on A" width="240"> <img src="../media/39/39a22ef47a748591bbee8fc056d7ef04c64aa7d4b157235711c7c312acdded81.png" alt="cursor on A" width="240"> <img src="../media/c7/c798012c577ef2fa00de8e9e884ebf27475dae216c8e87c2cd83e0f8f256458f.png" alt="cursor on A" width="240"> <img src="../media/c7/c798012c577ef2fa00de8e9e884ebf27475dae216c8e87c2cd83e0f8f256458f.png" alt="cursor on A" width="240"> <img src="../media/39/39a22ef47a748591bbee8fc056d7ef04c64aa7d4b157235711c7c312acdded81.png" alt="cursor on A" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="before reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="before reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="before reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="before reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="before reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="before reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="after reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="after reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="after reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="after reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="after reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/84/84bd2393e7e2f1cc8339da2bbf5d3f607c5268e6781e9c194d79d7c747be8260.png" alt="cursor on a space" width="240"> <img src="../media/84/84bd2393e7e2f1cc8339da2bbf5d3f607c5268e6781e9c194d79d7c747be8260.png" alt="cursor on a space" width="240"> <img src="../media/73/73e2685c38021ef898d1ed9318e5b67fc5cf07a170f9c4084aed7fa36916886a.png" alt="cursor on a space" width="240"> <img src="../media/84/84bd2393e7e2f1cc8339da2bbf5d3f607c5268e6781e9c194d79d7c747be8260.png" alt="cursor on a space" width="240"> <img src="../media/84/84bd2393e7e2f1cc8339da2bbf5d3f607c5268e6781e9c194d79d7c747be8260.png" alt="cursor on a space" width="240"> <img src="../media/73/73e2685c38021ef898d1ed9318e5b67fc5cf07a170f9c4084aed7fa36916886a.png" alt="cursor on a space" width="240"> <img src="../media/2c/2c27c5f7d1af1b87b1b4314577f4251c5e3af090442ac38f0127acffafc5a4f5.png" alt="cursor on A" width="240"> <img src="../media/2c/2c27c5f7d1af1b87b1b4314577f4251c5e3af090442ac38f0127acffafc5a4f5.png" alt="cursor on A" width="240"> <img src="../media/73/73e2685c38021ef898d1ed9318e5b67fc5cf07a170f9c4084aed7fa36916886a.png" alt="cursor on A" width="240"> <img src="../media/2c/2c27c5f7d1af1b87b1b4314577f4251c5e3af090442ac38f0127acffafc5a4f5.png" alt="cursor on A" width="240"> <img src="../media/2c/2c27c5f7d1af1b87b1b4314577f4251c5e3af090442ac38f0127acffafc5a4f5.png" alt="cursor on A" width="240"> <img src="../media/73/73e2685c38021ef898d1ed9318e5b67fc5cf07a170f9c4084aed7fa36916886a.png" alt="cursor on A" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240"> <img src="../media/65/65be0f67bdbf3380e429f4eaf56ea0433efd2a13cc01d35f502e9f53c3d6628f.png" alt="before reading the screen" width="240"> <img src="../media/65/65be0f67bdbf3380e429f4eaf56ea0433efd2a13cc01d35f502e9f53c3d6628f.png" alt="before reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="before reading the screen" width="240"> <img src="../media/65/65be0f67bdbf3380e429f4eaf56ea0433efd2a13cc01d35f502e9f53c3d6628f.png" alt="before reading the screen" width="240"> <img src="../media/65/65be0f67bdbf3380e429f4eaf56ea0433efd2a13cc01d35f502e9f53c3d6628f.png" alt="before reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="before reading the screen" width="240"> <img src="../media/65/65be0f67bdbf3380e429f4eaf56ea0433efd2a13cc01d35f502e9f53c3d6628f.png" alt="after reading the screen" width="240"> <img src="../media/65/65be0f67bdbf3380e429f4eaf56ea0433efd2a13cc01d35f502e9f53c3d6628f.png" alt="after reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="after reading the screen" width="240"> <img src="../media/65/65be0f67bdbf3380e429f4eaf56ea0433efd2a13cc01d35f502e9f53c3d6628f.png" alt="after reading the screen" width="240"> <img src="../media/65/65be0f67bdbf3380e429f4eaf56ea0433efd2a13cc01d35f502e9f53c3d6628f.png" alt="after reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/5d/5df43fc56f8395ea26fc68ef81e66d62a67962e53fa09ab15c020ac31d8b1123.png" alt="cursor on a space" width="240"> <img src="../media/5d/5df43fc56f8395ea26fc68ef81e66d62a67962e53fa09ab15c020ac31d8b1123.png" alt="cursor on a space" width="240"> <img src="../media/2b/2befa9eea8b0bff8db20e81037fcd0bd2e25fdc0d9eea0aa5301c8b9103bae2c.png" alt="cursor on a space" width="240"> <img src="../media/5d/5df43fc56f8395ea26fc68ef81e66d62a67962e53fa09ab15c020ac31d8b1123.png" alt="cursor on a space" width="240"> <img src="../media/5d/5df43fc56f8395ea26fc68ef81e66d62a67962e53fa09ab15c020ac31d8b1123.png" alt="cursor on a space" width="240"> <img src="../media/2b/2befa9eea8b0bff8db20e81037fcd0bd2e25fdc0d9eea0aa5301c8b9103bae2c.png" alt="cursor on a space" width="240"> <img src="../media/a1/a1cdd17231c637d403aae32de057e873e07a933595e09ed91bd894c302d0a2cd.png" alt="cursor on A" width="240"> <img src="../media/a1/a1cdd17231c637d403aae32de057e873e07a933595e09ed91bd894c302d0a2cd.png" alt="cursor on A" width="240"> <img src="../media/2b/2befa9eea8b0bff8db20e81037fcd0bd2e25fdc0d9eea0aa5301c8b9103bae2c.png" alt="cursor on A" width="240"> <img src="../media/a1/a1cdd17231c637d403aae32de057e873e07a933595e09ed91bd894c302d0a2cd.png" alt="cursor on A" width="240"> <img src="../media/a1/a1cdd17231c637d403aae32de057e873e07a933595e09ed91bd894c302d0a2cd.png" alt="cursor on A" width="240"> <img src="../media/2b/2befa9eea8b0bff8db20e81037fcd0bd2e25fdc0d9eea0aa5301c8b9103bae2c.png" alt="cursor on A" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="before reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="before reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="before reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="before reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="before reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="before reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="after reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="after reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="after reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="after reading the screen" width="240"> <img src="../media/73/73a8f2bf4616218967223937b1daf49619b5f34d904c26b3a62066e9c0501117.png" alt="after reading the screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/a8/a84f7d286a0aff0e1717684abea1ec18ec5a54725fd4055dc5263651ef0dd7d5.png" alt="cursor on a space" width="240"> <img src="../media/a8/a84f7d286a0aff0e1717684abea1ec18ec5a54725fd4055dc5263651ef0dd7d5.png" alt="cursor on a space" width="240"> <img src="../media/84/84113709bc527d8d61bcd4091597773fcb4ae0165d727ab29b80903795bf6235.png" alt="cursor on a space" width="240"> <img src="../media/a8/a84f7d286a0aff0e1717684abea1ec18ec5a54725fd4055dc5263651ef0dd7d5.png" alt="cursor on a space" width="240"> <img src="../media/a8/a84f7d286a0aff0e1717684abea1ec18ec5a54725fd4055dc5263651ef0dd7d5.png" alt="cursor on a space" width="240"> <img src="../media/84/84113709bc527d8d61bcd4091597773fcb4ae0165d727ab29b80903795bf6235.png" alt="cursor on a space" width="240"> <img src="../media/88/886345df25dc48edb8de5431b6f4ce3ffac753fed439f8a045aed5a1a96ae729.png" alt="cursor on A" width="240"> <img src="../media/88/886345df25dc48edb8de5431b6f4ce3ffac753fed439f8a045aed5a1a96ae729.png" alt="cursor on A" width="240"> <img src="../media/84/84113709bc527d8d61bcd4091597773fcb4ae0165d727ab29b80903795bf6235.png" alt="cursor on A" width="240"> <img src="../media/88/886345df25dc48edb8de5431b6f4ce3ffac753fed439f8a045aed5a1a96ae729.png" alt="cursor on A" width="240"> <img src="../media/88/886345df25dc48edb8de5431b6f4ce3ffac753fed439f8a045aed5a1a96ae729.png" alt="cursor on A" width="240"> <img src="../media/84/84113709bc527d8d61bcd4091597773fcb4ae0165d727ab29b80903795bf6235.png" alt="cursor on A" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240"> <img src="../media/bd/bd51b012cb3e094a0f0384cf5d3b35d2c9bf6963638ce050ef4df0bdb7aedb5d.png" alt="before reading the screen" width="240"> <img src="../media/bd/bd51b012cb3e094a0f0384cf5d3b35d2c9bf6963638ce050ef4df0bdb7aedb5d.png" alt="before reading the screen" width="240"> <img src="../media/09/09add9852f77e7592c45032711e4740fc4b3a3b0b0fb3205894a5529b088e3c5.png" alt="before reading the screen" width="240"> <img src="../media/bd/bd51b012cb3e094a0f0384cf5d3b35d2c9bf6963638ce050ef4df0bdb7aedb5d.png" alt="before reading the screen" width="240"> <img src="../media/bd/bd51b012cb3e094a0f0384cf5d3b35d2c9bf6963638ce050ef4df0bdb7aedb5d.png" alt="before reading the screen" width="240"> <img src="../media/09/09add9852f77e7592c45032711e4740fc4b3a3b0b0fb3205894a5529b088e3c5.png" alt="before reading the screen" width="240"> <img src="../media/bd/bd51b012cb3e094a0f0384cf5d3b35d2c9bf6963638ce050ef4df0bdb7aedb5d.png" alt="after reading the screen" width="240"> <img src="../media/bd/bd51b012cb3e094a0f0384cf5d3b35d2c9bf6963638ce050ef4df0bdb7aedb5d.png" alt="after reading the screen" width="240"> <img src="../media/09/09add9852f77e7592c45032711e4740fc4b3a3b0b0fb3205894a5529b088e3c5.png" alt="after reading the screen" width="240"> <img src="../media/bd/bd51b012cb3e094a0f0384cf5d3b35d2c9bf6963638ce050ef4df0bdb7aedb5d.png" alt="after reading the screen" width="240"> <img src="../media/bd/bd51b012cb3e094a0f0384cf5d3b35d2c9bf6963638ce050ef4df0bdb7aedb5d.png" alt="after reading the screen" width="240"> <img src="../media/09/09add9852f77e7592c45032711e4740fc4b3a3b0b0fb3205894a5529b088e3c5.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
@@ -2552,13 +2577,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153437Z-9389`, single session with resets between cases, recorded 2026-12-19T15:34:37Z.
+- Run `2026-12-21T094745Z-1115`, primary cold run of a paired acquisition, recorded 2026-12-21T09:47:45Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: native text readback cannot establish an absolute cursor in origin mode
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 845470c5bb2d44dd6a4cd315a0b0ac0fda59746085b27bae03230ea3666a4b62.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2655,6 +2676,8 @@ The full-reset command puts the terminal back as it was at power-on: the screen 
 
 **What you should see:** The screen was reset with a scrolling region (rows 5 to 10) and origin mode on; afterwards this explanation was drawn and the letter A written after a jump to row 99. A covers the dot at the start of the bottom row. When the region or origin mode survives the reset, A lands on row 10 or is mixed into the explanation, and the dot stays visible.
 
+Screen measurements for test margins-and-origin <img src="../media/ff/ff2f24d9aa6560ab7e356e3bfa851491e749a51272207c02ac72282f0a33ad10.png" alt="cursor on a space" width="240"> <img src="../media/ff/ff2f24d9aa6560ab7e356e3bfa851491e749a51272207c02ac72282f0a33ad10.png" alt="cursor on a space" width="240"> <img src="../media/c1/c1343f4cef81c62aa56a5762cdac32d5b0cfc58496671d7a15998a6ad2804947.png" alt="cursor on a space" width="240"> <img src="../media/ff/ff2f24d9aa6560ab7e356e3bfa851491e749a51272207c02ac72282f0a33ad10.png" alt="cursor on a space" width="240"> <img src="../media/ff/ff2f24d9aa6560ab7e356e3bfa851491e749a51272207c02ac72282f0a33ad10.png" alt="cursor on a space" width="240"> <img src="../media/c1/c1343f4cef81c62aa56a5762cdac32d5b0cfc58496671d7a15998a6ad2804947.png" alt="cursor on a space" width="240"> <img src="../media/a6/a6b12f7b794078e7952fd2fca408542f3cfbe4c7e4f50b5b577723af6ae71a9c.png" alt="cursor on A" width="240"> <img src="../media/a6/a6b12f7b794078e7952fd2fca408542f3cfbe4c7e4f50b5b577723af6ae71a9c.png" alt="cursor on A" width="240"> <img src="../media/c1/c1343f4cef81c62aa56a5762cdac32d5b0cfc58496671d7a15998a6ad2804947.png" alt="cursor on A" width="240"> <img src="../media/a6/a6b12f7b794078e7952fd2fca408542f3cfbe4c7e4f50b5b577723af6ae71a9c.png" alt="cursor on A" width="240"> <img src="../media/a6/a6b12f7b794078e7952fd2fca408542f3cfbe4c7e4f50b5b577723af6ae71a9c.png" alt="cursor on A" width="240"> <img src="../media/c1/c1343f4cef81c62aa56a5762cdac32d5b0cfc58496671d7a15998a6ad2804947.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/d2/d2fcc7350ad5a8f6d5f07520d70ce4747fbd6b51412ab99a92e2662cc86671ff.png" alt="before reading the screen" width="240"> <img src="../media/d2/d2fcc7350ad5a8f6d5f07520d70ce4747fbd6b51412ab99a92e2662cc86671ff.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/d2/d2fcc7350ad5a8f6d5f07520d70ce4747fbd6b51412ab99a92e2662cc86671ff.png" alt="before reading the screen" width="240"> <img src="../media/d2/d2fcc7350ad5a8f6d5f07520d70ce4747fbd6b51412ab99a92e2662cc86671ff.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/d2/d2fcc7350ad5a8f6d5f07520d70ce4747fbd6b51412ab99a92e2662cc86671ff.png" alt="after reading the screen" width="240"> <img src="../media/d2/d2fcc7350ad5a8f6d5f07520d70ce4747fbd6b51412ab99a92e2662cc86671ff.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240"> <img src="../media/d2/d2fcc7350ad5a8f6d5f07520d70ce4747fbd6b51412ab99a92e2662cc86671ff.png" alt="after reading the screen" width="240"> <img src="../media/d2/d2fcc7350ad5a8f6d5f07520d70ce4747fbd6b51412ab99a92e2662cc86671ff.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240">
+
 *No screenshot was captured for this behaviour in this run.*
 
 ![A full reset removes the scrolling region on Genuine VT100 firmware (emulated) (test demo)](../media/24/2445db0fe8640d7bf943b94224d527022410ce35addb5ab7c512135f9555c511.png)
@@ -2665,14 +2688,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/reset/ris-resets-margins-and-origin-mode/README.md)
 
-<sub>`dec-vt100/reset/ris-resets-margins-and-origin-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#demo` ✅</sub>
+<sub>`dec-vt100/reset/ris-resets-margins-and-origin-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T014551Z-eed3`, primary cold run of a paired acquisition, recorded 2026-12-20T01:45:51Z.
+- Run `2026-12-21T014623Z-a962`, primary cold run of a paired acquisition, recorded 2026-12-21T01:46:23Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin`: native text readback cannot establish an absolute cursor in origin mode
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment e73f039c90183cffa587676273c1a03b5ce2f66b4a449a9c9d9292235c639888.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2772,20 +2794,21 @@ Origin mode makes the screen act as if it started at the top of the scrolling re
 
 ![Setting a scrolling region with origin mode on sends the cursor to the top of the region on Genuine VT100 firmware (emulated) (test demo)](../media/65/65d69a5f30c737caa4747bb1d8204496803ccd8e211fabf65ae1ca4c89283d11.png)
 
+Screen measurements for test origin-mode-set <img src="../media/df/df631d3832dd1701e79c873938b3731e97a99eeed975c68a02dd4b9e6df037b2.png" alt="cursor on a space" width="240"> <img src="../media/df/df631d3832dd1701e79c873938b3731e97a99eeed975c68a02dd4b9e6df037b2.png" alt="cursor on a space" width="240"> <img src="../media/db/dbda17761aef415d0b117f9ede49fccfde060168ee167ed8882de71ffe93e29a.png" alt="cursor on a space" width="240"> <img src="../media/df/df631d3832dd1701e79c873938b3731e97a99eeed975c68a02dd4b9e6df037b2.png" alt="cursor on a space" width="240"> <img src="../media/df/df631d3832dd1701e79c873938b3731e97a99eeed975c68a02dd4b9e6df037b2.png" alt="cursor on a space" width="240"> <img src="../media/db/dbda17761aef415d0b117f9ede49fccfde060168ee167ed8882de71ffe93e29a.png" alt="cursor on a space" width="240"> <img src="../media/2f/2ffb33ba9e3406b7b41c4a4fcdfb0d571e4a32f61d109010396c7cb8fc586279.png" alt="cursor on A" width="240"> <img src="../media/2f/2ffb33ba9e3406b7b41c4a4fcdfb0d571e4a32f61d109010396c7cb8fc586279.png" alt="cursor on A" width="240"> <img src="../media/db/dbda17761aef415d0b117f9ede49fccfde060168ee167ed8882de71ffe93e29a.png" alt="cursor on A" width="240"> <img src="../media/2f/2ffb33ba9e3406b7b41c4a4fcdfb0d571e4a32f61d109010396c7cb8fc586279.png" alt="cursor on A" width="240"> <img src="../media/2f/2ffb33ba9e3406b7b41c4a4fcdfb0d571e4a32f61d109010396c7cb8fc586279.png" alt="cursor on A" width="240"> <img src="../media/db/dbda17761aef415d0b117f9ede49fccfde060168ee167ed8882de71ffe93e29a.png" alt="cursor on A" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/bb/bbebcfa2fdd33607a096d15dd1013b1654a0628d5e2590730d759b4bf53b1bee.png" alt="cleared screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="cleared screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="before reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="before reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/e9/e954d822cbb7b30fc72bfe91a295fac4619a629cb566889c78dd8a10dd530838.png" alt="after reading the screen" width="240"> <img src="../media/de/dec1c4977f988330a5440d5a4584e9ef8192452583b16c9d4b606132b31e19ec.png" alt="after reading the screen" width="240">
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ✅</sub>
+<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ✅, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153437Z-9389`, single session with resets between cases, recorded 2026-12-19T15:34:37Z.
+- Run `2026-12-21T094745Z-1115`, primary cold run of a paired acquisition, recorded 2026-12-21T09:47:45Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set`: native text readback cannot establish an absolute cursor in origin mode
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 845470c5bb2d44dd6a4cd315a0b0ac0fda59746085b27bae03230ea3666a4b62.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3161,20 +3184,21 @@ With automatic wrapping on, a character written in the last column of a line sta
 
 ![Writing in the last column waits before wrapping on Genuine VT100 firmware (emulated) (test demo)](../media/25/25faa5f7548ac7b01e1fc0424859c7e505cdc272974058c4f5f36b4e8a39ec17.png)
 
+*No screenshot was captured for this behaviour in this run.*
+
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
 
-<sub>`dec-vt100/wrap/decawm-pending-wrap` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-pending-wrap#advance` ✅, `dec-vt100/wrap/decawm-pending-wrap#mid-screen` ✅, `dec-vt100/wrap/decawm-pending-wrap#demo` ✅</sub>
+<sub>`dec-vt100/wrap/decawm-pending-wrap` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-pending-wrap#demo` ✅, `dec-vt100/wrap/decawm-pending-wrap#advance` ✅, `dec-vt100/wrap/decawm-pending-wrap#mid-screen` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153540Z-ef21`, single session with resets between cases, recorded 2026-12-19T15:35:40Z.
+- Run `2026-12-21T014623Z-a962`, primary cold run of a paired acquisition, recorded 2026-12-21T01:46:23Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment e73f039c90183cffa587676273c1a03b5ce2f66b4a449a9c9d9292235c639888.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3280,11 +3304,11 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 97.4% (76/78) | 72.9% (78/107) | 107 | 76 | 2 | 0 | 0 | 29 | 0 | 0 |
-| dec-vt100 (own) | 95.9% (47/49) | 80.3% (49/61) | 61 | 47 | 2 | 0 | 0 | 12 | 0 | 0 |
+| dec-vt100 | 97.5% (79/81) | 75.7% (81/107) | 107 | 79 | 2 | 0 | 0 | 26 | 0 | 0 |
+| dec-vt100 (own) | 96% (48/50) | 82.0% (50/61) | 61 | 48 | 2 | 0 | 0 | 11 | 0 | 0 |
 | ecma-48 (own) | 100% (21/21) | 65.6% (21/32) | 32 | 21 | 0 | 0 | 0 | 11 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| dec-vt52 (own) | — (8/8, n<10) | 80% (8/10) | 10 | 8 | 0 | 0 | 0 | 2 | 0 | 0 |
+| dec-vt52 (own) | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -3302,6 +3326,107 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-21T094745Z-1115`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-21T073953Z-41f1`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-21T024234Z-22d2`: single cold capture · no level limit · 6 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:vt100`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
+- Run `2026-12-21T014623Z-a962`: primary cold run of a paired acquisition · no level limit · 6 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T110034Z-3685`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
+- Run `2026-12-20T080237Z-d207`: single cold capture · no level limit · 3 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:vt100`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
 - Run `2026-12-20T040632Z-9630`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
@@ -3318,7 +3443,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-20T015107Z-1f53`: single cold capture · no level limit · 16 behaviours
+- Run `2026-12-20T015107Z-1f53`: single cold capture · no level limit · 10 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -3384,7 +3509,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
-- Run `2026-12-19T153437Z-9389`: single session with resets between cases · no level limit · 25 behaviours
+- Run `2026-12-19T153437Z-9389`: single session with resets between cases · no level limit · 22 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -3420,7 +3545,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
-- Run `2026-12-19T144128Z-ad99`: single session with resets between cases · no level limit · 19 behaviours
+- Run `2026-12-19T144128Z-ad99`: single session with resets between cases · no level limit · 18 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -3436,7 +3561,6 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
 - Run `2026-12-03T035538Z-b3b4`: primary cold run of a paired acquisition · no level limit · 6 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —

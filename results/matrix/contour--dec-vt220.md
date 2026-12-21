@@ -1,0 +1,25 @@
+# contour--dec-vt220
+
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
+
+Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Generation links open the raw results of that run.
+
+## Cross-check; draft-inclusive
+
+| Case | Outcomes | Observation | Evidence | Source generation |
+|---|---|---|---|---|
+| [Cursor reports inside a scrolling region (origin mode)](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md) · after-margin-clamp <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  <sub>Screen measurements</sub> <img src="../media/29/29b4cb83e89096f30503f57a4f28d3f0b27a1af20a926235203582422f78d9a1.png" alt="cursor on a space" width="240"><img src="../media/67/6739d2ac632da0980e7c01d819b33445aa0c88064aabe955e3bad9f49c27b052.png" alt="cursor on A" width="240"><img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"><img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"><img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240"> | [2026-12-21T042128Z-eb24](../contour/pairs/2026-12-21T042128Z-eb24.tar.zst) |
+| [A soft reset brings back ordinary letters](../../library/dec-vt220/reset/decstr-resets-character-sets/README.md) · g0-designation <sub>draft</sub> | fail ×2 | expected row 3 to read “qx”; row 3 read “─│” |  | [2026-12-20T073429Z-5257](../contour/pairs/2026-12-20T073429Z-5257.tar.zst) |
+| locking-shift <sub>draft</sub> | fail ×2 | expected row 3 to read “qx”; row 3 read “─│” |  | [2026-12-20T073429Z-5257](../contour/pairs/2026-12-20T073429Z-5257.tar.zst) |
+| designation-and-shift <sub>draft</sub> | fail ×2 | expected row 8 to read “lqqk”; row 8 read “┌──┐”; expected row 9 to read “lqqk”; row 9 read “┌──┐” |  | [2026-12-20T073429Z-5257](../contour/pairs/2026-12-20T073429Z-5257.tar.zst) |
+| demo <sub>draft</sub> | fail ×2 | expected row 4 to read “lqqk”; row 4 read “┌──┐”; expected row 5 to read “lqqk”; row 5 read “┌──┐” | <img src="../media/02/021546555e0d66e1fdbb8f77cd445c7cdb015b8497e30701cb801df8b8e6d12c.png" alt="Captured terminal output" width="240"> | [2026-12-20T073429Z-5257](../contour/pairs/2026-12-20T073429Z-5257.tar.zst) |
+| [Flipping between the two character sets](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md) · so-then-si <sub>Awaiting re-verification (recorded: verified-provisional)</sub> | pass ×2 | Readback: screen grid |  | [2026-12-20T073429Z-5257](../contour/pairs/2026-12-20T073429Z-5257.tar.zst) |
+| shift-lasts <sub>Awaiting re-verification (recorded: verified-provisional)</sub> | pass ×2 | Readback: screen grid |  | [2026-12-20T073429Z-5257](../contour/pairs/2026-12-20T073429Z-5257.tar.zst) |
+| demo <sub>Awaiting re-verification (recorded: verified-provisional)</sub> | pass ×2 |  | <img src="../media/d0/d0de684fa0a73c5bce9bcf1eca7dcd3910a40814a0b22e125e090e211ef452ea.png" alt="Captured terminal output" width="240"> | [2026-12-20T073429Z-5257](../contour/pairs/2026-12-20T073429Z-5257.tar.zst) |
+| [Switching the main character set](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md) · designate-special-graphics <sub>Awaiting re-verification (recorded: verified-provisional)</sub> | pass ×2 | Readback: screen grid |  | [2026-12-20T073429Z-5257](../contour/pairs/2026-12-20T073429Z-5257.tar.zst) |
+| designate-ascii-again <sub>Awaiting re-verification (recorded: verified-provisional)</sub> | pass ×2 | Readback: screen grid |  | [2026-12-20T073429Z-5257](../contour/pairs/2026-12-20T073429Z-5257.tar.zst) |
+| demo <sub>Awaiting re-verification (recorded: verified-provisional)</sub> | pass ×2 |  | <img src="../media/81/81810ed4c2fdf26977953d550a062901a98c80273bb5060d25eb089412408daf.png" alt="Captured terminal output" width="240"> | [2026-12-20T073429Z-5257](../contour/pairs/2026-12-20T073429Z-5257.tar.zst) |
+| [Asking the terminal where the cursor is](../../library/ecma-48/reports/cpr-reply/README.md) · answered <sub>verified</sub> | pass ×2 |  |  | [2026-12-21T042128Z-eb24](../contour/pairs/2026-12-21T042128Z-eb24.tar.zst) |
+| home-is-one-one <sub>verified</sub> | pass ×2 |  |  | [2026-12-21T042128Z-eb24](../contour/pairs/2026-12-21T042128Z-eb24.tar.zst) |
+| reports-position <sub>verified</sub> | pass ×2 |  |  | [2026-12-21T042128Z-eb24](../contour/pairs/2026-12-21T042128Z-eb24.tar.zst) |
+| demo <sub>verified</sub> | pass ×2 |  | <img src="../media/06/06f8c97ea17a2112e4b520536dce84b3310c7ea7877e9fab6822c1b2460c32b3.png" alt="Captured terminal output" width="240"> | [2026-12-21T042128Z-eb24](../contour/pairs/2026-12-21T042128Z-eb24.tar.zst) |

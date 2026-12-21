@@ -223,9 +223,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Run `2026-12-20T072945Z-7b43`, primary cold run of a paired acquisition, recorded 2026-12-20T07:29:45Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c4ba5672b90df3ed685b134afdab8c2c21d2f27715698ebd552d32361306888a.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1000,9 +1000,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Run `2026-12-20T072945Z-7b43`, primary cold run of a paired acquisition, recorded 2026-12-20T07:29:45Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c4ba5672b90df3ed685b134afdab8c2c21d2f27715698ebd552d32361306888a.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1204,6 +1204,8 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Bold text on tmux inside xterm (test demo)](../media/ce/ce172d2e41ea7ee57caaa76ca14cab8e4425054abc7ba76ab198a88e4cec9d60.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -1216,9 +1218,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Run `2026-12-20T072945Z-7b43`, primary cold run of a paired acquisition, recorded 2026-12-20T07:29:45Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c4ba5672b90df3ed685b134afdab8c2c21d2f27715698ebd552d32361306888a.
 - Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1233,6 +1235,8 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Underlined text on tmux inside xterm (test demo)](../media/7f/7fa9597cf0c9850510328b82a7aa4c828624c7e5581d491220898112da68b8b6.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -1245,9 +1249,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Run `2026-12-20T072945Z-7b43`, primary cold run of a paired acquisition, recorded 2026-12-20T07:29:45Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c4ba5672b90df3ed685b134afdab8c2c21d2f27715698ebd552d32361306888a.
 - Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1261,6 +1265,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 A program can make whatever it writes next blink, until it switches blinking off again. It is used sparingly for alarms and urgent messages.
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
+
+*No screenshot was captured for this behaviour in this run.*
 
 ![Blinking text on tmux inside xterm (test demo)](../media/3e/3e74f5498205c4249a6e7ea2c2a9acaf4aeb3a24fc18a69150c9bc36424b028d.gif)
 
@@ -1276,9 +1282,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Run `2026-12-20T072945Z-7b43`, primary cold run of a paired acquisition, recorded 2026-12-20T07:29:45Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c4ba5672b90df3ed685b134afdab8c2c21d2f27715698ebd552d32361306888a.
 - Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1293,6 +1299,8 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Reverse-video text on tmux inside xterm (test demo)](../media/33/33965b2d758f8afd9714435411be407acbd676046eb8ca2d10f2582c6eca3baf.png)
 
 The picture has not been compared with an approved picture for this terminal.
@@ -1305,9 +1313,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Run `2026-12-20T072945Z-7b43`, primary cold run of a paired acquisition, recorded 2026-12-20T07:29:45Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c4ba5672b90df3ed685b134afdab8c2c21d2f27715698ebd552d32361306888a.
 - Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1322,9 +1330,9 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on tmux inside xterm (test demo)](../media/3b/3bb390b4576596f298cc3fc756e34cf5e2fabc3eafb42e687c9a54923397f5b0.gif)
+![Switching all text styles off at once on tmux inside xterm (test demo)](../media/f5/f54161bae895ef5456744cfc08242b56228a63acb013997f43e1eacd8980c448.gif)
 
-*No change seen during 4.0 seconds (target region).*
+*No change seen during 4.1 seconds (target region).*
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1332,16 +1340,16 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
-<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ✅</sub>
+<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112059Z-0898`, single session with resets between cases, recorded 2026-12-19T11:20:59Z.
+- Run `2026-12-20T072945Z-7b43`, primary cold run of a paired acquisition, recorded 2026-12-20T07:29:45Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 2d5fda7041c978108cf6b77d784fb191e69f032bb18aa652ffb8c7167b3df526.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c4ba5672b90df3ed685b134afdab8c2c21d2f27715698ebd552d32361306888a.
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS) unavailable: DECRQSS cannot report this setting; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1524,7 +1532,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T112059Z-0898`: single session with resets between cases · no level limit · 26 behaviours
+- Run `2026-12-20T072945Z-7b43`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 814445)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-19T112059Z-0898`: single session with resets between cases · no level limit · 23 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -1569,6 +1595,13 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 
 | test | expected | got |
 |---|---|---|
+| `ecma-48/sgr/sgr-five-selects-blink#sets-blink` | unobservable | pass |
+| `ecma-48/sgr/sgr-four-selects-underline#sets-underline` | unobservable | pass |
+| `ecma-48/sgr/sgr-one-selects-bold#sets-bold` | unobservable | pass |
+| `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` | unobservable | pass |
+| `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` | unobservable | pass |
+| `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` | unobservable | pass |
+| `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` | unobservable | pass |
 | `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` | unobservable | pass |
 | `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` | unobservable | pass |
 | `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` | unobservable | pass |
@@ -1588,17 +1621,10 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 | `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-up` | unobservable | pass |
 | `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-down` | unobservable | pass |
 | `ecma-48/scroll/su-sd-leave-cursor-in-place#demo` | unobservable | pass |
-| `ecma-48/sgr/sgr-one-selects-bold#sets-bold` | unobservable | pass |
 | `ecma-48/sgr/sgr-one-selects-bold#demo` | unobservable | pass |
-| `ecma-48/sgr/sgr-four-selects-underline#sets-underline` | unobservable | pass |
 | `ecma-48/sgr/sgr-four-selects-underline#demo` | unobservable | pass |
-| `ecma-48/sgr/sgr-five-selects-blink#sets-blink` | unobservable | pass |
 | `ecma-48/sgr/sgr-five-selects-blink#demo` | unobservable | pass |
-| `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` | unobservable | pass |
 | `ecma-48/sgr/sgr-seven-selects-negative-image#demo` | unobservable | pass |
-| `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` | unobservable | pass |
-| `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` | unobservable | pass |
-| `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` | unobservable | pass |
 | `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` | unobservable | pass |
 | `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` | unobservable | pass |
 | `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` | unobservable | pass |

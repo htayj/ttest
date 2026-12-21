@@ -205,17 +205,13 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on tmux inside xterm (test designate-special-graphics)](../media/9c/9ccc3c7c004f164089a5b2018ba2cbc12a799aa8a93da5c5451e715cc1bf5b2d.png)
-
-![Switching the main character set on tmux inside xterm (test designate-special-graphics)](../media/84/84406ba8c6ea0b17fdf972d354acccd38ca2d794ef316e687b1fb0d18ba98e07.png)
-
-![Switching the main character set on tmux inside xterm (test designate-ascii-again)](../media/ee/eeabc60a2a5fcc13645949fb480b4215c2e7ba6dde10601332b9fda6d5260608.png)
-
 ![Switching the main character set on tmux inside xterm (test demo)](../media/d3/d3ccfd5ed8316a5b108b3eb982709fa6736779ca0fdacf32420dbcacbfcf8d90.png)
 
-![Switching the main character set on tmux inside xterm (test demo)](../media/25/25a067d80e469def75f308638f946c931e6d973013d8df2223334251c496c9ea.png)
+Screen measurements for test designate-special-graphics <img src="../media/9c/9ccc3c7c004f164089a5b2018ba2cbc12a799aa8a93da5c5451e715cc1bf5b2d.png" alt="tmux character comparison" width="240"> <img src="../media/84/84406ba8c6ea0b17fdf972d354acccd38ca2d794ef316e687b1fb0d18ba98e07.png" alt="tmux character comparison" width="240">
 
-![Switching the main character set on tmux inside xterm (test demo)](../media/d3/d3ccfd5ed8316a5b108b3eb982709fa6736779ca0fdacf32420dbcacbfcf8d90.png)
+Screen measurements for test designate-ascii-again <img src="../media/ee/eeabc60a2a5fcc13645949fb480b4215c2e7ba6dde10601332b9fda6d5260608.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test demo <img src="../media/25/25a067d80e469def75f308638f946c931e6d973013d8df2223334251c496c9ea.png" alt="tmux character comparison" width="240"> <img src="../media/d3/d3ccfd5ed8316a5b108b3eb982709fa6736779ca0fdacf32420dbcacbfcf8d90.png" alt="tmux character comparison" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -244,19 +240,13 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on tmux inside xterm (test so-then-si)](../media/05/055d6a53f115c5758ab33ce194672eaf67ce658d6139348bd216c85a6fd60307.png)
-
-![Flipping between the two character sets on tmux inside xterm (test so-then-si)](../media/3d/3dbb865393ac85b13ffe6cf2a7b404e292fe7638e01371a6a79139bb36ea221b.png)
-
-![Flipping between the two character sets on tmux inside xterm (test shift-lasts)](../media/7d/7de2dd3b3d6a5b920977725c2b0aabc30cd11027551b8c392058289f6c81e373.png)
-
-![Flipping between the two character sets on tmux inside xterm (test shift-lasts)](../media/3b/3bc9d2dea21341153aa659cda463fd7e2ca415acff8d8c360ab731ee55835e5e.png)
-
 ![Flipping between the two character sets on tmux inside xterm (test demo)](../media/69/699dd3389aed213bb212b8c5a9df3e99da7a7b7c6a8d9a69c5acb32fbc6ada18.png)
 
-![Flipping between the two character sets on tmux inside xterm (test demo)](../media/96/96425a35c0443bd77c0e72c4234705e7b3aead689d931419e3cff58ba018aeef.png)
+Screen measurements for test so-then-si <img src="../media/05/055d6a53f115c5758ab33ce194672eaf67ce658d6139348bd216c85a6fd60307.png" alt="tmux character comparison" width="240"> <img src="../media/3d/3dbb865393ac85b13ffe6cf2a7b404e292fe7638e01371a6a79139bb36ea221b.png" alt="tmux character comparison" width="240">
 
-![Flipping between the two character sets on tmux inside xterm (test demo)](../media/69/699dd3389aed213bb212b8c5a9df3e99da7a7b7c6a8d9a69c5acb32fbc6ada18.png)
+Screen measurements for test shift-lasts <img src="../media/7d/7de2dd3b3d6a5b920977725c2b0aabc30cd11027551b8c392058289f6c81e373.png" alt="tmux character comparison" width="240"> <img src="../media/3b/3bc9d2dea21341153aa659cda463fd7e2ca415acff8d8c360ab731ee55835e5e.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test demo <img src="../media/96/96425a35c0443bd77c0e72c4234705e7b3aead689d931419e3cff58ba018aeef.png" alt="tmux character comparison" width="240"> <img src="../media/69/699dd3389aed213bb212b8c5a9df3e99da7a7b7c6a8d9a69c5acb32fbc6ada18.png" alt="tmux character comparison" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1361,23 +1351,15 @@ Terminals can switch to a line-drawing alphabet, in which letters such as q and 
 
 **What you should see:** Row 2 contains a small box top: the letters lqqk as they look while the line-drawing alphabet is on, before any reset. Rows 4 and 5 must both show the plain letters lqqk. Row 4 was typed after a soft reset that followed redefining the normal alphabet; row 5 after another soft reset that followed switching to a second alphabet. A terminal that keeps the line-drawing alphabet draws box pieces on row 4 or row 5 instead.
 
-![A soft reset brings back ordinary letters on tmux inside xterm (test g0-designation)](../media/da/da475c4a6db727253aa81831aab10cfbf102479a50c666059d7deab0d2a810ec.png)
-
-![A soft reset brings back ordinary letters on tmux inside xterm (test g0-designation)](../media/84/84406ba8c6ea0b17fdf972d354acccd38ca2d794ef316e687b1fb0d18ba98e07.png)
-
-![A soft reset brings back ordinary letters on tmux inside xterm (test locking-shift)](../media/04/042126b5dfd0510cfd12a8ed8b074ba1c181cafb9a63ca3dc86d2ec03c54fb8d.png)
-
-![A soft reset brings back ordinary letters on tmux inside xterm (test locking-shift)](../media/84/84406ba8c6ea0b17fdf972d354acccd38ca2d794ef316e687b1fb0d18ba98e07.png)
-
-![A soft reset brings back ordinary letters on tmux inside xterm (test designation-and-shift)](../media/15/15459947e8d7abdc490a1ff5db70d153928310ba66f1973135e307064c9d00d8.png)
-
-![A soft reset brings back ordinary letters on tmux inside xterm (test designation-and-shift)](../media/2d/2d35e171844967b97d4666befce7e7a2178ce044e61806f18fe1d9535043aff5.png)
-
 ![A soft reset brings back ordinary letters on tmux inside xterm (test demo)](../media/16/1660664e98576bb18a2d31b7c20e3d0b1b4fa10664eb5465e92ceff698947eb2.png)
 
-![A soft reset brings back ordinary letters on tmux inside xterm (test demo)](../media/bf/bfc7cb9f45c4ba6036c7f30cf41ca63b2944f45924ef7b7174c46cede99cc33a.png)
+Screen measurements for test g0-designation <img src="../media/da/da475c4a6db727253aa81831aab10cfbf102479a50c666059d7deab0d2a810ec.png" alt="tmux character comparison" width="240"> <img src="../media/84/84406ba8c6ea0b17fdf972d354acccd38ca2d794ef316e687b1fb0d18ba98e07.png" alt="tmux character comparison" width="240">
 
-![A soft reset brings back ordinary letters on tmux inside xterm (test demo)](../media/16/1660664e98576bb18a2d31b7c20e3d0b1b4fa10664eb5465e92ceff698947eb2.png)
+Screen measurements for test locking-shift <img src="../media/04/042126b5dfd0510cfd12a8ed8b074ba1c181cafb9a63ca3dc86d2ec03c54fb8d.png" alt="tmux character comparison" width="240"> <img src="../media/84/84406ba8c6ea0b17fdf972d354acccd38ca2d794ef316e687b1fb0d18ba98e07.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test designation-and-shift <img src="../media/15/15459947e8d7abdc490a1ff5db70d153928310ba66f1973135e307064c9d00d8.png" alt="tmux character comparison" width="240"> <img src="../media/2d/2d35e171844967b97d4666befce7e7a2178ce044e61806f18fe1d9535043aff5.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test demo <img src="../media/bf/bfc7cb9f45c4ba6036c7f30cf41ca63b2944f45924ef7b7174c46cede99cc33a.png" alt="tmux character comparison" width="240"> <img src="../media/16/1660664e98576bb18a2d31b7c20e3d0b1b4fa10664eb5465e92ceff698947eb2.png" alt="tmux character comparison" width="240">
 
 **What went wrong**
 

@@ -8,6 +8,8 @@ The newest results recorded outcomes for 4 behaviours: 4 pass.
 
 <sub>ttest scorecard · terminal `xterm-420` 412 · standard `xterm-winops`</sub>
 
+Scope: declared claim.
+
 This card covers all 4 behaviours in [XTWINOPS window manipulation (CSI Ps;Ps;Ps t)](../../library/README.md#xterm-winops).
 
 ## Summary
@@ -27,7 +29,11 @@ A program can ask the terminal how many rows and columns of text fit on the scre
 
 **What you should see:** The terminal, whose screen is 24 rows by 80 columns, was asked for its size. The line "Terminal answered:" must read ESC \[ 8 ; 2 4 ; 8 0 t, like the line "Correct answer:" above it: 8 marks the kind of answer, then 24 rows and 80 columns. Other numbers mean the terminal reported the wrong size; "(no answer)" means it does not answer the question.
 
-![Asking how many rows and columns the screen has on xterm acting as a VT420 (test demo)](../media/bf/bff2ab39b2c8b23b5362fc0f6fc3677d9a6fa208f49b19f55c1a601c8adaea77.png)
+![Asking how many rows and columns the screen has on xterm acting as a VT420 (test demo)](../media/78/78e702a4de0cfd994a05c97e288bfe9ab79855297b90fc8778492e137836b661.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-18-reports-text-area-in-characters/README.md)
 
@@ -35,9 +41,10 @@ A program can ask the terminal how many rows and columns of text fit on the scre
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T194419Z-cb97`, whole run, recorded 2026-11-15T19:44:19Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-20T072655Z-cd2a`, single session with resets between cases, recorded 2026-12-20T07:26:55Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment fb63d9038043f81cc82526a645199da673fb53c24b4b3e13c441e5fa37181b23.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -49,7 +56,11 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 
 **What you should see:** The terminal was asked how much text would fit on its whole display. The line "Terminal answered:" must have the shape of the line "Correct answer:" above it: ESC \[ 9 ;, a number of rows, ;, a number of columns, and t. The numbers depend on the display and font (for example, xterm on a 1280 by 1024 display answers 78 rows and 213 columns) and describe the display, not the window; a window can extend beyond the display. A reply that does not start with 9, or "(no answer)", is a failure.
 
-![Asking how much text would fit on the whole display on xterm acting as a VT420 (test demo)](../media/83/83b4010dbc40bda57b4b2cd9242424935db133068b49c4b762b81fa052b5b20a.png)
+![Asking how much text would fit on the whole display on xterm acting as a VT420 (test demo)](../media/2a/2a2201a59e311019c02ee736ae93a275d34d4c731582de53bc9b4b41708239ad.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-19-reports-screen-in-characters/README.md)
 
@@ -57,9 +68,10 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T194419Z-cb97`, whole run, recorded 2026-11-15T19:44:19Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-20T072655Z-cd2a`, single session with resets between cases, recorded 2026-12-20T07:26:55Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment fb63d9038043f81cc82526a645199da673fb53c24b4b3e13c441e5fa37181b23.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -71,7 +83,11 @@ A program can ask how many pixels high and wide the text area is, and how big on
 
 **What you should see:** The terminal was asked two questions. For the size of the text area the line "Terminal answered:" must have the shape ESC \[ 4 ; height ; width t, and for the size of one character ESC \[ 6 ; height ; width t, as on the "Correct answer:" lines. The numbers depend on the font; for a 6 by 13 pixel font, such as xterm's fixed font, they are 312 by 480 and 13 by 6, and the text area is 24 rows times the character height and 80 columns times its width. A reply starting with another number, or "(no answer)", is a failure.
 
-![Asking how big the text area and one character are in pixels on xterm acting as a VT420 (test demo)](../media/fe/fe8845079be6b65413bb2dabb41a7d9a880c241a0a8df7e0054ab1f83c42d5a1.png)
+![Asking how big the text area and one character are in pixels on xterm acting as a VT420 (test demo)](../media/32/321ad8142702aaf050cf78a79d2b00cd6ec837286a2ffaf0ce275a5194b0c403.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes/README.md)
 
@@ -79,9 +95,10 @@ A program can ask how many pixels high and wide the text area is, and how big on
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T194419Z-cb97`, whole run, recorded 2026-11-15T19:44:19Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-20T072655Z-cd2a`, single session with resets between cases, recorded 2026-12-20T07:26:55Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment fb63d9038043f81cc82526a645199da673fb53c24b4b3e13c441e5fa37181b23.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -93,7 +110,11 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 **What you should see:** The terminal, whose window is open on the screen, was asked whether it is open or minimised. The line "Terminal answered:" must read ESC \[ 1 t, like the line "Correct answer:" above it; 1 means open. ESC \[ 2 t would claim the window is minimised, and "(no answer)" means the terminal does not answer the question.
 
-![Asking whether the terminal window is open or minimised on xterm acting as a VT420 (test demo)](../media/66/66e229533875316604fac7708cb68b704311c3ad50a29f229ec7cdbbed6be321.png)
+![Asking whether the terminal window is open or minimised on xterm acting as a VT420 (test demo)](../media/83/83392fe492ea11d86cefaaa581fbdae2130df118bb4826f7ce3f7a533dd5968b.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/xterm-winops/winops/xtwinops-11-reports-window-state/README.md)
 
@@ -101,9 +122,10 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T194419Z-cb97`, whole run, recorded 2026-11-15T19:44:19Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-20T072655Z-cd2a`, single session with resets between cases, recorded 2026-12-20T07:26:55Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment fb63d9038043f81cc82526a645199da673fb53c24b4b3e13c441e5fa37181b23.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -143,7 +165,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-15T194419Z-cb97`: whole run · no level limit · 4 behaviours
+- Run `2026-12-20T072655Z-cd2a`: single session with resets between cases · no level limit · 4 behaviours
 - device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>41;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -154,11 +176,13 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - cursor and tab-stop report (DECRQPSR): `:answered`
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 
 </details>

@@ -2,7 +2,7 @@
 
 The tmux terminal multiplexer running in the "xterm acting as a VT102" window. tmux keeps its own copy of the screen and redraws it through xterm, so these results show how tmux handles what programs send, not how xterm does.
 
-The newest results counted 71 behaviours: 35 pass, 19 fail, 2 unsupported, 15 unobservable. 1 more was measured only in part and is not counted. Of the unobservable ones: 9 blocked by another check, 6 not checked yet.
+The newest results counted 71 behaviours: 36 pass, 19 fail, 2 unsupported, 14 unobservable. 1 more was measured only in part and is not counted. Of the unobservable ones: 9 blocked by another check, 5 not checked yet.
 
 <sub>Verification of the rules themselves: 5 verified; 8 verified-provisional; 47 awaiting re-verification; 12 draft.</sub>
 
@@ -80,7 +80,7 @@ This card covers 71 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass (animation not verified) | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
 | ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
 | ✅ pass | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
-| ❔ not checked yet | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop.<br>*The test could not read the screen to check this.* |
+| ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ❌ fail | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ⏸️ blocked by another check | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr) | Not scored: they rely on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
 | ✅ pass | [With wrapping off, the last column is overwritten](#dec-vt100-wrap-decawm-reset-overwrites-last-column) | With automatic wrapping switched off, text that runs past the right edge does not continue on the next line: each further character replaces the one in the last column. |
@@ -105,9 +105,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T220245Z-0129`, primary cold run of a paired acquisition, recorded 2026-12-19T22:02:45Z.
+- Run `2026-12-21T070012Z-6cb5`, primary cold run of a paired acquisition, recorded 2026-12-21T07:00:12Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 14e8687eddaa7785cee418f4e06c2ef9075c95035a66a406102ac4a4c60c093f.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f24acf8bcf541c8b6f8795b6dcb076928da091352cc8ddd98f319a53458819a0.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -448,15 +448,13 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on tmux inside xterm (test line-pieces)](../media/de/de12aad5c1dd2910757b2ed068084fda2060da0c567bb7a4e4f96514f4404b04.png)
-
-![Drawing boxes with the line-drawing characters on tmux inside xterm (test line-pieces)](../media/97/97cea004fa58570510a26a11346d5dc7e56ee19f76c5d7ce60b3bfe8f73db042.png)
-
-![Drawing boxes with the line-drawing characters on tmux inside xterm (test ascii-unaffected)](../media/49/497fd6b34705d8ee3eedfb270a823f48250120c7821829df06e2888500f05cc8.png)
-
-![Drawing boxes with the line-drawing characters on tmux inside xterm (test ascii-unaffected)](../media/f6/f63a5c11983fb7abdb3697c448a59bd695e5c1937a7b2344d65cd218898a494f.png)
-
 ![Drawing boxes with the line-drawing characters on tmux inside xterm (test demo)](../media/fe/fe2432db1bdf178f02d9e7723ea6bb454786c08671413980d66d0b28b90986ef.png)
+
+Screen measurements for test demo <img src="../media/33/3312c4abc879352ff6aa938575fe4b72842fe151da9a077462087b4c0b4da207.png" alt="tmux character comparison" width="240"> <img src="../media/fe/fe2432db1bdf178f02d9e7723ea6bb454786c08671413980d66d0b28b90986ef.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test line-pieces <img src="../media/de/de12aad5c1dd2910757b2ed068084fda2060da0c567bb7a4e4f96514f4404b04.png" alt="tmux character comparison" width="240"> <img src="../media/97/97cea004fa58570510a26a11346d5dc7e56ee19f76c5d7ce60b3bfe8f73db042.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test ascii-unaffected <img src="../media/49/497fd6b34705d8ee3eedfb270a823f48250120c7821829df06e2888500f05cc8.png" alt="tmux character comparison" width="240"> <img src="../media/f6/f63a5c11983fb7abdb3697c448a59bd695e5c1937a7b2344d65cd218898a494f.png" alt="tmux character comparison" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -464,16 +462,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#demo` ✅, `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T220245Z-0129`, primary cold run of a paired acquisition, recorded 2026-12-19T22:02:45Z.
+- Run `2026-12-21T070012Z-6cb5`, primary cold run of a paired acquisition, recorded 2026-12-21T07:00:12Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 14e8687eddaa7785cee418f4e06c2ef9075c95035a66a406102ac4a4c60c093f.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f24acf8bcf541c8b6f8795b6dcb076928da091352cc8ddd98f319a53458819a0.
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: screen grid
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: screen grid
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#demo`: tmux capture cannot read U+250C: the capture holds printable ASCII only
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -486,11 +483,11 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on tmux inside xterm (test pound)](../media/ea/eabc10160bbfd4c56211e812c64e4fd06bb57fc6fc6e02dd7509e1eb1a542708.png)
-
 ![The British character set shows a pound sign for # on tmux inside xterm (test demo)](../media/4e/4e429792acedefa05f5ca76a81793332b12a976cb8e85936fe3a01f8d3e14177.png)
 
-![The British character set shows a pound sign for # on tmux inside xterm (test demo)](../media/26/2645c20145fefa62e22704d3521732c952349b65983cb3fcd148108ef410adae.png)
+Screen measurements for test pound <img src="../media/ea/eabc10160bbfd4c56211e812c64e4fd06bb57fc6fc6e02dd7509e1eb1a542708.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test demo <img src="../media/26/2645c20145fefa62e22704d3521732c952349b65983cb3fcd148108ef410adae.png" alt="tmux character comparison" width="240">
 
 **What went wrong**
 
@@ -877,13 +874,13 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on tmux inside xterm (test restores-line-drawing)](../media/cd/cd4bca5f94013db016df9610ad13ce9b28bee6d5af01a742eae3a342a3149755.png)
-
-![Saving and restoring the character set on tmux inside xterm (test restores-line-drawing)](../media/56/56d263ccc4ef07be30575e895ddb1d8d629c2053c68f181ce1ccfe0308d52c61.png)
-
-![Saving and restoring the character set on tmux inside xterm (test restores-ascii)](../media/ce/ce827b383e603db52a104a0c9f357306a235803d379a9cf39eee1e0f32ffd8fb.png)
-
 ![Saving and restoring the character set on tmux inside xterm (test demo)](../media/52/52a35337b17941e2c1a2e771876928317bad8693e32be7296dee92de0bc0e6ed.png)
+
+Screen measurements for test demo <img src="../media/d6/d6f582d295abf53729552585ab43c00b43faff7d4584ab6f18996bc0d01522c1.png" alt="tmux character comparison" width="240"> <img src="../media/b6/b695d75785c63e21720f39e8cd853d13f267725ebcd03b855483c2802e7d1ca8.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test restores-line-drawing <img src="../media/cd/cd4bca5f94013db016df9610ad13ce9b28bee6d5af01a742eae3a342a3149755.png" alt="tmux character comparison" width="240"> <img src="../media/56/56d263ccc4ef07be30575e895ddb1d8d629c2053c68f181ce1ccfe0308d52c61.png" alt="tmux character comparison" width="240">
+
+Screen measurements for test restores-ascii <img src="../media/ce/ce827b383e603db52a104a0c9f357306a235803d379a9cf39eee1e0f32ffd8fb.png" alt="tmux character comparison" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -891,16 +888,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#demo` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T220245Z-0129`, primary cold run of a paired acquisition, recorded 2026-12-19T22:02:45Z.
+- Run `2026-12-21T070012Z-6cb5`, primary cold run of a paired acquisition, recorded 2026-12-21T07:00:12Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 14e8687eddaa7785cee418f4e06c2ef9075c95035a66a406102ac4a4c60c093f.
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f24acf8bcf541c8b6f8795b6dcb076928da091352cc8ddd98f319a53458819a0.
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: screen grid
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: screen grid
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#demo`: tmux capture cannot read U+2500: the capture holds printable ASCII only
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2099,7 +2095,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-tabs-ht-stops-at-last-column"></a>
 
-## ❔ A tab past the last tab stop stops at the right edge
+## ✅ A tab past the last tab stop stops at the right edge
 
 A tab moves the cursor to the next tab stop. When there are no more stops on the line, a DEC terminal moves the cursor to the last column and keeps it there, even with automatic wrapping on; it never continues onto the next line. Programs that line up columns with tabs depend on a tab never breaking a line.
 
@@ -2107,26 +2103,21 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 ![A tab past the last tab stop stops at the right edge on tmux inside xterm (test demo)](../media/ae/aea4f1ea94039f8ae1013778f8c475baba186b0528d326f2b62782d511290d5a.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *never-wraps*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+*No screenshot was captured for this behaviour in this run.*
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/tabs/ht-stops-at-last-column/README.md)
 
-<sub>`dec-vt100/tabs/ht-stops-at-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/tabs/ht-stops-at-last-column#no-stops` ✅, `dec-vt100/tabs/ht-stops-at-last-column#past-last-stop` ✅, `dec-vt100/tabs/ht-stops-at-last-column#never-wraps` ❔, `dec-vt100/tabs/ht-stops-at-last-column#demo` ❔</sub>
+<sub>`dec-vt100/tabs/ht-stops-at-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/tabs/ht-stops-at-last-column#never-wraps` ✅, `dec-vt100/tabs/ht-stops-at-last-column#demo` ✅, `dec-vt100/tabs/ht-stops-at-last-column#no-stops` ✅, `dec-vt100/tabs/ht-stops-at-last-column#past-last-stop` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112806Z-c04b`, single session with resets between cases, recorded 2026-12-19T11:28:06Z.
+- Run `2026-12-20T072901Z-306f`, primary cold run of a paired acquisition, recorded 2026-12-20T07:29:01Z.
 - Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
-- Note from test `dec-vt100/tabs/ht-stops-at-last-column#never-wraps`: tmux capture failed: row 3 holds a character outside printable ASCII (code 9)
-- Note from test `dec-vt100/tabs/ht-stops-at-last-column#demo`: tmux capture failed: row 6 holds a character outside printable ASCII (code 9)
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c4ba5672b90df3ed685b134afdab8c2c21d2f27715698ebd552d32361306888a.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2261,8 +2252,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 62.5% (35/56) | 78.9% (56/71) | 71 | 35 | 19 | 0 | 2 | 15 | 0 | 0 |
-| dec-vt100 (own) | 72.3% (34/47) | 78.3% (47/60) | 60 | 34 | 12 | 0 | 1 | 13 | 0 | 0 |
+| dec-vt100 | 63.2% (36/57) | 80.3% (57/71) | 71 | 36 | 19 | 0 | 2 | 14 | 0 | 0 |
+| dec-vt100 (own) | 72.9% (35/48) | 80% (48/60) | 60 | 35 | 12 | 0 | 1 | 12 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
 
@@ -2282,7 +2273,43 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T220245Z-0129`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-21T070012Z-6cb5`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 531207)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-20T072901Z-306f`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 812021)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-19T220245Z-0129`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -2354,7 +2381,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
-- Run `2026-12-19T112723Z-93c1`: single session with resets between cases · no level limit · 22 behaviours
+- Run `2026-12-19T112723Z-93c1`: single session with resets between cases · no level limit · 20 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`

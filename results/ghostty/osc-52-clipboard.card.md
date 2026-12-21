@@ -26,7 +26,7 @@ A program running in the terminal, even on another computer over ssh, can put te
 
 **What you should see:** The word ttest was put on the clipboard (sent as dHRlc3Q=, its base64 spelling), then the terminal was asked what the clipboard holds. The line "Terminal answered:" must read ESC \] 5 2 ; c ; d H R l c 3 Q = ESC \\, like the line "Correct answer:" above it. Other letters after c ; mean the clipboard holds something else; "(no answer)" means the terminal does not let programs read the clipboard, so the copy could not be checked.
 
-![Copying to the clipboard from a program, and reading it back on Ghostty GUI in an isolated X11 window (test demo)](../media/5d/5dd6d32151730b8c3bcb10edf83b25d81d3d3efd2380d320cfdd6425574cfeb4.png)
+![Copying to the clipboard from a program, and reading it back on Ghostty GUI in an isolated X11 window (test demo)](../media/32/32fda159be22a625c35b74d92b91eedd2139403c4b4ef540667eea9417c1b344.png)
 
 **What went wrong**
 
@@ -42,9 +42,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110910Z-60ff`, single session with resets between cases, recorded 2026-12-19T11:09:10Z.
+- Run `2026-12-20T111212Z-fb6d`, single cold capture, recorded 2026-12-20T11:12:12Z.
 - Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b998c2b1614396a04b261dc041bf7abf22f4457294e2f084db6656e8a4d902c1.
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2e91564a01d82594b8085b276441cd76ee005871c3d79a39f2a758f75a3401fc.
 - Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#clipboard`: no reply before the sentinel
 - Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#primary`: no reply before the sentinel
 - Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo`: no reply before the sentinel
@@ -88,7 +88,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T110910Z-60ff`: single session with resets between cases · no level limit · 1 behaviour
+- Run `2026-12-20T111212Z-fb6d`: single cold capture · no level limit · 1 behaviour
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`

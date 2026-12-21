@@ -442,7 +442,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *y*: this could not be checked
 - Test *demo*: this could not be checked
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 1. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -644,7 +644,7 @@ Disambiguation gives shortcuts and Escape explicit reports, so programs can dist
 
 - Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 8. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -842,7 +842,7 @@ Turning on event reporting alone does not make the editing keys report releases.
 
 - Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 3. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -939,7 +939,7 @@ With ambiguous key encodings turned off, the terminal sends the defined code for
 - Test *media-rewind*: this could not be checked
 - Test *media-record*: this could not be checked
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 65. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -1173,7 +1173,7 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 - Test *kp-9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 - Test *kp-decimal*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 18. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -1260,7 +1260,7 @@ Enter, Escape, Backspace, Tab and Space can send a single byte rather than a nam
 
 - Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 5. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -1341,7 +1341,7 @@ Control changes selected letters, punctuation and digits into control bytes. Som
 - Test *m*: expected the terminal to send `0x0D`; it sent `ESC [ 1 0 9 ; 5 u`
 - Test *demo*: expected the terminal to send `0x09`; it sent `ESC [ 1 0 5 ; 5 u`
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 46. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -1427,7 +1427,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 - Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 6. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -1574,7 +1574,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 - Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 6. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -1657,7 +1657,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *menu*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 - Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 5. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -1746,7 +1746,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *f12*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 - Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 12. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -1838,7 +1838,7 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 - Test *kp-9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 - Test *kp-decimal*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 18. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -1940,7 +1940,7 @@ A modifier can turn a letter, digit or punctuation key into its shifted characte
 - Test *period*: expected the terminal to send `.`; it sent `ESC [ 4 6 ; 5 u`
 - Test *slash*: expected the terminal to send `ESC [ 4 7 ; 6 u`; it sent `0x7F`
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 47. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -2028,7 +2028,7 @@ An escape-code report can name the active locks. A regular text key can still ty
 
 </details>
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 3. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -2106,7 +2106,7 @@ Tapping a modifier is normally silent. Asking for every key as an escape code ca
 - Test *iso-level3-shift*: this could not be checked
 - Test *iso-level5-shift*: this could not be checked
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 16. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -2808,7 +2808,7 @@ Kitty reports both lowercase i and uppercase I for Ctrl+Shift+I, but only lowerc
 
 </details>
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 1. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
@@ -3010,7 +3010,7 @@ Super, Hyper and Meta each have their own modifier bit. Pressing them together c
 - Test *meta*: this could not be checked
 - Test *super-and-hyper-and-meta*: this could not be checked
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 4. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
 
