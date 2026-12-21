@@ -7757,3 +7757,5 @@
 ("wezterm/pairs/2026-12-21T094624Z-cc3c/run.lisp" :pair :cross-check)
 ("xterm-102/pairs/2026-12-21T094713Z-4994/run.lisp" :pair :cross-check)
 ("terminal-simulator-vt100/pairs/2026-12-21T094745Z-1115/run.lisp" :pair :cross-check)
+("kitty/pairs/2026-12-21T100053Z-77db/run.lisp" :pair :cross-check)
+("kitty/pairs/2026-12-21T100921Z-2856/run.lisp" :pair :cross-check)
