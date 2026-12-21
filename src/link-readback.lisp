@@ -66,7 +66,7 @@
   (not (null (find adapter *selection-text-pins* :key #'second))))
 
 (defparameter *vt100-flat-store*
-  "/nix/store/zy6m19vadl838m0y93rkgpdsi9llj0ds-terminal-simulator-flat-0-unstable-2024-03-03")
+  "/nix/store/1x9g4gm9kd2ki3sx7msvz00h9n9xnlwy-terminal-simulator-flat-0-unstable-2024-03-03")
 
 (defun common-term-observer-pin (semantic-config)
   (let ((term (getf (getf semantic-config :render-policy) :terminal-package)))
@@ -774,24 +774,45 @@
           (setf (svref rows row) cells)))
       (make-grid :rows rows))))
 
-(defun check-native-text-size (session)
+(defun requested-screen-columns (session terminal phase extra)
+  ;; DECCOLM can change the display inside a fixed 80-column PTY.
+  ;; Only a plain text read after the corresponding mode request may
+  ;; return 132 columns. The reply must independently contain them all.
+  (let ((columns 80))
+    (when (and (eq phase :read) (not extra) (member terminal '(:common-term :vt100)))
+      (dolist (control (print-case-controls session))
+        (case (control-kind control)
+          (:csi (when (and (string= "?" (control-private control))
+                           (string= "" (control-intermediate control))
+                           (member 3 (control-params control)))
+                  (case (control-final control)
+                    (#\h (setf columns 132))
+                    (#\l (setf columns 80)))))
+          (:esc (when (eql #\c (control-final control)) (setf columns 80))))))
+    columns))
+
+(defun check-native-text-size (session &optional (columns 80))
   (let* ((transport (session-transport session)) (size (transport-dimensions transport)))
     (when (and (or size (typep transport 'tty-transport))
-               (not (and (eql 24 (getf size :rows)) (eql 80 (getf size :cols)))))
-      (grid-readback-fail "native text requires a live 24 by 80 screen"))))
+               (not (and (eql 24 (getf size :rows))
+                         (or (eql 80 (getf size :cols))
+                             (and (eql 132 columns) (eql 132 (getf size :cols)))))))
+      (grid-readback-fail "unexpected dimensions for native screen copy"))
+    (getf size :cols)))
 
-(defun parse-requested-text-dump (raw nonce &optional extra)
+(defun parse-requested-text-dump (raw nonce &optional extra (columns 80))
   (setf raw (native-text-characters raw extra))
   (unless (and (stringp nonce) (= 16 (length nonce)) (every (lambda (c) (digit-char-p c 16)) nonce)
-               (= (length raw) (+ 17 (* 24 81))) (string= raw nonce :end1 16)
+               (or (eql columns 80) (and (eql columns 132) (null extra)))
+               (= (length raw) (+ 17 (* 24 (1+ columns)))) (string= raw nonce :end1 16)
                (char= (char raw 16) #\Newline)
                (loop for i from 17 below (length raw) for c = (char raw i)
-                     always (if (= 80 (mod (- i 17) 81)) (char= c #\Newline)
+                     always (if (= columns (mod (- i 17) (1+ columns))) (char= c #\Newline)
                                 (native-text-character-p c extra))))
-    (grid-readback-fail "observer did not return a fresh 24 by 80 screen in the admitted character set"))
+    (grid-readback-fail "observer did not return a fresh 24 by ~D screen in the admitted character set" columns))
   (let ((rows (make-array 24)))
-    (loop for row below 24 for start from 17 by 81
-          do (setf (svref rows row) (map 'simple-vector #'string (subseq raw start (+ start 80)))))
+    (loop for row below 24 for start from 17 by (1+ columns)
+          do (setf (svref rows row) (map 'simple-vector #'string (subseq raw start (+ start columns)))))
     (make-grid :rows rows)))
 
 (defun wezterm-tty-matches-p (transport path)
@@ -836,17 +857,19 @@
       (grid-readback-fail "missing or ambiguous DA1 fence for absolute cursor"))))
 
 (defun native-text-copy (session phase &optional challenge)
-  (let ((terminal (first *selected-text-observer*))
-        (extra (fourth *selected-text-observer*)))
+  (let* ((terminal (first *selected-text-observer*))
+         (extra (fourth *selected-text-observer*))
+         (columns (requested-screen-columns session terminal phase extra)))
     (flet ((capture ()
-             (check-native-text-size session)
-             (multiple-value-bind (raw request) (native-link-dump session *selected-text-observer*)
-               (session-observe-io session :control :data
-                                   (list* :native-text terminal :phase phase :challenge challenge
-                                          :bytes (map 'octet-vector #'char-code raw)
-                                          (when request (list :request request))) nil)
-               (check-native-text-size session)
-               (values raw request))))
+             (let ((before (check-native-text-size session columns)))
+               (multiple-value-bind (raw request) (native-link-dump session *selected-text-observer*)
+                 (session-observe-io session :control :data
+                                     (list* :native-text terminal :phase phase :challenge challenge
+                                            :bytes (map 'octet-vector #'char-code raw)
+                                            (when request (list :request request))) nil)
+                 (unless (eql before (check-native-text-size session columns))
+                   (grid-readback-fail "PTY width changed during native screen copy"))
+                 (values raw request)))))
       (let ((view (and (eq phase :read) (not extra) (tab-selection-view session terminal))))
         (when view (return-from native-text-copy (read-tab-selection view #'capture))))
       (multiple-value-bind (raw request) (capture)
@@ -878,8 +901,8 @@
                  (sleep 0.25)
                  (multiple-value-bind (next nonce) (capture)
                    (when (equal nonce request) (grid-readback-fail "reused screen request"))
-                   (parse-requested-text-dump next nonce)))
-               (parse-requested-text-dump raw request extra)))
+                   (parse-requested-text-dump next nonce nil columns)))
+               (parse-requested-text-dump raw request extra columns)))
           (:wezterm (parse-wezterm-text-dump raw extra)))))))
 
 (defun native-text-dump (session phase &optional challenge)

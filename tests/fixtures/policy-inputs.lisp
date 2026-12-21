@@ -31,7 +31,7 @@
    :sha256 "0767f37f39ca652cac8f0f5aaf20bbaf0826884236f80a3a86b713686e7d67b1"
    :class :explicit :routes ("bitmap-cpu:wrapper"))
   ("nix/common-term-link-dump.lisp"
-   :sha256 "f78b2e9042d088b2048f642832d939b3781e393f8269f0c1b06174902770c914"
+   :sha256 "6ecbdd271f8f0e0f7fb7c5ba4659a3e8b3a4cbd5e2ba84b3c587ea7361c761e5"
    :class :explicit :routes ("bitmap-cpu:wrapper"))
   ("nix/common-term.nix"
    :sha256 "3727db3c1ecaaeb160d1861f7300e78cb9d88abd2dcf9b334503bb0670c46826"
@@ -46,7 +46,7 @@
    :sha256 "865606f04b435a14da6f3a1dd808422dfa2acf14215b784e354dd54d5784a7d9"
    :class :explicit :routes ("vt100:flat"))
   ("nix/vt100-text.h"
-   :sha256 "6f6d762a2b4ca758b1fd5fafec184d09a6765289617d201872f95426c53cee3c"
+   :sha256 "3d38ab627634b0fd5345c345ef29d6bdd4fda1cab3a8e386a7d35b77a40ff28a"
    :class :explicit :routes ("vt100:flat"))
   ("scripts/bell-9term.lisp"
    :sha256 "092d0d2fccfe78823c0b70c881a89626693a0331deb69045e6e72b060f274fd8"
@@ -356,7 +356,7 @@
    :sha256 "648b479a5e10530dcd84334b138f76a8f234b2baeab78a08d346c4522ac6fe99"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/link-readback.lisp"
-   :sha256 "37b7f6863ea090e9b6b13409a56e7e5f51106b58b559aecc1106377da88fe36c"
+   :sha256 "1e2ba043fd51804f222dd73556b8786a43c9a097ff977ca69ce2505d314f3df2"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "x11:static-union"))
   ("src/cursor-readback.lisp"
    :sha256 "78a29f9c766a1a1d157bd79d0f8dfbb1597177ebe8b9960da308f90c8bf21e0e"

@@ -43,10 +43,12 @@
 (defun text-snapshot (screen &optional styles)
   ;; A fixed-width copy includes empty rows and the bottom right cell.
   ;; Refuse the whole read if even one cell cannot be represented.
-  (when (and (= 24 (common-term.engine:rows screen)) (= 80 (common-term.engine:columns screen)))
+  (when (and (= 24 (common-term.engine:rows screen))
+             (or (= 80 (common-term.engine:columns screen))
+                 (and (not styles) (= 132 (common-term.engine:columns screen)))))
     (with-output-to-string (out)
       (dotimes (row 24)
-        (dotimes (column 80)
+        (dotimes (column (common-term.engine:columns screen))
           ;; Read the character already stored by the engine. Do not
           ;; translate ASCII according to the test's character set.
           (write-char (single-cell-character (common-term.engine:cell-at screen row column)

@@ -12,28 +12,29 @@ static void request(const char *value)
 
 static void frame(int width, int hz, int scroll, int lines, unsigned attr, unsigned char cell)
 {
-    unsigned char cells[80] = {0};
+    unsigned char cells[132] = {0};
+    int last = width == 132 ? 131 : 79;
     text_begin(width, hz, scroll);
     for (int row = 0; row < lines; row++) {
         cells[0] = 'A' + row;
-        cells[79] = cell;
+        cells[last] = cell;
         text_line(row, attr, cells);
-        assert(cells[0] == 'A' + row && cells[79] == cell);
+        assert(cells[0] == 'A' + row && cells[last] == cell);
     }
     text_end();
 }
 
-static void result(int valid)
+static void result(int width)
 {
     char raw[sizeof text_frame + 1];
     FILE *in = fopen("text.screen", "r");
-    assert(in && fread(raw, 1, sizeof raw, in) == (valid ? sizeof text_frame : 17));
+    assert(in && fread(raw, 1, sizeof raw, in) == (size_t)(width ? 17 + 24 * (width + 1) : 17));
     assert(!memcmp(raw, nonce, 17));
-    if (valid)
+    if (width)
         for (int row = 0; row < 24; row++) {
-            char *line = raw + 17 + row * 81;
-            assert(line[0] == 'A' + row && line[79] == '~' && line[80] == '\n');
-            for (int col = 1; col < 79; col++)
+            char *line = raw + 17 + row * (width + 1);
+            assert(line[0] == 'A' + row && line[width - 1] == '~' && line[width] == '\n');
+            for (int col = 1; col < width - 1; col++)
                 assert(line[col] == ' ');
         }
     fclose(in);
@@ -67,9 +68,16 @@ int main(void)
     frame(80, 60, 0, 25, 0xe0, '~');
     assert(access("text.screen", F_OK));
     frame(80, 60, 0, 25, 0x60, 0x80 | '~');
-    result(1);
+    result(80);
+    request(nonce);
+    frame(80, 60, 0, 24, 0x60, '~');
+    frame(132, 60, 0, 24, 0x60, '~');
+    assert(access("text.screen", F_OK));
+    frame(132, 60, 0, 24, 0x60, 0x80 | '~');
+    result(132);
     int rejected[][6] = {
-        {132,60,0,24,0x60,0}, {80,50,0,24,0x60,0}, {80,60,1,24,0x60,0},
+        {131,60,0,24,0x60,0}, {133,60,0,24,0x60,0}, {132,60,0,24,0x60,1},
+        {132,60,0,23,0x60,0}, {132,60,0,24,0x40,0}, {132,60,1,24,0x60,0}, {80,50,0,24,0x60,0}, {80,60,1,24,0x60,0},
         {80,60,0,23,0x60,0}, {80,60,0,24,0x40,0}, {80,60,0,24,0x20,0},
         {80,60,0,24,0,0}, {80,60,0,24,0x60,1}, {80,60,0,24,0x60,0xff}
     };

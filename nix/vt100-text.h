@@ -10,8 +10,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-static int text_root = -1, text_pending, text_rows, text_valid;
-static char text_frame[17 + 24 * 81], text_previous[sizeof text_frame];
+static int text_root = -1, text_pending, text_rows, text_columns, text_valid;
+static char text_frame[17 + 24 * 133], text_previous[sizeof text_frame];
 static size_t text_previous_size;
 
 static void text_init(void)
@@ -52,7 +52,8 @@ static void text_begin(int width, int hz, int scroll)
       return;
   text_pending = 1;
   text_rows = 0;
-  text_valid = width == 80 && hz == 60 && scroll == 0;
+  text_columns = width;
+  text_valid = (width == 80 || width == 132) && hz == 60 && scroll == 0;
 }
 
 static void text_line(int row, unsigned attr, const unsigned char *cells)
@@ -64,8 +65,8 @@ static void text_line(int row, unsigned attr, const unsigned char *cells)
     text_valid = 0;
     return;
   }
-  char *out = text_frame + 17 + row * 81;
-  for (int i = 0; i < 80; i++) {
+  char *out = text_frame + 17 + row * (text_columns + 1);
+  for (int i = 0; i < text_columns; i++) {
     /* The base board uses bit 7 for the attribute and cursor. ROM
        character zero is blank. Reject graphics, pound and DEL. */
     unsigned code = cells[i] & 0x7f;
@@ -75,7 +76,7 @@ static void text_line(int row, unsigned attr, const unsigned char *cells)
     }
     out[i] = code ? (char)code : ' ';
   }
-  out[80] = '\n';
+  out[text_columns] = '\n';
   text_rows++;
 }
 
@@ -86,7 +87,9 @@ static void text_end(void)
   text_pending = 0;
   /* Require two complete, identical refreshes with the same nonce.
      A stable refusal contains only the nonce and cannot pass as a grid. */
-  size_t size = text_valid && text_rows == 24 ? sizeof text_frame : 17;
+  size_t size = 17;
+  if (text_valid && text_rows == 24)
+    size += 24 * (text_columns + 1);
   if (text_previous_size != size || memcmp(text_previous, text_frame, size)) {
     memcpy(text_previous, text_frame, size);
     text_previous_size = size;
