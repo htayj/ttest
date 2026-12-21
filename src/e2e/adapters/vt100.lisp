@@ -16,7 +16,7 @@
 
 (defparameter *e2e-vt100-input-policy*
   '(:focus :x11 :mouse :x11 :paste nil :repeat nil :layout :us :caps-lock nil :num-lock nil
-    :tap-hold-ms 100 :altmode-ms 50))
+    :tap-hold-ms 100 :altmode-ms 50 :modifier-settle-ms 50))
 
 (defun e2e-vt100-flags (context)
   (append (copy-tree *e2e-vt100-template*)
@@ -216,7 +216,13 @@
            (list :status :unavailable :observed nil :reason problem)
            ;; SDL sends its own Escape prefix for Alt or GUI and waits
            ;; 50 ms before reporting the main key to the firmware.
-           (let ((*e2e-x11-tap-hold-ms*
+           ;; keyboard.c scans character keys before Control and Shift.
+           ;; Give those modifiers time to register before the tap and keep
+           ;; them down through the scan that observes the key release.
+           (let ((*e2e-x11-modifier-settle-ms*
+                   (when (intersection mods '(:control :shift))
+                     (getf *e2e-vt100-input-policy* :modifier-settle-ms)))
+                 (*e2e-x11-tap-hold-ms*
                    (+ (getf *e2e-vt100-input-policy* :tap-hold-ms)
                       (if (intersection mods '(:alt :super))
                           (getf *e2e-vt100-input-policy* :altmode-ms) 0))))

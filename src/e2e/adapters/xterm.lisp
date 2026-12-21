@@ -501,6 +501,7 @@
 
 ;; Bound by adapters whose keyboard is scanned by firmware.
 (defvar *e2e-x11-tap-hold-ms* nil)
+(defvar *e2e-x11-modifier-settle-ms* nil)
 
 (defun e2e-x11-action (adapter context action)
   (when (member (getf action :kind) '(:press :mouse :paste :focus :resize :keyboard-fixture))

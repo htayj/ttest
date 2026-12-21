@@ -372,11 +372,13 @@
           (when compat
             (setf (getf (first injected) :core-compat)
                   (e2e-x11-core-compat context (getf (first injected) :state) group)))
+          ;; Keep the whole chord inside one passive delivery check.
+          (when (and *e2e-x11-modifier-settle-ms* (eq role :key) (eq event :down))
+            (sleep (/ *e2e-x11-modifier-settle-ms* 1000)))
           (e2e-x11-keycode-device context keycode (eq event :down))
-          ;; A scanned hardware keyboard must see the whole chord at once.
-          ;; Keep one injection and one passive proof covering down AND up.
-          (when (and *e2e-x11-tap-hold-ms* (eq role :key) (eq event :down))
-            (sleep (/ *e2e-x11-tap-hold-ms* 1000)))
+          (when (eq role :key)
+            (let ((delay (if (eq event :down) *e2e-x11-tap-hold-ms* *e2e-x11-modifier-settle-ms*)))
+              (when delay (sleep (/ delay 1000)))))
           (if (eq event :down)
               (pushnew (cons keycode (getf record :modmap)) held-keys :key #'car)
               (if (assoc keycode held-keys)
