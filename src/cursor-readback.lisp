@@ -3,7 +3,7 @@
 ;; The position report under DECOM is relative to a scrolling region.
 ;; The cursor image can independently establish an absolute position
 ;; on a calibrated screen without writing to that screen.
-(defstruct cursor-view session case-id size crop epoch reference problem frames (serial 0) firmware-p patterns)
+(defstruct cursor-view session case-id size crop epoch reference problem frames (serial 0) firmware-p patterns tab-adapter tab-pairs)
 (defvar *cursor-view* nil)
 
 (defun cursor-view-steps-p (steps)
@@ -38,13 +38,46 @@
                  ((:expect-reply :snapshot :show-observation) grid))))
       (and (eq :send (caar steps)) (every #'admit steps) grid))))
 
+(defun tab-selection-steps-p (steps)
+  ;; A screen copy may collapse a run of blank cells to HT.
+  ;; Only plain text and tab positioning can be checked against our tiles.
+  (let ((tab nil) (grid nil))
+    (labels ((plain (form)
+               (case (first form)
+                 (:text (and (stringp (second form)) (print-readable-text-p (second form))))
+                 (:c0 (and (rest form) (every (lambda (x) (eq x :ht)) (rest form)) (setf tab t)))
+                 (:esc (equal form '(:esc "H")))
+                 (:csi (or (equal form '(:csi "?7" #\h)) (equal form '(:csi "3" #\g))
+                           (equal form '(:csi "?5" #\W))
+                           (and (= 3 (length form)) (stringp (second form))
+                                (every (lambda (c) (find c "0123456789;")) (second form))
+                                (member (third form) '(#\H #\J)))))))
+             (admit (step)
+               (case (first step)
+                 (:send (and (every #'plain (rest step))
+                             ;; A demo may move the cursor out of the
+                             ;; checked cells before its final snapshot.
+                             (or (not grid)
+                                 (and (= (length step) 2) (eq :csi (caadr step))
+                                      (eql #\H (third (second step)))))))
+                 (:expect-cursor (not grid))
+                 (:expect-grid
+                  (and tab (not grid) (rest step)
+                       (or (and (= 2 (length step)) (eq :cursor (caadr step)))
+                           (every (lambda (clause)
+                                    (and (eq :cell (first clause)) (native-text-clause-p clause nil)))
+                                  (rest step)))
+                       (setf grid t)))
+                 (:snapshot grid))))
+      (and (eq :send (caar steps)) (every #'admit steps) grid))))
+
 (defun steady-cursor-policy-p (adapter flags)
   (case adapter
     (:xterm (eq :render-profile (getf flags :cursor-blink-owner)))
     (:st (eq :preflight-steady (getf flags :cursor)))
     (:foot (and (getf flags :standalone) (null (getf flags :cursor-blink :unknown))))
     (:common-term (and (eq :x11 (getf flags :backend)) (eq :cpu (getf flags :renderer))))
-    ((:urxvt :alacritty :rio :contour :ghostty) (eq :steady (getf flags :cursor)))))
+    ((:urxvt :alacritty :rio :kitty :contour :ghostty) (eq :steady (getf flags :cursor)))))
 
 (defun firmware-cursor-policy-p (session environment config)
   (let ((flags (getf config :terminal-flags)))
@@ -57,15 +90,23 @@
          (glyph-ready-environment-p session '(24 80) (glyph-capture-environment environment config)))))
 
 (defun selected-cursor-view (session entry cap probe environment config e2e)
-  (let ((case (first (resolved-tests entry))) (size (getf environment :cell-size))
-        (crop (getf environment :crop)) (firmware (eq :vt100 (getf environment :terminal))))
+  (let* ((case (first (resolved-tests entry))) (size (getf environment :cell-size))
+         (crop (getf environment :crop)) (terminal (getf environment :terminal))
+         (firmware (eq :vt100 terminal))
+         (tabs (and (or (member terminal '(:alacritty :rio :foot :kitty))
+                        (and (eq :urxvt terminal) (typep session 'pipe-print-session)
+                             (eq :text (getf (print-calibration probe) :format))
+                             (eql 24 (getf (print-calibration probe) :rows))))
+                    (tab-selection-steps-p (case-steps case)) terminal)))
     (when (and (getf e2e :source-hash) (not cap) (not (resolved-context entry))
                (if firmware
                    (firmware-cursor-policy-p session environment config)
                    (and (steady-cursor-policy-p (getf environment :terminal) (getf config :terminal-flags))
                         (eq :m3-static (getf environment :render-profile))
                         (eq :m3-static (getf config :render-profile))))
-               (cursor-view-steps-p (case-steps case))
+               ;; Kitty already reports the absolute cursor over its socket.
+               ;; Only its compressed tabs need the picture.
+               (or tabs (and (not (eq terminal :kitty)) (cursor-view-steps-p (case-steps case))))
                (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)
                (equal '(24 80) (getf probe :geometry)) (equal '(24 80) (getf environment :geometry))
                (environment-p environment) (environment-pixels-p environment)
@@ -75,7 +116,8 @@
                (session-capture session) (control-capability-p (session-controller session) :screenshot)
                (not (transport-grid (session-transport session))))
       (make-cursor-view :session session :case-id (ttest-case-id case)
-                        :size size :crop crop :firmware-p firmware :epoch (session-geometry-epoch session)))))
+                        :size size :crop crop :firmware-p firmware :tab-adapter tabs
+                        :epoch (session-geometry-epoch session)))))
 
 (defun cursor-view-snapshot (view phase)
   (let* ((session (cursor-view-session view))
@@ -167,7 +209,19 @@
                           (cursor-view-patterns view))
       (cursor-view-snapshot view phase)))
 
-(defun cursor-view-reference-tiles (space marked cleared nonce)
+(defparameter *rio-tab-rows*
+  ;; On the pinned Rio renderer R and w can draw into the first pixel
+  ;; column of the following cell. Show each ASCII character in each
+  ;; context, separated by a blank. Leave row 12 for the fresh marker.
+  (loop for row in '(6 7 8 9 10 11 13 14 15 16 17 18)
+        for i from 0 for start = (+ 32 (* 24 (mod i 4)))
+        collect (cons row (with-output-to-string (out)
+                            (loop for code from start to (min 126 (+ start 23))
+                                  do (write-char (char " Rw" (floor i 4)) out)
+                                     (write-char (code-char code) out)
+                                     (write-char #\Space out))))))
+
+(defun cursor-view-reference-tiles (space marked cleared nonce &optional pairs)
   ;; The only change from SPACE to MARKED is moving the cursor from
   ;; a space at (23,2) onto a printed A at (19,41). Learn both shapes,
   ;; check every ordinary tile, then find the first shape at home.
@@ -177,37 +231,138 @@
          (blank-cursor (svref space blank-index)) (letter-cursor (svref marked letter-index)))
     (dotimes (i 1920)
       (let* ((row (1+ (floor i 80))) (col (mod i 80))
-             (text (case row (4 (first *printable-ascii-rows*)) (5 (second *printable-ascii-rows*))
-                             (12 nonce) (t "")))
+             (joined (and pairs (cdr (assoc row *rio-tab-rows*))))
+             (text (or joined (case row (4 (first *printable-ascii-rows*)) (5 (second *printable-ascii-rows*))
+                                        (12 nonce) (t ""))))
              (char (cond ((= i letter-index) #\A) ((< col (length text)) (char text col)) (t #\Space)))
              (ordinary (if (= i blank-index) (svref marked i) (svref space i))))
         (unless (and (or (= i blank-index) (= i letter-index) (equalp (svref space i) (svref marked i)))
                      (equalp (svref cleared i) (if (zerop i) blank-cursor home))
                      (eql (gethash ordinary reference char) char)
-                     (equalp (gethash char seen ordinary) ordinary))
+                     (or joined (equalp (gethash char seen ordinary) ordinary)))
           (grid-readback-fail "cursor calibration disagrees at row ~D, column ~D" row (1+ col)))
-        (setf (gethash ordinary reference) char (gethash char seen) ordinary)))
-    (unless (and (= 95 (hash-table-count reference))
+        (setf (gethash ordinary reference) char)
+        (unless joined (setf (gethash char seen) ordinary))
+        (when (and joined (< col (length joined)) (= 1 (mod col 3)))
+          (setf (gethash (cons (char joined (1- col)) char) pairs) ordinary))))
+    (unless (and (= 95 (hash-table-count seen))
+                 (or (not pairs) (= (* 95 3) (hash-table-count pairs)))
                  (not (gethash blank-cursor reference)) (not (gethash letter-cursor reference))
                  (not (equalp blank-cursor letter-cursor)))
       (grid-readback-fail "ambiguous cursor or plain text reference"))
-    (setf (gethash blank-cursor reference) :cursor (gethash letter-cursor reference) :cursor)
+    (setf (gethash blank-cursor reference) :cursor (gethash letter-cursor reference) :cursor-a)
     reference))
 
-(defun cursor-view-position (tiles reference)
+(defun cursor-view-position (tiles reference &optional pairs)
   ;; Text identity is still checked by the ordinary grid reader. Only
   ;; claim a coordinate when every other cell is known plain text.
-  (let ((found nil))
+  (let ((found nil) (prefix #\Space))
     (dotimes (i 1920)
-      (case (gethash (svref tiles i) reference)
-        ((nil) (grid-readback-fail "unknown tile in cursor image"))
-        (:cursor
-         (when found (grid-readback-fail "more than one cursor in image"))
-         (setf found (list (1+ (floor i 80)) (1+ (mod i 80)))))))
+      (let* ((tile (svref tiles i)) (char (gethash tile reference)))
+        (when (zerop (mod i 80)) (setf prefix #\Space))
+        (case char
+          ((nil) (grid-readback-fail "unknown tile in cursor image"))
+          ((:cursor :cursor-a)
+           (when found (grid-readback-fail "more than one cursor in image"))
+           (setf found (list (1+ (floor i 80)) (1+ (mod i 80)))))
+          (t (when (and pairs (not (equalp tile (gethash (cons prefix char) pairs))))
+               (grid-readback-fail "unexpected adjacent glyphs in screen image"))))
+        (when pairs (setf prefix (if (member char '(#\R #\w)) char #\Space)))))
     (or found (grid-readback-fail "cursor not visible in image"))))
 
+(defun cursor-view-read (view read)
+  ;; Fence a second reader between captures. Do not use the expected
+  ;; position, the reported position or the tab stops to decode the image.
+  (let ((tiles nil))
+    (multiple-value-bind (position problem)
+        (call-with-native-readback
+         (lambda ()
+           (let ((before (cursor-view-image view :before)))
+             (funcall read)
+             (let ((after (cursor-view-image view :after)))
+               (unless (pixel-images-equal-p before after)
+                 (grid-readback-fail "cursor images disagree across the grid check"))
+               (setf tiles (cursor-tiles after (cursor-view-size view)))
+               (cursor-view-position tiles (cursor-view-reference view) (cursor-view-tab-pairs view))))))
+      (session-observe-io (cursor-view-session view) :control :data
+                          (list :cursor-grid :read :position position :reason problem) nil)
+      (values position problem tiles))))
+
+(defun tab-selection-view (session adapter)
+  (and *cursor-view* (member adapter '(:alacritty :rio :foot :urxvt :kitty))
+       (eq session (cursor-view-session *cursor-view*))
+       (eq adapter (cursor-view-tab-adapter *cursor-view*))
+       *cursor-view*))
+
+(defun align-tab-selection (raw tiles reference &key adapter position)
+  ;; Each HT consumes at least one blank. It may cover more blanks
+  ;; before the next printed character. Only trailing blanks may be
+  ;; omitted without an HT. Copy all ink from the selection itself.
+  (let ((lines (if (eq adapter :kitty)
+                   (multiple-value-bind (rows cursor) (kitty-screen-rows raw)
+                     (unless (and cursor (equal position cursor))
+                       (grid-readback-fail "Kitty cursor and image disagree during tab copy"))
+                     (coerce rows 'list))
+                   (readback-split raw #\Newline)))
+        (rows (make-array 24)))
+    ;; Foot's pipe-visible omits blank rows at the end. A missing
+    ;; row must still match 80 blank cells in both pictures. Never
+    ;; infer breaks inside a row that may contain tabs.
+    (when (eq adapter :foot)
+      (when (and (plusp (length raw)) (char= #\Newline (char raw (1- (length raw)))))
+        (grid-readback-fail "unexpected line terminator in trimmed screen copy"))
+      (when (< (length lines) 24)
+        (setf lines (append lines (make-list (- 24 (length lines)) :initial-element "")))))
+    (unless (= 24 (length lines)) (grid-readback-fail "expected 24 physical selection rows"))
+    (loop for line in lines for row from 0 do
+      (let ((cells (make-array 80 :initial-element " ")) (index 0) (tab nil))
+        (dotimes (col 80)
+          (let* ((tile (gethash (svref tiles (+ (* row 80) col)) reference))
+                 (visible (case tile (:cursor #\Space) (:cursor-a #\A) (t tile)))
+                 (copied (when (< index (length line)) (char line index))))
+            (cond ((and (eql visible #\Space) (eql copied #\Tab))
+                   (setf tab t) (incf index))
+                  ((and copied (eql copied visible))
+                   (unless (eql copied #\Space)
+                     (setf (svref cells col) (string copied) tab nil))
+                   (incf index))
+                  ((and (eql visible #\Space) (or tab (not copied))))
+                  (t (grid-readback-fail "selection and image disagree at row ~D, column ~D"
+                                         (1+ row) (1+ col))))))
+        (unless (= index (length line))
+          (grid-readback-fail "selection exceeds physical row ~D" (1+ row)))
+        (setf (svref rows row) cells)))
+    (make-grid :rows rows)))
+
+(defun read-tab-selection (view capture)
+  (unless (cursor-view-reference view)
+    (grid-readback-fail "no calibrated tab positions: ~A" (cursor-view-problem view)))
+  (let ((raw nil))
+    (multiple-value-bind (position problem tiles)
+        (cursor-view-read view (lambda () (setf raw (funcall capture))))
+      (when problem (grid-readback-fail "~A" problem))
+      (let ((grid (align-tab-selection raw tiles (cursor-view-reference view)
+                                       :adapter (cursor-view-tab-adapter view) :position position)))
+        (setf (grid-cursor grid) position)
+        grid))))
+
+(defun read-tab-print (view)
+  ;; The printer terminates every row, including the last one. Keep
+  ;; the unmodified nonce-framed bytes in the usual printer receipt.
+  (call-with-native-readback
+   (lambda ()
+     (read-tab-selection
+      view (lambda ()
+             (multiple-value-bind (bytes problem) (session-print-screen (cursor-view-session view))
+               (when problem (grid-readback-fail "~A" problem))
+               (unless (and (plusp (length bytes)) (= 10 (aref bytes (1- (length bytes)))))
+                 (grid-readback-fail "unterminated screen print"))
+               (map 'string #'code-char (subseq bytes 0 (1- (length bytes))))))))
+   "screen print failed: "))
+
 (defun calibrate-cursor-view (view)
-  (let ((session (cursor-view-session view)) (nonce (print-nonce)) (space nil) (marked nil))
+  (let ((session (cursor-view-session view)) (nonce (print-nonce)) (space nil) (marked nil)
+        (pairs (when (eq :rio (cursor-view-tab-adapter view)) (make-hash-table :test #'equal))))
     (flet ((tiles (phase) (cursor-tiles (cursor-view-image view phase) (cursor-view-size view))))
       (multiple-value-bind (reference reason)
           (call-with-native-readback
@@ -218,15 +373,19 @@
                   (progn
                     (session-send session '(:csi "2" #\J)
                                   '(:csi "4;1" #\H) (list :text (first *printable-ascii-rows*))
-                                  '(:csi "5;1" #\H) (list :text (second *printable-ascii-rows*))
-                                  '(:csi "12;1" #\H) (list :text nonce)
+                                  '(:csi "5;1" #\H) (list :text (second *printable-ascii-rows*)))
+                    (when pairs
+                      (loop for (row . text) in *rio-tab-rows* do
+                        (session-send session (list :csi (format nil "~D;1" row) #\H) (list :text text))))
+                    (session-send session '(:csi "12;1" #\H) (list :text nonce)
                                   '(:csi "19;41" #\H) '(:text "A") '(:csi "23;2" #\H))
                     (setf space (tiles :space))
                     (session-send session '(:csi "19;41" #\H))
                     (setf marked (tiles :letter)))
                (session-send session '(:csi "2" #\J) '(:csi "1;1" #\H)))
-             (cursor-view-reference-tiles space marked (tiles :cleared) nonce)))
-        (setf (cursor-view-reference view) reference (cursor-view-problem view) reason)
+             (cursor-view-reference-tiles space marked (tiles :cleared) nonce pairs)))
+        (setf (cursor-view-reference view) reference (cursor-view-problem view) reason
+              (cursor-view-tab-pairs view) (and reference pairs))
         (session-observe-io session :control :data
                             (list :cursor-grid :calibration :challenge nonce
                                   :status (if reference :calibrated :uncalibrated) :reason reason) nil)))))

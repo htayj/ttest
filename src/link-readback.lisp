@@ -2,7 +2,7 @@
 
 (declaim (ftype function native-sgr-case-p native-sgr-observer-p native-sgr-refusal
                 native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes
-                show-observation-arguments-p vt100-grid-frame))
+                show-observation-arguments-p vt100-grid-frame tab-selection-view read-tab-selection))
 
 (defvar *native-sgr-probe* nil)
 (defvar *selected-link-observer* nil)
@@ -317,7 +317,11 @@
                    (getf observed :window) (getf observed :released)
                    (vectorp bytes)
                    (<= (if (eq adapter :ghostty) 0 23) (length bytes) (+ (* 24 80 (if extra 3 1)) 23))
-                   (every (lambda (b) (and (typep b 'octet) (or extra (eql b 10) (<= 32 b 126)))) bytes)
+                   (every (lambda (b)
+                            (and (typep b 'octet)
+                                 (or extra (eql b 10) (<= 32 b 126)
+                                     (and (eql b 9) (tab-selection-view session adapter)))))
+                          bytes)
                    (equal "clipboard" (getf observed :selection))
                    (getf (getf observed :delivery) :proved))
         (grid-readback-fail "incomplete or invalid screen selection"))
@@ -831,6 +835,8 @@
                                           (when request (list :request request))) nil)
                (check-native-text-size session)
                (values raw request))))
+      (let ((view (and (eq phase :read) (not extra) (tab-selection-view session terminal))))
+        (when view (return-from native-text-copy (read-tab-selection view #'capture))))
       (multiple-value-bind (raw request) (capture)
         (ecase terminal
           ((:alacritty :rio :contour :ghostty) (parse-selection-text-dump raw extra terminal))

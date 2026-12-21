@@ -519,17 +519,7 @@
   ;; A missing calibration keeps the original, less capable route.
   (let ((other nil))
     (multiple-value-bind (position problem)
-        (call-with-native-readback
-         (lambda ()
-           (let ((before (cursor-view-image view :before)))
-             (setf other (multiple-value-list (funcall read-other-cells)))
-             (let ((after (cursor-view-image view :after)))
-               (unless (pixel-images-equal-p before after)
-                 (grid-readback-fail "cursor images disagree across the grid check"))
-               (cursor-view-position (cursor-tiles after (cursor-view-size view))
-                                     (cursor-view-reference view))))))
-      (session-observe-io (cursor-view-session view) :control :data
-                          (list :cursor-grid :read :position position :reason problem) nil)
+        (cursor-view-read view (lambda () (setf other (multiple-value-list (funcall read-other-cells)))))
       (cond ((and problem (eq (first other) :fail)) (values-list other))
             (problem (values :unobservable nil (cons :grid clauses) problem))
             ;; Even an unreadable text cell cannot excuse a demonstrated
@@ -649,7 +639,11 @@
             (values :unobservable nil (cons :grid clauses) *print-relative-cursor-note*)
             (values :no-grid nil nil *print-relative-cursor-note*))
         (multiple-value-bind (observed problem)
-            (print-grid session queried (print-calibration (env-probe env)) (first (env-geometry env)))
+            (let ((view (tab-selection-view session :urxvt)))
+              (if (and view (every (lambda (x) (and (eq :cell (first x)) (= 4 (length x)))) queried))
+                  (multiple-value-bind (grid problem) (read-tab-print view)
+                    (values (when grid (grid-observed-clauses grid queried)) problem))
+                  (print-grid session queried (print-calibration (env-probe env)) (first (env-geometry env)))))
           (cond ((and problem (env-forced-routes env))
                  (values :unobservable nil (cons :grid queried) problem nil notes))
                 (problem (values :no-grid nil nil problem nil notes))
