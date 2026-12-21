@@ -7772,3 +7772,4 @@
 ("wezterm-kitty-keyboard/pairs/2026-12-21T111055Z-884d/run.lisp" :pair :cross-check)
 ("wezterm-kitty-keyboard/pairs/2026-12-21T111318Z-e43a/run.lisp" :pair :cross-check)
 ("wezterm-kitty-keyboard/pairs/2026-12-21T111958Z-d362/run.lisp" :pair :cross-check)
+("kitty/pairs/2026-12-21T112313Z-ecb7/run.lisp" :pair :cross-check)
