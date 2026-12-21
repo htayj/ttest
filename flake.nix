@@ -16,6 +16,10 @@
         ps.pngload
         ps.ironclad
       ]);
+      coreExecutable = pkgs: "${self.packages.${pkgs.stdenv.hostPlatform.system}.ttest-core}/bin/ttest-core";
+      # Evidence extracted on tmpfs counts toward the builder's memory limit.
+      # Load the same saved core with a smaller heap so SBCL collects earlier.
+      pageCommand = ''sbcl --noinform --dynamic-space-size 3456 --core "$TTEST_CORE" "$PWD/"'';
       lockFile = ./flake.lock;
       lock = builtins.fromJSON (builtins.readFile lockFile);
       commonTerm = pkgs: pkgs.callPackage ./nix/common-term.nix {
@@ -278,7 +282,7 @@
         catalog =
           pkgs.runCommand "ttest-catalog"
             {
-              TTEST_CORE = "${self.packages.${pkgs.system}.ttest-core}/bin/ttest-core";
+              TTEST_CORE = coreExecutable pkgs;
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
@@ -317,7 +321,7 @@
           in
           pkgs.runCommand "ttest-report"
             {
-              TTEST_CORE = "${self.packages.${pkgs.system}.ttest-core}/bin/ttest-core";
+              TTEST_CORE = coreExecutable pkgs;
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = fileset.toSource {
                 root = ./.;
@@ -347,18 +351,18 @@
               python3 -I scripts/evidence.py check --snapshot
               python3 -I scripts/evidence.py materialize
               python3 -I scripts/evidence.py check
-              generated="$TMPDIR/generated"
+              generated="$out"
               mkdir -p "$generated/library"
               if [ -d library ]; then
                 cp -r library/. "$generated/library/"
                 while IFS= read -r page; do rm "$page"; done < <(rg --files "$generated/library" -g '*.md')
               fi
-              bash bin/ttest library --out "$generated/library" > "$TMPDIR/library.txt" || {
+              ${pageCommand} library --out "$generated/library" > "$TMPDIR/library.txt" || {
                 echo "ttest library failed (a page links to a picture that is not in the repository?):" >&2
                 cat "$TMPDIR/library.txt" >&2
                 exit 1
               }
-              bash bin/ttest report --out "$generated/README.md" > /dev/null
+              ${pageCommand} report --out "$generated/README.md" > /dev/null
               bash bin/ttest validate > "$TMPDIR/validate.txt" || {
                 cat "$TMPDIR/validate.txt" >&2
                 exit 1
@@ -384,8 +388,6 @@
                 done
                 exit 1
               fi
-              mkdir -p "$out"
-              cp -r "$generated/." "$out/"
             '';
         site =
           let
@@ -395,7 +397,7 @@
           in
           pkgs.runCommand "ttest-site"
             {
-              TTEST_CORE = "${self.packages.${pkgs.system}.ttest-core}/bin/ttest-core";
+              TTEST_CORE = coreExecutable pkgs;
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = fileset.toSource {
                 root = ./.;
@@ -425,23 +427,21 @@
               cd source
               python3 -I scripts/evidence.py check --snapshot
               python3 -I scripts/evidence.py materialize
-              bash bin/ttest site --out "$TMPDIR/site"
-              bash bin/ttest site --out "$TMPDIR/again" > /dev/null
-              diff -r "$TMPDIR/site" "$TMPDIR/again" || {
+              ${pageCommand} site --out "$out"
+              ${pageCommand} site --out "$TMPDIR/again" > /dev/null
+              diff -r "$out" "$TMPDIR/again" || {
                 echo "ttest site is not deterministic: two builds differ" >&2
                 exit 1
               }
-              bash scripts/check-site.sh "$TMPDIR/site"
-              python3 -I scripts/evidence-inventory.py --root . --site "$TMPDIR/site" \
+              bash scripts/check-site.sh "$out"
+              python3 -I scripts/evidence-inventory.py --root . --site "$out" \
                 --baseline scripts/evidence-baseline.json --check --out "$TMPDIR/inventory.json"
-              mkdir -p "$out"
-              cp -r "$TMPDIR/site/." "$out/"
             '';
       } // nixpkgs.lib.optionalAttrs (hasGhosttyVt pkgs) {
         ghostty-vt =
           pkgs.runCommand "ttest-ghostty-vt"
             ({
-              TTEST_CORE = "${self.packages.${pkgs.system}.ttest-core}/bin/ttest-core";
+              TTEST_CORE = coreExecutable pkgs;
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
