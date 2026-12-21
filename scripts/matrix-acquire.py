@@ -99,6 +99,7 @@ class Coverage(NamedTuple):
     kind: str = ''
     paired_row: str = ''
     skipped_grid: bool = False
+    shared: bool = False
 
     @classmethod
     def from_audit(cls, row):
@@ -108,7 +109,8 @@ class Coverage(NamedTuple):
                    and row['recorded_standard'] == row['standard']
                    and row['reason'].startswith(('grid assertions skipped: no route:',
                                                  'absolute cursor unavailable: ')))
-        return cls(row['state'], row['run'], row['kind'], row['paired_row'], skipped)
+        shared = row['state'] == 'executed' and row['recorded_standard'] != row['standard']
+        return cls(row['state'], row['run'], row['kind'], row['paired_row'], skipped, shared)
 
 
 def coverage_for(coverage, row):
@@ -116,6 +118,18 @@ def coverage_for(coverage, row):
     if key not in coverage:
         raise ValueError(f'Catalogue and evidence selections differ at {key}')
     return Coverage(*coverage[key])
+
+
+def shared_grid_routes(coverage):
+    """Preserve the launches behind shared rows, including those outside --standard."""
+    routes = defaultdict(set)
+    for (subject, _, case, source, group), record in coverage.items():
+        receipt = Coverage(*record)
+        # Another target's own direct execution stays local. Only inherited
+        # rows can switch to the newer recording at the same evidence rank.
+        if receipt.shared:
+            routes[subject, case, source, group].add(receipt.kind)
+    return routes
 
 
 def mixed_row_families(by_behaviour, coverage):
@@ -156,6 +170,7 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
         for (subject, _, case, source, group), receipt in (coverage or {}).items()
         if receipt[0] == 'not-applicable'
     } if distinct else set()
+    replay = shared_grid_routes(coverage) if recheck_grids and not survey else None
     planned = []
     profiles = {}
     for (subject, standard, adapter), members in cells.items():
@@ -188,10 +203,12 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
                 route = 'pair'
             # Rechecking the screen also records the prerequisites. Keep
             # any fresh launches already used for either, unless surveying.
-            if recheck_grids and not survey and route in ('session', 'single'):
-                prior = coverage_for(coverage, row).kind
-                if prior in ('single', 'pair'):
-                    route = prior
+            if replay is not None and route in ('session', 'single'):
+                prior = replay.get(shared_key(row), set()) | {coverage_for(coverage, row).kind}
+                if 'pair' in prior:
+                    route = 'pair'
+                elif 'single' in prior:
+                    route = 'single'
             for dependency in filter(None, row['assumes'].split(',')):
                 if dependency in stack or dependency not in by_behaviour:
                     raise ValueError(f'{subject} {standard} invalid prerequisite {dependency}')

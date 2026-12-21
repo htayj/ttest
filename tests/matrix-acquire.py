@@ -139,6 +139,33 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(routes(True), {'paired': 'session', 'paired-isolated': 'single', 'cold': 'session',
                                         'depends': 'session', 'required': 'pair', 'glyph': 'glyph'})
 
+    def test_grid_recheck_respects_repeats_on_other_targets(self):
+        rows = [case('shared'), case('separate'), case('parent', 'top', assumes='base'),
+                case('dependency', 'base'), case('isolated')]
+        coverage = {matrix['selection_key'](r): matrix['Coverage'](
+            'executed', 'direct', 'session', skipped_grid=r['case'] != 'dependency') for r in rows}
+
+        def add(name, kind='pair', target='outside-filter', shared=True, **changes):
+            other = case(name, standard=target, **changes)
+            coverage[matrix['selection_key'](other)] = matrix['Coverage'].from_audit(
+                dict(state='executed', outcome='pass', run='prior', kind=kind, paired_row='', reason='',
+                     standard=target, recorded_standard='origin' if shared else target))
+
+        add('shared')
+        add('shared', 'single', target='another-target')
+        add('separate', shared=False)
+        add('separate', subject='other')
+        add('separate', source='other')
+        add('separate', group='other')
+        add('dependency')
+        add('isolated', 'single')
+        for data in (coverage, dict(reversed(coverage.items()))):
+            jobs, _ = plan(rows, coverage=data, recheck_grids=True)
+            self.assertEqual({c: j.route for j in jobs for c in j.cases},
+                             {'shared': 'pair', 'separate': 'session', 'parent': 'pair', 'isolated': 'single'})
+            jobs, _ = plan(rows, coverage=data, recheck_grids=True, survey=True)
+            self.assertEqual({j.route for j in jobs}, {'session'})
+
     def test_upgrade_only_executed_keyboard_rows_without_pairs(self):
         rows = [case('survey', family='rows'), case('isolated', family='rows', isolation='ris'),
                 case('early-failure', family='rows'), case('blocked', family='rows'),
