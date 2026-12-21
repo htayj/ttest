@@ -1165,9 +1165,9 @@
                            when role
                              collect (list :thumbnail (evidence-target directory item) (reader-frame-label role)))
         when frames
-          collect (list :paragraph
-                        (inlines (format nil "Screen measurements for test ~A " (test-slug-text (result-test-id result)))
-                                 (join-inlines frames " ")))))
+          collect (list :gallery
+                        (inlines "Screen measurements for test " (test-slug-text (result-test-id result)))
+                        frames)))
 
 (defun evidence-blocks (results alt card-directory directory &optional (caption *drawn-evidence-caption*))
   (let ((items (evidence-items results))

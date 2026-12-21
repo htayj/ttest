@@ -510,6 +510,25 @@
     (is string= "<img class=\"thumbnail\" src=\"blink.gif\" alt=\"still\" width=\"240\" loading=\"lazy\">"
         (t::render-html-inlines '((:thumbnail "blink.gif" "still")) (t::make-resolver :html nil)))))
 
+(define-test measurement-gallery
+  :parent "site"
+  (let* ((title (t::inlines "Screen measurements for test <demo>"))
+         ;; Consecutive captures can show the same pixels at different steps.
+         (frames '((:thumbnail "same.png" "before & during")
+                   (:thumbnail "same.png" "after <read>")))
+         (block (list :gallery title frames))
+         (html (site-html (list block)))
+         (markdown (t::make-resolver :markdown nil)))
+    (true (search "<details class=\"gallery\"><summary>Screen measurements for test &lt;demo&gt; <small>(2 images)</small></summary>" html))
+    (is = 2 (count-matches "<figure><img class=\"thumbnail\" src=\"same.png\"" html))
+    (true (search "alt=\"before &amp; during\"" html))
+    (true (search "alt=\"after &lt;read&gt;\"" html))
+    (true (< (search "<figcaption>1. before &amp; during</figcaption>" html)
+             (search "<figcaption>2. after &lt;read&gt;</figcaption>" html)))
+    (false (search "href=" html))
+    (true (search "(1 image)" (site-html (list (list :gallery title (rest frames))))))
+    (is string= (t::render-markdown-block (list :paragraph (t::inlines title " " (t::join-inlines frames " "))) markdown)
+        (t::render-markdown-block block markdown))))
 
 (defun site-row-text (page label)
   (let* ((label-start (search (format nil ">~A</a>" label) page))

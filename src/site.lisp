@@ -323,6 +323,17 @@ a.thumbnail { display: inline-block; vertical-align: top; }
 a.thumbnail img, img.thumbnail { width: 15rem; max-width: 60vw; }
 a.thumbnail:hover img, a.thumbnail:focus img { border-color: currentColor; }
 
+.gallery summary { overflow-wrap: anywhere; }
+.gallery > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.gallery figure { margin: 0; }
+.gallery img.thumbnail { width: 100%; max-width: 100%; }
+.gallery figcaption { font-style: normal; }
+
 img {
   display: block;
   max-width: 100%;

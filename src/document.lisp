@@ -214,6 +214,9 @@
         (:paragraph
          (destructuring-bind (content &key id) arguments
            (format nil "~@[<a id=\"~A\"></a>~%~%~]~A~%" id (text content))))
+        (:gallery
+         (destructuring-bind (summary thumbnails) arguments
+           (format nil "~A ~A~%" (text summary) (text (join-inlines thumbnails " ")))))
         (:table
          (destructuring-bind (header rows &key align class row-headers) arguments
            (declare (ignore class row-headers))
@@ -347,6 +350,15 @@
         (:paragraph
          (destructuring-bind (content &key id) arguments
            (format nil "<p~A>~A</p>~%" (html-id-attribute id) (text content))))
+        (:gallery
+         (destructuring-bind (summary thumbnails) arguments
+           (with-output-to-string (stream)
+             (format stream "<details class=\"gallery\"><summary>~A <small>(~D image~:P)</small></summary>~%<div>~%"
+                     (text summary) (length thumbnails))
+             (loop for thumbnail in thumbnails for number from 1
+                   do (format stream "<figure>~A<figcaption>~D. ~A</figcaption></figure>~%"
+                              (text thumbnail) number (html-escape (third thumbnail))))
+             (format stream "</div></details>~%"))))
         (:table
          (destructuring-bind (header rows &key align class row-headers) arguments
            (render-html-table header rows align resolver :class class :row-headers row-headers)))
