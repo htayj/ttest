@@ -872,6 +872,22 @@
             (mapcar (lambda (entry) (getf entry :card)) scored))
         (is equal "results/xterm-102/" (getf (second scored) :directory))))))
 
+(define-test matrix-report-selection
+  :parent "report"
+  (let ((skip (t::make-matrix-observation :run "3" :kind :session :state :executed
+                                         :outcome :unobservable :skipped-report t))
+        (direct (t::make-matrix-observation :run "2" :kind :pair :state :executed :outcome :unobservable))
+        (prior (t::make-matrix-observation :run "1" :kind :pair :state :executed :outcome :unsupported)))
+    ;; Delivery outranks a skipped request. Among actual queries keep
+    ;; the normal recording order regardless of the answer.
+    (true (t::matrix-prefer-observation-p direct skip))
+    (true (t::matrix-prefer-observation-p prior skip))
+    (false (t::matrix-prefer-observation-p skip direct))
+    (true (t::matrix-prefer-observation-p direct prior))
+    (false (t::matrix-prefer-observation-p prior direct))
+    (dolist (state '(:prerequisite :unobserved :not-applicable))
+      (true (t::matrix-prefer-observation-p skip (t::make-matrix-observation :state state))))))
+
 (define-test verified-mode-exclusions-and-prerequisite-skips
   :parent "report"
   (let ((skip (t::make-matrix-observation :state :prerequisite))

@@ -14,7 +14,7 @@
   (groups (make-id-table)) (pins (make-id-table)))
 
 (defstruct matrix-observation
-  standard run path kind state outcome reason required-row paired-row paired-appearance mode-exclusion detail)
+  standard run path kind state outcome reason required-row paired-row paired-appearance mode-exclusion skipped-report detail)
 
 ;; The report can display the exact observations behind a count without
 ;; holding on to a run, its transcript or its terminal configuration.
@@ -244,13 +244,17 @@
     (:executed
      ;; A two-launch recording can document an early failure without
      ;; measuring every step required for a keyboard family score.
-     (cond ((matrix-observation-paired-row item) 5)
+     (cond ((matrix-observation-paired-row item) 6)
            ;; A more recent picture by itself cannot replace the
            ;; measurement made on two independently launched instances.
-           ((matrix-observation-paired-appearance item) 4)
+           ((matrix-observation-paired-appearance item) 5)
            ((and (matrix-observation-required-row item)
-                 (eq :pair (matrix-observation-kind item))) 4)
-           (t 3)))
+                 (eq :pair (matrix-observation-kind item))) 5)
+           ;; An earlier runner could stop at a startup probe. Keep that
+           ;; evidence above a prerequisite skip, but let a matching case
+           ;; that reached the report replace it across inherited targets.
+           ((matrix-observation-skipped-report item) 3)
+           (t 4)))
     ;; A direct, verified exclusion can replace a prerequisite skip.
     ;; It never displaces an execution or crosses the target boundary.
     (:not-applicable (if (matrix-observation-mode-exclusion item) 2 0))
@@ -336,6 +340,8 @@
             :required-row (not (null (matrix-required-row entry test)))
             :paired-row (matrix-paired-row-p entry test run repeat)
             :paired-appearance (and (eq kind :pair) (appearance-result-p shown))
+            :skipped-report (and (eq :unobservable (result-conformance-outcome shown))
+                                 (eq :skipped-report (first (result-unobservable-reason shown))))
             :reason (or (matrix-skipped-grid-note shown)
                         (when (or (unobservable-result-p shown)
                                   (member (result-outcome shown) '(:needs-interaction :not-applicable
