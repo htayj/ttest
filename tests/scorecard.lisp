@@ -2,6 +2,37 @@
 
 (define-test scorecard)
 
+(define-test negative-reports-and-unanswered-requests
+  :parent scorecard
+  (flet ((explain (observed expected note)
+           (let ((result (t::make-result :outcome :unsupported :observed observed :expected expected :note note)))
+             (t::render-markdown-inlines (t::result-problem-inlines result) (constantly nil)))))
+    (let ((mode (explain nil nil (t::absent-mode-note 2027 0)))
+          (setting (explain '(:status "m" "" (:validity 0)) '(:status "m" :params (7))
+                            "DECRQSS cannot report this setting"))
+          (request (explain '(:no-reply) '(:reply (:csi :final #\c))
+                            "no reply before the sentinel; reprobed after DECSCL: level 2"))
+          (flags (explain '(:ordered-replies :bytes #(27 91 63 54 99) :window-ms 100)
+                          '(:flags-before-da1 :window-ms 100 :deadline-ms 1000)
+                          "no flags reply within the 100 ms post-DA1 window")))
+      (true (search "?2027" mode))
+      (true (search "DECRQM status 0" mode))
+      (true (search "current text style" setting))
+      (true (search "DECRQSS status 0" setting))
+      (true (search "answered the delivery check" request))
+      (true (search "next 100 ms" flags))
+      (dolist (text (list mode setting request flags))
+        (false (search "did not answer at all" text))))
+    (false (search "DECRQSS status 0" (explain '(:status "m" "" (:validity 1)) '(:status "m") nil)))
+    (false (search "DECRQSS status 0" (explain '(:status "m" "" (:validity 0)) '(:status "r") nil)))
+    (true (search "character protection" (explain '(:status "\"q" "" (:validity 0)) '(:status "\"q") nil)))
+    (true (search "cursor style" (explain '(:status " q" "" (:validity 0)) '(:status " q") nil)))
+    (false (search "delivery check" (explain '(:no-reply) nil nil))))
+  (true (search "permanently off" (t::negative-detection-text (t::absent-mode-note 64 4))))
+  (true (search "colour support" (t::negative-detection-text "detection: DA1 does not list feature 22")))
+  (false (t::negative-detection-text "detection: DECRQM says ?95 is set (1)"))
+  (false (t::negative-detection-text "detection: DECRQM says ?")))
+
 (define-test unobservable-detail-evidence
   :parent scorecard
   (let ((result (t::make-result :subject "xterm-220" :outcome :unobservable)))

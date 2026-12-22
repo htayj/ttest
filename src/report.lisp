@@ -3013,10 +3013,12 @@
      (nreverse blocks)
      (list (list :heading 3 (inlines "How to read the results") :id "test-counts")
            (list :paragraph
-                 (inlines "Each score counts individual tests, including drafts and demos. Blocked and inconclusive tests stay in the total and appear separately from failures. "
+                 (inlines "Each score counts individual tests, including drafts and demos. Unsupported, blocked and inconclusive tests stay in the total and appear separately from failures. "
                           '(:em "n/a") " means no tests apply. A test can count for several targets when the terminal, test, setup and prerequisites match. "
                           "A cross-check does not imply a claim of compatibility. "
-                          '(:link (:coverage "case-coverage") "Check test coverage") "."))))))
+                          '(:link (:coverage "case-coverage") "Check test coverage") "."))
+           (list :paragraph
+                 (inlines "Unsupported applies to the feature or report the test requested. For example, a terminal can draw underlined text even if it cannot report the text style."))))))
 
 (defun overview-matrix-blocks (catalog runs repository)
   (when (null runs)
@@ -3773,7 +3775,8 @@
            :align '(:left :right :right :right :right :right)
            :class "test-totals" :row-headers t)
      (list :paragraph
-           (inlines "The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. "
+           (inlines "The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. "
+                    "A blocked test lacked a prerequisite, confirmed input or a usable run. "
                     "An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.")))))
 
 ;; Compare only identical tests. The group also covers setup, overrides and
@@ -4002,6 +4005,11 @@
                     (t (census-field reason)))))))
       (:prerequisite (test-prerequisite-inlines row reason record index))
       (:unobserved (inlines (unconfirmed-input-text (getf row :subject) reason)))
+      (:not-applicable
+       (inlines (or (negative-detection-text reason)
+                    (when (equal reason "DECRQSS cannot report this setting")
+                      "The terminal reported that it cannot provide this optional setting (DECRQSS status 0).")
+                    (if reason (census-field reason) "Excluded by the terminal configuration"))))
       (:missing (inlines "No current recording"))
       (:error (inlines "Harness error" (when reason (inlines ". " (census-field reason)))))
       (otherwise (inlines (if reason (census-field reason) "Excluded by the terminal configuration"))))))

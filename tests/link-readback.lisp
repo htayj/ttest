@@ -1169,7 +1169,7 @@
                (true (search "st 0.9.3" text))
                (false (search "did not answer at all" text)))))
       (uiop:delete-file-if-exists path)))
-  (true (search "did not answer at all"
+  (true (search "no reply to this request"
                 (format nil "~S" (t::result-problem-inlines (t::make-result :outcome :unsupported :observed '(:no-reply))))))
   (flet ((sentences (terminal)
            (t::route-sentences (list :backend :tty :probe (append (list :geometry '(24 80) :decrqcra :unanswered)

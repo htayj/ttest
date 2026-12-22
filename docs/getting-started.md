@@ -133,6 +133,8 @@ The [overview](../README.md) shows **tests passed / applicable tests**. Select a
 
 In **Blocked**, follow **Required check** to the prerequisite on the same terminal. Follow another link if that check was itself blocked. The page identifies cases where the current prerequisite result comes from a different run or has changed since the dependent test was skipped. A newer prerequisite result cannot show how a skipped test would have behaved.
 
+**Unsupported** refers to the feature or report requested by that test. A mode query can return “not recognised” and a settings query can return an empty negative report. Both are replies. In a test for a particular reply, the terminal can answer a separate delivery check without returning the requested reply first. When a missing report only prevents the test from inspecting another effect, the result stays **Inconclusive** unless the specification gives that absence an explicit meaning.
+
 Some draft picture tests have a directly measurable result. The report checks the commands and delivery replies, matches the named captures to their terminal settings and requires identical pixels from two independent launches.
 
 Both cursor tests need a visible block between the brackets to start. Changing its shape must leave a thin underline in the same cell. Hiding a steady cursor must leave that cell blank. The runner saves a reference picture just before the hide request and keeps it with the measurement evidence. In either test, an unchanged block fails. A missing starting cursor or any change outside its cell leaves the comparison inconclusive. The example pictures and the separate regression baseline review stay intact.
