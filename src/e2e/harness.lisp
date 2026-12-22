@@ -669,7 +669,7 @@
     :keyboard-fixture))
 
 (defun e2e-session-isolation (case behaviour plan adapter)
-  (or (check-isolation-reason case :startup (check-startup-behaviour-p behaviour)
+  (or (check-isolation-reason case :adapter adapter :startup (check-startup-behaviour-p behaviour)
                                    :escape-hold (e2e-escape-hold-p adapter plan))
       (when (or (check-tree-has-head-p :glyph (case-steps case))
                 (check-tree-has-head-p :glyph-scaled (case-steps case)))

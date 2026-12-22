@@ -40,7 +40,7 @@
   (let ((text (format nil "~@[~A~] ~@[~A~]" (behaviour-title behaviour) (behaviour-description behaviour))))
     (some (lambda (word) (search word text :test #'char-equal)) *check-startup-words*)))
 
-(defun check-isolation-reason (case &key escape-hold startup)
+(defun check-isolation-reason (case &key adapter escape-hold startup)
   (let ((sends (step-send-forms (append (ttest-case-setup case) (ttest-case-steps case) (ttest-case-restore case)))))
     (cond ((case-sends-decscl-p case) :decscl)
           ((some #'check-control-isolation sends))
@@ -48,6 +48,7 @@
                (check-tree-has-head-p :resize (append (ttest-case-setup case) (ttest-case-steps case)))
                (not (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)))
            :geometry)
+          ((and (eq adapter :kitty) (e2e-kitty-reset-case-p case)) :terminal-reset)
           (startup :startup)
           (escape-hold :escape-hold))))
 
@@ -64,7 +65,7 @@
                           :pointer-state)
                         (check-isolation-reason (or (gethash (getf plan :id) tests)
                                                 (control-fail "No catalogue case for ~S" (getf plan :id)))
-                                            :escape-hold (e2e-escape-hold-p adapter plan)
+                                            :adapter adapter :escape-hold (e2e-escape-hold-p adapter plan)
                                             :startup (funcall startup-p (getf plan :behaviour))))))
         (when reason
           (push (list (getf plan :id) reason) reasons)

@@ -39,8 +39,15 @@
     (case (getf action :key)
       ((:minus :equal) '(:kind :press :key :backspace :mods (:control :shift) :event :tap))
       ((:enter :escape :t :n :f2) (values nil "Kitty binds this shortcut to launching a new window, tab or editor"))
-      (:w (values nil "Kitty binds this shortcut to closing the measured window"))
-      (:delete (values nil "Kitty binds this shortcut to resetting the active terminal")))))
+      (:w (values nil "Kitty binds this shortcut to closing the measured window")))))
+
+(defun e2e-kitty-reset-case-p (case)
+  ;; Ctrl+Shift+Delete resets this terminal in place. The original
+  ;; child can still measure its input. Never reuse the instance.
+  (loop for (key mods locks event) in (case-key-stimuli case)
+        thereis (and (eq key :delete)
+                     (e2e-x11-shortcut-p (list :kind :press :mods mods :locks locks :event (or event :tap))
+                                         '(:control :shift)))))
 
 (defmethod e2e-action ((adapter (eql :kitty)) context action)
   (e2e-x11-shortcut-action adapter context action))
