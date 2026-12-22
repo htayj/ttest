@@ -2433,6 +2433,109 @@
                (values outcome seen expected note tier route))
               (t (values :unobservable nil nil (assumption-note *cup-clamp-behaviour* :fail) 1)))))))
 
+(defparameter *column-width-behaviour* "dec-vt100/modes/deccolm-selects-column-count")
+(defvar *column-effects* nil)
+(defvar *column-response* nil)
+(defvar *column-region* nil)
+
+(defun selected-column-effects (entry outcomes probe e2e)
+  ;; DEC STD 070 requires the side effects even when the width is
+  ;; unchanged. A width failure alone cannot show that DECCOLM ran.
+  (let* ((rule (resolved-behaviour entry)) (test (first (resolved-tests entry)))
+         (steps (and test (case-steps test))))
+    (when (and test (null (rest (resolved-tests entry))) (null (resolved-context entry))
+               (equal "dec-vt100/modes/deccolm-clears-screen-and-homes" (behaviour-id rule))
+               (eq :none (behaviour-detection rule))
+               (equal (list "ecma-48/reports/cpr-reply" *column-width-behaviour*) (behaviour-assumes rule))
+               (eq :pass (gethash "ecma-48/reports/cpr-reply" outcomes))
+               (eq :fail (gethash *column-width-behaviour* outcomes))
+               (equal '(24 80) (getf probe :geometry)) (getf probe :da1)
+               (eql 1 (getf e2e :schema)) (not (getf e2e :session-cases))
+               (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
+               (equal '(24 80) (getf (getf e2e :startup) :geometry))
+               (null (ttest-case-setup test)) (equal '((:send (:csi "?3" #\l))) (ttest-case-restore test)))
+      (case (ttest-case-slug test)
+        (:homes-cursor
+         (and (equal steps '((:send (:csi "10;10" #\H) (:csi "?3" #\h)) (:expect-cursor 1 1))) :home))
+        (:clears-screen
+         (and (equal steps '((:send (:csi "5;5" #\H) (:text "m") (:csi "?3" #\h))
+                             (:expect-grid (:cell 5 5 " ") (:cursor 1 1)))) :clear))
+        (:removes-margins
+         (and (equal steps '((:send (:csi "5;10" #\r) (:csi "?3" #\h) (:csi "7;1" #\H) (:csi "99" #\A))
+                             (:expect-cursor 1 1))) :margins))
+        (:demo
+         (and (= (length steps) 8)
+              (equal (subseq steps 0 6)
+                     '((:send (:csi "2" #\J) (:csi "" #\H))
+                       (:send (:csi "1;1" #\H) (:repeat 20 (:repeat 79 (:text "x")) (:c0 :cr :lf)))
+                       (:send (:csi "5;10" #\r) (:csi "12;40" #\H) (:csi "?3" #\h))
+                       (:expect-cursor 1 1)
+                       (:send (:text "H") (:csi "7;5" #\H) (:csi "99" #\A))
+                       (:expect-cursor 1 5)))
+              (eq :send (first (seventh steps)))
+              (equal '(:snapshot) (eighth steps)) :demo))))))
+
+(defun column-region-ends (session probe narrow)
+  (unwind-protect (check-region-ends session probe *column-region* narrow)
+    (session-send session '(:csi "?6" #\l))))
+
+(defun check-column-start (session probe kind)
+  ;; Demonstrate that the test would notice an unchanged screen or
+  ;; region. In particular, some terminals cross the top margin on CUU.
+  (ecase kind
+    (:home
+     (session-send session '(:csi "10;10" #\H))
+     (exact-cursor-control-p session probe 10 10))
+    (:clear
+     (session-send session '(:csi "5;5" #\H) '(:text "m"))
+     (let ((clauses '((:cell 5 5 "m") (:cursor 5 6))))
+       (multiple-value-bind (outcome seen)
+           (expect-grid session clauses (default-step-env session '(24 80) t probe))
+         (and (eq :pass outcome) (equal seen (cons :grid clauses))))))
+    ((:margins :demo)
+     (let ((col (if (eq kind :demo) 5 1)))
+       (session-send session '(:csi "5;10" #\r))
+       (when (eq kind :demo)
+         (session-send session '(:csi "12;40" #\H))
+         (unless (exact-cursor-control-p session probe 12 40) (return-from check-column-start nil)))
+       (session-send session (list :csi (format nil "7;~D" col) #\H))
+       (and (exact-cursor-control-p session probe 7 col)
+            (if *column-region*
+                (column-region-ends session probe t)
+                (progn (session-send session '(:csi "99" #\A))
+                       (exact-cursor-control-p session probe 5 col))))))))
+
+(defun confirm-column-effects (session probe kind)
+  ;; Use a different starting location from every scored request.
+  ;; A positive mode transition also admits terminals that do not home.
+  (flet ((normal-size ()
+           (and (not (session-geometry-token session))
+                (equal '(24 80) (session-geometry-dimensions session))))
+         (reset-reported ()
+           (exact-control-reply session probe (mode-request-form '(:dec 3)) '(:csi "?3;2$" #\y))))
+    (when (normal-size)
+      (let ((reset (and (eq :answered (getf probe :decrqm)) (reset-reported))) (response nil))
+        (session-send session '(:csi "9;13" #\H))
+        (when (exact-cursor-control-p session probe 9 13)
+          (unwind-protect
+               (progn
+                 (session-send session '(:csi "?3" #\h))
+                 (setf response
+                       (cond ((and reset (exact-control-reply session probe (mode-request-form '(:dec 3))
+                                                             '(:csi "?3;1$" #\y))) :reported)
+                             ((exact-cursor-control-p session probe 1 1) :homed)))
+                 (when response
+                   (session-send session '(:csi "1;999" #\H))
+                   (unless (and (exact-cursor-control-p session probe 1 80) (normal-size))
+                     (setf response nil))))
+            (session-send session '(:csi "?3" #\l))
+            (session-finish-restore-geometry session))
+          (when (and response (normal-size) (or (not (eq response :reported)) (reset-reported)))
+            (and (unwind-protect (check-column-start session probe kind)
+                   (session-send session '(:csi "1;24" #\r) '(:csi "2" #\J) '(:csi "1;1" #\H)))
+                 (exact-cursor-control-p session probe 1 1)
+                 response)))))))
+
 (defun pending-wrap-control-p (entry outcomes)
   ;; Only tests whose dependency is the delay before wrapping, or a
   ;; comparison with replace mode. A test of a report still needs the
@@ -2733,6 +2836,15 @@
       (return-from perform-steps
         (values :unobservable nil nil (assumption-note *cud-margin-behaviour* :fail)
                 1 evidence :legacy (nreverse visual))))
+    ;; On builds where CUU crosses a live margin, the authored cursor
+    ;; assertion alone could pass even if the region survived. Inspect
+    ;; both ends after the last snapshot, before the restoring DECCOLM.
+    (when (and *column-region* *column-response* (eq outcome :pass)
+               (not (column-region-ends session (env-probe env) nil)))
+      (setf *column-response* nil)
+      (return-from perform-steps
+        (values :unobservable nil nil (assumption-note *column-width-behaviour* :fail)
+                1 evidence :legacy (nreverse visual))))
     ;; Keep the original timing window, CPRs and final snapshot intact.
     ;; A reply gap, cleanup error or other non-verdict stays as recorded.
     (when (and *timing-margins* (member outcome '(:pass :fail)))
@@ -2845,6 +2957,11 @@
       (return-from perform-case
         (values :unobservable nil nil (assumption-note *cup-clamp-behaviour* :fail)
                 1 nil :legacy nil)))
+    (when *column-effects*
+      (unless (setf *column-response* (confirm-column-effects session probe *column-effects*))
+        (return-from perform-case
+          (values :unobservable nil nil (assumption-note *column-width-behaviour* :fail)
+                  1 nil :legacy nil))))
     (when (and *wrap-view* (not (confirm-pending-wrap *wrap-view*)))
       (return-from perform-case
         (values :unobservable nil nil (assumption-note *pending-wrap-behaviour* :fail)
@@ -3360,6 +3477,7 @@
            (and *scroll-check* (equal assumed *cud-margin-behaviour*))
            (and *timing-margins* (equal assumed *cuu-margin-behaviour*))
            (and *vt52-address-control* (equal assumed *vt52-address-behaviour*))
+           (and *column-effects* (equal assumed *column-width-behaviour*))
            (and (or *placement-view* *column-control*) (equal assumed *cup-clamp-behaviour*))
            (and *wrap-view* (equal assumed *pending-wrap-behaviour*)))))
 
@@ -3928,6 +4046,13 @@
                                   (session-controller session)
                                   (typep (session-transport session) 'tty-transport)
                                   (column-report-control-p entry outcomes probe e2e) :pending))
+           (*column-effects*
+             (and (not initial-probe) (not max-level) (not *delivery-mutation*)
+                  (session-controller session) (typep (session-transport session) 'tty-transport)
+                  (selected-column-effects entry outcomes probe e2e)))
+           (*column-response* nil)
+           (*column-region* (and (member *column-effects* '(:margins :demo))
+                                 (margin-reader-profile probe environment semantic-config e2e)))
            (*vt52-address-control* (and (not initial-probe) (not max-level)
                                        (equal "contour" (subject-id subject))
                                        (vt52-address-control-p entry outcomes)
@@ -4028,6 +4153,16 @@
                                                  *column-control*)))))
                 ((eq (result-outcome result) :unobservable)
                  (setf (result-unobservable-reason result) (blocked-reason *cup-clamp-behaviour* :fail)))))
+        (when *column-effects*
+          (cond (*column-response*
+                 (setf (result-note result)
+                       (join-notes
+                        (list (result-note result)
+                              (if (eq *column-response* :reported)
+                                  "Column mode switched on and off in this window. The width stayed at 80 columns. This case checks only the side effects."
+                                  "A separate column request moved the cursor from row 9, column 13 to the top left. The width stayed at 80 columns. This case checks only the side effects.")))))
+                ((eq (result-outcome result) :unobservable)
+                 (setf (result-unobservable-reason result) (blocked-reason *column-width-behaviour* :fail)))))
         (when *placement-view*
           (cond ((cursor-view-reference *placement-view*)
                  (setf (result-note result)
@@ -4094,6 +4229,10 @@
                                (when (and *scroll-check* (scroll-check-confirmed *scroll-check*))
                                  (list :scroll-region (scroll-check-kind *scroll-check*)))
                                (when (integerp *column-control*) (list :tty-columns *column-control*))
+                               (when *column-response* (list :column-request *column-response*))
+                               (when (and *column-response* *column-region*
+                                          (eq :pass (result-outcome (first results))))
+                                 (list :column-margins *column-region*))
                                (when (and *placement-view* (cursor-view-reference *placement-view*))
                                  '(:cursor-placement :screen))
                                (when *native-absolute-cursor* (list :absolute-cursor *native-absolute-cursor*))
