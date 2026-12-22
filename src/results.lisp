@@ -665,6 +665,7 @@
                       ((numbered "cursor-grid-placement-cleared-") :placement-cleared)
                       ((equal suffix *cursor-hide-control-name*) :cursor-visible)
                       ((equal suffix *wide-line-control-name*) :wide-line)
+                      ((equal suffix *plain-page-name*) :plain-page)
                       ((equal suffix *letter-scene-name*) :letter-scene)
                       ((equal suffix *letter-check-name*) :letter-check)
                       ((numbered "cursor-grid-before-") :cursor-before)

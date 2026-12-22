@@ -1906,6 +1906,22 @@
 (defparameter *wide-line-control-name* "cursor-grid-wide-1")
 (defparameter *letter-scene-name* "letter-grid-scene-1")
 (defparameter *letter-check-name* "letter-grid-control-1")
+(defparameter *plain-page-name* "cursor-grid-plain-page-1")
+
+(defun plain-page-control (id)
+  ;; Repaint from an empty page, with ASCII selected and no download
+  ;; or reversal. Take this reference only after the authored snapshot.
+  (let ((page
+          (cond
+            ((member id '("dec-vt100/rendering/decscnm-reverses-screen#scored"
+                          "dec-vt100/rendering/decscnm-reverses-screen#demo") :test #'equal)
+             '((:text "Reversing the screen colours") (:csi "6;1" #\H) (:text "NORMAL COLOURS")))
+            ((member id '("dec-vt220/rendering/decdld-loads-custom-glyph#scored"
+                          "dec-vt220/rendering/decdld-loads-custom-glyph#demo") :test #'equal)
+             '((:text "Drawing a small downloaded hollow box") (:csi "6;1" #\H) (:text "ASCII: !!!")
+               (:csi "8;1" #\H) (:text "Custom: !!!") (:csi "10;1" #\H) (:text "Back to ASCII: !!!"))))))
+    (when page
+      (append '((:csi "?5" #\l) (:c0 :si) (:esc "(B") (:csi "2" #\J) (:csi "1;1" #\H)) page))))
 
 (defun letter-scene-kind (id)
   (cond ((equal id "dec-vt100/rendering/decdwl-doubles-glyph-width#glyph") :wide)
@@ -2183,6 +2199,9 @@
                      (and (eq :xterm (getf environment :terminal))
                           (equal "xterm-412" (getf environment :version))))))
       (cond
+        ((and (eq :rio (getf environment :terminal)) (equal '(7 14) (getf environment :cell-size))
+              (not *delivery-mutation*) (plain-page-control id))
+         :plain-page)
         ((and (letter-scene-kind id) (not (eq :xterm (getf environment :terminal)))
               (not *delivery-mutation*))
          :letters)
@@ -2341,6 +2360,12 @@
                                 (and (eq (first resize-check) :fail) (member outcome '(:fail :unobservable)))))
       (setf outcome (first resize-check) observed (second resize-check)
             expected (third resize-check) note (fourth resize-check) decided t))
+    (when (and (eq :plain-page *appearance-control*) case (not decided)
+               (= 1 (length evidence)) (not (or reference *delivery-mutation*)))
+      (apply #'session-send session (plain-page-control (ttest-case-id case)))
+      (multiple-value-bind (items problem) (perform-snapshot session (list :name *plain-page-name*) case)
+        (setf reference items)
+        (when problem (push problem capture-notes))))
     (when (and (eq :letters *appearance-control*) case (letter-scene-kind (ttest-case-id case))
                (eq :unobservable outcome) (consp observed) (eq (first observed) :glyph-scaled)
                (eq :absent (getf (rest observed) :report-class))

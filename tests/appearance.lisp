@@ -360,6 +360,67 @@
                 do (glyph-test-dot image cell 3 3 pixel)
                    (false (read-frame image))))))))
 
+(define-test ordinary-page-reference
+  :parent appearance
+  (let* ((env '(:terminal :rio :cell-size (7 14) :render-profile :m3-static))
+         (config '(:terminal :rio :render-profile :m3-static :terminal-flags (:cursor :steady)))
+         (e2e '(:source-hash "cold"))
+         (probe '(:geometry (24 80) :da1 "?6c"))
+         (catalog (t::load-catalog)))
+    (dolist (kind '(:reverse :download))
+      (let* ((test (find kind t::*appearance-tests* :key #'second))
+             (reverse (eq kind :reverse))
+             (image (if reverse (reversal-fixture test 255 nil) (appearance-fixture test)))
+             (level 255))
+        (flet ((read-page (a b) (t::plain-page-contradiction test a b '(4 4) level)))
+          ;; One letter overhangs into the following cell. In a single
+          ;; screenshot this prevents a verdict. Require an exact redraw.
+          (glyph-test-dot image (if reverse '(1 2) '(1 34)) 0 3 '(27 27 27 255))
+          (false (t::appearance-reading test image '(4 4) level))
+          (false (read-page image nil))
+          (false (read-page image (glyph-test-frame '(24 80))))
+          (let ((control (t::make-pixel-image :width 320 :height 96
+                                               :rgba (copy-seq (t::pixel-image-rgba image)))))
+            (is eq (if reverse :normal-colours :unchanged-exclamations) (read-page image control))
+            (is eq :fail (first (t::appearance-verdict test (read-page image control))))
+            (setf level 254)
+            (false (read-page image control))
+            (setf level 255)
+            (glyph-test-dot control '(1 1) 3 3 '(17 17 17 255))
+            (false (read-page image control)))
+          (glyph-test-dot image (if reverse '(6 2) '(8 9)) 1 1 '(128 128 128 255))
+          (false (read-page image image)))
+        (dolist (slug '("#demo" "#scored"))
+          (let* ((id (concatenate 'string (first test) slug))
+                 (entry (t::selected-case-entry catalog (if reverse "dec-vt100" "dec-vt220") id :include-draft t))
+                 (case (first (t::resolved-tests entry)))
+                 (t::*appearance-control* (t::selected-appearance-control id env config e2e)))
+            (is eq :plain-page t::*appearance-control*)
+            (false (t::selected-appearance-control id (list* :cell-size '(10 19) env) config e2e))
+            (false (t::selected-appearance-control id env config nil))
+            (let ((t::*delivery-mutation* :active))
+              (false (t::selected-appearance-control id env config e2e)))
+            (with-capture-directory (directory)
+              (let* ((result (t::run-case (capturing-session directory) case probe))
+                     (io (t::result-io result)))
+                (is eq :visual-unconfirmed (t::result-outcome result))
+                (is = 2 (length (t::result-evidence result)))
+                ;; The shell fixture writes the complete relative stem.
+                ;; The screenshot controller receives its file-name-safe
+                ;; form and stores both images in the captures directory.
+                (loop for item in (t::result-evidence result)
+                      for name in (list (third test) t::*plain-page-name*)
+                      for stem = (t::evidence-stem id name)
+                      do (is equal (t::evidence-relative-path (capture-run-file directory) stem :png)
+                             (getf item :path))
+                         (setf (getf item :path) (format nil "captures/~A.png" (t::file-name-safe stem))))
+                (is = 1 (length (t::non-reader-evidence result)))
+                (is eq :plain-page (t::reader-frame-role result (second (t::result-evidence result))))
+                (true (t::appearance-delivery-p test result probe))
+                (loop for event in io until (getf event :cleanup)
+                      do (setf (t::result-io result) (remove event io :test #'eq))
+                         (false (t::appearance-delivery-p test result probe)))))))))))
+
 (define-test measured-appearance-outranks-a-later-picture
   :parent appearance
   (let* ((measurement (t::make-matrix-observation :state :executed :run "a" :kind :pair

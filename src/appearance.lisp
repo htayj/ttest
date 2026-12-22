@@ -99,6 +99,11 @@
               (and (delivered (list (wire-event :tx '(:csi "16;1" #\H) '(:text "HGFEDCBA") '(:csi "24;1" #\H))))
                    (equalp (pop events) (wire-event :tx '(:csi "?25" #\h)))))
              (:shape (delivered (list (wire-event :tx '(:csi "4 " #\q)))))
+             ((:reverse :download)
+              (or (= 1 (length (result-evidence result)))
+                  (let ((forms (plain-page-control (result-test-id result))))
+                    (and forms (= 2 (length (result-evidence result)))
+                         (delivered (list (apply #'wire-event :tx forms)))))))
              (:hide (delivered (list (wire-event :tx '(:csi "?25" #\l)))))
              (:single
               (delivered (list (wire-event :tx '(:csi "5;1" #\H) '(:esc "#5")
@@ -163,6 +168,11 @@
          (case (second test)
            (:hide (and (= 2 (length evidence))
                        (appearance-reference-p result env *cursor-hide-control-name* :cursor-visible)))
+           ((:reverse :download)
+            (or (= 1 (length evidence))
+                (and (= 2 (length evidence)) (eq :rio (getf env :terminal))
+                     (equal '(7 14) (getf env :cell-size))
+                     (appearance-reference-p result env *plain-page-name* :plain-page))))
            ((:single :erase)
             (and (equal id (concatenate 'string (first test) "#demo"))
                  (appearance-reference-p result env *wide-line-control-name* :wide-line)
@@ -386,16 +396,16 @@
                       (equal (pixels-fingerprint target) (getf reference (second test))))
                  (if tall :font-double-size :font-double-width))))))))
 
-(defun appearance-download (test image size background &optional printed-data)
+(defun appearance-download (test image size background &optional printed-data matched-title)
   ;; The defined hollow box has ink on every row between top and
   ;; bottom. Require a gap between the exclamation stroke and its dot.
   (flet ((scene (line)
            ;; The VT100 ROM can draw the download bytes after the title.
            ;; The contradiction still requires all nine punctuation cells.
-           (appearance-layout-p image size (list (list 1 (if printed-data
-                                                             (concatenate 'string (fourth test)
-                                                                          "0;1;0;4;1;1{ @~@@@@@~/NGGGGGN")
-                                                             (fourth test))) '(6 "ASCII: !!!")
+           (appearance-layout-p image size (list (list 1 (cond (matched-title :target)
+                                                               (printed-data (concatenate 'string (fourth test)
+                                                                                          "0;1;0;4;1;1{ @~@@@@@~/NGGGGGN"))
+                                                               (t (fourth test)))) '(6 "ASCII: !!!")
                                                  (list 8 line) '(10 "Back to ASCII: !!!")) background)))
     (let ((start (cond ((scene "Custom: !!!") 9) ((scene "Custom: X!!!") 10))))
       (when start
@@ -443,6 +453,37 @@
           return nil
         when (= red ink) do (setf found t)
         finally (return found)))
+
+(defun plain-page-contradiction (test image control size level)
+  ;; A small antialiased font can paint into the space after a w or
+  ;; never reach full intensity in a single letter. Require every pixel
+  ;; of the page to match an independent, ordinary redraw in this window.
+  ;; A difference cannot establish successful reversal or a custom glyph.
+  (let ((black '(0 0 0 255)) (title (fourth test)))
+    (when (and image control (typep level '(integer 1 255))
+               (glyph-grid-image-p image '(24 80) size)
+               (pixel-images-equal-p image control)
+               (appearance-letter-colours-p control level level)
+               (loop for letter across title for col from 1
+                     always (or (char= letter #\Space)
+                                (not (background-only-p
+                                      (cell-window-pixels image (list :cells 1 col 1 col) size) black))))
+               (background-only-p (cell-window-pixels image (list :cells 1 (1+ (length title)) 1 80) size) black))
+      (case (second test)
+        (:download
+         (when (eq :unchanged-exclamations (appearance-download test image size black nil t))
+           :unchanged-exclamations))
+        (:reverse
+         (let ((letters (make-hash-table)))
+           (when (and (appearance-layout-p image size '((1 :target) (6 "NORMAL COLOURS")) black)
+                      (loop for letter across "NORMAL COLOURS" for col from 1
+                            for cell = (cell-window-pixels image (list :cells 6 col 6 col) size)
+                            for previous = (gethash letter letters)
+                            always (or (char= letter #\Space)
+                                       (if previous (pixel-images-equal-p cell previous)
+                                           (setf (gethash letter letters) cell))))
+                      (glyph-distinguishable-p (loop for cell being the hash-values of letters collect cell)))
+             :normal-colours)))))))
 
 (defun appearance-reversal (test image size background level)
   (when (typep level '(integer 1 255))
@@ -797,9 +838,12 @@
                    (letter-width-reading test before scene
                                          (sample (appearance-reference-image primary repeat result path 2)) size t profile)
                    (appearance-restored-width test before scene size profile))))
-            (:download
-             (or (appearance-reading test scene size level profile)
-                 (and firmware (appearance-download test scene size '(0 0 0 255) t))))
+            ((:download :reverse)
+             (if (= 2 (length (result-evidence result)))
+                 (plain-page-contradiction test scene (appearance-reference-image primary repeat result path)
+                                           size level)
+                 (or (appearance-reading test scene size level profile)
+                     (and firmware (eq :download kind) (appearance-download test scene size '(0 0 0 255) t)))))
             (otherwise (appearance-reading test scene size level profile))))))))
 
 (defun reviewed-appearance-verdicts (primary repeat path)
@@ -809,7 +853,7 @@
     (loop for result in (run-results primary)
           for test = (appearance-test result)
           for image = (and test (appearance-pair-image test primary repeat result path))
-          for level = (when (and image (eq :reverse (second test)))
+          for level = (when (and image (member (second test) '(:reverse :download)))
                         (let ((value (appearance-grey-level primary result path)))
                           (and value (eql value (appearance-grey-level repeat result path)) value)))
           for profile = (when (and image (member (second test) '(:wide :tall :single :erase)))

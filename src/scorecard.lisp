@@ -1337,6 +1337,7 @@
     (:placement-cleared "markers cleared and cursor back at home")
     (:cursor-visible "cursor between the brackets before the hide request")
     (:wide-line "double-width line before restoring normal width")
+    (:plain-page "the same page redrawn with ordinary ASCII and normal colours")
     (:letter-scene "letter size before the control")
     (:letter-check "the same rows with fresh normal letters below them")
     (:cursor-before "before reading the screen")

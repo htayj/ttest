@@ -311,7 +311,13 @@ Kitty and tmux can give an incorrect cursor report at the right edge. A fresh in
 
 WezTerm can report column 80 while a letter written after a jump to column 999 is invisible. Before a dependent reset or editing case, the runner tests the actual cursor addresses in a fresh window. It draws a reference X, repeats the case’s jumps and draws an X at each destination. A jump to row 99 must land on row 24. When the test moves left immediately after jumping past the right edge, the marker must land in the expected column after that move. The runner checks all the other cells and the cleared screen before it starts the case or its reset timer. A case that needs a direct write past the right edge stays blocked. The column overflow failure remains in the comparison.
 
+The column count test in WezTerm checks a cursor report. Before switching widths, the runner verifies reports at column 79 and after jumping past the right edge on rows 1 and 7. It returns home and runs the original case. The reported column must agree with the operating system’s terminal width before the test restores 80 columns. Disagreement leaves the case blocked.
+
+Contour can place the cursor correctly in VT52 mode and still fail the screen example after restoring its conformance level. The cases for out-of-range coordinates and the return to ANSI mode first check three in-range jumps in the same window. The runner checks every reply, restores the probed level and verifies the home position and terminal identity. The original screen example keeps its own result.
+
 For the downloaded hollow box, seeing the same exclamation mark with a gap above its dot before, during and after the change disproves the requested shape. An unfamiliar shape stays inconclusive.
+
+In Rio’s 7 × 14 font a letter can extend into the next space. After the reversal and custom character snapshots, the runner redraws the page in normal colours using plain ASCII. A pixel-for-pixel match can demonstrate that the colours stayed unchanged or that the box still looks like an exclamation mark. The reader checks the background, ink and target cells in both launches. A difference alone leaves the outcome open.
 
 These measurements appear in the comparisons and scorecards. The original captures and their status against a separately approved regression picture stay intact.
 
