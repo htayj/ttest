@@ -24,6 +24,10 @@
       (dolist (text (list mode setting request flags))
         (false (search "did not answer at all" text))))
     (false (search "DECRQSS status 0" (explain '(:status "m" "" (:validity 1)) '(:status "m") nil)))
+    (true (search "the conformance level" (explain '(:status "\"p" "" (:validity 0)) '(:status "\"p") nil)))
+    (true (search "soft reset prerequisite"
+                  (explain '(:status "\"p" "" (:validity 0)) '(:status "\"p")
+                           t::*rejected-level-report-note*)))
     (false (search "DECRQSS status 0" (explain '(:status "m" "" (:validity 0)) '(:status "r") nil)))
     (true (search "character protection" (explain '(:status "\"q" "" (:validity 0)) '(:status "\"q") nil)))
     (true (search "cursor style" (explain '(:status " q" "" (:validity 0)) '(:status " q") nil)))

@@ -2805,10 +2805,56 @@
              (:snapshot (null args))
              (:show-observation t))))))
 
-(defun check-blocked-cursor-report (session entry probe assumed outcome)
+(defun blocked-level-report-p (entry probe assumed outcome)
+  ;; A failed DECSCL reset prevents checking the selected level. A
+  ;; terminal can still explicitly refuse the DECSCL status request.
+  ;; This exception applies only to the report test, never the later
+  ;; tests of level selection which use the report as their observer.
+  (let* ((rule (resolved-behaviour entry))
+         (test (first (resolved-tests entry)))
+         (steps (and test (ttest-case-steps test))))
+    (and (member outcome '(:fail :unsupported :deviant))
+         (equal assumed "dec-vt220/level/decscl-performs-soft-reset")
+         (equal (behaviour-id rule) "dec-vt320/reports/decrqss-reports-conformance-level")
+         (eq t (behaviour-required rule)) (eq :none (behaviour-detection rule))
+         (null (resolved-context entry)) (null (rest (resolved-tests entry)))
+         (null (getf probe :max-level)) (getf probe :geometry)
+         (member (getf probe :level) '(1 2 3 4 5))
+         (eq :answered (getf probe :decrqss))
+         (control-strings-allowed-p probe)
+         (equal (first steps) '(:send (:csi "63;1\"" #\p)))
+         (null (ttest-case-setup test))
+         (equal (ttest-case-restore test) '((:send (:decscl :probed))))
+         (= 1 (count :expect-status steps :key #'first))
+         (loop for (kind . args) in (rest steps) always
+           (case kind
+             (:expect-status (equal args '("\"p" :params (63 1))))
+             (:send (loop for form in args always
+                      (or (and (eq :text (first form)) (print-readable-text-p (second form)))
+                          (equal form '(:csi "2" #\J))
+                          (and (eq :csi (first form)) (eql #\H (third form))
+                               (every (lambda (c) (or (digit-char-p c) (char= c #\;))) (second form))))))
+             (:show-observation t)
+             (:snapshot (null args)))))))
+
+(defparameter *rejected-level-report-note*
+  "The soft reset prerequisite did not pass. The terminal explicitly rejected the conformance level report (DECRQSS status 0). The selected level remains unknown.")
+
+(defun rejected-level-report-p (result probe after)
+  ;; A parsed empty payload alone could conceal a second or malformed
+  ;; answer. Require just DCS 0 $ r ST before the original DA1 and the
+  ;; same terminal identity and status route after reset and reprobe.
+  (and (not (result-leaked result)) (eq :unsupported (result-outcome result))
+       (equal (result-expected result) '(:status "\"p" :params (63 1)))
+       (equal (result-observed result) '(:status "\"p" "" (:validity 0)))
+       (equalp (first (case-wire-events result)) (wire-event :tx '(:csi "63;1\"" #\p)))
+       (eq :answered (getf after :decrqss))
+       (equal (getf after :da1) (getf probe :da1))
+       (equalp (encode-form '(:dcs "0$r")) (fenced-report-bytes result probe '(:dcs "$q\"p")))))
+
+(defun check-blocked-report (session entry probe assumed outcome)
   ;; Exercise the authored request on a fresh instance, including its
-  ;; ordinary reset and DA1 checks. A reply cannot prove the flag value
-  ;; when origin or pending wrap failed its prerequisite.
+  ;; ordinary reset and DA1 checks. Only availability can be decided.
   (multiple-value-bind (result after)
       (reset-then-run-case session (first (resolved-tests entry)) probe t nil)
     (cond ((or (result-leaked result) (eq (result-outcome result) :error)))
@@ -2817,6 +2863,8 @@
                 (eq :cursor-report (first (result-expected result))))
            (setf (result-note result)
                  (concatenate 'string "The prerequisite for checking the flag value did not pass. " (result-note result))))
+          ((rejected-level-report-p result probe after)
+           (setf (result-note result) *rejected-level-report-note*))
           (t
            (setf (result-outcome result) :unobservable
                  (result-conformance result) '(:outcome :unobservable :tier 1)
@@ -3159,8 +3207,9 @@
                                 (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
                                 (not (getf e2e :session-cases))
                                 (session-controller session)
-                                (blocked-cursor-report-p entry probe unmet (gethash unmet outcomes)))
-                           (check-blocked-cursor-report session entry probe unmet (gethash unmet outcomes)))
+                                (or (blocked-cursor-report-p entry probe unmet (gethash unmet outcomes))
+                                    (blocked-level-report-p entry probe unmet (gethash unmet outcomes))))
+                           (check-blocked-report session entry probe unmet (gethash unmet outcomes)))
                           (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
       (dolist (result results)
         (when (and *screen-origin* (not unmet) (member (result-outcome result) '(:pass :fail)))
