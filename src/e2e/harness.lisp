@@ -650,10 +650,13 @@
     (values receipt shard)))
 
 (defun e2e-check-case-health (shard)
-  (when (some (lambda (result) (or (result-leaked result) (eq :error (result-conformance-outcome result))))
-              (run-results shard))
-    (control-fail "Selected-case input or cleanup failed; scheduler aborted"))
-  shard)
+  (dolist (result (run-results shard) shard)
+    (when (or (result-leaked result) (eq :error (result-conformance-outcome result)))
+      ;; The scheduler writes this message to failure.lisp. Preserve the
+      ;; reason for retrying without copying control bytes into its log.
+      (control-fail "Stopped at ~A after ~A failed (~A)"
+                    (result-test-id result) (if (result-leaked result) "cleanup" "execution")
+                    (input-diagnostic-text (result-note result))))))
 
 ;; A standard session has one admission, one probe, one window, and one
 ;; cleanup. It cannot provide a cold repeat or a required-row pair. Keep the

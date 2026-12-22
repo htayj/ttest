@@ -1017,7 +1017,16 @@
                                                             :conformance (list :outcome outcome :tier 1))))))
         (if (or leaked (eq outcome :error))
             (fail (t::e2e-check-case-health run) t::protocol-error)
-            (is eq run (t::e2e-check-case-health run)))))))
+            (is eq run (t::e2e-check-case-health run))))))
+  (let* ((first (t::make-result :test-id "ok#case" :outcome :pass :conformance '(:outcome :pass :tier 1)))
+         (retry (t::make-result :test-id "retry#demo" :outcome :error :leaked t
+                                :note (format nil "missing ~C[6n~%reply" (code-char 27))
+                                :conformance '(:outcome :error :tier 1)))
+         (run (t::make-run :results (list first retry))))
+    (true (handler-case (progn (t::e2e-check-case-health run) nil)
+            (t::protocol-error (condition)
+              (search "retry#demo after cleanup failed (missing \\x1B[6n\\x0Areply)"
+                      (princ-to-string condition)))))))
 
 (define-test e2e-snapshot-obligations
   :parent e2e-evidence-finalization
