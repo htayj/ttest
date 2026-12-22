@@ -210,6 +210,44 @@
                  (glyph-test-dot check '(8 25) 0 0)
                  (false (reading)))))))
 
+(define-test exact-glyph-contradictions
+  :parent appearance
+  (let* ((target (pixel-fixture 800 57)) (sample (pixel-fixture 800 57))
+         (labels '("£1£" "#1#")))
+    (flet ((match () (t::glyph-contradiction-p :boxed-pound target sample labels '(10 19))))
+      (dolist (image (list target sample)) (glyph-test-dot image '(1 1) 14 26))
+      (loop for x in '(4 24) do (glyph-test-dot sample '(1 1) x 28))
+      (false (match))
+      (dolist (offset '(0 20))
+        (loop for y from 20 to 37 do
+          (loop for x from 1 to 9
+                when (or (member y '(20 37)) (member x '(1 9)))
+                  do (glyph-test-dot target '(1 1) (+ x offset) y))))
+      (true (match))
+      (dolist (x '(3 15 24 79))
+        (glyph-test-dot target '(1 1) x 29)
+        (false (match))
+        (glyph-test-dot target '(1 1) x 29 *glyph-test-background*))
+      (glyph-test-dot target '(1 1) 21 29 *glyph-test-background*)
+      (false (match))))
+  (let ((target (pixel-fixture 800 80)) (sample (pixel-fixture 800 80))
+        (grey '(189 189 189 255))
+        (labels '(("lqqk" "lqqk") ("┌──┐" "lqqk") ("lqqk" "┌──┐") ("┌──┐" "┌──┐"))))
+    (flet ((match () (t::glyph-contradiction-p :shifted-lines target sample labels '(10 20))))
+      (dolist (offset '(20 40))
+        (dolist (x '(3 14 24 35))
+          (glyph-test-dot sample '(1 1) x (+ offset 8) grey)
+          (glyph-test-dot target '(1 1) (+ x 10) (+ offset 8) grey))
+        (false (match))
+        (dotimes (x 10) (glyph-test-dot target '(1 1) x (+ offset 4) grey)))
+      (true (match))
+      (dolist (x '(3 15 24 79))
+        (glyph-test-dot target '(1 1) x 46 grey)
+        (false (match))
+        (glyph-test-dot target '(1 1) x 46 *glyph-test-background*))
+      (glyph-test-dot sample '(1 1) 3 28 *glyph-test-background*)
+      (false (match)))))
+
 (define-test unchanged-custom-letter
   :parent appearance
   (let* ((test (third t::*appearance-tests*)) (frame (appearance-fixture test))

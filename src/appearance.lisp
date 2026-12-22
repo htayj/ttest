@@ -617,6 +617,53 @@
             (letter-width-reading test (frame 0) (frame 1) (frame 2) (getf env :cell-size))
             (letter-scene-reading test (frame 0) (frame 1) (getf env :cell-size)))))))
 
+(defun glyph-contradiction-kind (result env)
+  (let ((id (result-test-id result)))
+    (cond ((and (eq :xterm (getf env :terminal)) (equal "xterm-412" (getf env :version))
+                (equal '(10 19) (getf env :cell-size))
+                (member id '("dec-vt100/charset/scs-uk-set-shows-pound#pound"
+                             "dec-vt100/charset/scs-uk-set-shows-pound#demo") :test #'equal))
+           :boxed-pound)
+          ((and (eq :vt100 (getf env :terminal)) (eq :dec-vt100 (getf env :reference-encoding))
+                (eq :rom (getf env :box-drawing)) (equal '(10 20) (getf env :cell-size))
+                (member id '("dec-vt220/reset/decstr-resets-character-sets#designation-and-shift"
+                             "dec-vt220/reset/decstr-resets-character-sets#demo") :test #'equal))
+           :shifted-lines))))
+
+(defun glyph-contradiction-p (kind target control labels size)
+  ;; The windows include one blank guard row above and below. Identify a
+  ;; specific wrong image. No fuzzy matches and no verdict for other ink.
+  (let ((black '(0 0 0 255)))
+    (flet ((band (image row left right)
+             (cell-window-pixels image (list :cells row left row right) size)))
+      (ecase kind
+        (:boxed-pound
+         ;; xterm 412, fontutils.c, xtermDrawBoxChar. At this cell size
+         ;; the one-pixel outline starts at (1,1) and ends at (9,18).
+         (and (member labels '(("£1£" "#1#") ("£1ABC" "#1ABC")) :test #'equal)
+              (loop for c across (first labels) for i from 1
+                    for seen = (band target 2 i i) for expected = (band control 2 i i)
+                    always (if (char= c #\POUND_SIGN)
+                               (and (not (pixel-images-equal-p seen expected))
+                                    (loop for y below 19 always
+                                      (loop for x below 10
+                                            for border = (and (plusp x) (plusp y)
+                                                              (or (= x 1) (= x 9) (= y 1) (= y 18)))
+                                            always (equal (pixel-rgba seen x y) (if border '(255 255 255 255) black)))))
+                               (pixel-images-equal-p seen expected)))
+              (background-only-p (band target 2 (1+ (length (first labels))) 80) black)))
+        (:shifted-lines
+         ;; Each row has an extra scan line, followed by the *entire*
+         ;; declared line-drawing alternative, displaced by one cell.
+         (and (equal labels '(("lqqk" "lqqk") ("┌──┐" "lqqk") ("lqqk" "┌──┐") ("┌──┐" "┌──┐")))
+              (loop for row in '(2 3)
+                    for prefix = (band target row 1 1)
+                    always (and (loop for y below 20
+                                      always (background-only-p prefix (if (= y 4) '(189 189 189 255) black)
+                                                                (list 0 y 10 1)))
+                                (pixel-images-equal-p (band target row 2 5) (band control row 1 4))
+                                (background-only-p (band target row 6 80) black)))))))))
+
 (defun reviewed-appearance-verdicts (primary repeat path)
   (when (and repeat (or (some #'appearance-test (run-results primary))
                         (some #'letter-scene-test (run-results primary)))

@@ -1781,6 +1781,11 @@
          (gate (getf observation :gate))
          (scored (member (result-conformance-outcome result) '(:pass :fail))))
     (cond ((null observation) nil)
+          ;; A reviewed contradiction keeps the original glyph record
+          ;; so that all three frames and the comparison strip stay linked.
+          ((and (eq :fail (result-conformance-outcome result))
+                (eq :unobservable (getf observation :decision)) (result-note result))
+           (result-note result))
           (gate (format nil "The check could not run: ~A."
                         (or (cdr (assoc gate *glyph-gate-text*)) (string-downcase gate))))
           ((getf observation :finding)
