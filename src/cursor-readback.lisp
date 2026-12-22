@@ -11,8 +11,10 @@
 (defvar *screen-origin* nil)
 (defvar *line-erase-view* nil)
 (defvar *wrap-view* nil)
+(defvar *placement-view* nil)
 
 (defparameter *pending-wrap-behaviour* "dec-vt100/wrap/decawm-pending-wrap")
+(defparameter *cup-clamp-behaviour* "dec-vt100/cursor/cup-clamps-to-screen")
 
 (defparameter *relative-report* "dec-vt100/reports/cpr-honours-origin-mode")
 
@@ -440,6 +442,107 @@
                (pending-wrap-pictures-p reference waiting advanced (picture :wrap-cleared)))))
         (setf (cursor-view-problem view) reason
               (cursor-view-reference view) ok)))))
+
+;; WezTerm can report column 80 while a letter written after CUP to
+;; column 999 is invisible. Use the exact movements needed by the case.
+;; In particular, a row overflow is independent of a column overflow.
+(defun placement-plan (test)
+  (let (positions)
+    (flet ((reject () (return-from placement-plan nil))
+           (record (row col commands)
+             (let ((i (+ (* (1- row) 80) (1- col))))
+               ;; Keep the control letter and the parked cursor separate.
+               (when (member i '(81 167)) (return-from placement-plan nil))
+               (pushnew (cons i commands) positions :test #'equal))))
+      (when (ttest-case-setup test) (reject))
+      (dolist (step (append (case-steps test) (ttest-case-restore test)))
+        (case (first step)
+          (:send
+           (loop for (form next) on (rest step) do
+             (case (first form)
+               (:csi
+                (unless (or (and (eql #\H (third form)) (= 3 (length form)))
+                            (member form '((:csi "2" #\J) (:csi "5;10" #\r) (:csi "?6" #\h)
+                                           (:csi "99" #\A) (:csi "4" #\D) (:csi "2" #\D)
+                                           (:csi "4" #\h) (:csi "4" #\l)
+                                           (:csi "99" #\P) (:csi "9" #\P)) :test #'equal))
+                  (reject))
+                (when (eql #\H (third form))
+                  (cond
+                    ((equal form '(:csi "99;1" #\H)) (record 24 1 (list form)))
+                    ((equal form '(:csi "3;999" #\H))
+                     ;; The editing cases require a position *after* CUB.
+                     ;; Never certify a direct write to the overflow cell.
+                     (unless (member next '((:csi "4" #\D) (:csi "2" #\D)) :test #'equal) (reject))
+                     (record 3 (- 80 (parse-integer (second next))) (list form next)))
+                    ((equal form '(:csi "" #\H)) (record 1 1 (list form)))
+                    (t
+                     (let* ((args (second form)) (sep (and (stringp args) (position #\; args))))
+                       (unless (and sep (< 0 sep (1- (length args)))
+                                    (every #'digit-char-p (remove #\; args)) (= 1 (count #\; args)))
+                         (reject))
+                       (let ((row (parse-integer args :end sep)) (col (parse-integer args :start (1+ sep))))
+                         (unless (and (<= 1 row 24) (<= 1 col 80)) (reject))
+                         (record row col (list form))))))))
+               (:repeat (unless (every (lambda (x) (eq :text (first x))) (cddr form)) (reject)))
+               (:esc (unless (equal form '(:esc "c")) (reject)))
+               (:text)
+               (otherwise (reject)))))
+          (:via (unless (loop for group in (rest step)
+                              always (loop for s in (rest group)
+                                           always (member (first s) '(:expect-grid :expect-cursor))))
+                  (reject)))
+          ((:expect-cursor :expect-grid :snapshot :expect-reset-timing))
+          (otherwise (reject))))
+      (nreverse positions))))
+
+(defun placement-pictures-p (plan reference placed cleared)
+  (let ((blank (pixel-image-rgba (solid-pixel-image 10 19 '(0 0 0 255))))
+        (cursor (svref cleared 0)) (x (svref reference 167)))
+    (flet ((matches (tiles parked indices)
+             (and (= 1920 (length tiles))
+                  (loop for tile across tiles for i from 0
+                        always (equalp tile (cond ((eql i parked) cursor)
+                                                  ((member i indices) x)
+                                                  (t blank)))))))
+      (and plan (not (equalp cursor blank))
+           (loop for offset from 0 below (length cursor) by 4
+                 always (rgba-at-equal-p cursor cursor offset 0))
+           (rgba-at-equal-p x blank 0 0) (not (equalp x blank))
+           (matches reference 81 '(167))
+           (matches placed 81 (mapcar #'car plan))
+           (matches cleared 0 nil)))))
+
+(defun placement-pages (plan)
+  ;; Two different movements ending at the same position must each be
+  ;; visible on an otherwise independently cleared screen.
+  (let (pages)
+    (dolist (marker plan (nreverse pages))
+      (let ((page (find-if-not (lambda (p) (assoc (first marker) p)) pages)))
+        (if page (nconc page (list marker)) (push (list marker) pages))))))
+
+(defun confirm-placements (view plan)
+  (let ((session (cursor-view-session view)))
+    (flet ((photo (phase) (cursor-tiles (cursor-view-snapshot view phase) '(10 19))))
+      (multiple-value-bind (ok problem)
+          (call-with-native-readback
+           (lambda ()
+             (loop for page in (placement-pages plan)
+                   always
+                   (let (reference placed)
+                     (unwind-protect
+                          (progn
+                            (session-send session '(:csi "3;8" #\H) '(:text "X") '(:csi "2;2" #\H))
+                            (setf reference (photo :placement-reference))
+                            (session-send session '(:csi "2" #\J))
+                            (dolist (marker page)
+                              (apply #'session-send session (append (cdr marker) '((:text "X")))))
+                            (session-send session '(:csi "2;2" #\H))
+                            (setf placed (photo :placement-targets)))
+                       (session-send session '(:csi "1;1" #\H) '(:csi "2" #\J)))
+                     (placement-pictures-p page reference placed (photo :placement-cleared))))))
+        (setf (cursor-view-problem view) problem
+              (cursor-view-reference view) (and plan ok))))))
 
 ;; Rio 0.5.28 sorts OSC 8 spans in row order and gives each a label
 ;; (HintState::update_matches, generate_labels). A label replaces the

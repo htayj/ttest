@@ -307,6 +307,8 @@ The separate ED cursor tests on xterm 412 can check line width even if the doubl
 
 Kitty and tmux can give an incorrect cursor report at the right edge. A fresh instance can still demonstrate delayed wrapping for the dependent cursor motion, rendition, insertion, reset and margin tests. The runner measures X, Y and a cursor over X in the middle of the screen. At column 80, the cursor over X must look identical. After Y, the screen must show X at the edge, Y at the start of the following row and a cursor in column 2. The cleared screen gives the cursor reference. Every other cell must be blank in each picture. Only then does the test start. All its original cursor reports and grid checks still apply.
 
+WezTerm can report column 80 while a letter written after a jump to column 999 is invisible. Before a dependent reset or editing case, the runner tests the actual cursor addresses in a fresh window. It draws a reference X, repeats the case’s jumps and draws an X at each destination. A jump to row 99 must land on row 24. When the test moves left immediately after jumping past the right edge, the marker must land in the expected column after that move. The runner checks all the other cells and the cleared screen before it starts the case or its reset timer. A case that needs a direct write past the right edge stays blocked. The column overflow failure remains in the comparison.
+
 For the downloaded hollow box, seeing the same exclamation mark with a gap above its dot before, during and after the change disproves the requested shape. An unfamiliar shape stays inconclusive.
 
 These measurements appear in the comparisons and scorecards. The original captures and their status against a separately approved regression picture stay intact.

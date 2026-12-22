@@ -2395,6 +2395,85 @@
         (true (search (t::encode-form '(:text "X")) (t::result-transcript result)))
         (true (search (t::encode-form '(:csi "6" #\n)) (t::result-transcript result)))))))
 
+(define-test cursor-placement-control
+  :parent runner
+  (let* ((catalog (t::load-catalog (t::system-root)))
+         (outcomes (make-hash-table :test #'equal))
+         (name "dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin")
+         (entry (t::selected-case-entry catalog "dec-vt100" name))
+         (probe '(:geometry (24 80) :da1 "?65c"))
+         (black (t::pixel-image-rgba (t::solid-pixel-image 10 19 '(0 0 0 255))))
+         (cursor (t::pixel-image-rgba (t::solid-pixel-image 10 19 '(82 173 112 255))))
+         (x (copy-seq black)))
+    (setf (gethash t::*cup-clamp-behaviour* outcomes) :fail
+          (gethash "ecma-48/reports/cpr-reply" outcomes) :pass
+          (gethash "dec-vt100/cursor/cuu-stops-at-top-margin" outcomes) :pass
+          (gethash "ecma-48/cursor/cup" outcomes) :pass
+          (aref x 8) 128)
+    (labels ((plan (id)
+               (t::placement-control-p
+                (t::selected-case-entry catalog (subseq id 0 (position #\/ id)) id :include-draft t)
+                outcomes))
+             (frame (&rest samples)
+               (let ((tiles (make-array 1920 :initial-element black)))
+                 (loop for (i value) on samples by #'cddr do (setf (svref tiles i) value))
+                 tiles))
+             (exercise (ready)
+               (let* ((session (make-fake-session :da1 "?65c"))
+                      (test (first (t::resolved-tests entry)))
+                      (t::*placement-view* (t::make-cursor-view :session session)))
+                 (false (t::unmet-assumption (t::resolved-behaviour entry) outcomes))
+                 (with-test-function (t::confirm-placements
+                                      (lambda (view positions)
+                                        (is eq t::*placement-view* view)
+                                        (is equal '((1840 (:csi "99;1" #\H))) positions)
+                                        ready))
+                   (with-test-function (t::session-finish-case (lambda (s) (declare (ignore s)) t))
+                     (t::reset-then-run-case session test probe t nil))))))
+      (is equal '((1840 (:csi "99;1" #\H))) (plan name))
+      (dolist (id '("dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears"
+                    "dec-vt100/reset/ris-reply-timing#delayed"
+                    "dec-vt100/reset/ris-reply-timing#immediate-control"
+                    "dec-vt100/reset/ris-reply-timing#demo"
+                    "dec-vt102/edit/dch-clamps-at-line-end#past-line-end"
+                    "dec-vt102/edit/dch-clamps-at-line-end#demo"
+                    "dec-vt102/edit/irm-drops-characters-past-right-edge#demo"))
+        (true (plan id)))
+      (let* ((markers (plan "dec-vt100/reset/ris-resets-margins-and-origin-mode#demo"))
+             (pages (t::placement-pages markers)))
+        (is = 2 (length pages))
+        (is = (length markers) (reduce #'+ pages :key #'length))
+        (dolist (page pages)
+          (is = (length page) (length (remove-duplicates page :key #'first)))
+          (true (assoc 1840 page))))
+      (true (assoc 235 (plan "dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge")))
+      (true (assoc 237 (plan "dec-vt102/edit/dch-clamps-at-line-end#near-right-edge")))
+      (false (plan "dec-vt102/edit/irm-drops-characters-past-right-edge#full-line"))
+      (false (plan "dec-vt100/modes/deccolm-selects-column-count#reset-gives-80"))
+      (dolist (command '((:csi "3;999" #\H) (:csi "22;81" #\H) (:csi "25;1" #\H)
+                         (:csi "?69" #\h) (:csi "24;1" #\f) (:esc "7") (:csi "0;1" #\H)))
+        (let ((test (t::copy-ttest-case (first (t::resolved-tests entry)))))
+          (push (list :send command) (t::ttest-case-steps test))
+          (false (t::placement-plan test))))
+      (is equal t::*cup-clamp-behaviour* (t::unmet-assumption (t::resolved-behaviour entry) outcomes))
+      (setf (gethash "ecma-48/reports/cpr-reply" outcomes) :fail)
+      (false (plan name))
+      (setf (gethash "ecma-48/reports/cpr-reply" outcomes) :pass)
+      (let ((reference (frame 81 cursor 167 x)) (placed (frame 81 cursor 1840 x)) (cleared (frame 0 cursor)))
+        (true (t::placement-pictures-p (plan name) reference placed cleared))
+        (dolist (wrong (list (frame) (frame 81 cursor) (frame 81 cursor 1841 x)
+                             (frame 81 cursor 1840 x 167 x) (frame 1840 x 80 cursor)))
+          (false (t::placement-pictures-p (plan name) reference wrong cleared)))
+        (false (t::placement-pictures-p (plan name) reference placed (frame 0 cursor 1840 x)))
+        (false (t::placement-pictures-p (plan name) (frame 81 cursor) (frame 81 cursor) cleared)))
+      (let ((blocked (exercise nil)))
+        (is eq :unobservable (t::result-outcome blocked))
+        (true (t::assumption-note-p (t::result-note blocked)))
+        (false (search (t::encode-form '(:csi "5;10" #\r)) (t::result-transcript blocked))))
+      (let ((run (exercise t)))
+        (true (search (t::encode-form '(:csi "5;10" #\r)) (t::result-transcript run)))
+        (true (search (t::encode-form '(:csi "6" #\n)) (t::result-transcript run)))))))
+
 (define-test erased-line-width
   :parent runner
   (let* ((catalog (t::load-catalog (t::system-root)))

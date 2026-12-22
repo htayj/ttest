@@ -1010,6 +1010,9 @@
                         ("kitty" "cursor-grid-wrap-waiting-2" :wrap-waiting)
                         ("tmux-in-xterm" "cursor-grid-wrap-advanced-3" :wrap-advanced)
                         ("tmux-in-xterm" "cursor-grid-wrap-cleared-4" :wrap-cleared)
+                        ("wezterm" "cursor-grid-placement-reference-1" :placement-reference)
+                        ("wezterm" "cursor-grid-placement-targets-2" :placement-targets)
+                        ("wezterm-kitty-keyboard" "cursor-grid-placement-cleared-3" :placement-cleared)
                         ("common-term" "cursor-grid-before-4" :cursor-before)
                         ("alacritty" "cursor-grid-after-5" :cursor-after)))
         (destructuring-bind (subject name role) sample
