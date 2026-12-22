@@ -3588,7 +3588,8 @@
          (true (search "printer byte observation is unavailable" (t::result-note result)))
          (is eq :no-report-route (first (t::effective-unobservable-reason result)))
          (is eq :printer (t::unobservable-class (t::effective-unobservable-reason result)))
-         (is equal "the test could not read the bytes sent to the printer" (t::unobservable-reason-text result))))
+         (is equal "The test could not monitor printer output. The screen alone cannot show which bytes went to the printer."
+             (t::unobservable-reason-text result))))
      :print-format :st :session-class 't::iofile-print-session)))
 
 (define-test print-route-st-and-urxvt-selected-cases-over-control-socket
