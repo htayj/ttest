@@ -522,6 +522,8 @@
                  (string-right-trim " " (coerce (loop for col from 1 to 80 collect
                                                  (or (car (fake-cell fake row col)) #\Space))
                                                'string)))))
+    (when (and (eq fault :printer-preserves-screen) (= index 4))
+      (setf (first rows) "EARLIER" (second rows) ""))
     (when (and (eq fault :selective-match) (= index 3))
       (setf (third rows) "a CD" (fourth rows) "gh"))
     (when (eq fault :pending-wrap)
@@ -536,6 +538,7 @@
                     (if (eq fault :reused-request) "1234567890abcdef" (t::print-nonce))))
            (raw (ecase (first observer)
                  ((:alacritty :rio) (format nil "~{~A~^~%~}" rows))
+                 (:foot (string-right-trim '(#\Newline) (format nil "~{~A~^~%~}" rows)))
                  (:kitty (if (eq fault :pending-wrap)
                              (kitty-text-fixture rows 6 81)
                              (kitty-text-fixture rows (fake-row fake) (fake-col fake))))
@@ -662,7 +665,7 @@
     (let* ((catalog (or *pane-catalog* (setf *pane-catalog* (t::load-catalog (t::system-root)))))
            (run (t::run-selected-case
                  catalog (if (eq terminal :vt100) "terminal-simulator-vt100" (string-downcase (symbol-name terminal)))
-                 standard session id
+                 standard session id :include-draft t
                  :prerequisite-outcomes '(("ecma-48/cursor/cup" . :pass))
                  :run-id "2026-12-19T000000Z-f1f1" :catalog-rev "test" :nixpkgs "test"
                  :e2e (unless (eq fault :no-pin) '(:source-hash "test"))
@@ -671,12 +674,14 @@
                                     :package-store (unless (eq fault :package)
                                                      (case terminal
                                                        (:common-term "test-store")
+                                                       (:foot "/nix/store/6zh8ihkd4986785dlhgvi1rpq3402c9d-foot-1.28.0")
                                                        (:vt100 "/nix/store/1x9g4gm9kd2ki3sx7msvz00h9n9xnlwy-terminal-simulator-flat-0-unstable-2024-03-03")
                                                        ((:alacritty :rio)
                                                         (third (find terminal t::*selection-text-pins* :key #'second)))
                                                        (t (second (assoc terminal t::*link-pins*))))))
                  :semantic-config (unless (eq fault :no-socket)
                                     (case terminal
+                                      (:foot '(:terminal-flags (:text-reader :pipe-visible)))
                                       (:common-term
                                        '(:terminal-flags (:text-reader :feed-done)
                                          :render-policy (:terminal-package (:program "common-term" :store "test-store"))))
@@ -1977,6 +1982,28 @@
                       (:send (:csi "5" #\i) (:bytes 27 91 72) (:csi "4" #\i))))
         (false (letters send body))))
     (false (t::printer-screen-letters (list send read)))))
+
+(define-test printer-independent-native-screen :parent runner
+  (let ((catalog (or *pane-catalog* (setf *pane-catalog* (t::load-catalog (t::system-root))))))
+    (dolist (slug '("scored" "demo"))
+      (let* ((id (concatenate 'string "dec-vt102/printer/mc-four-resumes-display#" slug))
+             (entry (t::selected-case-entry catalog "dec-vt102" id :include-draft t))
+             (case (first (t::resolved-tests entry))))
+        (dolist (term '(:xterm :st :urxvt :tmux :contour :ghostty))
+          (false (t::native-text-case-p entry case term)))
+        (dolist (term '(:kitty :wezterm :foot :common-term :vt100 :alacritty :rio))
+          (true (t::native-text-case-p entry case term))
+          (multiple-value-bind (result reads) (selected-text-result term nil "dec-vt102" id)
+            (is eq :fail (t::result-outcome result))
+            (is equal '(:grid (:row 1 "RAWLIER") (:row 2 "")) (t::result-observed result))
+            (is = 4 reads))
+          ;; With the display unchanged, only a printer could confirm
+          ;; the data went to the right place.
+          (dolist (fault '(:printer-preserves-screen :stale :persistent-refusal))
+            (let ((result (selected-text-result term fault "dec-vt102" id)))
+              (is eq :unobservable (t::result-outcome result))
+              (when (eq fault :printer-preserves-screen)
+                (is eq :printer (first (t::result-observed result)))))))))))
 
 (define-test printer-screen-images :parent runner
   (let* ((session (make-fake-session)) (frame (cursor-test-image :blank))

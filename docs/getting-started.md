@@ -215,6 +215,8 @@ For a limited set of origin mode tests, the runner can also locate a steady curs
 
 A printer test needs separate evidence for the printed bytes and the screen. When xterm, st or rxvt-unicode has a printer sink and no calibrated checksum, the runner can read plain ASCII rows from two stable pictures. A fresh chart identifies every printable character, including the characters the cursor can cover. The pictures must agree in all 1,920 cells. This reader issues no Media Copy commands and cannot read attributes or graphics.
 
+A calibrated text copy can also check the display before printer-controller mode and after it ends. If printer data overwrites the screen, the display check fails even on a terminal without a printer sink. An unchanged screen leaves printer delivery inconclusive until the runner can read the printed bytes.
+
 In Alacritty, Rio, Foot and Kitty, a screen copy can replace several blank cells with a single tab. The rxvt-unicode screen printer can do this too. For plain ASCII tab tests, the runner uses calibrated pictures to locate physical columns. Every copied character must match the image. A tab must cover at least one blank and cannot cross a printed character or a row boundary. This works even when a program sets its own tab stops.
 
 Kitty’s socket also reports the cursor, which must agree with the picture. Foot omits empty rows at the bottom, so the reader checks every cell in those rows against the blank reference. Rio can draw part of an `R` or `w` in the following cell. Its calibration checks every printable character after each of those two letters and after a space.

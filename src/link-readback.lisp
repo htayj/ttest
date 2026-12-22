@@ -4,7 +4,7 @@
                 native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes
                 show-observation-arguments-p vt100-grid-frame tab-selection-view read-tab-selection
                 xterm-print-encoding parse-xterm-graphics-print calibrate-xterm-view xterm-verified-print
-                printer-screen-view printer-screen-reading))
+                printer-screen-letters printer-screen-view printer-screen-reading))
 
 (defvar *xterm-print-view* nil)
 (defvar *native-sgr-probe* nil)
@@ -616,7 +616,11 @@
                     (every (lambda (c) (eq :cell (first c))) (rest (assoc :expect-grid steps)))))
            (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)
            (eq (caar steps) :send)
-           (every #'eligible steps) (plusp reads)))))
+           (or (and (every #'eligible steps) (plusp reads))
+               ;; Read the screen outside printer-controller mode only.
+               ;; These observers never send Media Copy or read the sink.
+               (and (member adapter '(:alacritty :rio :foot :kitty :wezterm :common-term :vt100))
+                    (printer-screen-letters steps)))))))
 
 (defun selected-text-observer (subject entry cap probe environment semantic-config)
   (let* ((selection (rest (assoc subject *selection-text-pins* :test #'equal)))
