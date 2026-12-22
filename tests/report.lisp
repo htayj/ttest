@@ -586,6 +586,16 @@
             (mapcar (lambda (entry) (getf entry :card)) scored))
         (is equal "results/xterm-102/" (getf (second scored) :directory))))))
 
+(define-test verified-mode-exclusions-and-prerequisite-skips
+  :parent "report"
+  (let ((skip (t::make-matrix-observation :state :prerequisite))
+        (plain (t::make-matrix-observation :state :not-applicable))
+        (detected (t::make-matrix-observation :state :not-applicable :mode-exclusion t))
+        (measured (t::make-matrix-observation :state :executed)))
+    (true (t::matrix-prefer-observation-p detected skip))
+    (false (t::matrix-prefer-observation-p plain skip))
+    (true (t::matrix-prefer-observation-p measured detected))))
+
 (define-test matrix-summary-counts
   :parent "report"
   (let* ((rows '((:standard "dec-vt102" :selected 5 :inapplicable 1 :not-applicable 1

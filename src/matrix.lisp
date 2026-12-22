@@ -14,7 +14,7 @@
   (groups (make-id-table)) (pins (make-id-table)))
 
 (defstruct matrix-observation
-  standard run path kind state outcome reason required-row paired-row detail)
+  standard run path kind state outcome reason required-row paired-row mode-exclusion detail)
 
 ;; The report can display the exact observations behind a count without
 ;; holding on to a run, its transcript or its terminal configuration.
@@ -248,6 +248,9 @@
            ((and (matrix-observation-required-row item)
                  (eq :pair (matrix-observation-kind item))) 4)
            (t 3)))
+    ;; A direct, verified exclusion can replace a prerequisite skip.
+    ;; It never displaces an execution or crosses the target boundary.
+    (:not-applicable (if (matrix-observation-mode-exclusion item) 2 0))
     (:unobserved 2) (:prerequisite 1) (t 0)))
 
 (defun matrix-prefer-observation-p (new old)
@@ -300,6 +303,19 @@
                    (uiop:string-prefix-p "cursor image calibration failed: " part))
             return (format nil "absolute cursor unavailable: ~A" part))))
 
+(defun matrix-mode-exclusion-p (entry run repeat result)
+  (let* ((behaviour (resolved-behaviour entry))
+         (detection (behaviour-detection behaviour))
+         (note (and (not (behaviour-required behaviour))
+                    (eq :not-applicable (result-outcome result))
+                    (recorded-mode-absence result detection (run-probe run)))))
+    (and note (equal note (result-note result))
+         (or (not repeat)
+             (let ((peer (find (result-test-id result) (run-results repeat) :key #'result-test-id :test #'equal)))
+               (and peer (eq :not-applicable (result-outcome peer))
+                    (equal note (result-note peer))
+                    (equal note (recorded-mode-absence peer detection (run-probe repeat)))))))))
+
 (defun matrix-observe-case (index target entry run repeat kind candidate result)
   (let* ((shown (reviewed-scorecard-result result candidate))
          (test (result-test-id result))
@@ -312,6 +328,8 @@
            (make-matrix-observation
             :standard standard :run (run-id run) :kind kind :path (getf candidate :path)
             :state state
+            :mode-exclusion (and (eq state :not-applicable)
+                                 (matrix-mode-exclusion-p entry run repeat result))
             :required-row (not (null (matrix-required-row entry test)))
             :paired-row (matrix-paired-row-p entry test run repeat)
             :reason (or (matrix-skipped-grid-note shown)

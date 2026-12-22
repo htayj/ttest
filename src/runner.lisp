@@ -1223,6 +1223,11 @@
 (defun xtgettcap-request (capability)
   (list :dcs (format nil "+q~{~2,'0X~}" (map 'list #'char-code capability))))
 
+(defun absent-mode-note (number status)
+  (when (member status '(0 4))
+    (format nil "detection: DECRQM says ?~D is ~A (~D)" number
+            (mode-state-words (cdr (assoc status *mode-state-codes*))) status)))
+
 (defun detection-absent (session detection env)
   (when (detection-problem detection)
     (step-fail "~A" (detection-problem detection)))
@@ -1232,10 +1237,7 @@
       (case kind
         (:decrqm
          (when (member :decrqm (env-routes env))
-           (let ((ps (query-mode session (list :dec argument))))
-             (when (member ps '(0 4))
-               (format nil "detection: DECRQM says ?~D is ~A (~D)" argument
-                       (mode-state-words (cdr (assoc ps *mode-state-codes*))) ps)))))
+           (absent-mode-note argument (query-mode session (list :dec argument)))))
         (:da1-feature
          (let ((parameters (da1-parameters (env-probe env))))
            (when (and parameters (not (member argument (rest parameters))))
@@ -2285,6 +2287,58 @@
                 (append (ttest-case-setup case) (ttest-case-steps case))))
         tests))
 
+(defun recorded-mode-absence (result detection probe)
+  ;; The complete transaction must consist of the declared mode query,
+  ;; one negative reply and the DA1 delivery check. Check the bytes too,
+  ;; since a decoder can discard an invalid or incomplete control.
+  (when (and (consp detection) (eq :decrqm (first detection))
+             (not (detection-problem detection)) (eq :answered (getf probe :decrqm))
+             (not (result-leaked result))
+             (= 2 (count :tx (result-io result) :key (lambda (io) (getf io :direction))))
+             (notany (lambda (io) (getf io :cleanup)) (result-io result)))
+    (let* ((number (second detection))
+           (request (mode-request-form (list :dec number)))
+           (answer (fenced-report-bytes result probe request)))
+      (loop for status in '(0 4)
+            when (equalp answer (encode-form (list :csi (format nil "?~D;~D$" number status) #\y)))
+              return (absent-mode-note number status)))))
+
+(defun run-blocked-behaviour (session entry probe assumed outcome &key selected)
+  ;; Page memory, for example, can be ruled out by DECRQM even on a
+  ;; terminal whose extended cursor report lacks the page number. Never
+  ;; run setup, explicit :detect steps or the assertion on that basis.
+  (let ((detection (behaviour-detection (resolved-behaviour entry))))
+    (when (and (member outcome '(:fail :deviant :unsupported :unobservable :refused-by-policy :not-applicable))
+               (consp detection) (eq :decrqm (first detection)) (not (detection-problem detection))
+               (not (explicit-detect-p (resolved-tests entry)))
+               (not (resolved-context entry))
+               (getf probe :da1) (eq :answered (getf probe :decrqm))
+               (member :decrqm (session-routes session probe))
+               (not (session-pending session)) (not (session-outstanding session))
+               (not (session-stale-replies session)) (not (session-input-transaction session))
+               (input-parser-complete-p (session-decoder session))
+               ;; A preceding case may have sent restore bytes. Finish
+               ;; those before starting a new, independent transcript.
+               (or (null (session-unanswered session))
+                   (multiple-value-bind (prior seen) (session-query session nil :all-controls t)
+                     (and seen (null prior) (null (session-pending session))
+                          (input-parser-complete-p (session-decoder session))))))
+      (session-clear-transcript session)
+      (multiple-value-bind (replies seen)
+          (session-query session (list (mode-request-form (list :dec (second detection))))
+                         :sentinel :da1 :all-controls t)
+        (when (and seen (= 1 (length replies)) (not (session-pending session)))
+          (let* ((receipt (make-result :io (session-ordered-io session)))
+                 (note (recorded-mode-absence receipt detection probe)))
+            (when note
+              (return-from run-blocked-behaviour
+                (values (absent-feature-results session entry probe note) probe))))))))
+  (if selected
+      (values (skipped-results (resolved-tests entry) :unobservable
+                               (assumption-note assumed outcome) (blocked-reason assumed outcome))
+              probe)
+      (run-unobservable-behaviour session entry probe assumed outcome)))
+
 (defun run-cases (session entry probe detection)
   (let ((behaviour (resolved-behaviour entry))
         (results '()))
@@ -2358,7 +2412,7 @@
           (cond (inapplicable
                  (values (skipped-results tests :not-applicable inapplicable) probe))
                 (assumed
-                 (run-unobservable-behaviour session entry probe assumed assumed-outcome))
+                 (run-blocked-behaviour session entry probe assumed assumed-outcome))
                 ((below-min-version-p behaviour version)
                  (values (skipped-results tests :not-applicable
                                           (format nil "subject version ~A is below :min-version ~A"
@@ -2540,9 +2594,7 @@
            (unmet (find-if (lambda (id) (not (eq :pass (gethash id outcomes))))
                           (behaviour-assumes behaviour)))
            (results (if unmet
-                        (skipped-results (resolved-tests entry) :unobservable
-                                         (assumption-note unmet (gethash unmet outcomes))
-                                         (blocked-reason unmet (gethash unmet outcomes)))
+                        (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)
                         (run-behaviour session entry probe outcomes
                                        (resolve-subject-version catalog subject) subject))))
       (dolist (result results)
