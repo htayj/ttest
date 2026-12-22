@@ -306,6 +306,11 @@ table.matrix { border-collapse: separate; border-spacing: 0; font-size: 0.9rem; 
 .test-results td:first-of-type { min-width: 6rem; }
 .test-results td:last-child { min-width: 6rem; }
 .test-results td span { font-weight: 600; }
+.test-results tbody th a[href], .test-results td a[href^=\"#t-\"] {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
 .test-results .test-passed { color: var(--pass-fg); }
 .test-results .test-failed { color: var(--fail-fg); }
 .test-results .test-unsupported { color: var(--warn-fg); }

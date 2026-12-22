@@ -754,10 +754,9 @@
             (true (search "1 of 6 applicable tests passed" (second page)))
             (true (search "Failed · expected row 3, received row 1" (second page)))
             (true (search "[2 not applicable](#tests-excluded)" (second page)))
-            (true (search (format nil "Required check [Fixture cursor jump](#~A) failed" result-id) (second page)))
-            (true (search (format nil "Required check <a href=\"#~A\">Fixture cursor jump</a> failed" result-id)
-                          (third page)))
-            (true (search "The linked result is from a different run" (second page)))
+            (let ((label "Required check failed. The linked result is from a different run. "))
+              (true (search (format nil "~A[Fixture cursor jump](#~A)" label result-id) (second page)))
+              (true (search (format nil "~A<a href=\"#~A\">Fixture cursor jump</a>" label result-id) (third page))))
             (let* ((same (record "local" :executed :fail))
                    (blocked (t::matrix-test-observation (sixth tests)))
                    (id "ecma-48/cursor/cup")
@@ -771,7 +770,7 @@
               ;; The only available result now contradicts the recorded reason.
               (setf (gethash (t::comparison-test-key other) index) line)
               (let ((changed (t::prerequisite-link (list :tests (list hit other)) id :unsupported blocked index)))
-                (true (search (format nil "](#~A) was unsupported at the time. The linked test now shows “Failed”"
+                (true (search (format nil "Required check was unsupported at the time. The linked test now shows “Failed”. [Fixture cursor jump](#~A)"
                                       result-id)
                               (t::render-markdown-inlines changed #'identity)))))
             (true (search "[VT102](../../../results/xterm-102/dec-vt102.card.md#ecma-48-cursor-cup)" (second page)))

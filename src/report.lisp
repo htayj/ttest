@@ -3801,11 +3801,7 @@
   (let* ((test (prerequisite-test row id outcome blocked))
          (line (when test (gethash (comparison-test-key test) index)))
          (record (and test (matrix-test-observation test))))
-    (inlines "Required check "
-             (cond (line (list :link (format nil "#~A" (compared-test-result-anchor line))
-                               (compare-row-title (matrix-test-entry test))))
-                   (test (test-behaviour-link test))
-                   (t (list :code id)))
+    (inlines "Required check"
              (case outcome
                (:fail " failed")
                (:unsupported " was unsupported")
@@ -3819,7 +3815,12 @@
                       (format nil " at the time. The linked test now shows “~A”"
                               (second (assoc (test-section test) *test-sections*))))
                      ((and blocked (not (same-matrix-recording-p record blocked)))
-                      ". The linked result is from a different run"))))))
+                      ". The linked result is from a different run")))
+             ". "
+             (cond (line (list :link (format nil "#~A" (compared-test-result-anchor line))
+                               (compare-row-title (matrix-test-entry test))))
+                   (test (test-behaviour-link test))
+                   (t (list :code id))))))
 
 (defun test-prerequisite-inlines (row reason record index)
   (let ((dependencies (and (stringp reason) (note-assumptions reason))))
