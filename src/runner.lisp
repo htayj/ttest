@@ -538,6 +538,26 @@
                       (outcome (if (equal clauses observed) :pass :fail)))
                  (values outcome (cons :grid observed) (cons :grid clauses) (fourth other) 2 (sixth other))))))))
 
+(defun missing-protection-reason (session env clauses route reason)
+  ;; Preserve the full reader when possible. A refused checksum or
+  ;; a failed calibration is never permission to try another route.
+  (case route
+    (:grid "native screen copy cannot show the protected attribute")
+    (:grid-attributes (transport-grid-refusal (session-transport session) clauses))
+    ((nil) (and (member :print (env-routes env)) (not (member :checksum (env-routes env))) reason))))
+
+(defun expect-erase-text (clauses missing read-text)
+  ;; A contradiction settles the test. Matching text says nothing
+  ;; about the protection flags still stored on the retained cells.
+  (multiple-value-bind (outcome observed expected note tier routes) (funcall read-text)
+    (cond ((not (member outcome '(:pass :fail)))
+           (values outcome observed expected note tier routes))
+          ((or (/= (length clauses) (length (rest observed)))
+               (not (every (lambda (c) (native-text-clause-p c nil)) (rest observed))))
+           (values :unobservable nil (cons :grid clauses) "native screen copy failed: incomplete text"))
+          (t (values (if (eq outcome :fail) :fail :unobservable)
+                     observed expected missing tier routes)))))
+
 (defun expect-grid (session arguments env)
   (unless (and arguments (every #'runner-grid-clause-p arguments))
     (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT [:attrs (ATTRIBUTE…) | :attrs-include (ATTRIBUTE…)]) or (:cursor R C) clauses, not ~S"
@@ -556,6 +576,13 @@
                  (values :no-grid nil nil
                          (format nil "cursor image calibration failed: ~A" (cursor-view-problem *cursor-view*))))))))
     (multiple-value-bind (route reason skip-outcome) (grid-step-route session clauses env)
+      (when (and (not (env-forced-routes env)) (not skip-outcome)
+                 (some #'clause-attributes-tail-p clauses) (every #'grid-clause-resolved-p clauses))
+        (let* ((plain (selective-erase-text clauses))
+               (missing (and plain (missing-protection-reason session env clauses route reason))))
+          (when (and missing (member (grid-step-route session plain env) '(:grid :print)))
+            (return-from expect-grid
+              (expect-erase-text clauses missing (lambda () (expect-grid session plain env)))))))
       (cond ((and (null route) (intersection '(:grid :checksum :print) (env-forced-routes env)))
              (values :unobservable nil (cons :grid clauses) reason))
             ((null route)

@@ -420,7 +420,9 @@
         (is eq :no-grid outcome)
         (false observed)
         (false expected)
-        (is equal "tmux capture cannot show the protected attribute: tmux keeps no such attribute" note)))))
+        (is equal "tmux capture cannot show the protected attribute: tmux keeps no such attribute" note))
+      (is eq :unobservable (pane-step session '(:expect-grid (:cell 3 3 "C" :attrs (:protected)) (:cell 3 1 "A"))))
+      (is eq :fail (pane-step session '(:expect-grid (:cell 3 3 "C" :attrs (:protected)) (:cell 3 1 " ")))))))
 
 (define-test pane-route-substitutes-for-unavailable-checksum-groups
   :parent runner

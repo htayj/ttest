@@ -432,6 +432,17 @@
         (true (some (lambda (s) (search "24 visible rows" s)) sentences))
         (false (some (lambda (s) (search "one cell at a time" s)) sentences))))))
 
+(define-test native-selective-erase-text-scope :parent runner
+  (let ((catalog (or *pane-catalog* (setf *pane-catalog* (t::load-catalog (t::system-root))))))
+    (dolist (id '("decsel-skips-protected-cells#to-end" "decsed-skips-protected-cells#demo"))
+      (let* ((entry (t::selected-case-entry catalog "dec-vt220" (concatenate 'string "dec-vt220/erase/" id)))
+             (test (first (t::resolved-tests entry))))
+        (dolist (term '(:kitty :wezterm :common-term :foot :alacritty :rio :vt100))
+          (true (t::native-text-case-p entry test term))
+          (false (t::native-sgr-case-p entry test term)))
+        (dolist (term '(:contour :ghostty :st :urxvt :xterm))
+          (false (t::native-text-case-p entry test term)))))))
+
 (define-test native-text-route-scope :parent runner
   (let ((session (make-fake-session)))
     (with-test-function (t::transport-dimensions (lambda (transport) (declare (ignore transport))
@@ -511,6 +522,8 @@
                  (string-right-trim " " (coerce (loop for col from 1 to 80 collect
                                                  (or (car (fake-cell fake row col)) #\Space))
                                                'string)))))
+    (when (and (eq fault :selective-match) (= index 3))
+      (setf (third rows) "a CD" (fourth rows) "gh"))
     (when (eq fault :pending-wrap)
       (setf (sixth rows) (format nil "~79@A#" "")))
     (when (eq fault :blank) (fill rows ""))
@@ -641,15 +654,15 @@
           (false observed)
           (is equal "the grid backend has no cursor position" note))))))
 
-(defun selected-text-result (terminal fault)
+(defun selected-text-result (terminal fault &optional (standard "ecma-48")
+                                            (id "ecma-48/edit/ich-inserts-blank-characters#by-count"))
   (multiple-value-bind (session fake)
       (make-fake-session :session-class 'text-fixture-session :da1 (if (eq terminal :kitty) "?62c" "?65c"))
     (setf (text-fixture-terminal session) fake (slot-value session 'fault) fault)
     (let* ((catalog (or *pane-catalog* (setf *pane-catalog* (t::load-catalog (t::system-root)))))
            (run (t::run-selected-case
                  catalog (if (eq terminal :vt100) "terminal-simulator-vt100" (string-downcase (symbol-name terminal)))
-                 "ecma-48" session
-                 "ecma-48/edit/ich-inserts-blank-characters#by-count"
+                 standard session id
                  :prerequisite-outcomes '(("ecma-48/cursor/cup" . :pass))
                  :run-id "2026-12-19T000000Z-f1f1" :catalog-rev "test" :nixpkgs "test"
                  :e2e (unless (eq fault :no-pin) '(:source-hash "test"))
@@ -673,6 +686,19 @@
                                       ((:alacritty :rio) '(:terminal-flags (:history 0 :cursor :steady)))
                                       (t '(:terminal-flags (:remote-control :socket-only))))))))
       (values (first (t::run-results run)) (text-fixture-reads session)))))
+
+(define-test native-selective-erase-results :parent runner
+  (dolist (term '(:kitty :wezterm :common-term :vt100 :alacritty :rio))
+    (loop for (fault expected) in '((nil :fail) (:selective-match :unobservable)
+                                    (:stale :unobservable) (:truncated :unobservable))
+          do (multiple-value-bind (result reads)
+                 (selected-text-result term fault "dec-vt220"
+                                       "dec-vt220/erase/decsel-skips-protected-cells#to-end")
+               (is eq expected (t::result-outcome result))
+               (when (member fault '(nil :selective-match))
+                 (is = 3 reads)
+                 (is eq :grid (first (t::result-observed result)))
+                 (true (search "protected attribute" (t::result-note result))))))))
 
 (define-test vt100-text-scope :parent runner
   (let* ((send '(:send (:esc "(0") (:csi "!" #\p) (:csi "3;1" #\H) (:text "qx")))

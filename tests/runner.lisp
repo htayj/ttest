@@ -444,6 +444,40 @@
       (is eq :error (t::result-outcome (run '((:expect-grid (:cell 1 "x"))))))
       (is eq :error (t::result-outcome (run '((:expect-grid))))))))
 
+(define-test selective-erase-needs-both-text-and-protection
+  :parent runner
+  (let* ((clauses '((:cell 1 1 "X" :attrs (:protected)) (:cell 1 2 " ") (:row 2 "Y")))
+         (grid (grid-from-lines '("X " "Y ") '(1 1)))
+         (session (make-gridded-session grid))
+         (step (cons :expect-grid clauses)))
+    (flet ((check (&optional (assertion step))
+             (t::run-case session (runner-case "s/g/g#case" (list assertion)) '(:geometry (2 2)))))
+      (let ((matched (check)))
+        (is eq :unobservable (t::result-outcome matched))
+        (is eq :no-attribute-readback (first (t::effective-unobservable-reason matched)))
+        (is equal '(:grid (:cell 1 1 "X") (:cell 1 2 " ") (:row 2 "Y")) (t::result-observed matched)))
+      (dolist (lines '(("  " "Y ") ("XZ" "Y ") ("X " "  ")))
+        (setf (t::grid-rows grid) (t::grid-rows (grid-from-lines lines nil)))
+        (let ((mismatch (check)))
+          (is eq :fail (t::result-outcome mismatch))
+          (is = 2 (t::result-tier mismatch))
+          (is equal '(:grid (:cell 1 1 "X") (:cell 1 2 " ") (:row 2 "Y")) (t::result-expected mismatch))
+          (true (search "protected attribute" (t::result-note mismatch)))))
+      ;; Missing data cannot supply a mismatch. An attribute reader
+      ;; can establish the full assertion and must take precedence.
+      (setf (t::grid-rows grid) #())
+      (is eq :unobservable (t::result-outcome (check)))
+      (setf (t::grid-rows grid) (t::grid-rows (grid-from-lines '("X " "Y ") nil))
+            (t::grid-attributes grid) #(#((:protected) nil) #(nil nil)))
+      (is eq :pass (t::result-outcome (check)))
+      (setf (t::grid-attributes grid) #(#(nil nil) #(nil nil)))
+      (is eq :fail (t::result-outcome (check)))))
+  (dolist (clause '((:cell 1 1 "X" :attrs (:protected :bold))
+                    (:cell 1 1 "X" :attrs-include (:protected))
+                    (:cell 1 1 "" :attrs (:protected))
+                    (:cell 1 1 "λ" :attrs (:protected))))
+    (false (t::selective-erase-text (list clause '(:row 2 ""))))))
+
 (define-test expect-grid-without-readback
   :parent runner
   (let ((session (make-fake-session)))
@@ -2780,6 +2814,8 @@
           (t::session-send session '(:csi "1\"" #\q) '(:text "P") '(:csi "0\"" #\q))
           (skipped session '(:expect-grid (:cell 3 3 "C" :attrs (:bold))) "this case set the protected attribute")
           (skipped session '(:expect-grid (:cell 3 4 "P" :attrs (:protected))) "cannot show the protected attribute")
+          (is eq :unobservable (print-route-step session '(:expect-grid (:cell 3 4 "P" :attrs (:protected)) (:cell 3 1 "A"))))
+          (is eq :fail (print-route-step session '(:expect-grid (:cell 3 4 "P" :attrs (:protected)) (:cell 3 1 " "))))
           (is eq :pass (print-route-step session '(:expect-grid (:row 3 "ABCP")))))
         (let ((session (calibrated)))
           (t::session-send session '(:csi "?6" #\h) '(:csi "?6" #\l))

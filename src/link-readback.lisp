@@ -475,6 +475,22 @@
       (:row (and (= 3 (length clause)) (readable (third clause))))
       (:cell (and (= 4 (length clause)) (readable (fourth clause)) (= 1 (length (fourth clause))))))))
 
+(defun selective-erase-text (clauses)
+  ;; Selective erase checks both the text (including cells expected to
+  ;; go blank) and stored protection. A plain copy can disprove the
+  ;; former. Never offer the copy as an attribute reader.
+  (loop with protected and plain
+        for clause in clauses
+        for cell = (cond ((and (eq (first clause) :cell)
+                               (equal (nthcdr 4 clause) '(:attrs (:protected))))
+                          (setf protected t)
+                          (subseq clause 0 4))
+                         (t (setf plain t) clause))
+        unless (and (member (first cell) '(:row :cell)) (native-text-clause-p cell nil))
+          do (return nil)
+        collect cell into text
+        finally (return (and protected plain text))))
+
 (defun native-text-vt52-form-p (form)
   ;; Cursor demos write single ASCII markers between VT52 motions.
   (let ((value (second form)))
@@ -564,7 +580,9 @@
                (case (first step)
                  (:expect-grid (incf reads)
                                (and (not reply)
-                                    (every (lambda (clause) (native-text-clause-p clause extra)) (rest step))))
+                                    (or (every (lambda (clause) (native-text-clause-p clause extra)) (rest step))
+                                        (and (not extra) (not (assoc :via steps))
+                                             (selective-erase-text (rest step))))))
                  (:via (let ((grid (assoc :grid (rest step))))
                          (and (not reply) grid (every #'eligible (rest grid)))))
                  (:send (every #'printable (rest step)))
