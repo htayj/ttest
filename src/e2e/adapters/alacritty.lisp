@@ -24,6 +24,14 @@
                                              "--title" (e2e-context-value context :window-class))
                                        (when grid '("--ref-test")) '("-e") runner-argv)
                                :files (list file) :paste :shift-insert)))
+      ;; Alacritty looks for its own entry before choosing TERM. An
+      ;; isolated display can lack the host's terminfo search path and
+      ;; silently fall back to xterm-256color. Let the terminal choose,
+      ;; then check the actual child's TERM and entry as usual.
+      (when (e2e-context-value context :x11-case-stimuli)
+        (let ((root (e2e-package-terminfo "TTEST_TERMINFO_ALACRITTY")))
+          (setf (getf spec :env)
+                (append (getf spec :env) (list (cons "TERMINFO" root) (cons "TERMINFO_DIRS" root))))))
       (when grid
         (let ((root (e2e-context-value context :work-directory)))
           (dolist (name '("alacritty.recording" "grid.json" "size.json" "config.json"))

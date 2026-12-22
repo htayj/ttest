@@ -2114,6 +2114,25 @@
            (funcall function))
       (setf (symbol-function 't::e2e-package-terminfo) terminfo))))
 
+(define-test alacritty-keyboard-terminfo :parent e2e-semantic-config
+  (call-with-policy-pins
+   (lambda ()
+     (call-with-fixture-terminfo
+      (lambda ()
+        (dolist (stimuli '(nil ((:down nil nil :tap))))
+          (with-results-directory (root)
+            (let ((context (t::make-e2e-context :work-directory root :window-class "TerminfoTest"
+                                                :config-directory (merge-pathnames "config/" root)
+                                                :x11-case-stimuli stimuli :render-profile :m3-static)))
+              (t::e2e-build-x11-policy :alacritty nil context)
+              (let* ((spec (t::e2e-launch-spec :alacritty nil context '("runner")))
+                     (env (getf spec :env))
+                     (expected (and stimuli "/nix/store/fixture-ttest_terminfo_alacritty/share/terminfo")))
+                (false (assoc "TERM" env :test #'equal))
+                (dolist (key '("TERMINFO" "TERMINFO_DIRS"))
+                  (is = (if stimuli 1 0) (count key env :key #'car :test #'equal))
+                  (is equal expected (cdr (assoc key env :test #'equal)))))))))))))
+
 (defun kr-generated-launch (root label adapter subject)
   (let* ((work (merge-pathnames (format nil "~A/" label) root))
          (context (t::make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)

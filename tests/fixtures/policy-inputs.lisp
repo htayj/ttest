@@ -245,7 +245,7 @@
    :sha256 "d694a10ed3a7e617796efb3bd371bdd173d63dbab6ceed6590bb32a9199bc2a1"
    :class :explicit :routes ("bell:acme" "dump:bell-transcript" "dump:bell-typed"))
   ("src/e2e/adapters/alacritty.lisp"
-   :sha256 "64ebb26ba5173eb9d437775841dacff7cd020a0d918ac63a6fc8299875a9b9d6"
+   :sha256 "7d455fbdaff85ce606944fadfaba79e3b973c09a113776c528670191191d3c9f"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/adapters/common-term.lisp"
    :sha256 "42c60d834e41806e42467da7e5f64d9b7e6dcf5f956330fa96fe1f1c2d9f921e"
