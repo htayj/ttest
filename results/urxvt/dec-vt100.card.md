@@ -2,7 +2,7 @@
 
 rxvt-unicode running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 25 behaviours: 11 pass, 9 fail, 5 unobservable. 3 more were measured only in part and are not counted. Of the unobservable ones: 2 blocked by another check, 3 not checked yet.
+The newest results counted 25 behaviours: 12 pass, 9 fail, 4 unobservable. 3 more were measured only in part and are not counted. Of the unobservable ones: 2 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 3 verified; 6 verified-provisional; 10 awaiting re-verification; 9 draft.</sub>
 
@@ -22,7 +22,7 @@ This card covers 25 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
 | ✅ pass | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode) | A program can set aside a band of rows as a scrolling region, so that only those rows scroll, and switch on origin mode; cursor jumps then count rows from the top of the band, and a jump past its bottom stops on its last row. |
 | ✅ pass | [Moving the cursor up stops at the top of the scrolling region](#dec-vt100-cursor-cuu-stops-at-top-margin) | When a program moves the cursor up by more rows than there are, the terminal stops it instead of wrapping around or scrolling. |
-| ❔ not checked yet | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore.<br>*The printed copy contains the text but omits the style of each character.* |
+| ✅ pass (animation not verified) | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. |
 | ✅ pass | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. |
 | ❌ fail | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
 | ✅ pass | [Arrow keys switch their reports](#dec-vt100-keyboard-decckm-selects-cursor-encoding) | The four arrow keys send cursor movements in normal mode and application reports in application mode. |
@@ -41,9 +41,9 @@ This card covers 25 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 | ✅ pass | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | A full reset makes a VT100 run its power-on self-test, and DEC's guide warns that characters arriving during it are thrown away. |
 | ✅ pass | [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Origin mode makes the screen act as if it started at the top of the scrolling region. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*The printed copy contains the text but omits the style of each character.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*The printed copy contains the text but omits the style of each character.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The printed copy contains the text but omits the style of each character.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*Not all required rows were checked.* |
 
 <a id="ecma-48-reports-cpr-reply"></a>
 
@@ -65,9 +65,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T135801Z-d07c`, primary cold run of a paired acquisition, recorded 2026-12-22T13:58:01Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c814a99ccebfc04fda54e03222fc5c91d9e0da4`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 151832bba250858d9f4a75ad81e781420234a531979d64676626fdfc4a5079bd.
+- Run `2026-12-22T160930Z-d717`, primary cold run of a paired acquisition, recorded 2026-12-22T16:09:30Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -231,36 +231,34 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-cursor-decsc-saves-graphic-rendition"></a>
 
-## ❔ Saving and restoring the text style
+## ✅ (animation not verified) Saving and restoring the text style
 
 Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. A program can therefore draw something in a different style elsewhere and return without having to remember how it was writing before.
 
 **What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Saving and restoring the text style on rxvt-unicode in an isolated X11 window (test demo)](../media/1a/1ad0c661f2c9c30e2c8b36b6ae20e185c1e3a45dfae8a3b64f017d26d0de43ad.gif)
 
 *Change seen during 4.1 seconds (target region).*
 
-**Why this could not be scored**
-
-- Test *restores-blink*: The printed copy contains the text but omits the style of each character.
-- Test *restores-reverse*: The printed copy contains the text but omits the style of each character.
-- Test *restores-plain*: The printed copy contains the text but omits the style of each character.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113121Z-8643`, single session with resets between cases, recorded 2026-12-19T11:31:21Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 069eb3360af7a0a4b9196cc6f2361dcd4f33e15880be04934b233f583a29c275.
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: Readback: screen grid attributes read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: Readback: screen grid attributes read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: Readback: screen grid attributes read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Run `2026-12-22T160930Z-d717`, primary cold run of a paired acquisition, recorded 2026-12-22T16:09:30Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: Readback: screen grid attributes
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: Readback: screen grid attributes
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: Readback: screen grid attributes
 - Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: screen print cannot show attributes on this terminal
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -833,22 +831,17 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 1 required case still lack a current result. This partial selection cannot establish a pass.
 
-**Why this could not be scored**
-
-- Test *one-sgr*: The printed copy contains the text but omits the style of each character.
-- Test *separate-sgrs*: The printed copy contains the text but omits the style of each character.
-
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ✅, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113121Z-8643`, single session with resets between cases, recorded 2026-12-19T11:31:21Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 069eb3360af7a0a4b9196cc6f2361dcd4f33e15880be04934b233f583a29c275.
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen grid attributes read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Readback: screen grid attributes read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Run `2026-12-22T160930Z-d717`, primary cold run of a paired acquisition, recorded 2026-12-22T16:09:30Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Readback: screen grid attributes
 
 </details>
 
@@ -864,22 +857,17 @@ Once a style such as reverse video is on, every character written gets it until 
 
 1 required case still lack a current result. This partial selection cannot establish a pass.
 
-**Why this could not be scored**
-
-- Test *after-cup*: The printed copy contains the text but omits the style of each character.
-- Test *after-cr-lf*: The printed copy contains the text but omits the style of each character.
-
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
-<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔</sub>
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113121Z-8643`, single session with resets between cases, recorded 2026-12-19T11:31:21Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 069eb3360af7a0a4b9196cc6f2361dcd4f33e15880be04934b233f583a29c275.
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Readback: screen grid attributes read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Readback: screen grid attributes read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Run `2026-12-22T160930Z-d717`, primary cold run of a paired acquisition, recorded 2026-12-22T16:09:30Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Readback: screen grid attributes
 
 </details>
 
@@ -895,22 +883,17 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 1 required case still lack a current result. This partial selection cannot establish a pass.
 
-**Why this could not be scored**
-
-- Test *el*: The printed copy contains the text but omits the style of each character.
-- Test *ed*: The printed copy contains the text but omits the style of each character.
-
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113121Z-8643`, single session with resets between cases, recorded 2026-12-19T11:31:21Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 069eb3360af7a0a4b9196cc6f2361dcd4f33e15880be04934b233f583a29c275.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen grid attributes read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen grid attributes read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Run `2026-12-22T160930Z-d717`, primary cold run of a paired acquisition, recorded 2026-12-22T16:09:30Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen grid attributes
 
 </details>
 
@@ -932,8 +915,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 55% (11/20) | 80% (20/25) | 25 | 11 | 9 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt100 (own) | 52.6% (10/19) | 79.2% (19/24) | 24 | 10 | 9 | 0 | 0 | 5 | 0 | 0 |
+| dec-vt100 | 57.1% (12/21) | 84% (21/25) | 25 | 12 | 9 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt100 (own) | 55% (11/20) | 83.3% (20/24) | 24 | 11 | 9 | 0 | 0 | 4 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
@@ -952,6 +935,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T160930Z-d717`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?1;2c`
+- secondary device attributes (DA2): `>85;95;0c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-22T140256Z-ada5`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
@@ -970,7 +971,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-22T135801Z-d07c`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-22T135801Z-d07c`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —
@@ -1042,7 +1043,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T113121Z-8643`: single session with resets between cases · no level limit · 13 behaviours
+- Run `2026-12-19T113121Z-8643`: single session with resets between cases · no level limit · 10 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —

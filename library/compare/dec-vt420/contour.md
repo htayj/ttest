@@ -1,14 +1,14 @@
 # contour · VT420
 
-**507 of 637 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt420.card.md)
+**508 of 637 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt420.card.md)
 
-[65 failed](#tests-failed) · [1 unsupported](#tests-unsupported) · [14 inconclusive](#tests-inconclusive) · [50 blocked](#tests-blocked) · [507 passed](#tests-passed) · [3 not applicable](#tests-excluded)
+[69 failed](#tests-failed) · [1 unsupported](#tests-unsupported) · [14 inconclusive](#tests-inconclusive) · [45 blocked](#tests-blocked) · [508 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (65)
+## Failed (69)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -18,6 +18,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-02bba76c0ad4"></a>[Making the page taller](../../dec-vt420/geometry/decslpp-sets-lines-per-page/README.md) | [`demo`](_tests-1.md#c-02bba76c0ad4) | Failed · expected the terminal to report the cursor at row 36, column 43; it reported row 24, column 43 | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-geometry-decslpp-sets-lines-per-page) |
 | <a id="t-ec63f9a92d62"></a>[Showing more lines on the screen](../../dec-vt420/geometry/decsnls-sets-lines-per-screen/README.md) | [`twenty-four-then-thirty-six`](_tests-1.md#c-ec63f9a92d62) | Failed · expected an answer like `ESC [ 3 6 ; n ; n ; n ; n " w`; it answered `ESC [ 2 4 ; 8 0 ; 1 ; 1 ; 1 " w` | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-geometry-decsnls-sets-lines-per-screen) |
 | <a id="t-4bdab72557f4"></a>[Showing more lines on the screen](../../dec-vt420/geometry/decsnls-sets-lines-per-screen/README.md) | [`demo`](_tests-1.md#c-4bdab72557f4) | Failed · expected an answer like `ESC [ 3 6 ; 8 0 ; 1 ; 1 ; 1 " w`; it answered `ESC [ 2 4 ; 8 0 ; 1 ; 1 ; 1 " w` | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-geometry-decsnls-sets-lines-per-screen) |
+| <a id="t-9fb86302c313"></a>[Setting the left and right margins](../../dec-vt420/margins/decslrm-sets-left-and-right-margins/README.md) | [`clamped-by-right-margin`](_tests-1.md#c-9fb86302c313) | Failed · expected the cursor at row 1, column 20; the cursor was at row 1, column 80 | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt420-margins-decslrm-sets-left-and-right-margins) |
+| <a id="t-061665759ec9"></a>[Setting the left and right margins](../../dec-vt420/margins/decslrm-sets-left-and-right-margins/README.md) | [`demo`](_tests-1.md#c-061665759ec9) | Failed · expected the cursor at row 8, column 20; the cursor was at row 8, column 80 | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt420-margins-decslrm-sets-left-and-right-margins) |
+| <a id="t-c606e310ea05"></a>[With origin mode, rows and columns count from the margins](../../dec-vt420/margins/cup-honours-left-right-margins/README.md) | [`clamped-at-right-margin`](_tests-1.md#c-c606e310ea05) | Failed · expected the cursor at row 1, column 20; the cursor was at row 1, column 80 | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt420-margins-cup-honours-left-right-margins) |
+| <a id="t-a3ddda58377c"></a>[With origin mode, rows and columns count from the margins](../../dec-vt420/margins/cup-honours-left-right-margins/README.md) | [`demo`](_tests-1.md#c-a3ddda58377c) | Failed · expected the cursor at row 11, column 50; the cursor was at row 24, column 80 | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt420-margins-cup-honours-left-right-margins) |
 | <a id="t-aba09a1bafda"></a>[Two ways to switch the keypad](../../dec-vt320/keyboard/decnkm-selects-keypad-encoding/README.md) | [`scored`](_tests-1.md#c-aba09a1bafda) | Failed · expected the terminal to send `ESC O q`; it sent `ESC [ F` | [VT320](../../../results/contour/dec-vt320.card.md#dec-vt320-keyboard-decnkm-selects-keypad-encoding) |
 | <a id="t-69d1312df871"></a>[Two ways to switch the keypad](../../dec-vt320/keyboard/decnkm-selects-keypad-encoding/README.md) | [`demo`](_tests-1.md#c-69d1312df871) | Failed · expected the terminal to send `ESC O q`; it sent `ESC [ F` | [VT320](../../../results/contour/dec-vt320.card.md#dec-vt320-keyboard-decnkm-selects-keypad-encoding) |
 | <a id="t-44a89be38f9c"></a>[Asking about a setting the terminal cannot report](../../dec-vt320/reports/decrqss-unknown-request-has-no-data/README.md) | [`unknown-final`](_tests-1.md#c-44a89be38f9c) | Failed · The terminal answers setting requests and identified at level 3 or higher. It answered the delivery check without sending the required empty report. | [VT320](../../../results/contour/dec-vt320.card.md#dec-vt320-reports-decrqss-unknown-request-has-no-data) |
@@ -109,18 +113,13 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (50)
+## Blocked (45)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-91e1a72efff8"></a>[Choosing to work as a VT420](../../dec-vt420/level/decscl-sixty-four-selects-level-four/README.md) | [`level-four`](_tests-1.md#c-91e1a72efff8) | Blocked · Required check was inconclusive. [Asking which terminal generation the terminal is imitating](#t-ecfc0469b5f6) | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-level-decscl-sixty-four-selects-level-four) |
 | <a id="t-4ff01ee7b923"></a>[Choosing to work as a VT420](../../dec-vt420/level/decscl-sixty-four-selects-level-four/README.md) | [`demo`](_tests-1.md#c-4ff01ee7b923) | Blocked · Required check was inconclusive. [Asking which terminal generation the terminal is imitating](#t-ecfc0469b5f6) | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-level-decscl-sixty-four-selects-level-four) |
 | <a id="t-e2844b6a9324"></a>[Setting the left and right margins](../../dec-vt420/margins/decslrm-sets-left-and-right-margins/README.md) | [`margins`](_tests-1.md#c-e2844b6a9324) | Blocked · Required check was unsupported at the time. The linked test now shows “Failed”. [Cursor reports inside a scrolling region (origin mode)](#t-d8e5b97d88c6) | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-decslrm-sets-left-and-right-margins) |
-| <a id="t-9fb86302c313"></a>[Setting the left and right margins](../../dec-vt420/margins/decslrm-sets-left-and-right-margins/README.md) | [`clamped-by-right-margin`](_tests-1.md#c-9fb86302c313) | Blocked · Required check was unsupported at the time. The linked test now shows “Failed”. [Cursor reports inside a scrolling region (origin mode)](#t-d8e5b97d88c6) | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-decslrm-sets-left-and-right-margins) |
-| <a id="t-061665759ec9"></a>[Setting the left and right margins](../../dec-vt420/margins/decslrm-sets-left-and-right-margins/README.md) | [`demo`](_tests-1.md#c-061665759ec9) | Blocked · Required check was unsupported at the time. The linked test now shows “Failed”. [Cursor reports inside a scrolling region (origin mode)](#t-d8e5b97d88c6) | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-decslrm-sets-left-and-right-margins) |
-| <a id="t-c606e310ea05"></a>[With origin mode, rows and columns count from the margins](../../dec-vt420/margins/cup-honours-left-right-margins/README.md) | [`clamped-at-right-margin`](_tests-1.md#c-c606e310ea05) | Blocked · Required check was unsupported at the time. The linked test now shows “Failed”. [Cursor reports inside a scrolling region (origin mode)](#t-d8e5b97d88c6) | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-cup-honours-left-right-margins) |
-| <a id="t-40d72fe19ba8"></a>[With origin mode, rows and columns count from the margins](../../dec-vt420/margins/cup-honours-left-right-margins/README.md) | [`counts-from-margins`](_tests-1.md#c-40d72fe19ba8) | Blocked · Required check was unsupported at the time. The linked test now shows “Failed”. [Cursor reports inside a scrolling region (origin mode)](#t-d8e5b97d88c6) | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-cup-honours-left-right-margins) |
-| <a id="t-a3ddda58377c"></a>[With origin mode, rows and columns count from the margins](../../dec-vt420/margins/cup-honours-left-right-margins/README.md) | [`demo`](_tests-1.md#c-a3ddda58377c) | Blocked · Required check was unsupported at the time. The linked test now shows “Failed”. [Cursor reports inside a scrolling region (origin mode)](#t-d8e5b97d88c6) | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-cup-honours-left-right-margins) |
 | <a id="t-0c77ffdb574f"></a>[An older operating mode does not change the VT420's identity](../../dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420) | [`vt100-mode`](_tests-1.md#c-0c77ffdb574f) | Blocked · Required check was inconclusive. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) |
 | <a id="t-afde6ce1745f"></a>[An older operating mode does not change the VT420's identity](../../dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420) | [`back-to-level-three`](_tests-1.md#c-afde6ce1745f) | Blocked · Required check was inconclusive. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) |
 | <a id="t-58759efb765a"></a>[An older operating mode does not change the VT420's identity](../../dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420) | [`demo`](_tests-1.md#c-58759efb765a) | Blocked · Required check was inconclusive. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) |
@@ -166,7 +165,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (507)
+## Passed (508)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -199,6 +198,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-a5ad5eebda12"></a>[Impossible side margins are ignored](../../dec-vt420/margins/decslrm-ignores-invalid-margins/README.md) | [`single-column`](_tests-1.md#c-a5ad5eebda12) | Passed | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) |
 | <a id="t-643a5a1c16a5"></a>[Impossible side margins are ignored](../../dec-vt420/margins/decslrm-ignores-invalid-margins/README.md) | [`wrap-unchanged`](_tests-1.md#c-643a5a1c16a5) | Passed | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) |
 | <a id="t-39cc237f783e"></a>[Impossible side margins are ignored](../../dec-vt420/margins/decslrm-ignores-invalid-margins/README.md) | [`demo`](_tests-1.md#c-39cc237f783e) | Passed | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) |
+| <a id="t-40d72fe19ba8"></a>[With origin mode, rows and columns count from the margins](../../dec-vt420/margins/cup-honours-left-right-margins/README.md) | [`counts-from-margins`](_tests-1.md#c-40d72fe19ba8) | Passed | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt420-margins-cup-honours-left-right-margins) |
 | <a id="t-bf13debccb16"></a>[Text wraps at the right margin, back to the left margin](../../dec-vt420/margins/decawm-wraps-at-right-margin/README.md) | [`wraps`](_tests-1.md#c-bf13debccb16) | Passed | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-decawm-wraps-at-right-margin) |
 | <a id="t-f090228deb0e"></a>[Text wraps at the right margin, back to the left margin](../../dec-vt420/margins/decawm-wraps-at-right-margin/README.md) | [`demo`](_tests-1.md#c-f090228deb0e) | Passed | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-decawm-wraps-at-right-margin) |
 | <a id="t-2ead01745f3f"></a>[Carriage return goes back to the left margin](../../dec-vt420/margins/cr-returns-to-left-margin/README.md) | [`inside-margins`](_tests-1.md#c-2ead01745f3f) | Passed | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt420-margins-cr-returns-to-left-margin) |
@@ -688,4 +688,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-f57748e0f289"></a>[The one-byte form of the command prefix works](../../dec-vt220/level/c1-csi-byte-starts-control-sequence/README.md) | [`cuf`](_tests-1.md#c-f57748e0f289) | Not applicable · requires eight-bit input; subject is configured for UTF-8 |  |
 | <a id="t-740dcba960e5"></a>[The one-byte form of the command prefix works](../../dec-vt220/level/c1-csi-byte-starts-control-sequence/README.md) | [`demo`](_tests-1.md#c-740dcba960e5) | Not applicable · requires eight-bit input; subject is configured for UTF-8 |  |
 
-459 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+464 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

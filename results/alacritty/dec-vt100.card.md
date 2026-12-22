@@ -2,15 +2,15 @@
 
 Alacritty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 25 behaviours: 5 pass, 10 fail, 1 unsupported, 9 unobservable. 2 more were measured only in part and are not counted. Of the unobservable ones: 7 blocked by another check, 2 not checked yet.
+The newest results counted 27 behaviours: 5 pass, 12 fail, 1 unsupported, 9 unobservable. 4 more were measured only in part and are not counted. Of the unobservable ones: 7 blocked by another check, 2 not checked yet.
 
-<sub>Verification of the rules themselves: 4 verified; 2 verified-provisional; 15 awaiting re-verification; 6 draft.</sub>
+<sub>Verification of the rules themselves: 4 verified; 5 verified-provisional; 16 awaiting re-verification; 6 draft.</sub>
 
 <sub>ttest scorecard · terminal `alacritty` 0.17.0 · standard `dec-vt100`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 25 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). 2 more were measured only in part and are not counted. The remaining 84 have not been run on Alacritty in an isolated X11 window for this card.
+This card covers 27 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). 4 more were measured only in part and are not counted. The remaining 80 have not been run on Alacritty in an isolated X11 window for this card.
 
 ## Summary
 
@@ -26,6 +26,7 @@ This card covers 25 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ⏸️ blocked by another check | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | Not scored: it relies on [“Moving the cursor up stops at the top of the scrolling region”](#dec-vt100-cursor-cuu-stops-at-top-margin), which came out fail on this terminal. |
 | ❌ fail | [Moving the cursor down stops at the bottom of the scrolling region](#dec-vt100-cursor-cud-stops-at-bottom-margin) | When a program moves the cursor down by more rows than there are, the terminal stops it instead of scrolling or wrapping around. |
 | ⏸️ blocked by another check | [A scrolling region must be at least two rows](#dec-vt100-scroll-decstbm-rejects-single-line-region), [Leaving out the region's limits means the whole screen](#dec-vt100-scroll-decstbm-defaults-to-full-screen) | Not scored: they rely on [“Moving the cursor down stops at the bottom of the scrolling region”](#dec-vt100-cursor-cud-stops-at-bottom-margin), which came out fail on this terminal. |
+| ❌ fail | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*Not all required rows were checked.* |
 | ❌ fail | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
 | ❌ fail | [Double-width lines hold half as many characters](#dec-vt100-lines-decdwl-halves-line-width) | A DEC terminal can show a whole line in characters twice as wide, for headings. |
@@ -41,6 +42,9 @@ This card covers 25 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | 🚫 unsupported | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
 | ✅ pass | [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Origin mode makes the screen act as if it started at the top of the scrolling region. |
+| ❌ fail | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*Not all required rows were checked.* |
 
 <a id="ecma-48-reports-cpr-reply"></a>
 
@@ -62,9 +66,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T134755Z-b637`, primary cold run of a paired acquisition, recorded 2026-12-22T13:47:55Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c814a99ccebfc04fda54e03222fc5c91d9e0da4`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 417015b77a1ff9b819bf0a1dd8a80e1f99c76467bb38739724756d5fea901883.
+- Run `2026-12-22T162312Z-d563`, primary cold run of a paired acquisition, recorded 2026-12-22T16:23:12Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -310,6 +314,37 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d8faa2ec41aff6c169c1a6c379429b3ccf2bd48ad0a6c6f2e95bedf35444c207.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt100-cursor-decsc-saves-graphic-rendition"></a>
+
+## ❌ Saving and restoring the text style
+
+Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. A program can therefore draw something in a different style elsewhere and return without having to remember how it was writing before.
+
+**What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
+
+*No screenshot was captured for this behaviour in this run.*
+
+1 required case still lack a current result. A measured failure already settles this rule.
+
+**What went wrong**
+
+- Test *restores-blink*: expected the cell at row 3, column 1 to hold “X”; the cell at row 3, column 1 held “X”
+
+[Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
+
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❌, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T162312Z-d563`, primary cold run of a paired acquisition, recorded 2026-12-22T16:23:12Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: Read from Alacritty's final grid after replaying the commands in the same window
 
 </details>
 
@@ -870,6 +905,88 @@ It depends on [“Moving the cursor down stops at the bottom of the scrolling re
 
 </details>
 
+<a id="dec-vt100-sgr-sgr-attributes-combine"></a>
+
+## ❌ Text styles add up
+
+With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. Turning one on does not turn another off, so a program can show a word both bold and underlined. The base VT100 without that add-on cannot display these combinations.
+
+**What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
+
+*No screenshot was captured for this behaviour in this run.*
+
+1 required case still lack a current result. A measured failure already settles this rule.
+
+**What went wrong**
+
+- Test *one-sgr*: expected the cell at row 3, column 1 to hold “A”; the cell at row 3, column 1 held “A”
+
+[Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
+
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❌, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T162312Z-d563`, primary cold run of a paired acquisition, recorded 2026-12-22T16:23:12Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Read from Alacritty's final grid after replaying the commands in the same window
+
+</details>
+
+<a id="dec-vt100-sgr-sgr-persists-across-cursor-moves"></a>
+
+## ❔ A text style stays on when the cursor moves
+
+Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. Programs that draw a highlighted block line by line depend on not having to repeat the style each time.
+
+**What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
+
+*No screenshot was captured for this behaviour in this run.*
+
+1 required case still lack a current result. This partial selection cannot establish a pass.
+
+[Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
+
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T162312Z-d563`, primary cold run of a paired acquisition, recorded 2026-12-22T16:23:12Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Read from Alacritty's final grid after replaying the commands in the same window
+
+</details>
+
+<a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
+
+## ❔ Erasing leaves plain blanks, whatever the style
+
+When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
+
+**What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
+
+*No screenshot was captured for this behaviour in this run.*
+
+1 required case still lack a current result. This partial selection cannot establish a pass.
+
+[Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
+
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T162312Z-d563`, primary cold run of a paired acquisition, recorded 2026-12-22T16:23:12Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Read from Alacritty's final grid after replaying the commands in the same window
+
+</details>
+
 ## The numbers
 
 **Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
@@ -888,8 +1005,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 31.3% (5/16) | 64% (16/25) | 25 | 5 | 10 | 0 | 1 | 9 | 0 | 0 |
-| dec-vt100 (own) | 28.6% (4/14) | 66.7% (14/21) | 21 | 4 | 9 | 0 | 1 | 7 | 0 | 0 |
+| dec-vt100 | 27.8% (5/18) | 66.7% (18/27) | 27 | 5 | 12 | 0 | 1 | 9 | 0 | 0 |
+| dec-vt100 (own) | 25% (4/16) | 69.6% (16/23) | 23 | 4 | 11 | 0 | 1 | 7 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/1, n<10) | 33.3% (1/3) | 3 | 0 | 1 | 0 | 0 | 2 | 0 | 0 |
 
@@ -909,6 +1026,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T162312Z-d563`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T140041Z-1028`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
@@ -925,7 +1058,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-22T134755Z-b637`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-22T134755Z-b637`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —

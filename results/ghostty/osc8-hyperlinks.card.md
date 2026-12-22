@@ -2,7 +2,7 @@
 
 Ghostty GUI running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 5 behaviours: 1 pass, 4 unobservable. Of the unobservable ones: 4 not checked yet.
+The newest results recorded outcomes for 5 behaviours: 5 pass.
 
 <sub>Verification of the rules themselves: 5 draft.</sub>
 
@@ -16,144 +16,116 @@ This card covers all 5 behaviours in [OSC 8 hyperlinks](../../library/README.md#
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Closing a link twice leaves ordinary text](#osc8-hyperlinks-cells-close-already-closed) | The demo closes the link setting twice, then prints X.<br>*The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.* |
-| ❔ not checked yet | [Switching directly to a different link](#osc8-hyperlinks-cells-direct-switch-changes-target) | The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting.<br>*The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.* |
-| ❔ not checked yet | [A link stops before the next letter](#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) | The demo prints a linked A, closes the link setting, and prints B immediately next to it.<br>*The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.* |
-| ❔ not checked yet | [Replacing a letter removes its old link](#osc8-hyperlinks-cells-overwrite-clears-link) | The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X.<br>*The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.* |
+| ✅ pass | [Closing a link twice leaves ordinary text](#osc8-hyperlinks-cells-close-already-closed) | The demo closes the link setting twice, then prints X. |
+| ✅ pass | [Switching directly to a different link](#osc8-hyperlinks-cells-direct-switch-changes-target) | The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting. |
+| ✅ pass | [A link stops before the next letter](#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) | The demo prints a linked A, closes the link setting, and prints B immediately next to it. |
+| ✅ pass | [Replacing a letter removes its old link](#osc8-hyperlinks-cells-overwrite-clears-link) | The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. |
 | ✅ pass | [Link instructions stay invisible](#osc8-hyperlinks-parser-st-keeps-control-text-invisible) | The demo writes A, asks for a link on B, then closes the link setting and writes C. |
 
 <a id="osc8-hyperlinks-cells-close-already-closed"></a>
 
-## ❔ Closing a link twice leaves ordinary text
+## ✅ Closing a link twice leaves ordinary text
 
 The demo closes the link setting twice, then prints X. X should be ordinary text, with no stored destination.
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-![Closing a link twice leaves ordinary text on Ghostty GUI in an isolated X11 window (test demo)](../media/ec/ec73b299f0a4fbe9ba896a5161f80902b5b7ac852dabc4edbe7adbf1636309bf.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
-- Test *demo*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
+![Closing a link twice leaves ordinary text on Ghostty GUI in an isolated X11 window (test demo)](../media/de/de627922151dfa5f29c773422c1b577e57d338d3168a99365e212772d3fe5134.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/osc8-hyperlinks/cells/close-already-closed/README.md)
 
-<sub>`osc8-hyperlinks/cells/close-already-closed` · status draft · tests `osc8-hyperlinks/cells/close-already-closed#scored` ❔, `osc8-hyperlinks/cells/close-already-closed#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/close-already-closed` · status draft · tests `osc8-hyperlinks/cells/close-already-closed#demo` ✅, `osc8-hyperlinks/cells/close-already-closed#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T140150Z-a7f7`, primary cold run of a paired acquisition, recorded 2026-12-01T14:01:50Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
-- Note from test `osc8-hyperlinks/cells/close-already-closed#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-22T165723Z-05ff`, primary cold run of a paired acquisition, recorded 2026-12-22T16:57:23Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b43ca47f6a99fe5150cdf015ec10fc95b60956ca41acec4eb532e197efcd0ae8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-direct-switch-changes-target"></a>
 
-## ❔ Switching directly to a different link
+## ✅ Switching directly to a different link
 
 The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting.
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on Ghostty GUI in an isolated X11 window (test demo)](../media/a4/a4a948962d8ce724917f38d940fb80edf40a77786baa422f02cc52de7e3bf1d0.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
-- Test *demo*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
+![Switching directly to a different link on Ghostty GUI in an isolated X11 window (test demo)](../media/bc/bc7a2f307c36ddde796b53fcbf43a1d8d6109162eefbbcdd756ebfcd84019783.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/osc8-hyperlinks/cells/direct-switch-changes-target/README.md)
 
-<sub>`osc8-hyperlinks/cells/direct-switch-changes-target` · status draft · tests `osc8-hyperlinks/cells/direct-switch-changes-target#scored` ❔, `osc8-hyperlinks/cells/direct-switch-changes-target#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/direct-switch-changes-target` · status draft · tests `osc8-hyperlinks/cells/direct-switch-changes-target#demo` ✅, `osc8-hyperlinks/cells/direct-switch-changes-target#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T140150Z-a7f7`, primary cold run of a paired acquisition, recorded 2026-12-01T14:01:50Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
-- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-22T165723Z-05ff`, primary cold run of a paired acquisition, recorded 2026-12-22T16:57:23Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b43ca47f6a99fe5150cdf015ec10fc95b60956ca41acec4eb532e197efcd0ae8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor"></a>
 
-## ❔ A link stops before the next letter
+## ✅ A link stops before the next letter
 
 The demo prints a linked A, closes the link setting, and prints B immediately next to it. A points to the reserved example address and B has no link.
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on Ghostty GUI in an isolated X11 window (test demo)](../media/4f/4fc5758d88244d9e81621c1ecfcdfb399da12f66b761b565c09f8b412af1bf4b.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
-- Test *demo*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
+![A link stops before the next letter on Ghostty GUI in an isolated X11 window (test demo)](../media/09/09e5c144919534753f085b8acb0a588e345ddee55fdc5bbc3bfaf852da6122ba.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor/README.md)
 
-<sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor` · status draft · tests `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored` ❔, `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor` · status draft · tests `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo` ✅, `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T140150Z-a7f7`, primary cold run of a paired acquisition, recorded 2026-12-01T14:01:50Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
-- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-22T165723Z-05ff`, primary cold run of a paired acquisition, recorded 2026-12-22T16:57:23Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b43ca47f6a99fe5150cdf015ec10fc95b60956ca41acec4eb532e197efcd0ae8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-overwrite-clears-link"></a>
 
-## ❔ Replacing a letter removes its old link
+## ✅ Replacing a letter removes its old link
 
 The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. B is left untouched.
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on Ghostty GUI in an isolated X11 window (test demo)](../media/39/395fd2dda2f7ecb79a0ce81f218035773bf63f1c2c8ad94a76e31ab1fc30f74f.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
-- Test *demo*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
+![Replacing a letter removes its old link on Ghostty GUI in an isolated X11 window (test demo)](../media/23/23115bd64a7893de97d8379ea5c35bf74364ecd740e8ebca45447878436b9f15.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/osc8-hyperlinks/cells/overwrite-clears-link/README.md)
 
-<sub>`osc8-hyperlinks/cells/overwrite-clears-link` · status draft · tests `osc8-hyperlinks/cells/overwrite-clears-link#scored` ❔, `osc8-hyperlinks/cells/overwrite-clears-link#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/overwrite-clears-link` · status draft · tests `osc8-hyperlinks/cells/overwrite-clears-link#demo` ✅, `osc8-hyperlinks/cells/overwrite-clears-link#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T140150Z-a7f7`, primary cold run of a paired acquisition, recorded 2026-12-01T14:01:50Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
-- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-22T165723Z-05ff`, primary cold run of a paired acquisition, recorded 2026-12-22T16:57:23Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b43ca47f6a99fe5150cdf015ec10fc95b60956ca41acec4eb532e197efcd0ae8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -205,8 +177,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| osc8-hyperlinks | — (1/1, n<10) | 20% (1/5) | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 0 |
-| osc8-hyperlinks (own) | — (1/1, n<10) | 20% (1/5) | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 0 |
+| osc8-hyperlinks | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| osc8-hyperlinks (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -223,7 +195,26 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T140150Z-a7f7`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-22T165723Z-05ff`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?62;22;52c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `ghostty 1.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- terminal's own screen copy: `:ghostty`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- For the hyperlink checks ttest asked the terminal for a text copy of its own screen (the HTML links in the window's rectangular Copy selection, read as plain data on a private X11 display). The copy carries the link stored on each cell. Before every read ttest wrote a fresh marker with its own link in the bottom-right corner, waited for the terminal to answer a query sent after it, and used the copy only if that marker and its link came back in place, so an old copy or another window's copy could not be used. The copy holds printable ASCII and links only; it does not show how a link looks on screen.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-12-01T140150Z-a7f7`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`

@@ -2,7 +2,7 @@
 
 The tmux terminal multiplexer running in the "xterm acting as a VT102" window. tmux keeps its own copy of the screen and redraws it through xterm, so these results show how tmux handles what programs send, not how xterm does.
 
-The newest results recorded outcomes for 51 behaviours: 10 pass, 23 fail, 3 unsupported, 15 unobservable. Of the unobservable ones: 12 blocked by another check, 3 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 10 pass, 23 fail, 6 unsupported, 12 unobservable. Of the unobservable ones: 12 blocked by another check.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 37 awaiting re-verification; 3 draft.</sub>
 
@@ -32,9 +32,9 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
 | ❌ fail | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. |
 | ⏸️ blocked by another check | [Erasing a block but keeping protected text](#dec-vt420-rectangles-decsera-skips-protected-cells) | Not scored: it relies on [“Selective erase of the screen spares protected text”](#dec-vt220-erase-decsed-skips-protected-cells), which came out fail on this terminal. |
-| ❔ not checked yet | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
-| ❔ not checked yet | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
-| ❔ not checked yet | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
+| 🚫 unsupported | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions. |
+| 🚫 unsupported | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number. |
+| 🚫 unsupported | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes. |
 | ❌ fail | [Inserting blank columns](#dec-vt420-edit-decic-inserts-columns) | A program can open a blank column, or several, down the whole height of the scrolling area in one request: everything to the right of the cursor column shifts right on every line at once. |
 | ❌ fail | [Deleting columns](#dec-vt420-edit-decdc-deletes-columns) | A program can remove a column, or several, down the whole height of the scrolling area in one request: everything to the right closes up on every line at once. |
 | ❌ fail | [Setting the page width to 80 or 132 columns without clearing the screen](#dec-vt420-geometry-decscpp-selects-132-columns) | A program can ask for a wide screen of 132 columns, for tables and listings with long lines, and for the usual 80 columns again afterwards. |
@@ -557,7 +557,7 @@ That in turn relies on [“Cursor reports inside a scrolling region (origin mode
 
 <a id="dec-vt420-checksum-decrqcra-echoes-request-id"></a>
 
-## ❔ Asking for a checksum of part of the screen
+## 🚫 Asking for a checksum of part of the screen
 
 A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions. Test tools use this to check what is on the screen without seeing it.
 
@@ -565,33 +565,31 @@ A program can ask the terminal for a checksum, a single number computed from the
 
 ![Asking for a checksum of part of the screen on tmux inside xterm (test demo)](../media/05/05b04822fcfa1e99e2e843a21b791e68efc3d98f8be5ce29a37b28a7fa8240bc.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *reply-shape*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Test *reply-shape*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-echoes-request-id/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-echoes-request-id` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape` ❔, `dec-vt420/checksum/decrqcra-echoes-request-id#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-echoes-request-id` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-echoes-request-id#demo` 🚫, `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112850Z-58e0`, single session with resets between cases, recorded 2026-12-19T11:28:50Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
-- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#demo`: DECRQCRA not answered
+- Run `2026-12-22T150300Z-4847`, primary cold run of a paired acquisition, recorded 2026-12-22T15:03:00Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a5d7397f4ab5058b28613f9337a307313def3e913a66f2703d11a346d50e5443.
+- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-checksum-decrqcra-same-text-same-sum"></a>
 
-## ❔ The same text gives the same checksum
+## 🚫 The same text gives the same checksum
 
 A checksum is only useful if the same screen contents always give the same number. Asked for checksums of two places on the screen that hold identical text, the terminal must report the same value for both.
 
@@ -599,35 +597,33 @@ A checksum is only useful if the same screen contents always give the same numbe
 
 ![The same text gives the same checksum on tmux inside xterm (test demo)](../media/48/48b07a204789cd0be5aa193c86fee0938cb1061afc92756485b085b37de5f916.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *equal*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *equal-with-offset*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Test *equal*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Test *equal-with-offset*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-same-text-same-sum/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-same-text-same-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-same-text-same-sum#equal` ❔, `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset` ❔, `dec-vt420/checksum/decrqcra-same-text-same-sum#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-same-text-same-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-same-text-same-sum#demo` 🚫, `dec-vt420/checksum/decrqcra-same-text-same-sum#equal` 🚫, `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112850Z-58e0`, single session with resets between cases, recorded 2026-12-19T11:28:50Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
-- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#demo`: DECRQCRA not answered
+- Run `2026-12-22T150300Z-4847`, primary cold run of a paired acquisition, recorded 2026-12-22T15:03:00Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a5d7397f4ab5058b28613f9337a307313def3e913a66f2703d11a346d50e5443.
+- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-checksum-decrqcra-one-cell-changes-sum"></a>
 
-## ❔ A single changed letter changes the checksum
+## 🚫 A single changed letter changes the checksum
 
 A checksum is only useful if it notices changes. Asked for checksums of two places on the screen whose text differs in just one letter, the terminal must report different values.
 
@@ -635,28 +631,26 @@ A checksum is only useful if it notices changes. Asked for checksums of two plac
 
 ![A single changed letter changes the checksum on tmux inside xterm (test demo)](../media/37/37c2b1a82b4074ecfd9b4b347c905a0ad75550a5e9e90906dfea464473bad5c5.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *differs*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *differs-by-blank*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Test *differs*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Test *differs-by-blank*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-one-cell-changes-sum/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-one-cell-changes-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs` ❔, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank` ❔, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-one-cell-changes-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo` 🚫, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs` 🚫, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112850Z-58e0`, single session with resets between cases, recorded 2026-12-19T11:28:50Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
-- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo`: DECRQCRA not answered
+- Run `2026-12-22T150300Z-4847`, primary cold run of a paired acquisition, recorded 2026-12-22T15:03:00Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a5d7397f4ab5058b28613f9337a307313def3e913a66f2703d11a346d50e5443.
+- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1623,8 +1617,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 27.8% (10/36) | 70.6% (36/51) | 51 | 10 | 23 | 0 | 3 | 15 | 0 | 0 |
-| dec-vt420 (own) | 4.2% (1/24) | 66.7% (24/36) | 36 | 1 | 20 | 0 | 3 | 12 | 0 | 0 |
+| dec-vt420 | 25.6% (10/39) | 76.5% (39/51) | 51 | 10 | 23 | 0 | 6 | 12 | 0 | 0 |
+| dec-vt420 (own) | 3.7% (1/27) | 75% (27/36) | 36 | 1 | 20 | 0 | 6 | 9 | 0 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (0/1, n<10) | 50% (1/2) | 2 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt102 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1638,8 +1632,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | 72.7% (8/11) | 91.7% (11/12) | 12 | 8 | 3 | 0 | 0 | 1 | 0 | 0 |
 | L2 dec-vt220 (not claimed on the wire) | — (1/2, n<10) | 66.7% (2/3) | 3 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | 4.3% (1/23) | 67.6% (23/34) | 34 | 1 | 19 | 0 | 3 | 11 | 0 | 0 |
-| cumulative L1–L4 | 27.8% (10/36) | 70.6% (36/51) | 51 | 10 | 23 | 0 | 3 | 15 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | 3.8% (1/26) | 76.5% (26/34) | 34 | 1 | 19 | 0 | 6 | 8 | 0 | 0 |
+| cumulative L1–L4 | 25.6% (10/39) | 76.5% (39/51) | 51 | 10 | 23 | 0 | 6 | 12 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1668,6 +1662,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T150300Z-4847`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 30547)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
 - Run `2026-12-22T131010Z-a18d`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
@@ -1722,7 +1734,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
-- Run `2026-12-19T112850Z-58e0`: single session with resets between cases · no level limit · 35 behaviours
+- Run `2026-12-19T112850Z-58e0`: single session with resets between cases · no level limit · 32 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`

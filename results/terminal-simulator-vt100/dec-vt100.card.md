@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 107 behaviours: 79 pass, 2 fail, 26 unobservable. Of the unobservable ones: 26 not checked yet.
+The newest results recorded outcomes for 107 behaviours: 79 pass, 3 fail, 25 unobservable. Of the unobservable ones: 25 not checked yet.
 
 <sub>Verification of the rules themselves: 25 verified; 8 verified-provisional; 62 awaiting re-verification; 12 draft.</sub>
 
@@ -115,7 +115,7 @@ This card covers 107 of the 111 behaviours in [DEC VT100 (strict; AVO optional)]
 | ✅ pass | [Moving up at the top of the region keeps the cursor there](#dec-vt100-scroll-ri-stays-on-top-margin) | Reverse index moves the cursor up one row. |
 | ✅ pass | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. |
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
-| ❔ not checked yet | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
+| ❌ fail | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
 | ❔ not checked yet | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
 | ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
 | ❌ fail | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
@@ -580,9 +580,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T094745Z-1115`, primary cold run of a paired acquisition, recorded 2026-12-21T09:47:45Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 845470c5bb2d44dd6a4cd315a0b0ac0fda59746085b27bae03230ea3666a4b62.
+- Run `2026-12-22T164443Z-bcbb`, primary cold run of a paired acquisition, recorded 2026-12-22T16:44:43Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment ab18acebe875cb778bdf5a5eb60847f76c783bb809350f7c474ee9e90e01db98.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3043,33 +3043,38 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-sgr-sgr-attributes-combine"></a>
 
-## ❔ Text styles add up
+## ❌ Text styles add up
 
 With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. Turning one on does not turn another off, so a program can show a word both bold and underlined. The base VT100 without that add-on cannot display these combinations.
 
 **What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
+Screen measurements for test one-sgr <img src="../media/1c/1c9de3faf926c8aac6e012464b0d42f0fb355d5b571c43c76c33f8d2f20c24d6.png" alt="VT100 character reference" width="240"> <img src="../media/1c/1c9de3faf926c8aac6e012464b0d42f0fb355d5b571c43c76c33f8d2f20c24d6.png" alt="VT100 character reference" width="240"> <img src="../media/7b/7b27e0b1593173a0405abb3d361b5e1d0130a2f1f62a5f8e17250495f6599959.png" alt="VT100 character reference" width="240"> <img src="../media/1c/1c9de3faf926c8aac6e012464b0d42f0fb355d5b571c43c76c33f8d2f20c24d6.png" alt="VT100 character reference" width="240"> <img src="../media/1c/1c9de3faf926c8aac6e012464b0d42f0fb355d5b571c43c76c33f8d2f20c24d6.png" alt="VT100 character reference" width="240"> <img src="../media/7b/7b27e0b1593173a0405abb3d361b5e1d0130a2f1f62a5f8e17250495f6599959.png" alt="VT100 character reference" width="240"> <img src="../media/fb/fbebf4262e5e66cbb663786cc7ec2857a74acc7318725bccfd32f620df25f486.png" alt="VT100 cursor blink" width="240"> <img src="../media/fb/fbebf4262e5e66cbb663786cc7ec2857a74acc7318725bccfd32f620df25f486.png" alt="VT100 cursor blink" width="240"> <img src="../media/01/010c315b924587acfb9d5ca561f8fbae1d8be170367506d04c3f0730651e1579.png" alt="VT100 cursor blink" width="240"> <img src="../media/fb/fbebf4262e5e66cbb663786cc7ec2857a74acc7318725bccfd32f620df25f486.png" alt="VT100 cursor blink" width="240"> <img src="../media/fb/fbebf4262e5e66cbb663786cc7ec2857a74acc7318725bccfd32f620df25f486.png" alt="VT100 cursor blink" width="240"> <img src="../media/01/010c315b924587acfb9d5ca561f8fbae1d8be170367506d04c3f0730651e1579.png" alt="VT100 cursor blink" width="240"> <img src="../media/86/86463c4e734c5900340c417c3922f96c9b515297ffe1dd645da500898ea4cb13.png" alt="VT100 cursor blink" width="240"> <img src="../media/86/86463c4e734c5900340c417c3922f96c9b515297ffe1dd645da500898ea4cb13.png" alt="VT100 cursor blink" width="240"> <img src="../media/01/010c315b924587acfb9d5ca561f8fbae1d8be170367506d04c3f0730651e1579.png" alt="VT100 cursor blink" width="240"> <img src="../media/86/86463c4e734c5900340c417c3922f96c9b515297ffe1dd645da500898ea4cb13.png" alt="VT100 cursor blink" width="240"> <img src="../media/86/86463c4e734c5900340c417c3922f96c9b515297ffe1dd645da500898ea4cb13.png" alt="VT100 cursor blink" width="240"> <img src="../media/01/010c315b924587acfb9d5ca561f8fbae1d8be170367506d04c3f0730651e1579.png" alt="VT100 cursor blink" width="240">
+
 ![Text styles add up on Genuine VT100 firmware (emulated) (test demo)](../media/ac/ac7940679f08ef7e9c1d3d50432bd2780559d90556874fe95bae189bc235f2b6.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
+**What went wrong**
+
+- Test *one-sgr*: expected the cell at row 3, column 1 to hold “A”; the cell at row 3, column 1 held “A”
+
 **Why this could not be scored**
 
-- Test *one-sgr*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
 - Test *separate-sgrs*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❌, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T152847Z-3636`, single session with resets between cases, recorded 2026-12-19T15:28:47Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T164443Z-bcbb`, primary cold run of a paired acquisition, recorded 2026-12-22T16:44:43Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment ab18acebe875cb778bdf5a5eb60847f76c783bb809350f7c474ee9e90e01db98.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen grid attributes
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum, :grid-attributes
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -3117,27 +3122,28 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
+Screen measurements for test el <img src="../media/f1/f1baa776c76ac539184ed738bcca31f64623291d627f9ef3e7f4ddcdb865c7b2.png" alt="VT100 character reference" width="240"> <img src="../media/f1/f1baa776c76ac539184ed738bcca31f64623291d627f9ef3e7f4ddcdb865c7b2.png" alt="VT100 character reference" width="240"> <img src="../media/84/8499fc7aff4a140904cf79e36384995c55be23ce2b67ef5aa52db47e93099ef1.png" alt="VT100 character reference" width="240"> <img src="../media/f1/f1baa776c76ac539184ed738bcca31f64623291d627f9ef3e7f4ddcdb865c7b2.png" alt="VT100 character reference" width="240"> <img src="../media/f1/f1baa776c76ac539184ed738bcca31f64623291d627f9ef3e7f4ddcdb865c7b2.png" alt="VT100 character reference" width="240"> <img src="../media/84/8499fc7aff4a140904cf79e36384995c55be23ce2b67ef5aa52db47e93099ef1.png" alt="VT100 character reference" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240">
+
 ![Erasing leaves plain blanks, whatever the style on Genuine VT100 firmware (emulated) (test demo)](../media/a2/a223220dcb9092017ecb72beab606f7fd87aea13c5c0287b5e5947a02a1ebc4d.png)
 
 *No screenshot was captured for this behaviour in this run.*
 
 **Why this could not be scored**
 
-- Test *el*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
 - Test *ed*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153540Z-ef21`, single session with resets between cases, recorded 2026-12-19T15:35:40Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T164443Z-bcbb`, primary cold run of a paired acquisition, recorded 2026-12-22T16:44:43Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment ab18acebe875cb778bdf5a5eb60847f76c783bb809350f7c474ee9e90e01db98.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen grid attributes
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum, :grid-attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3304,8 +3310,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 97.5% (79/81) | 75.7% (81/107) | 107 | 79 | 2 | 0 | 0 | 26 | 0 | 0 |
-| dec-vt100 (own) | 96% (48/50) | 82.0% (50/61) | 61 | 48 | 2 | 0 | 0 | 11 | 0 | 0 |
+| dec-vt100 | 96.3% (79/82) | 76.6% (82/107) | 107 | 79 | 3 | 0 | 0 | 25 | 0 | 0 |
+| dec-vt100 (own) | 94.1% (48/51) | 83.6% (51/61) | 61 | 48 | 3 | 0 | 0 | 10 | 0 | 0 |
 | ecma-48 (own) | 100% (21/21) | 65.6% (21/32) | 32 | 21 | 0 | 0 | 0 | 11 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt52 (own) | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -3326,7 +3332,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-21T094745Z-1115`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-12-22T164443Z-bcbb`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-21T094745Z-1115`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

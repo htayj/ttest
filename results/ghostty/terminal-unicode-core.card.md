@@ -2,7 +2,7 @@
 
 Ghostty GUI running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 7 behaviours: 5 pass, 1 fail, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 7 behaviours: 6 pass, 1 fail.
 
 <sub>Verification of the rules themselves: 7 draft.</sub>
 
@@ -19,7 +19,7 @@ This card covers all 7 behaviours in [Terminal Unicode Core (DEC mode 2027 graph
 | ✅ pass | [Adding accents does not advance the cursor](#terminal-unicode-core-width-clusters) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [The cluster switch reports off after disabling](#terminal-unicode-core-width-disable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
 | ✅ pass | [The cluster switch reports on after enabling](#terminal-unicode-core-width-enable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
-| ❔ not checked yet | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start.<br>*The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.* |
+| ✅ pass | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. |
 | ❌ fail | [Text presentation does not narrow a wide watch](#terminal-unicode-core-width-vs15) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [Emoji presentation expands a heart to two cells](#terminal-unicode-core-width-vs16) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [A joined emoji stays two cells wide](#terminal-unicode-core-width-zwj) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
@@ -117,34 +117,29 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="terminal-unicode-core-width-overwrite"></a>
 
-## ❔ Moving back replaces a cluster instead of extending it
+## ✅ Moving back replaces a cluster instead of extending it
 
 With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. Printing B must replace that cluster rather than adding B to the old cluster. The scored check reads the stored cell, not just the cursor advance.
 
 **What you should see:** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
 
-![Moving back replaces a cluster instead of extending it on Ghostty GUI in an isolated X11 window (test demo)](../media/bc/bc50d23da0725e54a30eb3d9aebc3650d6f4f8348cdc44d1b0dcb67242ad7d62.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.
-- Test *demo*: The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.
+![Moving back replaces a cluster instead of extending it on Ghostty GUI in an isolated X11 window (test demo)](../media/02/02ec4d9a9e7fcebae2d641b0d42a29b6f2d5cc60594ec5c92860501d2c6a8db8.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/terminal-unicode-core/width/overwrite/README.md)
 
-<sub>`terminal-unicode-core/width/overwrite` · status draft · tests `terminal-unicode-core/width/overwrite#scored` ❔, `terminal-unicode-core/width/overwrite#demo` ❔</sub>
+<sub>`terminal-unicode-core/width/overwrite` · status draft · tests `terminal-unicode-core/width/overwrite#demo` ✅, `terminal-unicode-core/width/overwrite#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T140551Z-1425`, primary cold run of a paired acquisition, recorded 2026-12-01T14:05:51Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
-- Note from test `terminal-unicode-core/width/overwrite#scored`: no route: needs one of :grid
-- Note from test `terminal-unicode-core/width/overwrite#demo`: no route: needs one of :grid
+- Run `2026-12-22T160819Z-785c`, primary cold run of a paired acquisition, recorded 2026-12-22T16:08:19Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment eeea089c1a0c6a6e554f0abe705de66b87d060484c0eec690512c1816539d945.
+- Note from test `terminal-unicode-core/width/overwrite#demo`: Readback: screen grid
+- Note from test `terminal-unicode-core/width/overwrite#scored`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -251,8 +246,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| terminal-unicode-core | — (5/6, n<10) | 85.7% (6/7) | 7 | 5 | 1 | 0 | 0 | 1 | 0 | 0 |
-| terminal-unicode-core (own) | — (5/6, n<10) | 85.7% (6/7) | 7 | 5 | 1 | 0 | 0 | 1 | 0 | 0 |
+| terminal-unicode-core | — (6/7, n<10) | 100% (7/7) | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
+| terminal-unicode-core (own) | — (6/7, n<10) | 100% (7/7) | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -269,7 +264,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T140551Z-1425`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-22T160819Z-785c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`
@@ -280,11 +275,15 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- terminal's own plain text copy: `:ghostty`
+- : `:acute`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal answers DECRQCRA checksums. Character set checks use a text copy because the stored code alone cannot identify the displayed character.
+- For the overwrite check, the screen copy must distinguish accented and plain letters beside a fresh marker. The original cell must stay identical before, during and after this check.
+- For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-11-20T191011Z-358f`: primary cold run of a paired acquisition · no level limit · 6 behaviours
 - device attributes (DA1): `?62;22;52c`

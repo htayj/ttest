@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 5 behaviours: 1 fail, 4 unobservable. Of the unobservable ones: 4 not checked yet.
+The newest results recorded outcomes for 5 behaviours: 1 fail, 4 unsupported.
 
 <sub>Verification of the rules themselves: 5 draft.</sub>
 
@@ -16,15 +16,15 @@ This card covers all 5 behaviours in [OSC 8 hyperlinks](../../library/README.md#
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Closing a link twice leaves ordinary text](#osc8-hyperlinks-cells-close-already-closed) | The demo closes the link setting twice, then prints X.<br>*The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.* |
-| ❔ not checked yet | [Switching directly to a different link](#osc8-hyperlinks-cells-direct-switch-changes-target) | The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting.<br>*The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.* |
-| ❔ not checked yet | [A link stops before the next letter](#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) | The demo prints a linked A, closes the link setting, and prints B immediately next to it.<br>*The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.* |
-| ❔ not checked yet | [Replacing a letter removes its old link](#osc8-hyperlinks-cells-overwrite-clears-link) | The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X.<br>*The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.* |
+| 🚫 unsupported | [Closing a link twice leaves ordinary text](#osc8-hyperlinks-cells-close-already-closed) | The demo closes the link setting twice, then prints X. |
+| 🚫 unsupported | [Switching directly to a different link](#osc8-hyperlinks-cells-direct-switch-changes-target) | The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting. |
+| 🚫 unsupported | [A link stops before the next letter](#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) | The demo prints a linked A, closes the link setting, and prints B immediately next to it. |
+| 🚫 unsupported | [Replacing a letter removes its old link](#osc8-hyperlinks-cells-overwrite-clears-link) | The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. |
 | ❌ fail | [Link instructions stay invisible](#osc8-hyperlinks-parser-st-keeps-control-text-invisible) | The demo writes A, asks for a link on B, then closes the link setting and writes C. |
 
 <a id="osc8-hyperlinks-cells-close-already-closed"></a>
 
-## ❔ Closing a link twice leaves ordinary text
+## 🚫 Closing a link twice leaves ordinary text
 
 The demo closes the link setting twice, then prints X. X should be ordinary text, with no stored destination.
 
@@ -32,33 +32,31 @@ The demo closes the link setting twice, then prints X. X should be ordinary text
 
 ![Closing a link twice leaves ordinary text on Genuine VT100 firmware (emulated) (test demo)](../media/a4/a4ac7fde96e0744b05f15634600ff9d67f5c19566d929318caa360dc045ca198.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
-- Test *demo*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
+- Test *demo*: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
+- Test *scored*: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/close-already-closed/README.md)
 
-<sub>`osc8-hyperlinks/cells/close-already-closed` · status draft · tests `osc8-hyperlinks/cells/close-already-closed#scored` ❔, `osc8-hyperlinks/cells/close-already-closed#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/close-already-closed` · status draft · tests `osc8-hyperlinks/cells/close-already-closed#demo` 🚫, `osc8-hyperlinks/cells/close-already-closed#scored` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T144109Z-5332`, single session with resets between cases, recorded 2026-12-19T14:41:09Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `osc8-hyperlinks/cells/close-already-closed#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-22T161900Z-a1ca`, primary cold run of a paired acquisition, recorded 2026-12-22T16:19:00Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment c2c82707ddb84e62b6ce06ea0ff8cd81eb40f6d0ec6015f14490632e2d9c26a5.
+- Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
+- Note from test `osc8-hyperlinks/cells/close-already-closed#scored`: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-direct-switch-changes-target"></a>
 
-## ❔ Switching directly to a different link
+## 🚫 Switching directly to a different link
 
 The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting.
 
@@ -66,33 +64,31 @@ The demo prints A with one destination, changes directly to a second destination
 
 ![Switching directly to a different link on Genuine VT100 firmware (emulated) (test demo)](../media/b9/b95083bb5f6f6d624e480477b167ac5802b3dd8e845668be1bc77c72673e6e18.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
-- Test *demo*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
+- Test *demo*: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
+- Test *scored*: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/direct-switch-changes-target/README.md)
 
-<sub>`osc8-hyperlinks/cells/direct-switch-changes-target` · status draft · tests `osc8-hyperlinks/cells/direct-switch-changes-target#scored` ❔, `osc8-hyperlinks/cells/direct-switch-changes-target#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/direct-switch-changes-target` · status draft · tests `osc8-hyperlinks/cells/direct-switch-changes-target#demo` 🚫, `osc8-hyperlinks/cells/direct-switch-changes-target#scored` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T144109Z-5332`, single session with resets between cases, recorded 2026-12-19T14:41:09Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-22T161900Z-a1ca`, primary cold run of a paired acquisition, recorded 2026-12-22T16:19:00Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment c2c82707ddb84e62b6ce06ea0ff8cd81eb40f6d0ec6015f14490632e2d9c26a5.
+- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
+- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#scored`: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor"></a>
 
-## ❔ A link stops before the next letter
+## 🚫 A link stops before the next letter
 
 The demo prints a linked A, closes the link setting, and prints B immediately next to it. A points to the reserved example address and B has no link.
 
@@ -100,33 +96,31 @@ The demo prints a linked A, closes the link setting, and prints B immediately ne
 
 ![A link stops before the next letter on Genuine VT100 firmware (emulated) (test demo)](../media/c7/c7a388832a48490f3dae351b2f45805be8916220d0942af8a577e38e362f7aee.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
-- Test *demo*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
+- Test *demo*: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
+- Test *scored*: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor/README.md)
 
-<sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor` · status draft · tests `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored` ❔, `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor` · status draft · tests `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo` 🚫, `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T144109Z-5332`, single session with resets between cases, recorded 2026-12-19T14:41:09Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-22T161900Z-a1ca`, primary cold run of a paired acquisition, recorded 2026-12-22T16:19:00Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment c2c82707ddb84e62b6ce06ea0ff8cd81eb40f6d0ec6015f14490632e2d9c26a5.
+- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
+- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored`: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-overwrite-clears-link"></a>
 
-## ❔ Replacing a letter removes its old link
+## 🚫 Replacing a letter removes its old link
 
 The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. B is left untouched.
 
@@ -134,26 +128,24 @@ The demo paints linked AB, closes the link setting, moves back over A and replac
 
 ![Replacing a letter removes its old link on Genuine VT100 firmware (emulated) (test demo)](../media/15/15f21c5e355fba85d6a205fbb7d6d7e3322d383c3815e1b62909a0a71a7eaa6e.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
-- Test *demo*: The test could not inspect the cell’s link target. The visible text alone cannot identify a hyperlink.
+- Test *demo*: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
+- Test *scored*: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/overwrite-clears-link/README.md)
 
-<sub>`osc8-hyperlinks/cells/overwrite-clears-link` · status draft · tests `osc8-hyperlinks/cells/overwrite-clears-link#scored` ❔, `osc8-hyperlinks/cells/overwrite-clears-link#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/overwrite-clears-link` · status draft · tests `osc8-hyperlinks/cells/overwrite-clears-link#demo` 🚫, `osc8-hyperlinks/cells/overwrite-clears-link#scored` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T144109Z-5332`, single session with resets between cases, recorded 2026-12-19T14:41:09Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-22T161900Z-a1ca`, primary cold run of a paired acquisition, recorded 2026-12-22T16:19:00Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment c2c82707ddb84e62b6ce06ea0ff8cd81eb40f6d0ec6015f14490632e2d9c26a5.
+- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
+- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#scored`: The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -206,8 +198,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| osc8-hyperlinks | — (0/1, n<10) | 20% (1/5) | 5 | 0 | 1 | 0 | 0 | 4 | 0 | 0 |
-| osc8-hyperlinks (own) | — (0/1, n<10) | 20% (1/5) | 5 | 0 | 1 | 0 | 0 | 4 | 0 | 0 |
+| osc8-hyperlinks | — (0/5, n<10) | 100% (5/5) | 5 | 0 | 1 | 0 | 4 | 0 | 0 | 0 |
+| osc8-hyperlinks (own) | — (0/5, n<10) | 100% (5/5) | 5 | 0 | 1 | 0 | 4 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -224,6 +216,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T161900Z-a1ca`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:vt100`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
 - Run `2026-12-19T185519Z-062c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
@@ -242,21 +252,5 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
-- Run `2026-12-19T144109Z-5332`: single session with resets between cases · no level limit · 4 behaviours
-- device attributes (DA1): `?1;0c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 
 </details>

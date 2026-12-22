@@ -2,7 +2,7 @@
 
 WezTerm running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 51 behaviours: 22 pass, 17 fail, 2 unsupported, 10 unobservable. Of the unobservable ones: 7 blocked by another check, 3 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 22 pass, 17 fail, 2 unsupported, 3 refused-by-policy, 7 unobservable. Of the unobservable ones: 7 blocked by another check.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 37 awaiting re-verification; 3 draft.</sub>
 
@@ -33,9 +33,9 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ⏸️ blocked by another check | [Erasing a block but keeping protected text](#dec-vt420-rectangles-decsera-skips-protected-cells) | Not scored: it relies on [“Selective erase of the screen spares protected text”](#dec-vt220-erase-decsed-skips-protected-cells), which came out fail on this terminal. |
 | ❌ fail | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
 | ⏸️ blocked by another check | [An older operating mode does not change the VT420's identity](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Choosing to work as a VT420](#dec-vt420-level-decscl-sixty-four-selects-level-four) | Not scored: they rely on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal. |
-| ❔ not checked yet | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
-| ❔ not checked yet | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
-| ❔ not checked yet | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
+| 🔒 refused-by-policy | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions. |
+| 🔒 refused-by-policy | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number. |
+| 🔒 refused-by-policy | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes. |
 | ❌ fail | [Inserting blank columns](#dec-vt420-edit-decic-inserts-columns) | A program can open a blank column, or several, down the whole height of the scrolling area in one request: everything to the right of the cursor column shifts right on every line at once. |
 | ❌ fail | [Deleting columns](#dec-vt420-edit-decdc-deletes-columns) | A program can remove a column, or several, down the whole height of the scrolling area in one request: everything to the right closes up on every line at once. |
 | ❌ fail | [Setting the page width to 80 or 132 columns without clearing the screen](#dec-vt420-geometry-decscpp-selects-132-columns) | A program can ask for a wide screen of 132 columns, for tables and listings with long lines, and for the usual 80 columns again afterwards. |
@@ -568,7 +568,7 @@ It depends on [“Choosing a compatibility level also tidies up the terminal”]
 
 <a id="dec-vt420-checksum-decrqcra-echoes-request-id"></a>
 
-## ❔ Asking for a checksum of part of the screen
+## 🔒 Asking for a checksum of part of the screen
 
 A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions. Test tools use this to check what is on the screen without seeing it.
 
@@ -580,29 +580,29 @@ A program can ask the terminal for a checksum, a single number computed from the
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *reply-shape*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: WezTerm disables screen checksum requests (DECRQCRA) by default. This profile leaves that setting off.
+- Test *reply-shape*: WezTerm disables screen checksum requests (DECRQCRA) by default. This profile leaves that setting off.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-echoes-request-id/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-echoes-request-id` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape` ❔, `dec-vt420/checksum/decrqcra-echoes-request-id#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-echoes-request-id` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-echoes-request-id#demo` 🔒, `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape` 🔒</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113534Z-f87f`, single session with resets between cases, recorded 2026-12-19T11:35:34Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 39bd87a7e4bd49e233854ee5cb3df3f4db83142483568c39cd8a7325ee993902.
-- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#demo`: DECRQCRA not answered
+- Run `2026-12-22T151700Z-c4a1`, primary cold run of a paired acquisition, recorded 2026-12-22T15:17:00Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4dd3e0f449146e380d083c34b4975cc46475d09fd82d8d30c3343445edc23d2.
+- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#demo`: WezTerm's policy refuses DECRQCRA (enable\_checksum\_rectangular\_area is off)
+- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape`: WezTerm's policy refuses DECRQCRA (enable\_checksum\_rectangular\_area is off)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-checksum-decrqcra-same-text-same-sum"></a>
 
-## ❔ The same text gives the same checksum
+## 🔒 The same text gives the same checksum
 
 A checksum is only useful if the same screen contents always give the same number. Asked for checksums of two places on the screen that hold identical text, the terminal must report the same value for both.
 
@@ -614,31 +614,31 @@ A checksum is only useful if the same screen contents always give the same numbe
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *equal*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *equal-with-offset*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: WezTerm disables screen checksum requests (DECRQCRA) by default. This profile leaves that setting off.
+- Test *equal*: WezTerm disables screen checksum requests (DECRQCRA) by default. This profile leaves that setting off.
+- Test *equal-with-offset*: WezTerm disables screen checksum requests (DECRQCRA) by default. This profile leaves that setting off.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-same-text-same-sum/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-same-text-same-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-same-text-same-sum#equal` ❔, `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset` ❔, `dec-vt420/checksum/decrqcra-same-text-same-sum#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-same-text-same-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-same-text-same-sum#demo` 🔒, `dec-vt420/checksum/decrqcra-same-text-same-sum#equal` 🔒, `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset` 🔒</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113534Z-f87f`, single session with resets between cases, recorded 2026-12-19T11:35:34Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 39bd87a7e4bd49e233854ee5cb3df3f4db83142483568c39cd8a7325ee993902.
-- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#demo`: DECRQCRA not answered
+- Run `2026-12-22T151700Z-c4a1`, primary cold run of a paired acquisition, recorded 2026-12-22T15:17:00Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4dd3e0f449146e380d083c34b4975cc46475d09fd82d8d30c3343445edc23d2.
+- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#demo`: WezTerm's policy refuses DECRQCRA (enable\_checksum\_rectangular\_area is off)
+- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal`: WezTerm's policy refuses DECRQCRA (enable\_checksum\_rectangular\_area is off)
+- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset`: WezTerm's policy refuses DECRQCRA (enable\_checksum\_rectangular\_area is off)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-checksum-decrqcra-one-cell-changes-sum"></a>
 
-## ❔ A single changed letter changes the checksum
+## 🔒 A single changed letter changes the checksum
 
 A checksum is only useful if it notices changes. Asked for checksums of two places on the screen whose text differs in just one letter, the terminal must report different values.
 
@@ -650,24 +650,24 @@ A checksum is only useful if it notices changes. Asked for checksums of two plac
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *differs*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *differs-by-blank*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: WezTerm disables screen checksum requests (DECRQCRA) by default. This profile leaves that setting off.
+- Test *differs*: WezTerm disables screen checksum requests (DECRQCRA) by default. This profile leaves that setting off.
+- Test *differs-by-blank*: WezTerm disables screen checksum requests (DECRQCRA) by default. This profile leaves that setting off.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-one-cell-changes-sum/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-one-cell-changes-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs` ❔, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank` ❔, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-one-cell-changes-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo` 🔒, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs` 🔒, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank` 🔒</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113534Z-f87f`, single session with resets between cases, recorded 2026-12-19T11:35:34Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 39bd87a7e4bd49e233854ee5cb3df3f4db83142483568c39cd8a7325ee993902.
-- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo`: DECRQCRA not answered
+- Run `2026-12-22T151700Z-c4a1`, primary cold run of a paired acquisition, recorded 2026-12-22T15:17:00Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4dd3e0f449146e380d083c34b4975cc46475d09fd82d8d30c3343445edc23d2.
+- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo`: WezTerm's policy refuses DECRQCRA (enable\_checksum\_rectangular\_area is off)
+- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs`: WezTerm's policy refuses DECRQCRA (enable\_checksum\_rectangular\_area is off)
+- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank`: WezTerm's policy refuses DECRQCRA (enable\_checksum\_rectangular\_area is off)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1621,8 +1621,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 53.7% (22/41) | 80.4% (41/51) | 51 | 22 | 17 | 0 | 2 | 10 | 0 | 0 |
-| dec-vt420 (own) | 40.7% (11/27) | 75% (27/36) | 36 | 11 | 14 | 0 | 2 | 9 | 0 | 0 |
+| dec-vt420 | 53.7% (22/41) | 80.4% (41/51) | 51 | 22 | 17 | 0 | 2 | 7 | 0 | 0 |
+| dec-vt420 (own) | 40.7% (11/27) | 75% (27/36) | 36 | 11 | 14 | 0 | 2 | 6 | 0 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1636,8 +1636,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | 83.3% (10/12) | 100% (12/12) | 12 | 10 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (1/3, n<10) | 100% (3/3) | 3 | 1 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 | 42.3% (11/26) | 76.5% (26/34) | 34 | 11 | 13 | 0 | 2 | 8 | 0 | 0 |
-| cumulative L1–L4 | 53.7% (22/41) | 80.4% (41/51) | 51 | 22 | 17 | 0 | 2 | 10 | 0 | 0 |
+| L4 dec-vt420 | 42.3% (11/26) | 76.5% (26/34) | 34 | 11 | 13 | 0 | 2 | 5 | 0 | 0 |
+| cumulative L1–L4 | 53.7% (22/41) | 80.4% (41/51) | 51 | 22 | 17 | 0 | 2 | 7 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1666,6 +1666,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T151700Z-c4a1`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T131244Z-72e0`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
@@ -1816,7 +1832,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T113534Z-f87f`: single session with resets between cases · no level limit · 16 behaviours
+- Run `2026-12-19T113534Z-f87f`: single session with resets between cases · no level limit · 13 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

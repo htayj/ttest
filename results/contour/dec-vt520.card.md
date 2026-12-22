@@ -2,15 +2,15 @@
 
 Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 20 behaviours: 7 pass, 5 fail, 8 unobservable. Of the unobservable ones: 5 blocked by another check, 3 not checked yet.
+The newest results recorded outcomes for 22 behaviours: 7 pass, 7 fail, 8 unobservable. Of the unobservable ones: 5 blocked by another check, 3 not checked yet.
 
-<sub>Verification of the rules themselves: 1 verified; 17 awaiting re-verification; 2 draft.</sub>
+<sub>Verification of the rules themselves: 1 verified; 19 awaiting re-verification; 2 draft.</sub>
 
 <sub>ttest scorecard · terminal `contour` 0.8.0.9335 · standard `dec-vt520`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 20 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 221 have not been run on Contour in an isolated X11 window for this card.
+This card covers 22 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 219 have not been run on Contour in an isolated X11 window for this card.
 
 ## Summary
 
@@ -22,6 +22,8 @@ This card covers 20 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [Still identifying as a VT520 after switching to an older mode](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Switching the terminal into its VT520 (level 5) mode](#dec-vt520-level-decscl-sixty-five-selects-level-five) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
 | ✅ pass | [Identifying as a VT520](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT520 answers with 65, the code for a level 5 DEC terminal, followed by a list of numbers naming its optional features, such as 132 columns or a printer port. |
 | ✅ pass | [Asking the terminal for its model number and version](#dec-vt220-reports-da2-reply-shape) | Besides asking what kind of device the terminal is, a program can ask a second question: which model it is, which firmware version it runs and which options are fitted. |
+| ❌ fail | [Setting the left and right margins](#dec-vt420-margins-decslrm-sets-left-and-right-margins) | Once side margins are switched on, a program can choose the first and last column of the area in which text wraps and scrolls. |
+| ❌ fail | [With origin mode, rows and columns count from the margins](#dec-vt420-margins-cup-honours-left-right-margins) | In origin mode a program gives positions relative to the top-left corner of its margin area instead of the whole screen, and the cursor cannot leave that area. |
 | ❔ not checked yet | [Changing the colours of ordinary text (VT525)](#dec-vt520-colour-decac-assigns-normal-text-colours) | The colour VT525 lets a program choose which two colours ordinary text uses, the letters and the background behind them, out of its sixteen colours.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 | ❔ not checked yet | [Colours for bold, underlined or reverse text (VT525)](#dec-vt520-colour-decatc-assigns-attribute-colours) | Older terminals showed bold, underlined, blinking or reverse text in one colour.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 | ❌ fail | [Asking for the standard cursor shape](#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | A program can choose how the cursor looks: a block or an underline, blinking or steady. |
@@ -53,9 +55,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T042317Z-1020`, primary cold run of a paired acquisition, recorded 2026-12-21T04:23:17Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment c8fea22bd651fe9674c15b339415d3436f755f5f423e9353c008c8c0a868f3b9.
+- Run `2026-12-22T154707Z-7008`, primary cold run of a paired acquisition, recorded 2026-12-22T15:47:07Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment e48ca4b167c7040fc05d0cb919f53b1f9be5ffa4cd539946e63490bde7b7a87d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -124,15 +126,21 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-Screen measurements for test after-margin-clamp <img src="../media/f8/f8786461bac17fa15d0fef30907d9bc586fc668036c9f725b6a71bca941f216e.png" alt="cursor on a space" width="240"> <img src="../media/c5/c5a936d27e6084d456a792b1a3cdcaf053af5809c799da215a4eb4c3b0f79c90.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+![Cursor reports inside a scrolling region (origin mode) on Contour in an isolated X11 window (test demo)](../media/ed/ed3b162ed158ef58f32d3cb90a46fe53ecfa2647af259187ded9497b1af799f3.png)
 
-![Cursor reports inside a scrolling region (origin mode) on Contour in an isolated X11 window (test demo)](../media/9a/9af1a05280c2b653085b3ec14483ee61958adf0c1ab806bb3ee8d3a1a7e4add7.png)
+Screen measurements for test home-of-region <img src="../media/d3/d30f092688bfb0f4b41c9e2098bad07cfa6efe7fcd13d60f62f26e03632b239d.png" alt="cursor on a space" width="240"> <img src="../media/91/91b010f575c96d7bdc5dd3d14d64451d1b27da6d32aa78bd9ab8ac5caf82d2f7.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/b5/b54aee8094748e9c993da8b0c8841efd06bb1ea8aaaa9d9ed38726a1970cdb9e.png" alt="cursor on a space" width="240"> <img src="../media/ef/efac5e4d4fc6b2988f2f318128d4859564c9dc78b03518d460bef552f6588e15.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/42/42b057f0ce7cd74f4918dd73f21d8a2e6763ad2c32eaf0d8e77992e7aacdcb61.png" alt="cursor on a space" width="240"> <img src="../media/25/25bf06bffd00c2c4211985bb5a7cab0b2a6a865f84cb1238e0d1ae8eb17fc6ad.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/91/913668fcc1f198f6454144e2ff2ab769cd7bcfa31c83d003af98826b238f4673.png" alt="cursor on a space" width="240"> <img src="../media/a6/a62c728a7e6e60b3dbbafcc161a1df8629f39be8a504c3f93801a3895ead1b5c.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/86/8694d5e8d5cf0f0d7ae189fee05dcb4c180cf70f5c9988e8bd370c4537d7b9e1.png" alt="before reading the screen" width="240"> <img src="../media/86/8694d5e8d5cf0f0d7ae189fee05dcb4c180cf70f5c9988e8bd370c4537d7b9e1.png" alt="after reading the screen" width="240">
 
 **What went wrong**
 
 - Test *home-of-region*: expected the terminal to report the cursor at row 1, column 1; it answered `ESC [ - 3 ; 1 R`
 - Test *after-relative-motion*: expected the terminal to report the cursor at row 3, column 4; it answered `ESC [ - 1 ; 4 R`
-- Test *demo*: expected an answer like `ESC [ 3 ; 4 R`; it answered `ESC [ - 1 ; 4 R`
+- Test *demo*: expected the cursor at row 7, column 4; the cursor was at row 3, column 4
 
 5 behaviours on this card rely on this one and were not scored: [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [Still identifying as a VT520 after switching to an older mode](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Switching the terminal into its VT520 (level 5) mode](#dec-vt520-level-decscl-sixty-five-selects-level-five).
 
@@ -140,16 +148,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#demo` ❌</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T042317Z-1020`, primary cold run of a paired acquisition, recorded 2026-12-21T04:23:17Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment c8fea22bd651fe9674c15b339415d3436f755f5f423e9353c008c8c0a868f3b9.
+- Run `2026-12-22T154707Z-7008`, primary cold run of a paired acquisition, recorded 2026-12-22T15:47:07Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment e48ca4b167c7040fc05d0cb919f53b1f9be5ffa4cd539946e63490bde7b7a87d.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: A cursor report cannot have a negative row.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: A cursor report cannot have a negative row.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: The original demo displayed no answer because the parser discarded the negative row. The wire recording contains a malformed cursor report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -289,6 +296,83 @@ That in turn relies on [“Cursor reports inside a scrolling region (origin mode
 - Run `2026-12-19T195615Z-48c5`, single cold capture, recorded 2026-12-19T19:56:15Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
+
+</details>
+
+<a id="dec-vt420-margins-decslrm-sets-left-and-right-margins"></a>
+
+## ❌ Setting the left and right margins
+
+Once side margins are switched on, a program can choose the first and last column of the area in which text wraps and scrolls. Split-screen programs use this to keep a side panel still while the text in the rest of the screen moves.
+
+**What you should see:** Row 8 shows a row of dots between two square brackets, at columns 9 and 21. With margins set to columns 10 and 20 and origin mode on, L was sent to the first column of the margin area and R to column 99; R must stop at the right margin. So L and R sit just inside the brackets, covering the first and the last dot. If the margins were not set, L lands at the left edge of the screen and R at the far right edge, and both dots stay visible.
+
+![Setting the left and right margins on Contour in an isolated X11 window (test demo)](../media/5d/5d2b3f6bd2c58a5054d5430a3aa78d220eb20d4f2b8a849b9c1c15596a66c2c7.png)
+
+Screen measurements for test clamped-by-right-margin <img src="../media/7e/7e879adf4fe6424b4eebd9fa5fb1da86ec50274fb85c4160b7482f4b6598ed9f.png" alt="cursor on a space" width="240"> <img src="../media/44/44f7e0b359d9245b3f12398c4c168b1068d79fee1d5f0e8bffca2f6adbfda401.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/52/52d12994d9ae41f6084c5d1af7897a5322204183013919e48a051f7f9f93cad2.png" alt="before reading the screen" width="240"> <img src="../media/52/52d12994d9ae41f6084c5d1af7897a5322204183013919e48a051f7f9f93cad2.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/e1/e1db848570df0fa20e444e4787a4a11ef50f2cfafee7a662ff074c987cd7d066.png" alt="cursor on a space" width="240"> <img src="../media/b6/b638f20a365fa11b5741fb3b218e93c627e72b6250328d5c9586b7f1837c93b4.png" alt="cursor on A" width="240"> <img src="../media/95/9599d95e8366b044a03b858d90992cdb21a87ee7ed3854ccdd368a25d9399597.png" alt="cursor on a printed character" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/ae/ae38828639dd0e6172b1ae68367e71109f633b6015857628dde72e74ae688d84.png" alt="before reading the screen" width="240"> <img src="../media/ae/ae38828639dd0e6172b1ae68367e71109f633b6015857628dde72e74ae688d84.png" alt="after reading the screen" width="240">
+
+1 required case still lack a current result. A measured failure already settles this rule.
+
+**What went wrong**
+
+- Test *clamped-by-right-margin*: expected the cursor at row 1, column 20; the cursor was at row 1, column 80
+- Test *demo*: expected the cursor at row 8, column 20; the cursor was at row 8, column 80
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt420/margins/decslrm-sets-left-and-right-margins/README.md)
+
+<sub>`dec-vt420/margins/decslrm-sets-left-and-right-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/decslrm-sets-left-and-right-margins#clamped-by-right-margin` ❌, `dec-vt420/margins/decslrm-sets-left-and-right-margins#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T154707Z-7008`, primary cold run of a paired acquisition, recorded 2026-12-22T15:47:07Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment e48ca4b167c7040fc05d0cb919f53b1f9be5ffa4cd539946e63490bde7b7a87d.
+- Note from test `dec-vt420/margins/decslrm-sets-left-and-right-margins#clamped-by-right-margin`: The cursor was in a different screen cell; Measured on two matching screen images without a cursor report
+- Note from test `dec-vt420/margins/decslrm-sets-left-and-right-margins#demo`: The cursor was in a different screen cell; Measured on two matching screen images without a cursor report
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt420-margins-cup-honours-left-right-margins"></a>
+
+## ❌ With origin mode, rows and columns count from the margins
+
+In origin mode a program gives positions relative to the top-left corner of its margin area instead of the whole screen, and the cursor cannot leave that area. With side margins, column 1 is the left margin, so a program can draw inside a panel without knowing where the panel sits on the screen.
+
+**What you should see:** A frame of + - and | characters stands in the middle of the screen with the letter A in its top-left inside corner and Z in its bottom-right inside corner. Origin mode was on with the margins just inside the frame; A was sent to row 1, column 1 and Z to row 99, column 99. If positions counted from the screen instead, A lands in the top-left corner of the screen over the title, and Z in the bottom-right corner of the screen.
+
+![With origin mode, rows and columns count from the margins on Contour in an isolated X11 window (test demo)](../media/31/31e15efc97f08ac18478492755bfa2e1307255a064f27bbffc990ebba11edcbf.png)
+
+Screen measurements for test clamped-at-right-margin <img src="../media/40/4084992a12b2eca70ad6d93f3c5bab71d170e8c5352f9995a79b681b5d71b5e5.png" alt="cursor on a space" width="240"> <img src="../media/5a/5aece6e947520d0cf0d089a2ab27b10169136a1938cad96e06c99a4f378909a5.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/52/52d12994d9ae41f6084c5d1af7897a5322204183013919e48a051f7f9f93cad2.png" alt="before reading the screen" width="240"> <img src="../media/52/52d12994d9ae41f6084c5d1af7897a5322204183013919e48a051f7f9f93cad2.png" alt="after reading the screen" width="240">
+
+Screen measurements for test counts-from-margins <img src="../media/8e/8ea0f2712882bf0955cc4db4c9da2ba6166241094d8ddaf306f0e8a5208e5926.png" alt="cursor on a space" width="240"> <img src="../media/28/28abdd83f75a54d2bde0282404e5c7500bcca5a4efadaea7b32037b094dfb10a.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/24/24ab9a1ce419ccefd372df00e2b50ac745bbffc1bb1d0b6818fdf7df2f18d8d7.png" alt="before reading the screen" width="240"> <img src="../media/24/24ab9a1ce419ccefd372df00e2b50ac745bbffc1bb1d0b6818fdf7df2f18d8d7.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/b4/b41c0b63f2cb63a4a0b092783f19fe8aea4353653af5bba66ac601cfa0a719f7.png" alt="cursor on a space" width="240"> <img src="../media/17/177d21de557eee41f2f5fbefcddf2cd65253135bcf45c471665099e32f6e0324.png" alt="cursor on A" width="240"> <img src="../media/47/478ec38088e92b9b00e0bd96ecdd01f9f1c4d09fee200a061dd4d46be9b0fbee.png" alt="cursor on a printed character" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/9d/9dd0b960316938cbe94e6278649ff2eca108075c11ae179d80b454157f112bca.png" alt="before reading the screen" width="240"> <img src="../media/9d/9dd0b960316938cbe94e6278649ff2eca108075c11ae179d80b454157f112bca.png" alt="after reading the screen" width="240">
+
+**What went wrong**
+
+- Test *clamped-at-right-margin*: expected the cursor at row 1, column 20; the cursor was at row 1, column 80
+- Test *demo*: expected the cursor at row 11, column 50; the cursor was at row 24, column 80
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt420/margins/cup-honours-left-right-margins/README.md)
+
+<sub>`dec-vt420/margins/cup-honours-left-right-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/cup-honours-left-right-margins#clamped-at-right-margin` ❌, `dec-vt420/margins/cup-honours-left-right-margins#counts-from-margins` ✅, `dec-vt420/margins/cup-honours-left-right-margins#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T154707Z-7008`, primary cold run of a paired acquisition, recorded 2026-12-22T15:47:07Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment e48ca4b167c7040fc05d0cb919f53b1f9be5ffa4cd539946e63490bde7b7a87d.
+- Note from test `dec-vt420/margins/cup-honours-left-right-margins#clamped-at-right-margin`: The cursor was in a different screen cell; Measured on two matching screen images without a cursor report
+- Note from test `dec-vt420/margins/cup-honours-left-right-margins#counts-from-margins`: Measured on two matching screen images without a cursor report
+- Note from test `dec-vt420/margins/cup-honours-left-right-margins#demo`: The cursor was in a different screen cell; Measured on two matching screen images without a cursor report
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -666,8 +750,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt520 | 58.3% (7/12) | 60% (12/20) | 20 | 7 | 5 | 0 | 0 | 8 | 0 | 0 |
+| dec-vt520 | 50% (7/14) | 63.6% (14/22) | 22 | 7 | 7 | 0 | 0 | 8 | 0 | 0 |
 | dec-vt520 (own) | — (4/8, n<10) | 61.5% (8/13) | 13 | 4 | 4 | 0 | 0 | 5 | 0 | 0 |
+| dec-vt420 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (1/1, n<10) | 50% (1/2) | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt100 (own) | — (1/2, n<10) | 66.7% (2/3) | 3 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
@@ -680,9 +765,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | — (3/4, n<10) | 80% (4/5) | 5 | 3 | 1 | 0 | 0 | 1 | 0 | 0 |
 | L2 dec-vt220 | — (1/1, n<10) | 50% (1/2) | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | L3 dec-vt320 | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 | — (2/6, n<10) | 85.7% (6/7) | 7 | 2 | 4 | 0 | 0 | 1 | 0 | 0 |
+| L4 dec-vt420 | — (2/8, n<10) | 88.9% (8/9) | 9 | 2 | 6 | 0 | 0 | 1 | 0 | 0 |
 | L5 dec-vt520 | — (1/1, n<10) | 25% (1/4) | 4 | 1 | 0 | 0 | 0 | 3 | 0 | 0 |
-| cumulative L1–L5 | 58.3% (7/12) | 60% (12/20) | 20 | 7 | 5 | 0 | 0 | 8 | 0 | 0 |
+| cumulative L1–L5 | 50% (7/14) | 63.6% (14/22) | 22 | 7 | 7 | 0 | 0 | 8 | 0 | 0 |
 
 ### Verified-only set
 
@@ -711,7 +796,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-21T042317Z-1020`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- Run `2026-12-22T154707Z-7008`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
 - version (XTVERSION): `contour 0.8.0`
@@ -728,7 +813,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-12-19T195615Z-48c5`: single cold capture · no level limit · 8 behaviours
+- Run `2026-12-19T195615Z-48c5`: single cold capture · no level limit · 7 behaviours
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
 - version (XTVERSION): `contour 0.8.0`

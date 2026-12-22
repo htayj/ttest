@@ -2,7 +2,7 @@
 
 Rio running on a private display with a fixed font and a fresh configuration, drawn by the software Vulkan driver. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 7 behaviours: 5 pass, 1 fail, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 7 behaviours: 6 pass, 1 fail.
 
 <sub>Verification of the rules themselves: 7 draft.</sub>
 
@@ -19,7 +19,7 @@ This card covers all 7 behaviours in [Terminal Unicode Core (DEC mode 2027 graph
 | ✅ pass | [Adding accents does not advance the cursor](#terminal-unicode-core-width-clusters) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [The cluster switch reports off after disabling](#terminal-unicode-core-width-disable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
 | ✅ pass | [The cluster switch reports on after enabling](#terminal-unicode-core-width-enable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
-| ❔ not checked yet | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start.<br>*The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.* |
+| ✅ pass | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. |
 | ❌ fail | [Text presentation does not narrow a wide watch](#terminal-unicode-core-width-vs15) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [Emoji presentation expands a heart to two cells](#terminal-unicode-core-width-vs16) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [A joined emoji stays two cells wide](#terminal-unicode-core-width-zwj) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
@@ -117,7 +117,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="terminal-unicode-core-width-overwrite"></a>
 
-## ❔ Moving back replaces a cluster instead of extending it
+## ✅ Moving back replaces a cluster instead of extending it
 
 With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. Printing B must replace that cluster rather than adding B to the old cluster. The scored check reads the stored cell, not just the cursor advance.
 
@@ -125,26 +125,21 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 ![Moving back replaces a cluster instead of extending it on Rio in an isolated X11 window (test demo)](../media/f6/f68ebe88319d1d47d09bb011578b2ae64ecf4da095eb8da35eac94d8ee57b575.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.
-- Test *demo*: The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/terminal-unicode-core/width/overwrite/README.md)
 
-<sub>`terminal-unicode-core/width/overwrite` · status draft · tests `terminal-unicode-core/width/overwrite#scored` ❔, `terminal-unicode-core/width/overwrite#demo` ❔</sub>
+<sub>`terminal-unicode-core/width/overwrite` · status draft · tests `terminal-unicode-core/width/overwrite#demo` ✅, `terminal-unicode-core/width/overwrite#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111614Z-36e9`, single session with resets between cases, recorded 2026-12-19T11:16:14Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment d775645833d42aae9a51a759a6ac92984da01f1d480fa0e5edae279b791adf00.
-- Note from test `terminal-unicode-core/width/overwrite#scored`: no route: needs one of :grid
-- Note from test `terminal-unicode-core/width/overwrite#demo`: no route: needs one of :grid
+- Run `2026-12-22T160855Z-ea1a`, primary cold run of a paired acquisition, recorded 2026-12-22T16:08:55Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 518c6f0598f1d0f15bab5a845eba36b4939021fe5d8120d5f9ffbba313b42880.
+- Note from test `terminal-unicode-core/width/overwrite#demo`: Readback: screen grid
+- Note from test `terminal-unicode-core/width/overwrite#scored`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -251,8 +246,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| terminal-unicode-core | — (5/6, n<10) | 85.7% (6/7) | 7 | 5 | 1 | 0 | 0 | 1 | 0 | 0 |
-| terminal-unicode-core (own) | — (5/6, n<10) | 85.7% (6/7) | 7 | 5 | 1 | 0 | 0 | 1 | 0 | 0 |
+| terminal-unicode-core | — (6/7, n<10) | 100% (7/7) | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
+| terminal-unicode-core (own) | — (6/7, n<10) | 100% (7/7) | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -269,7 +264,27 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T111614Z-36e9`: single session with resets between cases · no level limit · 7 behaviours
+- Run `2026-12-22T160855Z-ea1a`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:rio`
+- : `:acute`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For the overwrite check, the screen copy must distinguish accented and plain letters beside a fresh marker. The original cell must stay identical before, during and after this check.
+- For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.
+- Run `2026-12-19T111614Z-36e9`: single session with resets between cases · no level limit · 6 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`

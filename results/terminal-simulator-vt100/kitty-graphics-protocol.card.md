@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 8 behaviours: 7 unsupported, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 8 behaviours: 8 unsupported.
 
 <sub>Verification of the rules themselves: 7 verified; 1 draft.</sub>
 
@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| 🚫 unsupported | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
 | 🚫 unsupported | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | 🚫 unsupported | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -27,34 +27,36 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## ❔ Red, green and blue squares on an otherwise blank screen
+## 🚫 Red, green and blue squares on an otherwise blank screen
 
 Programs can draw pictures at the text cursor. This test clears the screen, hides the cursor and puts one solid red, one solid green and one solid blue square in a row, using small raw pictures rather than image files. Nothing else is written on the screen, so the squares carry no labels there; the labelled illustration on this page shows where each one belongs. A reply from the terminal only confirms that it accepted a picture, so the squares themselves are checked.
 
 **What you should see:** In the final rgb-blocks picture the screen is blank apart from three opaque squares, each exactly 16 pixels wide and 16 pixels high, with no scaling or transparency: red with its top-left corner at row 12, column 10; green at row 12, column 20; blue at row 12, column 30. There is no text, no cursor and no picture anywhere else, and any other pixel that changes fails the test. The scoring frames contain a light-and-dark freshness strip on row 18 that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test scored)](../media/34/342b399feac8f0d004eea4664816a73340939d15c33efc3df37d3640d92e8fc6.png)
-
-![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test scored)](../media/cb/cb03de49d61a0f16cc075244bcee264a7ac8af58ebcd7fe2d22bb4b6fe8131c5.png)
-
-![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test scored)](../media/9d/9da8c9de123655360dd2a3148e59169c935c69819ce79921f35df446fc6e666d.png)
-
-![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test scored)](../media/ed/ed4e40e7231ece351d89b71d2a6858b281fccbfededa49bc638bfc693913ce37.png)
-
 ![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test demo)](../media/21/21542d83e4fbca6cf7e2ea2cf689270080b55571c5e53e5cf9aeb298b90f099d.png)
 
-![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test demo)](../media/79/7956d6b67c60d1db409e27b16c81ea059eb9768bea0e9a6f09c4b936ef0ccfeb.png)
+![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test demo)](../media/3e/3e5b07b2525f2bfaa70481b185a60d0ec3e7b652c3955212ee57281fc6ecbf28.png)
 
-![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test demo)](../media/06/0630ba5cc222f8f87a4ee16d5e5d461c8e98c3aa3ab660606f11886dd3d887bb.png)
+![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test demo)](../media/49/498a695923bfac3d29f4ecec896a7c050e366ab088910b3f8b7e0b6d4eab923e.png)
 
 ![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test demo)](../media/ad/ad51376d91fb55fcdb41db8baf602516cd5b45ab7f0a54723cdae64acc4759b3.png)
 
-**Why this could not be scored**
+![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test scored)](../media/34/342b399feac8f0d004eea4664816a73340939d15c33efc3df37d3640d92e8fc6.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test scored)](../media/79/79a69b33d29292686ade22f8d58be73b76fc97099f03541bedf4f3a001a29910.png)
 
-- Test *scored*: the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked
-- Test *demo*: the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked
+![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test scored)](../media/46/46bdcd47f848dff31e1cec6317e9c47292e8cca8d82602b17c79e365006ef212.png)
+
+![Red, green and blue squares on an otherwise blank screen on Genuine VT100 firmware (emulated) (test scored)](../media/ed/ed4e40e7231ece351d89b71d2a6858b281fccbfededa49bc638bfc693913ce37.png)
+
+Screen measurements for test demo <img src="../media/bc/bc0f63d80f009ce389d5ec305d9b03cabea6e225de3d2c6c467f96513edbe5a4.png" alt="cursor on a space" width="240"> <img src="../media/bc/bc0f63d80f009ce389d5ec305d9b03cabea6e225de3d2c6c467f96513edbe5a4.png" alt="cursor on a space" width="240"> <img src="../media/f0/f015df524185c8b3e9a7b17180d31c3c7f5eb8c7e422d0623ff7a8fd3e82ed3c.png" alt="cursor on a space" width="240"> <img src="../media/bc/bc0f63d80f009ce389d5ec305d9b03cabea6e225de3d2c6c467f96513edbe5a4.png" alt="cursor on a space" width="240"> <img src="../media/bc/bc0f63d80f009ce389d5ec305d9b03cabea6e225de3d2c6c467f96513edbe5a4.png" alt="cursor on a space" width="240"> <img src="../media/f0/f015df524185c8b3e9a7b17180d31c3c7f5eb8c7e422d0623ff7a8fd3e82ed3c.png" alt="cursor on a space" width="240"> <img src="../media/e1/e16b88d96b32730d3c88da100431a70d6678999427608e1c8cde1480c42c1232.png" alt="cursor on A" width="240"> <img src="../media/e1/e16b88d96b32730d3c88da100431a70d6678999427608e1c8cde1480c42c1232.png" alt="cursor on A" width="240"> <img src="../media/f0/f015df524185c8b3e9a7b17180d31c3c7f5eb8c7e422d0623ff7a8fd3e82ed3c.png" alt="cursor on A" width="240"> <img src="../media/e1/e16b88d96b32730d3c88da100431a70d6678999427608e1c8cde1480c42c1232.png" alt="cursor on A" width="240"> <img src="../media/e1/e16b88d96b32730d3c88da100431a70d6678999427608e1c8cde1480c42c1232.png" alt="cursor on A" width="240"> <img src="../media/f0/f015df524185c8b3e9a7b17180d31c3c7f5eb8c7e422d0623ff7a8fd3e82ed3c.png" alt="cursor on A" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240">
+
+Screen measurements for test scored <img src="../media/85/857a37ab98bae0b26d91d59e324235717aa285bf0feb9a5687a1b159d4f91618.png" alt="cursor on a space" width="240"> <img src="../media/85/857a37ab98bae0b26d91d59e324235717aa285bf0feb9a5687a1b159d4f91618.png" alt="cursor on a space" width="240"> <img src="../media/c2/c229826b148a0056f0a1655185e75609861b15e6d4e85a67664730e03ee6ed1d.png" alt="cursor on a space" width="240"> <img src="../media/85/857a37ab98bae0b26d91d59e324235717aa285bf0feb9a5687a1b159d4f91618.png" alt="cursor on a space" width="240"> <img src="../media/85/857a37ab98bae0b26d91d59e324235717aa285bf0feb9a5687a1b159d4f91618.png" alt="cursor on a space" width="240"> <img src="../media/c2/c229826b148a0056f0a1655185e75609861b15e6d4e85a67664730e03ee6ed1d.png" alt="cursor on a space" width="240"> <img src="../media/b0/b085a9c47f79067ce4741e995574e679f1e331aa4c2942d680205a9eed74545d.png" alt="cursor on A" width="240"> <img src="../media/b0/b085a9c47f79067ce4741e995574e679f1e331aa4c2942d680205a9eed74545d.png" alt="cursor on A" width="240"> <img src="../media/c2/c229826b148a0056f0a1655185e75609861b15e6d4e85a67664730e03ee6ed1d.png" alt="cursor on A" width="240"> <img src="../media/b0/b085a9c47f79067ce4741e995574e679f1e331aa4c2942d680205a9eed74545d.png" alt="cursor on A" width="240"> <img src="../media/b0/b085a9c47f79067ce4741e995574e679f1e331aa4c2942d680205a9eed74545d.png" alt="cursor on A" width="240"> <img src="../media/c2/c229826b148a0056f0a1655185e75609861b15e6d4e85a67664730e03ee6ed1d.png" alt="cursor on A" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/2c/2cbc6c0fadfef6882669afba0b6a7a3cfdb752cfc521d7252a124eab063c4d2b.png" alt="cleared screen" width="240"> <img src="../media/ed/ed8dab7210cf67a55e31a80884139b5f6b581ea0ac928f60ffcf914edd2faaaf.png" alt="cleared screen" width="240">
+
+**What went wrong**
+
+- Test *demo*: The terminal printed the graphics query and placement command as text. None of the three squares contained a pixel of the requested colour.
+- Test *scored*: The terminal printed the graphics query and placement command as text. None of the three squares contained a pixel of the requested colour.
 
 **Illustration, not scored:** drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen.
 
@@ -70,17 +72,19 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` ❔, `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` ❔</sub>
+<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` 🚫, `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T143953Z-6e3b`, single session with resets between cases, recorded 2026-12-19T14:39:53Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: RGB placement unobservable: RGB placement frame marker is missing, stale or not aligned to the measured grid
-- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: RGB placement unobservable: RGB placement frame marker is missing, stale or not aligned to the measured grid
+- Run `2026-12-22T161713Z-42fc`, primary cold run of a paired acquisition, recorded 2026-12-22T16:17:13Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 2b1665cf12b06aaee796ce9ace1522639b0b67058190a1f9041eb0cda813ee79.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: The graphics query and placement command appeared as text. No pixel in any square had its requested colour.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: The graphics query and placement command appeared as text. No pixel in any square had its requested colour.
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
 
 </details>
 
@@ -326,8 +330,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-graphics-protocol | — (0/7, n<10) | 87.5% (7/8) | 8 | 0 | 0 | 0 | 7 | 1 | 0 | 0 |
-| kitty-graphics-protocol (own) | — (0/7, n<10) | 87.5% (7/8) | 8 | 0 | 0 | 0 | 7 | 1 | 0 | 0 |
+| kitty-graphics-protocol | — (0/8, n<10) | 100% (8/8) | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| kitty-graphics-protocol (own) | — (0/8, n<10) | 100% (8/8) | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -344,7 +348,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T143953Z-6e3b`: single session with resets between cases · no level limit · 8 behaviours
+- Run `2026-12-22T161713Z-42fc`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- : `:graphics`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- When a graphics query goes unanswered but the screen changes, ttest checks whether the terminal printed the commands. It matches the query ID and placement command against characters measured in the same window.
+- Run `2026-12-19T143953Z-6e3b`: single session with resets between cases · no level limit · 7 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

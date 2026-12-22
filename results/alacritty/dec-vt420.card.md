@@ -2,7 +2,7 @@
 
 Alacritty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 51 behaviours: 11 pass, 20 fail, 3 unsupported, 17 unobservable. Of the unobservable ones: 11 blocked by another check, 6 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 11 pass, 23 fail, 6 unsupported, 11 unobservable. Of the unobservable ones: 11 blocked by another check.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 37 awaiting re-verification; 3 draft.</sub>
 
@@ -31,9 +31,9 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
 | ❌ fail | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. |
 | ⏸️ blocked by another check | [Erasing a block but keeping protected text](#dec-vt420-rectangles-decsera-skips-protected-cells) | Not scored: it relies on [“Selective erase of the screen spares protected text”](#dec-vt220-erase-decsed-skips-protected-cells), which came out fail on this terminal. |
-| ❔ not checked yet | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
-| ❔ not checked yet | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
-| ❔ not checked yet | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
+| 🚫 unsupported | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions. |
+| 🚫 unsupported | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number. |
+| 🚫 unsupported | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes. |
 | ❌ fail | [Inserting blank columns](#dec-vt420-edit-decic-inserts-columns) | A program can open a blank column, or several, down the whole height of the scrolling area in one request: everything to the right of the cursor column shifts right on every line at once. |
 | ❌ fail | [Deleting columns](#dec-vt420-edit-decdc-deletes-columns) | A program can remove a column, or several, down the whole height of the scrolling area in one request: everything to the right closes up on every line at once. |
 | ❌ fail | [Setting the page width to 80 or 132 columns without clearing the screen](#dec-vt420-geometry-decscpp-selects-132-columns) | A program can ask for a wide screen of 132 columns, for tables and listings with long lines, and for the usual 80 columns again afterwards. |
@@ -50,9 +50,9 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ❌ fail | [Copying a block of text to another place](#dec-vt420-rectangles-deccra-copies-rectangle) | A program can ask the terminal to copy a rectangular block of the screen to another spot, without sending the text again. |
 | ❌ fail | [Filling a block of the screen with one character](#dec-vt420-rectangles-decfra-fills-rectangle) | A program can ask the terminal to fill a rectangular block of the screen with one repeated character, such as a shading pattern or the background of a window, by sending a single short request instead of every character. |
 | ❌ fail | [Erasing a block of the screen](#dec-vt420-rectangles-decera-erases-rectangle) | A program can blank out a rectangular block of the screen, such as the inside of a window, in one request, leaving everything around it as it was. |
-| ❔ not checked yet | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
-| ❔ not checked yet | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
-| ❔ not checked yet | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
+| ❌ fail | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. |
+| ❌ fail | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. |
+| ❌ fail | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose. |
 | 🚫 unsupported | [Asking how much of the page is on view](#dec-vt420-reports-decrqde-reports-displayed-extent) | A program can ask the terminal how many lines and columns of the current page are on the screen, which part of the page is showing, and which page it is. |
 | ⏸️ blocked by another check | [Showing more lines on the screen](#dec-vt420-geometry-decsnls-sets-lines-per-screen) | Not scored: it relies on [“Asking how much of the page is on view”](#dec-vt420-reports-decrqde-reports-displayed-extent), which came out unsupported on this terminal. |
 | 🚫 unsupported | [Asking where the cursor is, including the page](#dec-vt420-reports-decxcpr-reports-page) | Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory. |
@@ -563,7 +563,7 @@ That in turn relies on [“Cursor reports inside a scrolling region (origin mode
 
 <a id="dec-vt420-checksum-decrqcra-echoes-request-id"></a>
 
-## ❔ Asking for a checksum of part of the screen
+## 🚫 Asking for a checksum of part of the screen
 
 A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions. Test tools use this to check what is on the screen without seeing it.
 
@@ -571,33 +571,31 @@ A program can ask the terminal for a checksum, a single number computed from the
 
 ![Asking for a checksum of part of the screen on Alacritty in an isolated X11 window (test demo)](../media/05/05b04822fcfa1e99e2e843a21b791e68efc3d98f8be5ce29a37b28a7fa8240bc.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *reply-shape*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Test *reply-shape*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-echoes-request-id/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-echoes-request-id` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape` ❔, `dec-vt420/checksum/decrqcra-echoes-request-id#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-echoes-request-id` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-echoes-request-id#demo` 🚫, `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T105646Z-ed3b`, single session with resets between cases, recorded 2026-12-19T10:56:46Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d8faa2ec41aff6c169c1a6c379429b3ccf2bd48ad0a6c6f2e95bedf35444c207.
-- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#demo`: DECRQCRA not answered
+- Run `2026-12-22T145001Z-3817`, primary cold run of a paired acquisition, recorded 2026-12-22T14:50:01Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment c3e8ecd5c5f4a229e48e8f865f608ad44e30fd36e15da11d002e8fe6bbe83eec.
+- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Note from test `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-checksum-decrqcra-same-text-same-sum"></a>
 
-## ❔ The same text gives the same checksum
+## 🚫 The same text gives the same checksum
 
 A checksum is only useful if the same screen contents always give the same number. Asked for checksums of two places on the screen that hold identical text, the terminal must report the same value for both.
 
@@ -605,35 +603,33 @@ A checksum is only useful if the same screen contents always give the same numbe
 
 ![The same text gives the same checksum on Alacritty in an isolated X11 window (test demo)](../media/48/48b07a204789cd0be5aa193c86fee0938cb1061afc92756485b085b37de5f916.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *equal*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *equal-with-offset*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Test *equal*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Test *equal-with-offset*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-same-text-same-sum/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-same-text-same-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-same-text-same-sum#equal` ❔, `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset` ❔, `dec-vt420/checksum/decrqcra-same-text-same-sum#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-same-text-same-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-same-text-same-sum#demo` 🚫, `dec-vt420/checksum/decrqcra-same-text-same-sum#equal` 🚫, `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T105646Z-ed3b`, single session with resets between cases, recorded 2026-12-19T10:56:46Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d8faa2ec41aff6c169c1a6c379429b3ccf2bd48ad0a6c6f2e95bedf35444c207.
-- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#demo`: DECRQCRA not answered
+- Run `2026-12-22T145001Z-3817`, primary cold run of a paired acquisition, recorded 2026-12-22T14:50:01Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment c3e8ecd5c5f4a229e48e8f865f608ad44e30fd36e15da11d002e8fe6bbe83eec.
+- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Note from test `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-checksum-decrqcra-one-cell-changes-sum"></a>
 
-## ❔ A single changed letter changes the checksum
+## 🚫 A single changed letter changes the checksum
 
 A checksum is only useful if it notices changes. Asked for checksums of two places on the screen whose text differs in just one letter, the terminal must report different values.
 
@@ -641,28 +637,26 @@ A checksum is only useful if it notices changes. Asked for checksums of two plac
 
 ![A single changed letter changes the checksum on Alacritty in an isolated X11 window (test demo)](../media/37/37c2b1a82b4074ecfd9b4b347c905a0ad75550a5e9e90906dfea464473bad5c5.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *differs*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *differs-by-blank*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
-- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Test *differs*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Test *differs-by-blank*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-one-cell-changes-sum/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-one-cell-changes-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs` ❔, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank` ❔, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-one-cell-changes-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo` 🚫, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs` 🚫, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T105646Z-ed3b`, single session with resets between cases, recorded 2026-12-19T10:56:46Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d8faa2ec41aff6c169c1a6c379429b3ccf2bd48ad0a6c6f2e95bedf35444c207.
-- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank`: DECRQCRA not answered
-- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo`: DECRQCRA not answered
+- Run `2026-12-22T145001Z-3817`, primary cold run of a paired acquisition, recorded 2026-12-22T14:50:01Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment c3e8ecd5c5f4a229e48e8f865f608ad44e30fd36e15da11d002e8fe6bbe83eec.
+- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
+- Note from test `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1347,85 +1341,81 @@ It depends on [“Selective erase of the screen spares protected text”](#dec-v
 
 <a id="dec-vt420-rectangles-deccara-changes-attributes"></a>
 
-## ❔ Highlighting a block of text that is already on the screen
+## ❌ Highlighting a block of text that is already on the screen
 
 A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. Menus and forms use it to highlight the current choice.
 
 **What you should see:** Row 8 has THESE ARE REVERSED in reversed colours, with the words around it plain; the sentence was written plain and only the middle words were then highlighted. Row 14 was written blinking, then blinking was cleared only from STEADY: BLINKING flashes on and off while STEADY stays visible. Neither change rewrote the words.
 
-![Highlighting a block of text that is already on the screen on Alacritty in an isolated X11 window (test demo)](../media/d7/d78f7f0f4d7506057b408ccde10aa6f52165b545ab66326c0e3e24ebbc75663c.gif)
+![Highlighting a block of text that is already on the screen on Alacritty in an isolated X11 window (test demo)](../media/bf/bf4f163c299a459550f342aade11471428320b139a87ee28d57b5a4019094f85.gif)
 
-*No change seen during 4.0 seconds (target region).*
+*No change seen during 4.1 seconds (target region).*
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *set-clear-blink*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *bold*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *clear-then-reverse*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *demo*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
+- Test *bold*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”
+- Test *clear-then-reverse*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 14 to hold “E”; the cell at row 5, column 14 held “E”
+- Test *demo*: expected the cell at row 8, column 34 to hold “T”; the cell at row 8, column 34 held “T”; expected the cell at row 8, column 51 to hold “D”; the cell at row 8, column 51 held “D”
+- Test *set-clear-blink*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/deccara-changes-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❔, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❔, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❔, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#bold` ❌, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❌, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❌, `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T105646Z-ed3b`, single session with resets between cases, recorded 2026-12-19T10:56:46Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d8faa2ec41aff6c169c1a6c379429b3ccf2bd48ad0a6c6f2e95bedf35444c207.
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T162428Z-5f5d`, primary cold run of a paired acquisition, recorded 2026-12-22T16:24:28Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: Read from Alacritty's final grid after replaying the commands in the same window
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decrara-reverses-attributes"></a>
 
-## ❔ Flipping highlighting on and off over a block of text
+## ❌ Flipping highlighting on and off over a block of text
 
 A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. It is a quick way to show a selection, and to undo the same flip later.
 
 **What you should see:** Rows 8 and 10 contain the same sentence, but row 10 has the reverse effect flipped: the outer words are highlighted and REVERSED WORDS is plain. On row 15, STEADY stays visible and BLINKING flashes on and off: blinking was first selected only for STEADY, then flipped over both words, turning it off on the first and on on the second.
 
-![Flipping highlighting on and off over a block of text on Alacritty in an isolated X11 window (test demo)](../media/1e/1e41bc35a23f07dcda69fe25d442bd10f6d32e0b047ddae02d774e7422337baf.gif)
+![Flipping highlighting on and off over a block of text on Alacritty in an isolated X11 window (test demo)](../media/06/06d9c5ef68e28657cdb7f63da704176f0dde1c3d8a896f44f8c230ac17edfd59.gif)
 
-*No change seen during 4.0 seconds (target region).*
+*No change seen during 4.1 seconds (target region).*
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *toggle-blink*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *toggle-bold*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *demo*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
+- Test *demo*: expected the cell at row 10, column 10 to hold “p”; the cell at row 10, column 10 held “p”; expected the cell at row 10, column 23 to hold “R”; the cell at row 10, column 23 held “R”; expected the cell at row 10, column 36 to hold “S”; the cell at row 10, column 36 held “S”; expected the cell at row 10, column 49 to hold “s”; the cell at row 10, column 49 held “s”
+- Test *toggle-blink*: expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”
+- Test *toggle-bold*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 13 to hold “D”; the cell at row 5, column 13 held “D”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decrara-reverses-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T105646Z-ed3b`, single session with resets between cases, recorded 2026-12-19T10:56:46Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d8faa2ec41aff6c169c1a6c379429b3ccf2bd48ad0a6c6f2e95bedf35444c207.
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T162428Z-5f5d`, primary cold run of a paired acquisition, recorded 2026-12-22T16:24:28Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: Read from Alacritty's final grid after replaying the commands in the same window
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decsace-selects-rectangle-or-stream"></a>
 
-## ❔ Highlighting a rectangle or a run of text
+## ❌ Highlighting a rectangle or a run of text
 
 When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.
 
@@ -1433,28 +1423,26 @@ When a program highlights a block of text that is already on the screen, it can 
 
 ![Highlighting a rectangle or a run of text on Alacritty in an isolated X11 window (test demo)](../media/18/18c35138ce274d7f0ea3566c4fae4506100d726adae241588b13e3be73b5c996.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *rectangle*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *stream*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *demo*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
+- Test *demo*: expected the cell at row 8, column 12 to hold “h”; the cell at row 8, column 12 held “h”; expected the cell at row 12, column 46 to hold “b”; the cell at row 12, column 46 held “b”
+- Test *rectangle*: expected the cell at row 5, column 4 to hold “D”; the cell at row 5, column 4 held “D”; expected the cell at row 5, column 6 to hold “F”; the cell at row 5, column 6 held “F”; expected the cell at row 6, column 5 to hold “E”; the cell at row 6, column 5 held “E”
+- Test *stream*: expected the cell at row 5, column 4 to hold “D”; the cell at row 5, column 4 held “D”; expected the cell at row 5, column 8 to hold “H”; the cell at row 5, column 8 held “H”; expected the cell at row 6, column 2 to hold “B”; the cell at row 6, column 2 held “B”; expected the cell at row 6, column 6 to hold “F”; the cell at row 6, column 6 held “F”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decsace-selects-rectangle-or-stream/README.md)
 
-<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❌, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❌, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T105646Z-ed3b`, single session with resets between cases, recorded 2026-12-19T10:56:46Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d8faa2ec41aff6c169c1a6c379429b3ccf2bd48ad0a6c6f2e95bedf35444c207.
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T162428Z-5f5d`, primary cold run of a paired acquisition, recorded 2026-12-22T16:24:28Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: Read from Alacritty's final grid after replaying the commands in the same window
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1651,8 +1639,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 32.4% (11/34) | 66.7% (34/51) | 51 | 11 | 20 | 0 | 3 | 17 | 0 | 0 |
-| dec-vt420 (own) | 4.5% (1/22) | 61.1% (22/36) | 36 | 1 | 18 | 0 | 3 | 14 | 0 | 0 |
+| dec-vt420 | 27.5% (11/40) | 78.4% (40/51) | 51 | 11 | 23 | 0 | 6 | 11 | 0 | 0 |
+| dec-vt420 (own) | 3.6% (1/28) | 77.8% (28/36) | 36 | 1 | 21 | 0 | 6 | 8 | 0 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (0/1, n<10) | 50% (1/2) | 2 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt102 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1666,8 +1654,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | 81.8% (9/11) | 91.7% (11/12) | 12 | 9 | 2 | 0 | 0 | 1 | 0 | 0 |
 | L2 dec-vt220 (not claimed on the wire) | — (1/2, n<10) | 66.7% (2/3) | 3 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | 4.8% (1/21) | 61.8% (21/34) | 34 | 1 | 17 | 0 | 3 | 13 | 0 | 0 |
-| cumulative L1–L4 | 32.4% (11/34) | 66.7% (34/51) | 51 | 11 | 20 | 0 | 3 | 17 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | 3.7% (1/27) | 79.4% (27/34) | 34 | 1 | 20 | 0 | 6 | 7 | 0 | 0 |
+| cumulative L1–L4 | 27.5% (11/40) | 78.4% (40/51) | 51 | 11 | 23 | 0 | 6 | 11 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1696,6 +1684,40 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T162428Z-5f5d`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- : `:styles`
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Alacritty saved its grid on exit. After the reset check, ttest repeated the commands in the same window and verified the recorded bytes, cursor replies and fresh control cells against the export.
+- Run `2026-12-22T145001Z-3817`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T130315Z-967c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
@@ -1846,7 +1868,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T105646Z-ed3b`: single session with resets between cases · no level limit · 18 behaviours
+- Run `2026-12-19T105646Z-ed3b`: single session with resets between cases · no level limit · 12 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —

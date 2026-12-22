@@ -2,7 +2,7 @@
 
 Alacritty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 51 behaviours: 45 pass, 6 unobservable. Of the unobservable ones: 6 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 48 pass, 3 fail.
 
 <sub>Verification of the rules themselves: 21 verified; 30 awaiting re-verification.</sub>
 
@@ -57,12 +57,12 @@ This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Chara
 | ✅ pass | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. |
 | ✅ pass | [Going to the start of the next row in one step](#ecma-48-scroll-nel-moves-to-start-of-next-line) | A program can move the cursor to the start of the next row with a single code, doing the work of a carriage return and a line feed together. |
 | ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
-| ❔ not checked yet | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
+| ✅ pass | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
+| ✅ pass | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again. |
+| ❌ fail | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
+| ✅ pass | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back. |
+| ❌ fail | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. |
+| ❌ fail | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold. |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 | ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
 | ✅ pass | [Removing one tab stop with the short form](#ecma-48-tabs-tbc-no-parameter-means-zero) | When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. |
@@ -223,9 +223,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T081404Z-908d`, primary cold run of a paired acquisition, recorded 2026-12-21T08:14:04Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment af27a68550df7d05c366750670ec0012031c41cf1aced021c4aad5f4b5bbbc24.
+- Run `2026-12-22T162552Z-443c`, primary cold run of a paired acquisition, recorded 2026-12-22T16:25:52Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1008,9 +1008,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T081404Z-908d`, primary cold run of a paired acquisition, recorded 2026-12-21T08:14:04Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment af27a68550df7d05c366750670ec0012031c41cf1aced021c4aad5f4b5bbbc24.
+- Run `2026-12-22T162552Z-443c`, primary cold run of a paired acquisition, recorded 2026-12-22T16:25:52Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1206,7 +1206,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-sgr-sgr-one-selects-bold"></a>
 
-## ❔ Bold text
+## ✅ Bold text
 
 A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. Programs use it for headings, warnings and the names of things you should notice.
 
@@ -1214,33 +1214,28 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 ![Bold text on Alacritty in an isolated X11 window (test demo)](../media/ce/ce172d2e41ea7ee57caaa76ca14cab8e4425054abc7ba76ab198a88e4cec9d60.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *sets-bold*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
-<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ❔, `ecma-48/sgr/sgr-one-selects-bold#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#demo` ✅, `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T143938Z-a7c8`, primary cold run of a paired acquisition, recorded 2026-12-17T14:39:38Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7509a3cdd0bc7b4434b60db481098e26f308e15e`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment eb57eefe97b3b9be91a37c1cf7d82c6a3c835c41cecdb000380275479ba1f8ff.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T162552Z-443c`, primary cold run of a paired acquisition, recorded 2026-12-22T16:25:52Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Read from Alacritty's final grid after replaying the commands in the same window
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-four-selects-underline"></a>
 
-## ❔ Underlined text
+## ✅ Underlined text
 
 A program can switch on underlining for whatever it writes next, until it switches it off again. Programs use it to mark links, file names and the current choice in a menu.
 
@@ -1248,69 +1243,62 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 ![Underlined text on Alacritty in an isolated X11 window (test demo)](../media/74/744326ebaf2650ee7b10c1a9b0a3f77affbc9b34848eb1bffe2dea81df8c5b0a.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *sets-underline*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
-<sub>`ecma-48/sgr/sgr-four-selects-underline` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ❔, `ecma-48/sgr/sgr-four-selects-underline#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-four-selects-underline` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-four-selects-underline#demo` ✅, `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T143938Z-a7c8`, primary cold run of a paired acquisition, recorded 2026-12-17T14:39:38Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7509a3cdd0bc7b4434b60db481098e26f308e15e`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment eb57eefe97b3b9be91a37c1cf7d82c6a3c835c41cecdb000380275479ba1f8ff.
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T162552Z-443c`, primary cold run of a paired acquisition, recorded 2026-12-22T16:25:52Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Read from Alacritty's final grid after replaying the commands in the same window
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-five-selects-blink"></a>
 
-## ❔ Blinking text
+## ❌ Blinking text
 
 A program can make whatever it writes next blink, until it switches blinking off again. It is used sparingly for alarms and urgent messages.
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on Alacritty in an isolated X11 window (test demo)](../media/3c/3cdba643c0f32734b28f6ef4f531f7d2a79b3a969e1b126debb5d0137056ddaf.gif)
+![Blinking text on Alacritty in an isolated X11 window (test demo)](../media/4d/4dcc0cb77fc361f104fb48cf4e76060e34b2a2f2954e191ccf757ff4bd174699.gif)
 
-*No change seen during 4.0 seconds (target region).*
+*No change seen during 4.1 seconds (target region).*
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *sets-blink*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *demo*: expected the cell at row 6, column 23 to hold “B”; the cell at row 6, column 23 held “B”
+- Test *sets-blink*: expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
 
-<sub>`ecma-48/sgr/sgr-five-selects-blink` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ❔, `ecma-48/sgr/sgr-five-selects-blink#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-five-selects-blink` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-five-selects-blink#demo` ❌, `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T143938Z-a7c8`, primary cold run of a paired acquisition, recorded 2026-12-17T14:39:38Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7509a3cdd0bc7b4434b60db481098e26f308e15e`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment eb57eefe97b3b9be91a37c1cf7d82c6a3c835c41cecdb000380275479ba1f8ff.
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T162552Z-443c`, primary cold run of a paired acquisition, recorded 2026-12-22T16:25:52Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Read from Alacritty's final grid after replaying the commands in the same window
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-seven-selects-negative-image"></a>
 
-## ❔ Reverse-video text
+## ✅ Reverse-video text
 
 A program can swap the text and background colours for whatever it writes next, until it switches back. Menus, status bars and selected items are usually drawn this way so they stand out as a solid block.
 
@@ -1318,106 +1306,95 @@ A program can swap the text and background colours for whatever it writes next, 
 
 ![Reverse-video text on Alacritty in an isolated X11 window (test demo)](../media/33/33965b2d758f8afd9714435411be407acbd676046eb8ca2d10f2582c6eca3baf.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *sets-negative-image*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
-<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ❔, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ✅, `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T143938Z-a7c8`, primary cold run of a paired acquisition, recorded 2026-12-17T14:39:38Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7509a3cdd0bc7b4434b60db481098e26f308e15e`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment eb57eefe97b3b9be91a37c1cf7d82c6a3c835c41cecdb000380275479ba1f8ff.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T162552Z-443c`, primary cold run of a paired acquisition, recorded 2026-12-22T16:25:52Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Read from Alacritty's final grid after replaying the commands in the same window
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-zero-cancels-all-renditions"></a>
 
-## ❔ Switching all text styles off at once
+## ❌ Switching all text styles off at once
 
 A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. Nearly every program that uses styled text sends it after each styled word, so a terminal that misses it leaves everything after highlighted.
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on Alacritty in an isolated X11 window (test demo)](../media/d6/d67f45272ccc0dce8a3de1c0695a80f4ce6af7485f44d1b46d3479dd6572858b.gif)
+![Switching all text styles off at once on Alacritty in an isolated X11 window (test demo)](../media/1b/1bfdf46c1e45a355348350be5be3a7396f70c15e188423f1f6b220df22f9451f.gif)
 
-*No change seen during 4.0 seconds (target region).*
+*No change seen during 4.1 seconds (target region).*
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *zero-parameter*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *no-parameter*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *demo*: expected the cell at row 6, column 11 to hold “A”; the cell at row 6, column 11 held “A”
+- Test *no-parameter*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”
+- Test *zero-parameter*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
-<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ❔, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ❔, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ❌, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ❌, `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T143938Z-a7c8`, primary cold run of a paired acquisition, recorded 2026-12-17T14:39:38Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7509a3cdd0bc7b4434b60db481098e26f308e15e`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment eb57eefe97b3b9be91a37c1cf7d82c6a3c835c41cecdb000380275479ba1f8ff.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T162552Z-443c`, primary cold run of a paired acquisition, recorded 2026-12-22T16:25:52Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Read from Alacritty's final grid after replaying the commands in the same window
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-cancel-codes-clear-one-rendition"></a>
 
-## ❔ Switching one text style off
+## ❌ Switching one text style off
 
 A program can switch off just one style, such as underline, while keeping the others, such as bold. Programs that nest styles, for example an underlined link inside bold text, rely on these codes to end one style without starting over.
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on Alacritty in an isolated X11 window (test demo)](../media/68/688a02f8cf7493d9e8c24dabdc2e7e1d505133d33898cb48c8a9801a96c1bf6f.gif)
+![Switching one text style off on Alacritty in an isolated X11 window (test demo)](../media/ac/ac0a6e732990bbefd83970c7f3204da38b831adc4e364de57208c92ac00141e3.gif)
 
-*No change seen during 4.0 seconds (target region).*
+*No change seen during 4.1 seconds (target region).*
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *code-22*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *code-24*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *code-25*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *code-27*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *code-22*: expected the cell at row 5, column 10 to hold “X”; the cell at row 5, column 10 held “X”
+- Test *code-24*: expected the cell at row 5, column 10 to hold “X”; the cell at row 5, column 10 held “X”
+- Test *code-27*: expected the cell at row 5, column 10 to hold “X”; the cell at row 5, column 10 held “X”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)
 
-<sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ❌, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ❌, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ❌, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T143938Z-a7c8`, primary cold run of a paired acquisition, recorded 2026-12-17T14:39:38Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7509a3cdd0bc7b4434b60db481098e26f308e15e`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment eb57eefe97b3b9be91a37c1cf7d82c6a3c835c41cecdb000380275479ba1f8ff.
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T162552Z-443c`, primary cold run of a paired acquisition, recorded 2026-12-22T16:25:52Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1a06929a395e887ab5449a5bbbe79f0624707c2b`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9aa77c4cc57c06560d40fadbe59a2e8ce7b86e0ede1062058b1c55b026bb63bc.
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Read from Alacritty's final grid after replaying the commands in the same window
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Read from Alacritty's final grid after replaying the commands in the same window
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1548,8 +1525,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| ecma-48 | 100% (45/45) | 88.2% (45/51) | 51 | 45 | 0 | 0 | 0 | 6 | 0 | 0 |
-| ecma-48 (own) | 100% (45/45) | 88.2% (45/51) | 51 | 45 | 0 | 0 | 0 | 6 | 0 | 0 |
+| ecma-48 | 94.1% (48/51) | 100% (51/51) | 51 | 48 | 3 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | 94.1% (48/51) | 100% (51/51) | 51 | 48 | 3 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1566,7 +1543,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-21T081404Z-908d`: primary cold run of a paired acquisition · no level limit · 16 behaviours
+- Run `2026-12-22T162552Z-443c`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-21T081404Z-908d`: primary cold run of a paired acquisition · no level limit · 14 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —
@@ -1632,7 +1625,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-17T143938Z-a7c8`: primary cold run of a paired acquisition · no level limit · 14 behaviours
+- Run `2026-12-17T143938Z-a7c8`: primary cold run of a paired acquisition · no level limit · 8 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —

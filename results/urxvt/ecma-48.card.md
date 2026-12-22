@@ -2,15 +2,15 @@
 
 rxvt-unicode running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 18 behaviours: 17 pass, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 23 behaviours: 23 pass.
 
-<sub>Verification of the rules themselves: 3 verified; 15 awaiting re-verification.</sub>
+<sub>Verification of the rules themselves: 3 verified; 20 awaiting re-verification.</sub>
 
 <sub>ttest scorecard · terminal `urxvt` 9.31 · standard `ecma-48`</sub>
 
 Scope: declared claim.
 
-This card covers 18 of the 51 behaviours in [ECMA-48 Control Functions for Coded Character Sets (5th edition)](../../library/README.md#ecma-48). The other 33 have not been run on rxvt-unicode in an isolated X11 window for this card.
+This card covers 23 of the 51 behaviours in [ECMA-48 Control Functions for Coded Character Sets (5th edition)](../../library/README.md#ecma-48). The other 28 have not been run on rxvt-unicode in an isolated X11 window for this card.
 
 ## Summary
 
@@ -32,7 +32,12 @@ This card covers 18 of the 51 behaviours in [ECMA-48 Control Functions for Coded
 | ✅ pass | [Scrolling the screen content up](#ecma-48-scroll-su-moves-content-up) | A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom. |
 | ✅ pass | [Scrolling the screen content down](#ecma-48-scroll-sd-moves-content-down) | A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. |
 | ✅ pass | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. |
-| ❔ not checked yet | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold.<br>*The printed copy contains the text but omits the style of each character.* |
+| ✅ pass | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
+| ✅ pass | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again. |
+| ✅ pass (animation not verified) | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
+| ✅ pass | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back. |
+| ✅ pass (animation not verified) | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. |
+| ✅ pass (animation not verified) | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold. |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 
 <a id="ecma-48-cursor-cup"></a>
@@ -55,9 +60,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113007Z-71ac`, single session with resets between cases, recorded 2026-12-19T11:30:07Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 069eb3360af7a0a4b9196cc6f2361dcd4f33e15880be04934b233f583a29c275.
+- Run `2026-12-22T161346Z-a89a`, primary cold run of a paired acquisition, recorded 2026-12-22T16:13:46Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -385,9 +390,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113007Z-71ac`, single session with resets between cases, recorded 2026-12-19T11:30:07Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 069eb3360af7a0a4b9196cc6f2361dcd4f33e15880be04934b233f583a29c275.
+- Run `2026-12-22T161346Z-a89a`, primary cold run of a paired acquisition, recorded 2026-12-22T16:13:46Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -479,44 +484,186 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 </details>
 
+<a id="ecma-48-sgr-sgr-one-selects-bold"></a>
+
+## ✅ Bold text
+
+A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. Programs use it for headings, warnings and the names of things you should notice.
+
+**What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
+
+![Bold text on rxvt-unicode in an isolated X11 window (test demo)](../media/ce/ce172d2e41ea7ee57caaa76ca14cab8e4425054abc7ba76ab198a88e4cec9d60.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
+
+<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#demo` ✅, `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T161346Z-a89a`, primary cold run of a paired acquisition, recorded 2026-12-22T16:13:46Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="ecma-48-sgr-sgr-four-selects-underline"></a>
+
+## ✅ Underlined text
+
+A program can switch on underlining for whatever it writes next, until it switches it off again. Programs use it to mark links, file names and the current choice in a menu.
+
+**What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
+
+![Underlined text on rxvt-unicode in an isolated X11 window (test demo)](../media/7f/7fa9597cf0c9850510328b82a7aa4c828624c7e5581d491220898112da68b8b6.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
+
+<sub>`ecma-48/sgr/sgr-four-selects-underline` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-four-selects-underline#demo` ✅, `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T161346Z-a89a`, primary cold run of a paired acquisition, recorded 2026-12-22T16:13:46Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="ecma-48-sgr-sgr-five-selects-blink"></a>
+
+## ✅ (animation not verified) Blinking text
+
+A program can make whatever it writes next blink, until it switches blinking off again. It is used sparingly for alarms and urgent messages.
+
+**What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
+
+![Blinking text on rxvt-unicode in an isolated X11 window (test demo)](../media/d9/d95ce9496e10efe70d05ce314bc671257b193ee8b62dcb786eb27d7bfaf9341d.gif)
+
+*Change seen during 4.1 seconds (target region).*
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
+
+<sub>`ecma-48/sgr/sgr-five-selects-blink` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-five-selects-blink#demo` ✅, `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T161346Z-a89a`, primary cold run of a paired acquisition, recorded 2026-12-22T16:13:46Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="ecma-48-sgr-sgr-seven-selects-negative-image"></a>
+
+## ✅ Reverse-video text
+
+A program can swap the text and background colours for whatever it writes next, until it switches back. Menus, status bars and selected items are usually drawn this way so they stand out as a solid block.
+
+**What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
+
+![Reverse-video text on rxvt-unicode in an isolated X11 window (test demo)](../media/33/33965b2d758f8afd9714435411be407acbd676046eb8ca2d10f2582c6eca3baf.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
+
+<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ✅, `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T161346Z-a89a`, primary cold run of a paired acquisition, recorded 2026-12-22T16:13:46Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="ecma-48-sgr-sgr-zero-cancels-all-renditions"></a>
+
+## ✅ (animation not verified) Switching all text styles off at once
+
+A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. Nearly every program that uses styled text sends it after each styled word, so a terminal that misses it leaves everything after highlighted.
+
+**What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
+
+![Switching all text styles off at once on rxvt-unicode in an isolated X11 window (test demo)](../media/1e/1eaf35088a70ea664b7f8f4fe6463cbf64b541515a5d35973cca1aa4143ce34c.gif)
+
+*No change seen during 4.1 seconds (target region).*
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
+
+<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T161346Z-a89a`, primary cold run of a paired acquisition, recorded 2026-12-22T16:13:46Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
 <a id="ecma-48-sgr-sgr-cancel-codes-clear-one-rendition"></a>
 
-## ❔ Switching one text style off
+## ✅ (animation not verified) Switching one text style off
 
 A program can switch off just one style, such as underline, while keeping the others, such as bold. Programs that nest styles, for example an underlined link inside bold text, rely on these codes to end one style without starting over.
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on rxvt-unicode in an isolated X11 window (test demo)](../media/5e/5e7be99f4c6fc4f0098f9e5972f4c7e26caeb52f04bbd7f7d3c02c618e7055e3.gif)
+![Switching one text style off on rxvt-unicode in an isolated X11 window (test demo)](../media/e5/e5fa7bd382e7c63f505571a1be5ccb20b0b4e4ed48d0e3c3c2057739fc101256.gif)
 
-*No change seen during 4.0 seconds (target region).*
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *code-22*: The printed copy contains the text but omits the style of each character.
-- Test *code-24*: The printed copy contains the text but omits the style of each character.
-- Test *code-25*: The printed copy contains the text but omits the style of each character.
-- Test *code-27*: The printed copy contains the text but omits the style of each character.
-- Test *demo*: The printed copy contains the text but omits the style of each character.
+*No change seen during 4.1 seconds (target region).*
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)
 
-<sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113007Z-71ac`, single session with resets between cases, recorded 2026-12-19T11:30:07Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 069eb3360af7a0a4b9196cc6f2361dcd4f33e15880be04934b233f583a29c275.
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: screen checksum (DECRQCRA) read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: screen checksum (DECRQCRA) read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: screen checksum (DECRQCRA) read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: screen checksum (DECRQCRA) read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: screen checksum (DECRQCRA) read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
+- Run `2026-12-22T161346Z-a89a`, primary cold run of a paired acquisition, recorded 2026-12-22T16:13:46Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: screen checksum (DECRQCRA) read through rxvt-unicode’s cell attributes; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -566,8 +713,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| ecma-48 | 100% (17/17) | 94.4% (17/18) | 18 | 17 | 0 | 0 | 0 | 1 | 0 | 0 |
-| ecma-48 (own) | 100% (17/17) | 94.4% (17/18) | 18 | 17 | 0 | 0 | 0 | 1 | 0 | 0 |
+| ecma-48 | 100% (23/23) | 100% (23/23) | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | 100% (23/23) | 100% (23/23) | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -584,7 +731,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T113007Z-71ac`: single session with resets between cases · no level limit · 18 behaviours
+- Run `2026-12-22T161346Z-a89a`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- device attributes (DA1): `?1;2c`
+- secondary device attributes (DA2): `>85;95;0c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-19T113007Z-71ac`: single session with resets between cases · no level limit · 15 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —

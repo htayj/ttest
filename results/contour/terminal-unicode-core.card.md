@@ -2,7 +2,7 @@
 
 Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 7 behaviours: 6 pass, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 7 behaviours: 7 pass.
 
 <sub>Verification of the rules themselves: 7 draft.</sub>
 
@@ -19,7 +19,7 @@ This card covers all 7 behaviours in [Terminal Unicode Core (DEC mode 2027 graph
 | ✅ pass | [Adding accents does not advance the cursor](#terminal-unicode-core-width-clusters) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [The cluster switch reports off after disabling](#terminal-unicode-core-width-disable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
 | ✅ pass | [The cluster switch reports on after enabling](#terminal-unicode-core-width-enable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
-| ❔ not checked yet | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start.<br>*The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.* |
+| ✅ pass | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. |
 | ✅ pass | [Text presentation does not narrow a wide watch](#terminal-unicode-core-width-vs15) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [Emoji presentation expands a heart to two cells](#terminal-unicode-core-width-vs16) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [A joined emoji stays two cells wide](#terminal-unicode-core-width-zwj) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
@@ -117,7 +117,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="terminal-unicode-core-width-overwrite"></a>
 
-## ❔ Moving back replaces a cluster instead of extending it
+## ✅ Moving back replaces a cluster instead of extending it
 
 With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. Printing B must replace that cluster rather than adding B to the old cluster. The scored check reads the stored cell, not just the cursor advance.
 
@@ -125,26 +125,21 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 ![Moving back replaces a cluster instead of extending it on Contour in an isolated X11 window (test demo)](../media/58/583c8ba31face497e57b2ed12ccfbd604491a63250c12626b4002d12d0f5861b.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.
-- Test *demo*: The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/terminal-unicode-core/width/overwrite/README.md)
 
-<sub>`terminal-unicode-core/width/overwrite` · status draft · tests `terminal-unicode-core/width/overwrite#scored` ❔, `terminal-unicode-core/width/overwrite#demo` ❔</sub>
+<sub>`terminal-unicode-core/width/overwrite` · status draft · tests `terminal-unicode-core/width/overwrite#demo` ✅, `terminal-unicode-core/width/overwrite#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110054Z-83b6`, single session with resets between cases, recorded 2026-12-19T11:00:54Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
-- Note from test `terminal-unicode-core/width/overwrite#scored`: no route: needs one of :grid
-- Note from test `terminal-unicode-core/width/overwrite#demo`: no route: needs one of :grid
+- Run `2026-12-22T160718Z-9a97`, primary cold run of a paired acquisition, recorded 2026-12-22T16:07:18Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 2ea8731c2c5413ba6178babd68a33962b18175297e6d8ba18e31a9ccbc54b5b5.
+- Note from test `terminal-unicode-core/width/overwrite#demo`: Readback: screen grid
+- Note from test `terminal-unicode-core/width/overwrite#scored`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -248,8 +243,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| terminal-unicode-core | — (6/6, n<10) | 85.7% (6/7) | 7 | 6 | 0 | 0 | 0 | 1 | 0 | 0 |
-| terminal-unicode-core (own) | — (6/6, n<10) | 85.7% (6/7) | 7 | 6 | 0 | 0 | 0 | 1 | 0 | 0 |
+| terminal-unicode-core | — (7/7, n<10) | 100% (7/7) | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
+| terminal-unicode-core (own) | — (7/7, n<10) | 100% (7/7) | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -266,7 +261,28 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T110054Z-83b6`: single session with resets between cases · no level limit · 7 behaviours
+- Run `2026-12-22T160718Z-9a97`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
+- secondary device attributes (DA2): `>65;800;0c`
+- version (XTVERSION): `contour 0.8.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("1200;DejaVu Sans Mono;auto;auto;auto;emoji"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- terminal's own plain text copy: `:contour`
+- : `:acute`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums. Character set checks use a text copy because the stored code alone cannot identify the displayed character.
+- For the overwrite check, the screen copy must distinguish accented and plain letters beside a fresh marker. The original cell must stay identical before, during and after this check.
+- For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-12-19T110054Z-83b6`: single session with resets between cases · no level limit · 6 behaviours
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
 - version (XTVERSION): `contour 0.8.0`

@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 51 behaviours: 27 pass, 17 fail, 7 unobservable. Of the unobservable ones: 1 blocked by another check, 6 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 27 pass, 19 fail, 5 unobservable. Of the unobservable ones: 1 blocked by another check, 4 not checked yet.
 
 <sub>Verification of the rules themselves: 21 verified; 30 awaiting re-verification.</sub>
 
@@ -57,11 +57,11 @@ This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Chara
 | ❌ fail | [Scrolling the screen content down](#ecma-48-scroll-sd-moves-content-down) | A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. |
 | ✅ pass | [Going to the start of the next row in one step](#ecma-48-scroll-nel-moves-to-start-of-next-line) | A program can move the cursor to the start of the next row with a single code, doing the work of a carriage return and a line feed together. |
 | ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
-| ❔ not checked yet | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
+| ❌ fail | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
 | ❔ not checked yet | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
 | ❔ not checked yet | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
 | ❔ not checked yet | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
+| ❌ fail | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. |
 | ❔ not checked yet | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 | ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
@@ -233,9 +233,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Run `2026-12-22T164839Z-61bd`, primary cold run of a paired acquisition, recorded 2026-12-22T16:48:39Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment ab18acebe875cb778bdf5a5eb60847f76c783bb809350f7c474ee9e90e01db98.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1057,9 +1057,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153350Z-b409`, single session with resets between cases, recorded 2026-12-19T15:33:50Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Run `2026-12-22T164839Z-61bd`, primary cold run of a paired acquisition, recorded 2026-12-22T16:48:39Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment ab18acebe875cb778bdf5a5eb60847f76c783bb809350f7c474ee9e90e01db98.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1264,33 +1264,38 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-sgr-sgr-one-selects-bold"></a>
 
-## ❔ Bold text
+## ❌ Bold text
 
 A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. Programs use it for headings, warnings and the names of things you should notice.
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
+Screen measurements for test sets-bold <img src="../media/10/10c21401936402037f5828f2714b3951a59353dae12941992007b4c8d5b5af43.png" alt="VT100 character reference" width="240"> <img src="../media/10/10c21401936402037f5828f2714b3951a59353dae12941992007b4c8d5b5af43.png" alt="VT100 character reference" width="240"> <img src="../media/18/18909e2ae326cdfd71141aa6e5139d631732785c5d479f34030d1b57065df0fd.png" alt="VT100 character reference" width="240"> <img src="../media/10/10c21401936402037f5828f2714b3951a59353dae12941992007b4c8d5b5af43.png" alt="VT100 character reference" width="240"> <img src="../media/10/10c21401936402037f5828f2714b3951a59353dae12941992007b4c8d5b5af43.png" alt="VT100 character reference" width="240"> <img src="../media/18/18909e2ae326cdfd71141aa6e5139d631732785c5d479f34030d1b57065df0fd.png" alt="VT100 character reference" width="240"> <img src="../media/dd/dd89494a3900a20f909e9efc89755ecceab028a575ac18b13b68c4884e8fb733.png" alt="VT100 cursor blink" width="240"> <img src="../media/dd/dd89494a3900a20f909e9efc89755ecceab028a575ac18b13b68c4884e8fb733.png" alt="VT100 cursor blink" width="240"> <img src="../media/88/887ed4bb50e973907d5d9cf3dfe0535ebedb11f43ef8af3ffadfc930b6492d02.png" alt="VT100 cursor blink" width="240"> <img src="../media/dd/dd89494a3900a20f909e9efc89755ecceab028a575ac18b13b68c4884e8fb733.png" alt="VT100 cursor blink" width="240"> <img src="../media/dd/dd89494a3900a20f909e9efc89755ecceab028a575ac18b13b68c4884e8fb733.png" alt="VT100 cursor blink" width="240"> <img src="../media/88/887ed4bb50e973907d5d9cf3dfe0535ebedb11f43ef8af3ffadfc930b6492d02.png" alt="VT100 cursor blink" width="240"> <img src="../media/4e/4eccbf215c6a3b5f16586ba859e9a0b668324997e442efa794102024daf015aa.png" alt="VT100 cursor blink" width="240"> <img src="../media/4e/4eccbf215c6a3b5f16586ba859e9a0b668324997e442efa794102024daf015aa.png" alt="VT100 cursor blink" width="240"> <img src="../media/88/887ed4bb50e973907d5d9cf3dfe0535ebedb11f43ef8af3ffadfc930b6492d02.png" alt="VT100 cursor blink" width="240"> <img src="../media/4e/4eccbf215c6a3b5f16586ba859e9a0b668324997e442efa794102024daf015aa.png" alt="VT100 cursor blink" width="240"> <img src="../media/4e/4eccbf215c6a3b5f16586ba859e9a0b668324997e442efa794102024daf015aa.png" alt="VT100 cursor blink" width="240"> <img src="../media/88/887ed4bb50e973907d5d9cf3dfe0535ebedb11f43ef8af3ffadfc930b6492d02.png" alt="VT100 cursor blink" width="240">
+
 ![Bold text on Genuine VT100 firmware (emulated) (test demo)](../media/01/01f37a4183a2d315b86389d3bfe6164ac3af6c61a908294dbd23bbbf612dbd73.png)
+
+**What went wrong**
+
+- Test *sets-bold*: expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-bold*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 - Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
-<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ❔, `ecma-48/sgr/sgr-one-selects-bold#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ❌, `ecma-48/sgr/sgr-one-selects-bold#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T164839Z-61bd`, primary cold run of a paired acquisition, recorded 2026-12-22T16:48:39Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment ab18acebe875cb778bdf5a5eb60847f76c783bb809350f7c474ee9e90e01db98.
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: no route: needs one of :decrqss, :checksum
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1374,27 +1379,28 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
+Screen measurements for test sets-negative-image <img src="../media/ea/ea72be967acd5f2e86226ad0dc871d641d1195fb4a799976d244cc08c059367d.png" alt="VT100 character reference" width="240"> <img src="../media/ea/ea72be967acd5f2e86226ad0dc871d641d1195fb4a799976d244cc08c059367d.png" alt="VT100 character reference" width="240"> <img src="../media/13/131d5cc5d94ca92dc3e7a371f4e742701b8fca70d1c22001075bf861d7a7eedb.png" alt="VT100 character reference" width="240"> <img src="../media/ea/ea72be967acd5f2e86226ad0dc871d641d1195fb4a799976d244cc08c059367d.png" alt="VT100 character reference" width="240"> <img src="../media/ea/ea72be967acd5f2e86226ad0dc871d641d1195fb4a799976d244cc08c059367d.png" alt="VT100 character reference" width="240"> <img src="../media/13/131d5cc5d94ca92dc3e7a371f4e742701b8fca70d1c22001075bf861d7a7eedb.png" alt="VT100 character reference" width="240"> <img src="../media/33/33a62fa4a8835c59e1774d1bb66fbf1839159d993349d8779401d3c8d4bded16.png" alt="VT100 cursor blink" width="240"> <img src="../media/33/33a62fa4a8835c59e1774d1bb66fbf1839159d993349d8779401d3c8d4bded16.png" alt="VT100 cursor blink" width="240"> <img src="../media/2b/2be7f675d38d82157f59b464496d657cae8e920aa2763586b856841a6299e9be.png" alt="VT100 cursor blink" width="240"> <img src="../media/33/33a62fa4a8835c59e1774d1bb66fbf1839159d993349d8779401d3c8d4bded16.png" alt="VT100 cursor blink" width="240"> <img src="../media/33/33a62fa4a8835c59e1774d1bb66fbf1839159d993349d8779401d3c8d4bded16.png" alt="VT100 cursor blink" width="240"> <img src="../media/2b/2be7f675d38d82157f59b464496d657cae8e920aa2763586b856841a6299e9be.png" alt="VT100 cursor blink" width="240"> <img src="../media/f9/f97c2d1b13a9bd86864c3c933c2636e156549f2fb232cac37135ce8b4bae8bbb.png" alt="VT100 cursor blink" width="240"> <img src="../media/f9/f97c2d1b13a9bd86864c3c933c2636e156549f2fb232cac37135ce8b4bae8bbb.png" alt="VT100 cursor blink" width="240"> <img src="../media/2b/2be7f675d38d82157f59b464496d657cae8e920aa2763586b856841a6299e9be.png" alt="VT100 cursor blink" width="240"> <img src="../media/f9/f97c2d1b13a9bd86864c3c933c2636e156549f2fb232cac37135ce8b4bae8bbb.png" alt="VT100 cursor blink" width="240"> <img src="../media/f9/f97c2d1b13a9bd86864c3c933c2636e156549f2fb232cac37135ce8b4bae8bbb.png" alt="VT100 cursor blink" width="240"> <img src="../media/2b/2be7f675d38d82157f59b464496d657cae8e920aa2763586b856841a6299e9be.png" alt="VT100 cursor blink" width="240">
+
 ![Reverse-video text on Genuine VT100 firmware (emulated) (test demo)](../media/98/98370b7eb22316832e5fe9adcd78075de60dec01f63ae25e0e0da53d7a8daea5.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-negative-image*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 - Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
-<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ❔, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ✅, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T143352Z-ce6f`, single session with resets between cases, recorded 2026-12-19T14:33:52Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T164839Z-61bd`, primary cold run of a paired acquisition, recorded 2026-12-22T16:48:39Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment ab18acebe875cb778bdf5a5eb60847f76c783bb809350f7c474ee9e90e01db98.
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: no route: needs one of :decrqss, :checksum
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1402,21 +1408,26 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-sgr-sgr-zero-cancels-all-renditions"></a>
 
-## ❔ Switching all text styles off at once
+## ❌ Switching all text styles off at once
 
 A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. Nearly every program that uses styled text sends it after each styled word, so a terminal that misses it leaves everything after highlighted.
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
+Screen measurements for test zero-parameter <img src="../media/f6/f6470cd503e755999fd932ec7d1182039e5c562f389011147d4def09002dc30e.png" alt="VT100 character reference" width="240"> <img src="../media/f6/f6470cd503e755999fd932ec7d1182039e5c562f389011147d4def09002dc30e.png" alt="VT100 character reference" width="240"> <img src="../media/71/719b3a3163cd72dc7529249a337292dea860c48d85d6fc7854c13ff25c66dc42.png" alt="VT100 character reference" width="240"> <img src="../media/f6/f6470cd503e755999fd932ec7d1182039e5c562f389011147d4def09002dc30e.png" alt="VT100 character reference" width="240"> <img src="../media/f6/f6470cd503e755999fd932ec7d1182039e5c562f389011147d4def09002dc30e.png" alt="VT100 character reference" width="240"> <img src="../media/71/719b3a3163cd72dc7529249a337292dea860c48d85d6fc7854c13ff25c66dc42.png" alt="VT100 character reference" width="240"> <img src="../media/73/7386176b56397d680cdfc4d1ef749d7c79d583379db868c60c29bd6700e78276.png" alt="VT100 cursor blink" width="240"> <img src="../media/73/7386176b56397d680cdfc4d1ef749d7c79d583379db868c60c29bd6700e78276.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6e7c2383ffd3dd38a1d435246e2be33ea02153ae28c139e99316a85e05f3b9bb.png" alt="VT100 cursor blink" width="240"> <img src="../media/73/7386176b56397d680cdfc4d1ef749d7c79d583379db868c60c29bd6700e78276.png" alt="VT100 cursor blink" width="240"> <img src="../media/73/7386176b56397d680cdfc4d1ef749d7c79d583379db868c60c29bd6700e78276.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6e7c2383ffd3dd38a1d435246e2be33ea02153ae28c139e99316a85e05f3b9bb.png" alt="VT100 cursor blink" width="240"> <img src="../media/6d/6de846afff20904623841a703045684345676e189e1f32c3671237eb9ae8f58c.png" alt="VT100 cursor blink" width="240"> <img src="../media/6d/6de846afff20904623841a703045684345676e189e1f32c3671237eb9ae8f58c.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6e7c2383ffd3dd38a1d435246e2be33ea02153ae28c139e99316a85e05f3b9bb.png" alt="VT100 cursor blink" width="240"> <img src="../media/6d/6de846afff20904623841a703045684345676e189e1f32c3671237eb9ae8f58c.png" alt="VT100 cursor blink" width="240"> <img src="../media/6d/6de846afff20904623841a703045684345676e189e1f32c3671237eb9ae8f58c.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6e7c2383ffd3dd38a1d435246e2be33ea02153ae28c139e99316a85e05f3b9bb.png" alt="VT100 cursor blink" width="240">
+
 ![Switching all text styles off at once on Genuine VT100 firmware (emulated) (test demo)](../media/43/43954737bf5cacfd6d58a009ff05a3088fe7fd900eecae9f1254167184cd804c.gif)
 
 *No change seen during 4.0 seconds (target region).*
+
+**What went wrong**
+
+- Test *zero-parameter*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *zero-parameter*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 - Test *no-parameter*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 - Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 
@@ -1424,14 +1435,14 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
-<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ❔, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ❔, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ❌, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ❔, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T143456Z-ef72`, single session with resets between cases, recorded 2026-12-19T14:34:56Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T164839Z-61bd`, primary cold run of a paired acquisition, recorded 2026-12-22T16:48:39Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment ab18acebe875cb778bdf5a5eb60847f76c783bb809350f7c474ee9e90e01db98.
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: no route: needs one of :decrqss, :checksum
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: no route: needs one of :decrqss, :checksum
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1606,8 +1617,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| ecma-48 | 61.4% (27/44) | 86.3% (44/51) | 51 | 27 | 17 | 0 | 0 | 7 | 0 | 0 |
-| ecma-48 (own) | 61.4% (27/44) | 86.3% (44/51) | 51 | 27 | 17 | 0 | 0 | 7 | 0 | 0 |
+| ecma-48 | 58.7% (27/46) | 90.2% (46/51) | 51 | 27 | 19 | 0 | 0 | 5 | 0 | 0 |
+| ecma-48 (own) | 58.7% (27/46) | 90.2% (46/51) | 51 | 27 | 19 | 0 | 0 | 5 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1624,7 +1635,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T153350Z-b409`: single session with resets between cases · no level limit · 17 behaviours
+- Run `2026-12-22T164839Z-61bd`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T153350Z-b409`: single session with resets between cases · no level limit · 15 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

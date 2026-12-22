@@ -2,7 +2,7 @@
 
 rxvt-unicode running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 8 behaviours: 7 unsupported, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 8 behaviours: 8 unsupported.
 
 <sub>Verification of the rules themselves: 7 verified; 1 draft.</sub>
 
@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| 🚫 unsupported | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
 | 🚫 unsupported | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | 🚫 unsupported | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -27,34 +27,36 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## ❔ Red, green and blue squares on an otherwise blank screen
+## 🚫 Red, green and blue squares on an otherwise blank screen
 
 Programs can draw pictures at the text cursor. This test clears the screen, hides the cursor and puts one solid red, one solid green and one solid blue square in a row, using small raw pictures rather than image files. Nothing else is written on the screen, so the squares carry no labels there; the labelled illustration on this page shows where each one belongs. A reply from the terminal only confirms that it accepted a picture, so the squares themselves are checked.
 
 **What you should see:** In the final rgb-blocks picture the screen is blank apart from three opaque squares, each exactly 16 pixels wide and 16 pixels high, with no scaling or transparency: red with its top-left corner at row 12, column 10; green at row 12, column 20; blue at row 12, column 30. There is no text, no cursor and no picture anywhere else, and any other pixel that changes fails the test. The scoring frames contain a light-and-dark freshness strip on row 18 that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/71/71a9a156f93ea74922e5a772d42a6b3666dc9cfd266a67e7d0e02fa88c756579.png)
-
-![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/f8/f8736f2ece70acede0c016cdf0feddc396dd66dc7145c62c91abdffac5f9ed4d.png)
-
-![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/c6/c67c9504440318ab132cc5995d2106c457332053cc0202c86cae2aa65d25b3e0.png)
-
-![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/d9/d9b833cc658be76052ae293d8802fc0da67b82dd42de78206fbedad3051509ac.png)
-
 ![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test demo)](../media/0d/0d2e187d72b65b3c6131cee3179f229833ab1fd0c0a4e3a9a7dfce19dde5f194.png)
 
-![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test demo)](../media/dc/dc4978a4ea2f790ab814d4f06e632759b390206cb1a8a0341d2ff645e0908d1a.png)
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test demo)](../media/9d/9d8b48bbb139586084e6b3e7137cb2769158bd538aaddaf49a00388bdb8076ae.png)
 
-![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test demo)](../media/46/466ce4b75e6153d104c1eb9b3852c48b634f852b00cf90f613e670350ab14831.png)
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test demo)](../media/e9/e94dcd34f2b3e1998d44ab399d532ede6f5ad462349d498f3ccbec939bc055b4.png)
 
 ![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test demo)](../media/3f/3fddc2b338812118fc815ef48e33547f656ea81c0b602293ba021856f360ea4e.png)
 
-**Why this could not be scored**
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/71/71a9a156f93ea74922e5a772d42a6b3666dc9cfd266a67e7d0e02fa88c756579.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/99/995531e4bbb429bee96d79e3c615f2cf74dd2554e0d348e467c119708d0cb6e6.png)
 
-- Test *scored*: the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew
-- Test *demo*: the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/79/7928370fff5030134ad5a4713ddafa4b9268d1c9d9189dd3f005cf16e54a3081.png)
+
+![Red, green and blue squares on an otherwise blank screen on rxvt-unicode in an isolated X11 window (test scored)](../media/d9/d9b833cc658be76052ae293d8802fc0da67b82dd42de78206fbedad3051509ac.png)
+
+Screen measurements for test demo <img src="../media/b8/b82eea50587bce7726a64bbf19541b117b21b44fab3b1c8bf4a1cd7339fe8aac.png" alt="cursor on a space" width="240"> <img src="../media/45/45288b09bbf87f6d40680b58c32e7329bfc45e0d436e2e37d63899b72849094c.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+
+Screen measurements for test scored <img src="../media/f1/f136a51d90110562bf8164c7408ef7efd93b03db3667922f2cdc8d7effb0c04a.png" alt="cursor on a space" width="240"> <img src="../media/32/32c902caf1286f056797d8128242360bb56e0cf890d679b4a30f52b3f19e0f35.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+
+**What went wrong**
+
+- Test *demo*: The terminal printed the graphics query and placement command as text. None of the three squares contained a pixel of the requested colour.
+- Test *scored*: The terminal printed the graphics query and placement command as text. None of the three squares contained a pixel of the requested colour.
 
 **Illustration, not scored:** drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen.
 
@@ -70,15 +72,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` ❔, `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` ❔</sub>
+<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` 🚫, `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T104800Z-71e8`, primary cold run of a paired acquisition, recorded 2026-12-17T10:48:00Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `79926c90103bbbd6c857992f37519ac7bcf378f0`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ff0b2619390a43ab139522aa72fb579c452dbeca5f9b2fb73bdc54fde1de75bb.
-- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: Graphics query did not return the expected identified reply
-- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: Graphics query did not return the expected identified reply
+- Run `2026-12-22T161652Z-2cb8`, primary cold run of a paired acquisition, recorded 2026-12-22T16:16:52Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3fff11958d8ff71a8bd693c55e75c1d23e1a8b30ca5ed1823a4e190347387380.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: The graphics query and placement command appeared as text. No pixel in any square had its requested colour.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: The graphics query and placement command appeared as text. No pixel in any square had its requested colour.
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -328,8 +330,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-graphics-protocol | — (0/7, n<10) | 87.5% (7/8) | 8 | 0 | 0 | 0 | 7 | 1 | 0 | 0 |
-| kitty-graphics-protocol (own) | — (0/7, n<10) | 87.5% (7/8) | 8 | 0 | 0 | 0 | 7 | 1 | 0 | 0 |
+| kitty-graphics-protocol | — (0/8, n<10) | 100% (8/8) | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| kitty-graphics-protocol (own) | — (0/8, n<10) | 100% (8/8) | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -346,7 +348,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-17T104800Z-71e8`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-22T161652Z-2cb8`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —
@@ -358,12 +360,14 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
 - screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
+- : `:graphics`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- When a graphics query goes unanswered but the screen changes, ttest checks whether the terminal printed the commands. It matches the query ID and placement command against characters measured in the same window.
 - Run `2026-11-17T083054Z-cb2a`: primary cold run of a paired acquisition · no level limit · 7 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`

@@ -2,13 +2,13 @@
 
 **330 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/dec-vt320.card.md)
 
-[90 failed](#tests-failed) · [40 unsupported](#tests-unsupported) · [29 inconclusive](#tests-inconclusive) · [45 blocked](#tests-blocked) · [330 passed](#tests-passed) · [3 not applicable](#tests-excluded)
+[91 failed](#tests-failed) · [40 unsupported](#tests-unsupported) · [28 inconclusive](#tests-inconclusive) · [45 blocked](#tests-blocked) · [330 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (90)
+## Failed (91)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-cc1472e344b9"></a>[The first digit of a settings report says whether the question made sense](../../dec-vt320/reports/decrpss-valid-flag-is-zero/README.md) | [`invalid`](_tests-1.md#c-cc1472e344b9) | Failed · expected an answer like `ESC P ESC \ (ST terminator)`; it answered `ESC P 0 $ r ESC \` | [VT320](../../../results/foot/dec-vt320.card.md#dec-vt320-reports-decrpss-valid-flag-is-zero) |
 | <a id="t-ff37640ddedf"></a>[The first digit of a settings report says whether the question made sense](../../dec-vt320/reports/decrpss-valid-flag-is-zero/README.md) | [`demo`](_tests-1.md#c-ff37640ddedf) | Failed · expected an answer like `ESC P … ESC \ (ST terminator)`; it answered `ESC P 1 $ r 0 m ESC \` | [VT320](../../../results/foot/dec-vt320.card.md#dec-vt320-reports-decrpss-valid-flag-is-zero) |
 | <a id="t-1f72d06b826a"></a>[Putting back a saved list of tab stops](../../dec-vt320/reports/decrsps-restores-tab-stops/README.md) | [`tab-walk`](_tests-1.md#c-1f72d06b826a) | Failed · expected the terminal to report the cursor at row 3, column 5; it reported row 3, column 80 | [VT320](../../../results/foot/dec-vt320.card.md#dec-vt320-reports-decrsps-restores-tab-stops) |
+| <a id="t-befe7b471317"></a>[Putting back a saved list of tab stops](../../dec-vt320/reports/decrsps-restores-tab-stops/README.md) | [`reported`](_tests-1.md#c-befe7b471317) | Failed · expected the terminal to report the cursor at row 3, column 5; it reported row 3, column 80 | [VT320](../../../results/foot/dec-vt320.card.md#dec-vt320-reports-decrsps-restores-tab-stops) |
 | <a id="t-e4141cc9f142"></a>[Putting back a saved list of tab stops](../../dec-vt320/reports/decrsps-restores-tab-stops/README.md) | [`demo`](_tests-1.md#c-e4141cc9f142) | Failed · expected the terminal to report the cursor at row 8, column 30; it reported row 8, column 80 | [VT320](../../../results/foot/dec-vt320.card.md#dec-vt320-reports-decrsps-restores-tab-stops) |
 | <a id="t-effefdafe677"></a>[Selective erase of the screen spares protected text](../../dec-vt220/erase/decsed-skips-protected-cells/README.md) | [`below`](_tests-1.md#c-effefdafe677) | Failed · expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e”; expected the cell at row 3, column 6 to hold an empty cell; the cell at row 3, column 6 held “f”; expected row 4 to read “”; row 4 read “gh” | [VT420](../../../results/foot/dec-vt420.card.md#dec-vt220-erase-decsed-skips-protected-cells) |
 | <a id="t-73ba298be087"></a>[Selective erase of the screen spares protected text](../../dec-vt220/erase/decsed-skips-protected-cells/README.md) | [`above`](_tests-1.md#c-73ba298be087) | Failed · expected row 2 to read “”; row 2 read “zz”; expected the cell at row 3, column 1 to hold an empty cell; the cell at row 3, column 1 held “a”; expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e” | [VT420](../../../results/foot/dec-vt420.card.md#dec-vt220-erase-decsed-skips-protected-cells) |
@@ -152,11 +153,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (29)
+## Inconclusive (28)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-befe7b471317"></a>[Putting back a saved list of tab stops](../../dec-vt320/reports/decrsps-restores-tab-stops/README.md) | [`reported`](_tests-1.md#c-befe7b471317) | Inconclusive · The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer. | [VT320](../../../results/foot/dec-vt320.card.md#dec-vt320-reports-decrsps-restores-tab-stops) |
 | <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/foot/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/foot/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-a48a97ac797f"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`scored`](_tests-1.md#c-a48a97ac797f) | Inconclusive · The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches. | [VT220](../../../results/foot/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |

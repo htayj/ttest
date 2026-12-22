@@ -2,13 +2,13 @@
 
 **514 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/xterm-terminal.card.md)
 
-[131 failed](#tests-failed) · [63 unsupported](#tests-unsupported) · [23 inconclusive](#tests-inconclusive) · [31 blocked](#tests-blocked) · [514 passed](#tests-passed) · [7 not applicable](#tests-excluded)
+[132 failed](#tests-failed) · [63 unsupported](#tests-unsupported) · [22 inconclusive](#tests-inconclusive) · [31 blocked](#tests-blocked) · [514 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (131)
+## Failed (132)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -52,6 +52,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-cc1472e344b9"></a>[The first digit of a settings report says whether the question made sense](../../dec-vt320/reports/decrpss-valid-flag-is-zero/README.md) | [`invalid`](_tests-1.md#c-cc1472e344b9) | Failed · expected an answer like `ESC P ESC \ (ST terminator)`; it answered `ESC P 0 $ r ESC \` | [VT320](../../../results/ghostty/dec-vt320.card.md#dec-vt320-reports-decrpss-valid-flag-is-zero) |
 | <a id="t-ff37640ddedf"></a>[The first digit of a settings report says whether the question made sense](../../dec-vt320/reports/decrpss-valid-flag-is-zero/README.md) | [`demo`](_tests-1.md#c-ff37640ddedf) | Failed · expected an answer like `ESC P … ESC \ (ST terminator)`; it answered `ESC P 1 $ r 0 m ESC \` | [VT320](../../../results/ghostty/dec-vt320.card.md#dec-vt320-reports-decrpss-valid-flag-is-zero) |
 | <a id="t-1f72d06b826a"></a>[Putting back a saved list of tab stops](../../dec-vt320/reports/decrsps-restores-tab-stops/README.md) | [`tab-walk`](_tests-1.md#c-1f72d06b826a) | Failed · expected the terminal to report the cursor at row 3, column 5; it reported row 3, column 80 | [VT320](../../../results/ghostty/dec-vt320.card.md#dec-vt320-reports-decrsps-restores-tab-stops) |
+| <a id="t-befe7b471317"></a>[Putting back a saved list of tab stops](../../dec-vt320/reports/decrsps-restores-tab-stops/README.md) | [`reported`](_tests-1.md#c-befe7b471317) | Failed · expected the terminal to report the cursor at row 3, column 5; it reported row 3, column 80 | [VT320](../../../results/ghostty/dec-vt320.card.md#dec-vt320-reports-decrsps-restores-tab-stops) |
 | <a id="t-e4141cc9f142"></a>[Putting back a saved list of tab stops](../../dec-vt320/reports/decrsps-restores-tab-stops/README.md) | [`demo`](_tests-1.md#c-e4141cc9f142) | Failed · expected the terminal to report the cursor at row 8, column 30; it reported row 8, column 80 | [VT320](../../../results/ghostty/dec-vt320.card.md#dec-vt320-reports-decrsps-restores-tab-stops) |
 | <a id="t-e78d3cf7d759"></a>[A loaded Shift-function key sends its text](../../dec-vt220/keyboard/decudk-invokes-loaded-string/README.md) | [`scored`](_tests-1.md#c-e78d3cf7d759) | Failed · expected the terminal to send `U D K`; it sent `ESC [ 1 7 ; 2 ~` | [VT220](../../../results/ghostty/dec-vt220.card.md#dec-vt220-keyboard-decudk-invokes-loaded-string) |
 | <a id="t-741e88233cb8"></a>[A loaded Shift-function key sends its text](../../dec-vt220/keyboard/decudk-invokes-loaded-string/README.md) | [`demo`](_tests-1.md#c-741e88233cb8) | Failed · expected the terminal to send `U D K`; it sent `ESC [ 1 7 ; 2 ~` | [VT220](../../../results/ghostty/dec-vt220.card.md#dec-vt220-keyboard-decudk-invokes-loaded-string) |
@@ -216,11 +217,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (23)
+## Inconclusive (22)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-befe7b471317"></a>[Putting back a saved list of tab stops](../../dec-vt320/reports/decrsps-restores-tab-stops/README.md) | [`reported`](_tests-1.md#c-befe7b471317) | Inconclusive · The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer. | [VT320](../../../results/ghostty/dec-vt320.card.md#dec-vt320-reports-decrsps-restores-tab-stops) |
 | <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/ghostty/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/ghostty/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-a48a97ac797f"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`scored`](_tests-1.md#c-a48a97ac797f) | Inconclusive · The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches. | [VT220](../../../results/ghostty/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |

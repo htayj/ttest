@@ -2,7 +2,7 @@
 
 foot running in a private headless sway display, with an 80-column, 24-row text area and fixed DejaVu Sans Mono fonts. Keys and primary-selection paste are delivered through Wayland; screenshots show the text area without window borders.
 
-The newest results recorded outcomes for 7 behaviours: 5 pass, 1 fail, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 7 behaviours: 6 pass, 1 fail.
 
 <sub>Verification of the rules themselves: 7 draft.</sub>
 
@@ -19,7 +19,7 @@ This card covers all 7 behaviours in [Terminal Unicode Core (DEC mode 2027 graph
 | ✅ pass | [Adding accents does not advance the cursor](#terminal-unicode-core-width-clusters) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [The cluster switch reports off after disabling](#terminal-unicode-core-width-disable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
 | ✅ pass | [The cluster switch reports on after enabling](#terminal-unicode-core-width-enable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
-| ❔ not checked yet | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start.<br>*The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.* |
+| ✅ pass | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. |
 | ❌ fail | [Text presentation does not narrow a wide watch](#terminal-unicode-core-width-vs15) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [Emoji presentation expands a heart to two cells](#terminal-unicode-core-width-vs16) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [A joined emoji stays two cells wide](#terminal-unicode-core-width-zwj) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
@@ -117,7 +117,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="terminal-unicode-core-width-overwrite"></a>
 
-## ❔ Moving back replaces a cluster instead of extending it
+## ✅ Moving back replaces a cluster instead of extending it
 
 With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. Printing B must replace that cluster rather than adding B to the old cluster. The scored check reads the stored cell, not just the cursor advance.
 
@@ -125,26 +125,21 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 ![Moving back replaces a cluster instead of extending it on foot on an isolated Wayland display (test demo)](../media/be/bef3d57191cdcfe8005130f293e2bf1480d2d132fd102c7691aca22030b5d346.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.
-- Test *demo*: The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/terminal-unicode-core/width/overwrite/README.md)
 
-<sub>`terminal-unicode-core/width/overwrite` · status draft · tests `terminal-unicode-core/width/overwrite#scored` ❔, `terminal-unicode-core/width/overwrite#demo` ❔</sub>
+<sub>`terminal-unicode-core/width/overwrite` · status draft · tests `terminal-unicode-core/width/overwrite#demo` ✅, `terminal-unicode-core/width/overwrite#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-01T135746Z-f085`, primary cold run of a paired acquisition, recorded 2026-12-01T13:57:46Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 845f92aef5cd542148c7ee9e3d8b93ba7d8ed266ac075ca3bb9045d231392b6c.
-- Note from test `terminal-unicode-core/width/overwrite#scored`: no route: needs one of :grid
-- Note from test `terminal-unicode-core/width/overwrite#demo`: no route: needs one of :grid
+- Run `2026-12-22T160757Z-a6bc`, primary cold run of a paired acquisition, recorded 2026-12-22T16:07:57Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 5d274f54e938f96e799b1871bdda7834a061f6908e6ab588bb2735f26266bb29.
+- Note from test `terminal-unicode-core/width/overwrite#demo`: Readback: screen grid
+- Note from test `terminal-unicode-core/width/overwrite#scored`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -251,8 +246,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| terminal-unicode-core | — (5/6, n<10) | 85.7% (6/7) | 7 | 5 | 1 | 0 | 0 | 1 | 0 | 0 |
-| terminal-unicode-core (own) | — (5/6, n<10) | 85.7% (6/7) | 7 | 5 | 1 | 0 | 0 | 1 | 0 | 0 |
+| terminal-unicode-core | — (6/7, n<10) | 100% (7/7) | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
+| terminal-unicode-core (own) | — (6/7, n<10) | 100% (7/7) | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -269,7 +264,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-01T135746Z-f085`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-22T160757Z-a6bc`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`
@@ -280,11 +275,15 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:foot`
+- : `:acute`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For the overwrite check, the screen copy must distinguish accented and plain letters beside a fresh marker. The original cell must stay identical before, during and after this check.
+- For text checks, Foot sends the visible screen through pipe-visible to a private file. Before each test ttest checks a fresh marker, the right edge and the cleared screen. This reader covers 24 rows and cannot verify cell attributes.
 - Run `2026-11-16T200355Z-68cb`: primary cold run of a paired acquisition · no level limit · 6 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`

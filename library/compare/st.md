@@ -4,7 +4,7 @@
 
 | Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
 |---|--:|--:|--:|--:|--:|
-| [Alacritty](st/alacritty.md) | [237/323](st/alacritty.md) | [45](st/alacritty.md#tests-failed) | 0 | [29](st/alacritty.md#tests-inconclusive) | [12](st/alacritty.md#tests-blocked) |
+| [Alacritty](st/alacritty.md) | [250/323](st/alacritty.md) | [52](st/alacritty.md#tests-failed) | 0 | [9](st/alacritty.md#tests-inconclusive) | [12](st/alacritty.md#tests-blocked) |
 | [common-term (cross-check)](st/common-term.md) | [302/323](st/common-term.md) | [15](st/common-term.md#tests-failed) | 0 | [6](st/common-term.md#tests-inconclusive) | 0 |
 | [contour](st/contour.md) | [292/323](st/contour.md) | [22](st/contour.md#tests-failed) | 0 | [6](st/contour.md#tests-inconclusive) | [3](st/contour.md#tests-blocked) |
 | [foot](st/foot.md) | [272/323](st/foot.md) | [21](st/foot.md#tests-failed) | 0 | [18](st/foot.md#tests-inconclusive) | [12](st/foot.md#tests-blocked) |
@@ -13,9 +13,9 @@
 | [kitty](st/kitty.md) | [275/323](st/kitty.md) | [27](st/kitty.md#tests-failed) | 0 | [11](st/kitty.md#tests-inconclusive) | [10](st/kitty.md#tests-blocked) |
 | [rio](st/rio.md) | [235/323](st/rio.md) | [45](st/rio.md#tests-failed) | 0 | [31](st/rio.md#tests-inconclusive) | [12](st/rio.md#tests-blocked) |
 | [st](st/st.md) | [247/323](st/st.md) | [37](st/st.md#tests-failed) | 0 | [27](st/st.md#tests-inconclusive) | [12](st/st.md#tests-blocked) |
-| [VT100 (emulated)](st/terminal-simulator-vt100.md) | [241/321](st/terminal-simulator-vt100.md) | [46](st/terminal-simulator-vt100.md#tests-failed) | 0 | [34](st/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](st/terminal-simulator-vt100.md) | [243/321](st/terminal-simulator-vt100.md) | [49](st/terminal-simulator-vt100.md#tests-failed) | 0 | [29](st/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
 | [tmux in xterm](st/tmux-in-xterm.md) | [260/323](st/tmux-in-xterm.md) | [42](st/tmux-in-xterm.md#tests-failed) | 0 | [11](st/tmux-in-xterm.md#tests-inconclusive) | [10](st/tmux-in-xterm.md#tests-blocked) |
-| [rxvt-unicode](st/urxvt.md) | [249/323](st/urxvt.md) | [48](st/urxvt.md#tests-failed) | 0 | [26](st/urxvt.md#tests-inconclusive) | 0 |
+| [rxvt-unicode](st/urxvt.md) | [270/323](st/urxvt.md) | [48](st/urxvt.md#tests-failed) | 0 | [5](st/urxvt.md#tests-inconclusive) | 0 |
 | [WezTerm](st/wezterm.md) | [284/323](st/wezterm.md) | [26](st/wezterm.md#tests-failed) | 0 | [13](st/wezterm.md#tests-inconclusive) | 0 |
 | [WezTerm (kitty keys)](st/wezterm-kitty-keyboard.md) | [274/323](st/wezterm-kitty-keyboard.md) | [26](st/wezterm-kitty-keyboard.md#tests-failed) | 0 | [15](st/wezterm-kitty-keyboard.md#tests-inconclusive) | [8](st/wezterm-kitty-keyboard.md#tests-blocked) |
 | [xterm](st/xterm.md) | [315/323](st/xterm.md) | [8](st/xterm.md#tests-failed) | 0 | 0 | 0 |

@@ -2,7 +2,7 @@
 
 **99 of 343 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/kitty-terminal.card.md)
 
-[168 failed](#tests-failed) · [36 unsupported](#tests-unsupported) · [39 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [99 passed](#tests-passed) · [2 not applicable](#tests-excluded)
+[168 failed](#tests-failed) · [38 unsupported](#tests-unsupported) · [37 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [99 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -183,7 +183,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-unsupported"></a>
 
-## Unsupported (36)
+## Unsupported (38)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -209,6 +209,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-7aa8aba7cdec"></a>[Replacing keyboard settings](../../kitty-keyboard-protocol/keyboard/replace-flags/README.md) | [`demo`](_tests-2.md#c-7aa8aba7cdec) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty keyboard](../../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) |
 | <a id="t-d3d7c329df8b"></a>[Resetting settings after popping past saved levels](../../kitty-keyboard-protocol/keyboard/stack-underflow/README.md) | [`scored`](_tests-2.md#c-d3d7c329df8b) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty keyboard](../../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) |
 | <a id="t-cd1129268a3f"></a>[Resetting settings after popping past saved levels](../../kitty-keyboard-protocol/keyboard/stack-underflow/README.md) | [`demo`](_tests-2.md#c-cd1129268a3f) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty keyboard](../../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) |
+| <a id="t-8e0cc3f3e0e5"></a>[Red, green and blue squares on an otherwise blank screen](../../kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md) | [`scored`](_tests-2.md#c-8e0cc3f3e0e5) | Unsupported · The terminal printed the graphics query and placement command as text. None of the three squares contained a pixel of the requested colour. | [kitty graphics](../../../results/urxvt/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-opaque-rgb-placement) |
+| <a id="t-1191b75e1381"></a>[Red, green and blue squares on an otherwise blank screen](../../kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md) | [`demo`](_tests-2.md#c-1191b75e1381) | Unsupported · The terminal printed the graphics query and placement command as text. None of the three squares contained a pixel of the requested colour. | [kitty graphics](../../../results/urxvt/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-opaque-rgb-placement) |
 | <a id="t-04963d68f4ee"></a>[Trying a tiny picture without keeping it](../../kitty-graphics-protocol/graphics/query-rgb-replies/README.md) | [`scored`](_tests-2.md#c-04963d68f4ee) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty graphics](../../../results/urxvt/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-query-rgb-replies) |
 | <a id="t-3044731a2d2b"></a>[Trying a tiny picture without keeping it](../../kitty-graphics-protocol/graphics/query-rgb-replies/README.md) | [`demo`](_tests-2.md#c-3044731a2d2b) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty graphics](../../../results/urxvt/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-query-rgb-replies) |
 | <a id="t-5bb32351f9d7"></a>[Rejecting two conflicting picture identifiers](../../kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix/README.md) | [`scored`](_tests-2.md#c-5bb32351f9d7) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty protocols](../../../results/urxvt/kitty-terminal.card.md#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) |
@@ -226,7 +228,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (39)
+## Inconclusive (37)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -267,8 +269,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-961bb98e9c7f"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-2`](_tests-1.md#c-961bb98e9c7f) | Inconclusive · The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys. | kitty keyboard `2026-12-19T154143Z-1a0f` |
 | <a id="t-c6b93145caa8"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-4`](_tests-1.md#c-c6b93145caa8) | Inconclusive · The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys. | kitty keyboard `2026-12-19T154143Z-1a0f` |
 | <a id="t-f0d3da952e10"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-5`](_tests-1.md#c-f0d3da952e10) | Inconclusive · The test could not determine the expected bytes for keypad 5 from the terminfo capability kbeg. | kitty keyboard `2026-12-19T154143Z-1a0f` |
-| <a id="t-8e0cc3f3e0e5"></a>[Red, green and blue squares on an otherwise blank screen](../../kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md) | [`scored`](_tests-2.md#c-8e0cc3f3e0e5) | Inconclusive · the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew | [kitty graphics](../../../results/urxvt/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-opaque-rgb-placement) |
-| <a id="t-1191b75e1381"></a>[Red, green and blue squares on an otherwise blank screen](../../kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md) | [`demo`](_tests-2.md#c-1191b75e1381) | Inconclusive · the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew | [kitty graphics](../../../results/urxvt/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-opaque-rgb-placement) |
 
 <a id="tests-blocked"></a>
 

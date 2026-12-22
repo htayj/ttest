@@ -2,7 +2,7 @@
 
 **48 of 343 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/kitty-terminal.card.md)
 
-[122 failed](#tests-failed) · [36 unsupported](#tests-unsupported) · [30 inconclusive](#tests-inconclusive) · [107 blocked](#tests-blocked) · [48 passed](#tests-passed) · [2 not applicable](#tests-excluded)
+[122 failed](#tests-failed) · [38 unsupported](#tests-unsupported) · [28 inconclusive](#tests-inconclusive) · [107 blocked](#tests-blocked) · [48 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -137,7 +137,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-unsupported"></a>
 
-## Unsupported (36)
+## Unsupported (38)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -163,6 +163,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-7aa8aba7cdec"></a>[Replacing keyboard settings](../../kitty-keyboard-protocol/keyboard/replace-flags/README.md) | [`demo`](_tests-2.md#c-7aa8aba7cdec) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty keyboard](../../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) |
 | <a id="t-d3d7c329df8b"></a>[Resetting settings after popping past saved levels](../../kitty-keyboard-protocol/keyboard/stack-underflow/README.md) | [`scored`](_tests-2.md#c-d3d7c329df8b) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty keyboard](../../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) |
 | <a id="t-cd1129268a3f"></a>[Resetting settings after popping past saved levels](../../kitty-keyboard-protocol/keyboard/stack-underflow/README.md) | [`demo`](_tests-2.md#c-cd1129268a3f) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty keyboard](../../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) |
+| <a id="t-8e0cc3f3e0e5"></a>[Red, green and blue squares on an otherwise blank screen](../../kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md) | [`scored`](_tests-2.md#c-8e0cc3f3e0e5) | Unsupported · The terminal printed the graphics query and placement command as text. None of the three squares contained a pixel of the requested colour. | [kitty graphics](../../../results/terminal-simulator-vt100/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-opaque-rgb-placement) |
+| <a id="t-1191b75e1381"></a>[Red, green and blue squares on an otherwise blank screen](../../kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md) | [`demo`](_tests-2.md#c-1191b75e1381) | Unsupported · The terminal printed the graphics query and placement command as text. None of the three squares contained a pixel of the requested colour. | [kitty graphics](../../../results/terminal-simulator-vt100/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-opaque-rgb-placement) |
 | <a id="t-04963d68f4ee"></a>[Trying a tiny picture without keeping it](../../kitty-graphics-protocol/graphics/query-rgb-replies/README.md) | [`scored`](_tests-2.md#c-04963d68f4ee) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty graphics](../../../results/terminal-simulator-vt100/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-query-rgb-replies) |
 | <a id="t-3044731a2d2b"></a>[Trying a tiny picture without keeping it](../../kitty-graphics-protocol/graphics/query-rgb-replies/README.md) | [`demo`](_tests-2.md#c-3044731a2d2b) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty graphics](../../../results/terminal-simulator-vt100/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-query-rgb-replies) |
 | <a id="t-5bb32351f9d7"></a>[Rejecting two conflicting picture identifiers](../../kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix/README.md) | [`scored`](_tests-2.md#c-5bb32351f9d7) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty protocols](../../../results/terminal-simulator-vt100/kitty-terminal.card.md#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) |
@@ -180,7 +182,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (30)
+## Inconclusive (28)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -212,8 +214,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-c6b93145caa8"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-4`](_tests-1.md#c-c6b93145caa8) | Inconclusive · The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys. | [kitty keyboard](../../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
 | <a id="t-f0d3da952e10"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-5`](_tests-1.md#c-f0d3da952e10) | Inconclusive · The test could not determine the expected bytes for keypad 5 from the terminfo capability kbeg. | [kitty keyboard](../../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
 | <a id="t-a85cf001cb5c"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-decimal`](_tests-1.md#c-a85cf001cb5c) | Inconclusive · The test could not determine the expected bytes for Delete from the terminfo capability kdch1. | [kitty keyboard](../../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
-| <a id="t-8e0cc3f3e0e5"></a>[Red, green and blue squares on an otherwise blank screen](../../kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md) | [`scored`](_tests-2.md#c-8e0cc3f3e0e5) | Inconclusive · the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked | [kitty graphics](../../../results/terminal-simulator-vt100/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-opaque-rgb-placement) |
-| <a id="t-1191b75e1381"></a>[Red, green and blue squares on an otherwise blank screen](../../kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md) | [`demo`](_tests-2.md#c-1191b75e1381) | Inconclusive · the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked | [kitty graphics](../../../results/terminal-simulator-vt100/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-opaque-rgb-placement) |
 
 <a id="tests-blocked"></a>
 
