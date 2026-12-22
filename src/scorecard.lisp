@@ -2109,7 +2109,9 @@
               how))))
 
 (defun native-sgr-route-sentence (sgr)
-  (cond ((calibrated-p sgr)
+  (cond ((and (calibrated-p sgr) (eq :vt100 (getf (rest sgr) :terminal)))
+         "The base VT100 stores one highlighting bit per cell. The reader checked the video-line characters against the calibrated dot patterns with the cursor in two places. In this setup the bit reverses all ten active scans. There are no separate bold, underline or blink bits.")
+        ((calibrated-p sgr)
          (let ((attrs (getf (rest sgr) :attributes)))
            (format nil "~A After a cursor query, ttest checked a fresh marker, the screen edges, a one-cell attribute change and the cleared screen. This reader covers printable ASCII, ~:[bold, underline, blink and reverse~;bold, underline, blink, reverse and invisible~]. It cannot verify colours or protected cells."
                    (case (getf (rest sgr) :terminal)

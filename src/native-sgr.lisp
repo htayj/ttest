@@ -14,7 +14,9 @@
 (defun native-sgr-supported-attributes (adapter)
   (case adapter
     ((:common-term :wezterm) '(:bold :underline :blink :reverse :invisible))
-    ((:kitty :urxvt) '(:bold :underline :blink :reverse))
+    ;; On the pinned base VT100 the single video bit is either plain
+    ;; or reverse. Separate bold, underline and blink flags cannot be set.
+    ((:kitty :urxvt :vt100) '(:bold :underline :blink :reverse))
     (otherwise '())))
 
 (defun native-sgr-observer-p (&optional (observer *selected-text-observer*))
@@ -39,8 +41,37 @@
                      (native-sgr-clause-p clause adapter)))
               (rest step))))
 
+(defun vt100-style-form-p (form)
+  (case (first form)
+    (:text (print-readable-text-p (second form)))
+    (:c0 (equal form '(:c0 :cr :lf)))
+    (:esc (member (second form) '("7" "8") :test #'equal))
+    (:csi
+     (let ((params (second form)))
+       (flet ((numbers (end)
+                (loop for i below end always (find (char params i) "0123456789;"))))
+         (and (stringp params)
+              (case (third form)
+                ((#\H #\J #\K #\m) (numbers (length params)))
+                ((#\t #\r) (and (uiop:string-suffix-p params "$") (numbers (1- (length params)))))
+                (#\x (member params '("0*" "2*") :test #'equal)))))))))
+
+(defun vt100-style-case-p (case)
+  ;; The observer parks the cursor temporarily. Stay in the full,
+  ;; unshifted page and admit one stored-rendition check only.
+  (let ((id (ttest-case-id case)) (steps (case-steps case)))
+    (and id (some (lambda (prefix) (eql 0 (search prefix id)))
+                  '("ecma-48/sgr/" "dec-vt100/sgr/" "dec-vt100/cursor/decsc-saves-graphic-rendition#"
+                    "dec-vt420/rectangles/deccara-" "dec-vt420/rectangles/decrara-"
+                    "dec-vt420/rectangles/decsace-"))
+         (= 1 (count :via steps :key #'first))
+         (not (assoc :expect-grid steps))
+         (loop for step in steps
+               always (or (not (eq :send (first step))) (every #'vt100-style-form-p (rest step)))))))
+
 (defun native-sgr-case-p (entry case &optional adapter)
-  (when (and (member adapter '(:kitty :wezterm :common-term :urxvt))
+  (when (and (or (member adapter '(:kitty :wezterm :common-term :urxvt))
+                 (and (eq adapter :vt100) (vt100-style-case-p case)))
              (not (native-text-case-p entry case adapter)))
     (let ((steps (case-steps case)) (reads 0))
       (labels ((printable (form)
@@ -66,7 +97,7 @@
                            (has-decrqss (find-if (lambda (g) (member :decrqss (route-spec-routes (first g)))) groups)))
                       (cond (ga (incf reads)
                                 (and (rest ga) (every (lambda (s) (grid-step-p s nil)) (rest ga))))
-                            ((and cs (not any-grid) (or (member adapter '(:wezterm :urxvt)) (not has-decrqss)))
+                            ((and cs (not any-grid) (or (member adapter '(:wezterm :urxvt :vt100)) (not has-decrqss)))
                              (incf reads)
                              (and (rest cs) (every (lambda (s) (native-sgr-checksum-step-p s adapter)) (rest cs)))))))
                    (:send (every #'printable (rest step)))

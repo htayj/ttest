@@ -188,7 +188,9 @@
         (setf (svref rows row) cells)))
     (make-grid :rows rows)))
 
-(defun vt100-grid-frame (session cursor &optional reference)
+(declaim (ftype function vt100-style-templates))
+
+(defun vt100-grid-frame (session cursor &optional reference raw)
   ;; The cursor must be on a blank cell. Keep both blink phases and
   ;; require identical dark frames before decoding the entire grid.
   (let* ((proof *vt100-grid-proof*) (env *glyph-environment*)
@@ -202,7 +204,8 @@
       (grid-readback-fail "VT100 bitmap reader requires the calibrated flat display"))
     (let ((fg (glyph-rgba-color (getf env :foreground))) (bg (glyph-rgba-color (getf env :background))))
       (flet ((frame ()
-               (let ((name (format nil "vt100-grid-~(~A~)-~D" stage (1+ (length items)))))
+               (let ((name (format nil "vt100-grid-~(~A~)-~D" stage
+                                   (+ 1 (length items) (if raw (length (vt100-grid-proof-evidence proof)) 0)))))
                  (multiple-value-bind (image observed item)
                      (glyph-capture-frame session (vt100-grid-proof-case-id proof) name)
                    (unless (and (eql epoch observed) (glyph-grid-image-p image '(24 80) size)
@@ -214,7 +217,79 @@
                        ((or ttest-error grid-readback-error) (condition) (error condition))
                        (error () (grid-readback-fail "VT100 cursor blink did not settle")))))
           (setf (vt100-grid-proof-evidence proof) (append (vt100-grid-proof-evidence proof) (reverse items)))
-          (if reference
-              (setf (vt100-grid-proof-templates proof)
-                    (vt100-grid-templates image reference (glyph-vt100-chart-lookup env) fg bg))
-              (vt100-grid-decode image (vt100-grid-proof-templates proof))))))))
+          (cond (reference
+                 (let ((templates (vt100-grid-templates image reference (glyph-vt100-chart-lookup env) fg bg)))
+                   (setf (vt100-grid-proof-templates proof)
+                         (if (native-sgr-observer-p)
+                             (vt100-style-templates templates fg bg)
+                             templates))))
+                (raw image)
+                (t (vt100-grid-decode image (vt100-grid-proof-templates proof)))))))))
+
+;; terminal-simulator 0fe6abf video.c:video_line supplies a single byte
+;; per cell. In render.c:render_80, bit 7 XORs the ten active dots on
+;; every scan in reverse mode. A complete inverted cursor on a blank
+;; proves that mode independently of SGR. The intervening black lines
+;; come from the flat shader and must never be inverted.
+(defun vt100-style-templates (reference foreground background)
+  (let ((table (make-hash-table :test #'equalp))
+        (fg (coerce foreground 'vector)) (bg (coerce background 'vector)))
+    (maphash
+     (lambda (tile char)
+       (when (<= 32 (char-code char) 126)
+         (let ((inverse (copy-seq tile)))
+           (loop for i from 0 below 800 by 4 do
+             (cond ((oddp (floor i 40))
+                    (unless (rgba-at-equal-p tile bg i 0)
+                      (grid-readback-fail "unexpected ink between VT100 scans")))
+                   ((rgba-at-equal-p tile bg i 0) (replace inverse fg :start1 i))
+                   ((rgba-at-equal-p tile fg i 0) (replace inverse bg :start1 i))
+                   (t (grid-readback-fail "unexpected VT100 video palette"))))
+           (setf (gethash tile table) (list char)
+                 (gethash inverse table) (list char :reverse)))))
+     reference)
+    (unless (= 190 (hash-table-count table))
+      (grid-readback-fail "incomplete or ambiguous VT100 video patterns"))
+    table))
+
+(defun vt100-style-decode (grid table frame position other parked)
+  ;; The firmware toggles the same bit for the cursor. Never use the
+  ;; cell underneath it, even in the apparently blank blink phase.
+  (let ((styles (make-array 24)))
+    (when (equal position parked) (grid-readback-fail "VT100 cursor did not move"))
+    (dotimes (r 24)
+      (let ((cells (make-array 80)))
+        (dotimes (c 80)
+          (let* ((row (1+ r)) (col (1+ c)) (cell (list row col))
+                 (a (unless (equal cell position) (vt100-grid-tile frame row col)))
+                 (b (unless (equal cell parked) (vt100-grid-tile other row col)))
+                 (sample (gethash (or a b) table)))
+            (unless (and sample (or (not a) (not b) (equalp a b))
+                         (equal (string (car sample)) (grid-cell grid row col)))
+              (grid-readback-fail "VT100 video disagrees at row ~D column ~D" row col))
+            (setf (svref cells c) (cdr sample))))
+        (setf (svref styles r) cells)))
+    (make-grid :rows (grid-rows grid) :attributes styles)))
+
+(defun vt100-style-grid (session cursor)
+  (unless (and (positive-integer-list-p cursor 2) (<= (first cursor) 24) (<= (second cursor) 80))
+    (grid-readback-fail "VT100 cursor outside the calibrated page"))
+  (let* ((text (native-text-dump session :read))
+         (table (vt100-grid-proof-templates *vt100-grid-proof*))
+         (position (if (and (< (first cursor) 24) (equal " " (apply #'grid-cell text cursor)))
+                       cursor '(24 79)))
+         (parked '(24 80))
+         frame other)
+    (flet ((at (cell)
+             (unless (equal cell (glyph-park session cell))
+               (grid-readback-fail "VT100 cursor position not confirmed"))))
+      (unwind-protect
+           (progn
+             (unless (equal position cursor) (at position))
+             (setf frame (vt100-grid-frame session position nil t))
+             (at parked)
+             (setf other (vt100-grid-frame session parked nil t)))
+        (at cursor)))
+    (unless (equalp (grid-rows text) (grid-rows (native-text-dump session :restored)))
+      (grid-readback-fail "VT100 video-line characters changed during attribute read"))
+    (vt100-style-decode text table frame position other parked)))

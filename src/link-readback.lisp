@@ -1,8 +1,8 @@
 (in-package #:ttest)
 
 (declaim (ftype function native-sgr-case-p native-sgr-observer-p native-sgr-refusal
-                native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes
-                show-observation-arguments-p vt100-grid-frame tab-selection-view read-tab-selection
+                native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes calibrate-text-grid
+                show-observation-arguments-p vt100-grid-frame vt100-style-grid tab-selection-view read-tab-selection
                 xterm-print-encoding parse-xterm-graphics-print calibrate-xterm-view xterm-verified-print
                 printer-screen-letters ascii-screen-view cursor-screen-reading))
 
@@ -369,7 +369,8 @@
       (x11-selected-text session (or (fourth observer) (eq :acute (fifth observer))) (first observer))))
   (when (eq :foot (first observer))
     (return-from native-link-dump (foot-visible-text session)))
-  (when (and (member (first observer) '(:common-term :vt100)) (eq :text (third observer)))
+  (when (or (and (member (first observer) '(:common-term :vt100)) (eq :text (third observer)))
+            (and (eq (first observer) :vt100) (eq :sgr (third observer))))
     (return-from native-link-dump (request-visible-text session)))
   (when (and (member (first observer) '(:common-term :urxvt)) (eq :sgr (third observer)))
     (return-from native-link-dump (request-visible-text session :styles t)))
@@ -720,7 +721,9 @@
                         (and extra (eq :text (getf print :format)) (eql 24 (getf print :rows))))))
                  (:vt100 (and (eq :video-line (getf flags :text-reader))
                               (eq :terminal-simulator-flat (getf flags :simulator))
-                              (not (getf flags :avo))))
+                              (null (getf flags :avo :missing))
+                              (or (not (eq mode :sgr))
+                                  (eq :firmware-blink (getf flags :cursor)))))
                  (:common-term (and (eq :feed-done (getf flags :text-reader))
                                     (or (null extra) (equal extra (getf flags :text-graphics)))))
                  (:xterm print-encoding)
@@ -1049,12 +1052,20 @@
     (multiple-value-bind (ok reason) (calibrate-xterm-view *xterm-print-view*)
       (unless ok (return-from calibrate-native-text (values nil reason)))))
   (when (native-sgr-observer-p)
-    (multiple-value-bind (ok problem) (calibrate-native-sgr session)
+    (multiple-value-bind (ok problem)
+        (if (eq :vt100 (first *selected-text-observer*))
+            (if *vt100-grid-proof*
+                (calibrate-text-grid session)
+                (values nil "missing VT100 video calibration"))
+            (calibrate-native-sgr session))
       (let ((terminal (first *selected-text-observer*)))
         (setf *native-sgr-probe*
               (if ok (list :calibrated :terminal terminal :attributes (native-sgr-supported-attributes terminal))
                   (list :uncalibrated :terminal terminal :reason problem))))
       (return-from calibrate-native-text (values ok problem))))
+  (calibrate-text-grid session))
+
+(defun calibrate-text-grid (session)
   (let ((nonce (print-nonce))
         (bottom (eq :ghostty (first *selected-text-observer*)))
         (control (cond (*tmux-text-proof* *tmux-text-plain-control*)
@@ -1166,7 +1177,9 @@
            (return-from native-text-reading (values (native-text-dump session :read) nil)))
          (multiple-value-bind (row col) (session-cpr session)
            (unless (and row col) (grid-readback-fail "native screen copy has no cursor fence"))
-           (let ((grid (cond (*vt100-grid-proof* (vt100-grid-frame session (list row col)))
+           (let ((grid (cond ((and *vt100-grid-proof* (native-sgr-observer-p))
+                              (vt100-style-grid session (list row col)))
+                             (*vt100-grid-proof* (vt100-grid-frame session (list row col)))
                              ((eq :acute (fifth *selected-text-observer*)) (read-accent-screen session row col))
                              ((native-sgr-observer-p) (native-sgr-dump session :read))
                              (t (native-text-dump session :read)))))

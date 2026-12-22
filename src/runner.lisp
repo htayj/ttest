@@ -3034,7 +3034,7 @@
            (*text-calibration-error* nil)
            (*native-sgr-probe* nil)
            (*vt100-grid-proof* (when (and (eq :vt100 (first *selected-text-observer*))
-                                          (fourth *selected-text-observer*))
+                                          (or (fourth *selected-text-observer*) (native-sgr-observer-p)))
                                  (make-vt100-grid-proof :case-id case-id)))
            (*tmux-text-proof* (when (eq :tmux (first *selected-text-observer*))
                                 (make-tmux-text-proof :case-id case-id :cell-size (getf environment :cell-size))))
