@@ -6,7 +6,7 @@
 |---|--:|--:|--:|--:|--:|
 | [Alacritty](rxvt-unicode/alacritty.md) | [234/382](rxvt-unicode/alacritty.md) | [73](rxvt-unicode/alacritty.md#tests-failed) | 0 | [43](rxvt-unicode/alacritty.md#tests-inconclusive) | [32](rxvt-unicode/alacritty.md#tests-blocked) |
 | [common-term (cross-check)](rxvt-unicode/common-term.md) | [346/382](rxvt-unicode/common-term.md) | [13](rxvt-unicode/common-term.md#tests-failed) | 0 | [23](rxvt-unicode/common-term.md#tests-inconclusive) | 0 |
-| [contour](rxvt-unicode/contour.md) | [302/382](rxvt-unicode/contour.md) | [36](rxvt-unicode/contour.md#tests-failed) | [1](rxvt-unicode/contour.md#tests-unsupported) | [23](rxvt-unicode/contour.md#tests-inconclusive) | [20](rxvt-unicode/contour.md#tests-blocked) |
+| [contour](rxvt-unicode/contour.md) | [302/382](rxvt-unicode/contour.md) | [38](rxvt-unicode/contour.md#tests-failed) | [1](rxvt-unicode/contour.md#tests-unsupported) | [21](rxvt-unicode/contour.md#tests-inconclusive) | [20](rxvt-unicode/contour.md#tests-blocked) |
 | [foot](rxvt-unicode/foot.md) | [272/382](rxvt-unicode/foot.md) | [52](rxvt-unicode/foot.md#tests-failed) | [2](rxvt-unicode/foot.md#tests-unsupported) | [32](rxvt-unicode/foot.md#tests-inconclusive) | [24](rxvt-unicode/foot.md#tests-blocked) |
 | [Ghostty](rxvt-unicode/ghostty.md) | [299/382](rxvt-unicode/ghostty.md) | [50](rxvt-unicode/ghostty.md#tests-failed) | 0 | [21](rxvt-unicode/ghostty.md#tests-inconclusive) | [12](rxvt-unicode/ghostty.md#tests-blocked) |
 | [libghostty-vt (engine)](rxvt-unicode/ghostty-vt.md) | [302/382](rxvt-unicode/ghostty-vt.md) | [47](rxvt-unicode/ghostty-vt.md#tests-failed) | 0 | [21](rxvt-unicode/ghostty-vt.md#tests-inconclusive) | [12](rxvt-unicode/ghostty-vt.md#tests-blocked) |

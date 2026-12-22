@@ -2,13 +2,13 @@
 
 **583 of 764 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/xterm-terminal.card.md)
 
-[85 failed](#tests-failed) · [9 unsupported](#tests-unsupported) · [64 inconclusive](#tests-inconclusive) · [23 blocked](#tests-blocked) · [583 passed](#tests-passed) · [5 not applicable](#tests-excluded)
+[86 failed](#tests-failed) · [9 unsupported](#tests-unsupported) · [63 inconclusive](#tests-inconclusive) · [23 blocked](#tests-blocked) · [583 passed](#tests-passed) · [5 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (85)
+## Failed (86)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -56,6 +56,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-6a17ba20312b"></a>[Highlighting a block of text that is already on the screen](../../dec-vt420/rectangles/deccara-changes-attributes/README.md) | [`set-clear-blink`](_tests-1.md#c-6a17ba20312b) | Failed · expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A” | [VT420](../../../results/xterm-220-nrcs/dec-vt420.card.md#dec-vt420-rectangles-deccara-changes-attributes) |
 | <a id="t-febce7558539"></a>[Highlighting a block of text that is already on the screen](../../dec-vt420/rectangles/deccara-changes-attributes/README.md) | [`bold`](_tests-1.md#c-febce7558539) | Failed · expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C” | [VT420](../../../results/xterm-220-nrcs/dec-vt420.card.md#dec-vt420-rectangles-deccara-changes-attributes) |
 | <a id="t-143bb41c52bf"></a>[Highlighting a block of text that is already on the screen](../../dec-vt420/rectangles/deccara-changes-attributes/README.md) | [`clear-then-reverse`](_tests-1.md#c-143bb41c52bf) | Failed · expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 14 to hold “E”; the cell at row 5, column 14 held “E” | [VT420](../../../results/xterm-220-nrcs/dec-vt420.card.md#dec-vt420-rectangles-deccara-changes-attributes) |
+| <a id="t-b8e5ee5dc1b6"></a>[Highlighting a block of text that is already on the screen](../../dec-vt420/rectangles/deccara-changes-attributes/README.md) | [`demo`](_tests-1.md#c-b8e5ee5dc1b6) | Failed · expected the cell at row 8, column 34 to hold “T”; the cell at row 8, column 34 held “T”; expected the cell at row 8, column 51 to hold “D”; the cell at row 8, column 51 held “D” | [VT420](../../../results/xterm-220-nrcs/dec-vt420.card.md#dec-vt420-rectangles-deccara-changes-attributes) |
 | <a id="t-78ae431aff27"></a>[Flipping highlighting on and off over a block of text](../../dec-vt420/rectangles/decrara-reverses-attributes/README.md) | [`toggle-blink`](_tests-1.md#c-78ae431aff27) | Failed · expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B” | [VT420](../../../results/xterm-220-nrcs/dec-vt420.card.md#dec-vt420-rectangles-decrara-reverses-attributes) |
 | <a id="t-cf0d3efdfd5e"></a>[Flipping highlighting on and off over a block of text](../../dec-vt420/rectangles/decrara-reverses-attributes/README.md) | [`toggle-bold`](_tests-1.md#c-cf0d3efdfd5e) | Failed · expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 13 to hold “D”; the cell at row 5, column 13 held “D” | [VT420](../../../results/xterm-220-nrcs/dec-vt420.card.md#dec-vt420-rectangles-decrara-reverses-attributes) |
 | <a id="t-819d9370ec1d"></a>[Flipping highlighting on and off over a block of text](../../dec-vt420/rectangles/decrara-reverses-attributes/README.md) | [`demo`](_tests-1.md#c-819d9370ec1d) | Failed · expected the cell at row 10, column 10 to hold “p”; the cell at row 10, column 10 held “p”; expected the cell at row 10, column 23 to hold “R”; the cell at row 10, column 23 held “R”; expected the cell at row 10, column 36 to hold “S”; the cell at row 10, column 36 held “S”; expected the cell at row 10, column 49 to hold “s”; the cell at row 10, column 49 held “s” | [VT420](../../../results/xterm-220-nrcs/dec-vt420.card.md#dec-vt420-rectangles-decrara-reverses-attributes) |
@@ -116,7 +117,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (64)
+## Inconclusive (63)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -128,7 +129,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-45dc36c4875f"></a>[A single changed letter changes the checksum](../../dec-vt420/checksum/decrqcra-one-cell-changes-sum/README.md) | [`differs`](_tests-1.md#c-45dc36c4875f) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT420](../../../results/xterm-220-nrcs/dec-vt420.card.md#dec-vt420-checksum-decrqcra-one-cell-changes-sum) |
 | <a id="t-2e0fe6fdc0b7"></a>[A single changed letter changes the checksum](../../dec-vt420/checksum/decrqcra-one-cell-changes-sum/README.md) | [`differs-by-blank`](_tests-1.md#c-2e0fe6fdc0b7) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT420](../../../results/xterm-220-nrcs/dec-vt420.card.md#dec-vt420-checksum-decrqcra-one-cell-changes-sum) |
 | <a id="t-7dc061e5908e"></a>[A single changed letter changes the checksum](../../dec-vt420/checksum/decrqcra-one-cell-changes-sum/README.md) | [`demo`](_tests-1.md#c-7dc061e5908e) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT420](../../../results/xterm-220-nrcs/dec-vt420.card.md#dec-vt420-checksum-decrqcra-one-cell-changes-sum) |
-| <a id="t-b8e5ee5dc1b6"></a>[Highlighting a block of text that is already on the screen](../../dec-vt420/rectangles/deccara-changes-attributes/README.md) | [`demo`](_tests-1.md#c-b8e5ee5dc1b6) | Inconclusive · the test could not read the screen attributes this check needs | [VT420](../../../results/xterm-220-nrcs/dec-vt420.card.md#dec-vt420-rectangles-deccara-changes-attributes) |
 | <a id="t-a0e35d382a6f"></a>[Asking whether a standard switch is on or off](../../dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset/README.md) | [`irm`](_tests-1.md#c-a0e35d382a6f) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT320](../../../results/xterm-220-nrcs/dec-vt320.card.md#dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset) |
 | <a id="t-6796bab4186f"></a>[Asking whether a standard switch is on or off](../../dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset/README.md) | [`lnm`](_tests-1.md#c-6796bab4186f) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT320](../../../results/xterm-220-nrcs/dec-vt320.card.md#dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset) |
 | <a id="t-e75016ca2f01"></a>[Asking whether a standard switch is on or off](../../dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset/README.md) | [`demo`](_tests-1.md#c-e75016ca2f01) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT320](../../../results/xterm-220-nrcs/dec-vt320.card.md#dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset) |

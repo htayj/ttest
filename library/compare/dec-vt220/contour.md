@@ -2,13 +2,13 @@
 
 **367 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt220.card.md)
 
-[44 failed](#tests-failed) · [1 unsupported](#tests-unsupported) · [27 inconclusive](#tests-inconclusive) · [33 blocked](#tests-blocked) · [367 passed](#tests-passed) · [3 not applicable](#tests-excluded)
+[46 failed](#tests-failed) · [1 unsupported](#tests-unsupported) · [25 inconclusive](#tests-inconclusive) · [33 blocked](#tests-blocked) · [367 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (44)
+## Failed (46)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -40,6 +40,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-a4e728049137"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`set-gives-132`](_tests-1.md#c-a4e728049137) | Failed · expected the terminal to report the cursor at row 1, column 132; it reported row 1, column 80 | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-modes-deccolm-selects-column-count) |
 | <a id="t-bad89f73548e"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`demo`](_tests-1.md#c-bad89f73548e) | Failed · expected the terminal to report the cursor at row 7, column 132; it reported row 7, column 80 | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-modes-deccolm-selects-column-count) |
 | <a id="t-7ce16306c33a"></a>[Switching to the older VT52 command set](../../dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md) | [`demo`](_tests-1.md#c-7ce16306c33a) | Failed · expected the cell at row 8, column 20 to hold “A”; the cell at row 8, column 20 held an empty cell | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-decanm-reset-enters-vt52-mode) |
+| <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Failed · expected the terminal to report the cursor at row 1, column 1; it answered `ESC [ - 3 ; 1 R` | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
+| <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Failed · expected the terminal to report the cursor at row 3, column 4; it answered `ESC [ - 1 ; 4 R` | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-b26046403d96"></a>[Identifying as a VT220](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt220) | [`da1`](_tests-1.md#c-b26046403d96) | Failed · expected an answer like `ESC [ ? 6 2 ; … c`; it answered `ESC [ ? 6 5 ; 1 ; 3 ; 4 ; 7 ; 9 ; 1 8 ; 2 1 ; 2 2 ; 2 9 ; 5 2 ; 3 1 4 c` | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt100-reports-da1-vt100-parameters) |
 | <a id="t-05dd095d28e9"></a>[Identifying as a VT220](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt220) | [`demo`](_tests-1.md#c-05dd095d28e9) | Failed · expected an answer like `ESC [ ? 6 2 ; … c`; it answered `ESC [ ? 6 5 ; 1 ; 3 ; 4 ; 7 ; 9 ; 1 8 ; 2 1 ; 2 2 ; 2 9 ; 5 2 ; 3 1 4 c` | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt100-reports-da1-vt100-parameters) |
 | <a id="t-1a75f0283c6a"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`one-line`](_tests-1.md#c-1a75f0283c6a) | Failed · expected the terminal to report the cursor at row 7, column 7; it reported row 1, column 1 | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
@@ -67,7 +69,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (27)
+## Inconclusive (25)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -96,8 +98,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile; not scored. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Inconclusive · no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile; not scored. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-| <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
-| <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 
 <a id="tests-blocked"></a>
 

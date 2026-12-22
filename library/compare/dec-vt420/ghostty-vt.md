@@ -2,13 +2,13 @@
 
 **406 of 637 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/dec-vt420.card.md)
 
-[116 failed](#tests-failed) · [15 unsupported](#tests-unsupported) · [62 inconclusive](#tests-inconclusive) · [38 blocked](#tests-blocked) · [406 passed](#tests-passed) · [3 not applicable](#tests-excluded)
+[117 failed](#tests-failed) · [15 unsupported](#tests-unsupported) · [61 inconclusive](#tests-inconclusive) · [38 blocked](#tests-blocked) · [406 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (116)
+## Failed (117)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -74,6 +74,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-7b9bfd68ed80"></a>[A soft reset switches typing over back on](../../dec-vt220/reset/decstr-resets-insert-mode/README.md) | [`overwrites`](_tests-1.md#c-7b9bfd68ed80) | Failed · expected row 3 to read “Xbcd”; row 3 read “Xabcd” | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt220-reset-decstr-resets-insert-mode) |
 | <a id="t-8d775b35d513"></a>[A soft reset switches typing over back on](../../dec-vt220/reset/decstr-resets-insert-mode/README.md) | [`demo`](_tests-1.md#c-8d775b35d513) | Failed · expected row 7 to read “ABC3456789”; row 7 read “ABC0123456789” | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt220-reset-decstr-resets-insert-mode) |
 | <a id="t-d213512c8b82"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`protection`](_tests-1.md#c-d213512c8b82) | Failed · expected the cell at row 3, column 1 to hold an empty cell; the cell at row 3, column 1 held “a”; expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 3 to hold an empty cell; the cell at row 3, column 3 held “c” | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
+| <a id="t-3fdba5ab6f8a"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`rendition`](_tests-1.md#c-3fdba5ab6f8a) | Failed · expected the cell at row 3, column 1 to hold “R”; the cell at row 3, column 1 held “R” | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 | <a id="t-ffdbff036a45"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`demo`](_tests-1.md#c-ffdbff036a45) | Failed · expected row 8 to read “”; row 8 read “This text must be erased by the selective erase.” | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 | <a id="t-6c12faf2cc02"></a>[A soft reset forgets a saved cursor position](../../dec-vt220/reset/decstr-resets-saved-cursor/README.md) | [`restore-goes-home`](_tests-1.md#c-6c12faf2cc02) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 10 | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt220-reset-decstr-resets-saved-cursor) |
 | <a id="t-b13e8387ba3d"></a>[A soft reset forgets a saved cursor position](../../dec-vt220/reset/decstr-resets-saved-cursor/README.md) | [`demo`](_tests-1.md#c-b13e8387ba3d) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 30 | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt220-reset-decstr-resets-saved-cursor) |
@@ -153,7 +154,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (62)
+## Inconclusive (61)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -197,7 +198,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · This library does not render the terminal display. | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-a48a97ac797f"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`scored`](_tests-1.md#c-a48a97ac797f) | Inconclusive · This library does not render the terminal display. | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
 | <a id="t-5d87b2e8f2ba"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`demo`](_tests-1.md#c-5d87b2e8f2ba) | Inconclusive · This library does not render the terminal display. | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
-| <a id="t-3fdba5ab6f8a"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`rendition`](_tests-1.md#c-3fdba5ab6f8a) | Inconclusive · the test could not read the screen attributes this check needs | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 | <a id="t-0202cdb83afd"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`scored`](_tests-1.md#c-0202cdb83afd) | Inconclusive · This library does not expose a printer or implement Media Copy. | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-0e063d982596"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`demo`](_tests-1.md#c-0e063d982596) | Inconclusive · This library does not expose a printer or implement Media Copy. | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-91e10a50d705"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`scored`](_tests-1.md#c-91e10a50d705) | Inconclusive · This library does not expose a printer or implement Media Copy. | [VT420](../../../results/ghostty-vt/dec-vt420.card.md#dec-vt102-printer-mc-five-routes-to-printer) |

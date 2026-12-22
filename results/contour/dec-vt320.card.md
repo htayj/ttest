@@ -2,7 +2,7 @@
 
 Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 31 behaviours: 19 pass, 4 fail, 1 unsupported, 7 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 6 blocked by another check, 1 not checked yet.
+The newest results counted 31 behaviours: 19 pass, 6 fail, 6 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 6 blocked by another check.
 
 <sub>Verification of the rules themselves: 5 verified; 22 awaiting re-verification; 4 draft; 1 disputed.</sub>
 
@@ -21,8 +21,8 @@ This card covers 31 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../lib
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 | ✅ pass | [Removing all tab stops](#ecma-48-tabs-tbc-three-clears-all-stops) | A program can remove every tab stop at once, so it can then set exactly the stops it wants. |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
-| 🚫 unsupported | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
-| ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [Imitating a VT100 does not change what the terminal says it is](#dec-vt320-level-da1-keeps-level-three-after-decscl), [In VT100 mode the newer questions go unanswered](#dec-vt320-level-decscl-sixty-one-drops-vt300-reports), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal. |
+| ❌ fail | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
+| ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [Imitating a VT100 does not change what the terminal says it is](#dec-vt320-level-da1-keeps-level-three-after-decscl), [In VT100 mode the newer questions go unanswered](#dec-vt320-level-decscl-sixty-one-drops-vt300-reports), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
 | ❌ fail | [Identifying as a VT300-series terminal](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT320 answers 63, the code for a Level 3 (VT300-series) terminal, followed by numbers for its optional features. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
@@ -34,7 +34,7 @@ This card covers 31 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../lib
 | ✅ pass | [Asking where the scrolling area is](#dec-vt320-reports-decrqss-reports-top-and-bottom-margins) | A program can fence off part of the screen as a scrolling area, so that text scrolls inside it while the lines above and below stay put. |
 | ✅ pass | [Asking which text style is switched on](#dec-vt320-reports-decrqss-reports-graphic-rendition) | Text can be written bold, underlined, blinking or in reverse colours, and these styles stay on until switched off. |
 | ✅ pass | [Asking whether new text is protected from erasing](#dec-vt320-reports-decrqss-reports-character-protection) | A program can mark the text it writes as protected, so that a special kind of erase leaves it alone; forms use this to keep their labels while the filled-in fields are cleared. |
-| ❔ not checked yet | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❌ fail | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value. |
 | ❌ fail<sub> · not counted: the rule itself is disputed or unsettled</sub> | [The first digit of a settings report says whether the question made sense](#dec-vt320-reports-decrpss-valid-flag-is-zero) | Every answer to a settings question starts with a digit saying whether the question was understood. |
 | ✅ pass | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags. |
 | ✅ pass | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours. |
@@ -194,7 +194,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **Why this could not be scored**
 
-It depends on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal, so its own checks could not be trusted and were not scored.
+It depends on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal when this check ran (its newest result is fail), so its own checks could not be trusted and were not scored.
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-honours-origin-mode/README.md)
 
@@ -210,7 +210,7 @@ It depends on [“Cursor reports inside a scrolling region (origin mode)”](#de
 
 <a id="dec-vt100-reports-cpr-honours-origin-mode"></a>
 
-## 🚫 Cursor reports inside a scrolling region (origin mode)
+## ❌ Cursor reports inside a scrolling region (origin mode)
 
 With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. A program working inside the region gets the position back in the terms it used to move there.
 
@@ -222,12 +222,9 @@ Screen measurements for test after-margin-clamp <img src="../media/06/06ded806b1
 
 **What went wrong**
 
+- Test *home-of-region*: expected the terminal to report the cursor at row 1, column 1; it answered `ESC [ - 3 ; 1 R`
+- Test *after-relative-motion*: expected the terminal to report the cursor at row 3, column 4; it answered `ESC [ - 1 ; 4 R`
 - Test *demo*: the terminal did not answer at all, so it does not support this
-
-**Why this could not be scored**
-
-- Test *home-of-region*: the terminal did not answer a question the test needed to check this
-- Test *after-relative-motion*: the terminal did not answer a question the test needed to check this
 
 6 behaviours on this card rely on this one and were not scored: [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [Imitating a VT100 does not change what the terminal says it is](#dec-vt320-level-da1-keeps-level-three-after-decscl), [In VT100 mode the newer questions go unanswered](#dec-vt320-level-decscl-sixty-one-drops-vt300-reports), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags).
 
@@ -235,15 +232,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❔, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❔, `dec-vt100/reports/cpr-honours-origin-mode#demo` 🚫</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-21T042205Z-2b19`, primary cold run of a paired acquisition, recorded 2026-12-21T04:22:05Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment c8fea22bd651fe9674c15b339415d3436f755f5f423e9353c008c8c0a868f3b9.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: no CPR reply
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: no CPR reply
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: A cursor report cannot have a negative row.
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: A cursor report cannot have a negative row.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -352,7 +349,7 @@ A DEC terminal can be told to behave like an older model, or like its full self,
 
 It depends on [“Cursor jumps inside a scrolling region (origin mode)”](#dec-vt100-cursor-cup-honours-origin-mode), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
-That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal.
+That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal.
 
 [Compare with the original](../../library/dec-vt220/level/decscl-performs-soft-reset/README.md)
 
@@ -412,7 +409,7 @@ A VT320 can be told to behave like the older VT100, so that old programs work on
 
 It depends on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
-That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal.
+That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal.
 
 [Compare with the original](../../library/dec-vt320/level/da1-keeps-level-three-after-decscl/README.md)
 
@@ -440,7 +437,7 @@ When a VT320 is told to behave like a VT100, it should act like one, including n
 
 It depends on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
-That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal.
+That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal.
 
 [Compare with the original](../../library/dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md)
 
@@ -630,7 +627,7 @@ A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a
 
 It depends on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
-That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal.
+That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-conformance-level/README.md)
 
@@ -673,7 +670,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt320-reports-decrqss-unknown-request-has-no-data"></a>
 
-## ❔ Asking about a setting the terminal cannot report
+## ❌ Asking about a setting the terminal cannot report
 
 When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value. Programs rely on that to tell "not supported" apart from a real value, and to avoid waiting for an answer that never comes.
 
@@ -681,26 +678,26 @@ When a program asks for a setting the terminal does not know, the terminal shoul
 
 ![Asking about a setting the terminal cannot report on Contour in an isolated X11 window (test demo)](../media/94/942dc850bb05a97b6ba89945d293112fc8d8a13fd859ca5f3f1e6e2fa992e840.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *unknown-final*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *unknown-final*: The terminal answers setting requests and identified at level 3 or higher. It answered the delivery check without sending the required empty report.
+- Test *demo*: The terminal answers setting requests and identified at level 3 or higher. It answered the delivery check without sending the required empty report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-unknown-request-has-no-data/README.md)
 
-<sub>`dec-vt320/reports/decrqss-unknown-request-has-no-data` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-unknown-request-has-no-data#unknown-final` ❔, `dec-vt320/reports/decrqss-unknown-request-has-no-data#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqss-unknown-request-has-no-data` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-unknown-request-has-no-data#unknown-final` ❌, `dec-vt320/reports/decrqss-unknown-request-has-no-data#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T110128Z-8b06`, single session with resets between cases, recorded 2026-12-19T11:01:28Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
-- Note from test `dec-vt320/reports/decrqss-unknown-request-has-no-data#unknown-final`: DECRQSS not answered
-- Note from test `dec-vt320/reports/decrqss-unknown-request-has-no-data#demo`: DECRQSS not answered
+- Note from test `dec-vt320/reports/decrqss-unknown-request-has-no-data#unknown-final`: The terminal answers setting requests and identified at level 3 or higher. It answered the delivery check without sending the required empty report.
+- Note from test `dec-vt320/reports/decrqss-unknown-request-has-no-data#demo`: The terminal answers setting requests and identified at level 3 or higher. It answered the delivery check without sending the required empty report.
+- Exact check for test `dec-vt320/reports/decrqss-unknown-request-has-no-data#unknown-final`: expected `(:STATUS "z" :EMPTY)`; observed `(:NO-REPLY :DA1)`
+- Exact check for test `dec-vt320/reports/decrqss-unknown-request-has-no-data#demo`: expected `(:STATUS "z" :EMPTY)`; observed `(:NO-REPLY :DA1)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -778,7 +775,7 @@ The fuller cursor report also carries flags: whether cursor positions currently 
 
 It depends on [“Cursor jumps inside a scrolling region (origin mode)”](#dec-vt100-cursor-cup-honours-origin-mode), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
-That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal.
+That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-origin-and-wrap-flags/README.md)
 
@@ -982,20 +979,20 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt320 | 79.2% (19/24) | 77.4% (24/31) | 31 | 19 | 4 | 0 | 1 | 7 | 0 | 0 |
-| dec-vt320 (own) | 75% (12/16) | 76.2% (16/21) | 21 | 12 | 4 | 0 | 0 | 5 | 0 | 0 |
+| dec-vt320 | 76% (19/25) | 80.6% (25/31) | 31 | 19 | 6 | 0 | 0 | 6 | 0 | 0 |
+| dec-vt320 (own) | 70.6% (12/17) | 81.0% (17/21) | 21 | 12 | 5 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt220 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| dec-vt100 (own) | — (3/4, n<10) | 80% (4/5) | 5 | 3 | 0 | 0 | 1 | 1 | 0 | 0 |
+| dec-vt100 (own) | — (3/4, n<10) | 80% (4/5) | 5 | 3 | 1 | 0 | 0 | 1 | 0 | 0 |
 | ecma-48 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Measured set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — (7/9, n<10) | 90% (9/10) | 10 | 7 | 1 | 0 | 1 | 1 | 0 | 0 |
+| L1 dec-vt102 | — (7/9, n<10) | 90% (9/10) | 10 | 7 | 2 | 0 | 0 | 1 | 0 | 0 |
 | L2 dec-vt220 | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| L3 dec-vt320 | 80% (12/15) | 75% (15/20) | 20 | 12 | 3 | 0 | 0 | 5 | 0 | 0 |
-| cumulative L1–L3 | 79.2% (19/24) | 77.4% (24/31) | 31 | 19 | 4 | 0 | 1 | 7 | 0 | 0 |
+| L3 dec-vt320 | 75% (12/16) | 80% (16/20) | 20 | 12 | 4 | 0 | 0 | 4 | 0 | 0 |
+| cumulative L1–L3 | 76% (19/25) | 80.6% (25/31) | 31 | 19 | 6 | 0 | 0 | 6 | 0 | 0 |
 
 ### Verified-only set
 

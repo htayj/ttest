@@ -2,7 +2,7 @@
 
 Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 20 behaviours: 6 pass, 4 fail, 1 unsupported, 9 unobservable. Of the unobservable ones: 7 blocked by another check, 2 not checked yet.
+The newest results recorded outcomes for 20 behaviours: 6 pass, 5 fail, 9 unobservable. Of the unobservable ones: 7 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 3 verified; 3 verified-provisional; 11 awaiting re-verification; 3 draft.</sub>
 
@@ -29,8 +29,8 @@ This card covers 20 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ⏸️ blocked by another check | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Not scored: it relies on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out fail on this terminal. |
 | ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | ❔ not checked yet | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| 🚫 unsupported | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
-| ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal. |
+| ❌ fail | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
+| ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
 | ❌ fail | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | ✅ pass | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 
@@ -248,7 +248,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **Why this could not be scored**
 
-It depends on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal, so its own checks could not be trusted and were not scored.
+It depends on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal when this check ran (its newest result is fail), so its own checks could not be trusted and were not scored.
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-honours-origin-mode/README.md)
 
@@ -305,7 +305,7 @@ When origin mode is on, cursor jumps count from the top of the scrolling region.
 
 It depends on [“Cursor jumps inside a scrolling region (origin mode)”](#dec-vt100-cursor-cup-honours-origin-mode), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
-That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal.
+That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-origin-mode/README.md)
 
@@ -508,7 +508,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-reports-cpr-honours-origin-mode"></a>
 
-## 🚫 Cursor reports inside a scrolling region (origin mode)
+## ❌ Cursor reports inside a scrolling region (origin mode)
 
 With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. A program working inside the region gets the position back in the terms it used to move there.
 
@@ -520,12 +520,9 @@ Screen measurements for test after-margin-clamp <img src="../media/e4/e48e474503
 
 **What went wrong**
 
+- Test *home-of-region*: expected the terminal to report the cursor at row 1, column 1; it answered `ESC [ - 3 ; 1 R`
+- Test *after-relative-motion*: expected the terminal to report the cursor at row 3, column 4; it answered `ESC [ - 1 ; 4 R`
 - Test *demo*: the terminal did not answer at all, so it does not support this
-
-**Why this could not be scored**
-
-- Test *home-of-region*: the terminal did not answer a question the test needed to check this
-- Test *after-relative-motion*: the terminal did not answer a question the test needed to check this
 
 3 behaviours on this card rely on this one and were not scored: [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode).
 
@@ -533,15 +530,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❔, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❔, `dec-vt100/reports/cpr-honours-origin-mode#demo` 🚫</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-20T214255Z-9e4f`, primary cold run of a paired acquisition, recorded 2026-12-20T21:42:55Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 64249b5a39f8787b78b6fbd7dde364521f3fa51db61337602243a67b503b3c2b.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: no CPR reply
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: no CPR reply
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: A cursor report cannot have a negative row.
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: A cursor report cannot have a negative row.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -616,7 +613,7 @@ Origin mode makes the screen act as if it started at the top of the scrolling re
 
 **Why this could not be scored**
 
-It depends on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal, so its own checks could not be trusted and were not scored.
+It depends on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal when this check ran (its newest result is fail), so its own checks could not be trusted and were not scored.
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md)
 
@@ -648,8 +645,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 54.5% (6/11) | 55% (11/20) | 20 | 6 | 4 | 0 | 1 | 9 | 0 | 0 |
-| dec-vt100 (own) | — (5/9, n<10) | 56.3% (9/16) | 16 | 5 | 3 | 0 | 1 | 7 | 0 | 0 |
+| dec-vt100 | 54.5% (6/11) | 55% (11/20) | 20 | 6 | 5 | 0 | 0 | 9 | 0 | 0 |
+| dec-vt100 (own) | — (5/9, n<10) | 56.3% (9/16) | 16 | 5 | 4 | 0 | 0 | 7 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/1, n<10) | 33.3% (1/3) | 3 | 0 | 1 | 0 | 0 | 2 | 0 | 0 |
 

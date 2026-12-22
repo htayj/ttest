@@ -1356,18 +1356,13 @@ A program can make text that is already on the screen bold, underlined, blinking
 - Test *set-clear-blink*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”
 - Test *bold*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”
 - Test *clear-then-reverse*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 14 to hold “E”; the cell at row 5, column 14 held “E”
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *demo*: expected the cell at row 8, column 34 to hold “T”; the cell at row 8, column 34 held “T”; expected the cell at row 8, column 51 to hold “D”; the cell at row 8, column 51 held “D”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/deccara-changes-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❌, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❌, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❌, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❌, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❌, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❌, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1377,7 +1372,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: Readback: screen grid attributes read through the screen print route; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
 - Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: Readback: screen grid attributes read through the screen print route; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
 - Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: Readback: screen grid attributes read through the screen print route; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: Readback: screen grid attributes read through the screen print route; screen print cannot show the attributes of the blank cell at row 8, column 33; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: A readable cell in the recorded print contradicts the expected style. Screen print cannot show the attributes of the blank cell at row 8, column 33.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>

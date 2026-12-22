@@ -6,7 +6,7 @@
 |---|--:|--:|--:|--:|--:|
 | [Alacritty](st/alacritty.md) | [232/323](st/alacritty.md) | [38](st/alacritty.md#tests-failed) | 0 | [33](st/alacritty.md#tests-inconclusive) | [20](st/alacritty.md#tests-blocked) |
 | [common-term (cross-check)](st/common-term.md) | [297/323](st/common-term.md) | [13](st/common-term.md#tests-failed) | 0 | [13](st/common-term.md#tests-inconclusive) | 0 |
-| [contour](st/contour.md) | [284/323](st/contour.md) | [17](st/contour.md#tests-failed) | [1](st/contour.md#tests-unsupported) | [13](st/contour.md#tests-inconclusive) | [8](st/contour.md#tests-blocked) |
+| [contour](st/contour.md) | [284/323](st/contour.md) | [19](st/contour.md#tests-failed) | [1](st/contour.md#tests-unsupported) | [11](st/contour.md#tests-inconclusive) | [8](st/contour.md#tests-blocked) |
 | [foot](st/foot.md) | [270/323](st/foot.md) | [19](st/foot.md#tests-failed) | 0 | [22](st/foot.md#tests-inconclusive) | [12](st/foot.md#tests-blocked) |
 | [Ghostty](st/ghostty.md) | [297/323](st/ghostty.md) | [15](st/ghostty.md#tests-failed) | 0 | [11](st/ghostty.md#tests-inconclusive) | 0 |
 | [libghostty-vt (engine)](st/ghostty-vt.md) | [300/323](st/ghostty-vt.md) | [12](st/ghostty-vt.md#tests-failed) | 0 | [11](st/ghostty-vt.md#tests-inconclusive) | 0 |

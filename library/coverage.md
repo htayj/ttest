@@ -48,7 +48,7 @@ Whole terminals. Each row counts everything the target includes.
 | Contour in an isolated X11 window | [VT100](../results/contour/dec-vt100.card.md) | 111 | 0 | 91 | 9<br><sub>7 blocked by another check, 2 not checked yet</sub> | 11 of 111 (9.9%) | 6 of 11 passed (54.5%) | measured 3 of 25 (12%); 2 of 3 passed (too few for a percentage) |
 | Contour in an isolated X11 window | [VT102](../results/contour/dec-vt102.card.md) | 129 | 0 | 13 | 14<br><sub>7 blocked by another check, 7 not checked yet</sub> | 102 of 129 (79.1%) | 83 of 102 passed (81.4%) | measured 23 of 23 (100%); 23 of 23 passed (100%) |
 | Contour in an isolated X11 window | [VT220](../results/contour/dec-vt220.card.md) | 164 | 0 | 120 | 8<br><sub>6 blocked by another check, 2 not checked yet</sub> | 36 of 164 (22.0%) | 31 of 36 passed (86.1%) | measured 2 of 23 (8.7%); 2 of 2 passed (too few for a percentage) |
-| Contour in an isolated X11 window | [VT320](../results/contour/dec-vt320.card.md) | 184 | 0 | 153 | 7<br><sub>6 blocked by another check, 1 not checked yet</sub> | 24 of 184 (13.0%) | 19 of 24 passed (79.2%) | measured 5 of 23 (21.7%); 5 of 5 passed (too few for a percentage) |
+| Contour in an isolated X11 window | [VT320](../results/contour/dec-vt320.card.md) | 184 | 0 | 153 | 6<br><sub>6 blocked by another check</sub> | 25 of 184 (13.6%) | 19 of 25 passed (76%) | measured 5 of 23 (21.7%); 5 of 5 passed (too few for a percentage) |
 | Contour in an isolated X11 window | [VT420](../results/contour/dec-vt420.card.md) | 221 | 0 | 170 | 7<br><sub>7 blocked by another check</sub> | 44 of 221 (19.9%) | 39 of 44 passed (88.6%) | measured 3 of 23 (13.0%); 3 of 3 passed (too few for a percentage) |
 | Contour in an isolated X11 window | [VT520](../results/contour/dec-vt520.card.md) | 241 | 0 | 221 | 8<br><sub>5 blocked by another check, 3 not checked yet</sub> | 12 of 241 (5.0%) | 7 of 12 passed (58.3%) | measured 1 of 23 (4.3%); 1 of 1 passed (too few for a percentage) |
 | Contour in an isolated X11 window | [xterm, the terminal](../results/contour/xterm-terminal.card.md) | 273 | 0 | 256 | 3<br><sub>3 not checked yet</sub> | 14 of 273 (5.1%) | 12 of 14 passed (85.7%) | measured 1 of 39 (2.6%); 1 of 1 passed (too few for a percentage) |
@@ -80,7 +80,7 @@ Whole terminals. Each row counts everything the target includes.
 | libghostty-vt, Ghostty's terminal library (no window) | [VT52](../results/ghostty-vt/dec-vt52.card.md) | 10 | 0 | 0 | 2<br><sub>2 blocked by another check</sub> | 8 of 10 (80%) | 0 of 8 passed (too few for a percentage) | no verified behaviours yet |
 | libghostty-vt, Ghostty's terminal library (no window) | [VT100](../results/ghostty-vt/dec-vt100.card.md) | 111 | 0 | 0 | 9<br><sub>1 cannot be checked here, 4 blocked by another check, 4 not checked yet</sub> | 102 of 111 (91.9%) | 86 of 102 passed (84.3%) | measured 25 of 25 (100%); 22 of 25 passed (88%) |
 | libghostty-vt, Ghostty's terminal library (no window) | [VT102](../results/ghostty-vt/dec-vt102.card.md) | 129 | 0 | 0 | 13<br><sub>5 cannot be checked here, 4 blocked by another check, 4 not checked yet</sub> | 116 of 129 (89.9%) | 99 of 116 passed (85.3%) | measured 23 of 23 (100%); 22 of 23 passed (95.7%) |
-| libghostty-vt, Ghostty's terminal library (no window) | [VT220](../results/ghostty-vt/dec-vt220.card.md) | 164 | 0 | 0 | 19<br><sub>7 cannot be checked here, 8 blocked by another check, 4 not checked yet</sub> | 145 of 164 (88.4%) | 114 of 145 passed (78.6%) | measured 23 of 23 (100%); 22 of 23 passed (95.7%) |
+| libghostty-vt, Ghostty's terminal library (no window) | [VT220](../results/ghostty-vt/dec-vt220.card.md) | 164 | 1 | 0 | 19<br><sub>7 cannot be checked here, 8 blocked by another check, 4 not checked yet</sub> | 144 of 163 (88.3%) | 114 of 144 passed (79.2%) | measured 23 of 23 (100%); 22 of 23 passed (95.7%) |
 | libghostty-vt, Ghostty's terminal library (no window) | [VT320](../results/ghostty-vt/dec-vt320.card.md) | 184 | 1 | 0 | 31<br><sub>10 cannot be checked here, 11 blocked by another check, 10 not checked yet</sub> | 152 of 183 (83.1%) | 117 of 152 passed (77.0%) | measured 23 of 23 (100%); 22 of 23 passed (95.7%) |
 | libghostty-vt, Ghostty's terminal library (no window) | [VT420](../results/ghostty-vt/dec-vt420.card.md) | 221 | 1 | 0 | 38<br><sub>10 cannot be checked here, 15 blocked by another check, 13 not checked yet</sub> | 182 of 220 (82.7%) | 132 of 182 passed (72.5%) | measured 23 of 23 (100%); 22 of 23 passed (95.7%) |
 | libghostty-vt, Ghostty's terminal library (no window) | [VT520](../results/ghostty-vt/dec-vt520.card.md) | 241 | 1 | 0 | 42<br><sub>13 cannot be checked here, 16 blocked by another check, 13 not checked yet</sub> | 198 of 240 (82.5%) | 144 of 198 passed (72.7%) | measured 23 of 23 (100%); 22 of 23 passed (95.7%) |
@@ -479,7 +479,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | st in an isolated X11 window | [kitty own](../results/st/kitty.card.md#measured-set) | 2 | 0 | 0 | 2<br><sub>2 not checked yet</sub> | 0 of 2 (0%) | none passed or failed yet | measured 0 of 2 (0%); none passed or failed yet |
 | st in an isolated X11 window | [kitty keyboard](../results/st/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 1 of 37 passed (2.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | st in an isolated X11 window | [kitty graphics](../results/st/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
-| st in an isolated X11 window | [sync output](../results/st/synchronized-output-2026.card.md) | 3 | 0 | 0 | 3<br><sub>3 not checked yet</sub> | 0 of 3 (0%) | none passed or failed yet | no verified behaviours yet |
+| st in an isolated X11 window | [sync output](../results/st/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | st in an isolated X11 window | [in-band resize](../results/st/in-band-resize-2048.card.md) | 5 | 0 | 0 | 3<br><sub>3 not checked yet</sub> | 2 of 5 (40%) | 0 of 2 passed (too few for a percentage) | no verified behaviours yet |
 | st in an isolated X11 window | [hyperlinks](../results/st/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 1 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | st in an isolated X11 window | [wcwidth](../results/st/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 4 of 12 passed (33.3%) | no verified behaviours yet |
@@ -500,7 +500,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | Genuine VT100 firmware (emulated) | [kitty own](../results/terminal-simulator-vt100/kitty.card.md#measured-set) | 2 | 0 | 0 | 2<br><sub>2 not checked yet</sub> | 0 of 2 (0%) | none passed or failed yet | measured 0 of 2 (0%); none passed or failed yet |
 | Genuine VT100 firmware (emulated) | [kitty keyboard](../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 5<br><sub>1 not checked yet, 4 for other reasons</sub> | 33 of 39 (84.6%) | 1 of 33 passed (3.0%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | Genuine VT100 firmware (emulated) | [kitty graphics](../results/terminal-simulator-vt100/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 1<br><sub>1 not checked yet</sub> | 7 of 8 (87.5%) | 0 of 7 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
-| Genuine VT100 firmware (emulated) | [sync output](../results/terminal-simulator-vt100/synchronized-output-2026.card.md) | 3 | 0 | 0 | 3<br><sub>3 not checked yet</sub> | 0 of 3 (0%) | none passed or failed yet | no verified behaviours yet |
+| Genuine VT100 firmware (emulated) | [sync output](../results/terminal-simulator-vt100/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [in-band resize](../results/terminal-simulator-vt100/in-band-resize-2048.card.md) | 5 | 0 | 0 | 3<br><sub>3 not checked yet</sub> | 2 of 5 (40%) | 0 of 2 passed (too few for a percentage) | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [hyperlinks](../results/terminal-simulator-vt100/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 4<br><sub>4 not checked yet</sub> | 1 of 5 (20%) | 0 of 1 passed (too few for a percentage) | no verified behaviours yet |
 | tmux inside xterm | [ECMA-48](../results/tmux-in-xterm/ecma-48.card.md) | 51 | 0 | 0 | 0 | 51 of 51 (100%) | 48 of 51 passed (94.1%) | measured 21 of 21 (100%); 21 of 21 passed (100%) |
@@ -937,7 +937,7 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-dec-vt100--alacritty"></a>Alacritty | 297/329 | 249 | 192 | 68 | 4 | 25 | 0 | 8 | [32](coverage.md#cases-dec-vt100--alacritty--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-dec-vt100--common-term"></a>common-term | 329/329 | 99 | 310 | 6 | 0 | 5 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
-| <a id="cases-dec-vt100--contour"></a>contour | 309/329 | 267 | 264 | 29 | 1 | 7 | 0 | 8 | [20](coverage.md#cases-dec-vt100--contour--prerequisite) | 0 | 0 | 0 | 0 |
+| <a id="cases-dec-vt100--contour"></a>contour | 309/329 | 267 | 264 | 31 | 1 | 5 | 0 | 8 | [20](coverage.md#cases-dec-vt100--contour--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-dec-vt100--foot"></a>foot | 305/329 | 259 | 225 | 52 | 6 | 14 | 0 | 8 | [24](coverage.md#cases-dec-vt100--foot--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-dec-vt100--ghostty"></a>Ghostty | 317/329 | 277 | 256 | 44 | 4 | 5 | 0 | 8 | [12](coverage.md#cases-dec-vt100--ghostty--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-dec-vt100--ghostty-vt"></a>libghostty-vt | 317/329 | 0 | 259 | 41 | 4 | 5 | 0 | 8 | [12](coverage.md#cases-dec-vt100--ghostty-vt--prerequisite) | 0 | 0 | 0 | 0 |
@@ -995,7 +995,7 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-dec-vt102--alacritty"></a>Alacritty | 350/382 | 17 | 234 | 73 | 0 | 35 | 0 | 8 | [32](coverage.md#cases-dec-vt102--alacritty--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-dec-vt102--common-term"></a>common-term | 382/382 | 320 | 346 | 13 | 0 | 15 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
-| <a id="cases-dec-vt102--contour"></a>contour | 362/382 | 33 | 302 | 36 | 1 | 15 | 0 | 8 | [20](coverage.md#cases-dec-vt102--contour--prerequisite) | 0 | 0 | 0 | 0 |
+| <a id="cases-dec-vt102--contour"></a>contour | 362/382 | 33 | 302 | 38 | 1 | 13 | 0 | 8 | [20](coverage.md#cases-dec-vt102--contour--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-dec-vt102--foot"></a>foot | 358/382 | 21 | 272 | 52 | 2 | 24 | 0 | 8 | [24](coverage.md#cases-dec-vt102--foot--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-dec-vt102--ghostty"></a>Ghostty | 370/382 | 17 | 299 | 50 | 0 | 13 | 0 | 8 | [12](coverage.md#cases-dec-vt102--ghostty--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-dec-vt102--ghostty-vt"></a>libghostty-vt | 370/382 | 0 | 302 | 47 | 0 | 13 | 0 | 8 | [12](coverage.md#cases-dec-vt102--ghostty-vt--prerequisite) | 0 | 0 | 0 | 0 |
@@ -1053,10 +1053,10 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-dec-vt220--alacritty"></a>Alacritty | 419/472 | 324 | 258 | 95 | 6 | 48 | 0 | 12 | [53](coverage.md#cases-dec-vt220--alacritty--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt220--common-term"></a>common-term | 460/472 | 353 | 391 | 28 | 6 | 23 | 0 | 12 | [12](coverage.md#cases-dec-vt220--common-term--prerequisite) | 0 | 0 | 0 | 3 |
-| <a id="cases-dec-vt220--contour"></a>contour | 439/472 | 336 | 367 | 44 | 1 | 15 | 0 | 12 | [33](coverage.md#cases-dec-vt220--contour--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-dec-vt220--contour"></a>contour | 439/472 | 336 | 367 | 46 | 1 | 13 | 0 | 12 | [33](coverage.md#cases-dec-vt220--contour--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt220--foot"></a>foot | 436/472 | 329 | 317 | 67 | 8 | 32 | 0 | 12 | [36](coverage.md#cases-dec-vt220--foot--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt220--ghostty"></a>Ghostty | 454/472 | 341 | 360 | 63 | 6 | 13 | 0 | 12 | [18](coverage.md#cases-dec-vt220--ghostty--prerequisite) | 0 | 0 | 0 | 3 |
-| <a id="cases-dec-vt220--ghostty-vt"></a>libghostty-vt | 451/472 | 0 | 346 | 73 | 6 | 14 | 0 | 12 | [21](coverage.md#cases-dec-vt220--ghostty-vt--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-dec-vt220--ghostty-vt"></a>libghostty-vt | 451/472 | 0 | 346 | 74 | 6 | 13 | 0 | 12 | [21](coverage.md#cases-dec-vt220--ghostty-vt--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt220--kitty"></a>kitty | 436/472 | 331 | 319 | 72 | 8 | 25 | 0 | 12 | [36](coverage.md#cases-dec-vt220--kitty--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt220--rio"></a>rio | 419/472 | 324 | 260 | 93 | 6 | 48 | 0 | 12 | [53](coverage.md#cases-dec-vt220--rio--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt220--st"></a>st | 419/472 | 324 | 258 | 96 | 9 | 44 | 0 | 12 | [53](coverage.md#cases-dec-vt220--st--prerequisite) | 0 | 0 | 0 | 3 |
@@ -1114,10 +1114,10 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-dec-vt320--alacritty"></a>Alacritty | 467/534 | 393 | 267 | 102 | 11 | 75 | 0 | 12 | [67](coverage.md#cases-dec-vt320--alacritty--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt320--common-term"></a>common-term | 513/534 | 428 | 409 | 38 | 11 | 43 | 0 | 12 | [21](coverage.md#cases-dec-vt320--common-term--prerequisite) | 0 | 0 | 0 | 3 |
-| <a id="cases-dec-vt320--contour"></a>contour | 487/534 | 413 | 404 | 52 | 2 | 17 | 0 | 12 | [47](coverage.md#cases-dec-vt320--contour--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-dec-vt320--contour"></a>contour | 487/534 | 413 | 404 | 56 | 2 | 13 | 0 | 12 | [47](coverage.md#cases-dec-vt320--contour--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt320--foot"></a>foot | 489/534 | 404 | 328 | 76 | 13 | 60 | 0 | 12 | [45](coverage.md#cases-dec-vt320--foot--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt320--ghostty"></a>Ghostty | 507/534 | 422 | 379 | 72 | 11 | 33 | 0 | 12 | [27](coverage.md#cases-dec-vt320--ghostty--prerequisite) | 0 | 0 | 0 | 3 |
-| <a id="cases-dec-vt320--ghostty-vt"></a>libghostty-vt | 504/534 | 0 | 357 | 82 | 11 | 42 | 0 | 12 | [30](coverage.md#cases-dec-vt320--ghostty-vt--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-dec-vt320--ghostty-vt"></a>libghostty-vt | 504/534 | 0 | 357 | 83 | 11 | 41 | 0 | 12 | [30](coverage.md#cases-dec-vt320--ghostty-vt--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt320--kitty"></a>kitty | 484/534 | 404 | 333 | 86 | 13 | 40 | 0 | 12 | [50](coverage.md#cases-dec-vt320--kitty--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt320--rio"></a>rio | 467/534 | 393 | 267 | 102 | 11 | 75 | 0 | 12 | [67](coverage.md#cases-dec-vt320--rio--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt320--st"></a>st | 467/534 | 393 | 258 | 100 | 14 | 83 | 0 | 12 | [67](coverage.md#cases-dec-vt320--st--prerequisite) | 0 | 0 | 0 | 3 |
@@ -1175,10 +1175,10 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-dec-vt420--alacritty"></a>Alacritty | 554/637 | 434 | 284 | 147 | 18 | 93 | 0 | 12 | [83](coverage.md#cases-dec-vt420--alacritty--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt420--common-term"></a>common-term | 606/637 | 474 | 435 | 95 | 13 | 51 | 0 | 12 | [31](coverage.md#cases-dec-vt420--common-term--prerequisite) | 0 | 0 | 0 | 3 |
-| <a id="cases-dec-vt420--contour"></a>contour | 582/637 | 454 | 493 | 58 | 2 | 17 | 0 | 12 | [55](coverage.md#cases-dec-vt420--contour--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-dec-vt420--contour"></a>contour | 582/637 | 454 | 493 | 62 | 2 | 13 | 0 | 12 | [55](coverage.md#cases-dec-vt420--contour--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt420--foot"></a>foot | 582/637 | 450 | 354 | 121 | 17 | 78 | 0 | 12 | [55](coverage.md#cases-dec-vt420--foot--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt420--ghostty"></a>Ghostty | 602/633 | 468 | 435 | 106 | 16 | 33 | 0 | 12 | [31](coverage.md#cases-dec-vt420--ghostty--prerequisite) | 0 | 0 | 0 | 7 |
-| <a id="cases-dec-vt420--ghostty-vt"></a>libghostty-vt | 599/637 | 0 | 406 | 116 | 15 | 50 | 0 | 12 | [38](coverage.md#cases-dec-vt420--ghostty-vt--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-dec-vt420--ghostty-vt"></a>libghostty-vt | 599/637 | 0 | 406 | 117 | 15 | 49 | 0 | 12 | [38](coverage.md#cases-dec-vt420--ghostty-vt--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt420--kitty"></a>kitty | 575/637 | 445 | 357 | 140 | 18 | 48 | 0 | 12 | [62](coverage.md#cases-dec-vt420--kitty--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt420--rio"></a>rio | 554/637 | 434 | 284 | 147 | 18 | 93 | 0 | 12 | [83](coverage.md#cases-dec-vt420--rio--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt420--st"></a>st | 554/637 | 434 | 275 | 147 | 19 | 101 | 0 | 12 | [83](coverage.md#cases-dec-vt420--st--prerequisite) | 0 | 0 | 0 | 3 |
@@ -1188,12 +1188,12 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 | <a id="cases-dec-vt420--wezterm"></a>WezTerm | 594/637 | 462 | 388 | 118 | 21 | 55 | 0 | 12 | [43](coverage.md#cases-dec-vt420--wezterm--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt420--wezterm-kitty-keyboard"></a>wezterm-kitty-keyboard | 583/637 | 451 | 379 | 116 | 21 | 55 | 0 | 12 | [54](coverage.md#cases-dec-vt420--wezterm-kitty-keyboard--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt420--xterm"></a>xterm | 630/633 | 621 | 589 | 29 | 0 | 0 | 0 | 12 | [3](coverage.md#cases-dec-vt420--xterm--prerequisite) | 0 | 0 | 0 | 7 |
-| <a id="cases-dec-vt420--xterm-102"></a>xterm VT102 | 601/632 | 471 | 429 | 98 | 13 | 49 | 0 | 12 | [31](coverage.md#cases-dec-vt420--xterm-102--prerequisite) | 0 | 0 | 0 | 8 |
-| <a id="cases-dec-vt420--xterm-220"></a>xterm VT220 | 609/632 | 477 | 458 | 85 | 7 | 47 | 0 | 12 | [23](coverage.md#cases-dec-vt420--xterm-220--prerequisite) | 0 | 0 | 0 | 8 |
-| <a id="cases-dec-vt420--xterm-220-8bit"></a>xterm VT220 (8-bit) | 612/635 | 480 | 456 | 85 | 7 | 52 | 0 | 12 | [23](coverage.md#cases-dec-vt420--xterm-220-8bit--prerequisite) | 0 | 0 | 0 | 5 |
-| <a id="cases-dec-vt420--xterm-220-nrcs"></a>xterm VT220 (German) | 612/635 | 480 | 456 | 85 | 7 | 52 | 0 | 12 | [23](coverage.md#cases-dec-vt420--xterm-220-nrcs--prerequisite) | 0 | 0 | 0 | 5 |
-| <a id="cases-dec-vt420--xterm-220-udk"></a>xterm VT220 (UDK) | 609/632 | 477 | 466 | 77 | 7 | 47 | 0 | 12 | [23](coverage.md#cases-dec-vt420--xterm-220-udk--prerequisite) | 0 | 0 | 0 | 8 |
-| <a id="cases-dec-vt420--xterm-320"></a>xterm VT320 | 617/632 | 481 | 495 | 88 | 3 | 19 | 0 | 12 | [15](coverage.md#cases-dec-vt420--xterm-320--prerequisite) | 0 | 0 | 0 | 8 |
+| <a id="cases-dec-vt420--xterm-102"></a>xterm VT102 | 601/632 | 471 | 429 | 99 | 13 | 48 | 0 | 12 | [31](coverage.md#cases-dec-vt420--xterm-102--prerequisite) | 0 | 0 | 0 | 8 |
+| <a id="cases-dec-vt420--xterm-220"></a>xterm VT220 | 609/632 | 477 | 458 | 86 | 7 | 46 | 0 | 12 | [23](coverage.md#cases-dec-vt420--xterm-220--prerequisite) | 0 | 0 | 0 | 8 |
+| <a id="cases-dec-vt420--xterm-220-8bit"></a>xterm VT220 (8-bit) | 612/635 | 480 | 456 | 86 | 7 | 51 | 0 | 12 | [23](coverage.md#cases-dec-vt420--xterm-220-8bit--prerequisite) | 0 | 0 | 0 | 5 |
+| <a id="cases-dec-vt420--xterm-220-nrcs"></a>xterm VT220 (German) | 612/635 | 480 | 456 | 86 | 7 | 51 | 0 | 12 | [23](coverage.md#cases-dec-vt420--xterm-220-nrcs--prerequisite) | 0 | 0 | 0 | 5 |
+| <a id="cases-dec-vt420--xterm-220-udk"></a>xterm VT220 (UDK) | 609/632 | 477 | 466 | 78 | 7 | 46 | 0 | 12 | [23](coverage.md#cases-dec-vt420--xterm-220-udk--prerequisite) | 0 | 0 | 0 | 8 |
+| <a id="cases-dec-vt420--xterm-320"></a>xterm VT320 | 617/632 | 481 | 495 | 89 | 3 | 18 | 0 | 12 | [15](coverage.md#cases-dec-vt420--xterm-320--prerequisite) | 0 | 0 | 0 | 8 |
 | <a id="cases-dec-vt420--xterm-420"></a>xterm VT420 | 630/633 | 56 | 589 | 29 | 0 | 0 | 0 | 12 | [3](coverage.md#cases-dec-vt420--xterm-420--prerequisite) | 0 | 0 | 0 | 7 |
 | <a id="cases-dec-vt420--xterm-520"></a>xterm VT520 | 625/628 | 579 | 584 | 29 | 0 | 0 | 0 | 12 | [3](coverage.md#cases-dec-vt420--xterm-520--prerequisite) | 0 | 0 | 0 | 12 |
 | <a id="cases-dec-vt420--xterm-525"></a>xterm VT525 | 617/628 | 481 | 557 | 29 | 0 | 3 | 16 | 12 | [11](coverage.md#cases-dec-vt420--xterm-525--prerequisite) | 0 | 0 | 0 | 12 |
@@ -1236,10 +1236,10 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-dec-vt520--alacritty"></a>Alacritty | 603/688 | 564 | 313 | 154 | 20 | 102 | 0 | 14 | [85](coverage.md#cases-dec-vt520--alacritty--prerequisite) | 0 | 0 | 0 | 7 |
 | <a id="cases-dec-vt520--common-term"></a>common-term | 655/688 | 610 | 468 | 107 | 15 | 51 | 0 | 14 | [33](coverage.md#cases-dec-vt520--common-term--prerequisite) | 0 | 0 | 0 | 7 |
-| <a id="cases-dec-vt520--contour"></a>contour | 635/692 | 592 | 531 | 67 | 2 | 21 | 0 | 14 | [57](coverage.md#cases-dec-vt520--contour--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-dec-vt520--contour"></a>contour | 635/692 | 592 | 531 | 71 | 2 | 17 | 0 | 14 | [57](coverage.md#cases-dec-vt520--contour--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt520--foot"></a>foot | 631/688 | 586 | 388 | 132 | 19 | 78 | 0 | 14 | [57](coverage.md#cases-dec-vt520--foot--prerequisite) | 0 | 0 | 0 | 7 |
 | <a id="cases-dec-vt520--ghostty"></a>Ghostty | 655/688 | 604 | 472 | 114 | 18 | 37 | 0 | 14 | [33](coverage.md#cases-dec-vt520--ghostty--prerequisite) | 0 | 0 | 0 | 7 |
-| <a id="cases-dec-vt520--ghostty-vt"></a>libghostty-vt | 652/692 | 0 | 443 | 124 | 17 | 54 | 0 | 14 | [40](coverage.md#cases-dec-vt520--ghostty-vt--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-dec-vt520--ghostty-vt"></a>libghostty-vt | 652/692 | 0 | 443 | 125 | 17 | 53 | 0 | 14 | [40](coverage.md#cases-dec-vt520--ghostty-vt--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt520--kitty"></a>kitty | 624/688 | 579 | 394 | 148 | 20 | 48 | 0 | 14 | [64](coverage.md#cases-dec-vt520--kitty--prerequisite) | 0 | 0 | 0 | 7 |
 | <a id="cases-dec-vt520--rio"></a>rio | 607/692 | 564 | 312 | 155 | 20 | 106 | 0 | 14 | [85](coverage.md#cases-dec-vt520--rio--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt520--st"></a>st | 601/688 | 564 | 304 | 154 | 19 | 110 | 0 | 14 | [87](coverage.md#cases-dec-vt520--st--prerequisite) | 0 | 0 | 0 | 7 |
@@ -1249,12 +1249,12 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 | <a id="cases-dec-vt520--wezterm"></a>WezTerm | 641/688 | 598 | 418 | 124 | 30 | 55 | 0 | 14 | [47](coverage.md#cases-dec-vt520--wezterm--prerequisite) | 0 | 0 | 0 | 7 |
 | <a id="cases-dec-vt520--wezterm-kitty-keyboard"></a>wezterm-kitty-keyboard | 630/688 | 587 | 409 | 122 | 30 | 55 | 0 | 14 | [58](coverage.md#cases-dec-vt520--wezterm-kitty-keyboard--prerequisite) | 0 | 0 | 0 | 7 |
 | <a id="cases-dec-vt520--xterm"></a>xterm | 681/684 | 627 | 620 | 45 | 2 | 0 | 0 | 14 | [3](coverage.md#cases-dec-vt520--xterm--prerequisite) | 0 | 0 | 0 | 11 |
-| <a id="cases-dec-vt520--xterm-102"></a>xterm VT102 | 650/683 | 607 | 467 | 105 | 15 | 49 | 0 | 14 | [33](coverage.md#cases-dec-vt520--xterm-102--prerequisite) | 0 | 0 | 0 | 12 |
-| <a id="cases-dec-vt520--xterm-220"></a>xterm VT220 | 658/683 | 613 | 495 | 93 | 9 | 47 | 0 | 14 | [25](coverage.md#cases-dec-vt520--xterm-220--prerequisite) | 0 | 0 | 0 | 12 |
-| <a id="cases-dec-vt520--xterm-220-8bit"></a>xterm VT220 (8-bit) | 661/686 | 616 | 493 | 93 | 9 | 52 | 0 | 14 | [25](coverage.md#cases-dec-vt520--xterm-220-8bit--prerequisite) | 0 | 0 | 0 | 9 |
-| <a id="cases-dec-vt520--xterm-220-nrcs"></a>xterm VT220 (German) | 661/686 | 616 | 493 | 93 | 9 | 52 | 0 | 14 | [25](coverage.md#cases-dec-vt520--xterm-220-nrcs--prerequisite) | 0 | 0 | 0 | 9 |
-| <a id="cases-dec-vt520--xterm-220-udk"></a>xterm VT220 (UDK) | 658/683 | 613 | 503 | 85 | 9 | 47 | 0 | 14 | [25](coverage.md#cases-dec-vt520--xterm-220-udk--prerequisite) | 0 | 0 | 0 | 12 |
-| <a id="cases-dec-vt520--xterm-320"></a>xterm VT320 | 668/683 | 621 | 531 | 99 | 5 | 19 | 0 | 14 | [15](coverage.md#cases-dec-vt520--xterm-320--prerequisite) | 0 | 0 | 0 | 12 |
+| <a id="cases-dec-vt520--xterm-102"></a>xterm VT102 | 650/683 | 607 | 467 | 106 | 15 | 48 | 0 | 14 | [33](coverage.md#cases-dec-vt520--xterm-102--prerequisite) | 0 | 0 | 0 | 12 |
+| <a id="cases-dec-vt520--xterm-220"></a>xterm VT220 | 658/683 | 613 | 495 | 94 | 9 | 46 | 0 | 14 | [25](coverage.md#cases-dec-vt520--xterm-220--prerequisite) | 0 | 0 | 0 | 12 |
+| <a id="cases-dec-vt520--xterm-220-8bit"></a>xterm VT220 (8-bit) | 661/686 | 616 | 493 | 94 | 9 | 51 | 0 | 14 | [25](coverage.md#cases-dec-vt520--xterm-220-8bit--prerequisite) | 0 | 0 | 0 | 9 |
+| <a id="cases-dec-vt520--xterm-220-nrcs"></a>xterm VT220 (German) | 661/686 | 616 | 493 | 94 | 9 | 51 | 0 | 14 | [25](coverage.md#cases-dec-vt520--xterm-220-nrcs--prerequisite) | 0 | 0 | 0 | 9 |
+| <a id="cases-dec-vt520--xterm-220-udk"></a>xterm VT220 (UDK) | 658/683 | 613 | 503 | 86 | 9 | 46 | 0 | 14 | [25](coverage.md#cases-dec-vt520--xterm-220-udk--prerequisite) | 0 | 0 | 0 | 12 |
+| <a id="cases-dec-vt520--xterm-320"></a>xterm VT320 | 668/683 | 621 | 531 | 100 | 5 | 18 | 0 | 14 | [15](coverage.md#cases-dec-vt520--xterm-320--prerequisite) | 0 | 0 | 0 | 12 |
 | <a id="cases-dec-vt520--xterm-420"></a>xterm VT420 | 676/679 | 627 | 620 | 40 | 2 | 0 | 0 | 14 | [3](coverage.md#cases-dec-vt520--xterm-420--prerequisite) | 0 | 0 | 0 | 16 |
 | <a id="cases-dec-vt520--xterm-520"></a>xterm VT520 | 681/684 | 68 | 638 | 29 | 0 | 0 | 0 | 14 | [3](coverage.md#cases-dec-vt520--xterm-520--prerequisite) | 0 | 0 | 0 | 11 |
 | <a id="cases-dec-vt520--xterm-525"></a>xterm VT525 | 677/688 | 619 | 613 | 31 | 0 | 3 | 16 | 14 | [11](coverage.md#cases-dec-vt520--xterm-525--prerequisite) | 0 | 0 | 0 | 7 |
@@ -1328,10 +1328,10 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-xterm-terminal--alacritty"></a>Alacritty | 683/766 | 646 | 332 | 172 | 58 | 109 | 0 | 12 | [83](coverage.md#cases-xterm-terminal--alacritty--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-xterm-terminal--common-term"></a>common-term | 735/766 | 733 | 484 | 141 | 44 | 54 | 0 | 12 | [31](coverage.md#cases-xterm-terminal--common-term--prerequisite) | 0 | 0 | 0 | 3 |
-| <a id="cases-xterm-terminal--contour"></a>contour | 711/766 | 674 | 584 | 83 | 12 | 20 | 0 | 12 | [55](coverage.md#cases-xterm-terminal--contour--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-xterm-terminal--contour"></a>contour | 711/766 | 674 | 584 | 87 | 12 | 16 | 0 | 12 | [55](coverage.md#cases-xterm-terminal--contour--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-xterm-terminal--foot"></a>foot | 711/766 | 674 | 446 | 135 | 40 | 78 | 0 | 12 | [55](coverage.md#cases-xterm-terminal--foot--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-xterm-terminal--ghostty"></a>Ghostty | 731/762 | 725 | 512 | 127 | 44 | 36 | 0 | 12 | [31](coverage.md#cases-xterm-terminal--ghostty--prerequisite) | 0 | 0 | 0 | 7 |
-| <a id="cases-xterm-terminal--ghostty-vt"></a>libghostty-vt | 728/766 | 0 | 472 | 136 | 55 | 53 | 0 | 12 | [38](coverage.md#cases-xterm-terminal--ghostty-vt--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-xterm-terminal--ghostty-vt"></a>libghostty-vt | 728/766 | 0 | 472 | 137 | 55 | 52 | 0 | 12 | [38](coverage.md#cases-xterm-terminal--ghostty-vt--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-xterm-terminal--kitty"></a>kitty | 704/766 | 667 | 430 | 163 | 51 | 48 | 0 | 12 | [62](coverage.md#cases-xterm-terminal--kitty--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-xterm-terminal--rio"></a>rio | 683/766 | 646 | 345 | 175 | 42 | 109 | 0 | 12 | [83](coverage.md#cases-xterm-terminal--rio--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-xterm-terminal--st"></a>st | 683/766 | 646 | 300 | 174 | 62 | 135 | 0 | 12 | [83](coverage.md#cases-xterm-terminal--st--prerequisite) | 0 | 0 | 0 | 3 |
@@ -1341,12 +1341,12 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 | <a id="cases-xterm-terminal--wezterm"></a>WezTerm | 723/766 | 686 | 453 | 139 | 64 | 55 | 0 | 12 | [43](coverage.md#cases-xterm-terminal--wezterm--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-xterm-terminal--wezterm-kitty-keyboard"></a>wezterm-kitty-keyboard | 712/766 | 675 | 444 | 137 | 64 | 55 | 0 | 12 | [54](coverage.md#cases-xterm-terminal--wezterm-kitty-keyboard--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-xterm-terminal--xterm"></a>xterm | 759/762 | 5 | 718 | 29 | 0 | 0 | 0 | 12 | [3](coverage.md#cases-xterm-terminal--xterm--prerequisite) | 0 | 0 | 0 | 7 |
-| <a id="cases-xterm-terminal--xterm-102"></a>xterm VT102 | 730/761 | 693 | 556 | 98 | 15 | 49 | 0 | 12 | [31](coverage.md#cases-xterm-terminal--xterm-102--prerequisite) | 0 | 0 | 0 | 8 |
-| <a id="cases-xterm-terminal--xterm-220"></a>xterm VT220 | 738/761 | 701 | 585 | 85 | 9 | 47 | 0 | 12 | [23](coverage.md#cases-xterm-terminal--xterm-220--prerequisite) | 0 | 0 | 0 | 8 |
-| <a id="cases-xterm-terminal--xterm-220-8bit"></a>xterm VT220 (8-bit) | 741/764 | 704 | 583 | 85 | 9 | 52 | 0 | 12 | [23](coverage.md#cases-xterm-terminal--xterm-220-8bit--prerequisite) | 0 | 0 | 0 | 5 |
-| <a id="cases-xterm-terminal--xterm-220-nrcs"></a>xterm VT220 (German) | 741/764 | 704 | 583 | 85 | 9 | 52 | 0 | 12 | [23](coverage.md#cases-xterm-terminal--xterm-220-nrcs--prerequisite) | 0 | 0 | 0 | 5 |
-| <a id="cases-xterm-terminal--xterm-220-udk"></a>xterm VT220 (UDK) | 738/761 | 701 | 593 | 77 | 9 | 47 | 0 | 12 | [23](coverage.md#cases-xterm-terminal--xterm-220-udk--prerequisite) | 0 | 0 | 0 | 8 |
-| <a id="cases-xterm-terminal--xterm-320"></a>xterm VT320 | 746/761 | 709 | 622 | 88 | 5 | 19 | 0 | 12 | [15](coverage.md#cases-xterm-terminal--xterm-320--prerequisite) | 0 | 0 | 0 | 8 |
+| <a id="cases-xterm-terminal--xterm-102"></a>xterm VT102 | 730/761 | 693 | 556 | 99 | 15 | 48 | 0 | 12 | [31](coverage.md#cases-xterm-terminal--xterm-102--prerequisite) | 0 | 0 | 0 | 8 |
+| <a id="cases-xterm-terminal--xterm-220"></a>xterm VT220 | 738/761 | 701 | 585 | 86 | 9 | 46 | 0 | 12 | [23](coverage.md#cases-xterm-terminal--xterm-220--prerequisite) | 0 | 0 | 0 | 8 |
+| <a id="cases-xterm-terminal--xterm-220-8bit"></a>xterm VT220 (8-bit) | 741/764 | 704 | 583 | 86 | 9 | 51 | 0 | 12 | [23](coverage.md#cases-xterm-terminal--xterm-220-8bit--prerequisite) | 0 | 0 | 0 | 5 |
+| <a id="cases-xterm-terminal--xterm-220-nrcs"></a>xterm VT220 (German) | 741/764 | 704 | 583 | 86 | 9 | 51 | 0 | 12 | [23](coverage.md#cases-xterm-terminal--xterm-220-nrcs--prerequisite) | 0 | 0 | 0 | 5 |
+| <a id="cases-xterm-terminal--xterm-220-udk"></a>xterm VT220 (UDK) | 738/761 | 701 | 593 | 78 | 9 | 46 | 0 | 12 | [23](coverage.md#cases-xterm-terminal--xterm-220-udk--prerequisite) | 0 | 0 | 0 | 8 |
+| <a id="cases-xterm-terminal--xterm-320"></a>xterm VT320 | 746/761 | 709 | 622 | 89 | 5 | 18 | 0 | 12 | [15](coverage.md#cases-xterm-terminal--xterm-320--prerequisite) | 0 | 0 | 0 | 8 |
 | <a id="cases-xterm-terminal--xterm-420"></a>xterm VT420 | 759/762 | 0 | 718 | 29 | 0 | 0 | 0 | 12 | [3](coverage.md#cases-xterm-terminal--xterm-420--prerequisite) | 0 | 0 | 0 | 7 |
 | <a id="cases-xterm-terminal--xterm-520"></a>xterm VT520 | 754/757 | 748 | 713 | 29 | 0 | 0 | 0 | 12 | [3](coverage.md#cases-xterm-terminal--xterm-520--prerequisite) | 0 | 0 | 0 | 12 |
 | <a id="cases-xterm-terminal--xterm-525"></a>xterm VT525 | 746/757 | 740 | 672 | 29 | 14 | 3 | 16 | 12 | [11](coverage.md#cases-xterm-terminal--xterm-525--prerequisite) | 0 | 0 | 0 | 12 |
@@ -1717,7 +1717,7 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-rxvt-unicode--alacritty"></a>Alacritty | 350/382 | 344 | 234 | 73 | 0 | 35 | 0 | 8 | [32](coverage.md#cases-rxvt-unicode--alacritty--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-rxvt-unicode--common-term"></a>common-term | 382/382 | 380 | 346 | 13 | 0 | 15 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
-| <a id="cases-rxvt-unicode--contour"></a>contour | 362/382 | 356 | 302 | 36 | 1 | 15 | 0 | 8 | [20](coverage.md#cases-rxvt-unicode--contour--prerequisite) | 0 | 0 | 0 | 0 |
+| <a id="cases-rxvt-unicode--contour"></a>contour | 362/382 | 356 | 302 | 38 | 1 | 13 | 0 | 8 | [20](coverage.md#cases-rxvt-unicode--contour--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-rxvt-unicode--foot"></a>foot | 358/382 | 352 | 272 | 52 | 2 | 24 | 0 | 8 | [24](coverage.md#cases-rxvt-unicode--foot--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-rxvt-unicode--ghostty"></a>Ghostty | 370/382 | 364 | 299 | 50 | 0 | 13 | 0 | 8 | [12](coverage.md#cases-rxvt-unicode--ghostty--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-rxvt-unicode--ghostty-vt"></a>libghostty-vt | 370/382 | 0 | 302 | 47 | 0 | 13 | 0 | 8 | [12](coverage.md#cases-rxvt-unicode--ghostty-vt--prerequisite) | 0 | 0 | 0 | 0 |
@@ -1775,7 +1775,7 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-st--alacritty"></a>Alacritty | 303/323 | 297 | 232 | 38 | 0 | 29 | 0 | 4 | [20](coverage.md#cases-st--alacritty--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-st--common-term"></a>common-term | 323/323 | 321 | 297 | 13 | 0 | 9 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
-| <a id="cases-st--contour"></a>contour | 315/323 | 309 | 284 | 17 | 1 | 9 | 0 | 4 | [8](coverage.md#cases-st--contour--prerequisite) | 0 | 0 | 0 | 0 |
+| <a id="cases-st--contour"></a>contour | 315/323 | 309 | 284 | 19 | 1 | 7 | 0 | 4 | [8](coverage.md#cases-st--contour--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-st--foot"></a>foot | 311/323 | 305 | 270 | 19 | 0 | 18 | 0 | 4 | [12](coverage.md#cases-st--foot--prerequisite) | 0 | 0 | 0 | 0 |
 | <a id="cases-st--ghostty"></a>Ghostty | 323/323 | 317 | 297 | 15 | 0 | 7 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | <a id="cases-st--ghostty-vt"></a>libghostty-vt | 323/323 | 0 | 300 | 12 | 0 | 7 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
@@ -2008,8 +2008,8 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 | <a id="cases-synchronized-output-2026--ghostty-vt"></a>libghostty-vt | 6/6 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | <a id="cases-synchronized-output-2026--kitty"></a>kitty | 6/6 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | <a id="cases-synchronized-output-2026--rio"></a>rio | 6/6 | 0 | 2 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| <a id="cases-synchronized-output-2026--st"></a>st | 6/6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| <a id="cases-synchronized-output-2026--terminal-simulator-vt100"></a>VT100 (emulated) | 6/6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| <a id="cases-synchronized-output-2026--st"></a>st | 6/6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| <a id="cases-synchronized-output-2026--terminal-simulator-vt100"></a>VT100 (emulated) | 6/6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | <a id="cases-synchronized-output-2026--tmux-in-xterm"></a>tmux in xterm | 6/6 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | <a id="cases-synchronized-output-2026--urxvt"></a>rxvt-unicode | 6/6 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | <a id="cases-synchronized-output-2026--wezterm"></a>WezTerm | 6/6 | 0 | 2 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

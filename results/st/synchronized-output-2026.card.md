@@ -2,7 +2,7 @@
 
 st running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 3 behaviours: 3 unobservable. Of the unobservable ones: 3 not checked yet.
+The newest results recorded outcomes for 3 behaviours: 3 unsupported.
 
 <sub>Verification of the rules themselves: 3 draft.</sub>
 
@@ -16,13 +16,13 @@ This card covers all 3 behaviours in [Synchronized output (DEC private mode 2026
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Remembering the screen-update switch](#synchronized-output-2026-modes-sync-mode-is-stored) | Programs can briefly hold visible updates while drawing.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Drawing commands still run while updates are held](#synchronized-output-2026-reports-sync-keeps-parser-running) | Holding the visible picture must not stop the terminal reading drawing instructions or answering questions.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Hold keeps WAIT; explicit release shows DONE](#synchronized-output-2026-rendering-sync-holds-until-explicit-release) | A program can finish drawing a replacement picture before showing it.<br>*The terminal did not answer a question the test needed to check this.* |
+| 🚫 unsupported | [Remembering the screen-update switch](#synchronized-output-2026-modes-sync-mode-is-stored) | Programs can briefly hold visible updates while drawing. |
+| 🚫 unsupported | [Drawing commands still run while updates are held](#synchronized-output-2026-reports-sync-keeps-parser-running) | Holding the visible picture must not stop the terminal reading drawing instructions or answering questions. |
+| 🚫 unsupported | [Hold keeps WAIT; explicit release shows DONE](#synchronized-output-2026-rendering-sync-holds-until-explicit-release) | A program can finish drawing a replacement picture before showing it. |
 
 <a id="synchronized-output-2026-modes-sync-mode-is-stored"></a>
 
-## ❔ Remembering the screen-update switch
+## 🚫 Remembering the screen-update switch
 
 Programs can briefly hold visible updates while drawing. This example turns that switch on and off, then displays the reported off state.
 
@@ -30,33 +30,31 @@ Programs can briefly hold visible updates while drawing. This example turns that
 
 ![Remembering the screen-update switch on st in an isolated X11 window (test demo)](../media/88/88b244b26e1ec4c1f915cd37dec0b66b11cc57d11c7b95e4234502ee91643485.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *stored*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *stored*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Test *demo*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/synchronized-output-2026/modes/sync-mode-is-stored/README.md)
 
-<sub>`synchronized-output-2026/modes/sync-mode-is-stored` · status draft · tests `synchronized-output-2026/modes/sync-mode-is-stored#stored` ❔, `synchronized-output-2026/modes/sync-mode-is-stored#demo` ❔</sub>
+<sub>`synchronized-output-2026/modes/sync-mode-is-stored` · status draft · tests `synchronized-output-2026/modes/sync-mode-is-stored#stored` 🚫, `synchronized-output-2026/modes/sync-mode-is-stored#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T141454Z-7765`, single session with resets between cases, recorded 2026-12-19T14:14:54Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 066dc5687627b9afe2f7f78835376dc558c5e04394a377cabc617ba744f8ac22.
-- Note from test `synchronized-output-2026/modes/sync-mode-is-stored#stored`: DECRQM not answered
-- Note from test `synchronized-output-2026/modes/sync-mode-is-stored#demo`: DECRQM not answered
+- Note from test `synchronized-output-2026/modes/sync-mode-is-stored#stored`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Note from test `synchronized-output-2026/modes/sync-mode-is-stored#demo`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="synchronized-output-2026-reports-sync-keeps-parser-running"></a>
 
-## ❔ Drawing commands still run while updates are held
+## 🚫 Drawing commands still run while updates are held
 
 Holding the visible picture must not stop the terminal reading drawing instructions or answering questions. Three letters advance the cursor three places before updates are released.
 
@@ -64,33 +62,31 @@ Holding the visible picture must not stop the terminal reading drawing instructi
 
 ![Drawing commands still run while updates are held on st in an isolated X11 window (test demo)](../media/dc/dc7b9696f0b13f5a99e1a6ca81ebaba41172966e4e65dd2c2b8ed4feee8c6416.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *cpr-during-hold*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *cpr-during-hold*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Test *demo*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/synchronized-output-2026/reports/sync-keeps-parser-running/README.md)
 
-<sub>`synchronized-output-2026/reports/sync-keeps-parser-running` · status draft · tests `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold` ❔, `synchronized-output-2026/reports/sync-keeps-parser-running#demo` ❔</sub>
+<sub>`synchronized-output-2026/reports/sync-keeps-parser-running` · status draft · tests `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold` 🚫, `synchronized-output-2026/reports/sync-keeps-parser-running#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T141454Z-7765`, single session with resets between cases, recorded 2026-12-19T14:14:54Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 066dc5687627b9afe2f7f78835376dc558c5e04394a377cabc617ba744f8ac22.
-- Note from test `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold`: DECRQM not answered
-- Note from test `synchronized-output-2026/reports/sync-keeps-parser-running#demo`: DECRQM not answered
+- Note from test `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Note from test `synchronized-output-2026/reports/sync-keeps-parser-running#demo`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="synchronized-output-2026-rendering-sync-holds-until-explicit-release"></a>
 
-## ❔ Hold keeps WAIT; explicit release shows DONE
+## 🚫 Hold keeps WAIT; explicit release shows DONE
 
 A program can finish drawing a replacement picture before showing it. This demo replaces a red WAIT patch with green DONE while a short hold is active, then explicitly releases the hold.
 
@@ -116,26 +112,24 @@ A program can finish drawing a replacement picture before showing it. This demo 
 
 ![Hold keeps WAIT; explicit release shows DONE on st in an isolated X11 window (test demo)](../media/0d/0d0ce4e07b840746b11badc8fff03acefee6e6849699d23957ec8bb419a0f9e8.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *held-frame*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *held-frame*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Test *demo*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/synchronized-output-2026/rendering/sync-holds-until-explicit-release/README.md)
 
-<sub>`synchronized-output-2026/rendering/sync-holds-until-explicit-release` · status draft · tests `synchronized-output-2026/rendering/sync-holds-until-explicit-release#held-frame` ❔, `synchronized-output-2026/rendering/sync-holds-until-explicit-release#demo` ❔</sub>
+<sub>`synchronized-output-2026/rendering/sync-holds-until-explicit-release` · status draft · tests `synchronized-output-2026/rendering/sync-holds-until-explicit-release#held-frame` 🚫, `synchronized-output-2026/rendering/sync-holds-until-explicit-release#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T141454Z-7765`, single session with resets between cases, recorded 2026-12-19T14:14:54Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 066dc5687627b9afe2f7f78835376dc558c5e04394a377cabc617ba744f8ac22.
-- Note from test `synchronized-output-2026/rendering/sync-holds-until-explicit-release#held-frame`: DECRQM not answered
-- Note from test `synchronized-output-2026/rendering/sync-holds-until-explicit-release#demo`: DECRQM not answered
+- Note from test `synchronized-output-2026/rendering/sync-holds-until-explicit-release#held-frame`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Note from test `synchronized-output-2026/rendering/sync-holds-until-explicit-release#demo`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 - Picture check for snapshot before: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot held: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot released: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -163,8 +157,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| synchronized-output-2026 | — | 0% (0/3) | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| synchronized-output-2026 (own) | — | 0% (0/3) | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| synchronized-output-2026 | — (0/3, n<10) | 100% (3/3) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| synchronized-output-2026 (own) | — (0/3, n<10) | 100% (3/3) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 
 ### Verified-only set
 

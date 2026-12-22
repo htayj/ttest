@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 3 behaviours: 3 unobservable. Of the unobservable ones: 3 not checked yet.
+The newest results recorded outcomes for 3 behaviours: 3 unsupported.
 
 <sub>Verification of the rules themselves: 3 draft.</sub>
 
@@ -16,13 +16,13 @@ This card covers all 3 behaviours in [Synchronized output (DEC private mode 2026
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Remembering the screen-update switch](#synchronized-output-2026-modes-sync-mode-is-stored) | Programs can briefly hold visible updates while drawing.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Drawing commands still run while updates are held](#synchronized-output-2026-reports-sync-keeps-parser-running) | Holding the visible picture must not stop the terminal reading drawing instructions or answering questions.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Hold keeps WAIT; explicit release shows DONE](#synchronized-output-2026-rendering-sync-holds-until-explicit-release) | A program can finish drawing a replacement picture before showing it.<br>*The terminal did not answer a question the test needed to check this.* |
+| 🚫 unsupported | [Remembering the screen-update switch](#synchronized-output-2026-modes-sync-mode-is-stored) | Programs can briefly hold visible updates while drawing. |
+| 🚫 unsupported | [Drawing commands still run while updates are held](#synchronized-output-2026-reports-sync-keeps-parser-running) | Holding the visible picture must not stop the terminal reading drawing instructions or answering questions. |
+| 🚫 unsupported | [Hold keeps WAIT; explicit release shows DONE](#synchronized-output-2026-rendering-sync-holds-until-explicit-release) | A program can finish drawing a replacement picture before showing it. |
 
 <a id="synchronized-output-2026-modes-sync-mode-is-stored"></a>
 
-## ❔ Remembering the screen-update switch
+## 🚫 Remembering the screen-update switch
 
 Programs can briefly hold visible updates while drawing. This example turns that switch on and off, then displays the reported off state.
 
@@ -30,33 +30,31 @@ Programs can briefly hold visible updates while drawing. This example turns that
 
 ![Remembering the screen-update switch on Genuine VT100 firmware (emulated) (test demo)](../media/9f/9f1c1cccc91d35e718bdebfd0ecd6827095f34910c1b95354b4df9068a6e893b.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *stored*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *stored*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Test *demo*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/synchronized-output-2026/modes/sync-mode-is-stored/README.md)
 
-<sub>`synchronized-output-2026/modes/sync-mode-is-stored` · status draft · tests `synchronized-output-2026/modes/sync-mode-is-stored#stored` ❔, `synchronized-output-2026/modes/sync-mode-is-stored#demo` ❔</sub>
+<sub>`synchronized-output-2026/modes/sync-mode-is-stored` · status draft · tests `synchronized-output-2026/modes/sync-mode-is-stored#stored` 🚫, `synchronized-output-2026/modes/sync-mode-is-stored#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T144028Z-8dce`, single session with resets between cases, recorded 2026-12-19T14:40:28Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `synchronized-output-2026/modes/sync-mode-is-stored#stored`: DECRQM not answered
-- Note from test `synchronized-output-2026/modes/sync-mode-is-stored#demo`: DECRQM not answered
+- Note from test `synchronized-output-2026/modes/sync-mode-is-stored#stored`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Note from test `synchronized-output-2026/modes/sync-mode-is-stored#demo`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="synchronized-output-2026-reports-sync-keeps-parser-running"></a>
 
-## ❔ Drawing commands still run while updates are held
+## 🚫 Drawing commands still run while updates are held
 
 Holding the visible picture must not stop the terminal reading drawing instructions or answering questions. Three letters advance the cursor three places before updates are released.
 
@@ -64,33 +62,31 @@ Holding the visible picture must not stop the terminal reading drawing instructi
 
 ![Drawing commands still run while updates are held on Genuine VT100 firmware (emulated) (test demo)](../media/36/36eccc0c5e736df54e3f37510df649cfcc36bbbe2c09a0d3c63a11f91ef67322.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *cpr-during-hold*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *cpr-during-hold*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Test *demo*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/synchronized-output-2026/reports/sync-keeps-parser-running/README.md)
 
-<sub>`synchronized-output-2026/reports/sync-keeps-parser-running` · status draft · tests `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold` ❔, `synchronized-output-2026/reports/sync-keeps-parser-running#demo` ❔</sub>
+<sub>`synchronized-output-2026/reports/sync-keeps-parser-running` · status draft · tests `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold` 🚫, `synchronized-output-2026/reports/sync-keeps-parser-running#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T144028Z-8dce`, single session with resets between cases, recorded 2026-12-19T14:40:28Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold`: DECRQM not answered
-- Note from test `synchronized-output-2026/reports/sync-keeps-parser-running#demo`: DECRQM not answered
+- Note from test `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Note from test `synchronized-output-2026/reports/sync-keeps-parser-running#demo`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="synchronized-output-2026-rendering-sync-holds-until-explicit-release"></a>
 
-## ❔ Hold keeps WAIT; explicit release shows DONE
+## 🚫 Hold keeps WAIT; explicit release shows DONE
 
 A program can finish drawing a replacement picture before showing it. This demo replaces a red WAIT patch with green DONE while a short hold is active, then explicitly releases the hold.
 
@@ -116,26 +112,24 @@ A program can finish drawing a replacement picture before showing it. This demo 
 
 ![Hold keeps WAIT; explicit release shows DONE on Genuine VT100 firmware (emulated) (test demo)](../media/52/52b6e3034f9ef72b0382680eeae4a589d27ecffe3ea6fdefb8dcf021f9a5909b.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *held-frame*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *held-frame*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Test *demo*: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/synchronized-output-2026/rendering/sync-holds-until-explicit-release/README.md)
 
-<sub>`synchronized-output-2026/rendering/sync-holds-until-explicit-release` · status draft · tests `synchronized-output-2026/rendering/sync-holds-until-explicit-release#held-frame` ❔, `synchronized-output-2026/rendering/sync-holds-until-explicit-release#demo` ❔</sub>
+<sub>`synchronized-output-2026/rendering/sync-holds-until-explicit-release` · status draft · tests `synchronized-output-2026/rendering/sync-holds-until-explicit-release#held-frame` 🚫, `synchronized-output-2026/rendering/sync-holds-until-explicit-release#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T144028Z-8dce`, single session with resets between cases, recorded 2026-12-19T14:40:28Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `synchronized-output-2026/rendering/sync-holds-until-explicit-release#held-frame`: DECRQM not answered
-- Note from test `synchronized-output-2026/rendering/sync-holds-until-explicit-release#demo`: DECRQM not answered
+- Note from test `synchronized-output-2026/rendering/sync-holds-until-explicit-release#held-frame`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
+- Note from test `synchronized-output-2026/rendering/sync-holds-until-explicit-release#demo`: The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported.
 - Picture check for snapshot before: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot held: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot released: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -163,8 +157,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| synchronized-output-2026 | — | 0% (0/3) | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| synchronized-output-2026 (own) | — | 0% (0/3) | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| synchronized-output-2026 | — (0/3, n<10) | 100% (3/3) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| synchronized-output-2026 (own) | — (0/3, n<10) | 100% (3/3) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 
 ### Verified-only set
 
