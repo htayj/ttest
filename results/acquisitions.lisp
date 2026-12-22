@@ -7880,3 +7880,7 @@
 ("xterm-102/pairs/2026-12-22T141919Z-9b7a/run.lisp" :pair :cross-check)
 ("terminal-simulator-vt100/pairs/2026-12-22T142500Z-48f6/run.lisp" :pair :cross-check)
 ("terminal-simulator-vt100/pairs/2026-12-22T143319Z-c126/run.lisp" :pair :cross-check)
+("common-term/pairs/2026-12-22T144405Z-9926/run.lisp" :pair :cross-check)
+("common-term/pairs/2026-12-22T144456Z-ac8d/run.lisp" :pair :cross-check)
+("contour/pairs/2026-12-22T144706Z-e13d/run.lisp" :pair :cross-check)
+("kitty/pairs/2026-12-22T144742Z-1778/run.lisp" :pair :cross-check)
