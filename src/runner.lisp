@@ -2069,6 +2069,64 @@
            (session-send session '(:decscl :probed) '(:csi "2" #\J) '(:csi "1;1" #\H))
            (exact-cursor-control-p session probe 1 1)))))
 
+(defvar *column-control* nil)
+
+(defun column-report-control-p (entry outcomes probe e2e)
+  ;; The CUP demonstration writes a letter after jumping off the right
+  ;; edge. The DECCOLM cases use a report of width, with no grid claim.
+  (let* ((rule (resolved-behaviour entry)) (test (first (resolved-tests entry)))
+         (steps (and test (case-steps test))))
+    (and test (null (rest (resolved-tests entry))) (null (resolved-context entry))
+         (equal "dec-vt100/modes/deccolm-selects-column-count" (behaviour-id rule))
+         (eq :none (behaviour-detection rule))
+         (equal (list "ecma-48/reports/cpr-reply" *cup-clamp-behaviour*) (behaviour-assumes rule))
+         (eq :pass (gethash "ecma-48/reports/cpr-reply" outcomes))
+         (eq :fail (gethash *cup-clamp-behaviour* outcomes))
+         (equal '(24 80) (getf probe :geometry))
+         (eql 1 (getf e2e :schema)) (not (getf e2e :session-cases))
+         (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
+         (equal '(24 80) (getf (getf e2e :startup) :geometry))
+         (null (ttest-case-setup test)) (equal '((:send (:csi "?3" #\l))) (ttest-case-restore test))
+         (case (ttest-case-slug test)
+           (:set-gives-132
+            (equal steps '((:send (:csi "?3" #\h) (:csi "1;999" #\H)) (:expect-cursor 1 132))))
+           (:reset-gives-80
+            (equal steps '((:send (:csi "?3" #\h) (:csi "?3" #\l) (:csi "1;999" #\H))
+                           (:expect-cursor 1 80))))
+           (:demo
+            (and (equal (first steps) '(:send (:csi "2" #\J) (:csi "" #\H) (:csi "?3" #\h)))
+                 (eq :send (first (second steps)))
+                 (equal (nthcdr 2 steps) '((:send (:csi "7;999" #\H)) (:expect-cursor 7 132)
+                                            (:send (:text "Z") (:csi "10;1" #\H)) (:snapshot)))))))))
+
+(defun confirm-column-reports (session probe)
+  (and (equal '(24 80) (session-geometry-dimensions session))
+       (loop for (cup row col) in '(("1;79" 1 79) ("1;999" 1 80) ("7;999" 7 80) ("1;1" 1 1))
+             always (progn
+                      (session-send session (list :csi cup #\H))
+                      (exact-cursor-control-p session probe row col)))))
+
+(defun measure-column-report (session step env)
+  ;; Let the ordinary step issue its own query and finish any geometry
+  ;; transition. The controller reconciles OS and tty dimensions at that
+  ;; boundary. Sample the tty here, before the case restores 80 columns.
+  (let ((offset (length (session-ordered-io session))))
+    (multiple-value-bind (outcome seen expected note tier route) (perform-step session step env)
+      (let* ((size (session-geometry-dimensions session)) (width (second size))
+             (wire (make-result :io (nthcdr offset (session-ordered-io session)))))
+        (session-observe-io session :control :data
+                            (list :column-count :tty size :geometry-epoch (session-geometry-epoch session)) nil)
+        (cond ((and (member size '((24 80) (24 132)) :test #'equal)
+                    (not (session-geometry-token session))
+                    (equal seen (list :cursor (second step) width))
+                    (equal expected (cons :cursor (rest step)))
+                    (eq outcome (if (equal seen expected) :pass :fail))
+                    (equalp (encode-form (list :csi (format nil "~D;~D" (second step) width) #\R))
+                            (fenced-report-bytes wire (env-probe env) *cpr-request*)))
+               (setf *column-control* width)
+               (values outcome seen expected note tier route))
+              (t (values :unobservable nil nil (assumption-note *cup-clamp-behaviour* :fail) 1)))))))
+
 (defun pending-wrap-control-p (entry outcomes)
   ;; Only tests whose dependency is the delay before wrapping, or a
   ;; comparison with replace mode. A test of a report still needs the
@@ -2236,9 +2294,11 @@
                         (setf evidence (append evidence items))))
                      ((not decided)
                       (multiple-value-bind (step-outcome step-observed step-expected step-note step-tier route)
-                          (if *line-erase-view*
-                              (perform-line-erase-step session test-step env *line-erase-view* (demo-case-p case))
-                              (perform-step session test-step env))
+                          (cond (*line-erase-view*
+                                 (perform-line-erase-step session test-step env *line-erase-view* (demo-case-p case)))
+                                ((and *column-control* (eq :expect-cursor (first test-step)))
+                                 (measure-column-report session test-step env))
+                                (t (perform-step session test-step env)))
                         (when (or step-expected (not (eq :pass step-outcome)))
                           (setf conformance-p t))
                         (when route
@@ -2384,6 +2444,10 @@
           (values :unobservable nil nil (assumption-note *vt52-address-behaviour* :fail)
                   1 nil :legacy nil)))
       (setf *vt52-address-control* :confirmed))
+    (when (and *column-control* (not (confirm-column-reports session probe)))
+      (return-from perform-case
+        (values :unobservable nil nil (assumption-note *cup-clamp-behaviour* :fail)
+                1 nil :legacy nil)))
     (when (and *wrap-view* (not (confirm-pending-wrap *wrap-view*)))
       (return-from perform-case
         (values :unobservable nil nil (assumption-note *pending-wrap-behaviour* :fail)
@@ -2871,7 +2935,7 @@
   (and (eq outcome :fail)
        (or (and *screen-origin* (equal assumed *relative-report*))
            (and *vt52-address-control* (equal assumed *vt52-address-behaviour*))
-           (and *placement-view* (equal assumed *cup-clamp-behaviour*))
+           (and (or *placement-view* *column-control*) (equal assumed *cup-clamp-behaviour*))
            (and *wrap-view* (equal assumed *pending-wrap-behaviour*)))))
 
 (defun unmet-assumption (behaviour outcomes)
@@ -3418,6 +3482,10 @@
                              (case (getf environment :terminal)
                                (:kitty t) (:tmux (tmux-copy-policy-p probe environment semantic-config)))
                              (selected-movement-view session entry probe environment semantic-config e2e)))
+           (*column-control* (and *selected-wezterm-reports* (not initial-probe) (not max-level)
+                                  (session-controller session)
+                                  (typep (session-transport session) 'tty-transport)
+                                  (column-report-control-p entry outcomes probe e2e) :pending))
            (*vt52-address-control* (and (not initial-probe) (not max-level)
                                        (equal "contour" (subject-id subject))
                                        (vt52-address-control-p entry outcomes)
@@ -3468,6 +3536,14 @@
                                          "A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed."))))
                 ((eq (result-outcome result) :unobservable)
                  (setf (result-unobservable-reason result) (blocked-reason *pending-wrap-behaviour* :fail)))))
+        (when *column-control*
+          (cond ((integerp *column-control*)
+                 (setf (result-note result)
+                       (join-notes (list (result-note result)
+                                         (format nil "The cursor report and tty both measured ~D columns in this window. The separate test of writing at the right edge failed."
+                                                 *column-control*)))))
+                ((eq (result-outcome result) :unobservable)
+                 (setf (result-unobservable-reason result) (blocked-reason *cup-clamp-behaviour* :fail)))))
         (when *placement-view*
           (cond ((cursor-view-reference *placement-view*)
                  (setf (result-note result)
@@ -3523,6 +3599,7 @@
                                (when (and *wrap-view* (cursor-view-reference *wrap-view*))
                                  '(:pending-wrap :screen))
                                (when (eq *vt52-address-control* :confirmed) '(:vt52-addressing :cursor))
+                               (when (integerp *column-control*) (list :tty-columns *column-control*))
                                (when (and *placement-view* (cursor-view-reference *placement-view*))
                                  '(:cursor-placement :screen))
                                (when *native-absolute-cursor* (list :absolute-cursor *native-absolute-cursor*))
