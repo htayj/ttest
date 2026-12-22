@@ -1851,6 +1851,36 @@
     (is eq :error (t::result-outcome result))
     (true (search "did not resynchronize" (t::result-note result)))))
 
+(define-test level-one-selection-sends-real-command
+  :parent runner
+  (loop for da1 in '("?1;2c" "?63;1c")
+        for request in '((:csi "61\"" #\p) (:csi "63;1\"" #\p))
+        for session = (make-fake-session :da1 da1)
+        for probe = (t::session-probe session)
+        for case = (runner-case "dec-vt220/level/decscl-performs-soft-reset#origin-mode"
+                                '((:send (:csi "5;10" #\r) (:csi "?6" #\h) (:decscl :probed) (:csi "24;1" #\H))
+                                  (:expect-cursor 24 1))
+                                :restore '((:send (:decscl :probed))))
+        do (t::session-clear-transcript session)
+           (let* ((result (t::run-case session case probe))
+                  (events (t::case-wire-events result)))
+             (is eq :pass (t::result-outcome result))
+             (is = 1 (count (t::wire-event :tx request) events :test #'equalp))
+             (true (search (list (t::wire-event :tx request) (t::wire-event :tx t::*da1-request*))
+                           events :test #'equalp)))
+           (t::session-clear-transcript session)
+           (let ((t::*executing-case-id* (t::ttest-case-id case)))
+             (t::perform-restore session case))
+           (is equalp (if (eql 1 (getf probe :level))
+                          (t::encode-form t::*da1-request*)
+                          (t::encode-forms (list request t::*da1-request*)))
+               (sent-octets session)))
+  (let ((session (make-fake-session))
+        (t::*executing-case-id* "dec-vt52/cursor/esc-y-addresses-line-and-column#demo"))
+    (t::session-probe session)
+    (is equal '((:esc "<") (:decscl :probed))
+        (t::level-selection-stimulus session '((:esc "<") (:decscl :probed))))))
+
 (define-test vt100-reset-quiet-period
   :parent runner
   (let ((catalog (t::load-catalog)))

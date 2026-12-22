@@ -1671,6 +1671,17 @@
             ((not (eq form actual))
              (format nil "printer byte form ~(~A~) is not this terminal's (~(~A~))" form actual))))))
 
+(defun level-selection-stimulus (session forms)
+  ;; At level one the shared restore form deliberately writes no bytes.
+  ;; The soft-reset test needs an actual selection, even at that level.
+  ;; Use the VT100 form from the level-one tests. Restoration and VT52
+  ;; transitions still use the original session rules.
+  (if (and *executing-case-id*
+           (uiop:string-prefix-p "dec-vt220/level/decscl-performs-soft-reset#" *executing-case-id*)
+           (eql 1 (getf (session-probe-result session) :level)))
+      (substitute-if '(:csi "61\"" #\p) #'decscl-form-p forms)
+      forms))
+
 (defun perform-step (session test-step env)
   (unless (and (consp test-step) (keywordp (first test-step)) (well-formed-list-p test-step))
     (step-fail "~S is not a test step" test-step))
@@ -1679,7 +1690,7 @@
       (case kind
         (:send (if (and *glyph-scaled-case-state* *delivery-mutation*)
                    (glyph-scaled-send session arguments)
-                   (send-step-forms session arguments)))
+                   (send-step-forms session (level-selection-stimulus session arguments))))
         (:input (perform-input-block session arguments env))
         (:printer-mark (session-mark-printer session (first arguments)))
         (:expect-printer
