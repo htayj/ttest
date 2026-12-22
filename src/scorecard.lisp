@@ -1041,6 +1041,8 @@
        (eq :by-design (first (scorecard-result-reason entry result)))))
 
 (defun result-problem-inlines (result &optional entry)
+  (when (appearance-result-p result)
+    (return-from result-problem-inlines (inlines (result-note result))))
   (when (glyph-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-result-text result))))
   (when (glyph-scaled-result-observation result)
@@ -1092,7 +1094,7 @@
         when note
           collect (inlines "Note from test " (list :code (result-test-id result)) ": " note)))
 
-(defparameter *fully-described-checks* '(:grid :cursor :reply :no-reply :width :glyph))
+(defparameter *fully-described-checks* '(:grid :cursor :reply :no-reply :width :glyph :appearance))
 
 (defun exact-check-about-items (entry)
   (loop for result in (getf entry :results)
@@ -1466,6 +1468,7 @@
          (pending (remove-if (lambda (result)
                                (or (null (result-visual result))
                                    (rgb-placement-without-display-p entry result)
+                                   (appearance-result-p result)
                                    (member (result-visual-outcome result) stated-verdicts)))
                              (getf entry :results))))
     (cond ((null pending) nil)
@@ -1738,9 +1741,15 @@
      (glyph-card-blocks results)
      (glyph-scaled-card-blocks results)
      (rgb-placement-card-blocks results)
+     (when (some #'appearance-result-p results)
+       (let ((pass (find-if (lambda (r) (and (appearance-result-p r) (eq :pass (result-outcome r)))) results)))
+         (list (list :paragraph
+                     (inlines "ttest compared the characters within each picture. Two independent launches gave identical pixels."
+                              (when pass (inlines " " (result-note pass))))))))
      (visual-regression-blocks entry)
      (when (and (eq :pass (getf entry :outcome)) (getf entry :visual)
-                (notany (lambda (result) (or (glyph-family-observation result) (rgb-placement-expected-p result)))
+                (notany (lambda (result) (or (glyph-family-observation result) (appearance-result-p result)
+                                            (rgb-placement-expected-p result)))
                         results))
        (list (list :paragraph (inlines "This pass checks what the terminal stored and reported, not how the screen looks."))))
      (when (some (lambda (result) (some (lambda (item) (getf item :nondeterministic))

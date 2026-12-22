@@ -1626,7 +1626,9 @@
                              (not (and (or repeat (setf repeat (read-reference-run (sibling-pathname path ".repeat.lisp"))))
                                        (row-family-pair-p behaviour run repeat :require-match nil)))) collect id))))
     (list* :case-coverage (and catalog (candidate-case-coverage run catalog target repeat))
-           :reviewed-reports (and indexed (reviewed-report-verdicts run repeat))
+           :reviewed-reports (when indexed
+                               (append (reviewed-report-verdicts run repeat)
+                                       (reviewed-appearance-verdicts run repeat path)))
            :reviewed-esc-y (and indexed (reviewed-esc-y-cases run repeat path))
            :reviewed-print-length (and indexed (reviewed-print-length-cases run repeat path))
            :incomplete-families incomplete
