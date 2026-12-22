@@ -769,10 +769,11 @@
             (values :no-grid nil nil *print-relative-cursor-note*))
         (multiple-value-bind (observed problem contradicted)
             (let ((view (tab-selection-view session :urxvt)))
-              (if (and view (every (lambda (x) (and (eq :cell (first x)) (= 4 (length x)))) queried))
-                  (multiple-value-bind (grid problem) (read-tab-print view)
-                    (values (when grid (grid-observed-clauses grid queried)) problem))
-                  (print-grid session queried (print-calibration (env-probe env)) (first (env-geometry env)))))
+              (cond ((eq session *xterm-space-session*) (xterm-space-grid session queried))
+                    ((and view (every (lambda (x) (and (eq :cell (first x)) (= 4 (length x)))) queried))
+                     (multiple-value-bind (grid problem) (read-tab-print view)
+                       (values (when grid (grid-observed-clauses grid queried)) problem)))
+                    (t (print-grid session queried (print-calibration (env-probe env)) (first (env-geometry env))))))
           (cond (contradicted
                  (values :fail (cons :grid observed) (cons :grid contradicted) problem 2 notes))
                 ((and problem (env-forced-routes env))
@@ -2738,6 +2739,12 @@
           (values :unobservable nil nil "screen print cannot show the protected attribute: calibration failed"
                   2 nil '(:outcome :unobservable :tier 2) nil)))
       (setf *xterm-protection-session* session))
+    (when *xterm-space-case*
+      (unless (calibrate-xterm-spaces session)
+        (return-from perform-case
+          (values :unobservable nil nil "The screen print did not distinguish plain and styled spaces"
+                  2 nil '(:outcome :unobservable :tier 2) nil)))
+      (setf *xterm-space-session* session))
     (when (and *cursor-view* (eq session (cursor-view-session *cursor-view*)))
       (calibrate-cursor-view *cursor-view*))
     (when (and *selected-text-observer* (eq session *selected-text-session*))
@@ -3766,6 +3773,10 @@
            (*xterm-protection-candidate*
              (selected-xterm-protection session entry max-level probe environment semantic-config e2e))
            (*xterm-protection-session* nil)
+           (*xterm-space-case* (and (not initial-probe) (not *delivery-mutation*)
+                                    (selected-xterm-spaces entry max-level probe environment semantic-config e2e)))
+           (*xterm-space-session* nil)
+           (*xterm-spaces-read* nil)
            (*xterm-print-view*
              (when (and (eq :xterm (first *selected-text-observer*)) (eq :8-bit (fifth *selected-text-observer*)))
                (make-cursor-view :session session :case-id case-id :size (getf environment :cell-size)
@@ -3853,6 +3864,13 @@
                            (check-blocked-report session entry probe unmet (gethash unmet outcomes)))
                           (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
       (dolist (result results)
+        (when *xterm-spaces-read*
+          (setf (result-note result)
+                (join-notes
+                 (list (result-note result)
+                       (if (eq *xterm-space-case* :written)
+                           "The printed sentence included the space before the highlighted letters. Plain and styled spaces were checked separately."
+                           "A marker in column 49 made xterm include the erased cells in the print. Plain and styled spaces were checked separately.")))))
         (when *origin-check*
           (cond ((origin-check-confirmed *origin-check*)
                  (setf (result-note result)
@@ -3952,6 +3970,7 @@
                                (when (eq :xterm (first *selected-text-observer*))
                                  (list :print-encoding (fifth *selected-text-observer*)))
                                (when *xterm-protection-session* '(:print-protection :xterm-412))
+                               (when *xterm-spaces-read* (list :print-spaces *xterm-space-case*))
                                (when (and *line-erase-view* (member (result-outcome (first results)) '(:pass :fail)))
                                  '(:line-width :xterm-412))
                                (when (and *wrap-view* (cursor-view-reference *wrap-view*))

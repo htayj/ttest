@@ -669,7 +669,7 @@
         (t (attribute-set (loop for token in (rest pending)
                                 collect (cdr (assoc token *print-attribute-codes* :test #'string=)))))))
 
-(defun print-line-cells (content attributed &optional protection)
+(defun print-line-cells (content attributed &optional protection interior-spaces)
   (let ((cells (make-array 0 :adjustable t :fill-pointer 0)) (pending nil) (shifted nil) (index 0)
         (size (length content)))
     (labels ((fail () (return-from print-line-cells (values nil nil t)))
@@ -695,6 +695,8 @@
                         (let ((text (string (code-char octet))))
                           (vector-push-extend
                            (cons text (cond ((and protection pending (/= octet 32)) '(:protected))
+                                            ;; Never infer the style of a trimmed cell.
+                                            ((and interior-spaces attributed (not pending) (= octet 32)) '())
                                             (attributed (print-cell-attributes text pending))
                                             (t :unknown)))
                            cells)
@@ -714,8 +716,12 @@
            (when (and (>= (length body) 4) (equalp #(27 91 48 109) (subseq body (- (length body) 4))))
              (subseq body 0 (- (length body) 4)))))))
 
-(defun parse-print-dump (octets rows format &key protection)
+(defun parse-print-dump (octets rows format &key protection interior-spaces)
   (let ((attributed (eq format :attributed)) (lines '()) (start 0))
+    (when (and interior-spaces
+               (or protection (not attributed)
+                   (find-if (lambda (b) (not (or (<= 32 b 126) (member b '(10 13 27))))) octets)))
+      (return-from parse-print-dump (values nil "screen print failed: space controls need an attributed ASCII page")))
     (when (and protection
                (or (not attributed)
                    (find-if (lambda (b) (not (or (<= 32 b 126) (member b '(10 13 27))))) octets)))
@@ -734,11 +740,12 @@
     (values (coerce (loop for line in lines
                           for row from 1
                           collect (let ((content (print-line-content line attributed)))
-                                    (unless (and content (or (not protection) (equalp line #(13))
+                                    (unless (and content (or (not (or protection interior-spaces)) (equalp line #(13))
                                                               (= 53 (aref line 2))))
                                       (return-from parse-print-dump
                                         (values nil (format nil "screen print failed: row ~D of the dump is malformed" row))))
-                                    (multiple-value-bind (cells unknown-from malformed) (print-line-cells content attributed protection)
+                                    (multiple-value-bind (cells unknown-from malformed)
+                                        (print-line-cells content attributed protection interior-spaces)
                                       (when malformed
                                         (return-from parse-print-dump
                                           (values nil (format nil "screen print failed: row ~D of the dump is malformed" row))))

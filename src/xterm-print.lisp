@@ -33,8 +33,8 @@
                   steps)
            requested))))
 
-(defun selected-xterm-protection (session entry cap probe environment config e2e)
-  (let ((print (print-calibration probe)) (case (first (resolved-tests entry))))
+(defun xterm-attribute-print-p (entry cap probe environment config e2e)
+  (let ((print (print-calibration probe)))
     (and (eq :xterm (getf environment :terminal))
          (equal (second (assoc :xterm *link-pins*)) (getf environment :package-store))
          (getf e2e :source-hash) (not cap) (not (resolved-context entry))
@@ -43,9 +43,125 @@
          (equal '(24 80) (getf probe :geometry)) (eql 24 (getf print :rows))
          (eq :attributed (getf print :format)) (getf print :attributes)
          (equal (canonical-data '(:enabled t :attributes 1 :form-feed nil :extent t :raw-chars t))
-                (canonical-data (getf config :printer-policy)))
-         (xterm-protection-steps-p (case-steps case))
-         session)))
+                (canonical-data (getf config :printer-policy))))))
+
+(defun selected-xterm-protection (session entry cap probe environment config e2e)
+  (and (xterm-attribute-print-p entry cap probe environment config e2e)
+       (xterm-protection-steps-p (case-steps (first (resolved-tests entry))))
+       session))
+
+;; xterm 412 util.c:ClearInLine and ClearBelow reach screen.c:ClearCells
+;; (also through ClearBufRows). They store an actual ASCII space. A clear
+;; to the edge leaves CHARDRAWN off, so print.c:printLine trims that tail.
+;; A graphic farther right makes it print each space, including its SGR.
+;; No conclusion can be drawn from the padding of a short print.
+(defvar *xterm-space-case* nil)
+(defvar *xterm-space-session* nil)
+(defvar *xterm-spaces-read* nil)
+
+(defun selected-xterm-spaces (entry cap probe environment config e2e)
+  (let* ((case (first (resolved-tests entry))) (id (and case (ttest-case-id case))))
+    (when (and case (not (rest (resolved-tests entry))) (not (ttest-case-setup case))
+               (not (ttest-case-restore case)) (not (getf e2e :session-cases))
+               (eql 1 (getf e2e :schema)) (getf e2e :plan-hash) (getf e2e :launch-sha256)
+               (xterm-attribute-print-p entry cap probe environment config e2e)
+               (subsetp '(:bold :underline :blink :reverse :invisible)
+                        (getf (print-calibration probe) :attributes)))
+      (cond
+        ((and (equal id "dec-vt420/rectangles/deccara-changes-attributes#demo")
+              (eq :refused (getf probe :decrqcra))
+              (member '(:csi "8;34;8;51;7$" #\r) (third (case-steps case)) :test #'equal))
+         :written)
+        ((and (equal "dec-vt100/sgr/erase-leaves-cells-unattributed" (case-behaviour-id case))
+              (member (ttest-case-slug case) '(:el :ed))
+              (= 2 (length (case-steps case))) (eq :via (first (second (case-steps case))))
+              (equal (first (case-steps case))
+                     (list :send '(:csi "3;1" #\H) '(:text "ABCDEF") '(:csi "3;3" #\H)
+                           '(:csi "7" #\m) (list :csi "0" (if (eq :el (ttest-case-slug case)) #\K #\J))
+                           '(:csi "0" #\m))))
+         (ttest-case-slug case))))))
+
+(defun xterm-space-page (session)
+  (multiple-value-bind (bytes problem) (session-print-screen session)
+    (unless problem
+      (let ((lines (parse-print-dump bytes 24 :attributed :interior-spaces t)))
+        (and lines (loop for (cells unknown) across lines
+                         always (and (not unknown) (<= (length cells) 80)
+                                     (not (find :unknown cells :key #'cdr))))
+             lines)))))
+
+(defun calibrate-xterm-spaces (session)
+  ;; No erase-to-end, area operation or test text is used for calibration.
+  ;; Distinguish a plain space, adjacent styled spaces and a return to plain.
+  (let ((nonce (print-nonce)))
+    (labels ((clear ()
+               (session-send session '(:csi "0" #\m) '(:csi "2" #\J) '(:csi "1;1" #\H)))
+             (matches (expected)
+               (let ((page (xterm-space-page session)))
+                 (and page (loop for (cells) across page for row from 1
+                                 always (equal (coerce cells 'list) (and (= row 1) expected)))))))
+      (unwind-protect
+           (progn
+             (clear)
+             (dolist (sgr '("0;7" "0" "0;1" "0;4" "0;5" "0;8" "0;7" "0;7" "0"))
+               (session-send session (list :csi sgr #\m) '(:text " ")))
+             (session-send session (list :text nonce) '(:csi "1;1" #\H))
+             (and (matches (append '((" " :reverse) (" ") (" " :bold) (" " :underline)
+                                     (" " :blink) (" " :invisible) (" " :reverse) (" " :reverse) (" "))
+                                   (map 'list (lambda (c) (list (string c))) nonce)))
+                  (progn (session-send session '(:text "         ") '(:csi "1;1" #\H))
+                         (matches (map 'list (lambda (c) (list (string c)))
+                                       (concatenate 'string "         " nonce))))
+                  (progn (clear) (matches nil))))
+        (clear)))))
+
+(defun xterm-space-guard-p (before after marks)
+  ;; Every old cell must survive. Every new cell to the left of the mark
+  ;; must actually have been printed, and every other row must be identical.
+  (and before after marks
+       (loop for (old) across before for (new) across after for row from 1
+             for mark = (cdr (assoc row marks))
+             always (if mark
+                        (and (<= (length old) 48) (= (length new) (+ 48 (length mark)))
+                             (every #'equal old (subseq new 0 (length old)))
+                             (loop for i from (length old) below 48 always (equal " " (car (svref new i))))
+                             (loop for c across mark for i from 48 always (equal (list (string c)) (svref new i))))
+                        (and (= (length old) (length new)) (every #'equal old new))))))
+
+(defun xterm-space-grid (session clauses)
+  (flet ((unknown ()
+           (return-from xterm-space-grid
+             (values nil "The attributed print did not establish the requested interior spaces"))))
+    (let ((page (xterm-space-page session)))
+      (unless page (unknown))
+      (ecase *xterm-space-case*
+        (:written
+         ;; The comma and rest of the sentence already prevent trimming.
+         (unless (and (equal clauses '((:cell 8 33 " " :attrs ()) (:cell 8 34 "T" :attrs (:reverse))
+                                       (:cell 8 51 "D" :attrs (:reverse)) (:cell 8 52 "," :attrs ())))
+                      (>= (length (first (svref page 7))) 52))
+           (unknown)))
+        ((:el :ed)
+         (unless (equal clauses (list '(:cell 3 2 "B" :attrs ()) '(:cell 3 3 " " :attrs ())
+                                      (if (eq *xterm-space-case* :el)
+                                          '(:cell 3 4 " " :attrs ()) '(:cell 4 1 " " :attrs ()))))
+           (unknown))
+         (let ((marks (loop for row in (if (eq *xterm-space-case* :el) '(3) '(3 4))
+                            collect (cons row (print-nonce)))))
+           (unless (and (equal '(3 3) (multiple-value-list (session-cpr session)))
+                        (every (lambda (mark) (<= (length (first (svref page (1- (car mark))))) 48)) marks))
+             (unknown))
+           (unwind-protect
+                (progn
+                  (loop for (row . text) in marks
+                        do (session-send session (list :csi (format nil "~D;49" row) #\H) (list :text text)))
+                  (let ((after (xterm-space-page session)))
+                    (unless (xterm-space-guard-p page after marks) (unknown))
+                    (setf page after)))
+             (session-send session '(:csi "3;3" #\H)))
+           (unless (equal '(3 3) (multiple-value-list (session-cpr session))) (unknown)))))
+      (setf *xterm-spaces-read* t)
+      (print-grid-clauses page clauses session))))
 
 (defun calibrate-xterm-protection (session)
   ;; Print identical characters with and without the flag. Include
