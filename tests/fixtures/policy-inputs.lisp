@@ -326,7 +326,7 @@
    :sha256 "f5b2cc154b31f36e7f241a5557dc99c7bb6150b910c295e562bd5fe582958434"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "foot" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp" "tmux" "vt100:flat" "x11:static-union"))
   ("src/e2e/keyboard.lisp"
-   :sha256 "c886a60b6c165b059ab97a9a929c29d79fb758af94dae5969a03dae49bd00bf7"
+   :sha256 "3d9ece2f12334dd29e3f0dead832e0342641e0944bf277478b0b181cca0326ab"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/e2e/preflight.lisp"
    :sha256 "33d71692f44daf7bfa58aea2bf96fc7fe586238004c2388efcfb3f5f1e5dc75c"

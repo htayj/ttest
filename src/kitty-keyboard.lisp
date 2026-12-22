@@ -56,6 +56,9 @@
     (:kp-page-up . :page-up) (:kp-page-down . :page-down) (:kp-home . :home) (:kp-end . :end)
     (:kp-insert . :insert) (:kp-delete . :delete)))
 
+;; Key, old receipt name, normal form, optional cursor key capability and
+;; application form. Schema 1 used cursor *output* capabilities in normal
+;; mode. Keep them only to verify what a sealed recording actually checked.
 (defparameter *kitty-legacy-functional*
   '((:insert "kich1" "[2~") (:delete "kdch1" "[3~")
     (:page-up "kpp" "[5~") (:page-down "knp" "[6~")
@@ -151,9 +154,30 @@
 (defun kitty-utf8-bytes (text)
   (coerce (sb-ext:string-to-octets text :external-format :utf-8) 'list))
 
+(defconstant +keyboard-terminfo-schema+ 2)
+
 (defun kitty-receipt-capability (receipt name)
-  (when (eq :captured (getf receipt :status))
+  (when (and (member (getf receipt :schema) (list 1 +keyboard-terminfo-schema+))
+             (eq :captured (getf receipt :status)))
     (cdr (assoc name (getf receipt :capabilities) :test #'equal))))
+
+(defun kitty-normal-navigation-bytes (row bytes receipt)
+  ;; terminfo(5) specifies the key while smkx is in force. Only undo
+  ;; DECCKM for its exact SS3 form and a matched pair of mode switches.
+  (let* ((enter (kitty-receipt-capability receipt "smkx"))
+         (leave (kitty-receipt-capability receipt "rmkx"))
+         (decckm (or (and (equal enter '(27 91 63 49 104)) (equal leave '(27 91 63 49 108)))
+                     (and (equal enter '(27 91 63 49 104 27 61)) (equal leave '(27 91 63 49 108 27 62)))))
+         (keypad-only (and (equal enter '(27 61)) (equal leave '(27 62)))))
+    (cond ((and decckm (equal bytes (kitty-escape-bytes (fifth row))))
+           (kitty-escape-bytes (third row)))
+          ((and keypad-only (equal bytes (kitty-escape-bytes (third row)))) bytes)
+          ;; The pinned tilde forms of Home and End are mode independent.
+          ((and (or decckm keypad-only)
+                (case (first row)
+                  (:home (member bytes '((27 91 49 126) (27 91 55 126)) :test #'equal))
+                  (:end (member bytes '((27 91 52 126) (27 91 56 126)) :test #'equal))))
+           bytes))))
 
 (defun kitty-key-event (key &key (flags 0) (level :unshifted) modifiers (event :press)
                               cursor-mode (origin t) terminfo
@@ -203,11 +227,15 @@
              (legacy (legacy-key)
                (let* ((row (assoc legacy-key *kitty-legacy-functional*))
                       (app (and cursor-mode (fourth row)))
-                      (cap (if app (fourth row) (second row)))
+                      (normal-key (and (fourth row) (not cursor-mode) (not origin)
+                                       (eql +keyboard-terminfo-schema+ (getf terminfo :schema))))
+                      (cap (if (or app normal-key) (fourth row) (second row)))
                       (suffix (if app (fifth row) (third row))))
                  (if (zerop chord)
                      (let* ((received (and cap (kitty-receipt-capability terminfo cap)))
-                            (base (if origin (kitty-escape-bytes suffix) received)))
+                            (base (cond (origin (kitty-escape-bytes suffix))
+                                        (normal-key (kitty-normal-navigation-bytes row received terminfo))
+                                        (t received))))
                        (cell (when base
                                (cons base (unless origin (loop for (code final) in (rest (cdr (assoc legacy-key *kitty-functional-keys*)))
                                                               collect (kitty-csi-bytes code final 0 :press nil nil nil)))))

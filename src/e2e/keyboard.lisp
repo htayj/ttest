@@ -60,9 +60,11 @@
 
 (defun e2e-terminfo-capability-names ()
   (remove-duplicates
-   (cons "kbs" (loop for (key normal nil application) in *kitty-legacy-functional* append
-                 (remove nil (list* normal application
-                                    (loop for chord from 1 to 6 collect (kitty-modified-capability key chord))))))
+   (append '("kbs" "smkx" "rmkx")
+           (loop for (key normal nil application) in *kitty-legacy-functional* append
+             (cons (or application normal)
+                   (loop for chord from 1 to 6 for cap = (kitty-modified-capability key chord)
+                         when cap collect cap))))
    :test #'equal))
 
 (defun e2e-terminfo-capability-result (capability output errors status)
@@ -83,7 +85,7 @@
 (defun e2e-same-terminfo-p (previous adapter term provider file digest tput)
   ;; Only a receipt from an earlier child of this replay can reach here.
   ;; The lookup table is a property of the immutable entry and reader.
-  (and (eql 1 (getf previous :schema)) (eq :captured (getf previous :status))
+  (and (eql +keyboard-terminfo-schema+ (getf previous :schema)) (eq :captured (getf previous :status))
        (eq adapter (getf previous :adapter)) (equal term (getf previous :term))
        (eq provider (getf previous :provider))
        (uiop:string-prefix-p "/nix/store/" file) (uiop:string-prefix-p "/nix/store/" tput)
@@ -101,7 +103,7 @@
                        (probe-file (merge-pathnames (format nil "~(~2,'0X~)/~A" (char-code (char term 0)) term) dir)))))))
     (unless (and file tput (probe-file tput))
       (return-from e2e-read-keyboard-terminfo
-        (list :schema 1 :adapter adapter :term term :status :unavailable
+        (list :schema +keyboard-terminfo-schema+ :adapter adapter :term term :status :unavailable
               :reason "No pinned terminfo entry for the terminal's TERM")))
     (let* ((digest (e2e-sha256-file file))
            (path (namestring (truename file))) (reader (namestring (truename tput)))
@@ -111,7 +113,7 @@
                  (remove nil (mapcar (lambda (cap) (e2e-read-terminfo-capability tput root term cap))
                                      (e2e-terminfo-capability-names))))))
       (unless (equal digest (e2e-sha256-file file)) (control-fail "Terminfo entry changed during capture"))
-      (list :schema 1 :adapter adapter :term term :status :captured :provider provider
+      (list :schema +keyboard-terminfo-schema+ :adapter adapter :term term :status :captured :provider provider
             :entry path :sha256 digest :tput reader :capabilities capabilities))))
 
 (defun e2e-keyboard-terminfo-receipt (adapter case-id &optional previous)

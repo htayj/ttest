@@ -1454,7 +1454,7 @@
                       (getf (getf child :semantic-config) :sha256))
                (or (null terminfo)
                    (and (eq (getf terminfo :adapter) (getf environment :terminal))
-                        (eql 1 (getf terminfo :schema))
+                        (member (getf terminfo :schema) (list 1 +keyboard-terminfo-schema+))
                         (or (eq :unavailable (getf terminfo :status))
                             (and (eq :captured (getf terminfo :status))
                                  (sha256-string-p (getf terminfo :sha256)))))))
