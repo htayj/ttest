@@ -8014,3 +8014,7 @@
 ("wezterm-kitty-keyboard/pairs/2026-12-22T210105Z-bfff/run.lisp" :pair :cross-check)
 ("rio/pairs/2026-12-22T210224Z-3b47/run.lisp" :pair :cross-check)
 ("rio/pairs/2026-12-22T210241Z-9da4/run.lisp" :pair :cross-check)
+("alacritty/pairs/2026-12-22T210302Z-5d4e/run.lisp" :pair :cross-check)
+("foot/pairs/2026-12-22T210623Z-f97f/run.lisp" :pair :cross-check)
+("rio/pairs/2026-12-22T211114Z-4a2d/run.lisp" :pair :cross-check)
+("st/pairs/2026-12-22T211436Z-4f67/run.lisp" :pair :cross-check)
