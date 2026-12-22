@@ -70,6 +70,29 @@
       (is eq :fail (t::expect-grid session '((:cell 1 1 "A" :attrs ())) env))
       (is eq :unobservable (t::expect-grid session '((:cell 4 1 " " :attrs ())) env)))))
 
+(define-test ghostty-vt-plain-checksum-cells
+  :parent ghostty-vt
+  (with-ghostty-transport (transport)
+    (let* ((session (make-instance 't::session :transport transport))
+           (env (t::make-step-env :geometry '(24 80) :routes (t::session-routes session))))
+      (flet ((read-cell (clause)
+               (t::perform-via session (list (list :checksum (list :expect-grid clause))) env)))
+        (ghostty-feed transport '(:csi "3;1" #\H) '(:csi "1;4;5;7" #\m) '(:text "R"))
+        (multiple-value-bind (outcome observed expected note tier) (read-cell '(:cell 3 1 "R"))
+          (is eq :fail outcome)
+          (is equal '(:grid (:cell 3 1 "R" :attrs (:bold :underline :blink :reverse))) observed)
+          (is equal '(:grid (:cell 3 1 "R" :attrs ())) expected)
+          (true (search "libghostty-vt" note))
+          (is = 2 tier))
+        (ghostty-feed transport '(:csi "3;1" #\H) '(:csi "0" #\m) '(:text "R"))
+        (is eq :pass (read-cell '(:cell 3 1 "R")))
+        (is eq :fail (read-cell '(:cell 3 1 "A")))
+        (ghostty-feed transport '(:csi "1\"" #\q) '(:text "R"))
+        (is eq :fail (read-cell '(:cell 3 2 "R")))
+        (dolist (clause '((:cell 3 1 "R" :attrs (:reverse)) (:row 3 "RR") (:cell 3 2 "λ")))
+          (is eq :unobservable (read-cell clause)))
+        (is eq :unobservable (t::perform-via session '((:checksum (:expect-checksum 1 1 1 1))) env))))))
+
 (define-test ghostty-vt-independent-attributes
   :parent ghostty-vt
   (with-ghostty-transport (transport :rows 2 :cols 8)

@@ -1077,15 +1077,24 @@
                                    (step-result-routes result))
                            :test #'equal :from-end t))))))
 
-(defun pane-substitute-group-p (session group env)
-  (and (typep (session-transport session) 'tmux-pane-mixin)
-       (pane-calibration (env-probe env))
-       (member :grid-attributes (env-routes env))
+(defgeneric checksum-grid-reader (transport probe steps)
+  (:documentation "Name a trusted cell reader that can check these checksum assertions."))
+
+(defmethod checksum-grid-reader (transport probe steps)
+  (declare (ignore transport probe steps))
+  nil)
+
+(defmethod checksum-grid-reader ((transport tmux-pane-mixin) probe steps)
+  (and (pane-calibration probe)
+       (every (lambda (step) (and (consp step) (eq :expect-grid (first step)))) steps)
+       "the tmux pane capture"))
+
+(defun attribute-substitute-reader (session group env)
+  (and (member :grid-attributes (env-routes env))
        (not (via-group-available-p group env))
        (equal '(:checksum) (route-spec-routes (first group)))
        (rest group)
-       (every (lambda (test-step) (and (consp test-step) (eq :expect-grid (first test-step))))
-              (rest group))))
+       (checksum-grid-reader (session-transport session) (env-probe env) (rest group))))
 
 (defun checksum-attribute-steps (steps)
   ;; On :checksum a four-element (:cell R C TEXT) asserts zero attributes as
@@ -1168,10 +1177,10 @@
                            (first candidates))))
       (when substitute
         (return-from perform-via (perform-print-substitute session substitute env unavailable))))
-    (let ((pane (find-if (lambda (group) (pane-substitute-group-p session group env)) groups)))
-      (when pane
-        (return-from perform-via
-          (perform-attribute-substitute session pane env unavailable "the tmux pane capture"))))
+    (loop for group in groups
+          for reader = (attribute-substitute-reader session group env)
+          when reader do (return-from perform-via
+                           (perform-attribute-substitute session group env unavailable reader)))
     (when (notany (lambda (group) (member :grid-attributes (route-spec-routes (first group)))) groups)
       (let ((native (find-if (lambda (group) (native-sgr-substitute-group-p session group env)) groups)))
         (when native

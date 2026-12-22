@@ -219,7 +219,7 @@ The packaged common-term observer can also copy the characters and stored attrib
 
 Selective erase tests check both the text and the protection flags on the remaining cells. A calibrated copy can prove a failure if a label disappears or an answer remains. If all the text matches, the test stays inconclusive until a reader can also verify the stored protection flags.
 
-When a test offers a checksum check of individual cells and the checksum is unavailable, a calibrated attribute reader can check the same cells. A plain cell in such a check must have the expected character and no style flags. This also applies to the tmux pane reader.
+When a test offers a checksum check of individual cells and the checksum is unavailable, a calibrated attribute reader can check the same cells. A plain cell in such a check must have the expected character and no style flags. This also applies to the tmux pane reader. For a plain ASCII cell, libghostty-vt can check the character and all six flags directly, including protection. This substitution cannot answer a test of the checksum report itself.
 
 Some character set tests allow a grid check. On these terminals, the runner first writes `┘┐┌└┼─├┤┴┬│£` as literal UTF-8, checks the cursor advance and reads back the characters alongside ordinary ASCII. This verifies the reader independently of the designation and shift sequences under test. The grid records the characters in the cells. Tests of their appearance still need a calibrated picture.
 

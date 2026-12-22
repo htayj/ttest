@@ -263,6 +263,18 @@
     (ghostty-check (%ghostty-terminal-get terminal data value) "reading the cursor")
     (1+ (cffi:mem-ref value :uint16))))
 
+(defmethod checksum-grid-reader ((transport ghostty-vt-transport) probe steps)
+  ;; The pinned library exposes both the individual style flags and
+  ;; protection. Only replace checks of plain, single-column cells.
+  (declare (ignore probe))
+  (and (every (lambda (step)
+                (and (eq :expect-grid (first step)) (rest step)
+                     (every (lambda (clause)
+                              (and (eq :cell (first clause)) (native-text-clause-p clause nil)))
+                            (rest step))))
+              steps)
+       "libghostty-vt's cell attributes"))
+
 (defmethod transport-grid ((transport ghostty-vt-transport))
   (let ((terminal (ghostty-open-terminal transport)))
     (with-ghostty-handle (state %ghostty-render-state-new %ghostty-render-state-free

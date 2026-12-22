@@ -171,7 +171,7 @@
             (:doc :dec-std-070 :where "Chapter 4, SOFT TERMINAL RESET DECSTR, Current Rendition; Current Attributes")
             (:doc :dec-vt510-doc :where "DECSTR—Soft Terminal Reset, Table 5–9, SGR; DECSCA"))
   :status :draft
-  :notes "The rendition half is readable only through the DECRQCRA checksum route (xterm at Level 4); grid readback on ghostty-vt reports no attributes, so the :rendition test is unobservable there. The protection half is observable on ghostty-vt."
+  :notes "The rendition check requires an unstyled R. A calibrated DECRQCRA checksum or a direct reading of the character and its stored attributes can establish this. A text copy alone cannot."
   :tests ((test :slug :protection :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:csi "1\"" #\q) (:csi "!" #\p) (:text "abc")
                            (:csi "3;1" #\H) (:csi "?2" #\K))
