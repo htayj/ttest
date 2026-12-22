@@ -153,6 +153,7 @@
 
 (defstruct (step-env (:conc-name env-))
   geometry
+  case
   (required t)
   probe
   (routes '(:cpr :reply))
@@ -937,6 +938,42 @@
        (or (and (= 2 (length spec)) (eq (first spec) :every) (typep (second spec) '(integer 1)))
            (every (lambda (column) (or (integerp column) (consp column))) spec))))
 
+(defun restored-tab-contradicted-p (session env columns)
+  ;; The assertion about the restored stops has a necessary consequence:
+  ;; HT from column 1 must reach column 5. A jump to the right edge is
+  ;; evidence against restoration only if setting the stop directly works
+  ;; in the very same instance. Check this last, before the authored RIS.
+  ;; Agreement with a partial walk cannot establish the full list.
+  (let ((probe (env-probe env)) (case (env-case env)))
+    (when (and case (equal (ttest-case-id case) "dec-vt320/reports/decrsps-restores-tab-stops#reported")
+               (equal (ttest-case-restore case) '((:send (:esc "c"))))
+               (equal (case-steps case) '((:send (:csi "3" #\g) (:dcs "2$t5/12/30"))
+                                          (:expect-tab-stops (5 12 30))))
+               (equal columns '(5 12 30)) (equal (env-geometry env) '(24 80))
+               (member :cpr (env-routes env)) (not (env-forced-routes env))
+               (not (getf probe :max-level)) (eq :unanswered (getf probe :decrqpsr))
+               (typep session 'session))
+      (let* ((io (session-ordered-io session)) (sent (make-result :io io)))
+        (when (and (equalp (first (case-wire-events sent))
+                           (wire-event :tx '(:csi "3" #\g) '(:dcs "2$t5/12/30")))
+                   (equalp #() (fenced-report-bytes sent probe '(:csi "2$" #\w))))
+          (flet ((at-column (column)
+                   (let ((start (length (session-io session))))
+                     (multiple-value-bind (row col) (session-cpr session)
+                       (and (eql row 3) (eql col column)
+                            (equalp (encode-form (list :csi (format nil "3;~D" column) #\R))
+                                    (fenced-report-bytes
+                                     (make-result :io (nthcdr start (session-ordered-io session)))
+                                     probe *cpr-request*)))))))
+            (session-send session '(:csi "3;1" #\H))
+            (when (at-column 1)
+              (session-send session '(:c0 :ht))
+              (when (at-column 80)
+                (session-send session '(:csi "3;5" #\H) '(:esc "H") '(:csi "3;1" #\H))
+                (when (at-column 1)
+                  (session-send session '(:c0 :ht))
+                  (at-column 5))))))))))
+
 (defun expect-tab-stops (session arguments env)
   (unless (and (= 1 (length arguments)) (tab-stops-spec-p (first arguments)))
     (step-fail ":expect-tab-stops takes (COL…) or ((:every N)), not ~S" arguments))
@@ -949,7 +986,11 @@
                      "the probe found no geometry to resolve the expected tab stops"))
             (t
              (multiple-value-bind (reported control) (query-presentation session 2)
-               (cond ((null control)
+               (cond ((and (null control) (restored-tab-contradicted-p session env columns))
+                      (values :fail '(:cursor 3 80) '(:cursor 3 5)
+                              "After restoring the stops, Tab reached column 80. After explicitly setting a stop at column 5, the same Tab reached column 5."
+                              2))
+                     ((null control)
                       (values :unobservable nil expected "DECRQPSR not answered"))
                      ((and (null reported) (plusp (length (or (control-payload control) ""))))
                       (values :fail (list :tab-stops :unparsed (control-payload control)) expected
@@ -1994,6 +2035,7 @@
           (glyph-evidence-error (condition) (error condition))
           (error (condition) (setf *glyph-calibration-note* (format nil "glyph S0 failed: ~A" condition))))))
     (let ((env (probe-geometry-env session probe required :geometry geometry :detection detection)))
+      (setf (env-case env) case)
       (when enter (session-send session enter))
       (multiple-value-prog1
           (perform-steps session steps geometry required case env)

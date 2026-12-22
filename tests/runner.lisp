@@ -2260,6 +2260,36 @@
             (progn (setf (symbol-function ',name) ,replacement) ,@body)
          (setf (symbol-function ',name) ,original)))))
 
+(define-test restored-tabs-need-a-confirmed-contradiction
+  :parent runner
+  (let ((id "dec-vt320/reports/decrsps-restores-tab-stops#reported")
+        (steps '((:send (:csi "3" #\g) (:dcs "2$t5/12/30")) (:expect-tab-stops (5 12 30))))
+        (probe '(:da1 "?62c" :geometry (24 80) :level 2 :decrqpsr :unanswered)))
+    (flet ((run (&key (name id) (facts probe) (restore '((:send (:esc "c"))))
+                      (session (make-fake-session :da1 "?62c" :chunk-size 1)))
+             (t::run-case session (runner-case name steps :restore restore) facts)))
+      (let ((result (run)))
+        (is eq :fail (t::result-outcome result))
+        (is equal '(:cursor 3 80) (t::result-observed result))
+        (is equal '(:cursor 3 5) (t::result-expected result))
+        (is = 2 (t::result-tier result))
+        (true (getf (car (last (t::result-io result))) :cleanup)))
+      (is eq :unobservable (t::result-outcome (run :name "s/g/other#reported")))
+      (is eq :unobservable (t::result-outcome (run :restore nil)))
+      (is eq :unobservable (t::result-outcome (run :facts (list* :max-level 2 probe))))
+      (is eq :unobservable (t::result-outcome (run :facts (list* :da1 "?63c" probe))))
+      (with-test-function (fake-esc (lambda (fake control) (declare (ignore fake control)) nil))
+        ;; A broken positive control cannot distinguish a broken HT from a missing stop.
+        (is eq :unobservable (t::result-outcome (run))))
+      (with-test-function (fake-dcs (lambda (fake control)
+                                     (declare (ignore control))
+                                     (setf (fake-tab-stops fake) '(5 12 30)) nil))
+        (is eq :unobservable (t::result-outcome (run)))
+        (let ((result (run :session (make-xterm-420-session)
+                           :facts (list* :level 4 :decrqpsr :answered :da1 *xterm-420-da1* probe))))
+          (is eq :pass (t::result-outcome result))
+          (is equal '(:tab-stops (5 12 30)) (t::result-observed result)))))))
+
 (define-test listener-and-hello-timeout-traces
   :parent runner
   (with-capture-directory (directory)
