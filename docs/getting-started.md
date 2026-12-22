@@ -319,6 +319,8 @@ Moving down can cross the bottom margin on these terminals too. To check whether
 
 Contour can place the cursor correctly in VT52 mode and still fail the screen example after restoring its conformance level. The cases for out-of-range coordinates and the return to ANSI mode first check three in-range jumps in the same window. The runner checks every reply, restores the probed level and verifies the home position and terminal identity. The original screen example keeps its own result.
 
+Contour can also move past a scrolling margin when origin mode is on. For selected reset, cursor restore and presentation report cases, the runner asks for the origin mode and margins directly. It first checks both reports on the full screen, inside a six-row region and again after returning home. Reset and restore cases require the exact state before and after the operation as well as the original cursor and screen checks. The presentation tests run without intervening queries that could consume a pending shift or wrap. A missing or ambiguous control keeps the case blocked.
+
 For the downloaded hollow box, seeing the same exclamation mark with a gap above its dot before, during and after the change disproves the requested shape. An unfamiliar shape stays inconclusive.
 
 In Rio’s 7 × 14 font a letter can extend into the next space. After the reversal and custom character snapshots, the runner redraws the page in normal colours using plain ASCII. A pixel-for-pixel match can demonstrate that the colours stayed unchanged or that the box still looks like an exclamation mark. The reader checks the background, ink and target cells in both launches. A difference alone leaves the outcome open.

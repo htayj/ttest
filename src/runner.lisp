@@ -2057,18 +2057,97 @@
          (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
          (equal '(24 80) (getf (getf e2e :startup) :geometry)))))
 
-(defun exact-cursor-control-p (session probe row column)
+(defun exact-control-reply (session probe request expected)
   ;; Check both the decoded response and the complete interval of raw
   ;; bytes. A partial, duplicated or unfenced response proves nothing.
-  (let ((start (length (session-ordered-io session))))
+  (let ((start (length (session-ordered-io session))) (bytes (encode-form expected)))
     (multiple-value-bind (replies seen)
-        (session-query session (list *cpr-request*) :sentinel :da1 :all-controls t)
+        (session-query session (list request) :sentinel :da1 :all-controls t)
       (and seen (= 1 (length replies))
-           (equal (list row column) (cpr-position (first replies)))
+           (equalp bytes (control-raw (first replies)))
            (null (session-pending session)) (input-parser-complete-p (session-decoder session))
-           (equalp (encode-form (list :csi (format nil "~D;~D" row column) #\R))
-                   (fenced-report-bytes (make-result :io (nthcdr start (session-ordered-io session)))
-                                        probe *cpr-request*))))))
+           (equalp bytes (fenced-report-bytes (make-result :io (nthcdr start (session-ordered-io session)))
+                                              probe request))
+           (first replies)))))
+
+(defun exact-cursor-control-p (session probe row column)
+  (let ((reply (exact-control-reply session probe *cpr-request*
+                                    (list :csi (format nil "~D;~D" row column) #\R))))
+    (and reply (equal (list row column) (cpr-position reply)))))
+
+(defparameter *cup-origin-behaviour* "dec-vt100/cursor/cup-honours-origin-mode")
+(defstruct origin-check operation confirmed)
+(defvar *origin-check* nil)
+
+(defun selected-origin-check (entry outcomes probe)
+  ;; A terminal can apply a relative address and still fail to clamp it.
+  ;; Use its own mode and margin reports for the missing precondition.
+  (let* ((rule (resolved-behaviour entry)) (test (first (resolved-tests entry)))
+         (id (behaviour-id rule)) (assumes (behaviour-assumes rule))
+         (slug (and test (ttest-case-slug test))))
+    (when (and test (null (rest (resolved-tests entry))) (null (resolved-context entry))
+               (null (ttest-case-setup test)) (eq :none (behaviour-detection rule))
+               (eq :answered (getf probe :decrqm)) (eq :answered (getf probe :decrqss))
+               (member *cup-origin-behaviour* assumes :test #'equal)
+               (loop for id in assumes
+                     always (eq (gethash id outcomes) (if (equal id *cup-origin-behaviour*) :fail :pass))))
+      (cond ((and (equal id "dec-vt320/reports/deccir-reports-origin-and-wrap-flags")
+                  (eq :answered (getf probe :decrqpsr))
+                  (member *pending-wrap-behaviour* assumes :test #'equal)
+                  (member slug '(:pending-ss2 :pending-ss3 :pending-wrap :origin :demo)))
+             (make-origin-check :operation :flags))
+            ((and (member "ecma-48/reports/cpr-reply" assumes :test #'equal)
+                  (member slug '(:origin-mode :margins :demo))
+                  (member id '("dec-vt220/level/decscl-performs-soft-reset"
+                               "dec-vt220/reset/decstr-resets-origin-mode-and-margins") :test #'equal))
+             (make-origin-check :operation (if (eq slug :margins) :margins :reset)))
+            ((and (equal id "dec-vt100/cursor/decsc-saves-origin-mode")
+                  (eq slug :restores-origin-mode-reset)
+                  (equal (case-steps test)
+                         '((:send (:csi "5;10" #\r) (:csi "?6" #\l) (:esc "7")
+                                  (:csi "?6" #\h) (:esc "8") (:csi "99;1" #\H))
+                           (:expect-cursor (:rows) 1))))
+             (make-origin-check :operation :restore))))))
+
+(defun exact-origin-state-p (session probe origin narrow)
+  (and (exact-control-reply session probe '(:csi "?6$" #\p)
+                            (if origin '(:csi "?6;1$" #\y) '(:csi "?6;2$" #\y)))
+       (exact-control-reply session probe '(:dcs "$qr")
+                            (if narrow '(:dcs "1$r5;10r") '(:dcs "1$r1;24r")))))
+
+(defun calibrate-origin-reports (session probe check)
+  ;; No query may intervene between a pending SS2, SS3 or right-edge
+  ;; write and the presentation report observing that state.
+  (and (exact-origin-state-p session probe nil nil)
+       (unwind-protect
+            (progn
+              (session-send session '(:csi "5;10" #\r) '(:csi "?6" #\h))
+              (exact-origin-state-p session probe t t))
+         (session-send session '(:csi "?6" #\l) '(:csi "" #\r) '(:csi "1;1" #\H)))
+       (exact-origin-state-p session probe nil nil)
+       (exact-cursor-control-p session probe 1 1)
+       (progn (when (eq :flags (origin-check-operation check)) (setf (origin-check-confirmed check) t)) t)))
+
+(defun perform-origin-check (session step env check)
+  (let* ((op (origin-check-operation check))
+         (pos (when (and (eq :send (first step)) (not (eq op :flags)))
+                (position-if (lambda (form)
+                               (if (eq op :restore) (equal form '(:esc "8"))
+                                   (member form '((:decscl :probed) (:csi "!" #\p)) :test #'equal)))
+                             step :start 1))))
+    (if (not pos) (perform-step session step env)
+        (let* ((probe (env-probe env))
+               (saved (if (eq op :restore)
+                          (progn
+                            (perform-step session (subseq step 0 3) env)
+                            (exact-origin-state-p session probe nil t))
+                          t)))
+          (perform-step session (if (eq op :restore) (cons :send (subseq step 3 pos)) (subseq step 0 pos)) env)
+          (let ((before (exact-origin-state-p session probe (not (eq op :margins)) t)))
+            (perform-step session (list :send (nth pos step)) env)
+            (setf (origin-check-confirmed check)
+                  (and saved before (exact-origin-state-p session probe nil (eq op :restore)))))
+          (perform-step session (cons :send (nthcdr (1+ pos) step)) env)))))
 
 (defun confirm-vt52-addressing (session probe)
   ;; Challenge both axes from a known different position. Contour
@@ -2465,7 +2544,8 @@
                         (setf evidence (append evidence items))))
                      ((not decided)
                       (multiple-value-bind (step-outcome step-observed step-expected step-note step-tier route)
-                          (cond (*scroll-check* (perform-scroll-check session test-step env *scroll-check*))
+                          (cond (*origin-check* (perform-origin-check session test-step env *origin-check*))
+                                (*scroll-check* (perform-scroll-check session test-step env *scroll-check*))
                                 (*line-erase-view*
                                  (perform-line-erase-step session test-step env *line-erase-view* (demo-case-p case)))
                                 ((and *column-control* (eq :expect-cursor (first test-step)))
@@ -2538,6 +2618,10 @@
         (when problem (push problem capture-notes))))
     (when *rgb-placement-presentation* (push *rgb-placement-presentation* visual))
     (setf evidence (append evidence reference *glyph-case-evidence* (reverse *rgb-placement-evidence*)))
+    (when (and *origin-check* (not (origin-check-confirmed *origin-check*)) (not (eq outcome :error)))
+      (return-from perform-steps
+        (values :unobservable nil nil (assumption-note *cup-origin-behaviour* :fail)
+                1 evidence :legacy (nreverse visual))))
     (when (and *scroll-check* (not (scroll-check-confirmed *scroll-check*))
                (not (eq :error outcome)))
       (return-from perform-steps
@@ -2631,6 +2715,10 @@
     ;; These are prerequisite controls. If one is inconclusive, return
     ;; the same unexecuted result as skipped-results. No authored send,
     ;; assertion or snapshot has run. Keep the control evidence and I/O.
+    (when (and *origin-check* (not (calibrate-origin-reports session probe *origin-check*)))
+      (return-from perform-case
+        (values :unobservable nil nil (assumption-note *cup-origin-behaviour* :fail)
+                1 nil :legacy nil)))
     (when (and *timing-margins* (not (calibrate-timing-margins session probe)))
       (return-from perform-case
         (values :unobservable nil nil (assumption-note *cuu-margin-behaviour* :fail)
@@ -3131,6 +3219,7 @@
 (defun measured-without-report-p (assumed outcome)
   (and (eq outcome :fail)
        (or (and *screen-origin* (equal assumed *relative-report*))
+           (and *origin-check* (equal assumed *cup-origin-behaviour*))
            (and *scroll-check* (equal assumed *cud-margin-behaviour*))
            (and *timing-margins* (equal assumed *cuu-margin-behaviour*))
            (and *vt52-address-control* (equal assumed *vt52-address-behaviour*))
@@ -3681,6 +3770,10 @@
                              (case (getf environment :terminal)
                                (:kitty t) (:tmux (tmux-copy-policy-p probe environment semantic-config)))
                              (selected-movement-view session entry probe environment semantic-config e2e)))
+           (*origin-check* (and (not initial-probe) (not max-level) (session-controller session)
+                                (not *delivery-mutation*) (equal "contour" (subject-id subject))
+                                (contour-address-control-p probe environment semantic-config e2e)
+                                (selected-origin-check entry outcomes probe)))
            (*timing-margins* (and (not initial-probe) (not max-level) (session-controller session)
                                   (not *delivery-mutation*) (typep (session-transport session) 'tty-transport)
                                   (timing-margin-reader entry outcomes probe environment semantic-config e2e)))
@@ -3730,6 +3823,14 @@
                            (check-blocked-report session entry probe unmet (gethash unmet outcomes)))
                           (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
       (dolist (result results)
+        (when *origin-check*
+          (cond ((origin-check-confirmed *origin-check*)
+                 (setf (result-note result)
+                       (join-notes
+                        (list (result-note result)
+                              "The terminal reported origin mode and the scrolling margins directly in this window. The separate test of limiting a cursor jump to the region failed."))))
+                ((eq (result-outcome result) :unobservable)
+                 (setf (result-unobservable-reason result) (blocked-reason *cup-origin-behaviour* :fail)))))
         (when *scroll-check*
           (cond ((scroll-check-confirmed *scroll-check*)
                  (setf (result-note result)
@@ -3826,6 +3927,8 @@
                                  '(:pending-wrap :screen))
                                (when (eq *vt52-address-control* :confirmed) '(:vt52-addressing :cursor))
                                (when *timing-margins-verified* (list :reset-margins *timing-margins*))
+                               (when (and *origin-check* (origin-check-confirmed *origin-check*))
+                                 (list :origin-reports (origin-check-operation *origin-check*)))
                                (when (and *scroll-check* (scroll-check-confirmed *scroll-check*))
                                  (list :scroll-region (scroll-check-kind *scroll-check*)))
                                (when (integerp *column-control*) (list :tty-columns *column-control*))

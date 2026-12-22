@@ -2485,6 +2485,72 @@
           (is eq :legacy grade)
           (false (or obs exp evidence (t::session-ordered-io session))))))))
 
+(define-test independent-origin-reports
+  :parent runner
+  (let* ((catalog (t::load-catalog (t::system-root)))
+         (outcomes (make-hash-table :test #'equal))
+         (probe '(:geometry (24 80) :da1 "?6c" :level 5
+                  :decrqm :answered :decrqss :answered :decrqpsr :answered))
+         (decstr "dec-vt220/reset/decstr-resets-origin-mode-and-margins#")
+         (decscl "dec-vt220/level/decscl-performs-soft-reset#")
+         (save "dec-vt100/cursor/decsc-saves-origin-mode#")
+         (report "dec-vt320/reports/deccir-reports-origin-and-wrap-flags#"))
+    (setf (gethash t::*cup-origin-behaviour* outcomes) :fail
+          (gethash "ecma-48/reports/cpr-reply" outcomes) :pass
+          (gethash t::*pending-wrap-behaviour* outcomes) :pass)
+    (labels ((entry (prefix slug)
+               (t::selected-case-entry catalog (subseq prefix 0 (position #\/ prefix))
+                                       (concatenate 'string prefix slug) :include-draft t))
+             (check (prefix slug &optional (proof probe))
+               (t::selected-origin-check (entry prefix slug) outcomes proof))
+             (run-one (prefix slug &rest options)
+               (let* ((session (apply #'make-fake-session :da1 "?6c" :decrqm t :decrqss t
+                                      :chunk-size 2 options))
+                      (test (first (t::resolved-tests (entry prefix slug))))
+                      (t::*origin-check* (check prefix slug)))
+                 (setf (t::session-probe-result session) probe)
+                 (true (t::measured-without-report-p t::*cup-origin-behaviour* :fail))
+                 (false (t::measured-without-report-p t::*cup-origin-behaviour* :unsupported))
+                 (multiple-value-bind (outcome seen expected note)
+                     (t::perform-case session test probe t nil nil)
+                   (if (eq outcome :unobservable)
+                       (progn (false (or seen expected (t::origin-check-confirmed t::*origin-check*)))
+                              (true (search t::*cup-origin-behaviour* note)))
+                       (true (t::origin-check-confirmed t::*origin-check*)))
+                   outcome))))
+      (dolist (prefix (list decstr decscl))
+        (is eq :reset (t::origin-check-operation (check prefix "demo")))
+        (dolist (slug '("origin-mode" "margins"))
+          (is eq :pass (run-one prefix slug))))
+      ;; Keep the block if a terminal can jump past its margins but
+      ;; retains the very state the original CPR was meant to observe.
+      (with-test-function (fake-soft-reset (lambda (fake) (setf (fake-origin-mode fake) nil)))
+        (is eq :unobservable (run-one decstr "origin-mode")))
+      (is eq :unobservable (run-one decstr "margins" :ignore-decstr t))
+      (false (check save "restores-origin-mode-set"))
+      (false (check save "demo"))
+      (is eq :unobservable (run-one save "restores-origin-mode-reset"))
+      (with-test-function (fake-esc
+                           (lambda (fake control)
+                             (when (eql #\8 (t::control-final control)) (setf (fake-origin-mode fake) nil))
+                             nil))
+        (is eq :pass (run-one save "restores-origin-mode-reset")))
+      (dolist (slug '("origin" "pending-wrap" "pending-ss2" "pending-ss3" "demo"))
+        (is eq :flags (t::origin-check-operation (check report slug))))
+      (let ((control (check report "origin")))
+        (dolist (session (list (make-fake-session :decrqm t) (make-fake-session :decrqss t)
+                               (make-fake-session :decrqm t :decrqss t :da1 "?1;2c")))
+          (false (t::calibrate-origin-reports session probe control))
+          (false (t::origin-check-confirmed control)))
+        (true (t::calibrate-origin-reports (make-fake-session :decrqm t :decrqss t) probe control))
+        (true (t::origin-check-confirmed control)))
+      (false (check decstr "demo" (list* :decrqss :unanswered probe)))
+      (false (check report "demo" (list* :decrqpsr :unanswered probe)))
+      (setf (gethash t::*pending-wrap-behaviour* outcomes) :fail)
+      (false (check report "origin"))
+      (setf (gethash t::*cup-origin-behaviour* outcomes) :unobservable)
+      (false (check decscl "origin-mode")))))
+
 (define-test timing-margin-control
   :parent runner
   (let* ((catalog (t::load-catalog (t::system-root)))
