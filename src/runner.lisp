@@ -2011,6 +2011,12 @@
 (defun wire-event (direction &rest forms)
   (list direction (encode-forms forms)))
 
+(defun reply-before-marker (events marker)
+  (let* ((received (join-octets (loop while (eq :rx (caar events)) collect (second (pop events)))))
+         (size (- (length received) (length marker))))
+    (values (and (>= size 0) (equalp marker (subseq received size)) (subseq received 0 size))
+            events)))
+
 (defun fenced-report-bytes (result probe request)
   ;; Account for every reply in the case, including DA1s used by
   ;; screenshots. Only the requested report may precede its sentinel.
@@ -2030,7 +2036,13 @@
                  (stringp da) (> (length da) 2)
                  (char= #\? (char da 0)) (char= #\c (char da (1- (length da))))
                  (every (lambda (c) (or (digit-char-p c) (char= #\; c))) (subseq da 1 (1- (length da))))
-                 (da1-level (first (da1-parameters probe))))
+                 (da1-level (first (da1-parameters probe)))
+                 ;; Also reject a repeated question embedded in a
+                 ;; larger write or split across adjacent writes.
+                 (let* ((sent (join-octets (loop for (direction bytes) in events
+                                                 when (eq direction :tx) collect bytes)))
+                        (at (search (second question) sent)))
+                   (and at (not (search (second question) sent :start2 (1+ at))))))
       (return-from fenced-report-bytes nil))
     (let ((marker (concatenate 'vector #(27 91) (map 'vector #'char-code da))))
       (loop while events for event = (pop events)
@@ -2041,17 +2053,15 @@
                  (when (or answer (and mode origin-seen) (not (equalp fence (pop events))))
                    (return-from fenced-report-bytes nil)))
                (when (or asked mode (equalp fence event))
-                 (let* ((received (join-octets (loop while (eq :rx (caar events))
-                                                     collect (second (pop events)))))
-                        (size (- (length received) (length marker))))
-                   (unless (and (>= size 0) (equalp marker (subseq received size)))
-                     (return-from fenced-report-bytes nil))
-                   (cond (asked (setf answer (subseq received 0 size)))
+                 (multiple-value-bind (reply tail) (reply-before-marker events marker)
+                   (unless reply (return-from fenced-report-bytes nil))
+                   (setf events tail)
+                   (cond (asked (setf answer reply))
                          (mode
-                          (unless (equalp (subseq received 0 size) (encode-form '(:csi "?6;1$" #\y)))
+                          (unless (equalp reply (encode-form '(:csi "?6;1$" #\y)))
                             (return-from fenced-report-bytes nil))
                           (setf origin-seen t))
-                         ((plusp size) (return-from fenced-report-bytes nil)))))))
+                         ((plusp (length reply)) (return-from fenced-report-bytes nil)))))))
     answer))
 
 (defun negative-row-cpr-p (bytes)
@@ -2082,6 +2092,106 @@
   ;; reply from cleanup to satisfy the original request.
   (join-octets (loop for event in (result-io result) when (eq (getf event :direction) :rx)
                      collect (getf event :octets))))
+
+(defun unanswered-report-request (expected note)
+  (when (and (consp expected) (consp (rest expected)))
+    (case (first expected)
+      (:mode
+       (when (and (equal note "DECRQM not answered") (mode-designator-p (second expected)))
+         (values (mode-request-form (second expected)) "mode report (DECRQM)")))
+      (:status
+       (when (and (equal note "DECRQSS not answered") (stringp (second expected)))
+         (values (list :dcs (concatenate 'string "$q" (second expected))) "setting report (DECRQSS)")))
+      (:cursor-report
+       (when (equal note "DECRQPSR not answered")
+         (values '(:csi "1$" #\w) "cursor information report (DECCIR)")))
+      (:tab-stops
+       (when (equal note "DECRQPSR not answered")
+         (values '(:csi "2$" #\w) "tab stop report (DECTABSR)"))))))
+
+(defun verified-report-reset-p (result probe)
+  ;; Session reset verifies the bottom right corner with CPR. It can
+  ;; also check DECOM and the margins. Account for the complete bytes
+  ;; of each of these exchanges, including any split reads. A delayed
+  ;; answer or an unrecognised control invalidates a negative finding.
+  (let* ((geometry (getf probe :geometry))
+         (events (loop for event in (result-io result) when (getf event :cleanup)
+                       collect (list (getf event :direction) (getf event :octets))))
+         (marker (concatenate 'vector #(27 91) (map 'vector #'char-code (getf probe :da1))))
+         (fence (wire-event :tx *da1-request*))
+         (prior nil) (checked nil) (ris nil))
+    (unless (and (listp geometry) (= 2 (length geometry))
+                 (every (lambda (n) (typep n '(integer 1))) geometry))
+      (return-from verified-report-reset-p nil))
+    (loop while events for event = (pop events)
+          do (unless (eq :tx (first event)) (return-from verified-report-reset-p nil))
+             (when (equalp event fence)
+               (multiple-value-bind (reply tail) (reply-before-marker events marker)
+                 (unless reply (return-from verified-report-reset-p nil))
+                 (setf events tail)
+                 (cond
+                   ((and (not ris) (null checked) (equalp prior (wire-event :tx '(:bytes 27 99)))
+                         (zerop (length reply)))
+                    (setf ris t))
+                   ((and (equalp prior (wire-event :tx *cpr-request*))
+                         (equalp reply (encode-form (list :csi (format nil "~{~D~^;~}" geometry) #\R))))
+                    (push :cpr checked))
+                   ((and (equalp prior (wire-event :tx (mode-request-form '(:dec 6))))
+                         (equalp reply (encode-form '(:csi "?6;2$" #\y))))
+                    (push :decrqm checked))
+                   ((and (equalp prior (wire-event :tx '(:dcs "$qr")))
+                         (or (equalp reply (encode-form (list :dcs (format nil "1$r1;~Dr" (first geometry)))))
+                             (equalp reply (encode-form '(:dcs "0$r")))))
+                    (push :decrqss checked))
+                   (t (return-from verified-report-reset-p nil)))))
+             (setf prior event))
+    (equal (reverse checked)
+           (append '(:cpr) (when (reset-report-allowed-p probe :decrqm) '(:decrqm))
+                           (when (reset-report-allowed-p probe :decrqss) '(:decrqss))))))
+
+;; These required tests ask for a particular level 3 report. Other
+;; uses of the same steps inspect a feature through that report. In
+;; particular, a missing DECTABSR cannot diagnose DECRSPS.
+(defparameter *vt320-report-checks*
+  '(("deccir-reports-cursor-position" :cursor-report :row)
+    ("deccir-reports-character-sets" :cursor-report :gl)
+    ("deccir-reports-graphic-rendition" :cursor-report :attrs)
+    ("deccir-reports-character-protection" :cursor-report :protected)
+    ("deccir-reports-origin-and-wrap-flags" :cursor-report :origin :pending-wrap :ss2)
+    ("dectabsr-lists-tab-stops" :tab-stops (5 12 30) nil)
+    ("decrqm-ansi-mode-reports-set-or-reset" :mode (:ansi 4) (:ansi 20))
+    ("decrqm-dec-mode-reports-set-or-reset" :mode (:dec 6) (:dec 7))
+    ("decrqm-hem-answers-permanently-reset" :mode (:ansi 10))
+    ("decrqm-unknown-mode-answers-zero" :mode (:ansi 99) (:dec 9999))
+    ("decrqss-reports-top-and-bottom-margins" :status "r")
+    ("decrqss-reports-graphic-rendition" :status "m")
+    ("decrqss-reports-character-protection" :status "\"q")
+    ("decrqss-unknown-request-has-no-data" :status "z")))
+
+(defun absent-vt320-report (result probe)
+  (let* ((id (result-behaviour-id result)) (prefix "dec-vt320/reports/")
+         (expected (result-expected result)) (level (getf probe :level))
+         (check (and (uiop:string-prefix-p prefix id)
+                     (assoc (subseq id (length prefix)) *vt320-report-checks* :test #'equal))))
+    (when (and check (eq (second check) (first expected))
+               (member (second expected) (cddr check) :test #'equal)
+               (not (getf probe :max-level)) (member level '(1 2))
+               (eql (getf probe :da1-pp) (first (da1-parameters probe)))
+               (eql level (da1-level (getf probe :da1-pp)))
+               (case (first expected)
+                 ((:cursor-report :tab-stops) (eq :unanswered (getf probe :decrqpsr)))
+                 (:status (eq :unanswered (getf probe :decrqss)))
+                 ;; The startup mode probe asks about DEC private mode
+                 ;; 7. A private answer says nothing about ANSI reports.
+                 (:mode (or (eq :unanswered (getf probe :decrqm))
+                            (and (eq :answered (getf probe :decrqm))
+                                 (eq :ansi (first (second expected))))))))
+      (multiple-value-bind (request name) (unanswered-report-request expected (result-note result))
+        (when (and request (equalp #() (fenced-report-bytes result probe request))
+                   (verified-report-reset-p result probe))
+          (list :unsupported '(:no-reply :da1)
+                (format nil "The terminal identified as level ~D. It answered the delivery check and the reset check without sending the requested VT320 ~A. This result covers only that report."
+                        level name)))))))
 
 (defun report-verdict (result probe)
   ;; Older demos labelled a malformed CSI as no answer on the picture.
@@ -2129,7 +2239,8 @@
               (equalp #() (fenced-report-bytes result probe (mode-request-form '(:dec 2026))))
               (not (search (utf8-octets "?2026;") (received-report-bytes result))))
          (list :unsupported '(:no-reply :da1)
-               "The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported."))))))
+               "The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported."))
+        (t (absent-vt320-report result probe))))))
 
 (defun apply-report-verdict (result verdict)
   (if (not verdict) result

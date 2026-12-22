@@ -1715,24 +1715,8 @@
                       :expected (cons :grid contradicted) :tier 2)))))))))
 
 (defun recorded-verdict (run result)
-  (or (report-verdict result (run-probe run))
+  (or (and (not (run-max-level run)) (report-verdict result (run-probe run)))
       (reviewed-rectangle-verdict run result)))
-
-(defun unanswered-report-request (expected note)
-  (when (and (consp expected) (consp (rest expected)))
-    (case (first expected)
-      (:mode
-       (when (and (equal note "DECRQM not answered") (mode-designator-p (second expected)))
-         (values (mode-request-form (second expected)) "mode report (DECRQM)")))
-      (:status
-       (when (and (equal note "DECRQSS not answered") (stringp (second expected)))
-         (values (list :dcs (concatenate 'string "$q" (second expected))) "setting report (DECRQSS)")))
-      (:cursor-report
-       (when (equal note "DECRQPSR not answered")
-         (values '(:csi "1$" #\w) "cursor information report (DECCIR)")))
-      (:tab-stops
-       (when (equal note "DECRQPSR not answered")
-         (values '(:csi "2$" #\w) "tab stop report (DECTABSR)"))))))
 
 (defun skipped-report-name (result)
   ;; A startup probe is not a request made by this test. In particular,
@@ -1804,13 +1788,15 @@
   ;; and completion. For pairs require the identical verdict, including
   ;; the exact malformed reply, from each independent measurement.
   (let ((e2e (run-e2e run)))
-    (when (and (eq :tty (run-backend run)) (getf e2e :admitted)
-               (eq :verified (getf e2e :cleanup))
-               (if repeat
-                   (and (eql 2 (getf e2e :replays))
-                        (equal (run-id run) (getf (run-e2e repeat) :paired-run))
-                        (eq :verified (getf (run-e2e repeat) :cleanup)))
-                   (eql 1 (getf e2e :replays))))
+    (when (or (and (eq :ghostty-vt (run-backend run)) (equal "ghostty-vt" (run-subject run))
+                   (not repeat) (null e2e))
+              (and (eq :tty (run-backend run)) (getf e2e :admitted)
+                   (eq :verified (getf e2e :cleanup))
+                   (if repeat
+                       (and (eql 2 (getf e2e :replays))
+                            (equal (run-id run) (getf (run-e2e repeat) :paired-run))
+                            (eq :verified (getf (run-e2e repeat) :cleanup)))
+                       (eql 1 (getf e2e :replays)))))
       (loop for result in (run-results run)
             for id = (result-test-id result)
             for verdict = (recorded-verdict run result)

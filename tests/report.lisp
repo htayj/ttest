@@ -419,6 +419,80 @@
         (setf (t::result-io test) events)
         (false (t::report-verdict test probe))))))
 
+(define-test vt320-report-absence-needs-an-independent-reset
+  :parent "report"
+  (let* ((probe '(:da1 "?62;22c" :da1-pp 62 :level 2 :geometry (24 80)
+                  :decrqm :unanswered :decrqss :unanswered :decrqpsr :unanswered))
+         (fence (report-event :tx t::*da1-request*))
+         (da (report-event :rx '(:csi "?62;22" #\c)))
+         (question (report-event :tx '(:csi "1$" #\w)))
+         (query (list question fence da))
+         (reset (mapcar (lambda (event) (list* :cleanup t event))
+                        (list (report-event :tx t::*cpr-request*) fence
+                              (report-event :rx '(:csi "24;80" #\R)) da)))
+         (id "dec-vt320/reports/deccir-reports-cursor-position")
+         (test (unanswered-test id '(:cursor-report :row 5 :col 10 :page 1)
+                                "DECRQPSR not answered" (append query reset))))
+    (let ((verdict (t::report-verdict test probe)))
+      (is eq :unsupported (first verdict))
+      (true (search "DECCIR" (third verdict)))
+      (is equal '(:no-reply :da1) (second verdict))
+      (is eq :unobservable (t::result-outcome test)))
+    (dolist (change '((:max-level 2) (:level 1) (:level 3) (:da1-pp 1) (:geometry (23 80))
+                      (:geometry nil) (:decrqpsr :answered) (:decrqm :answered) (:decrqss :answered)))
+      (false (t::report-verdict test (append change probe))))
+    (dolist (events (list query (append (rest query) reset) (append query query reset)
+                          (list* (report-event :tx '(:csi "1$" #\w) '(:bytes 13)) (append query reset))
+                          (append query (rest reset)) (append query (butlast reset))
+                          (append query reset reset)
+                          (append query reset (list (list* :cleanup t (report-event :rx '(:dcs "1$u")))))
+                          (append query (list (list* :cleanup t (report-event :rx '(:bytes 65)))) reset)))
+      (setf (t::result-io test) events)
+      (false (t::report-verdict test probe)))
+    (setf (t::result-io test) (append query reset))
+    (let* ((run (t::make-run :subject "ghostty-vt" :backend :ghostty-vt :probe probe :results (list test))))
+      (true (t::reviewed-report-verdicts run nil))
+      (setf (t::run-max-level run) 2)
+      (false (t::reviewed-report-verdicts run nil)))
+    (flet ((verdict (name expected note form &optional (observed probe) (extra nil))
+             (t::report-verdict
+              (unanswered-test name expected note (append (list (report-event :tx form) fence da) reset extra))
+              observed)))
+      (let ((args '(:tab-stops (5 12 30))) (form '(:csi "2$" #\w)) (note "DECRQPSR not answered"))
+        (is eq :unsupported (first (verdict "dec-vt320/reports/dectabsr-lists-tab-stops" args note form)))
+        (false (verdict "dec-vt320/reports/decrsps-restores-tab-stops" args note form))
+        (false (verdict id args note form)))
+      (let ((args '(:status "m" :params (:sgr-set))) (form '(:dcs "$qm")) (note "DECRQSS not answered"))
+        (is eq :unsupported (first (verdict "dec-vt320/reports/decrqss-reports-graphic-rendition" args note form)))
+        (false (verdict "ecma-48/sgr/sgr-zero" args note form))
+        (false (verdict "dec-vt320/reports/decrqss-reports-character-protection" args note form)))
+      (let* ((mode '(:mode (:ansi 4) :set)) (form '(:csi "4$" #\p)) (note "DECRQM not answered")
+             (id "dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset")
+             (private (list* :decrqm :answered probe))
+             (check (mapcar (lambda (event) (list* :cleanup t event))
+                            (list (report-event :tx '(:csi "?6$" #\p)) fence
+                                  (report-event :rx '(:csi "?6;2$" #\y)) da))))
+        (is eq :unsupported (first (verdict id mode note form private check)))
+        (false (verdict "dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset" '(:mode (:dec 6) :set)
+                        note '(:csi "?6$" #\p) private check))
+        (false (verdict id mode note '(:csi "20$" #\p)))
+        (false (verdict "ecma-48/modes/irm" mode note form))))))
+
+(define-test vt320-report-absence-in-the-live-session
+  :parent "report"
+  (let* ((probe '(:da1 "?62c" :level 2 :da1-pp 62 :geometry (24 80) :decrqpsr :unanswered))
+         (test (runner-case "dec-vt320/reports/deccir-reports-cursor-position#middle"
+                            '((:expect-cursor-report :row 5 :col 10 :page 1))))
+         (session (make-fake-session :da1 "?62c" :chunk-size 1)))
+    ;; An ordinary scripted transport has no controller to verify
+    ;; cleanup. Only request a reset for the second measurement.
+    (is eq :unobservable (t::result-outcome (t::run-case session test probe)))
+    (with-test-function (t::session-finish-case (lambda (instance) (eq instance session)))
+      (let ((result (t::run-case session test probe)))
+        (is eq :unsupported (t::result-outcome result))
+        (is equal '(:no-reply :da1) (t::result-observed result))
+        (true (search "DECCIR" (t::result-note result)))))))
+
 (define-test report-verdicts-use-the-live-session
   :parent "report"
   (let* ((probe '(:da1 "?6c" :level 1 :geometry (24 80) :decrqm :unanswered))
