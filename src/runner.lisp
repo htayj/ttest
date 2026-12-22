@@ -340,6 +340,34 @@
                      (t
                       (values :fail (list :cursor actual-row actual-col) expected)))))))))
 
+(defun expect-reported-margin (session arguments env)
+  ;; DECSLRM offers a status report first. If it is unavailable the
+  ;; authored alternative requires a CPR. Require both the wire answer
+  ;; and the independent physical location to support the same verdict.
+  (unless (and (equal '(:cpr) (env-forced-routes env)) (equal '(1 11) arguments))
+    (step-fail "unexpected cursor request in the side margin control"))
+  (let ((start (length (session-io session))))
+    (multiple-value-bind (outcome actual expected note)
+        (expect-cursor session arguments (env-geometry env))
+      (let ((column (third actual)))
+        (when (and (eql 1 (second actual)) (typep column '(integer 1 80))
+                   (equalp (encode-form (list :csi (format nil "1;~D" column) #\R))
+                           (fenced-report-bytes (make-result :io (nthcdr start (session-ordered-io session)))
+                                                (env-probe env) *cpr-request*)))
+          (multiple-value-bind (grid problem) (read-origin-screen session)
+            (let* ((where (and grid (not problem) (grid-cursor grid)))
+                   (physical (second where)))
+              (when (and (eql (first where) 1) (typep physical '(integer 1 80))
+                         (or (= physical column) (= physical (+ column 9)))
+                         (eq (= physical 20) (eq outcome :pass)))
+                (return-from expect-reported-margin
+                  (values outcome actual expected
+                          (format nil "The screen independently showed the cursor in column ~D. The right margin should be at column 20."
+                                  physical)
+                          2))))))
+        (values :unobservable nil expected
+                (or note "The cursor report and the screen did not establish the same margin result"))))))
+
 (defun reply-pattern-overlaps-p (pattern sentinel)
   (if (eq (first pattern) :or)
       (some (lambda (choice) (reply-pattern-overlaps-p choice sentinel)) (rest pattern))
@@ -1746,7 +1774,9 @@
          (destructuring-bind (row col &key uri) arguments
            (expect-cell-link session row col uri (env-required env))))
         (:expect-width (expect-width session arguments geometry))
-        (:expect-cursor (expect-cursor session arguments geometry))
+        (:expect-cursor (if (eq *screen-origin* :side-margins)
+                            (expect-reported-margin session arguments env)
+                            (expect-cursor session arguments geometry)))
         (:expect-reply (expect-reply session arguments (env-required env) (env-probe env)))
         (:expect-grid (expect-grid session arguments env))
         (:expect-glyph
@@ -3881,9 +3911,10 @@
         (when (and *screen-origin* (not unmet) (member (result-outcome result) '(:pass :fail)))
           (setf (result-note result)
                 (join-notes (list (result-note result)
-                                  (if *cursor-view*
-                                      "Measured on two matching screen images without a cursor report"
-                                      "Measured directly in the tmux pane without a cursor report")))))
+                                  (cond ((eq *screen-origin* :side-margins)
+                                         "The margin test used its own report route. The separate check of relative cursor reporting failed.")
+                                        (*cursor-view* "Measured on two matching screen images without a cursor report")
+                                        (t "Measured directly in the tmux pane without a cursor report"))))))
         (setf (result-subject result) (subject-id subject)
               (result-run-id result) run-id))
       (when e2e

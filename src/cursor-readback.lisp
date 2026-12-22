@@ -69,7 +69,7 @@
 
 (defun selected-screen-origin (entry probe environment e2e outcomes cap)
   ;; Here the report is a way to measure movement. Never apply this to CPR
-  ;; itself, or to a :via group explicitly requiring a particular reply.
+  ;; itself. The side-margin alternative still requires its original report.
   (let* ((case (first (resolved-tests entry))) (behaviour (resolved-behaviour entry))
          (id (behaviour-id behaviour)) (assumes (behaviour-assumes behaviour))
          (direct (member *relative-report* assumes :test #'equal)))
@@ -91,7 +91,16 @@
                    (member id '("dec-vt100/cursor/decsc-saves-origin-mode"
                                 "dec-vt220/level/decscl-ignores-unsupported-level"
                                 "dec-vt220/level/decstr-ignored-at-level-one") :test #'equal)))
-      (screen-origin-for-steps (case-steps case)))))
+      (if (and (equal id "dec-vt420/margins/decslrm-sets-left-and-right-margins")
+               (eq :margins (ttest-case-slug case)) (not (ttest-case-setup case))
+               (equal (case-steps case)
+                      '((:send (:csi "?69" #\h) (:csi "10;20" #\s))
+                        (:via (:decrqss (:expect-status "s" :params (10 20)))
+                              (:cpr (:send (:csi "?6" #\h) (:csi "1;999" #\H))
+                                    (:expect-cursor 1 11)))))
+               (equal (ttest-case-restore case) '((:send (:csi "?6" #\l) (:csi "?69" #\l)))))
+          :side-margins
+          (screen-origin-for-steps (case-steps case))))))
 
 (defun cursor-view-steps-p (steps)
   ;; In particular, no SGR, reverse video, cursor styling, charset
