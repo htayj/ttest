@@ -287,13 +287,13 @@
    :sha256 "110cd93e89a291398070ed04ae4830532a40cdef309a9919f1163ebc891f9983"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/adapters/vt100.lisp"
-   :sha256 "431792e75e1def896c9b0946249d7a5fb45e216f2bb0585647b30cff27d226c5"
+   :sha256 "85c1ee24101e91a6a99b8b2abb7ba0f0483aa9351fb3c8b4e62db56b82e36985"
    :class :explicit :routes ("dump:m4-glyph" "vt100:flat"))
   ("src/e2e/adapters/wezterm.lisp"
    :sha256 "43e3177e013f11218ed4f162840cbb20bfacd413f5621b2b8eb84179488a720c"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/adapters/xterm.lisp"
-   :sha256 "1ac4c5e4ac57e49e849b31f4eeb79125b0a8a1f3e158315b246aee35378390e5"
+   :sha256 "060751ebceaf1d20ee83d34cbca1d55f405e7b1e41c2299e302d904396c77ce5"
    :class :explicit :routes ("bell:9term" "bell:acme" "bitmap-cpu" "dump:bell-transcript" "dump:bell-typed" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp" "tmux" "vt100:flat" "x11:static-union"))
   ("src/e2e/bell-admission.lisp"
    :sha256 "60f8e7a1ffc68b9e465df4557233a70f0c853122c7cd8ab7b974e3cd9023bae0"
@@ -386,7 +386,7 @@
    :sha256 "e0b56af05463e1c7f040de020b50bb08cdac058148ebce82ae27976ac2700c9e"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/runner.lisp"
-   :sha256 "0a18b4b09b3087f3485768ab778620340920ca961265f320ea366f19e7e1b809"
+   :sha256 "4845d9f134af209d1b27b195447965a0997e149dbd10561cff52e878ba8d9b31"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/serve.lisp"
    :sha256 "de00ca85cd2cdb612d12bf7772d541a3a48d928dc5b05d4bade7621e00cf19b6"

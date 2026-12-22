@@ -194,7 +194,49 @@
       (sleep 0.05))))
 
 (defmethod e2e-text-rectangle ((adapter (eql :vt100)) context probe) (e2e-x11-text-rectangle context probe))
-(defmethod e2e-capture ((adapter (eql :vt100)) context request) (e2e-x11-capture context request))
+(defun e2e-vt100-cursor-phase (name)
+  ;; The base board ignores DECTCEM. Wait for the inactive phase just
+  ;; beyond a word, including both cells on a wide line. For the cursor
+  ;; visibility test, request the active phase on both sides of DECTCEM.
+  ;; If the phase never arrives the last unmodified capture is retained.
+  (labels ((target (row col width &optional phase)
+             (lambda (frame)
+               (let ((band (list (* 10 (1- col)) (* 20 (1- row)) (* 10 width) 20))
+                     (lit (case phase
+                            (:background (equal '(189 189 189 255) (pixel-rgba frame 0 460)))
+                            (:visible t))))
+                 (if lit
+                     (glyph-lit-region-p frame band '(189 189 189 255) '(0 0 0 255) t)
+                     (background-only-p frame '(0 0 0 255) band)))))
+           (scene (id label) (equal name (file-name-safe (evidence-stem id label)))))
+    (when (search "-rendering-" name)
+      (dolist (slug '("#demo" "#scored" "#glyph" "#ed-two" "#ed-zero-from-above"))
+        (flet ((match (base label) (scene (concatenate 'string base slug) label)))
+          (let ((wide "dec-vt100/rendering/decdwl-doubles-glyph-width")
+                (tall "dec-vt100/rendering/decdhl-draws-two-halves")
+                (single "dec-vt100/rendering/decswl-draws-single-width-again")
+                (erase "dec-vt100/rendering/erase-draws-single-width-again")
+                (hide "dec-vt220/rendering/dectcem-hides-cursor"))
+            (when (or (match hide "appearance") (match hide *cursor-hide-control-name*))
+              (return (target 8 17 1 :visible)))
+            (when (match "dec-vt100/rendering/decscnm-reverses-screen" "appearance")
+              (return (target 6 15 1 :background)))
+            (when (match "dec-vt220/rendering/decdld-loads-custom-glyph" "custom-glyph")
+              (return (target 10 19 1)))
+            (when (match single *wide-line-control-name*) (return (target 5 7 2)))
+            (when (match erase *wide-line-control-name*) (return (target 5 9 2)))
+            (when (some (lambda (id) (match id *letter-check-name*)) (list wide tall single erase))
+              (return (target 24 1 1)))
+            (dolist (label (list "appearance" *letter-scene-name*))
+              (cond ((match wide label) (return-from e2e-vt100-cursor-phase (target 8 17 2)))
+                    ((match tall label) (return-from e2e-vt100-cursor-phase (target 9 17 2)))
+                    ((or (match single label) (match erase label))
+                     (return-from e2e-vt100-cursor-phase (target 5 31 1)))))))))))
+
+(defmethod e2e-capture ((adapter (eql :vt100)) context request)
+  (e2e-x11-capture context request
+                   (and (eq :stable (getf request :settle))
+                        (e2e-vt100-cursor-phase (getf request :name)))))
 
 (defmethod e2e-press-problem ((adapter (eql :vt100)) action)
   (or (e2e-vt100-key-problem (getf action :key) (getf action :mods))

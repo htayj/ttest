@@ -1905,7 +1905,11 @@
                              (list :witness-glyph (list :row 5 word :scale :double-width))
                              (cons :send change)
                              '(:expect-glyph (:row 5 :spans ((1 "BIG") (30 "Z")) :scale :single
-                                              :versus (:stayed-wide) :about :visible))))))))
+                                               :versus (:stayed-wide) :about :visible))))))))
+
+(defparameter *letter-width-control*
+  '((:csi "16;1" #\H) (:text "WIDE") (:csi "17;1" #\H)
+    (:text "BIG") (:csi "17;30" #\H) (:text "Z") (:csi "24;1" #\H)))
 
 (defun capture-width-change (session case change)
   ;; Request independent normal letters only after recording the entire
@@ -1922,8 +1926,7 @@
                (capture *wide-line-control-name*)
                (apply #'session-send session change)
                (capture *letter-scene-name*)
-               (session-send session '(:csi "16;1" #\H) '(:text "WIDE") '(:csi "17;1" #\H)
-                             '(:text "BIG") '(:csi "17;30" #\H) '(:text "Z") '(:csi "24;1" #\H))
+               (apply #'session-send session *letter-width-control*)
                (capture *letter-check-name*)
                items)
           (session-send session '(:csi "?25" #\h)))))))
@@ -1955,12 +1958,32 @@
            (:wezterm (eq :steady (getf flags :cursor)))
            (otherwise (steady-cursor-policy-p adapter flags))))))
 
+(defun vt100-appearance-policy-p (env config)
+  ;; Firmware blink can never witness a successful cursor hide. Other
+  ;; scenes must have exact, unobscured cells on both cold starts.
+  (let ((flags (getf config :terminal-flags)))
+    (and (eq :vt100 (getf env :terminal)) (eq :vt100 (getf config :terminal))
+         (equal *vt100-flat-store* (getf env :package-store))
+         (eq :m4-glyph (getf env :render-profile)) (eq :m4-glyph (getf config :render-profile))
+         (eq :terminal-simulator-flat (getf flags :simulator))
+         (eq :flat-nearest-neighbour (getf flags :presentation))
+         (eq :firmware-blink (getf flags :cursor)) (null (getf flags :avo :unknown))
+         (eq :two-level (getf env :color-class)) (eq :rom (getf env :box-drawing))
+         (eq :dec-vt100 (getf env :reference-encoding))
+         (equal '(10 20) (getf env :cell-size)) (equal '(24 80) (getf env :geometry))
+         (equal "bdbdbd" (getf config :foreground)) (equal "000000" (getf config :background)))))
+
+(defun appearance-control-policy-p (env config)
+  (or (steady-appearance-policy-p env config) (vt100-appearance-policy-p env config)))
+
 (defun selected-appearance-control (id environment config e2e)
   ;; A before-picture may only split an exact send at a form boundary.
   ;; The letter control instead runs after the entire authored scene.
-  (when (and (getf e2e :source-hash) (steady-appearance-policy-p environment config))
-    (let ((xterm (and (eq :xterm (getf environment :terminal))
-                      (equal "xterm-412" (getf environment :version)))))
+  (when (and (getf e2e :source-hash) (appearance-control-policy-p environment config))
+    (let* ((compare (member (getf environment :terminal) '(:vt100 :common-term :contour)))
+           (width (or compare
+                     (and (eq :xterm (getf environment :terminal))
+                          (equal "xterm-412" (getf environment :version))))))
       (cond
         ((and (letter-scene-kind id) (not (eq :xterm (getf environment :terminal)))
               (not *delivery-mutation*))
@@ -1969,13 +1992,14 @@
                       "dec-vt220/rendering/dectcem-hides-cursor#demo") :test #'equal)
          (list *cursor-hide-control-name* 3
                '(:send (:csi "8;1" #\H) (:text "Cursor target: [ ]") (:csi "8;17" #\H) (:csi "?25" #\l))))
-        ((and xterm (equal id "dec-vt100/rendering/decswl-draws-single-width-again#demo"))
-         (list *wide-line-control-name* 3
+        ((and width (equal id "dec-vt100/rendering/decswl-draws-single-width-again#demo"))
+         (list* *wide-line-control-name* 3
                '(:send (:csi "5;1" #\H) (:esc "#6") (:text "BIG") (:csi "5;1" #\H) (:esc "#5")
-                 (:csi "5;30" #\H) (:text "Z") (:csi "?25" #\l))))
-        ((and xterm (equal id "dec-vt100/rendering/erase-draws-single-width-again#demo"))
-         (list *wide-line-control-name* 4
-               '(:send (:csi "2" #\J) (:csi "5;1" #\H) (:esc "#6") (:text "WIDE") (:csi "2" #\J))))))))
+                 (:csi "5;30" #\H) (:text "Z") (:csi "?25" #\l)) (when compare '(:letters))))
+        ((and width (equal id "dec-vt100/rendering/erase-draws-single-width-again#demo"))
+         (list* *wide-line-control-name* 4
+                '(:send (:csi "2" #\J) (:csi "5;1" #\H) (:esc "#6") (:text "WIDE") (:csi "2" #\J))
+                (when compare '(:letters))))))))
 
 (defvar *rgb-placement-environment* nil)
 (defvar *rgb-placement-reference* nil)
@@ -2016,8 +2040,9 @@
                      ((eq kind :snapshot)
                       (snapshot (rest test-step) (first later)))
                      ((and (consp *appearance-control*) case (not decided) (equal test-step (third *appearance-control*)))
-                      (destructuring-bind (name count step) *appearance-control*
+                      (destructuring-bind (name count step &optional comparison) *appearance-control*
                         (perform-step session (subseq step 0 (1+ count)) env)
+                        (when (eq comparison :letters) (session-send session '(:csi "?25" #\l)))
                         (multiple-value-bind (items problem) (perform-snapshot session (list :name name) case)
                           (setf reference items)
                           (when problem (push problem capture-notes)))
@@ -2066,6 +2091,16 @@
                (not (or *delivery-mutation* reference evidence *glyph-case-evidence*)))
       (multiple-value-bind (items problem) (capture-letter-scene session case)
         (setf reference items)
+        (when problem (push problem capture-notes))))
+    ;; For a renderer that stretches its own cells we can check the
+    ;; original and restored width using an independent normal line.
+    ;; This draw occurs after the last authored snapshot.
+    (when (and reference (consp *appearance-control*) (equal (first *appearance-control*) *wide-line-control-name*)
+               (eq :letters (fourth *appearance-control*))
+               (not decided) case evidence)
+      (apply #'session-send session *letter-width-control*)
+      (multiple-value-bind (items problem) (perform-snapshot session (list :name *letter-check-name*) case)
+        (setf reference (append reference items))
         (when problem (push problem capture-notes))))
     (when *rgb-placement-presentation* (push *rgb-placement-presentation* visual))
     (setf evidence (append evidence reference *glyph-case-evidence* (reverse *rgb-placement-evidence*)))

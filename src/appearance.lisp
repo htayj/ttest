@@ -71,7 +71,9 @@
   ;; Each capture needs its own answered DA1 immediately after the
   ;; corresponding stimulus. Never let the second reply cover both.
   (let ((events (case-wire-events result)) (da (getf probe :da1))
-        (change (and letters (letter-width-change (result-test-id result)))))
+        (change (and letters (letter-width-change (result-test-id result))))
+        (comparison (and (not letters) (member (second test) '(:single :erase))
+                         (= 3 (length (result-evidence result))))))
     (flet ((delivered (sends)
              (and (loop for event in sends always (equalp event (pop events)))
                   (equalp (pop events) (wire-event :tx *da1-request*))
@@ -81,16 +83,17 @@
            (every (lambda (event) (eq t (getf event :cleanup)))
                   (nthcdr (length events) (result-io result)))
            (delivered
-            (if change
-                (list (wire-event :tx '(:csi "2" #\J) '(:csi "5;1" #\H) '(:esc "#6")
-                                  (list :text (if (eq :single (second test)) "BIG" "WIDE")))
-                      (wire-event :tx '(:csi "?25" #\l)))
-                (appearance-stimulus test letters)))
+            (cond (change
+                   (list (wire-event :tx '(:csi "2" #\J) '(:csi "5;1" #\H) '(:esc "#6")
+                                     (list :text (if (eq :single (second test)) "BIG" "WIDE")))
+                         (wire-event :tx '(:csi "?25" #\l))))
+                  (comparison
+                   (append (appearance-stimulus test) (list (wire-event :tx '(:csi "?25" #\l)))))
+                  (t (appearance-stimulus test letters))))
            (case (cond (change :restore) (letters :letters) (t (second test)))
              (:restore
               (and (delivered (list (apply #'wire-event :tx change)))
-                   (delivered (list (wire-event :tx '(:csi "16;1" #\H) '(:text "WIDE") '(:csi "17;1" #\H)
-                                                '(:text "BIG") '(:csi "17;30" #\H) '(:text "Z") '(:csi "24;1" #\H))))
+                   (delivered (list (apply #'wire-event :tx *letter-width-control*)))
                    (equalp (pop events) (wire-event :tx '(:csi "?25" #\h)))))
              (:letters
               (and (delivered (list (wire-event :tx '(:csi "16;1" #\H) '(:text "HGFEDCBA") '(:csi "24;1" #\H))))
@@ -106,6 +109,7 @@
                                            '(:csi "5;1" #\H) '(:text "BIG")
                                            '(:csi "5;30" #\H) '(:text "Z") '(:csi "?25" #\l)))))
              (otherwise t))
+           (or (not comparison) (delivered (list (apply #'wire-event :tx *letter-width-control*))))
            (null events)))))
 
 (defun appearance-capture-p (item id name env)
@@ -122,11 +126,11 @@
              (not (or (member :elapsed-ms capture) (member :retry-count capture)))
              (and (>= (getf capture :elapsed-ms 0) 200) (>= (getf capture :retry-count 0) 2))))))
 
-(defun appearance-reference-p (result env name role)
+(defun appearance-reference-p (result env name role &optional (index 1))
   ;; Both launches must supply the extra frame from their own instance.
   ;; It is measurement evidence only, never an authored snapshot.
-  (let* ((evidence (result-evidence result)) (item (second evidence)))
-    (and (= 2 (length evidence)) (eq role (reader-frame-role result item))
+  (let* ((evidence (result-evidence result)) (item (nth index evidence)))
+    (and item (eq role (reader-frame-role result item))
          (appearance-capture-p item (result-test-id result) name env)
          (equal (pathname-directory (getf item :path)) (pathname-directory (getf (first evidence) :path)))
          (not (getf item :repeat)) (member (getf item :comparison) '(nil :not-tested)))))
@@ -157,10 +161,15 @@
          (eq item (nth index evidence))
          (appearance-capture-p item id name env)
          (case (second test)
-           (:hide (appearance-reference-p result env *cursor-hide-control-name* :cursor-visible))
+           (:hide (and (= 2 (length evidence))
+                       (appearance-reference-p result env *cursor-hide-control-name* :cursor-visible)))
            ((:single :erase)
             (and (equal id (concatenate 'string (first test) "#demo"))
-                 (appearance-reference-p result env *wide-line-control-name* :wide-line)))
+                 (appearance-reference-p result env *wide-line-control-name* :wide-line)
+                 (if (member (getf env :terminal) '(:vt100 :common-term :contour))
+                     (and (= 3 (length evidence))
+                          (appearance-reference-p result env *letter-check-name* :letter-check 2))
+                     (= 2 (length evidence)))))
            (otherwise (= (length names) (length evidence))))
          (every (lambda (frame)
                   (eql (getf (getf frame :capture) :geometry-epoch) (getf capture :geometry-epoch))) evidence)
@@ -340,11 +349,16 @@
                       (equal (pixels-fingerprint target) (getf reference (second test))))
                  (if tall :font-double-size :font-double-width))))))))
 
-(defun appearance-download (test image size background)
+(defun appearance-download (test image size background &optional printed-data)
   ;; The defined hollow box has ink on every row between top and
   ;; bottom. Require a gap between the exclamation stroke and its dot.
   (flet ((scene (line)
-           (appearance-layout-p image size (list (list 1 (fourth test)) '(6 "ASCII: !!!")
+           ;; The VT100 ROM can draw the download bytes after the title.
+           ;; The contradiction still requires all nine punctuation cells.
+           (appearance-layout-p image size (list (list 1 (if printed-data
+                                                             (concatenate 'string (fourth test)
+                                                                          "0;1;0;4;1;1{ @~@@@@@~/NGGGGGN")
+                                                             (fourth test))) '(6 "ASCII: !!!")
                                                  (list 8 line) '(10 "Back to ASCII: !!!")) background)))
     (let ((start (cond ((scene "Custom: !!!") 9) ((scene "Custom: X!!!") 10))))
       (when start
@@ -467,6 +481,41 @@
         ((:wide :tall) (appearance-letter-size test image size background letter-profile))
         (:download (appearance-download test image size background))))))
 
+(defun vt100-video-lines (image)
+  ;; The flat shader has ten scans per 10 by 20 cell. Check all the
+  ;; intervening lines before comparing the ten rows of video data.
+  ;; Never crop out a cursor, recolour pixels or change a stored frame.
+  (when (and image (= (pixel-image-width image) 800) (= (pixel-image-height image) 480)
+             (two-level-p image '(189 189 189 255) '(0 0 0 255))
+             (loop for row from 1 below 480 by 2
+                   always (background-only-p image '(0 0 0 255) (list 0 row 800 1))))
+    (let ((bytes (make-array (* 800 240 4) :element-type 'octet)))
+      (loop for offset from 0 below (length bytes) by 3200
+            do (replace bytes (pixel-image-rgba image) :start1 offset :end1 (+ offset 3200)
+                        :start2 (* 2 offset)))
+      (make-pixel-image :width 800 :height 240 :rgba bytes))))
+
+(defun vt100-printed-shape-p (test frame1 frame2 profile)
+  ;; The Level 1 parser can treat the final q in CSI Ps SP q as
+  ;; ordinary text. Require the chart's actual q at both positions.
+  (let ((a (vt100-video-lines frame1)) (b (vt100-video-lines frame2))
+        (black '(0 0 0 255)) (size '(10 10)))
+    (when (and a b
+               (appearance-layout-p a size (list (list 1 (fourth test)) '(8 "Cursor target: [q]")) black)
+               (appearance-layout-p b size (list (list 1 (fourth test)) '(8 "Cursor target: [qqX")) black)
+               (background-only-p (cell-window-pixels b '(:cells 8 19 8 19) size) '(189 189 189 255))
+               (= (differing-pixel-count a b) (differing-pixel-count a b '(170 70 20 10))))
+      (multiple-value-bind (lookup fingerprint)
+          (vt100-chart-lookup (merge-pathnames "goldens/vt100-chart/" (system-root)))
+        (let* ((write (make-glyph-write :row 1 :column 1 :text "q" :width 1))
+               (chart (glyph-atlas-window '(:cells 1 1 1 1) (make-glyph-candidate :writes (list write))
+                                          '(10 20) lookup '(189 189 189 255) black)))
+          (and chart
+               (equal profile (vt100-glyph-profile-sha256
+                               fingerprint (media-sha256 (merge-pathnames "nix/terminal-simulator-flat.shader" (system-root)))))
+               (pixel-images-equal-p chart (cell-window-pixels frame1 '(:cells 8 17 8 17) '(10 20)))
+               (pixel-images-equal-p chart (cell-window-pixels frame2 '(:cells 8 18 8 18) '(10 20)))))))))
+
 (defun appearance-result-p (result)
   (and (consp (result-observed result)) (eq :appearance (first (result-observed result)))))
 
@@ -495,6 +544,7 @@
                    (:normal-colours "The background stayed black and the text kept its original colour. They should have exchanged colours.")
                    (:block-then-underline "The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.")
                    (:still-block "The cursor stayed a filled block between the brackets after the request for an underline. The two pictures are identical.")
+                   (:printed-shape "Each shape request printed its final q. Both letters match the VT100 character chart and the cursor is a block after the second letter.")
                    (:cursor-hidden "The filled cursor was visible between the brackets before the hide request. Only that cell changed and it became blank.")
                    (:cursor-visible "The filled cursor was still visible between the brackets after the hide request. The two pictures are identical.")
                    (:extra-before-exclamations "Four characters appeared after the Custom label. The last three match the ordinary exclamation marks above and below them pixel for pixel. The test requested three hollow boxes.")
@@ -502,14 +552,14 @@
       (list (if (eq observed expected) :pass :fail) (list :appearance reading) note
             :expected (list :appearance expected) :tier 4))))
 
-(defun appearance-reference-image (primary repeat result path)
+(defun appearance-reference-image (primary repeat result path &optional (index 1))
   ;; appearance-pair-image checked the scene and both reference frames.
-  ;; Recheck the steady cursor policy and compare the references directly.
+  ;; Recheck the cursor policy and compare the references directly.
   (let ((env (run-environment primary))
         (other (find (result-test-id result) (run-results repeat) :key #'result-test-id :test #'equal)))
-    (when (and other (steady-appearance-policy-p env (appearance-policy primary result path))
-               (steady-appearance-policy-p env (appearance-policy repeat other path)))
-      (matching-appearance-image (second (result-evidence result)) (second (result-evidence other)) env path))))
+    (when (and other (appearance-control-policy-p env (appearance-policy primary result path))
+               (appearance-control-policy-p env (appearance-policy repeat other path)))
+      (matching-appearance-image (nth index (result-evidence result)) (nth index (result-evidence other)) env path))))
 
 (defun letter-scene-test (result)
   ;; Only visible comparisons with an absent atlas. Never override a
@@ -571,19 +621,23 @@
                                                     (cell-window-pixels check (list :cells 16 j 16 j) size))))
         reading))))
 
-(defun letter-width-reading (test before after check size)
+(defun letter-width-reading (test before after check size &optional demo)
   ;; A normal Z at column 30 occupies cells 59 and 60 if the line
   ;; stayed wide. Check the entire row against both possibilities.
   (let* ((black '(0 0 0 255))
          (erase (eq :erase (second test)))
          (end (if erase 4 3))
-         (line (concatenate 'string "BIG" (make-string 26 :initial-element #\Space) "Z")))
+         (line (concatenate 'string "BIG" (make-string 26 :initial-element #\Space) "Z"))
+         (rows (append (when demo (list (list 1 (fourth test)))) '((5 :target)))))
     (flet ((band (image row start stop)
              (cell-window-pixels image (list :cells row start row stop) size)))
       (when (and before after check (positive-integer-list-p size 2)
-                 (appearance-layout-p before size '((5 :target)) black)
-                 (appearance-layout-p after size '((5 :target)) black)
-                 (appearance-layout-p check size (list '(5 :target) '(16 "WIDE") (list 17 line)) black)
+                 (appearance-layout-p before size (if erase '((5 :target)) rows) black)
+                 (appearance-layout-p after size rows black)
+                 (appearance-layout-p check size (append rows (list '(16 "WIDE") (list 17 line))) black)
+                 (or (not demo)
+                     (and (or erase (pixel-images-equal-p (band before 1 1 80) (band after 1 1 80)))
+                          (pixel-images-equal-p (band after 1 1 80) (band check 1 1 80))))
                  (loop for i from 3 below (length (pixel-image-rgba check)) by 4
                        always (= 255 (aref (pixel-image-rgba check) i)))
                  (pixel-images-equal-p (band after 5 1 80) (band check 5 1 80))
@@ -609,13 +663,16 @@
     (when (and peer (equal env (run-environment repeat))
                (letter-scene-evidence-p test primary result source)
                (letter-scene-evidence-p test repeat peer source)
-               (steady-appearance-policy-p env (appearance-policy primary result path))
-               (steady-appearance-policy-p env (appearance-policy repeat peer path)))
+               (appearance-control-policy-p env (appearance-policy primary result path))
+               (appearance-control-policy-p env (appearance-policy repeat peer path)))
       (flet ((frame (n)
                (matching-appearance-image (nth n (result-evidence result)) (nth n (result-evidence peer)) env path)))
-        (if (letter-width-change id)
-            (letter-width-reading test (frame 0) (frame 1) (frame 2) (getf env :cell-size))
-            (letter-scene-reading test (frame 0) (frame 1) (getf env :cell-size)))))))
+        (let* ((firmware (eq :vt100 (getf env :terminal)))
+               (size (if firmware '(10 10) (getf env :cell-size))))
+          (flet ((sample (n) (if firmware (vt100-video-lines (frame n)) (frame n))))
+            (if (letter-width-change id)
+                (letter-width-reading test (sample 0) (sample 1) (sample 2) size)
+                (letter-scene-reading test (sample 0) (sample 1) size))))))))
 
 (defun glyph-contradiction-kind (result env)
   (let ((id (result-test-id result)))
@@ -664,6 +721,41 @@
                                 (pixel-images-equal-p (band target row 2 5) (band control row 1 4))
                                 (background-only-p (band target row 6 80) black)))))))))
 
+(defun measured-appearance-reading (test primary repeat result path image level profile)
+  (let* ((env (run-environment primary))
+         (firmware (eq :vt100 (getf env :terminal)))
+         (size (if firmware '(10 10) (getf env :cell-size)))
+         (kind (second test)))
+    (when (and firmware (not (vt100-appearance-policy-p env (appearance-policy primary result path))))
+      (return-from measured-appearance-reading nil))
+    (flet ((sample (frame) (if firmware (vt100-video-lines frame) frame)))
+      (let ((scene (sample image)))
+        (when scene
+          (case kind
+            (:shape
+             (let ((other (appearance-pair-image test primary repeat result path 1)))
+               (if firmware
+                   (and (vt100-printed-shape-p test image other
+                                              (getf (appearance-policy primary result path) :glyph-profile-sha256))
+                        :printed-shape)
+                   (appearance-cursor-shape test scene other size))))
+            (:hide
+             (let ((seen (appearance-cursor-shape
+                          test (sample (appearance-reference-image primary repeat result path)) scene size)))
+               ;; Seeing an active cursor disproves hiding it. A blank
+               ;; frame on a blinking display cannot establish hiding.
+               (unless (and firmware (eq seen :cursor-hidden)) seen)))
+            ((:single :erase)
+             (let ((before (sample (appearance-reference-image primary repeat result path))))
+               (if (= 3 (length (result-evidence result)))
+                   (letter-width-reading test before scene
+                                         (sample (appearance-reference-image primary repeat result path 2)) size t)
+                   (appearance-restored-width test before scene size profile))))
+            (:download
+             (or (appearance-reading test scene size level profile)
+                 (and firmware (appearance-download test scene size '(0 0 0 255) t))))
+            (otherwise (appearance-reading test scene size level profile))))))))
+
 (defun reviewed-appearance-verdicts (primary repeat path)
   (when (and repeat (or (some #'appearance-test (run-results primary))
                         (some #'letter-scene-test (run-results primary)))
@@ -680,17 +772,14 @@
                             (and value (eq value (appearance-letter-profile (run-environment repeat)
                                                                             (appearance-policy repeat result path)))
                                  value)))
-          for size = (getf (run-environment primary) :cell-size)
           for reading = (when image
-                          (case (second test)
-                            (:shape (appearance-cursor-shape test image
-                                                            (appearance-pair-image test primary repeat result path 1) size))
-                            (:hide (appearance-cursor-shape test (appearance-reference-image primary repeat result path)
-                                                            image size))
-                            ((:single :erase)
-                             (appearance-restored-width test (appearance-reference-image primary repeat result path)
-                                                        image size profile))
-                            (otherwise (appearance-reading test image size level profile))))
+                          (measured-appearance-reading test primary repeat result path image level profile))
           for letters = (and (not test) (letter-scene-test result))
           for measured = (or reading (and letters (letter-scene-pair letters primary repeat result path)))
-          when measured collect (cons (result-test-id result) (appearance-verdict (or test letters) measured)))))
+          when measured
+            collect (let ((verdict (appearance-verdict (or test letters) measured)))
+                      (when (eq :vt100 (getf (run-environment primary) :terminal))
+                        (setf (third verdict)
+                              (concatenate 'string (third verdict)
+                                           " The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.")))
+                      (cons (result-test-id result) verdict)))))

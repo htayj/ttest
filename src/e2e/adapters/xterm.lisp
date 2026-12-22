@@ -780,7 +780,7 @@
            (control-fail "X11 capture did not stabilize"))
           (t (control-fail "Invalid capture helper reply")))))
 
-(defun e2e-x11-capture (context request)
+(defun e2e-x11-capture (context request &optional phase)
   (when (getf request :animation) (return-from e2e-x11-capture (e2e-x11-animation context request)))
   (let* ((name (e2e-x11-safe-name (getf request :name)))
          (relative (format nil "captures/~A.png" name))
@@ -795,10 +795,20 @@
     (let ((id (e2e-x11-check-window context)))
       (if (eq (getf request :settle) :immediate)
           (setf hash (e2e-x11-capture-frame context id crop deadline))
-          (progn
-            (multiple-value-setq (hash attempts) (e2e-x11-capture-stable context id crop deadline name))
-            (handler-case (e2e-x11-check-window context)
-              (error (condition) (delete-file sample) (error condition))))))
+          ;; The flat VT100 has a firmware clock. For a scene requesting
+          ;; a particular cursor phase, retain an actual stable capture
+          ;; from that phase. Never edit the image or relax stability.
+          (loop for index from 1
+                do (multiple-value-bind (digest frames)
+                       (e2e-x11-capture-stable context id crop deadline name)
+                     (setf hash digest)
+                     (incf attempts (if (= index 1) (1- frames) frames)))
+                   (handler-case (e2e-x11-check-window context)
+                     (error (condition) (delete-file sample) (error condition)))
+                   (when (or (not phase) (= 4 index) (< (seconds-until deadline) 0.55)
+                             (funcall phase (load-pixel-image sample)))
+                     (return))
+                   (delete-file sample))))
     (rename-file sample path)
     (e2e-register-capture-file context relative)
     (list :path relative :crop crop :geometry-epoch (e2e-context-value context :geometry-epoch 0)
