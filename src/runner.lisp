@@ -2312,14 +2312,17 @@
       (calibrate-cursor-view *cursor-view*))
     (when (and *selected-text-observer* (eq session *selected-text-session*))
       (setf *text-calibration-error* (nth-value 1 (calibrate-native-text session))))
+    ;; These are prerequisite controls. If one is inconclusive, return
+    ;; the same unexecuted result as skipped-results. No authored send,
+    ;; assertion or snapshot has run. Keep the control evidence and I/O.
     (when (and *wrap-view* (not (confirm-pending-wrap *wrap-view*)))
       (return-from perform-case
         (values :unobservable nil nil (assumption-note *pending-wrap-behaviour* :fail)
-                1 nil '(:outcome :unobservable :tier 1) nil)))
+                1 nil :legacy nil)))
     (when (and *placement-view* (not (confirm-placements *placement-view* (placement-plan case))))
       (return-from perform-case
         (values :unobservable nil nil (assumption-note *cup-clamp-behaviour* :fail)
-                1 nil '(:outcome :unobservable :tier 1) nil)))
+                1 nil :legacy nil)))
     (when (and group (not (transport-grid (session-transport session)))
                (not (and (selected-text-transport-p (session-transport session))
                          (null *text-calibration-error*))))
@@ -3380,7 +3383,7 @@
           (cond ((cursor-view-reference *wrap-view*)
                  (setf (result-note result)
                        (join-notes (list (result-note result)
-                                         "A screen check in this window showed the cursor waiting on X in column 80 and Y wrapping to the next row. The separate cursor report test failed."))))
+                                         "A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed."))))
                 ((eq (result-outcome result) :unobservable)
                  (setf (result-unobservable-reason result) (blocked-reason *pending-wrap-behaviour* :fail)))))
         (when *placement-view*

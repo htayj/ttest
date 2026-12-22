@@ -657,6 +657,8 @@
                       ((numbered "cursor-grid-wrap-reference-") :wrap-reference)
                       ((numbered "cursor-grid-wrap-waiting-") :wrap-waiting)
                       ((numbered "cursor-grid-wrap-advanced-") :wrap-advanced)
+                      ((numbered "cursor-grid-wrap-bottom-") :wrap-bottom)
+                      ((numbered "cursor-grid-wrap-scrolled-") :wrap-scrolled)
                       ((numbered "cursor-grid-wrap-cleared-") :wrap-cleared)
                       ((numbered "cursor-grid-placement-reference-") :placement-reference)
                       ((numbered "cursor-grid-placement-targets-") :placement-targets)

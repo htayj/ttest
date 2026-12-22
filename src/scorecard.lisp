@@ -1329,6 +1329,8 @@
     (:wrap-reference "plain X and Y and cursor over X")
     (:wrap-waiting "after writing X at the right edge")
     (:wrap-advanced "after writing the next letter")
+    (:wrap-bottom "X at the bottom right before scrolling")
+    (:wrap-scrolled "one row of scrolling after Y")
     (:wrap-cleared "cleared screen with the cursor at home")
     (:placement-reference "reference X and cursor on a blank cell")
     (:placement-targets "X at each position needed by the case")

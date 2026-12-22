@@ -399,9 +399,9 @@
 ;; A cursor report at the right edge can disagree with what is on
 ;; screen. For tests that need a pending wrap, first demonstrate one
 ;; directly. Do not substitute a picture for any authored cursor query.
-(defun pending-wrap-pictures-p (reference waiting advanced cleared)
+(defun pending-wrap-pictures-p (reference waiting advanced bottom scrolled cleared)
   (let* ((black (pixel-image-rgba (solid-pixel-image 10 19 '(0 0 0 255))))
-         (row3 (* 2 80)) (row6 (* 5 80))
+         (row3 (* 2 80)) (row6 (* 5 80)) (row24 (* 23 80))
          (x (svref reference (+ row3 7))) (y (svref reference (+ row3 9)))
          (marked (svref reference (+ row3 13)))
          (cursor (svref cleared 0)))
@@ -418,8 +418,15 @@
            (not (equalp x y)) (rgba-at-equal-p x black 0 0) (rgba-at-equal-p y black 0 0)
            (rgba-at-equal-p marked cursor 0 0)
            (matches reference (list (+ row3 7) x) (list (+ row3 9) y) (list (+ row3 13) marked))
-           (matches waiting (list (1- row6) marked))
+           ;; Some renderers hide the block at the pending position. An
+           ;; unmarked X alone proves nothing about when the wrap happens.
+           ;; At the bottom edge the screen must not scroll until Y.
+           (some (lambda (edge)
+                   (and (matches waiting (list (1- row6) edge))
+                        (matches bottom (list 87 y) (list 1919 edge))))
+                 (list marked x))
            (matches advanced (list (1- row6) x) (list row6 y) (list (1+ row6) cursor))
+           (matches scrolled (list 7 y) (list (1- row24) x) (list row24 y) (list (1+ row24) cursor))
            (matches cleared (list 0 cursor))))))
 
 (defun confirm-pending-wrap (view)
@@ -428,7 +435,7 @@
       (multiple-value-bind (ok reason)
           (call-with-native-readback
            (lambda ()
-             (let (reference waiting advanced)
+             (let (reference waiting advanced bottom scrolled)
                (unwind-protect
                     (progn
                       (session-send session '(:csi "3;8" #\H) '(:text "X") '(:csi "3;10" #\H) '(:text "Y")
@@ -437,9 +444,14 @@
                       (session-send session '(:csi "2" #\J) '(:csi "?7" #\h) '(:csi "5;999" #\H) '(:text "X"))
                       (setf waiting (picture :wrap-waiting))
                       (session-send session '(:text "Y"))
-                      (setf advanced (picture :wrap-advanced)))
+                      (setf advanced (picture :wrap-advanced))
+                      (session-send session '(:csi "2" #\J) '(:csi "2;8" #\H) '(:text "Y")
+                                    '(:csi "24;999" #\H) '(:text "X"))
+                      (setf bottom (picture :wrap-bottom))
+                      (session-send session '(:text "Y"))
+                      (setf scrolled (picture :wrap-scrolled)))
                  (session-send session '(:csi "1;1" #\H) '(:c0 :cr) '(:csi "2" #\J)))
-               (pending-wrap-pictures-p reference waiting advanced (picture :wrap-cleared)))))
+               (pending-wrap-pictures-p reference waiting advanced bottom scrolled (picture :wrap-cleared)))))
         (setf (cursor-view-problem view) reason
               (cursor-view-reference view) ok)))))
 
