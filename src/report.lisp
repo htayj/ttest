@@ -3680,26 +3680,62 @@
             (inlines (list :link card (comparison-target-name standard)))
             (inlines (comparison-target-name standard) " " (list :code id)))))))
 
-(defun test-prerequisite-inlines (row reason)
-  ;; Describe the recorded prerequisite, even if its latest outcome differs.
+(defun same-matrix-recording-p (record other)
+  (and record other (matrix-observation-run record)
+       (equal (matrix-observation-run record) (matrix-observation-run other))
+       (equal (matrix-observation-standard record) (matrix-observation-standard other))))
+
+(defun prerequisite-test (row id outcome blocked)
+  ;; Each assumption names a behaviour, which may have both passing
+  ;; and failing cases. Prefer an actual witness on this recording.
+  (let (matching adverse any)
+    (dolist (test (getf row :tests) (or matching adverse any))
+      (when (equal id (behaviour-id (resolved-behaviour (matrix-test-entry test))))
+        (let ((record (matrix-test-observation test)))
+          (unless any (setf any test))
+          (when (and record (not (member (test-section test) '(:passed :excluded))))
+            (unless adverse (setf adverse test))
+            (when (eq outcome (matrix-observation-outcome record))
+              (when (same-matrix-recording-p record blocked) (return test))
+              (when (or (null matching)
+                        (and (eq :executed (matrix-test-state test))
+                             (not (eq :executed (matrix-test-state matching)))))
+                (setf matching test)))))))))
+
+(defun prerequisite-link (row id outcome blocked index)
+  (let* ((test (prerequisite-test row id outcome blocked))
+         (line (when test (gethash (comparison-test-key test) index)))
+         (record (and test (matrix-test-observation test))))
+    (inlines "Required check "
+             (cond (line (list :link (format nil "#~A" (compared-test-result-anchor line))
+                               (compare-row-title (matrix-test-entry test))))
+                   (test (test-behaviour-link test))
+                   (t (list :code id)))
+             (case outcome
+               (:fail " failed")
+               (:unsupported " was unsupported")
+               (:unobservable " was inconclusive")
+               (:refused-by-policy " was refused by policy")
+               (otherwise " did not pass"))
+             ;; A newer observation or a reviewed correction may have
+             ;; changed the result. Keep the original reason for the skip.
+             (when line
+               (cond ((not (and record (eq outcome (matrix-observation-outcome record))))
+                      (format nil " at the time. The linked test now shows “~A”"
+                              (second (assoc (test-section test) *test-sections*))))
+                     ((and blocked (not (same-matrix-recording-p record blocked)))
+                      ". The linked result is from a different run"))))))
+
+(defun test-prerequisite-inlines (row reason record index)
   (let ((dependencies (and (stringp reason) (note-assumptions reason))))
     (if dependencies
         (join-inlines
          (loop for (id . outcome) in dependencies
-               for dependency = (find id (getf row :tests) :test #'equal
-                                      :key (lambda (test) (behaviour-id (resolved-behaviour (matrix-test-entry test)))))
-               collect (inlines "Required check "
-                                (if dependency (test-behaviour-link dependency) (list :code id))
-                                (case outcome
-                                  (:fail " failed")
-                                  (:unsupported " was unsupported")
-                                  (:unobservable " was inconclusive")
-                                  (:refused-by-policy " was refused by policy")
-                                  (otherwise " did not pass"))))
+               collect (prerequisite-link row id outcome record index))
          ". ")
         (inlines "Prerequisite not met" (when reason (inlines ". " (census-field reason)))))))
 
-(defun test-detail-inlines (row test)
+(defun test-detail-inlines (row test index)
   (let* ((record (matrix-test-observation test))
          (reason (or (matrix-test-reason test) (when record (matrix-observation-reason record)))))
     (case (matrix-test-state test)
@@ -3713,7 +3749,7 @@
                     ((equal reason "grid reader unavailable: screen print cannot show attributes on this terminal")
                      "The printed screen could not show text attributes.")
                     (t (census-field reason)))))))
-      (:prerequisite (test-prerequisite-inlines row reason))
+      (:prerequisite (test-prerequisite-inlines row reason record index))
       (:unobserved (inlines "Input not confirmed" (when reason (inlines ". " (census-field reason)))))
       (:missing (inlines "No current recording"))
       (:error (inlines "Harness error" (when reason (inlines ". " (census-field reason)))))
@@ -3731,7 +3767,7 @@
                (mapcar #'inlines '("Behaviour" "Test" "Result" "Recorded for"))
                (loop for test in tests
                      for line = (gethash (comparison-test-key test) index)
-                     for detail = (test-detail-inlines row test)
+                     for detail = (test-detail-inlines row test index)
                      collect (list (inlines (list :anchor (compared-test-result-anchor line)) (test-behaviour-link test))
                                    (inlines (list :link (list :by-test (getf row :standard) (compared-test-page line)
                                                              (compared-test-chart-anchor line))

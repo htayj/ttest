@@ -683,7 +683,26 @@
             (true (search "1 of 6 applicable tests passed" (second page)))
             (true (search "Failed · expected row 3, received row 1" (second page)))
             (true (search "[2 not applicable](#tests-excluded)" (second page)))
-            (true (search "Required check [Fixture cursor jump]" (second page)))
+            (true (search (format nil "Required check [Fixture cursor jump](#~A) failed" result-id) (second page)))
+            (true (search (format nil "Required check <a href=\"#~A\">Fixture cursor jump</a> failed" result-id)
+                          (third page)))
+            (true (search "The linked result is from a different run" (second page)))
+            (let* ((same (record "local" :executed :fail))
+                   (blocked (t::matrix-test-observation (sixth tests)))
+                   (id "ecma-48/cursor/cup")
+                   (index (t::make-id-table)))
+              ;; Skip the successful case and prefer the same run over
+              ;; another failure from a different recording.
+              (setf (t::matrix-observation-run (t::matrix-test-observation same))
+                    (t::matrix-observation-run blocked)
+                    (t::matrix-observation-standard (t::matrix-test-observation same)) standard)
+              (is eq same (t::prerequisite-test (list :tests (list hit other same)) id :fail blocked))
+              ;; The only available result now contradicts the recorded reason.
+              (setf (gethash (t::comparison-test-key other) index) line)
+              (let ((changed (t::prerequisite-link (list :tests (list hit other)) id :unsupported blocked index)))
+                (true (search (format nil "](#~A) was unsupported at the time. The linked test now shows “Failed”"
+                                      result-id)
+                              (t::render-markdown-inlines changed #'identity)))))
             (true (search "[VT102](../../../results/xterm-102/dec-vt102.card.md#ecma-48-cursor-cup)" (second page)))
             (true (search "ECMA-48 `other-run`" (second page)))
             (false (search "results/xterm-102/ecma-48.card" (second page)))
