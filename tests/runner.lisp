@@ -2408,6 +2408,83 @@
         (true (search (t::encode-form '(:text "X")) (t::result-transcript result)))
         (true (search (t::encode-form '(:csi "6" #\n)) (t::result-transcript result)))))))
 
+(define-test vt52-address-control
+  :parent runner
+  (let* ((catalog (t::load-catalog (t::system-root)))
+         (outcomes (make-hash-table :test #'equal))
+         (address t::*vt52-address-behaviour*)
+         (demo "dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo")
+         (entry (t::selected-case-entry catalog "dec-vt100" demo))
+         (identity "?65;1;3;4;7;9;18;21;22;29;52;314c")
+         (after "?65;1;3;4;6;7;8;9;11;15;18;21;22;28;29;32;52;314c")
+         (probe (list :geometry '(24 80) :level 5 :da1 identity :xtversion "contour 0.8.0"))
+         (pin (third (assoc "contour" t::*selection-text-pins* :test #'equal)))
+         (env (list :terminal :contour :package-store pin))
+         (config (list :terminal :contour :render-policy (list :terminal-package (list :store pin))))
+         (receipt '(:schema 1 :source-hash "S" :plan-hash "P" :launch-sha256 "L" :startup (:geometry (24 80)))))
+    (setf (gethash address outcomes) :fail)
+    (dolist (target '("dec-vt52" "dec-vt100" "dec-vt520" "xterm-terminal"))
+      (dolist (id (list demo "dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works"
+                        "dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range"
+                        "dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range"
+                        "dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo"))
+        (true (t::vt52-address-control-p (t::selected-case-entry catalog target id) outcomes))))
+    (false (t::vt52-address-control-p
+            (t::selected-case-entry catalog "dec-vt52" "dec-vt52/cursor/esc-y-addresses-line-and-column#demo")
+            outcomes))
+    (is equal address (t::unmet-assumption (t::resolved-behaviour entry) outcomes))
+    (let ((t::*vt52-address-control* :pending))
+      (false (t::unmet-assumption (t::resolved-behaviour entry) outcomes))
+      (false (t::measured-without-report-p address :unobservable))
+      (false (t::measured-without-report-p "other" :fail)))
+    (dolist (other '(:unobservable :pass :error :unsupported nil))
+      (setf (gethash address outcomes) other)
+      (false (t::vt52-address-control-p entry outcomes)))
+    (true (t::contour-address-control-p probe env config receipt))
+    (false (t::contour-address-control-p probe env config nil))
+    (false (t::contour-address-control-p probe env config (list* :session-cases t receipt)))
+    (false (t::contour-address-control-p (list* :max-level 3 probe) env config receipt))
+    (false (t::contour-address-control-p probe (list* :package-store "other" env) config receipt))
+    (false (t::contour-address-control-p probe env '(:terminal :contour) receipt))
+    (labels ((challenge (fault &optional chunk)
+               (let* ((n 0)
+                      (transport
+                        (make-instance
+                         't::scripted-transport :chunk-size chunk
+                         :responder
+                         (lambda (tx)
+                           (cond
+                             ((equalp tx (t::encode-form t::*cpr-request*))
+                              (incf n)
+                              (let ((bytes (fake-csi-reply (nth (1- n) '("3;4R" "6;10R" "24;30R" "9;80R" "1;1R")))))
+                                (cond ((and (eq fault :wrong) (= n 2)) (fake-csi-reply "24;31R"))
+                                      ((and (eq fault :padded) (= n 2)) (fake-csi-reply "06;10R"))
+                                      ((and (eq fault :extra) (= n 3)) (t::join-octets (list bytes bytes)))
+                                      ((and (eq fault :missing) (= n 1)) #())
+                                      (t bytes))))
+                             ((equalp tx (t::encode-form t::*da1-request*))
+                              (fake-csi-reply (if (or (= n 1) (and (= n 5) (not (eq fault :leak)))) identity after)))
+                             (t #())))))
+                      (session (make-instance 't::session :transport (t::transport-open transport) :timeout 0.1)))
+                 (setf (t::session-probe-result session) probe)
+                 (prog1 (t::confirm-vt52-addressing session probe)
+                   (unless fault (is = 5 n))))))
+      (true (challenge nil))
+      (true (challenge nil 1))
+      (dolist (fault '(:wrong :extra :missing :leak :padded)) (false (challenge fault))))
+    (let* ((session (make-fake-session :da1 identity))
+           (test (first (t::resolved-tests entry)))
+           (t::*vt52-address-control* :pending))
+      (setf (t::session-probe-result session) probe)
+      (with-test-function (t::confirm-vt52-addressing (lambda (&rest args) (declare (ignore args)) nil))
+        (multiple-value-bind (result obs exp note tier evidence grade)
+            (t::perform-case session test probe t (t::resolved-context entry) nil)
+          (declare (ignore tier))
+          (is eq :unobservable result)
+          (true (search address note))
+          (is eq :legacy grade)
+          (false (or obs exp evidence (t::session-ordered-io session))))))))
+
 (define-test cursor-placement-control
   :parent runner
   (let* ((catalog (t::load-catalog (t::system-root)))

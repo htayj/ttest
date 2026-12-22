@@ -2006,6 +2006,69 @@
 (defun appearance-control-policy-p (env config)
   (or (steady-appearance-policy-p env config) (vt100-appearance-policy-p env config)))
 
+(defparameter *vt52-address-behaviour* "dec-vt52/cursor/esc-y-addresses-line-and-column")
+(defvar *vt52-address-control* nil)
+
+(defun vt52-address-control-p (entry outcomes)
+  ;; Out-of-range coordinates and the return to ANSI mode both need
+  ;; in-range positioning. Neither needs text to survive a later DECSCL.
+  (let ((rule (resolved-behaviour entry)) (context (resolved-context entry))
+        (test (first (resolved-tests entry))))
+    (and test (null (rest (resolved-tests entry)))
+         (or (null context)
+             (and (equal (edge-enter context) '(:csi "?2" #\l))
+                  (equal (edge-exit context) '(:esc #\<))))
+         (eq :none (behaviour-detection rule))
+         (equal (behaviour-assumes rule) (list *vt52-address-behaviour*))
+         (eq :fail (gethash *vt52-address-behaviour* outcomes))
+         (null (ttest-case-setup test))
+         (equal (ttest-case-restore test) '((:send (:decscl :probed))))
+         (or (and (equal (behaviour-id rule) "dec-vt52/cursor/esc-y-ignores-out-of-range-values")
+                  (member (ttest-case-slug test) '(:line-out-of-range :column-out-of-range :demo)))
+             (and (equal (behaviour-id rule) "dec-vt52/modes/esc-less-than-returns-to-ansi-mode")
+                  (member (ttest-case-slug test) '(:ansi-cuf-works :demo)))))))
+
+(defun contour-address-control-p (probe env config e2e)
+  (let ((pin (third (assoc "contour" *selection-text-pins* :test #'equal))))
+    (and pin (eq :contour (getf env :terminal)) (eq :contour (getf config :terminal))
+         (equal pin (getf env :package-store))
+         (equal pin (getf (getf (getf config :render-policy) :terminal-package) :store))
+         (equal "contour 0.8.0" (getf probe :xtversion))
+         (eql 5 (getf probe :level)) (null (getf probe :max-level))
+         (equal "?65;1;3;4;7;9;18;21;22;29;52;314c" (getf probe :da1))
+         (equal '(24 80) (getf probe :geometry))
+         (eql 1 (getf e2e :schema)) (not (getf e2e :session-cases))
+         (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
+         (equal '(24 80) (getf (getf e2e :startup) :geometry)))))
+
+(defun exact-cursor-control-p (session probe row column)
+  ;; Check both the decoded response and the complete interval of raw
+  ;; bytes. A partial, duplicated or unfenced response proves nothing.
+  (let ((start (length (session-ordered-io session))))
+    (multiple-value-bind (replies seen)
+        (session-query session (list *cpr-request*) :sentinel :da1 :all-controls t)
+      (and seen (= 1 (length replies))
+           (equal (list row column) (cpr-position (first replies)))
+           (null (session-pending session)) (input-parser-complete-p (session-decoder session))
+           (equalp (encode-form (list :csi (format nil "~D;~D" row column) #\R))
+                   (fenced-report-bytes (make-result :io (nthcdr start (session-ordered-io session)))
+                                        probe *cpr-request*))))))
+
+(defun confirm-vt52-addressing (session probe)
+  ;; Challenge both axes from a known different position. Contour
+  ;; advertises extra DA1 features immediately after leaving VT52 mode.
+  ;; Verify the original identity again after restoring the probed level.
+  (let ((after-exit '(:da1 "?65;1;3;4;6;7;8;9;11;15;18;21;22;28;29;32;52;314c")))
+    (session-send session '(:csi "3;4" #\H))
+    (and (exact-cursor-control-p session probe 3 4)
+         (loop for (address row column) in '(("Y%)" 6 10) ("Y7=" 24 30) ("Y(o" 9 80))
+               always (progn
+                        (session-send session '(:csi "?2" #\l) (list :esc address) '(:esc "<"))
+                        (exact-cursor-control-p session after-exit row column)))
+         (progn
+           (session-send session '(:decscl :probed) '(:csi "2" #\J) '(:csi "1;1" #\H))
+           (exact-cursor-control-p session probe 1 1)))))
+
 (defun pending-wrap-control-p (entry outcomes)
   ;; Only tests whose dependency is the delay before wrapping, or a
   ;; comparison with replace mode. A test of a report still needs the
@@ -2315,6 +2378,12 @@
     ;; These are prerequisite controls. If one is inconclusive, return
     ;; the same unexecuted result as skipped-results. No authored send,
     ;; assertion or snapshot has run. Keep the control evidence and I/O.
+    (when *vt52-address-control*
+      (unless (confirm-vt52-addressing session probe)
+        (return-from perform-case
+          (values :unobservable nil nil (assumption-note *vt52-address-behaviour* :fail)
+                  1 nil :legacy nil)))
+      (setf *vt52-address-control* :confirmed))
     (when (and *wrap-view* (not (confirm-pending-wrap *wrap-view*)))
       (return-from perform-case
         (values :unobservable nil nil (assumption-note *pending-wrap-behaviour* :fail)
@@ -2801,6 +2870,7 @@
 (defun measured-without-report-p (assumed outcome)
   (and (eq outcome :fail)
        (or (and *screen-origin* (equal assumed *relative-report*))
+           (and *vt52-address-control* (equal assumed *vt52-address-behaviour*))
            (and *placement-view* (equal assumed *cup-clamp-behaviour*))
            (and *wrap-view* (equal assumed *pending-wrap-behaviour*)))))
 
@@ -3348,6 +3418,11 @@
                              (case (getf environment :terminal)
                                (:kitty t) (:tmux (tmux-copy-policy-p probe environment semantic-config)))
                              (selected-movement-view session entry probe environment semantic-config e2e)))
+           (*vt52-address-control* (and (not initial-probe) (not max-level)
+                                       (equal "contour" (subject-id subject))
+                                       (vt52-address-control-p entry outcomes)
+                                       (contour-address-control-p probe environment semantic-config e2e)
+                                       :pending))
            (*placement-view* (and *selected-wezterm-reports* (not initial-probe) (not max-level)
                                   (not *cursor-view*)
                                   (placement-control-p entry outcomes)
@@ -3379,6 +3454,13 @@
                            (check-blocked-report session entry probe unmet (gethash unmet outcomes)))
                           (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
       (dolist (result results)
+        (when *vt52-address-control*
+          (cond ((eq *vt52-address-control* :confirmed)
+                 (setf (result-note result)
+                       (join-notes (list (result-note result)
+                                         "Three in-range VT52 jumps reached the requested coordinates in this window. The separate VT52 positioning group failed."))))
+                ((eq (result-outcome result) :unobservable)
+                 (setf (result-unobservable-reason result) (blocked-reason *vt52-address-behaviour* :fail)))))
         (when *wrap-view*
           (cond ((cursor-view-reference *wrap-view*)
                  (setf (result-note result)
@@ -3440,6 +3522,7 @@
                                  '(:line-width :xterm-412))
                                (when (and *wrap-view* (cursor-view-reference *wrap-view*))
                                  '(:pending-wrap :screen))
+                               (when (eq *vt52-address-control* :confirmed) '(:vt52-addressing :cursor))
                                (when (and *placement-view* (cursor-view-reference *placement-view*))
                                  '(:cursor-placement :screen))
                                (when *native-absolute-cursor* (list :absolute-cursor *native-absolute-cursor*))
