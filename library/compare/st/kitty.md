@@ -2,16 +2,18 @@
 
 **275 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/st.card.md)
 
-[25 failed](#tests-failed) · [13 inconclusive](#tests-inconclusive) · [10 blocked](#tests-blocked) · [275 passed](#tests-passed)
+[27 failed](#tests-failed) · [11 inconclusive](#tests-inconclusive) · [10 blocked](#tests-blocked) · [275 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (25)
+## Failed (27)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
+| <a id="t-7462f54fdfd4"></a>[Returning from the printer to the screen](../../dec-vt102/printer/mc-four-resumes-display/README.md) | [`scored`](_tests-1.md#c-7462f54fdfd4) | Failed · expected row 1 to read “EARLIER”; row 1 read “RAWLIER” | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt102-printer-mc-four-resumes-display) |
+| <a id="t-b8c08d2a8ee7"></a>[Returning from the printer to the screen](../../dec-vt102/printer/mc-four-resumes-display/README.md) | [`demo`](_tests-1.md#c-b8c08d2a8ee7) | Failed · expected row 1 to read “EARLIER”; row 1 read “RAWLIER” | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt102-printer-mc-four-resumes-display) |
 | <a id="t-88e401855a0d"></a>[Backspace in the first column stays put](../../dec-vt100/cursor/bs-stops-at-left-margin/README.md) | [`at-column-one`](_tests-1.md#c-88e401855a0d) | Failed · expected the terminal to report the cursor at row 4, column 1; it reported row 3, column 80 | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt100-cursor-bs-stops-at-left-margin) |
 | <a id="t-4bd0854399a3"></a>[Backspace in the first column stays put](../../dec-vt100/cursor/bs-stops-at-left-margin/README.md) | [`several-past-the-edge`](_tests-1.md#c-4bd0854399a3) | Failed · expected the terminal to report the cursor at row 4, column 1; it reported row 3, column 78 | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt100-cursor-bs-stops-at-left-margin) |
 | <a id="t-ccee5d2bad22"></a>[Backspace in the first column stays put](../../dec-vt100/cursor/bs-stops-at-left-margin/README.md) | [`demo`](_tests-1.md#c-ccee5d2bad22) | Failed · expected the terminal to report the cursor at row 5, column 1; it reported row 4, column 78 | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt100-cursor-bs-stops-at-left-margin) |
@@ -40,7 +42,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (13)
+## Inconclusive (11)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -48,12 +50,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-0e063d982596"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`demo`](_tests-1.md#c-0e063d982596) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-91e10a50d705"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`scored`](_tests-1.md#c-91e10a50d705) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
 | <a id="t-99041e4f9287"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`demo`](_tests-1.md#c-99041e4f9287) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
-| <a id="t-7462f54fdfd4"></a>[Returning from the printer to the screen](../../dec-vt102/printer/mc-four-resumes-display/README.md) | [`scored`](_tests-1.md#c-7462f54fdfd4) | Inconclusive · The test could not read the screen to check that EARLIER stayed in place while output went to the printer. | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt102-printer-mc-four-resumes-display) |
-| <a id="t-b8c08d2a8ee7"></a>[Returning from the printer to the screen](../../dec-vt102/printer/mc-four-resumes-display/README.md) | [`demo`](_tests-1.md#c-b8c08d2a8ee7) | Inconclusive · The test could not read the screen to check that EARLIER stayed in place while output went to the printer. | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt102-printer-mc-four-resumes-display) |
-| <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Inconclusive · The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group. | [VT100](../../../results/kitty/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
+| <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/kitty/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/kitty/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
-| <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group. | [VT100](../../../results/kitty/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-| <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Inconclusive · The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group. | [VT100](../../../results/kitty/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
+| <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/kitty/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
+| <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/kitty/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/kitty/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-1.md#c-2a338987290e) | Inconclusive · The screen copy omits the attributes of the cells this test checks. | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-1.md#c-182fe5919590) | Inconclusive · The screen copy omits the attributes of the cells this test checks. | [VT102](../../../results/kitty/dec-vt102.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |

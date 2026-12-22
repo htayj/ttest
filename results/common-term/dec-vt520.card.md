@@ -2,15 +2,15 @@
 
 common-term, a Common Lisp terminal, running on a private display with its built-in Terminus bitmap font, its own colour palette and its CPU renderer. Screenshots are its own output. common-term declares no standard, so every result here is a cross-check. Asked for its primary device attributes (DA1) it answers CSI ? 1 ; 2 c, which reads as a VT100 with the Advanced Video Option; asked for its secondary device attributes (DA2) it answers CSI &gt; 1 ; 10 ; 0 c, whose first parameter xterm's table reads as a VT220-class terminal. The two replies disagree; both are shown and neither is treated as a claim. Colours are scored as common-term draws them. When asked for its colours it reports different values (it draws dark red as aa0000 but reports 800000, and draws its default text colour as aaaaaa but reports ffffff); the reported values are recorded separately as a finding. The protocol roster does not cover the full DEC or ECMA suites. The separate ECMA-48 cross-check covers cursor-position reports only. The same person owns and maintains ttest and common-term.
 
-The newest results recorded outcomes for 20 behaviours: 7 pass, 7 fail, 1 unsupported, 3 unobservable, 2 not-applicable. Of the unobservable ones: 3 blocked by another check.
+The newest results recorded outcomes for 23 behaviours: 7 pass, 8 fail, 1 unsupported, 3 unobservable, 4 not-applicable. Of the unobservable ones: 3 blocked by another check.
 
-<sub>Verification of the rules themselves: 1 verified; 17 awaiting re-verification; 2 draft.</sub>
+<sub>Verification of the rules themselves: 1 verified; 18 awaiting re-verification; 4 draft.</sub>
 
 <sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-24-8bfc651 · standard `dec-vt520`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 20 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 221 have not been run on common-term in an isolated X11 window for this card.
+This card covers 23 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 218 have not been run on common-term in an isolated X11 window for this card.
 
 ## Summary
 
@@ -24,6 +24,9 @@ This card covers 20 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | ❌ fail | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
 | ⏸️ blocked by another check | [Still identifying as a VT520 after switching to an older mode](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Switching the terminal into its VT520 (level 5) mode](#dec-vt520-level-decscl-sixty-five-selects-level-five) | Not scored: they rely on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal. |
 | ✅ pass | [Asking the terminal for its model number and version](#dec-vt220-reports-da2-reply-shape) | Besides asking what kind of device the terminal is, a program can ask a second question: which model it is, which firmware version it runs and which options are fitted. |
+| ➖ not-applicable | [Turning to the next page of the terminal's memory](#dec-vt420-pages-np-moves-to-home-of-next-page) | A VT420 keeps several screens' worth of text, called pages, in its memory, and a program can turn to the next page much like turning the page of a book: the cursor goes to the top-left corner of a fresh page and the previous page is kept for later. |
+| ➖ not-applicable | [Turning back to the previous page of the terminal's memory](#dec-vt420-pages-pp-moves-to-home-of-preceding-page) | A VT420 keeps several pages of text in its memory. |
+| ❌ fail | [Asking where the cursor is, including the page](#dec-vt420-reports-decxcpr-reports-page) | Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory. |
 | ➖ not-applicable | [Changing the colours of ordinary text (VT525)](#dec-vt520-colour-decac-assigns-normal-text-colours) | The colour VT525 lets a program choose which two colours ordinary text uses, the letters and the background behind them, out of its sixteen colours. |
 | ➖ not-applicable | [Colours for bold, underlined or reverse text (VT525)](#dec-vt520-colour-decatc-assigns-attribute-colours) | Older terminals showed bold, underlined, blinking or reverse text in one colour. |
 | ❌ fail | [Asking for the standard cursor shape](#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | A program can choose how the cursor looks: a block or an underline, blinking or steady. |
@@ -55,9 +58,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T001516Z-3c5d`, primary cold run of a paired acquisition, recorded 2026-12-21T00:15:16Z.
-- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5358c0eed44d3f0d41787e0cd6bf69cb1dd3f9f303b5631493a0405cd9f8989e.
+- Run `2026-12-22T134218Z-2f84`, primary cold run of a paired acquisition, recorded 2026-12-22T13:42:18Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4a9bedc04c41a79fded996564542dabf12f1290d`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 1673f9554dfac54d7a5e300e45ee01dd82ea2ac33492bef5b10748abdf29bebc.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -299,6 +302,84 @@ It depends on [“Choosing a compatibility level also tidies up the terminal”]
 - Run `2026-12-19T173352Z-047e`, primary cold run of a paired acquisition, recorded 2026-12-19T17:33:52Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+
+</details>
+
+<a id="dec-vt420-pages-np-moves-to-home-of-next-page"></a>
+
+## ➖ Turning to the next page of the terminal's memory
+
+A VT420 keeps several screens' worth of text, called pages, in its memory, and a program can turn to the next page much like turning the page of a book: the cursor goes to the top-left corner of a fresh page and the previous page is kept for later. Only terminals with page memory can do this, so it is optional.
+
+**What you should see:** The screen shows a page with just the line "Page 2: the terminal turned to a new, empty page." at the top. The explanation written on page 1 is no longer on the screen. If the terminal has no pages, that line is written over the top of the explanation instead, which stays visible.
+
+*No screenshot was captured for this behaviour in this run.*
+
+[Compare with the original](../../library/dec-vt420/pages/np-moves-to-home-of-next-page/README.md)
+
+<sub>`dec-vt420/pages/np-moves-to-home-of-next-page` · status draft · tests `dec-vt420/pages/np-moves-to-home-of-next-page#demo` ➖, `dec-vt420/pages/np-moves-to-home-of-next-page#home-of-next-page` ➖</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T134218Z-2f84`, primary cold run of a paired acquisition, recorded 2026-12-22T13:42:18Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4a9bedc04c41a79fded996564542dabf12f1290d`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 1673f9554dfac54d7a5e300e45ee01dd82ea2ac33492bef5b10748abdf29bebc.
+- Note from test `dec-vt420/pages/np-moves-to-home-of-next-page#demo`: detection: DECRQM says ?64 is not recognised (0)
+- Note from test `dec-vt420/pages/np-moves-to-home-of-next-page#home-of-next-page`: detection: DECRQM says ?64 is not recognised (0)
+
+</details>
+
+<a id="dec-vt420-pages-pp-moves-to-home-of-preceding-page"></a>
+
+## ➖ Turning back to the previous page of the terminal's memory
+
+A VT420 keeps several pages of text in its memory. After turning forward, a program can turn back to the previous page, finding its text as it left it, with the cursor in the top-left corner. Only terminals with page memory can do this, so it is optional.
+
+**What you should see:** The screen shows page 1 again: the title and the explanation written there, with the line "Back on page 1" on row 10. Page 2 was used in between and its text, "This is page 2", is not on the screen. If the terminal has no pages, both texts are mixed on one screen.
+
+*No screenshot was captured for this behaviour in this run.*
+
+[Compare with the original](../../library/dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md)
+
+<sub>`dec-vt420/pages/pp-moves-to-home-of-preceding-page` · status draft · tests `dec-vt420/pages/pp-moves-to-home-of-preceding-page#demo` ➖, `dec-vt420/pages/pp-moves-to-home-of-preceding-page#home-of-preceding-page` ➖</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T134218Z-2f84`, primary cold run of a paired acquisition, recorded 2026-12-22T13:42:18Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4a9bedc04c41a79fded996564542dabf12f1290d`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 1673f9554dfac54d7a5e300e45ee01dd82ea2ac33492bef5b10748abdf29bebc.
+- Note from test `dec-vt420/pages/pp-moves-to-home-of-preceding-page#demo`: detection: DECRQM says ?64 is not recognised (0)
+- Note from test `dec-vt420/pages/pp-moves-to-home-of-preceding-page#home-of-preceding-page`: detection: DECRQM says ?64 is not recognised (0)
+
+</details>
+
+<a id="dec-vt420-reports-decxcpr-reports-page"></a>
+
+## ❌ Asking where the cursor is, including the page
+
+Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory.
+
+**What you should see:** The cursor was placed on row 5, column 10, and the terminal was asked for its extended position report. The line "Terminal answered:" must match the line "Correct answer:" above it, ESC \[ ? 5 ; 1 0 ; 1 R: row 5, column 10, page 1. A reply without the page number, or without the question mark, means the terminal sends a different form of the report.
+
+![Asking where the cursor is, including the page on common-term in an isolated X11 window (test demo)](../media/ae/ae5bae49479c4b8b513d72d98c174337005565830cf71ffe88f387601fc50cb7.png)
+
+**What went wrong**
+
+- Test *position-and-page*: expected an answer like `ESC [ ? 5 ; 1 0 ; 1 R`; it answered `ESC [ 5 ; 1 0 R`
+- Test *demo*: expected an answer like `ESC [ ? 5 ; 1 0 ; 1 R`; it answered `ESC [ 5 ; 1 0 R`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt420/reports/decxcpr-reports-page/README.md)
+
+<sub>`dec-vt420/reports/decxcpr-reports-page` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/reports/decxcpr-reports-page#position-and-page` ❌, `dec-vt420/reports/decxcpr-reports-page#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T134218Z-2f84`, primary cold run of a paired acquisition, recorded 2026-12-22T13:42:18Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4a9bedc04c41a79fded996564542dabf12f1290d`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 1673f9554dfac54d7a5e300e45ee01dd82ea2ac33492bef5b10748abdf29bebc.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -662,8 +743,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt520 | 46.7% (7/15) | 83.3% (15/18) | 20 | 7 | 7 | 0 | 1 | 3 | 2 | 0 |
+| dec-vt520 | 43.8% (7/16) | 84.2% (16/19) | 23 | 7 | 8 | 0 | 1 | 3 | 4 | 0 |
 | dec-vt520 (own) | — | — | 13 | 2 | 6 | 0 | 1 | 2 | 2 | 0 |
+| dec-vt420 (own) | — | — | 3 | 0 | 1 | 0 | 0 | 0 | 2 | 0 |
 | dec-vt320 (own) | — | — | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — | — | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | — | — | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -676,9 +758,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | — (4/5, n<10) | 100% (5/5) | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 (not claimed on the wire) | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | — (2/7, n<10) | 100% (7/7) | 7 | 2 | 4 | 0 | 1 | 0 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | — (2/8, n<10) | 100% (8/8) | 10 | 2 | 5 | 0 | 1 | 0 | 2 | 0 |
 | L5 dec-vt520 (not claimed on the wire) | — (0/1, n<10) | 50% (1/2) | 4 | 0 | 1 | 0 | 0 | 1 | 2 | 0 |
-| cumulative L1–L5 | 46.7% (7/15) | 83.3% (15/18) | 20 | 7 | 7 | 0 | 1 | 3 | 2 | 0 |
+| cumulative L1–L5 | 43.8% (7/16) | 84.2% (16/19) | 23 | 7 | 8 | 0 | 1 | 3 | 4 | 0 |
 
 ### Verified-only set
 
@@ -707,7 +789,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-21T001516Z-3c5d`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-12-22T134218Z-2f84`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?1;2c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level inferred from DA1 (not a declared claim): Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-21T001516Z-3c5d`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`

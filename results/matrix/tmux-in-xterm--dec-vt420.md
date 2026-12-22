@@ -1,0 +1,14 @@
+# tmux-in-xterm--dec-vt420
+
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
+
+Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Generation links open the raw results of that run.
+
+## Cross-check; draft-inclusive
+
+| Case | Outcomes | Observation | Evidence | Source generation |
+|---|---|---|---|---|
+| [Selective erase of the screen spares protected text](../../library/dec-vt220/erase/decsed-skips-protected-cells/README.md) · above <sub>Awaiting re-verification (recorded: verified)</sub> | fail ×2 | expected row 2 to read “”; row 2 read “zz”; expected the cell at row 3, column 1 to hold an empty cell; the cell at row 3, column 1 held “a”; expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e” |  | [2026-12-22T131010Z-a18d](../tmux-in-xterm/pairs/2026-12-22T131010Z-a18d.tar.zst) |
+| all <sub>Awaiting re-verification (recorded: verified)</sub> | fail ×2 | expected row 2 to read “”; row 2 read “zz”; expected the cell at row 3, column 1 to hold an empty cell; the cell at row 3, column 1 held “a”; expected the cell at row 3, column 4 to hold an empty cell; the cell at row 3, column 4 held “d”; expected row 4 to read “”; row 4 read “gh” |  | [2026-12-22T131010Z-a18d](../tmux-in-xterm/pairs/2026-12-22T131010Z-a18d.tar.zst) |
+| below <sub>Awaiting re-verification (recorded: verified)</sub> | fail ×2 | expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e”; expected the cell at row 3, column 6 to hold an empty cell; the cell at row 3, column 6 held “f”; expected row 4 to read “”; row 4 read “gh” |  | [2026-12-22T131010Z-a18d](../tmux-in-xterm/pairs/2026-12-22T131010Z-a18d.tar.zst) |
+| demo <sub>Awaiting re-verification (recorded: verified)</sub> | fail ×2 | expected the cell at row 6, column 7 to hold an empty cell; the cell at row 6, column 7 held “A”; expected the cell at row 6, column 18 to hold an empty cell; the cell at row 6, column 18 held “e”; expected the cell at row 7, column 7 to hold an empty cell; the cell at row 7, column 7 held “L”; expected the cell at row 7, column 12 to hold an empty cell; the cell at row 7, column 12 held “n” | <img src="../media/90/90acd3ad51d747f396565bc07c4b6d688439196f69c1a70a4dd25f6a3e94253e.png" alt="Captured terminal output" width="240"> | [2026-12-22T131010Z-a18d](../tmux-in-xterm/pairs/2026-12-22T131010Z-a18d.tar.zst) |

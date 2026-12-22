@@ -773,42 +773,35 @@ Insert, Delete, Page Up, Page Down and Menu identify themselves with a number an
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-*No screenshot was captured for this behaviour in this run.*
-
-- Test *insert*: The terminal used shift+insert (paste\_from\_selection) instead of sending the expected bytes to the program.
-- Test *page-up*: The terminal used Ctrl+Shift+page\_up (scroll\_page\_up) instead of sending the expected bytes to the program.
-- Test *page-down*: The terminal used Ctrl+Shift+page\_down (scroll\_page\_down) instead of sending the expected bytes to the program.
+![Traditional editing-key reports on kitty in an isolated X11 window (test demo)](../media/80/80d35b00fe46385e453a42d354f002dce7ee494977ea284350672e95b72ad607.png)
 
 **What went wrong**
 
 - Test *insert*: expected the terminal to send `ESC [ 2 ; 2 ~`; it sent nothing
+- Test *delete*: expected the terminal to send `ESC [ 3 ; 6 ~`; it sent nothing
 - Test *page-up*: expected the terminal to send `ESC [ 5 ; 6 ~`; it sent nothing
 - Test *page-down*: expected the terminal to send `ESC [ 6 ; 6 ~`; it sent nothing
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
-Rows expected: 5. Stimuli admitted: 14. Stimuli proven delivered: 14. Rows matched: 0.
+Rows expected: 5. Stimuli admitted: 26. Stimuli proven delivered: 26. Rows matched: 1.
 
-**Other recorded cases** These cases come from separate runs. They do not contribute to the rule’s score or delivery counts.
-
-| Case | Result | Capture | Target | Run |
-|---|---|---|---|---|
-| `delete` | Input unconfirmed | Shared session | kitty-keyboard-protocol | `2026-12-19T125426Z-8bfe` |
-| `menu` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T093429Z-b2a6` |
-| `demo` | ✅ pass | Two launches | kitty-keyboard-protocol | `2026-11-27T093429Z-b2a6` |
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#insert` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-up` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-down` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#insert` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#delete` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-up` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-down` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#menu` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-27T090937Z-a38e`, primary cold run of a paired acquisition, recorded 2026-11-27T09:09:37Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `57a3047647b684b1bea7e24c7fd7c645c4951ec7`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 32f675dcb736e56cb5b3b3bf068d9ec4d82a077b501af931472784c90be607fe.
+- Run `2026-12-22T144742Z-1778`, primary cold run of a paired acquisition, recorded 2026-12-22T14:47:42Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8825c0ca8667bbfed81123d8abef4bb318927e58d4c18bb771936d8b93ad1723.
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#insert`: expected `(:INPUT (:BYTES 27 91 50 59 50 126))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#delete`: expected `(:INPUT (:BYTES 27 91 51 59 54 126))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-up`: expected `(:INPUT (:BYTES 27 91 53 59 54 126))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-down`: expected `(:INPUT (:BYTES 27 91 54 59 54 126))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1456,6 +1449,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T144742Z-1778`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-21T100053Z-77db`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
@@ -1600,22 +1609,6 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-27T090937Z-a38e`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?62;52;c`
-- secondary device attributes (DA2): `>1;4000;50c`
-- version (XTVERSION): `kitty(0.50.0)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-27T090536Z-36f4`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
@@ -1673,6 +1666,7 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 
 | test | expected | got |
 |---|---|---|
+| `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#delete` | pass | fail |
 | `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` | pass | fail |
 | `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#underscore` | pass | fail |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#minus` | pass | fail |

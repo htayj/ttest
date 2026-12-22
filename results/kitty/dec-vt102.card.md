@@ -2,7 +2,7 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 121 behaviours: 83 pass, 24 fail, 1 unsupported, 13 unobservable. 6 more were measured only in part and are not counted. Of the unobservable ones: 7 blocked by another check, 6 not checked yet.
+The newest results counted 121 behaviours: 83 pass, 25 fail, 1 unsupported, 12 unobservable. 6 more were measured only in part and are not counted. Of the unobservable ones: 7 blocked by another check, 5 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 75 awaiting re-verification; 21 draft.</sub>
 
@@ -136,7 +136,7 @@ This card covers 121 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Insert mode drops what is pushed off the right edge](#dec-vt102-edit-irm-drops-characters-past-right-edge) | In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. |
 | ❔ not checked yet | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ❔ not checked yet | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
-| ❔ not checked yet | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER.<br>*The test could not read the screen to check that EARLIER stayed in place while output went to the printer.* |
+| ❌ fail | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER. |
 | ❔ not checked yet | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ❔ not checked yet | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ✅ pass | [A full reset turns insert mode off](#dec-vt102-reset-ris-resets-insert-mode) | A full reset puts the terminal back to how it was when it was switched on. |
@@ -3768,7 +3768,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt102-printer-mc-four-resumes-display"></a>
 
-## ❔ Returning from the printer to the screen
+## ❌ Returning from the printer to the screen
 
 The screen starts with EARLIER. Printer-controller mode sends RAW to the printer without changing that line. After printer-controller mode is turned off, DISPLAY replaces EARLIER on screen and does not go to the printer.
 
@@ -3776,26 +3776,24 @@ The screen starts with EARLIER. Printer-controller mode sends RAW to the printer
 
 ![Returning from the printer to the screen on kitty in an isolated X11 window (test demo)](../media/ba/ba4e14340954d544f84355b157136a3241dff131eef69b29b41cefa913829268.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not read the screen to check that EARLIER stayed in place while output went to the printer.
-- Test *demo*: The test could not read the screen to check that EARLIER stayed in place while output went to the printer.
+- Test *demo*: expected row 1 to read “EARLIER”; row 1 read “RAWLIER”
+- Test *scored*: expected row 1 to read “EARLIER”; row 1 read “RAWLIER”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/printer/mc-four-resumes-display/README.md)
 
-<sub>`dec-vt102/printer/mc-four-resumes-display` · status draft · tests `dec-vt102/printer/mc-four-resumes-display#scored` ❔, `dec-vt102/printer/mc-four-resumes-display#demo` ❔</sub>
+<sub>`dec-vt102/printer/mc-four-resumes-display` · status draft · tests `dec-vt102/printer/mc-four-resumes-display#demo` ❌, `dec-vt102/printer/mc-four-resumes-display#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T100211Z-abc1`, primary cold run of a paired acquisition, recorded 2026-12-18T10:02:11Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d1021adbfcc081cf8fc087559cc5baa19c9d087884b8ad09c952467542ca8834.
-- Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: no route: needs one of :grid, :checksum
+- Run `2026-12-22T125706Z-9c96`, primary cold run of a paired acquisition, recorded 2026-12-22T12:57:06Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c9923a9fb210616513b7ec139338af0ff5cd1d07`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment efb17a71e3eca08e9c782e8e24138d771c49f97fc604f411051ce62cae75055e.
+- Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: Readback: screen grid
+- Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3918,8 +3916,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 76.9% (83/108) | 89.3% (108/121) | 121 | 83 | 24 | 0 | 1 | 13 | 0 | 0 |
-| dec-vt102 (own) | 90% (9/10) | 62.5% (10/16) | 16 | 9 | 1 | 0 | 0 | 6 | 0 | 0 |
+| dec-vt102 | 76.1% (83/109) | 90.1% (109/121) | 121 | 83 | 25 | 0 | 1 | 12 | 0 | 0 |
+| dec-vt102 (own) | 81.8% (9/11) | 68.8% (11/16) | 16 | 9 | 2 | 0 | 0 | 5 | 0 | 0 |
 | dec-vt100 (own) | 78% (39/50) | 90.9% (50/55) | 55 | 39 | 11 | 0 | 0 | 5 | 0 | 0 |
 | ecma-48 (own) | 97.2% (35/36) | 100% (36/36) | 36 | 35 | 1 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (0/4, n<10) | 100% (4/4) | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
@@ -3929,8 +3927,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 76.9% (83/108) | 89.3% (108/121) | 121 | 83 | 24 | 0 | 1 | 13 | 0 | 0 |
-| cumulative L1 | 76.9% (83/108) | 89.3% (108/121) | 121 | 83 | 24 | 0 | 1 | 13 | 0 | 0 |
+| L1 dec-vt102 | 76.1% (83/109) | 90.1% (109/121) | 121 | 83 | 25 | 0 | 1 | 12 | 0 | 0 |
+| cumulative L1 | 76.1% (83/109) | 90.1% (109/121) | 121 | 83 | 25 | 0 | 1 | 12 | 0 | 0 |
 
 ### Verified-only set
 
@@ -3956,6 +3954,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T125706Z-9c96`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:kitty`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
 - Run `2026-12-21T084927Z-60b0`: primary cold run of a paired acquisition · no level limit · 23 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
@@ -4070,7 +4086,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-18T100211Z-abc1`: primary cold run of a paired acquisition · no level limit · 18 behaviours
+- Run `2026-12-18T100211Z-abc1`: primary cold run of a paired acquisition · no level limit · 17 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`

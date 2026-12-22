@@ -61,8 +61,8 @@ This card covers 67 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The test needs two independent captures that can be checked against the terminal’s original text and background colours.* |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.* |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The final picture cannot show whether the row was double width before the request to restore normal width.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The final picture cannot show whether the row was double width before the request to restore normal width.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*Not all required rows were checked.* |
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | 🚫 unsupported | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 | ✅ pass | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | A full reset makes a VT100 run its power-on self-test, and DEC's guide warns that characters arriving during it are thrown away. |
@@ -1480,23 +1480,22 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 ![A wide line drawn at normal width again on xterm acting as a colour VT525 (test demo)](../media/1f/1fe9caa5c41468ee8167c24cc56f5fac39224fdeeb77077382b750187f749234.png)
 
+Screen measurements for test demo <img src="../media/1a/1a57610b90d08d52de2648d485a8ab296011cb42af04a9eaac78ef8d464762a7.png" alt="double-width line before restoring normal width" width="240">
+
 1 required case still lack a current result. This partial selection cannot establish a pass.
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122444Z-56dc`, single session with resets between cases, recorded 2026-12-19T12:24:44Z.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
+- Run `2026-12-22T134722Z-2af3`, primary cold run of a paired acquisition, recorded 2026-12-22T13:47:22Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `74a865dbba78689cd1584a5899d4e81c18e34f0d`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment af04722efb52dfae9a1260dca9bd8dd55f4fa133c6dee15ebb0b788f0bd1bf0e.
+- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#demo`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1512,23 +1511,22 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 ![An erased wide line drawn at normal width again on xterm acting as a colour VT525 (test demo)](../media/40/40d8ccd8096b001cdd996fbfaedbed0a92e174a64c4d60827487e3b3d183ea47.png)
 
+Screen measurements for test demo <img src="../media/de/de2ea22bb1b2e6bb1aa2cfd5f01493db0fe81b8231b18e1e22382793b9494450.png" alt="double-width line before restoring normal width" width="240">
+
 2 required cases still lack a current result. This partial selection cannot establish a pass.
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T122444Z-56dc`, single session with resets between cases, recorded 2026-12-19T12:24:44Z.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a42162e1b288ec5640a3a3f34d379db2f3cb8560ca1e039b7e0d1e7806e64d9e.
+- Run `2026-12-22T134722Z-2af3`, primary cold run of a paired acquisition, recorded 2026-12-22T13:47:22Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `74a865dbba78689cd1584a5899d4e81c18e34f0d`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment af04722efb52dfae9a1260dca9bd8dd55f4fa133c6dee15ebb0b788f0bd1bf0e.
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#demo`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2291,6 +2289,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T134722Z-2af3`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>65;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:refused`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-21T072426Z-db60`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
@@ -2383,7 +2399,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T122444Z-56dc`: single session with resets between cases · no level limit · 26 behaviours
+- Run `2026-12-19T122444Z-56dc`: single session with resets between cases · no level limit · 24 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
 - version (XTVERSION): `XTerm(412)`

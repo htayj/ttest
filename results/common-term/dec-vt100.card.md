@@ -2,7 +2,7 @@
 
 common-term, a Common Lisp terminal, running on a private display with its built-in Terminus bitmap font, its own colour palette and its CPU renderer. Screenshots are its own output. common-term declares no standard, so every result here is a cross-check. Asked for its primary device attributes (DA1) it answers CSI ? 1 ; 2 c, which reads as a VT100 with the Advanced Video Option; asked for its secondary device attributes (DA2) it answers CSI &gt; 1 ; 10 ; 0 c, whose first parameter xterm's table reads as a VT220-class terminal. The two replies disagree; both are shown and neither is treated as a claim. Colours are scored as common-term draws them. When asked for its colours it reports different values (it draws dark red as aa0000 but reports 800000, and draws its default text colour as aaaaaa but reports ffffff); the reported values are recorded separately as a finding. The protocol roster does not cover the full DEC or ECMA suites. The separate ECMA-48 cross-check covers cursor-position reports only. The same person owns and maintains ttest and common-term.
 
-The newest results recorded outcomes for 72 behaviours: 68 pass, 2 fail, 2 unobservable. Of the unobservable ones: 2 not checked yet.
+The newest results recorded outcomes for 72 behaviours: 70 pass, 2 fail.
 
 <sub>Verification of the rules themselves: 5 verified; 8 verified-provisional; 47 awaiting re-verification; 12 draft.</sub>
 
@@ -61,8 +61,8 @@ This card covers 72 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
 | ✅ pass | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
 | ✅ pass | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
-| ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
-| ❔ not checked yet | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
+| ✅ pass | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it. |
+| ✅ pass | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it. |
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ✅ pass | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | ✅ pass | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
@@ -1330,28 +1330,26 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
 
+Screen measurements for test glyph <img src="../media/91/918232f2fec394b12dd3de26976d3525d08e1fc60d17a520bc78d78ab0fe27f8.png" alt="letter size before the control" width="240"> <img src="../media/16/160b194473952a3c2433ca775142ed46ab7943c55e8212b361af18ad1fc8cd59.png" alt="the same rows with fresh normal letters below them" width="240">
+
 ![A line of wider letters on common-term in an isolated X11 window (test scored)](../media/91/918232f2fec394b12dd3de26976d3525d08e1fc60d17a520bc78d78ab0fe27f8.png)
 
 ![A line of wider letters on common-term in an isolated X11 window (test demo)](../media/91/918232f2fec394b12dd3de26976d3525d08e1fc60d17a520bc78d78ab0fe27f8.png)
-
-**Why this could not be scored**
-
-- Test *glyph*: The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture.
 
 ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
-<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❔</sub>
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T155615Z-aa14`, primary cold run of a paired acquisition, recorded 2026-12-19T15:56:15Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.
 - Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#scored`: Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.
 - Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#demo`: Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.
-- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -1367,28 +1365,26 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
 
+Screen measurements for test glyph <img src="../media/ab/ab7d889bd64677161d5ecc29c24e544039979b2c33975db86d55555cadc3aae0.png" alt="letter size before the control" width="240"> <img src="../media/30/302a1d4ecc0aca8d14bdab9a2b1c1079068a5556faaaee87daf19e8fac049a49.png" alt="the same rows with fresh normal letters below them" width="240">
+
 ![Two rows make one tall line on common-term in an isolated X11 window (test scored)](../media/ab/ab7d889bd64677161d5ecc29c24e544039979b2c33975db86d55555cadc3aae0.png)
 
 ![Two rows make one tall line on common-term in an isolated X11 window (test demo)](../media/ab/ab7d889bd64677161d5ecc29c24e544039979b2c33975db86d55555cadc3aae0.png)
-
-**Why this could not be scored**
-
-- Test *glyph*: The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture.
 
 ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
-<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#scored` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#demo` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❔</sub>
+<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#scored` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T155615Z-aa14`, primary cold run of a paired acquisition, recorded 2026-12-19T15:56:15Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.
 - Note from test `dec-vt100/rendering/decdhl-draws-two-halves#scored`: Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.
 - Note from test `dec-vt100/rendering/decdhl-draws-two-halves#demo`: Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.
-- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -1398,11 +1394,13 @@ ttest measured the pixels in each picture. Two independent launches gave identic
 
 <a id="dec-vt100-rendering-decswl-draws-single-width-again"></a>
 
-## ❔ A wide line drawn at normal width again
+## ✅ A wide line drawn at normal width again
 
 Row 5 is first made double width and BIG is written on it. The row is then switched back to single width and a Z is written at column 30. The letters already on the row and the new Z should now be drawn at normal width.
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. A Z twice as wide, about halfway across the screen, means the row stayed wide.
+
+Screen measurements for test glyph <img src="../media/ac/ac094f460bb0026fff4a63bef27c7ec65705c060833fc2e997d3104ccb2d0184.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/1c/1cf03d0646880f86f62bb1b4ad6d8bc2d2f42fcdeacccea290bafb9ac776ba87.png" alt="letter size before the control" width="240"> <img src="../media/e7/e7c863e8117a43d97f6a5615e5e631a0927f5c9a80c6783f98ad9ae5e0568bdb.png" alt="the same rows with fresh normal letters below them" width="240">
 
 ![A wide line drawn at normal width again on common-term in an isolated X11 window (test demo)](../media/6a/6adb4ae8ca3490df9d7960ed83b792e5722d790746bde93dbc68b539669c59cb.png)
 
@@ -1410,19 +1408,20 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *glyph*: The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture.
 - Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#glyph` ❔, `dec-vt100/rendering/decswl-draws-single-width-again#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#glyph` ✅, `dec-vt100/rendering/decswl-draws-single-width-again#demo` incomparable</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T155615Z-aa14`, primary cold run of a paired acquisition, recorded 2026-12-19T15:56:15Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#glyph`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
+- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#glyph`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1430,11 +1429,15 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-erase-draws-single-width-again"></a>
 
-## ❔ An erased wide line drawn at normal width again
+## ✅ An erased wide line drawn at normal width again
 
 Row 5 is first made double width and WIDE is written on it. The screen, or the part from row 4 down, is then erased, which returns every completely erased line to single width. BIG and a Z at column 30 written afterwards should be drawn at normal width.
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. Wide letters on row 5 mean the erase did not return the line to single width.
+
+Screen measurements for test ed-two <img src="../media/f0/f076f37fb5a5da526731a975f372efdda0e9b231a9f025b2843c46238373bfa6.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/1c/1cf03d0646880f86f62bb1b4ad6d8bc2d2f42fcdeacccea290bafb9ac776ba87.png" alt="letter size before the control" width="240"> <img src="../media/e7/e7c863e8117a43d97f6a5615e5e631a0927f5c9a80c6783f98ad9ae5e0568bdb.png" alt="the same rows with fresh normal letters below them" width="240">
+
+Screen measurements for test ed-zero-from-above <img src="../media/f0/f076f37fb5a5da526731a975f372efdda0e9b231a9f025b2843c46238373bfa6.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/1c/1cf03d0646880f86f62bb1b4ad6d8bc2d2f42fcdeacccea290bafb9ac776ba87.png" alt="letter size before the control" width="240"> <img src="../media/e7/e7c863e8117a43d97f6a5615e5e631a0927f5c9a80c6783f98ad9ae5e0568bdb.png" alt="the same rows with fresh normal letters below them" width="240">
 
 ![An erased wide line drawn at normal width again on common-term in an isolated X11 window (test demo)](../media/29/299ee0384a32025849985e6703e79afe5c2c51198052caf6bc272167fe030885.png)
 
@@ -1442,21 +1445,21 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *ed-two*: The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture.
-- Test *ed-zero-from-above*: The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture.
 - Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#ed-two` ❔, `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above` ❔, `dec-vt100/rendering/erase-draws-single-width-again#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#ed-two` ✅, `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above` ✅, `dec-vt100/rendering/erase-draws-single-width-again#demo` incomparable</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T155615Z-aa14`, primary cold run of a paired acquisition, recorded 2026-12-19T15:56:15Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
-- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-two`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
-- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-two`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2189,8 +2192,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 97.1% (68/70) | 97.2% (70/72) | 72 | 68 | 2 | 0 | 0 | 2 | 0 | 0 |
-| dec-vt100 (own) | — | — | 61 | 57 | 2 | 0 | 0 | 2 | 0 | 0 |
+| dec-vt100 | 97.2% (70/72) | 100% (72/72) | 72 | 70 | 2 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt100 (own) | — | — | 61 | 59 | 2 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — | — | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — | — | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -2210,6 +2213,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T144405Z-9926`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?1;2c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level inferred from DA1 (not a declared claim): Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-21T073808Z-f43e`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`

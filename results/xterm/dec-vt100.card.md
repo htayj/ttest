@@ -23,8 +23,8 @@ This card covers 8 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](.
 | ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
 | ❔ not checked yet · *scaled glyph class: pass*<sub> · not counted: the runs did not measure every required step</sub> | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | ❔ not checked yet · *scaled glyph class: pass*<sub> · not counted: the runs did not measure every required step</sub> | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet · *scaled glyph class: pass*<sub> · not counted: the runs did not measure every required step</sub> | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet · *scaled glyph class: pass*<sub> · not counted: the runs did not measure every required step</sub> | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*Not all required rows were checked.* |
 | ❌ fail | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | 🚫 unsupported | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 | ✅ pass | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | A full reset makes a VT100 run its power-on self-test, and DEC's guide warns that characters arriving during it are thrown away. |
@@ -247,30 +247,26 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. A Z twice as wide, about halfway across the screen, means the row stayed wide.
 
-![A wide line drawn at normal width again on Native xterm in an isolated X11 window (test glyph)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
+![A wide line drawn at normal width again on Native xterm in an isolated X11 window (test demo)](../media/1f/1fe9caa5c41468ee8167c24cc56f5fac39224fdeeb77077382b750187f749234.png)
 
-![A wide line drawn at normal width again on Native xterm in an isolated X11 window (test glyph)](../media/44/448e371178be5cbc1a5f621711a44a96f3f730084ecb1253bb55c8917f132c80.png)
-
-![A wide line drawn at normal width again on Native xterm in an isolated X11 window (test glyph)](../media/fe/fe1055434dc59a690a8c4e4971957b979947649bf2634479a79448436b27b28a.png)
-
-![A wide line drawn at normal width again on Native xterm in an isolated X11 window (test glyph)](../media/d8/d89fae39f1c7c896962eafee0c5830805f0badf9266fc7d4107bc6887da29749.png)
-
-![A wide line drawn at normal width again on Native xterm in an isolated X11 window (test glyph)](../media/37/378c9e512ae6b294d8cf47b0f88f3f0f5b21359b67070956bb0985f971bfc74b.png)
+Screen measurements for test demo <img src="../media/1a/1a57610b90d08d52de2648d485a8ab296011cb42af04a9eaac78ef8d464762a7.png" alt="double-width line before restoring normal width" width="240">
 
 1 required case still lack a current result. This partial selection cannot establish a pass.
 
-- Test *glyph*: Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#glyph` ✅</sub>
+<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T074147Z-c0a7`, primary cold run of a paired acquisition, recorded 2026-11-24T07:41:47Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `28e079e6670eb43cd65f4e4e492f16ab96dafecf`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a6354282b29c1bd3341036dc983be109e9cc6539a9906d5b42b968a37849b995.
-- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#glyph`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
+- Run `2026-12-22T134508Z-56fe`, primary cold run of a paired acquisition, recorded 2026-12-22T13:45:08Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `74a865dbba78689cd1584a5899d4e81c18e34f0d`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a387bb028b902d43a41732ced6337ff355e1ba2bc2915588a5671e4ea32cf396.
+- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#demo`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
+- Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
+- Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -282,42 +278,26 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. Wide letters on row 5 mean the erase did not return the line to single width.
 
-![An erased wide line drawn at normal width again on Native xterm in an isolated X11 window (test ed-two)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
+![An erased wide line drawn at normal width again on Native xterm in an isolated X11 window (test demo)](../media/40/40d8ccd8096b001cdd996fbfaedbed0a92e174a64c4d60827487e3b3d183ea47.png)
 
-![An erased wide line drawn at normal width again on Native xterm in an isolated X11 window (test ed-two)](../media/20/207370b50f6df2d5ec8ebe3fc0f985066b46602c92c8e6d62324d3f6bfbfdc90.png)
+Screen measurements for test demo <img src="../media/de/de2ea22bb1b2e6bb1aa2cfd5f01493db0fe81b8231b18e1e22382793b9494450.png" alt="double-width line before restoring normal width" width="240">
 
-![An erased wide line drawn at normal width again on Native xterm in an isolated X11 window (test ed-two)](../media/fe/fe1055434dc59a690a8c4e4971957b979947649bf2634479a79448436b27b28a.png)
+2 required cases still lack a current result. This partial selection cannot establish a pass.
 
-![An erased wide line drawn at normal width again on Native xterm in an isolated X11 window (test ed-two)](../media/d8/d89fae39f1c7c896962eafee0c5830805f0badf9266fc7d4107bc6887da29749.png)
-
-![An erased wide line drawn at normal width again on Native xterm in an isolated X11 window (test ed-two)](../media/c7/c7944103b064176a1df5937267ca2ddcd2d37022aca766878d34cc4fd509f3ef.png)
-
-![An erased wide line drawn at normal width again on Native xterm in an isolated X11 window (test ed-zero-from-above)](../media/12/12bfab804d605b8a1b225dd364519ab07aa6bfdd845af495723a976ac8daeb81.png)
-
-![An erased wide line drawn at normal width again on Native xterm in an isolated X11 window (test ed-zero-from-above)](../media/20/207370b50f6df2d5ec8ebe3fc0f985066b46602c92c8e6d62324d3f6bfbfdc90.png)
-
-![An erased wide line drawn at normal width again on Native xterm in an isolated X11 window (test ed-zero-from-above)](../media/fe/fe1055434dc59a690a8c4e4971957b979947649bf2634479a79448436b27b28a.png)
-
-![An erased wide line drawn at normal width again on Native xterm in an isolated X11 window (test ed-zero-from-above)](../media/d8/d89fae39f1c7c896962eafee0c5830805f0badf9266fc7d4107bc6887da29749.png)
-
-![An erased wide line drawn at normal width again on Native xterm in an isolated X11 window (test ed-zero-from-above)](../media/c7/c7944103b064176a1df5937267ca2ddcd2d37022aca766878d34cc4fd509f3ef.png)
-
-1 required case still lack a current result. This partial selection cannot establish a pass.
-
-- Test *ed-two*: Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row.
-- Test *ed-zero-from-above*: Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#ed-two` ✅, `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above` ✅</sub>
+<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T074147Z-c0a7`, primary cold run of a paired acquisition, recorded 2026-11-24T07:41:47Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `28e079e6670eb43cd65f4e4e492f16ab96dafecf`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a6354282b29c1bd3341036dc983be109e9cc6539a9906d5b42b968a37849b995.
-- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-two`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
-- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
+- Run `2026-12-22T134508Z-56fe`, primary cold run of a paired acquisition, recorded 2026-12-22T13:45:08Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `74a865dbba78689cd1584a5899d4e81c18e34f0d`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a387bb028b902d43a41732ced6337ff355e1ba2bc2915588a5671e4ea32cf396.
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#demo`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
+- Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
+- Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -426,7 +406,7 @@ Each table has one row for the whole standard and one row per standard its behav
 
 The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
 
-The **scaled glyph class** row counts only the appearance checks on the eight UTF-8 xterm terminals, once per behaviour. Enlargement checks compare the letters with the pinned DejaVu Sans Mono drawn twice as wide, or twice as wide and tall. Restore checks first witness a double-width row and then compare its final letters with the normal-width font and an in-frame control. A match is pixel for pixel in this profile, not a claim about DEC hardware. It never counts as a prerequisite for another behaviour and never supports a behaviour's verified status.
+The **scaled glyph class** row counts calibrated xterm appearance checks once per behaviour. Enlargement checks compare the letters with the pinned DejaVu Sans Mono drawn twice as wide, or twice as wide and tall. On eight-bit xterm the runner first matches every capital letter to its normal-size reference at two positions. Restore checks first witness a double-width row and then compare its final letters with the normal-width font and an in-frame control. A match describes the pixels in this profile. It never counts as a prerequisite for another behaviour and never supports a behaviour's verified status.
 
 ### Measured set
 
@@ -454,6 +434,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T134508Z-56fe`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>41;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 4
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-12-19T221219Z-29f7`: single cold capture · no level limit · 4 behaviours
 - device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>41;412;0c`
@@ -491,23 +490,6 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-24T074147Z-c0a7`: primary cold run of a paired acquisition · no level limit · 2 behaviours
-- device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
-- secondary device attributes (DA2): `>41;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 4
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-11-24T073857Z-d3f7`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`

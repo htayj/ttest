@@ -2,7 +2,7 @@
 
 st running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 17 behaviours: 2 pass, 4 fail, 4 unsupported, 7 unobservable. Of the unobservable ones: 7 not checked yet.
+The newest results recorded outcomes for 17 behaviours: 2 pass, 4 fail, 5 unsupported, 6 unobservable. Of the unobservable ones: 6 not checked yet.
 
 <sub>Verification of the rules themselves: 1 verified; 12 awaiting re-verification; 4 draft.</sub>
 
@@ -21,7 +21,7 @@ This card covers 17 of the 273 behaviours in [xterm, the terminal (default VT420
 | ❌ fail | [Identifying as a VT420](#dec-vt100-reports-da1-vt100-parameters) | A VT420 answers a device-identification question with 64, followed by numbers for its optional features. |
 | ❌ fail | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside. |
 | ❔ not checked yet | [Switching between national and international alphabets](#dec-vt220-modes-decnrcm-is-a-mode) | VT220s can work with one of several national 7-bit alphabets, in which a few symbols are replaced by letters such as £, Ä or Ø, or with DEC's 8-bit multinational alphabet that has all of them at once.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
-| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| 🚫 unsupported | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing. |
 | ❌ fail | [Backspacing from the start of a line into the line above](#xterm-wrap-xtrevwrap-backspace-returns-to-wrapped-line) | When a long command wraps onto a second line, deleting characters with backspace must be able to go back up into the first line. |
 | ❔ not checked yet | [Asking to be told when the window gains or loses focus](#xterm-mouse-modes-focus-event-mode-is-stored) | A program can ask the terminal to tell it when the user switches to or away from the terminal window.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
 | ❔ not checked yet | [Asking for the keyboard setting through the general settings report](#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
@@ -194,7 +194,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-deccir-reports-character-protection"></a>
 
-## ❔ Asking whether saved-cursor text is protected from erasing
+## 🚫 Asking whether saved-cursor text is protected from erasing
 
 The full cursor report includes whether newly written text is protected from selective erasing. A program saving this report needs that flag to restore the protection correctly.
 
@@ -202,26 +202,24 @@ The full cursor report includes whether newly written text is protected from sel
 
 ![Asking whether saved-cursor text is protected from erasing on st in an isolated X11 window (test demo)](../media/da/daa63ed633ae37a2201891543461065da194b2cce577e07d7c1d5f011928eee3.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *on-and-off*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *on-and-off*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-character-protection/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-character-protection` · status draft · tests `dec-vt320/reports/deccir-reports-character-protection#on-and-off` ❔, `dec-vt320/reports/deccir-reports-character-protection#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-character-protection` · status draft · tests `dec-vt320/reports/deccir-reports-character-protection#on-and-off` 🚫, `dec-vt320/reports/deccir-reports-character-protection#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-20T071847Z-14ae`, single session with resets between cases, recorded 2026-12-20T07:18:47Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 72776cb61150c0da2f7c4738afa30890d3b2f896d847ac1fa51c86a3fb27fc36.
-- Note from test `dec-vt320/reports/deccir-reports-character-protection#on-and-off`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-character-protection#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/deccir-reports-character-protection#on-and-off`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-character-protection#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -602,10 +600,10 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-terminal | 20% (2/10) | 58.8% (10/17) | 17 | 2 | 4 | 0 | 4 | 7 | 0 | 0 |
+| xterm-terminal | 18.2% (2/11) | 64.7% (11/17) | 17 | 2 | 4 | 0 | 5 | 6 | 0 | 0 |
 | xterm-terminal (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt420 (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| dec-vt320 (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | dec-vt220 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt102 (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |

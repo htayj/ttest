@@ -2,7 +2,7 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT102 (decTerminalID 102), in an 80×24 window.
 
-The newest results recorded outcomes for 43 behaviours: 25 pass, 6 fail, 3 unsupported, 9 unobservable. Of the unobservable ones: 3 blocked by another check, 6 not checked yet.
+The newest results recorded outcomes for 43 behaviours: 29 pass, 6 fail, 3 unsupported, 5 unobservable. Of the unobservable ones: 3 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 2 verified; 1 verified-provisional; 32 awaiting re-verification; 8 draft.</sub>
 
@@ -30,10 +30,10 @@ This card covers 43 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Making room for characters leaves the cursor where it is](#dec-vt220-edit-ich-leaves-cursor-in-place) | A program can open a gap of blank spaces at the cursor, pushing the rest of the line to the right, and then type into the gap. |
 | ✅ pass | [Making room for "zero" characters makes room for one](#dec-vt220-edit-ich-zero-parameter-inserts-one) | When a program asks the terminal to open a gap of zero characters, DEC terminals treat the zero as one and open a one-character gap. |
-| ❔ not checked yet | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen.<br>*The recording does not show which cells were protected against erasure. The letters alone cannot establish that.* |
-| ❔ not checked yet | [Selective erase of a line spares protected text](#dec-vt220-erase-decsel-skips-protected-cells) | Like selective erase of the screen, but limited to the line the cursor is on: unprotected text on that line disappears, protected text on it stays, and other lines are not touched.<br>*The recording does not show which cells were protected against erasure. The letters alone cannot establish that.* |
+| ✅ pass | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. |
+| ✅ pass | [Selective erase of a line spares protected text](#dec-vt220-erase-decsel-skips-protected-cells) | Like selective erase of the screen, but limited to the line the cursor is on: unprotected text on that line disappears, protected text on it stays, and other lines are not touched. |
 | ✅ pass | [Ordinary erasing removes protected text too](#dec-vt220-erase-ed-and-el-ignore-protection) | Protecting text only shields it from the special "selective" erase. |
-| ❔ not checked yet | [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state) | When a program saves the cursor, the terminal also remembers whether text written next should be protected from selective erasing.<br>*It relies on “Selective erase of a line spares protected text”, which has not been decided on this terminal yet.* |
+| ✅ pass | [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state) | When a program saves the cursor, the terminal also remembers whether text written next should be protected from selective erasing. |
 | ✅ pass | [Selective erasing leaves the cursor where it is](#dec-vt220-erase-selective-erase-leaves-cursor-in-place) | Erasing parts of the screen must not move the cursor: a program that clears the rest of a form field expects to keep typing at the same place afterwards. |
 | ✅ pass | [Erasing a few characters leaves the cursor where it is](#dec-vt220-erase-ech-leaves-cursor-in-place) | A program can blank out a few characters starting at the cursor, for example to clear the old contents of a short field before typing new ones. |
 | ✅ pass | [Erasing "zero" characters erases one](#dec-vt220-erase-ech-zero-parameter-erases-one) | When a program asks to erase zero characters, DEC terminals treat the zero as one and erase the character at the cursor. |
@@ -55,7 +55,7 @@ This card covers 43 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [A soft reset undoes a scrolling region and relative addressing](#dec-vt220-reset-decstr-resets-origin-mode-and-margins) | Programs can fence off a band of rows as a scrolling region and tell the terminal to count cursor positions from the top of that band. |
 | ❌ fail | [A soft reset turns automatic wrapping off](#dec-vt220-reset-decstr-turns-autowrap-off) | With automatic wrapping off, text that reaches the right edge of the screen does not continue on the next line: each further character overwrites the last column. |
 | ✅ pass | [A soft reset switches typing over back on](#dec-vt220-reset-decstr-resets-insert-mode) | In insert mode, each new character pushes the rest of the line to the right; in the normal replace mode it simply overwrites what is there. |
-| ❔ not checked yet | [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on.<br>*It relies on “Selective erase of a line spares protected text”, which has not been decided on this terminal yet.* |
+| ✅ pass (animation not verified) | [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. |
 | ✅ pass | [A soft reset forgets a saved cursor position](#dec-vt220-reset-decstr-resets-saved-cursor) | A program can save the cursor position and later jump back to it. |
 | ✅ pass | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. |
 
@@ -196,9 +196,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T004318Z-95bc`, single cold capture, recorded 2026-12-21T00:43:18Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
+- Run `2026-12-22T141919Z-9b7a`, primary cold run of a paired acquisition, recorded 2026-12-22T14:19:19Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f07597314a34b1b23bc1ad9060d7a0c5667fcf25`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 22cea88a52c43aa2535f575fe8d94b36a6631af90de00bbfff96e7c45d58517a.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -331,11 +331,11 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](../media/94/949667f84d6415ea8c9758a28641be9fa89345f40b34bf5c3a915d0cf2f51ed1.png)
 
-Screen measurements for test relative-line <img src="../media/e4/e436a1aaa02d924c485dff0a78ab47224c2c339e9df4673f27ed39f584b3c740.png" alt="cursor on a space" width="240"> <img src="../media/75/752a889ad4efdee8907c7624b36c41715e6c6f2737430b21d099359645740ebb.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="before reading the screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="after reading the screen" width="240">
+Screen measurements for test relative-line <img src="../media/38/38e6211a85b1bc669be6098f3028bfc2b6026252c539a716a44d811c8586d342.png" alt="cursor on a space" width="240"> <img src="../media/26/26cdaa05ad306eb238a92ef8a70210b8cccaaa5a314e7151b3d33857abd39c00.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
 
-Screen measurements for test clamped-to-region <img src="../media/ac/ac859d80d9c0ac4b0e23f5cc6d29cc623297454ec5b8053474571a9ed8406497.png" alt="cursor on a space" width="240"> <img src="../media/75/75d010489737b8b5fe3f0497538aa451969b76921ecfbf1e033e31cb961062aa.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/0c/0c080d286dbd047a5e5d170723cc4a65ac5afc9cbe8d86ac4cdd75ef739059e0.png" alt="before reading the screen" width="240"> <img src="../media/0c/0c080d286dbd047a5e5d170723cc4a65ac5afc9cbe8d86ac4cdd75ef739059e0.png" alt="after reading the screen" width="240">
+Screen measurements for test clamped-to-region <img src="../media/fc/fc46d4782eb7866c4dcc89d4685053f34f13f168f37d1c8d4f3b45aeeaa542ff.png" alt="cursor on a space" width="240"> <img src="../media/c3/c3e10f2b5b75463268cc6a4a43ce1784416567286cc200b6ab29e4faa9bc14b0.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/80/80d6a75b6648cf4c40f88f39be8e8144d32a221dbb6caeeb88493d7b382bf882.png" alt="before reading the screen" width="240"> <img src="../media/80/80d6a75b6648cf4c40f88f39be8e8144d32a221dbb6caeeb88493d7b382bf882.png" alt="after reading the screen" width="240">
 
-Screen measurements for test demo <img src="../media/04/04e42aa5982c1b36c899e88ccc7d5cb39ab0a3f0f8774f5a6f210884d234625f.png" alt="cursor on a space" width="240"> <img src="../media/0e/0e53c800403b1c9def1d2dd55e8ff3b046ec17dfa1e27816b37e6ad5ba21dfe0.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/4a/4a79bea02dfdbc17378096537631528c9cfd99b2f4888ec4211e126180c9988e.png" alt="before reading the screen" width="240"> <img src="../media/4a/4a79bea02dfdbc17378096537631528c9cfd99b2f4888ec4211e126180c9988e.png" alt="after reading the screen" width="240">
+Screen measurements for test demo <img src="../media/5a/5af173084863c628411ada58d6b428ee49c1d7e5d261b5504e9a09a09bd48b4f.png" alt="cursor on a space" width="240"> <img src="../media/80/803b612d92a8fb40963ffc39065ece12bb6addbdc97c3abd2e69786ae02bacbb.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/31/31d4402ec7ac41988afe078b58bd68616205499ad61fde6a280876374e3f0385.png" alt="before reading the screen" width="240"> <img src="../media/31/31d4402ec7ac41988afe078b58bd68616205499ad61fde6a280876374e3f0385.png" alt="after reading the screen" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -347,9 +347,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T004318Z-95bc`, single cold capture, recorded 2026-12-21T00:43:18Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
+- Run `2026-12-22T141919Z-9b7a`, primary cold run of a paired acquisition, recorded 2026-12-22T14:19:19Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f07597314a34b1b23bc1ad9060d7a0c5667fcf25`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 22cea88a52c43aa2535f575fe8d94b36a6631af90de00bbfff96e7c45d58517a.
 - Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -393,13 +393,13 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](../media/6e/6eca16a6c9fb3f2fdeb6878ec804754879238a8c114975c01099768d1be1d074.png)
 
-Screen measurements for test home-of-region <img src="../media/40/40abc04b443cde2623620913c166d47c76bf14c8d681308129993e70f5108781.png" alt="cursor on a space" width="240"> <img src="../media/03/039fa39334e18324e936f23e5f3f2690ed0f6ae686952827489317a004a3dc05.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="before reading the screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="after reading the screen" width="240">
+Screen measurements for test home-of-region <img src="../media/29/29de1d51165a874747042260463de9d43ee697dd70770e1448c1b6ada05b6234.png" alt="cursor on a space" width="240"> <img src="../media/65/6518af5570377c00ba5da4272286fc71ed11c20c63fc3c94e942772c66fe34a5.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
 
-Screen measurements for test after-relative-motion <img src="../media/62/625fc45e5e726833b1902a157abdcf26d5085789534fdf7ef245797b3ce8203e.png" alt="cursor on a space" width="240"> <img src="../media/66/6640309c89eb089e297fd9ee14cf818961c126f7e432b0b5c827d568bf6ae0a8.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="before reading the screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="after reading the screen" width="240">
+Screen measurements for test after-relative-motion <img src="../media/8f/8f13b78bd19b395eb34e4b420d318ac7e84707cdd59423fad0c9be4504ea6733.png" alt="cursor on a space" width="240"> <img src="../media/54/549f277784ddf2f7b5c9ced3b373b7fb33da77fd2791bfabef85c7310d1b9164.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
 
-Screen measurements for test after-margin-clamp <img src="../media/83/838b01a587c2d4262a6c91ecb3416f6032b2de638f2159017ee320a38538103a.png" alt="cursor on a space" width="240"> <img src="../media/a7/a75a30feaffe240eaea940d062ec8fb409b457405ea361f05378d6e56ffd0a83.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="before reading the screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="after reading the screen" width="240">
+Screen measurements for test after-margin-clamp <img src="../media/80/80e4961afe0afb50f1a7e6f8db0694563a1c040a0f75db96986c603efa959c52.png" alt="cursor on a space" width="240"> <img src="../media/34/349d8c8bee2170721cb3d0a768c35c2ce8199a61862468ab4b127c4fb553ccf2.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
 
-Screen measurements for test demo <img src="../media/30/304fb2125cd9d54fa1aec6f0c851e6621e698840f45d0096d3fed0bc4a6cdc72.png" alt="cursor on a space" width="240"> <img src="../media/bb/bb44509f1eb1c8474dc6f2e0e781c622f728d5d2a3521b5feac70dfc0785058f.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/36/36eb8a7f3bacd36406e70935285c17ed35ccde30db910aafb9644be32ea60ae2.png" alt="before reading the screen" width="240"> <img src="../media/36/36eb8a7f3bacd36406e70935285c17ed35ccde30db910aafb9644be32ea60ae2.png" alt="after reading the screen" width="240">
+Screen measurements for test demo <img src="../media/ff/fff123f522f7006be9dbf512ed01f2bad353803c18e353815222e3f18204a6fb.png" alt="cursor on a space" width="240"> <img src="../media/a0/a08e6d016344e2fe2871a4d622651da3e47910b90fe02113bd995ed9d61e5440.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/61/61b4ed9dbf45d5257a57ac4159af33c3a7356931638d2c03decab6997097e876.png" alt="before reading the screen" width="240"> <img src="../media/61/61b4ed9dbf45d5257a57ac4159af33c3a7356931638d2c03decab6997097e876.png" alt="after reading the screen" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -411,9 +411,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T004318Z-95bc`, single cold capture, recorded 2026-12-21T00:43:18Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
+- Run `2026-12-22T141919Z-9b7a`, primary cold run of a paired acquisition, recorded 2026-12-22T14:19:19Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f07597314a34b1b23bc1ad9060d7a0c5667fcf25`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 22cea88a52c43aa2535f575fe8d94b36a6631af90de00bbfff96e7c45d58517a.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -506,7 +506,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-erase-decsed-skips-protected-cells"></a>
 
-## ❔ Selective erase of the screen spares protected text
+## ✅ Selective erase of the screen spares protected text
 
 A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. This lets a form-filling program clear the user's answers in one step while the labels stay on screen.
 
@@ -514,37 +514,30 @@ A program can mark text as protected as it writes it, for example the labels of 
 
 ![Selective erase of the screen spares protected text on xterm acting as a VT102 (test demo)](../media/43/434b57cc18a930fa0b21ff0a0e73d755807e412e7a92657552dd0dfaf1c01862.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *below*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
-- Test *above*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
-- Test *all*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
-- Test *demo*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/erase/decsed-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsed-skips-protected-cells#below` ❔, `dec-vt220/erase/decsed-skips-protected-cells#above` ❔, `dec-vt220/erase/decsed-skips-protected-cells#all` ❔, `dec-vt220/erase/decsed-skips-protected-cells#demo` ❔</sub>
+<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsed-skips-protected-cells#above` ✅, `dec-vt220/erase/decsed-skips-protected-cells#all` ✅, `dec-vt220/erase/decsed-skips-protected-cells#below` ✅, `dec-vt220/erase/decsed-skips-protected-cells#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114943Z-a9bc`, single session with resets between cases, recorded 2026-12-19T11:49:43Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#below`: screen print cannot show the protected attribute
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#above`: screen print cannot show the protected attribute
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#all`: screen print cannot show the protected attribute
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#demo`: screen print cannot show the protected attribute
+- Run `2026-12-22T122322Z-c260`, primary cold run of a paired acquisition, recorded 2026-12-22T12:23:22Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c9923a9fb210616513b7ec139338af0ff5cd1d07`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 868a62b09250d6b79182a83810d6dd0333c9cb1f7fa52d771c7ef42a7dde27fe.
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#above`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#all`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#below`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt220-erase-decsel-skips-protected-cells"></a>
 
-## ❔ Selective erase of a line spares protected text
+## ✅ Selective erase of a line spares protected text
 
 Like selective erase of the screen, but limited to the line the cursor is on: unprotected text on that line disappears, protected text on it stays, and other lines are not touched. A form-filling program uses it to clear one answer field without redrawing its label.
 
@@ -552,30 +545,23 @@ Like selective erase of the screen, but limited to the line the cursor is on: un
 
 ![Selective erase of a line spares protected text on xterm acting as a VT102 (test demo)](../media/a7/a706ba75ea6970e1e398c72e455ed39a6bd2409d683992ace7f6e396b7fd045f.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *to-end*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
-- Test *from-start*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
-- Test *whole-line*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
-- Test *demo*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/erase/decsel-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ❔, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ❔, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ❔, `dec-vt220/erase/decsel-skips-protected-cells#demo` ❔</sub>
+<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ✅, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ✅, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ✅, `dec-vt220/erase/decsel-skips-protected-cells#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114943Z-a9bc`, single session with resets between cases, recorded 2026-12-19T11:49:43Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: screen print cannot show the protected attribute
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: screen print cannot show the protected attribute
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: screen print cannot show the protected attribute
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: screen print cannot show the protected attribute
+- Run `2026-12-22T122322Z-c260`, primary cold run of a paired acquisition, recorded 2026-12-22T12:23:22Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c9923a9fb210616513b7ec139338af0ff5cd1d07`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 868a62b09250d6b79182a83810d6dd0333c9cb1f7fa52d771c7ef42a7dde27fe.
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -612,27 +598,31 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-erase-decsc-saves-protection-state"></a>
 
-## ❔ Saving the cursor also saves whether new text is protected
+## ✅ Saving the cursor also saves whether new text is protected
 
 When a program saves the cursor, the terminal also remembers whether text written next should be protected from selective erasing. Restoring the cursor brings that setting back, so a routine that saves the cursor, writes something elsewhere and restores it does not change how the main program's text is protected.
 
 **What you should see:** Two words were written after restoring a saved cursor: KEPT on row 6, where protection was on when the cursor was saved, and "gone" on row 8, where it was off. After a selective erase of both rows, row 6 must still read KEPT and row 8 must be empty. If KEPT vanished, restoring the cursor did not bring protection back; if "gone" is still there, restoring the cursor left protection switched on.
 
-*No screenshot was captured for this behaviour in this run.*
+![Saving the cursor also saves whether new text is protected on xterm acting as a VT102 (test demo)](../media/ec/ec021ee3880dbd7a9f0dd18d774e9acee7d86b6d399bf4d2007e35110b731d63.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Selective erase of a line spares protected text”](#dec-vt220-erase-decsel-skips-protected-cells), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/erase/decsc-saves-protection-state/README.md)
 
-<sub>`dec-vt220/erase/decsc-saves-protection-state` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsc-saves-protection-state#protection-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#erasable-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#demo` ❔</sub>
+<sub>`dec-vt220/erase/decsc-saves-protection-state` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsc-saves-protection-state#demo` ✅, `dec-vt220/erase/decsc-saves-protection-state#erasable-restored` ✅, `dec-vt220/erase/decsc-saves-protection-state#protection-restored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114943Z-a9bc`, single session with resets between cases, recorded 2026-12-19T11:49:43Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Run `2026-12-22T122322Z-c260`, primary cold run of a paired acquisition, recorded 2026-12-22T12:23:22Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c9923a9fb210616513b7ec139338af0ff5cd1d07`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 868a62b09250d6b79182a83810d6dd0333c9cb1f7fa52d771c7ef42a7dde27fe.
+- Note from test `dec-vt220/erase/decsc-saves-protection-state#demo`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsc-saves-protection-state#erasable-restored`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsc-saves-protection-state#protection-restored`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -764,9 +754,9 @@ A DEC terminal can be told to behave like an older model, or like its full self,
 
 **What went wrong**
 
-- Test *origin-mode*: expected the terminal to report the cursor at row 24, column 1; it reported row 6, column 1
-- Test *margins*: expected the terminal to report the cursor at row 11, column 1; it reported row 10, column 1
 - Test *demo*: expected the terminal to report the cursor at row 11, column 2; it reported row 6, column 2
+- Test *margins*: expected the terminal to report the cursor at row 11, column 1; it reported row 10, column 1
+- Test *origin-mode*: expected the terminal to report the cursor at row 24, column 1; it reported row 6, column 1
 
 2 behaviours on this card rely on this one and were not scored: [Asking for a compatibility level that does not exist changes nothing](#dec-vt220-level-decscl-ignores-unsupported-level), [In VT100 mode the soft reset is ignored](#dec-vt220-level-decstr-ignored-at-level-one).
 
@@ -774,16 +764,16 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/level/decscl-performs-soft-reset/README.md)
 
-<sub>`dec-vt220/level/decscl-performs-soft-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/decscl-performs-soft-reset#origin-mode` ❌, `dec-vt220/level/decscl-performs-soft-reset#margins` ❌, `dec-vt220/level/decscl-performs-soft-reset#demo` ❌</sub>
+<sub>`dec-vt220/level/decscl-performs-soft-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/decscl-performs-soft-reset#demo` ❌, `dec-vt220/level/decscl-performs-soft-reset#margins` ❌, `dec-vt220/level/decscl-performs-soft-reset#origin-mode` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T221955Z-0332`, single cold capture, recorded 2026-12-19T22:19:55Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dadd2b8e4801c06992cacb724812cfa070b3c38ab1db365f2c26d4f84616cdd3.
-- Note from test `dec-vt220/level/decscl-performs-soft-reset#origin-mode`: reprobed after DECSCL: level 1
-- Note from test `dec-vt220/level/decscl-performs-soft-reset#margins`: reprobed after DECSCL: level 1
+- Run `2026-12-22T141919Z-9b7a`, primary cold run of a paired acquisition, recorded 2026-12-22T14:19:19Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f07597314a34b1b23bc1ad9060d7a0c5667fcf25`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 22cea88a52c43aa2535f575fe8d94b36a6631af90de00bbfff96e7c45d58517a.
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#demo`: reprobed after DECSCL: level 1
+- Note from test `dec-vt220/level/decscl-performs-soft-reset#margins`: reprobed after DECSCL: level 1
+- Note from test `dec-vt220/level/decscl-performs-soft-reset#origin-mode`: reprobed after DECSCL: level 1
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1306,27 +1296,33 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-reset-decstr-resets-character-attributes"></a>
 
-## ❔ A soft reset makes new text plain and erasable again
+## ✅ (animation not verified) A soft reset makes new text plain and erasable again
 
 Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. A soft reset must switch both off, so text written after it looks plain and can be erased.
 
 **What you should see:** The word BLINKING on row 14 was written before the soft reset and flashes on and off. Row 6, written after the reset, reads "This line must be plain, not in reverse video." in ordinary, steady characters. Row 8 has been selectively erased and is empty. The reset must clear styles for new text, not change the blinking text already drawn.
 
-*No screenshot was captured for this behaviour in this run.*
+![A soft reset makes new text plain and erasable again on xterm acting as a VT102 (test demo)](../media/32/326535de7b7e91e45ad0861c10cba41e837122e5601ffd3456bd461c8a270606.gif)
 
-**Why this could not be scored**
+*No change seen during 4.1 seconds (target region).*
 
-It depends on [“Selective erase of a line spares protected text”](#dec-vt220-erase-decsel-skips-protected-cells), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-attributes/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · tests `dec-vt220/reset/decstr-resets-character-attributes#protection` ❔, `dec-vt220/reset/decstr-resets-character-attributes#rendition` ❔, `dec-vt220/reset/decstr-resets-character-attributes#demo` ❔</sub>
+<sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · tests `dec-vt220/reset/decstr-resets-character-attributes#demo` ✅, `dec-vt220/reset/decstr-resets-character-attributes#protection` ✅, `dec-vt220/reset/decstr-resets-character-attributes#rendition` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114943Z-a9bc`, single session with resets between cases, recorded 2026-12-19T11:49:43Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c39deef1fd55494e101df82f49bc102af0fcaa60a62551885afbcd2ac2fbf56d.
+- Run `2026-12-22T122322Z-c260`, primary cold run of a paired acquisition, recorded 2026-12-22T12:23:22Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c9923a9fb210616513b7ec139338af0ff5cd1d07`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 868a62b09250d6b79182a83810d6dd0333c9cb1f7fa52d771c7ef42a7dde27fe.
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#demo`: Readback: printed screen contents
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#protection`: Readback: printed screen contents
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#rendition`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1436,8 +1432,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 73.5% (25/34) | 79.1% (34/43) | 43 | 25 | 6 | 0 | 3 | 9 | 0 | 0 |
-| dec-vt220 (own) | 59.1% (13/22) | 71.0% (22/31) | 31 | 13 | 6 | 0 | 3 | 9 | 0 | 0 |
+| dec-vt220 | 76.3% (29/38) | 88.4% (38/43) | 43 | 29 | 6 | 0 | 3 | 5 | 0 | 0 |
+| dec-vt220 (own) | 65.4% (17/26) | 83.9% (26/31) | 31 | 17 | 6 | 0 | 3 | 5 | 0 | 0 |
 | dec-vt100 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1447,8 +1443,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
-| L2 dec-vt220 (not claimed on the wire) | 62.5% (15/24) | 72.7% (24/33) | 33 | 15 | 6 | 0 | 3 | 9 | 0 | 0 |
-| cumulative L1–L2 | 73.5% (25/34) | 79.1% (34/43) | 43 | 25 | 6 | 0 | 3 | 9 | 0 | 0 |
+| L2 dec-vt220 (not claimed on the wire) | 67.9% (19/28) | 84.8% (28/33) | 33 | 19 | 6 | 0 | 3 | 5 | 0 | 0 |
+| cumulative L1–L2 | 76.3% (29/38) | 88.4% (38/43) | 43 | 29 | 6 | 0 | 3 | 5 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1474,6 +1470,43 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T141919Z-9b7a`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-22T122322Z-c260`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- : `:xterm-412`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For plain text protection checks, ttest prints the same letters before, during and after changing their protection flags. On xterm 412 an extra reset before an otherwise plain letter identifies its stored flag. The text remaining after an erase is checked separately.
 - Run `2026-12-21T070340Z-11cc`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
@@ -1496,24 +1529,6 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For these xterm character checks, ttest reads the visible rows from a private screen print. It verifies literal UTF-8 line-drawing characters and a pound sign against plain ASCII, then checks a cleared screen.
 - For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
-- Run `2026-12-21T004318Z-95bc`: single cold capture · no level limit · 3 behaviours
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
-- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-20T023838Z-f640`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
@@ -1533,7 +1548,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
-- Run `2026-12-19T221955Z-0332`: single cold capture · no level limit · 7 behaviours
+- Run `2026-12-19T221955Z-0332`: single cold capture · no level limit · 6 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -1551,7 +1566,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T114943Z-a9bc`: single session with resets between cases · no level limit · 30 behaviours
+- Run `2026-12-19T114943Z-a9bc`: single session with resets between cases · no level limit · 26 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`

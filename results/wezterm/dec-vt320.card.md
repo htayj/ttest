@@ -2,7 +2,7 @@
 
 WezTerm running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 31 behaviours: 13 pass, 6 fail, 3 unsupported, 9 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 3 blocked by another check, 6 not checked yet.
+The newest results counted 31 behaviours: 13 pass, 6 fail, 8 unsupported, 4 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 3 blocked by another check, 1 not checked yet.
 
 <sub>Verification of the rules themselves: 5 verified; 22 awaiting re-verification; 4 draft; 1 disputed.</sub>
 
@@ -38,14 +38,14 @@ This card covers 31 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../lib
 | 🚫 unsupported | [Asking whether new text is protected from erasing](#dec-vt320-reports-decrqss-reports-character-protection) | A program can mark the text it writes as protected, so that a special kind of erase leaves it alone; forms use this to keep their labels while the filled-in fields are cleared. |
 | ✅ pass | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value. |
 | ❌ fail<sub> · not counted: the rule itself is disputed or unsettled</sub> | [The first digit of a settings report says whether the question made sense](#dec-vt320-reports-decrpss-valid-flag-is-zero) | Every answer to a settings question starts with a digit saying whether the question was understood. |
-| ❔ not checked yet | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| 🚫 unsupported | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags. |
 | ❔ not checked yet | [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character.<br>*The test had no available reader for this report. It did not send a presentation state (DECRQPSR) request.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
-| ❔ not checked yet | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops.<br>*The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.* |
+| 🚫 unsupported | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours. |
+| 🚫 unsupported | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them. |
+| 🚫 unsupported | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops. |
 | ❌ fail | [Putting back a saved list of tab stops](#dec-vt320-reports-decrsps-restores-tab-stops) | A program that has asked for the list of tab stops can later send the same list back, and the terminal sets exactly those stops again. |
 | 🚫 unsupported | [Asking which set of accented letters the user prefers](#dec-vt320-reports-decrqupss-reports-supplemental-set) | A VT320 has two extra character sets for accented letters and symbols, DEC's own and the international Latin-1 set; the user picks one in the terminal's settings, and DEC's is the factory choice. |
-| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| 🚫 unsupported | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing. |
 
 <a id="ecma-48-cursor-cup"></a>
 
@@ -742,7 +742,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-deccir-reports-cursor-position"></a>
 
-## ❔ Asking for the saved-cursor details: the position
+## 🚫 Asking for the saved-cursor details: the position
 
 Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags. A program uses it to save that state and restore it later. This behaviour checks the position part of the report.
 
@@ -750,28 +750,26 @@ Besides the ordinary "where is the cursor" question, a VT320 can send a fuller r
 
 ![Asking for the saved-cursor details: the position on WezTerm in an isolated X11 window (test demo)](../media/44/44d27706905de46e68013e185f9cd9abf7c0cc7633a07dcce216e75a41c074af.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *mid-screen*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *bottom-right*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *mid-screen*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *bottom-right*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *demo*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-cursor-position/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-cursor-position` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-cursor-position#mid-screen` ❔, `dec-vt320/reports/deccir-reports-cursor-position#bottom-right` ❔, `dec-vt320/reports/deccir-reports-cursor-position#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-cursor-position` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-cursor-position#mid-screen` 🚫, `dec-vt320/reports/deccir-reports-cursor-position#bottom-right` 🚫, `dec-vt320/reports/deccir-reports-cursor-position#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T213723Z-13fd`, single cold capture, recorded 2026-12-19T21:37:23Z.
 - Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 953d01faab3ecbea16465a154deb2291140e7cee1fa87c42764a8d87272bec37.
-- Note from test `dec-vt320/reports/deccir-reports-cursor-position#mid-screen`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-cursor-position#bottom-right`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-cursor-position#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/deccir-reports-cursor-position#mid-screen`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-cursor-position#bottom-right`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-cursor-position#demo`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -818,7 +816,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-deccir-reports-graphic-rendition"></a>
 
-## ❔ Asking for the saved-cursor details: the text style
+## 🚫 Asking for the saved-cursor details: the text style
 
 The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours. A program that saves the cursor through this report and later restores it needs these styles reported correctly, or the text it writes afterwards changes appearance.
 
@@ -826,37 +824,35 @@ The fuller cursor report also says which text styles are switched on for writing
 
 ![Asking for the saved-cursor details: the text style on WezTerm in an isolated X11 window (test demo)](../media/1f/1f15bb4d8e723eab37ee56e31b4e56954e3cdea6c9a34e44d74c90043358c719.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *bold-underline*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *blink-reverse*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *normal*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *bold-underline*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *blink-reverse*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *normal*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *demo*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-graphic-rendition/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-graphic-rendition#bold-underline` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#blink-reverse` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#normal` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-graphic-rendition#bold-underline` 🚫, `dec-vt320/reports/deccir-reports-graphic-rendition#blink-reverse` 🚫, `dec-vt320/reports/deccir-reports-graphic-rendition#normal` 🚫, `dec-vt320/reports/deccir-reports-graphic-rendition#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T141526Z-647f`, single session with resets between cases, recorded 2026-12-19T14:15:26Z.
 - Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment eb9eb5cc33205a0aa29f2c9aace89e173c0208067a6b026a86eb5f3605c6e57d.
-- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#bold-underline`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#blink-reverse`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#normal`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#bold-underline`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#blink-reverse`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#normal`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#demo`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-deccir-reports-character-sets"></a>
 
-## ❔ Asking for the saved-cursor details: the character sets
+## 🚫 Asking for the saved-cursor details: the character sets
 
 A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them. The fuller cursor report says which sets are loaded and which one is in use, so a program can put them back after borrowing the line-drawing set.
 
@@ -864,33 +860,31 @@ A terminal keeps up to four character sets loaded, such as ordinary letters and 
 
 ![Asking for the saved-cursor details: the character sets on WezTerm in an isolated X11 window (test demo)](../media/b1/b1657c56ed72321af713328731d0ce44bbc6e3410af06aa1ab17803bd73992be.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *g1-line-drawing*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *g1-line-drawing*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *demo*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-character-sets/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-character-sets` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-character-sets#g1-line-drawing` ❔, `dec-vt320/reports/deccir-reports-character-sets#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-character-sets` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-character-sets#g1-line-drawing` 🚫, `dec-vt320/reports/deccir-reports-character-sets#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T141526Z-647f`, single session with resets between cases, recorded 2026-12-19T14:15:26Z.
 - Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment eb9eb5cc33205a0aa29f2c9aace89e173c0208067a6b026a86eb5f3605c6e57d.
-- Note from test `dec-vt320/reports/deccir-reports-character-sets#g1-line-drawing`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-character-sets#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/deccir-reports-character-sets#g1-line-drawing`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-character-sets#demo`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-dectabsr-lists-tab-stops"></a>
 
-## ❔ Asking where the tab stops are
+## 🚫 Asking where the tab stops are
 
 The tab key moves the cursor to the next tab stop, and a program can set and clear those stops. It can also ask the terminal for the list of stops, so it can set its own for a table and put the original ones back afterwards.
 
@@ -898,28 +892,26 @@ The tab key moves the cursor to the next tab stop, and a program can set and cle
 
 ![Asking where the tab stops are on WezTerm in an isolated X11 window (test demo)](../media/a3/a3a6fc62f49f444b7a1aebb399e12d807efbede4ff6bd57f977981c0472fccaa.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *three-stops*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
-- Test *none*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
+- Test *three-stops*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
+- Test *none*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
+- Test *demo*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/dectabsr-lists-tab-stops/README.md)
 
-<sub>`dec-vt320/reports/dectabsr-lists-tab-stops` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/dectabsr-lists-tab-stops#three-stops` ❔, `dec-vt320/reports/dectabsr-lists-tab-stops#none` ❔, `dec-vt320/reports/dectabsr-lists-tab-stops#demo` ❔</sub>
+<sub>`dec-vt320/reports/dectabsr-lists-tab-stops` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/dectabsr-lists-tab-stops#three-stops` 🚫, `dec-vt320/reports/dectabsr-lists-tab-stops#none` 🚫, `dec-vt320/reports/dectabsr-lists-tab-stops#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T213723Z-13fd`, single cold capture, recorded 2026-12-19T21:37:23Z.
 - Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 953d01faab3ecbea16465a154deb2291140e7cee1fa87c42764a8d87272bec37.
-- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#three-stops`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#none`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#three-stops`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
+- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#none`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
+- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#demo`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -993,7 +985,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-deccir-reports-character-protection"></a>
 
-## ❔ Asking whether saved-cursor text is protected from erasing
+## 🚫 Asking whether saved-cursor text is protected from erasing
 
 The full cursor report includes whether newly written text is protected from selective erasing. A program saving this report needs that flag to restore the protection correctly.
 
@@ -1001,26 +993,24 @@ The full cursor report includes whether newly written text is protected from sel
 
 ![Asking whether saved-cursor text is protected from erasing on WezTerm in an isolated X11 window (test demo)](../media/af/af39cb3deb66f7ea697bb727da960743138995ec154d201d756a80bc9f75eecf.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *on-and-off*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *on-and-off*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *demo*: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-character-protection/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-character-protection` · status draft · tests `dec-vt320/reports/deccir-reports-character-protection#on-and-off` ❔, `dec-vt320/reports/deccir-reports-character-protection#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-character-protection` · status draft · tests `dec-vt320/reports/deccir-reports-character-protection#on-and-off` 🚫, `dec-vt320/reports/deccir-reports-character-protection#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T141526Z-647f`, single session with resets between cases, recorded 2026-12-19T14:15:26Z.
 - Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment eb9eb5cc33205a0aa29f2c9aace89e173c0208067a6b026a86eb5f3605c6e57d.
-- Note from test `dec-vt320/reports/deccir-reports-character-protection#on-and-off`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-character-protection#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/deccir-reports-character-protection#on-and-off`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-character-protection#demo`: This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1045,8 +1035,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt320 | 59.1% (13/22) | 71.0% (22/31) | 31 | 13 | 6 | 0 | 3 | 9 | 0 | 0 |
-| dec-vt320 (own) | 41.7% (5/12) | 57.1% (12/21) | 21 | 5 | 4 | 0 | 3 | 9 | 0 | 0 |
+| dec-vt320 | 48.1% (13/27) | 87.1% (27/31) | 31 | 13 | 6 | 0 | 8 | 4 | 0 | 0 |
+| dec-vt320 (own) | 29.4% (5/17) | 81.0% (17/21) | 21 | 5 | 4 | 0 | 8 | 4 | 0 | 0 |
 | dec-vt220 (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | — (4/5, n<10) | 100% (5/5) | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1057,8 +1047,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 80% (8/10) | 100% (10/10) | 10 | 8 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| L3 dec-vt320 | 45.5% (5/11) | 55% (11/20) | 20 | 5 | 3 | 0 | 3 | 9 | 0 | 0 |
-| cumulative L1–L3 | 59.1% (13/22) | 71.0% (22/31) | 31 | 13 | 6 | 0 | 3 | 9 | 0 | 0 |
+| L3 dec-vt320 | 31.3% (5/16) | 80% (16/20) | 20 | 5 | 3 | 0 | 8 | 4 | 0 | 0 |
+| cumulative L1–L3 | 48.1% (13/27) | 87.1% (27/31) | 31 | 13 | 6 | 0 | 8 | 4 | 0 | 0 |
 
 ### Verified-only set
 

@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results counted 29 behaviours: 9 pass, 3 fail, 1 unsupported, 16 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 2 blocked by another check, 14 not checked yet.
+The newest results counted 29 behaviours: 9 pass, 3 fail, 15 unsupported, 2 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 2 blocked by another check.
 
 <sub>Verification of the rules themselves: 5 verified; 20 awaiting re-verification; 4 draft; 1 disputed.</sub>
 
@@ -28,23 +28,23 @@ This card covers 29 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../lib
 | ❌ fail | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
 | ⏸️ blocked by another check | [In VT100 mode the newer questions go unanswered](#dec-vt320-level-decscl-sixty-one-drops-vt300-reports), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level) | Not scored: they rely on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal. |
 | ❌ fail | [Two ways to switch the keypad](#dec-vt320-keyboard-decnkm-selects-keypad-encoding) | The numeric-keypad mode selects the same application and numeric reports as the older keypad commands. |
-| ❔ not checked yet | [Asking whether a standard switch is on or off](#dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset) | Terminals have on/off switches called modes; insert mode, for example, makes new text push the rest of the line to the right instead of writing over it.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
-| ❔ not checked yet | [Asking whether one of DEC's own switches is on or off](#dec-vt320-reports-decrqm-dec-mode-reports-set-or-reset) | Besides the standard switches, DEC terminals have switches of their own, such as automatic wrapping at the end of a line and origin mode, which makes cursor positions count from the top of a scrolling area.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
-| ❔ not checked yet | [Asking about a switch the terminal does not have](#dec-vt320-reports-decrqm-unknown-mode-answers-zero) | When a program asks about a switch the terminal has never heard of, the terminal should still answer, saying it does not know that switch.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
-| ❔ not checked yet | [A switch the terminal cannot turn on says it is fixed off](#dec-vt320-reports-decrqm-hem-answers-permanently-reset) | Some standard switches describe features a terminal does not have.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
-| ❔ not checked yet | [Asking where the scrolling area is](#dec-vt320-reports-decrqss-reports-top-and-bottom-margins) | A program can fence off part of the screen as a scrolling area, so that text scrolls inside it while the lines above and below stay put.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
-| ❔ not checked yet | [Asking which text style is switched on](#dec-vt320-reports-decrqss-reports-graphic-rendition) | Text can be written bold, underlined, blinking or in reverse colours, and these styles stay on until switched off.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
-| ❔ not checked yet | [Asking whether new text is protected from erasing](#dec-vt320-reports-decrqss-reports-character-protection) | A program can mark the text it writes as protected, so that a special kind of erase leaves it alone; forms use this to keep their labels while the filled-in fields are cleared.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
-| ❔ not checked yet | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
+| 🚫 unsupported | [Asking whether a standard switch is on or off](#dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset) | Terminals have on/off switches called modes; insert mode, for example, makes new text push the rest of the line to the right instead of writing over it. |
+| 🚫 unsupported | [Asking whether one of DEC's own switches is on or off](#dec-vt320-reports-decrqm-dec-mode-reports-set-or-reset) | Besides the standard switches, DEC terminals have switches of their own, such as automatic wrapping at the end of a line and origin mode, which makes cursor positions count from the top of a scrolling area. |
+| 🚫 unsupported | [Asking about a switch the terminal does not have](#dec-vt320-reports-decrqm-unknown-mode-answers-zero) | When a program asks about a switch the terminal has never heard of, the terminal should still answer, saying it does not know that switch. |
+| 🚫 unsupported | [A switch the terminal cannot turn on says it is fixed off](#dec-vt320-reports-decrqm-hem-answers-permanently-reset) | Some standard switches describe features a terminal does not have. |
+| 🚫 unsupported | [Asking where the scrolling area is](#dec-vt320-reports-decrqss-reports-top-and-bottom-margins) | A program can fence off part of the screen as a scrolling area, so that text scrolls inside it while the lines above and below stay put. |
+| 🚫 unsupported | [Asking which text style is switched on](#dec-vt320-reports-decrqss-reports-graphic-rendition) | Text can be written bold, underlined, blinking or in reverse colours, and these styles stay on until switched off. |
+| 🚫 unsupported | [Asking whether new text is protected from erasing](#dec-vt320-reports-decrqss-reports-character-protection) | A program can mark the text it writes as protected, so that a special kind of erase leaves it alone; forms use this to keep their labels while the filled-in fields are cleared. |
+| 🚫 unsupported | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value. |
 | 🚫 unsupported<sub> · not counted: the rule itself is disputed or unsettled</sub> | [The first digit of a settings report says whether the question made sense](#dec-vt320-reports-decrpss-valid-flag-is-zero) | Every answer to a settings question starts with a digit saying whether the question was understood. |
-| ❔ not checked yet | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
-| ❔ not checked yet | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops.<br>*The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.* |
+| 🚫 unsupported | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags. |
+| 🚫 unsupported | [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character. |
+| 🚫 unsupported | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours. |
+| 🚫 unsupported | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them. |
+| 🚫 unsupported | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops. |
 | ❌ fail | [Putting back a saved list of tab stops](#dec-vt320-reports-decrsps-restores-tab-stops) | A program that has asked for the list of tab stops can later send the same list back, and the terminal sets exactly those stops again. |
 | 🚫 unsupported | [Asking which set of accented letters the user prefers](#dec-vt320-reports-decrqupss-reports-supplemental-set) | A VT320 has two extra character sets for accented letters and symbols, DEC's own and the international Latin-1 set; the user picks one in the terminal's settings, and DEC's is the factory choice. |
-| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| 🚫 unsupported | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing. |
 
 <a id="ecma-48-cursor-cup"></a>
 
@@ -401,7 +401,7 @@ It depends on [“Choosing a compatibility level also tidies up the terminal”]
 
 <a id="dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset"></a>
 
-## ❔ Asking whether a standard switch is on or off
+## 🚫 Asking whether a standard switch is on or off
 
 Terminals have on/off switches called modes; insert mode, for example, makes new text push the rest of the line to the right instead of writing over it. A program can ask whether such a switch is on, so that it can change it for a while and afterwards put it back exactly as it found it.
 
@@ -409,35 +409,33 @@ Terminals have on/off switches called modes; insert mode, for example, makes new
 
 ![Asking whether a standard switch is on or off on Genuine VT100 firmware (emulated) (test demo)](../media/fb/fbfbf6d4b0df11c04830438db936136775972bbe68a89edad51288e966f927a2.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *irm*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
-- Test *lnm*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *irm*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Test *lnm*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset/README.md)
 
-<sub>`dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#irm` ❔, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#lnm` ❔, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#irm` 🚫, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#lnm` 🚫, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-20T020434Z-0c9b`, single cold capture, recorded 2026-12-20T02:04:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#irm`: DECRQM not answered
-- Note from test `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#lnm`: DECRQM not answered
-- Note from test `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#demo`: DECRQM not answered
+- Note from test `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#irm`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#lnm`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-decrqm-dec-mode-reports-set-or-reset"></a>
 
-## ❔ Asking whether one of DEC's own switches is on or off
+## 🚫 Asking whether one of DEC's own switches is on or off
 
 Besides the standard switches, DEC terminals have switches of their own, such as automatic wrapping at the end of a line and origin mode, which makes cursor positions count from the top of a scrolling area. A program can ask whether each is on, so that it can restore the terminal exactly as it found it when it finishes.
 
@@ -445,35 +443,33 @@ Besides the standard switches, DEC terminals have switches of their own, such as
 
 ![Asking whether one of DEC's own switches is on or off on Genuine VT100 firmware (emulated) (test demo)](../media/2c/2c6a4b89ead3c9b52bc91b16000f5cfc83a31968274d0a108335adeef9a6bdc8.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *decom*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
-- Test *decawm*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *decom*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Test *decawm*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset/README.md)
 
-<sub>`dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decom` ❔, `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decawm` ❔, `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decom` 🚫, `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decawm` 🚫, `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-20T020434Z-0c9b`, single cold capture, recorded 2026-12-20T02:04:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decom`: DECRQM not answered
-- Note from test `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decawm`: DECRQM not answered
-- Note from test `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#demo`: DECRQM not answered
+- Note from test `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decom`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decawm`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-decrqm-unknown-mode-answers-zero"></a>
 
-## ❔ Asking about a switch the terminal does not have
+## 🚫 Asking about a switch the terminal does not have
 
 When a program asks about a switch the terminal has never heard of, the terminal should still answer, saying it does not know that switch. Programs use this to find out which switches exist, and a terminal that stays silent leaves them waiting for an answer that never comes.
 
@@ -481,35 +477,33 @@ When a program asks about a switch the terminal has never heard of, the terminal
 
 ![Asking about a switch the terminal does not have on Genuine VT100 firmware (emulated) (test demo)](../media/87/87fa8cd1ef00dd4d88d8406208e3bc0dc0a517b37f9237de85b87d041f4fb315.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *ansi*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
-- Test *dec*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *ansi*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Test *dec*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqm-unknown-mode-answers-zero/README.md)
 
-<sub>`dec-vt320/reports/decrqm-unknown-mode-answers-zero` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-unknown-mode-answers-zero#ansi` ❔, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#dec` ❔, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqm-unknown-mode-answers-zero` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-unknown-mode-answers-zero#ansi` 🚫, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#dec` 🚫, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T153101Z-cdbd`, single session with resets between cases, recorded 2026-12-19T15:31:01Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt320/reports/decrqm-unknown-mode-answers-zero#ansi`: DECRQM not answered
-- Note from test `dec-vt320/reports/decrqm-unknown-mode-answers-zero#dec`: DECRQM not answered
-- Note from test `dec-vt320/reports/decrqm-unknown-mode-answers-zero#demo`: DECRQM not answered
+- Note from test `dec-vt320/reports/decrqm-unknown-mode-answers-zero#ansi`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqm-unknown-mode-answers-zero#dec`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqm-unknown-mode-answers-zero#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-decrqm-hem-answers-permanently-reset"></a>
 
-## ❔ A switch the terminal cannot turn on says it is fixed off
+## 🚫 A switch the terminal cannot turn on says it is fixed off
 
 Some standard switches describe features a terminal does not have. Asked about such a switch, the terminal should say it is off and cannot be turned on, rather than just "off", so a program knows there is no point trying. The VT320 answers this way for switch number 10, which would change the direction in which inserted characters push the rest of the line.
 
@@ -517,35 +511,33 @@ Some standard switches describe features a terminal does not have. Asked about s
 
 ![A switch the terminal cannot turn on says it is fixed off on Genuine VT100 firmware (emulated) (test demo)](../media/e0/e01bc5136c8916c9c51c3449c4f2971bbbc69219ee3ee1a58217b3008a8f209b.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *asked*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
-- Test *after-set*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *asked*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Test *after-set*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqm-hem-answers-permanently-reset/README.md)
 
-<sub>`dec-vt320/reports/decrqm-hem-answers-permanently-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-hem-answers-permanently-reset#asked` ❔, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#after-set` ❔, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqm-hem-answers-permanently-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-hem-answers-permanently-reset#asked` 🚫, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#after-set` 🚫, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T153101Z-cdbd`, single session with resets between cases, recorded 2026-12-19T15:31:01Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt320/reports/decrqm-hem-answers-permanently-reset#asked`: DECRQM not answered
-- Note from test `dec-vt320/reports/decrqm-hem-answers-permanently-reset#after-set`: DECRQM not answered
-- Note from test `dec-vt320/reports/decrqm-hem-answers-permanently-reset#demo`: DECRQM not answered
+- Note from test `dec-vt320/reports/decrqm-hem-answers-permanently-reset#asked`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqm-hem-answers-permanently-reset#after-set`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqm-hem-answers-permanently-reset#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-decrqss-reports-top-and-bottom-margins"></a>
 
-## ❔ Asking where the scrolling area is
+## 🚫 Asking where the scrolling area is
 
 A program can fence off part of the screen as a scrolling area, so that text scrolls inside it while the lines above and below stay put. It can also ask the terminal where that area currently is, which lets it borrow the screen, change the area, and put it back afterwards.
 
@@ -553,35 +545,33 @@ A program can fence off part of the screen as a scrolling area, so that text scr
 
 ![Asking where the scrolling area is on Genuine VT100 firmware (emulated) (test demo)](../media/9e/9ec19fde3ffc389c402a4d01d34e97b4cf840bc8b2f92bc7b2625d718546276a.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *three-to-ten*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
-- Test *five-to-twenty*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *three-to-ten*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Test *five-to-twenty*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-top-and-bottom-margins/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-top-and-bottom-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#three-to-ten` ❔, `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#five-to-twenty` ❔, `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqss-reports-top-and-bottom-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#three-to-ten` 🚫, `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#five-to-twenty` 🚫, `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T190257Z-fe0b`, single cold capture, recorded 2026-12-19T19:02:57Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 6060471867d4b06b65b8725d434b01316f24b9305c0bbd2ec7f812847f75f86f.
-- Note from test `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#three-to-ten`: DECRQSS not answered
-- Note from test `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#five-to-twenty`: DECRQSS not answered
-- Note from test `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#demo`: DECRQSS not answered
+- Note from test `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#three-to-ten`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#five-to-twenty`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-decrqss-reports-graphic-rendition"></a>
 
-## ❔ Asking which text style is switched on
+## 🚫 Asking which text style is switched on
 
 Text can be written bold, underlined, blinking or in reverse colours, and these styles stay on until switched off. A program can ask which styles are on at the moment, so that it can write something in its own style and then return to the one that was in use.
 
@@ -589,30 +579,28 @@ Text can be written bold, underlined, blinking or in reverse colours, and these 
 
 ![Asking which text style is switched on on Genuine VT100 firmware (emulated) (test demo)](../media/a9/a9495f198b90e755b7697c9b537927cd15202d1157188bda7e966dcb181fe8f3.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *bold-underline-reverse*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
-- Test *blink*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
-- Test *normal*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *bold-underline-reverse*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Test *blink*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Test *normal*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-graphic-rendition/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-graphic-rendition#bold-underline-reverse` ❔, `dec-vt320/reports/decrqss-reports-graphic-rendition#blink` ❔, `dec-vt320/reports/decrqss-reports-graphic-rendition#normal` ❔, `dec-vt320/reports/decrqss-reports-graphic-rendition#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqss-reports-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-graphic-rendition#bold-underline-reverse` 🚫, `dec-vt320/reports/decrqss-reports-graphic-rendition#blink` 🚫, `dec-vt320/reports/decrqss-reports-graphic-rendition#normal` 🚫, `dec-vt320/reports/decrqss-reports-graphic-rendition#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T190257Z-fe0b`, single cold capture, recorded 2026-12-19T19:02:57Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 6060471867d4b06b65b8725d434b01316f24b9305c0bbd2ec7f812847f75f86f.
-- Note from test `dec-vt320/reports/decrqss-reports-graphic-rendition#bold-underline-reverse`: DECRQSS not answered
-- Note from test `dec-vt320/reports/decrqss-reports-graphic-rendition#blink`: DECRQSS not answered
-- Note from test `dec-vt320/reports/decrqss-reports-graphic-rendition#normal`: DECRQSS not answered
-- Note from test `dec-vt320/reports/decrqss-reports-graphic-rendition#demo`: DECRQSS not answered
+- Note from test `dec-vt320/reports/decrqss-reports-graphic-rendition#bold-underline-reverse`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqss-reports-graphic-rendition#blink`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqss-reports-graphic-rendition#normal`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqss-reports-graphic-rendition#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -645,7 +633,7 @@ It depends on [“Choosing a compatibility level also tidies up the terminal”]
 
 <a id="dec-vt320-reports-decrqss-reports-character-protection"></a>
 
-## ❔ Asking whether new text is protected from erasing
+## 🚫 Asking whether new text is protected from erasing
 
 A program can mark the text it writes as protected, so that a special kind of erase leaves it alone; forms use this to keep their labels while the filled-in fields are cleared. The program can ask whether that protection is switched on for the text it writes next.
 
@@ -653,35 +641,33 @@ A program can mark the text it writes as protected, so that a special kind of er
 
 ![Asking whether new text is protected from erasing on Genuine VT100 firmware (emulated) (test demo)](../media/6c/6cf3fdaff9f84c579c73569307b941fc5427933aec3eac947d32b4f04a3a8a34.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *on*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
-- Test *off*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *on*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Test *off*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-character-protection/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-character-protection` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-character-protection#on` ❔, `dec-vt320/reports/decrqss-reports-character-protection#off` ❔, `dec-vt320/reports/decrqss-reports-character-protection#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqss-reports-character-protection` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-character-protection#on` 🚫, `dec-vt320/reports/decrqss-reports-character-protection#off` 🚫, `dec-vt320/reports/decrqss-reports-character-protection#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T190257Z-fe0b`, single cold capture, recorded 2026-12-19T19:02:57Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 6060471867d4b06b65b8725d434b01316f24b9305c0bbd2ec7f812847f75f86f.
-- Note from test `dec-vt320/reports/decrqss-reports-character-protection#on`: DECRQSS not answered
-- Note from test `dec-vt320/reports/decrqss-reports-character-protection#off`: DECRQSS not answered
-- Note from test `dec-vt320/reports/decrqss-reports-character-protection#demo`: DECRQSS not answered
+- Note from test `dec-vt320/reports/decrqss-reports-character-protection#on`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqss-reports-character-protection#off`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqss-reports-character-protection#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-decrqss-unknown-request-has-no-data"></a>
 
-## ❔ Asking about a setting the terminal cannot report
+## 🚫 Asking about a setting the terminal cannot report
 
 When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value. Programs rely on that to tell "not supported" apart from a real value, and to avoid waiting for an answer that never comes.
 
@@ -689,26 +675,24 @@ When a program asks for a setting the terminal does not know, the terminal shoul
 
 ![Asking about a setting the terminal cannot report on Genuine VT100 firmware (emulated) (test demo)](../media/c0/c068d4ff230468335b4efcdd2ee68def85583e1918c6351b6c1a5a7109d9ca47.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *unknown-final*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *unknown-final*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-unknown-request-has-no-data/README.md)
 
-<sub>`dec-vt320/reports/decrqss-unknown-request-has-no-data` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-unknown-request-has-no-data#unknown-final` ❔, `dec-vt320/reports/decrqss-unknown-request-has-no-data#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqss-unknown-request-has-no-data` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-unknown-request-has-no-data#unknown-final` 🚫, `dec-vt320/reports/decrqss-unknown-request-has-no-data#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T190257Z-fe0b`, single cold capture, recorded 2026-12-19T19:02:57Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 6060471867d4b06b65b8725d434b01316f24b9305c0bbd2ec7f812847f75f86f.
-- Note from test `dec-vt320/reports/decrqss-unknown-request-has-no-data#unknown-final`: DECRQSS not answered
-- Note from test `dec-vt320/reports/decrqss-unknown-request-has-no-data#demo`: DECRQSS not answered
+- Note from test `dec-vt320/reports/decrqss-unknown-request-has-no-data#unknown-final`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
+- Note from test `dec-vt320/reports/decrqss-unknown-request-has-no-data#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 setting report (DECRQSS). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -749,7 +733,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-deccir-reports-cursor-position"></a>
 
-## ❔ Asking for the saved-cursor details: the position
+## 🚫 Asking for the saved-cursor details: the position
 
 Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags. A program uses it to save that state and restore it later. This behaviour checks the position part of the report.
 
@@ -757,35 +741,33 @@ Besides the ordinary "where is the cursor" question, a VT320 can send a fuller r
 
 ![Asking for the saved-cursor details: the position on Genuine VT100 firmware (emulated) (test demo)](../media/2b/2b96a33bc4fc576aa41bee1b3acf8fab4901cba3103d564c1ed8fc366302386a.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *mid-screen*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *bottom-right*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *mid-screen*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *bottom-right*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-cursor-position/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-cursor-position` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-cursor-position#mid-screen` ❔, `dec-vt320/reports/deccir-reports-cursor-position#bottom-right` ❔, `dec-vt320/reports/deccir-reports-cursor-position#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-cursor-position` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-cursor-position#mid-screen` 🚫, `dec-vt320/reports/deccir-reports-cursor-position#bottom-right` 🚫, `dec-vt320/reports/deccir-reports-cursor-position#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-20T020434Z-0c9b`, single cold capture, recorded 2026-12-20T02:04:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `dec-vt320/reports/deccir-reports-cursor-position#mid-screen`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-cursor-position#bottom-right`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-cursor-position#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/deccir-reports-cursor-position#mid-screen`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-cursor-position#bottom-right`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-cursor-position#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-deccir-reports-origin-and-wrap-flags"></a>
 
-## ❔ Asking for the saved-cursor details: origin mode and the waiting wrap
+## 🚫 Asking for the saved-cursor details: origin mode and the waiting wrap
 
 The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character. A program that saves and restores the cursor through this report loses those details if the flags are wrong.
 
@@ -793,39 +775,37 @@ The fuller cursor report also carries flags: whether cursor positions currently 
 
 ![Asking for the saved-cursor details: origin mode and the waiting wrap on Genuine VT100 firmware (emulated) (test demo)](../media/c9/c9e9db33adaebc6c83a0c3bca6635b79b2cbe5a9914aa1e17f952ea46cc71022.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *pending-ss2*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *pending-ss3*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *pending-wrap*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *origin*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *pending-ss2*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *pending-ss3*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *pending-wrap*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *origin*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-origin-and-wrap-flags/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-origin-and-wrap-flags` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-origin-and-wrap-flags` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T153734Z-2d2b`, single session with resets between cases, recorded 2026-12-19T15:37:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-deccir-reports-graphic-rendition"></a>
 
-## ❔ Asking for the saved-cursor details: the text style
+## 🚫 Asking for the saved-cursor details: the text style
 
 The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours. A program that saves the cursor through this report and later restores it needs these styles reported correctly, or the text it writes afterwards changes appearance.
 
@@ -833,37 +813,35 @@ The fuller cursor report also says which text styles are switched on for writing
 
 ![Asking for the saved-cursor details: the text style on Genuine VT100 firmware (emulated) (test demo)](../media/94/94faaae3fcf08ebe8106fbd459952c7f65cf71a9b0dc4d17913b42c90bc24c69.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *bold-underline*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *blink-reverse*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *normal*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *bold-underline*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *blink-reverse*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *normal*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-graphic-rendition/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-graphic-rendition#bold-underline` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#blink-reverse` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#normal` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-graphic-rendition#bold-underline` 🚫, `dec-vt320/reports/deccir-reports-graphic-rendition#blink-reverse` 🚫, `dec-vt320/reports/deccir-reports-graphic-rendition#normal` 🚫, `dec-vt320/reports/deccir-reports-graphic-rendition#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T153101Z-cdbd`, single session with resets between cases, recorded 2026-12-19T15:31:01Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#bold-underline`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#blink-reverse`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#normal`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#bold-underline`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#blink-reverse`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#normal`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-graphic-rendition#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-deccir-reports-character-sets"></a>
 
-## ❔ Asking for the saved-cursor details: the character sets
+## 🚫 Asking for the saved-cursor details: the character sets
 
 A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them. The fuller cursor report says which sets are loaded and which one is in use, so a program can put them back after borrowing the line-drawing set.
 
@@ -871,33 +849,31 @@ A terminal keeps up to four character sets loaded, such as ordinary letters and 
 
 ![Asking for the saved-cursor details: the character sets on Genuine VT100 firmware (emulated) (test demo)](../media/bc/bcf8a323d6167822c7858f28f63dc64476a7e859a44eb172104cca803de022aa.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *g1-line-drawing*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *g1-line-drawing*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-character-sets/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-character-sets` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-character-sets#g1-line-drawing` ❔, `dec-vt320/reports/deccir-reports-character-sets#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-character-sets` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-character-sets#g1-line-drawing` 🚫, `dec-vt320/reports/deccir-reports-character-sets#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T153101Z-cdbd`, single session with resets between cases, recorded 2026-12-19T15:31:01Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt320/reports/deccir-reports-character-sets#g1-line-drawing`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-character-sets#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/deccir-reports-character-sets#g1-line-drawing`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-character-sets#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-dectabsr-lists-tab-stops"></a>
 
-## ❔ Asking where the tab stops are
+## 🚫 Asking where the tab stops are
 
 The tab key moves the cursor to the next tab stop, and a program can set and clear those stops. It can also ask the terminal for the list of stops, so it can set its own for a table and put the original ones back afterwards.
 
@@ -905,28 +881,26 @@ The tab key moves the cursor to the next tab stop, and a program can set and cle
 
 ![Asking where the tab stops are on Genuine VT100 firmware (emulated) (test demo)](../media/38/38da34e03bd0f9f1b726e9f9e9b3dfbf41f0021dcf569036c5c5ad41cfffd2bf.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *three-stops*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
-- Test *none*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
+- Test *three-stops*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
+- Test *none*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/dectabsr-lists-tab-stops/README.md)
 
-<sub>`dec-vt320/reports/dectabsr-lists-tab-stops` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/dectabsr-lists-tab-stops#three-stops` ❔, `dec-vt320/reports/dectabsr-lists-tab-stops#none` ❔, `dec-vt320/reports/dectabsr-lists-tab-stops#demo` ❔</sub>
+<sub>`dec-vt320/reports/dectabsr-lists-tab-stops` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/dectabsr-lists-tab-stops#three-stops` 🚫, `dec-vt320/reports/dectabsr-lists-tab-stops#none` 🚫, `dec-vt320/reports/dectabsr-lists-tab-stops#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-20T020434Z-0c9b`, single cold capture, recorded 2026-12-20T02:04:34Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 047bd9fe7d32ebbd1b83d1ffcbee0707043306c53b2df6345c8ad573cb223c6c.
-- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#three-stops`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#none`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#three-stops`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
+- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#none`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
+- Note from test `dec-vt320/reports/dectabsr-lists-tab-stops#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 tab stop report (DECTABSR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1000,7 +974,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-deccir-reports-character-protection"></a>
 
-## ❔ Asking whether saved-cursor text is protected from erasing
+## 🚫 Asking whether saved-cursor text is protected from erasing
 
 The full cursor report includes whether newly written text is protected from selective erasing. A program saving this report needs that flag to restore the protection correctly.
 
@@ -1008,26 +982,24 @@ The full cursor report includes whether newly written text is protected from sel
 
 ![Asking whether saved-cursor text is protected from erasing on Genuine VT100 firmware (emulated) (test demo)](../media/df/df1efc6ea03968b77a72602828b5d3f50618ad3b4f4de78fe30ef62d73f25ccc.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *on-and-off*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
-- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *on-and-off*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *demo*: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-character-protection/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-character-protection` · status draft · tests `dec-vt320/reports/deccir-reports-character-protection#on-and-off` ❔, `dec-vt320/reports/deccir-reports-character-protection#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-character-protection` · status draft · tests `dec-vt320/reports/deccir-reports-character-protection#on-and-off` 🚫, `dec-vt320/reports/deccir-reports-character-protection#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T153101Z-cdbd`, single session with resets between cases, recorded 2026-12-19T15:31:01Z.
 - Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt320/reports/deccir-reports-character-protection#on-and-off`: DECRQPSR not answered
-- Note from test `dec-vt320/reports/deccir-reports-character-protection#demo`: DECRQPSR not answered
+- Note from test `dec-vt320/reports/deccir-reports-character-protection#on-and-off`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-character-protection#demo`: The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1052,8 +1024,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt320 | 69.2% (9/13) | 44.8% (13/29) | 29 | 9 | 3 | 0 | 1 | 16 | 0 | 0 |
-| dec-vt320 (own) | — (0/3, n<10) | 15.8% (3/19) | 19 | 0 | 2 | 0 | 1 | 16 | 0 | 0 |
+| dec-vt320 | 33.3% (9/27) | 93.1% (27/29) | 29 | 9 | 3 | 0 | 15 | 2 | 0 | 0 |
+| dec-vt320 (own) | 0% (0/17) | 89.5% (17/19) | 19 | 0 | 2 | 0 | 15 | 2 | 0 | 0 |
 | dec-vt220 (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1064,8 +1036,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 (not claimed on the wire) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| L3 dec-vt320 (not claimed on the wire) | — (0/3, n<10) | 15.8% (3/19) | 19 | 0 | 2 | 0 | 1 | 16 | 0 | 0 |
-| cumulative L1–L3 | 69.2% (9/13) | 44.8% (13/29) | 29 | 9 | 3 | 0 | 1 | 16 | 0 | 0 |
+| L3 dec-vt320 (not claimed on the wire) | 0% (0/17) | 89.5% (17/19) | 19 | 0 | 2 | 0 | 15 | 2 | 0 | 0 |
+| cumulative L1–L3 | 33.3% (9/27) | 93.1% (27/29) | 29 | 9 | 3 | 0 | 15 | 2 | 0 | 0 |
 
 ### Verified-only set
 

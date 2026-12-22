@@ -3130,25 +3130,22 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 ![A line of wider letters on Native xterm in an isolated X11 window (test scored)](../media/48/48480aa4eebed4580807b204c18a76f064d64114cbbd4d60882f24f03cd7e1dd.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-
 - Test *glyph*: Counted in the scaled glyph class. The wide letters match the pinned DejaVu Sans Mono drawn twice as wide at unchanged height, pixel for pixel. This compares visible letters, not DEC hardware or how many columns the row accepts.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width on row 8.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
-<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` incomparable</sub>
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-28T234647Z-2ee3`, primary cold run of a paired acquisition, recorded 2026-11-28T23:46:47Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#demo`: The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width on row 8.
 - Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#scored`: The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width on row 8.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -3176,25 +3173,22 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 ![Two rows make one tall line on Native xterm in an isolated X11 window (test scored)](../media/0d/0d261429fbe1a0da594f58fc06a062320230664e6ad4f62422d1ce9124b48de2.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-
 - Test *glyph*: Counted in the scaled glyph class. The rows together look exactly like xterm's own font (the pinned DejaVu Sans Mono) drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This shows the picture matches xterm's font enlarged; it does not show how a DEC terminal draws double-size letters, which row drew which half, or how many columns the rows accept.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width and height across rows 8 and 9.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
-<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#demo` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#scored` incomparable</sub>
+<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#demo` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-28T234647Z-2ee3`, primary cold run of a paired acquisition, recorded 2026-11-28T23:46:47Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#demo`: The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width and height across rows 8 and 9.
 - Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#scored`: The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width and height across rows 8 and 9.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -8375,7 +8369,7 @@ Each table has one row for the whole standard and one row per standard its behav
 
 The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
 
-The **scaled glyph class** row counts only the appearance checks on the eight UTF-8 xterm terminals, once per behaviour. Enlargement checks compare the letters with the pinned DejaVu Sans Mono drawn twice as wide, or twice as wide and tall. Restore checks first witness a double-width row and then compare its final letters with the normal-width font and an in-frame control. A match is pixel for pixel in this profile, not a claim about DEC hardware. It never counts as a prerequisite for another behaviour and never supports a behaviour's verified status.
+The **scaled glyph class** row counts calibrated xterm appearance checks once per behaviour. Enlargement checks compare the letters with the pinned DejaVu Sans Mono drawn twice as wide, or twice as wide and tall. On eight-bit xterm the runner first matches every capital letter to its normal-size reference at two positions. Restore checks first witness a double-width row and then compare its final letters with the normal-width font and an in-frame control. A match describes the pixels in this profile. It never counts as a prerequisite for another behaviour and never supports a behaviour's verified status.
 
 ### Measured set
 

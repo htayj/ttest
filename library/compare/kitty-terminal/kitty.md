@@ -2,13 +2,13 @@
 
 **248 of 345 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/kitty-terminal.card.md)
 
-[89 failed](#tests-failed) · [8 blocked](#tests-blocked) · [248 passed](#tests-passed)
+[90 failed](#tests-failed) · [7 blocked](#tests-blocked) · [248 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (89)
+## Failed (90)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -51,6 +51,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-1c8b010e11d7"></a>[Arrow keys in normal mode](../../kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md) | [`home`](_tests-1.md#c-1c8b010e11d7) | Failed · expected the terminal to send `ESC [ 1 ; 6 H`; it sent nothing | [kitty protocols](../../../results/kitty/kitty-terminal.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) |
 | <a id="t-e509dc815f94"></a>[Arrow keys in normal mode](../../kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md) | [`end`](_tests-1.md#c-e509dc815f94) | Failed · expected the terminal to send `ESC [ 1 ; 6 F`; it sent nothing | [kitty protocols](../../../results/kitty/kitty-terminal.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) |
 | <a id="t-14a047b54c75"></a>[Traditional editing-key reports](../../kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys/README.md) | [`insert`](_tests-1.md#c-14a047b54c75) | Failed · expected the terminal to send `ESC [ 2 ; 2 ~`; it sent nothing | [kitty protocols](../../../results/kitty/kitty-terminal.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) |
+| <a id="t-e2960201c7be"></a>[Traditional editing-key reports](../../kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys/README.md) | [`delete`](_tests-1.md#c-e2960201c7be) | Failed · expected the terminal to send `ESC [ 3 ; 6 ~`; it sent nothing | [kitty keyboard](../../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) |
 | <a id="t-2a5ad2af12c8"></a>[Traditional editing-key reports](../../kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys/README.md) | [`page-up`](_tests-1.md#c-2a5ad2af12c8) | Failed · expected the terminal to send `ESC [ 5 ; 6 ~`; it sent nothing | [kitty protocols](../../../results/kitty/kitty-terminal.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) |
 | <a id="t-19a26d37b609"></a>[Traditional editing-key reports](../../kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys/README.md) | [`page-down`](_tests-1.md#c-19a26d37b609) | Failed · expected the terminal to send `ESC [ 6 ; 6 ~`; it sent nothing | [kitty protocols](../../../results/kitty/kitty-terminal.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) |
 | <a id="t-5d9ba7ec43e2"></a>[Traditional function-key reports](../../kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12/README.md) | [`f1`](_tests-1.md#c-5d9ba7ec43e2) | Failed · expected the terminal to send `ESC [ 1 ; 6 P`; it sent nothing | [kitty protocols](../../../results/kitty/kitty-terminal.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) |
@@ -104,14 +105,13 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (8)
+## Blocked (7)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-5f5300d4d298"></a>[Codes for keys that do not type text](../../kitty-keyboard-protocol/keyboard/functional-key-codes/README.md) | [`media-reverse`](_tests-1.md#c-5f5300d4d298) | Blocked · The X11 key map has no key for reverse playback. Rewind sends a different code. | kitty keyboard `2026-12-19T125426Z-8bfe` |
 | <a id="t-0ce0b6a95479"></a>[Traditional Enter, Escape and Tab bytes](../../kitty-keyboard-protocol/keyboard/legacy-c0-keys/README.md) | [`enter`](_tests-1.md#c-0ce0b6a95479) | Blocked · Kitty binds this shortcut to launching a new window, tab or editor. | kitty keyboard `2026-12-19T125426Z-8bfe` |
 | <a id="t-b8c2d9713dc7"></a>[Traditional Enter, Escape and Tab bytes](../../kitty-keyboard-protocol/keyboard/legacy-c0-keys/README.md) | [`escape`](_tests-1.md#c-b8c2d9713dc7) | Blocked · Kitty binds this shortcut to launching a new window, tab or editor. | kitty keyboard `2026-12-19T125426Z-8bfe` |
-| <a id="t-e2960201c7be"></a>[Traditional editing-key reports](../../kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys/README.md) | [`delete`](_tests-1.md#c-e2960201c7be) | Blocked · Kitty binds this shortcut to resetting the active terminal. | kitty keyboard `2026-12-19T125426Z-8bfe` |
 | <a id="t-ea2eb4dc9f4b"></a>[Traditional function-key reports](../../kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12/README.md) | [`f2`](_tests-1.md#c-ea2eb4dc9f4b) | Blocked · Kitty binds this shortcut to launching a new window, tab or editor. | [kitty protocols](../../../results/kitty/kitty-terminal.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) |
 | <a id="t-b7492cda04cb"></a>[Traditional shortcuts on printable keys](../../kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) | [`n`](_tests-1.md#c-b7492cda04cb) | Blocked · Kitty binds this shortcut to launching a new window, tab or editor. | kitty keyboard `2026-12-19T125426Z-8bfe` |
 | <a id="t-69d24e363162"></a>[Traditional shortcuts on printable keys](../../kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) | [`t`](_tests-1.md#c-69d24e363162) | Blocked · Kitty binds this shortcut to launching a new window, tab or editor. | kitty keyboard `2026-12-19T125426Z-8bfe` |
@@ -372,4 +372,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-77b7ecc4fafc"></a>[Removing a saved picture so it cannot be shown again](../../kitty-graphics-protocol/graphics/delete-frees-image/README.md) | [`scored`](_tests-2.md#c-77b7ecc4fafc) | Passed | [kitty protocols](../../../results/kitty/kitty-terminal.card.md#kitty-graphics-protocol-graphics-delete-frees-image) |
 | <a id="t-cdbb228b376e"></a>[Removing a saved picture so it cannot be shown again](../../kitty-graphics-protocol/graphics/delete-frees-image/README.md) | [`demo`](_tests-2.md#c-cdbb228b376e) | Passed | [kitty protocols](../../../results/kitty/kitty-terminal.card.md#kitty-graphics-protocol-graphics-delete-frees-image) |
 
-Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+1 test used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

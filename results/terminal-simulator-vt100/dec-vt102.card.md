@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 20 behaviours: 7 pass, 8 fail, 5 unobservable. Of the unobservable ones: 5 not checked yet.
+The newest results recorded outcomes for 20 behaviours: 7 pass, 9 fail, 4 unobservable. Of the unobservable ones: 4 not checked yet.
 
 <sub>Verification of the rules themselves: 3 verified; 10 awaiting re-verification; 7 draft.</sub>
 
@@ -32,7 +32,7 @@ This card covers 20 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../lib
 | ❌ fail | [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | In insert mode the terminal makes room for each new character, but the cursor still steps one column to the right after every character, just as when typing over text. |
 | ❔ not checked yet | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ❔ not checked yet | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
-| ❔ not checked yet | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER.<br>*The test could not read the screen to check that EARLIER stayed in place while output went to the printer.* |
+| ❌ fail | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER. |
 | ❔ not checked yet | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ❔ not checked yet | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ✅ pass | [A full reset turns insert mode off](#dec-vt102-reset-ris-resets-insert-mode) | A full reset puts the terminal back to how it was when it was switched on. |
@@ -535,7 +535,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt102-printer-mc-four-resumes-display"></a>
 
-## ❔ Returning from the printer to the screen
+## ❌ Returning from the printer to the screen
 
 The screen starts with EARLIER. Printer-controller mode sends RAW to the printer without changing that line. After printer-controller mode is turned off, DISPLAY replaces EARLIER on screen and does not go to the printer.
 
@@ -543,26 +543,24 @@ The screen starts with EARLIER. Printer-controller mode sends RAW to the printer
 
 ![Returning from the printer to the screen on Genuine VT100 firmware (emulated) (test demo)](../media/ed/edf6ef9ddb365794e5c116fb3be5a16718157412064b178a2bd084960d81c550.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test could not read the screen to check that EARLIER stayed in place while output went to the printer.
-- Test *demo*: The test could not read the screen to check that EARLIER stayed in place while output went to the printer.
+- Test *demo*: expected row 1 to read “EARLIER”; row 1 read “RAWLIER”
+- Test *scored*: expected row 1 to read “EARLIER”; row 1 read “RAWLIER”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/printer/mc-four-resumes-display/README.md)
 
-<sub>`dec-vt102/printer/mc-four-resumes-display` · status draft · tests `dec-vt102/printer/mc-four-resumes-display#scored` ❔, `dec-vt102/printer/mc-four-resumes-display#demo` ❔</sub>
+<sub>`dec-vt102/printer/mc-four-resumes-display` · status draft · tests `dec-vt102/printer/mc-four-resumes-display#demo` ❌, `dec-vt102/printer/mc-four-resumes-display#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T144340Z-ac1b`, single session with resets between cases, recorded 2026-12-19T14:43:40Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: no route: needs one of :grid, :checksum
+- Run `2026-12-22T125824Z-71cc`, primary cold run of a paired acquisition, recorded 2026-12-22T12:58:24Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c9923a9fb210616513b7ec139338af0ff5cd1d07`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment b992b43ddef2227e1c6653a36812b11faffb5529ebebca0e9f5087b6e0472c0a.
+- Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: Readback: screen grid
+- Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -683,8 +681,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 46.7% (7/15) | 75% (15/20) | 20 | 7 | 8 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt102 (own) | 20% (2/10) | 66.7% (10/15) | 15 | 2 | 8 | 0 | 0 | 5 | 0 | 0 |
+| dec-vt102 | 43.8% (7/16) | 80% (16/20) | 20 | 7 | 9 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt102 (own) | 18.2% (2/11) | 73.3% (11/15) | 15 | 2 | 9 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt100 (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -692,8 +690,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 46.7% (7/15) | 75% (15/20) | 20 | 7 | 8 | 0 | 0 | 5 | 0 | 0 |
-| cumulative L1 | 46.7% (7/15) | 75% (15/20) | 20 | 7 | 8 | 0 | 0 | 5 | 0 | 0 |
+| L1 dec-vt102 | 43.8% (7/16) | 80% (16/20) | 20 | 7 | 9 | 0 | 0 | 4 | 0 | 0 |
+| cumulative L1 | 43.8% (7/16) | 80% (16/20) | 20 | 7 | 9 | 0 | 0 | 4 | 0 | 0 |
 
 ### Verified-only set
 
@@ -719,6 +717,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T125824Z-71cc`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:vt100`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
 - Run `2026-12-21T015853Z-33f7`: primary cold run of a paired acquisition · no level limit · 5 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
@@ -769,7 +785,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
-- Run `2026-12-19T144340Z-ac1b`: single session with resets between cases · no level limit · 8 behaviours
+- Run `2026-12-19T144340Z-ac1b`: single session with resets between cases · no level limit · 7 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

@@ -1,8 +1,8 @@
 # xterm VT220 · VT102
 
-**357 of 380 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220/dec-vt102.card.md)
+**363 of 380 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220/dec-vt102.card.md)
 
-[12 failed](#tests-failed) · [8 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [357 passed](#tests-passed) · [2 not applicable](#tests-excluded)
+[12 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [363 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -27,16 +27,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (8)
+## Inconclusive (2)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-475e8a8ab7a3"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`scored`](_tests-1.md#c-475e8a8ab7a3) | Inconclusive · The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. | VT220 `2026-11-21T203639Z-d89a` |
-| <a id="t-ef16fc0c0bef"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`demo`](_tests-1.md#c-ef16fc0c0bef) | Inconclusive · The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. | VT220 `2026-11-21T203639Z-d89a` |
-| <a id="t-86c701bef653"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`scored`](_tests-1.md#c-86c701bef653) | Inconclusive · The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. | VT220 `2026-11-21T203639Z-d89a` |
-| <a id="t-052b79da3389"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`demo`](_tests-1.md#c-052b79da3389) | Inconclusive · The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. | VT220 `2026-11-21T203639Z-d89a` |
-| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/xterm-220/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
-| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/xterm-220/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-1.md#c-2a338987290e) | Inconclusive · The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style. | [VT102](../../../results/xterm-220/dec-vt102.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-1.md#c-182fe5919590) | Inconclusive · The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style. | [VT102](../../../results/xterm-220/dec-vt102.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 
@@ -52,7 +46,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (357)
+## Passed (363)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -187,11 +181,17 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-7ce16306c33a"></a>[Switching to the older VT52 command set](../../dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md) | [`demo`](_tests-1.md#c-7ce16306c33a) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-modes-decanm-reset-enters-vt52-mode) |
 | <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-475e8a8ab7a3"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`scored`](_tests-1.md#c-475e8a8ab7a3) | Passed | VT220 `2026-11-21T203639Z-d89a` |
+| <a id="t-ef16fc0c0bef"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`demo`](_tests-1.md#c-ef16fc0c0bef) | Passed | VT220 `2026-11-21T203639Z-d89a` |
 | <a id="t-fc432a6c2772"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`glyph`](_tests-1.md#c-fc432a6c2772) | Passed · Counted in the scaled glyph class. The wide letters match the pinned DejaVu Sans Mono drawn twice as wide at unchanged height, pixel for pixel. This compares visible letters, not DEC hardware or how many columns the row accepts. | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
+| <a id="t-86c701bef653"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`scored`](_tests-1.md#c-86c701bef653) | Passed | VT220 `2026-11-21T203639Z-d89a` |
+| <a id="t-052b79da3389"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`demo`](_tests-1.md#c-052b79da3389) | Passed | VT220 `2026-11-21T203639Z-d89a` |
 | <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-1.md#c-cae22d2bc8ff) | Passed · Counted in the scaled glyph class. The rows together look exactly like xterm's own font (the pinned DejaVu Sans Mono) drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This shows the picture matches xterm's font enlarged; it does not show how a DEC terminal draws double-size letters, which row drew which half, or how many columns the rows accept. | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T074444Z-79a1` |
+| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Passed | [VT100](../../../results/xterm-220/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T074444Z-79a1` |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T074444Z-79a1` |
+| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Passed | [VT100](../../../results/xterm-220/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Passed | [VT102](../../../results/xterm-220/dec-vt102.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Passed | [VT102](../../../results/xterm-220/dec-vt102.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT102](../../../results/xterm-220/dec-vt102.card.md#dec-vt100-reports-cpr-honours-origin-mode) |

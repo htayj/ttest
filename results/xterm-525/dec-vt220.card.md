@@ -2,7 +2,7 @@
 
 xterm set to identify itself as a DEC VT525, the colour member of the VT520 family, in an 80×24 window. It stands in for a real VT525, which ttest cannot run. Screen checksum requests are disabled.
 
-The newest results recorded outcomes for 43 behaviours: 34 pass, 3 fail, 2 refused-by-policy, 4 unobservable. Of the unobservable ones: 2 blocked by another check, 2 not checked yet.
+The newest results recorded outcomes for 43 behaviours: 38 pass, 3 fail, 2 unobservable. Of the unobservable ones: 2 not checked yet.
 
 <sub>Verification of the rules themselves: 2 verified; 1 verified-provisional; 32 awaiting re-verification; 8 draft.</sub>
 
@@ -30,10 +30,10 @@ This card covers 43 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Making room for characters leaves the cursor where it is](#dec-vt220-edit-ich-leaves-cursor-in-place) | A program can open a gap of blank spaces at the cursor, pushing the rest of the line to the right, and then type into the gap. |
 | ✅ pass | [Making room for "zero" characters makes room for one](#dec-vt220-edit-ich-zero-parameter-inserts-one) | When a program asks the terminal to open a gap of zero characters, DEC terminals treat the zero as one and open a one-character gap. |
-| 🔒 refused-by-policy | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. |
-| 🔒 refused-by-policy | [Selective erase of a line spares protected text](#dec-vt220-erase-decsel-skips-protected-cells) | Like selective erase of the screen, but limited to the line the cursor is on: unprotected text on that line disappears, protected text on it stays, and other lines are not touched. |
-| ⏸️ blocked by another check | [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state), [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Not scored: they rely on [“Selective erase of a line spares protected text”](#dec-vt220-erase-decsel-skips-protected-cells), which came out refused-by-policy on this terminal. |
+| ✅ pass | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. |
+| ✅ pass | [Selective erase of a line spares protected text](#dec-vt220-erase-decsel-skips-protected-cells) | Like selective erase of the screen, but limited to the line the cursor is on: unprotected text on that line disappears, protected text on it stays, and other lines are not touched. |
 | ✅ pass | [Ordinary erasing removes protected text too](#dec-vt220-erase-ed-and-el-ignore-protection) | Protecting text only shields it from the special "selective" erase. |
+| ✅ pass | [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state) | When a program saves the cursor, the terminal also remembers whether text written next should be protected from selective erasing. |
 | ✅ pass | [Selective erasing leaves the cursor where it is](#dec-vt220-erase-selective-erase-leaves-cursor-in-place) | Erasing parts of the screen must not move the cursor: a program that clears the rest of a form field expects to keep typing at the same place afterwards. |
 | ✅ pass | [Erasing a few characters leaves the cursor where it is](#dec-vt220-erase-ech-leaves-cursor-in-place) | A program can blank out a few characters starting at the cursor, for example to clear the old contents of a short field before typing new ones. |
 | ✅ pass | [Erasing "zero" characters erases one](#dec-vt220-erase-ech-zero-parameter-erases-one) | When a program asks to erase zero characters, DEC terminals treat the zero as one and erase the character at the cursor. |
@@ -56,6 +56,7 @@ This card covers 43 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [A soft reset undoes a scrolling region and relative addressing](#dec-vt220-reset-decstr-resets-origin-mode-and-margins) | Programs can fence off a band of rows as a scrolling region and tell the terminal to count cursor positions from the top of that band. |
 | ❌ fail | [A soft reset turns automatic wrapping off](#dec-vt220-reset-decstr-turns-autowrap-off) | With automatic wrapping off, text that reaches the right edge of the screen does not continue on the next line: each further character overwrites the last column. |
 | ✅ pass | [A soft reset switches typing over back on](#dec-vt220-reset-decstr-resets-insert-mode) | In insert mode, each new character pushes the rest of the line to the right; in the normal replace mode it simply overwrites what is there. |
+| ✅ pass (animation not verified) | [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. |
 | ✅ pass | [A soft reset forgets a saved cursor position](#dec-vt220-reset-decstr-resets-saved-cursor) | A program can save the cursor position and later jump back to it. |
 | ✅ pass | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. |
 
@@ -506,7 +507,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-erase-decsed-skips-protected-cells"></a>
 
-## 🔒 Selective erase of the screen spares protected text
+## ✅ Selective erase of the screen spares protected text
 
 A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. This lets a form-filling program clear the user's answers in one step while the labels stay on screen.
 
@@ -514,37 +515,30 @@ A program can mark text as protected as it writes it, for example the labels of 
 
 ![Selective erase of the screen spares protected text on xterm acting as a colour VT525 (test demo)](../media/43/434b57cc18a930fa0b21ff0a0e73d755807e412e7a92657552dd0dfaf1c01862.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *below*: this terminal’s policy disables the screen checksum request (DECRQCRA)
-- Test *above*: this terminal’s policy disables the screen checksum request (DECRQCRA)
-- Test *all*: this terminal’s policy disables the screen checksum request (DECRQCRA)
-- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/erase/decsed-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsed-skips-protected-cells#below` 🔒, `dec-vt220/erase/decsed-skips-protected-cells#above` 🔒, `dec-vt220/erase/decsed-skips-protected-cells#all` 🔒, `dec-vt220/erase/decsed-skips-protected-cells#demo` 🔒</sub>
+<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsed-skips-protected-cells#above` ✅, `dec-vt220/erase/decsed-skips-protected-cells#all` ✅, `dec-vt220/erase/decsed-skips-protected-cells#below` ✅, `dec-vt220/erase/decsed-skips-protected-cells#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123119Z-6103`, single session with resets between cases, recorded 2026-12-19T12:31:19Z.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 739d061fc8e016457e88ecc9a59a0820873f1c2b6d78e95105d0f248cfe63b91.
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#below`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#above`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#all`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-22T124528Z-e823`, primary cold run of a paired acquisition, recorded 2026-12-22T12:45:28Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c9923a9fb210616513b7ec139338af0ff5cd1d07`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7ec16d4ce48cfc1fc841b4c6eb7f1c8562d1361975bf028c887197a061d8ea3a.
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#above`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#all`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#below`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt220-erase-decsel-skips-protected-cells"></a>
 
-## 🔒 Selective erase of a line spares protected text
+## ✅ Selective erase of a line spares protected text
 
 Like selective erase of the screen, but limited to the line the cursor is on: unprotected text on that line disappears, protected text on it stays, and other lines are not touched. A form-filling program uses it to clear one answer field without redrawing its label.
 
@@ -552,32 +546,23 @@ Like selective erase of the screen, but limited to the line the cursor is on: un
 
 ![Selective erase of a line spares protected text on xterm acting as a colour VT525 (test demo)](../media/a7/a706ba75ea6970e1e398c72e455ed39a6bd2409d683992ace7f6e396b7fd045f.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *to-end*: this terminal’s policy disables the screen checksum request (DECRQCRA)
-- Test *from-start*: this terminal’s policy disables the screen checksum request (DECRQCRA)
-- Test *whole-line*: this terminal’s policy disables the screen checksum request (DECRQCRA)
-- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
-
-2 behaviours on this card rely on this one and were not scored: [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state), [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes).
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/erase/decsel-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` 🔒, `dec-vt220/erase/decsel-skips-protected-cells#from-start` 🔒, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` 🔒, `dec-vt220/erase/decsel-skips-protected-cells#demo` 🔒</sub>
+<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ✅, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ✅, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ✅, `dec-vt220/erase/decsel-skips-protected-cells#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123119Z-6103`, single session with resets between cases, recorded 2026-12-19T12:31:19Z.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 739d061fc8e016457e88ecc9a59a0820873f1c2b6d78e95105d0f248cfe63b91.
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-22T124528Z-e823`, primary cold run of a paired acquisition, recorded 2026-12-22T12:45:28Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c9923a9fb210616513b7ec139338af0ff5cd1d07`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7ec16d4ce48cfc1fc841b4c6eb7f1c8562d1361975bf028c887197a061d8ea3a.
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -614,27 +599,31 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-erase-decsc-saves-protection-state"></a>
 
-## ⏸️ Saving the cursor also saves whether new text is protected
+## ✅ Saving the cursor also saves whether new text is protected
 
 When a program saves the cursor, the terminal also remembers whether text written next should be protected from selective erasing. Restoring the cursor brings that setting back, so a routine that saves the cursor, writes something elsewhere and restores it does not change how the main program's text is protected.
 
 **What you should see:** Two words were written after restoring a saved cursor: KEPT on row 6, where protection was on when the cursor was saved, and "gone" on row 8, where it was off. After a selective erase of both rows, row 6 must still read KEPT and row 8 must be empty. If KEPT vanished, restoring the cursor did not bring protection back; if "gone" is still there, restoring the cursor left protection switched on.
 
-*No screenshot was captured for this behaviour in this run.*
+![Saving the cursor also saves whether new text is protected on xterm acting as a colour VT525 (test demo)](../media/ec/ec021ee3880dbd7a9f0dd18d774e9acee7d86b6d399bf4d2007e35110b731d63.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Selective erase of a line spares protected text”](#dec-vt220-erase-decsel-skips-protected-cells), which came out refused-by-policy on this terminal, so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/erase/decsc-saves-protection-state/README.md)
 
-<sub>`dec-vt220/erase/decsc-saves-protection-state` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsc-saves-protection-state#protection-restored` ⏸️, `dec-vt220/erase/decsc-saves-protection-state#erasable-restored` ⏸️, `dec-vt220/erase/decsc-saves-protection-state#demo` ⏸️</sub>
+<sub>`dec-vt220/erase/decsc-saves-protection-state` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsc-saves-protection-state#demo` ✅, `dec-vt220/erase/decsc-saves-protection-state#erasable-restored` ✅, `dec-vt220/erase/decsc-saves-protection-state#protection-restored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123119Z-6103`, single session with resets between cases, recorded 2026-12-19T12:31:19Z.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 739d061fc8e016457e88ecc9a59a0820873f1c2b6d78e95105d0f248cfe63b91.
+- Run `2026-12-22T124528Z-e823`, primary cold run of a paired acquisition, recorded 2026-12-22T12:45:28Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c9923a9fb210616513b7ec139338af0ff5cd1d07`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7ec16d4ce48cfc1fc841b4c6eb7f1c8562d1361975bf028c887197a061d8ea3a.
+- Note from test `dec-vt220/erase/decsc-saves-protection-state#demo`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsc-saves-protection-state#erasable-restored`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/decsc-saves-protection-state#protection-restored`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1284,27 +1273,33 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-reset-decstr-resets-character-attributes"></a>
 
-## ⏸️ A soft reset makes new text plain and erasable again
+## ✅ (animation not verified) A soft reset makes new text plain and erasable again
 
 Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. A soft reset must switch both off, so text written after it looks plain and can be erased.
 
 **What you should see:** The word BLINKING on row 14 was written before the soft reset and flashes on and off. Row 6, written after the reset, reads "This line must be plain, not in reverse video." in ordinary, steady characters. Row 8 has been selectively erased and is empty. The reset must clear styles for new text, not change the blinking text already drawn.
 
-*No screenshot was captured for this behaviour in this run.*
+![A soft reset makes new text plain and erasable again on xterm acting as a colour VT525 (test demo)](../media/d1/d12174a59f50d94674d0188ec4e225225526cf1256a7af8509e9781d40f2cddc.gif)
 
-**Why this could not be scored**
+*No change seen during 4.1 seconds (target region).*
 
-It depends on [“Selective erase of a line spares protected text”](#dec-vt220-erase-decsel-skips-protected-cells), which came out refused-by-policy on this terminal, so its own checks could not be trusted and were not scored.
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-attributes/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · tests `dec-vt220/reset/decstr-resets-character-attributes#protection` ⏸️, `dec-vt220/reset/decstr-resets-character-attributes#rendition` ⏸️, `dec-vt220/reset/decstr-resets-character-attributes#demo` ⏸️</sub>
+<sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · tests `dec-vt220/reset/decstr-resets-character-attributes#demo` ✅, `dec-vt220/reset/decstr-resets-character-attributes#protection` ✅, `dec-vt220/reset/decstr-resets-character-attributes#rendition` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T123119Z-6103`, single session with resets between cases, recorded 2026-12-19T12:31:19Z.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 739d061fc8e016457e88ecc9a59a0820873f1c2b6d78e95105d0f248cfe63b91.
+- Run `2026-12-22T124528Z-e823`, primary cold run of a paired acquisition, recorded 2026-12-22T12:45:28Z.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c9923a9fb210616513b7ec139338af0ff5cd1d07`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 7ec16d4ce48cfc1fc841b4c6eb7f1c8562d1361975bf028c887197a061d8ea3a.
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#demo`: Readback: printed screen contents
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#protection`: Readback: printed screen contents
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#rendition`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1414,8 +1409,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 91.9% (34/37) | 86.0% (37/43) | 43 | 34 | 3 | 0 | 0 | 4 | 0 | 0 |
-| dec-vt220 (own) | 88% (22/25) | 80.6% (25/31) | 31 | 22 | 3 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt220 | 92.7% (38/41) | 95.3% (41/43) | 43 | 38 | 3 | 0 | 0 | 2 | 0 | 0 |
+| dec-vt220 (own) | 89.7% (26/29) | 93.5% (29/31) | 31 | 26 | 3 | 0 | 0 | 2 | 0 | 0 |
 | dec-vt100 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1425,8 +1420,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
-| L2 dec-vt220 | 88.9% (24/27) | 81.8% (27/33) | 33 | 24 | 3 | 0 | 0 | 4 | 0 | 0 |
-| cumulative L1–L2 | 91.9% (34/37) | 86.0% (37/43) | 43 | 34 | 3 | 0 | 0 | 4 | 0 | 0 |
+| L2 dec-vt220 | 90.3% (28/31) | 93.9% (31/33) | 33 | 28 | 3 | 0 | 0 | 2 | 0 | 0 |
+| cumulative L1–L2 | 92.7% (38/41) | 95.3% (41/43) | 43 | 38 | 3 | 0 | 0 | 2 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1452,6 +1447,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T124528Z-e823`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>65;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:refused`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- : `:xterm-412`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
+- For plain text protection checks, ttest prints the same letters before, during and after changing their protection flags. On xterm 412 an extra reset before an otherwise plain letter identifies its stored flag. The text remaining after an erase is checked separately.
 - Run `2026-12-21T072505Z-5701`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
@@ -1529,7 +1543,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T123119Z-6103`: single session with resets between cases · no level limit · 30 behaviours
+- Run `2026-12-19T123119Z-6103`: single session with resets between cases · no level limit · 26 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
 - version (XTVERSION): `XTerm(412)`

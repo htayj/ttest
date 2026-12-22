@@ -1,8 +1,8 @@
 # xterm · st
 
-**313 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/st.card.md)
+**315 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/st.card.md)
 
-[8 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [313 passed](#tests-passed)
+[8 failed](#tests-failed) · [315 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -21,18 +21,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-05f7220b7f01"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`da1`](_tests-1.md#c-05f7220b7f01) | Failed · expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 4 ; 1 ; 2 ; 6 ; 9 ; 1 5 ; 1 6 ; 1 7 ; 1 8 ; 2 1 ; 2 2 ; 2 8 ; 2 9 c` | [st](../../../results/xterm/st.card.md#dec-vt100-reports-da1-vt100-parameters) |
 | <a id="t-222066b05ab0"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`demo`](_tests-1.md#c-222066b05ab0) | Failed · expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 4 ; 1 ; 2 ; 6 ; 9 ; 1 5 ; 1 6 ; 1 7 ; 1 8 ; 2 1 ; 2 2 ; 2 8 ; 2 9 c` | [st](../../../results/xterm/st.card.md#dec-vt100-reports-da1-vt100-parameters) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (2)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [xterm (VT420)](../../../results/xterm/xterm-terminal.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
-| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [xterm (VT420)](../../../results/xterm/xterm-terminal.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-
 <a id="tests-passed"></a>
 
-## Passed (313)
+## Passed (315)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -154,8 +145,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [xterm (VT420)](../../../results/xterm/xterm-terminal.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [xterm (VT420)](../../../results/xterm/xterm-terminal.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | [xterm (VT420)](../../../results/xterm/xterm-terminal.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
+| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Passed | [VT100](../../../results/xterm/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | [xterm (VT420)](../../../results/xterm/xterm-terminal.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | [xterm (VT420)](../../../results/xterm/xterm-terminal.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
+| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Passed | [VT100](../../../results/xterm/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Passed | [VT520](../../../results/xterm/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Passed | [VT520](../../../results/xterm/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT520](../../../results/xterm/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |

@@ -782,7 +782,7 @@ Rows expected: 5. Stimuli admitted: 21. Stimuli proven delivered: 21. Rows match
 
 | Case | Result | Capture | Target | Run |
 |---|---|---|---|---|
-| `delete` | Input unconfirmed | Shared session | kitty-keyboard-protocol | `2026-12-19T125426Z-8bfe` |
+| `delete` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-12-22T144742Z-1778` |
 
 The picture has not been compared with an approved picture for this terminal.
 

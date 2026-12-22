@@ -2,15 +2,15 @@
 
 Rio running on a private display with a fixed font and a fresh configuration, drawn by the software Vulkan driver. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 26 behaviours: 5 pass, 8 fail, 1 unsupported, 12 unobservable. Of the unobservable ones: 10 blocked by another check, 2 not checked yet.
+The newest results recorded outcomes for 28 behaviours: 7 pass, 11 fail, 1 unsupported, 9 unobservable. Of the unobservable ones: 7 blocked by another check, 2 not checked yet.
 
-<sub>Verification of the rules themselves: 4 verified; 3 verified-provisional; 15 awaiting re-verification; 4 draft.</sub>
+<sub>Verification of the rules themselves: 4 verified; 3 verified-provisional; 15 awaiting re-verification; 6 draft.</sub>
 
 <sub>ttest scorecard · terminal `rio` 0.5.28 · standard `dec-vt100`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 26 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 85 have not been run on Rio in an isolated X11 window for this card.
+This card covers 28 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 83 have not been run on Rio in an isolated X11 window for this card.
 
 ## Summary
 
@@ -22,22 +22,26 @@ This card covers 26 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set. |
 | ❌ fail | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
+| ✅ pass | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode) | A program can set aside a band of rows as a scrolling region, so that only those rows scroll, and switch on origin mode; cursor jumps then count rows from the top of the band, and a jump past its bottom stops on its last row. |
 | ❌ fail | [Moving the cursor up stops at the top of the scrolling region](#dec-vt100-cursor-cuu-stops-at-top-margin) | When a program moves the cursor up by more rows than there are, the terminal stops it instead of wrapping around or scrolling. |
 | ⏸️ blocked by another check | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | Not scored: it relies on [“Moving the cursor up stops at the top of the scrolling region”](#dec-vt100-cursor-cuu-stops-at-top-margin), which came out fail on this terminal. |
 | ❌ fail | [Moving the cursor down stops at the bottom of the scrolling region](#dec-vt100-cursor-cud-stops-at-bottom-margin) | When a program moves the cursor down by more rows than there are, the terminal stops it instead of scrolling or wrapping around. |
 | ⏸️ blocked by another check | [A scrolling region must be at least two rows](#dec-vt100-scroll-decstbm-rejects-single-line-region), [Leaving out the region's limits means the whole screen](#dec-vt100-scroll-decstbm-defaults-to-full-screen) | Not scored: they rely on [“Moving the cursor down stops at the bottom of the scrolling region”](#dec-vt100-cursor-cud-stops-at-bottom-margin), which came out fail on this terminal. |
 | ✅ pass | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. |
+| ❌ fail | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
 | ❌ fail | [Double-width lines hold half as many characters](#dec-vt100-lines-decdwl-halves-line-width) | A DEC terminal can show a whole line in characters twice as wide, for headings. |
 | ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
 | ❌ fail | [Switching between 80 and 132 columns](#dec-vt100-modes-deccolm-selects-column-count) | A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. |
 | ⏸️ blocked by another check | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Not scored: it relies on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out fail on this terminal. |
+| ❌ fail | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
+| ❌ fail | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
 | ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
 | ❔ not checked yet | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
 | ❌ fail | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
-| ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
 | ❌ fail | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | 🚫 unsupported | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
+| ✅ pass | [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Origin mode makes the screen act as if it started at the top of the scrolling region. |
 
 <a id="ecma-48-reports-cpr-reply"></a>
 
@@ -59,9 +63,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T075352Z-d2dc`, primary cold run of a paired acquisition, recorded 2026-12-21T07:53:52Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
+- Run `2026-12-22T141822Z-3f06`, primary cold run of a paired acquisition, recorded 2026-12-22T14:18:22Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f07597314a34b1b23bc1ad9060d7a0c5667fcf25`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 39cb0cb589b7a1b167c857eaf1ee27953cf1055a04a2e12e79232e66574c9004.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -248,27 +252,37 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-cursor-cup-honours-origin-mode"></a>
 
-## ⏸️ Cursor jumps inside a scrolling region (origin mode)
+## ✅ Cursor jumps inside a scrolling region (origin mode)
 
 A program can set aside a band of rows as a scrolling region, so that only those rows scroll, and switch on origin mode; cursor jumps then count rows from the top of the band, and a jump past its bottom stops on its last row. A program that keeps a fixed header and footer on screen can then draw in the band between them as if it were a small screen of its own.
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. Inside it the letter A covers the dot on row 7, column 4 (row 3 of the region), and B covers the dot at the start of row 10, the region's last row, although B was sent to row 99. When origin mode is ignored, A appears on row 3 of the screen and B on the bottom row of the screen, and both dots stay visible.
 
-*No screenshot was captured for this behaviour in this run.*
+![Cursor jumps inside a scrolling region (origin mode) on Rio in an isolated X11 window (test demo)](../media/6f/6f11ec110ae6e58c5fac3ed6aef0e9087f398966e71d9eafe99bbc7010fb8067.png)
 
-**Why this could not be scored**
+Screen measurements for test clamped-to-region <img src="../media/77/77e51fc069757dcd77858d932f58702520a894c3af8972c2e6df77d8c965e326.png" alt="cursor on a space" width="240"> <img src="../media/80/8043c704d2b2469d0ef8d5920db1e8b461282988b998a6b1e4c0797768775df9.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/72/722e5219a05127b2bb9a37ace0fa9fa2ce04104619f2730983f9fbede7ff7ffd.png" alt="before reading the screen" width="240"> <img src="../media/72/722e5219a05127b2bb9a37ace0fa9fa2ce04104619f2730983f9fbede7ff7ffd.png" alt="after reading the screen" width="240"> <img src="../media/72/722e5219a05127b2bb9a37ace0fa9fa2ce04104619f2730983f9fbede7ff7ffd.png" alt="before reading the screen" width="240"> <img src="../media/72/722e5219a05127b2bb9a37ace0fa9fa2ce04104619f2730983f9fbede7ff7ffd.png" alt="after reading the screen" width="240">
 
-It depends on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test demo <img src="../media/62/623cd038e0fd1efaff76a564d804c83004f151f26f923e890195d2ff71e1e883.png" alt="cursor on a space" width="240"> <img src="../media/f2/f2e61b8716b5c1e25e0f36edc121f38b0320cb8f191e0ab2ccee6da112c3e93a.png" alt="cursor on A" width="240"> <img src="../media/7b/7b70cd518c0a6c1fcdd805f760ef397c45c49bd511a69f41e2d9159f1f594168.png" alt="cursor on a printed character" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/8e/8e16a764b36582ef002dd2423b2d1925e3d252901ee47be6b97e1a39fe3a491d.png" alt="before reading the screen" width="240"> <img src="../media/8e/8e16a764b36582ef002dd2423b2d1925e3d252901ee47be6b97e1a39fe3a491d.png" alt="after reading the screen" width="240"> <img src="../media/8e/8e16a764b36582ef002dd2423b2d1925e3d252901ee47be6b97e1a39fe3a491d.png" alt="before reading the screen" width="240"> <img src="../media/8e/8e16a764b36582ef002dd2423b2d1925e3d252901ee47be6b97e1a39fe3a491d.png" alt="after reading the screen" width="240">
+
+Screen measurements for test relative-line <img src="../media/f9/f98ac8563920edb801f1a1bdc82cf25565a46bf6e5dcbb68c47ba8bd5b816a79.png" alt="cursor on a space" width="240"> <img src="../media/44/4443a86614d0198c5f4bdba36c4af1e41c9bcee503c58771e9b7c96aa7256023.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/7c/7ce7ad34d13e34073e52bb400b9c13bd4402f66fe39a8a4db871e42ebb30fc62.png" alt="before reading the screen" width="240"> <img src="../media/7c/7ce7ad34d13e34073e52bb400b9c13bd4402f66fe39a8a4db871e42ebb30fc62.png" alt="after reading the screen" width="240"> <img src="../media/7c/7ce7ad34d13e34073e52bb400b9c13bd4402f66fe39a8a4db871e42ebb30fc62.png" alt="before reading the screen" width="240"> <img src="../media/7c/7ce7ad34d13e34073e52bb400b9c13bd4402f66fe39a8a4db871e42ebb30fc62.png" alt="after reading the screen" width="240">
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/cursor/cup-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-honours-origin-mode#relative-line` ⏸️, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` ⏸️, `dec-vt100/cursor/cup-honours-origin-mode#demo` ⏸️</sub>
+<sub>`dec-vt100/cursor/cup-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` ✅, `dec-vt100/cursor/cup-honours-origin-mode#demo` ✅, `dec-vt100/cursor/cup-honours-origin-mode#relative-line` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111620Z-19d9`, single session with resets between cases, recorded 2026-12-19T11:16:20Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment d775645833d42aae9a51a759a6ac92984da01f1d480fa0e5edae279b791adf00.
+- Run `2026-12-22T140334Z-02a2`, primary cold run of a paired acquisition, recorded 2026-12-22T14:03:34Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d8e7dd1b72d28c13ea14a36bb903284b6a5f97e7`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 7a58ca00f55f162ec2e8c199f958040594b4446d55083f56f0b16087b21c23d4.
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: Measured on two matching screen images without a cursor report
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Measured on two matching screen images without a cursor report
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: Measured on two matching screen images without a cursor report
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -369,29 +383,38 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-cursor-decsc-saves-origin-mode"></a>
 
-## ⏸️ Saving and restoring origin mode
+## ❌ Saving and restoring origin mode
 
 When origin mode is on, cursor jumps count from the top of the scrolling region. The terminal remembers whether that mode was on when a program saves the cursor and switches it back on restore, so a program that saved its place inside the region can return to it with its counting unchanged.
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. The letter A covers the dot on row 10, the region's last row: it was written after restoring a cursor saved with origin mode on (origin mode was switched off in between) and jumping to row 99, which stops at the region's bottom only while origin mode is on. When origin mode is not restored, A lands on the bottom row of the screen and the dot stays visible.
 
-*No screenshot was captured for this behaviour in this run.*
+![Saving and restoring origin mode on Rio in an isolated X11 window (test demo)](../media/af/afdd6ad71c0a53d61642ab5fcafce2550ec445f9217cea331734d7ed344cb8ba.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/3d/3d53e0d9383de1785fa2eea60d2d099088674f0412470a64227d02b3d0afe56e.png" alt="cursor on a space" width="240"> <img src="../media/01/0110868d89ed61a7091440b03393bafe2eec0f225163ca24a6703e3b26667e27.png" alt="cursor on A" width="240"> <img src="../media/0a/0ab1181612675d52477d36e9544fc3f6e6c88168b6d6565e955a4e55649d137e.png" alt="cursor on a printed character" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/81/81bf9807bcfe54351e4f667906eacb64e85470cd675ed00a536b792f3e9a8bbc.png" alt="before reading the screen" width="240"> <img src="../media/81/81bf9807bcfe54351e4f667906eacb64e85470cd675ed00a536b792f3e9a8bbc.png" alt="after reading the screen" width="240">
 
-It depends on [“Cursor jumps inside a scrolling region (origin mode)”](#dec-vt100-cursor-cup-honours-origin-mode), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test restores-origin-mode-set <img src="../media/5d/5dc5046354238f442be88118b571f4b7838fc8539294fa024fc16ed9824ec94c.png" alt="cursor on a space" width="240"> <img src="../media/69/696a29ea006d9af97503a4cc7a16fb0c227362d15ad515ba322ac9ae11387227.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/17/178d5acfc247c115df31bf1561dac90f207812552e6bc41a648060029f86ef3d.png" alt="before reading the screen" width="240"> <img src="../media/17/178d5acfc247c115df31bf1561dac90f207812552e6bc41a648060029f86ef3d.png" alt="after reading the screen" width="240">
 
-That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal.
+**What went wrong**
+
+- Test *demo*: expected the cursor at row 10, column 1; the cursor was at row 24, column 1
+- Test *restores-origin-mode-reset*: expected the terminal to report the cursor at row 24, column 1; it reported row 10, column 1
+- Test *restores-origin-mode-set*: expected the cursor at row 10, column 1; the cursor was at row 24, column 1
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-origin-mode/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` ⏸️, `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` ⏸️, `dec-vt100/cursor/decsc-saves-origin-mode#demo` ⏸️</sub>
+<sub>`dec-vt100/cursor/decsc-saves-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-origin-mode#demo` ❌, `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` ❌, `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111620Z-19d9`, single session with resets between cases, recorded 2026-12-19T11:16:20Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment d775645833d42aae9a51a759a6ac92984da01f1d480fa0e5edae279b791adf00.
+- Run `2026-12-22T140334Z-02a2`, primary cold run of a paired acquisition, recorded 2026-12-22T14:03:34Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d8e7dd1b72d28c13ea14a36bb903284b6a5f97e7`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 7a58ca00f55f162ec2e8c199f958040594b4446d55083f56f0b16087b21c23d4.
+- Note from test `dec-vt100/cursor/decsc-saves-origin-mode#demo`: The cursor was in a different screen cell; Measured on two matching screen images without a cursor report
+- Note from test `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set`: The cursor was in a different screen cell; Measured on two matching screen images without a cursor report
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -512,6 +535,68 @@ It depends on [“Switching between 80 and 132 columns”](#dec-vt100-modes-decc
 
 </details>
 
+<a id="dec-vt100-rendering-decdwl-doubles-glyph-width"></a>
+
+## ❌ A line of wider letters
+
+The same ABCDEFGH text is drawn on two rows. The lower row uses double-width letters; its height stays unchanged.
+
+**What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
+
+Screen measurements for test glyph <img src="../media/38/387c50b39404239c433669809a86c4cf96a5b3d85e553307742bd1617367bbf3.png" alt="letter size before the control" width="240"> <img src="../media/a0/a015c428d532f91114d8cfcd753093bd79c351281cc7493be41455b8119ecf4d.png" alt="the same rows with fresh normal letters below them" width="240">
+
+2 required cases still lack a current result. A measured failure already settles this rule.
+
+**What went wrong**
+
+- Test *glyph*: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
+
+[Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
+
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T140210Z-b192`, primary cold run of a paired acquisition, recorded 2026-12-22T14:02:10Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6282ae11047b2fde0a0e4e97d668cac56659cb25`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9354f85e8fec3c6e8e2c88b070913ec85e76dfd12c04eef7e1dfbad01eb1aff6.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
+
+</details>
+
+<a id="dec-vt100-rendering-decdhl-draws-two-halves"></a>
+
+## ❌ Two rows make one tall line
+
+A top half and bottom half of the same letters are written on adjacent rows. Together they form letters twice the normal height and width.
+
+**What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
+
+Screen measurements for test glyph <img src="../media/29/29519195207f42b4595f09a5c275be6e9055ad09e7152292e5b288f379dde1de.png" alt="letter size before the control" width="240"> <img src="../media/73/73d3fd99738008c40c9537fabad4a62f88b26a261a918e35b11e1318563f6d05.png" alt="the same rows with fresh normal letters below them" width="240">
+
+2 required cases still lack a current result. A measured failure already settles this rule.
+
+**What went wrong**
+
+- Test *glyph*: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
+
+[Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
+
+<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T140210Z-b192`, primary cold run of a paired acquisition, recorded 2026-12-22T14:02:10Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6282ae11047b2fde0a0e4e97d668cac56659cb25`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9354f85e8fec3c6e8e2c88b070913ec85e76dfd12c04eef7e1dfbad01eb1aff6.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
+
+</details>
+
 <a id="dec-vt100-rendering-decswl-draws-single-width-again"></a>
 
 ## ❔ A wide line drawn at normal width again
@@ -590,32 +675,34 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-Screen measurements for test after-margin-clamp <img src="../media/68/681d6e7bb7e330034b0cac9f085f441a585ecfe3ae992d600b5fe2af72e67e3c.png" alt="cursor on a space" width="240"> <img src="../media/fc/fc21410f1394895c8c8b1cc72719c3b773f7ee3c8c9a3a6bb8c18501d8f8e39e.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="before reading the screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="after reading the screen" width="240">
-
-Screen measurements for test home-of-region <img src="../media/61/61eace849700d0029a929a0fd002ea59e1a5337e1f9d2cb66953a251bb8cb5e8.png" alt="cursor on a space" width="240"> <img src="../media/15/15dd054469aef92dd4be5c69ba8d53e44eb07fe65809833ad7c1cd850cd2824c.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="before reading the screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="after reading the screen" width="240">
-
 ![Cursor reports inside a scrolling region (origin mode) on Rio in an isolated X11 window (test demo)](../media/a5/a5d22b402c8fd10c6fa4c7e5f7c069e790c9f1854ece537b3427eaa2a35ad052.png)
+
+Screen measurements for test home-of-region <img src="../media/ab/ab8dd54ac72d9cf92637ead29ea35a5a4421b2f3e312b72f55c52a3b6a39f483.png" alt="cursor on a space" width="240"> <img src="../media/74/7452b525b51cc404f323e3ecf91226266069f89aa6480953f7e248d445917bde.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="before reading the screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="after reading the screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/ec/ecf1230b3e30da4887c2445ca38cecd4f2a06f69f76a0c0b655de45dce8ee9e9.png" alt="cursor on a space" width="240"> <img src="../media/ed/edeb7098f7b59fb7af46872d13b7fdc63e531ca81e07c6791ab11c83de64faaa.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/50/50ace8580b31c38059034d83dadb9459b16c440f24fc49463fa454b4a6418cc4.png" alt="cursor on a space" width="240"> <img src="../media/7f/7f19148ead5b114e8f6ecc11081c27215fbdfadb461ffccddee48d251507cf38.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="before reading the screen" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/db/db1bab089ea898ecb17ebd4007fab91403237a1f429ed39c98a844417635c5e1.png" alt="cursor on a space" width="240"> <img src="../media/2f/2f114e5165b88cc7321c41abda716bf295c0662d0b54d0ffb50130c842f06cd2.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/db/db01431b75bf9dc046151d80897b124b6ece9513ef2420241caf248088f276bd.png" alt="before reading the screen" width="240"> <img src="../media/db/db01431b75bf9dc046151d80897b124b6ece9513ef2420241caf248088f276bd.png" alt="after reading the screen" width="240">
 
 **What went wrong**
 
-- Test *after-margin-clamp*: expected the cursor at row 5, column 1; the cursor was at row 1, column 1
 - Test *home-of-region*: expected the cursor at row 5, column 1; the cursor was at row 1, column 1
 - Test *after-relative-motion*: expected the terminal to report the cursor at row 3, column 4; it reported row 7, column 4
+- Test *after-margin-clamp*: expected the cursor at row 5, column 1; the cursor was at row 1, column 1
 - Test *demo*: expected an answer like `ESC [ 3 ; 4 R`; it answered `ESC [ 7 ; 4 R`
-
-3 behaviours on this card rely on this one and were not scored: [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode).
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ❌, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#demo` ❌</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ❌, `dec-vt100/reports/cpr-honours-origin-mode#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T075352Z-d2dc`, primary cold run of a paired acquisition, recorded 2026-12-21T07:53:52Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
+- Run `2026-12-22T141822Z-3f06`, primary cold run of a paired acquisition, recorded 2026-12-22T14:18:22Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f07597314a34b1b23bc1ad9060d7a0c5667fcf25`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 39cb0cb589b7a1b167c857eaf1ee27953cf1055a04a2e12e79232e66574c9004.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -741,27 +828,34 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode"></a>
 
-## ⏸️ Setting a scrolling region with origin mode on sends the cursor to the top of the region
+## ✅ Setting a scrolling region with origin mode on sends the cursor to the top of the region
 
 Origin mode makes the screen act as if it started at the top of the scrolling region. Setting the region while it is on puts the cursor at the top-left of the region, and the terminal's cursor report then counts rows from the top of the region, so the cursor reads as row 1, column 1 even though it sits on a lower row of the screen.
 
 **What you should see:** Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the start of row 5, the first row of the region: it was written right after the region was set with origin mode on while the cursor was near the bottom-right corner. When setting a region leaves the cursor where it was, or homes it to the top of the screen, O appears elsewhere and the dot stays visible.
 
-*No screenshot was captured for this behaviour in this run.*
+![Setting a scrolling region with origin mode on sends the cursor to the top of the region on Rio in an isolated X11 window (test demo)](../media/c3/c36eac96914a85f33cc85d93ffab41ad115c6737cd2adca155c5aff0653e181a.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/a3/a3009597dfed20bfe155f4548792d4088b6a302e1e2dcba3c08f9add4b40481f.png" alt="cursor on a space" width="240"> <img src="../media/cb/cb9ef6dce6ab019192ec8c5e05e43d0012ffdb3e862ae08350baa876327e5805.png" alt="cursor on A" width="240"> <img src="../media/f7/f7fc9b8ff581514facb389fec4184c153a1ffe147d3829e967d0e946fc2f2a19.png" alt="cursor on a printed character" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/60/60775becb00ffacb6cc61108268c0b8ee334b9ef7df5977d9f46f5e54096469d.png" alt="before reading the screen" width="240"> <img src="../media/60/60775becb00ffacb6cc61108268c0b8ee334b9ef7df5977d9f46f5e54096469d.png" alt="after reading the screen" width="240"> <img src="../media/c3/c36eac96914a85f33cc85d93ffab41ad115c6737cd2adca155c5aff0653e181a.png" alt="before reading the screen" width="240"> <img src="../media/c3/c36eac96914a85f33cc85d93ffab41ad115c6737cd2adca155c5aff0653e181a.png" alt="after reading the screen" width="240">
 
-It depends on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test origin-mode-set <img src="../media/2e/2e5753848a87059384211c3105d1c7a17cf30d208bba56edeb73485129c73b39.png" alt="cursor on a space" width="240"> <img src="../media/a0/a0201cbe3e13191c587c429758d73adb11b02ef405ade086b0ba4f7ec0abcf35.png" alt="cursor on A" width="240"> <img src="../media/47/473038132d725b637fd5e8ef2b6a30dc10b7c91a772c6e67db3912cf4b6c811d.png" alt="cleared screen" width="240"> <img src="../media/a0/a0c8e21245f2e60540343cff71b58e21047ef86aefcecf40c043c842f024f6e3.png" alt="before reading the screen" width="240"> <img src="../media/a0/a0c8e21245f2e60540343cff71b58e21047ef86aefcecf40c043c842f024f6e3.png" alt="after reading the screen" width="240"> <img src="../media/a0/a0c8e21245f2e60540343cff71b58e21047ef86aefcecf40c043c842f024f6e3.png" alt="before reading the screen" width="240"> <img src="../media/a0/a0c8e21245f2e60540343cff71b58e21047ef86aefcecf40c043c842f024f6e3.png" alt="after reading the screen" width="240">
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ⏸️, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ⏸️</sub>
+<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ✅, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111620Z-19d9`, single session with resets between cases, recorded 2026-12-19T11:16:20Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment d775645833d42aae9a51a759a6ac92984da01f1d480fa0e5edae279b791adf00.
+- Run `2026-12-22T140334Z-02a2`, primary cold run of a paired acquisition, recorded 2026-12-22T14:03:34Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d8e7dd1b72d28c13ea14a36bb903284b6a5f97e7`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 7a58ca00f55f162ec2e8c199f958040594b4446d55083f56f0b16087b21c23d4.
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo`: Measured on two matching screen images without a cursor report
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set`: Measured on two matching screen images without a cursor report
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -835,8 +929,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 35.7% (5/14) | 53.8% (14/26) | 26 | 5 | 8 | 0 | 1 | 12 | 0 | 0 |
-| dec-vt100 (own) | 33.3% (4/12) | 54.5% (12/22) | 22 | 4 | 7 | 0 | 1 | 10 | 0 | 0 |
+| dec-vt100 | 36.8% (7/19) | 67.9% (19/28) | 28 | 7 | 11 | 0 | 1 | 9 | 0 | 0 |
+| dec-vt100 (own) | 35.3% (6/17) | 70.8% (17/24) | 24 | 6 | 10 | 0 | 1 | 7 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/1, n<10) | 33.3% (1/3) | 3 | 0 | 1 | 0 | 0 | 2 | 0 | 0 |
 
@@ -856,7 +950,39 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-21T075352Z-d2dc`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- Run `2026-12-22T141822Z-3f06`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T140334Z-02a2`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T140210Z-b192`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`
@@ -904,7 +1030,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T111620Z-19d9`: single session with resets between cases · no level limit · 13 behaviours
+- Run `2026-12-19T111620Z-19d9`: single session with resets between cases · no level limit · 9 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`

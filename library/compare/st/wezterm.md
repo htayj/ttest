@@ -2,13 +2,13 @@
 
 **284 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm/st.card.md)
 
-[24 failed](#tests-failed) · [15 inconclusive](#tests-inconclusive) · [284 passed](#tests-passed)
+[26 failed](#tests-failed) · [13 inconclusive](#tests-inconclusive) · [284 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (24)
+## Failed (26)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -17,6 +17,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-03f1fdbf5c64"></a>[Inserting or deleting a line sends the cursor to the start of the line](../../dec-vt102/edit/il-dl-move-cursor-to-column-one/README.md) | [`il-inside-region`](_tests-1.md#c-03f1fdbf5c64) | Failed · expected the terminal to report the cursor at row 6, column 1; it reported row 6, column 30 | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt102-edit-il-dl-move-cursor-to-column-one) |
 | <a id="t-a8a25789782e"></a>[Inserting or deleting a line sends the cursor to the start of the line](../../dec-vt102/edit/il-dl-move-cursor-to-column-one/README.md) | [`dl-inside-region`](_tests-1.md#c-a8a25789782e) | Failed · expected the terminal to report the cursor at row 6, column 1; it reported row 6, column 30 | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt102-edit-il-dl-move-cursor-to-column-one) |
 | <a id="t-f9aa96bf2570"></a>[Inserting or deleting a line sends the cursor to the start of the line](../../dec-vt102/edit/il-dl-move-cursor-to-column-one/README.md) | [`demo`](_tests-1.md#c-f9aa96bf2570) | Failed · expected the terminal to report the cursor at row 18, column 1; it reported row 18, column 40 | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt102-edit-il-dl-move-cursor-to-column-one) |
+| <a id="t-7462f54fdfd4"></a>[Returning from the printer to the screen](../../dec-vt102/printer/mc-four-resumes-display/README.md) | [`scored`](_tests-1.md#c-7462f54fdfd4) | Failed · expected row 1 to read “EARLIER”; row 1 read “RAWLIER” | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt102-printer-mc-four-resumes-display) |
+| <a id="t-b8c08d2a8ee7"></a>[Returning from the printer to the screen](../../dec-vt102/printer/mc-four-resumes-display/README.md) | [`demo`](_tests-1.md#c-b8c08d2a8ee7) | Failed · expected row 1 to read “EARLIER”; row 1 read “RAWLIER” | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt102-printer-mc-four-resumes-display) |
 | <a id="t-883701b4da50"></a>[Jumping past the edge of the screen stops at the edge](../../dec-vt100/cursor/cup-clamps-to-screen/README.md) | [`demo`](_tests-1.md#c-883701b4da50) | Failed · expected the cell at row 1, column 80 to hold “R”; the cell at row 1, column 80 held an empty cell; expected the cell at row 24, column 80 to hold “C”; the cell at row 24, column 80 held an empty cell | [VT520](../../../results/wezterm/dec-vt520.card.md#dec-vt100-cursor-cup-clamps-to-screen) |
 | <a id="t-5775a3a57018"></a>[The keypad can send application reports](../../dec-vt100/keyboard/deckpam-selects-application-keypad/README.md) | [`scored`](_tests-1.md#c-5775a3a57018) | Failed · expected the terminal to send `ESC O q`; it sent `ESC [ F` | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt100-keyboard-deckpam-selects-application-keypad) |
 | <a id="t-8c8fbebda545"></a>[The keypad can send application reports](../../dec-vt100/keyboard/deckpam-selects-application-keypad/README.md) | [`demo`](_tests-1.md#c-8c8fbebda545) | Failed · expected the terminal to send `ESC O q`; it sent `ESC [ F` | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt100-keyboard-deckpam-selects-application-keypad) |
@@ -39,7 +41,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (15)
+## Inconclusive (13)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -51,12 +53,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-0e063d982596"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`demo`](_tests-1.md#c-0e063d982596) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-91e10a50d705"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`scored`](_tests-1.md#c-91e10a50d705) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
 | <a id="t-99041e4f9287"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`demo`](_tests-1.md#c-99041e4f9287) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
-| <a id="t-7462f54fdfd4"></a>[Returning from the printer to the screen](../../dec-vt102/printer/mc-four-resumes-display/README.md) | [`scored`](_tests-1.md#c-7462f54fdfd4) | Inconclusive · The test could not read the screen to check that EARLIER stayed in place while output went to the printer. | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt102-printer-mc-four-resumes-display) |
-| <a id="t-b8c08d2a8ee7"></a>[Returning from the printer to the screen](../../dec-vt102/printer/mc-four-resumes-display/README.md) | [`demo`](_tests-1.md#c-b8c08d2a8ee7) | Inconclusive · The test could not read the screen to check that EARLIER stayed in place while output went to the printer. | [VT102](../../../results/wezterm/dec-vt102.card.md#dec-vt102-printer-mc-four-resumes-display) |
-| <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Inconclusive · The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group. | [VT100](../../../results/wezterm/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
+| <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/wezterm/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/wezterm/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
-| <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group. | [VT100](../../../results/wezterm/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-| <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Inconclusive · The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group. | [VT100](../../../results/wezterm/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
+| <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/wezterm/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
+| <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/wezterm/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/wezterm/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 
 <a id="tests-passed"></a>
