@@ -2039,10 +2039,34 @@
 
 (declaim (ftype function rgb-placement-case-p rgb-placement-scope))
 
+(defun independent-resize-check-p (session env case step next observed)
+  ;; Sending mode 2048 and externally changing the window size are
+  ;; separate stimuli. Only continue after a *delivered* unanswered
+  ;; query, with no pending bytes that might enter the raw capture.
+  (and case
+       (equal (case-behaviour-id case) "in-band-resize-2048/reports/resize-completion-notifies")
+       (equal step '(:expect-mode (:dec 2048) :set))
+       (equal next '(:input (:resize 30 100) (:expect-input (:resize-report 30 100 :pixels :measured))))
+       (eq :input (first observed)) (eq :pass (getf (rest observed) :outcome))
+       (equal (getf (rest observed) :expected) '(:one-of (:bytes) (:resize-report 24 80 :pixels :measured)))
+       (control-capability-p (session-controller session) :resize)
+       (not (or (session-pending session) (session-outstanding session)
+                (session-stale-replies session) (session-input-transaction session)))
+       (input-parser-complete-p (session-decoder session))
+       (let* ((io (session-ordered-io session))
+              (start (position-if (lambda (e) (getf e :cleanup)) io :from-end t))
+              (query (mode-request-form '(:dec 2048)))
+              (enable (find-if (lambda (e) (and (eq (getf e :direction) :tx) (not (getf e :cleanup))))
+                               io :from-end t :end start)))
+         (and start
+              (equalp (getf enable :octets) (encode-form '(:csi "?2048" #\h)))
+              (equalp #() (fenced-report-bytes (make-result :io (nthcdr (1+ start) io))
+                                                (env-probe env) query))))))
+
 (defun perform-steps (session steps geometry required &optional case
                       (env (default-step-env session geometry required (list :geometry geometry))))
   (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes reference
-        conformance-p visual decided shown deferred-snapshot (routes '()))
+        conformance-p visual decided shown deferred-snapshot resize-check (routes '()))
     (flet ((snapshot (arguments &optional next-step)
              (multiple-value-bind (items capture-note deferred)
                  (perform-snapshot session arguments case next-step)
@@ -2096,6 +2120,16 @@
                         (cond ((skip-outcome-p step-outcome)
                                (setf skipped step-note
                                      skipped-outcome (worse-skip-outcome skipped-outcome step-outcome)))
+                              ((and (eq step-outcome :unobservable) (equal step-note "DECRQM not answered")
+                                    (independent-resize-check-p session env case test-step (first later) observed))
+                               (setf resize-check (list :unobservable nil step-expected step-note)))
+                              ((and resize-check (eq step-outcome :fail)
+                                    (equal step-expected '(:input (:resize-report 30 100 :pixels :measured))))
+                               ;; Keep this contradiction while the remaining
+                               ;; cursor and window restoration checks run.
+                               (setf shown step-observed
+                                     resize-check (list :fail step-observed step-expected
+                                                        "The mode query was unanswered and the verified resize did not produce the required size report.")))
                               (t
                                (when step-expected
                                  (setf observed step-observed
@@ -2115,6 +2149,12 @@
       (when (and case (glyph-demo-test-p case) (not (glyph-scene-capture (glyph-observed-record observed))))
         (snapshot nil)
         (setf *case-evidence* evidence *case-visual* (reverse visual))))
+    ;; Never convert a missing mode report to a pass. Preserve errors,
+    ;; including a failed input cleanup, over either observation.
+    (when (and resize-check (or (eq outcome :pass)
+                                (and (eq (first resize-check) :fail) (member outcome '(:fail :unobservable)))))
+      (setf outcome (first resize-check) observed (second resize-check)
+            expected (third resize-check) note (fourth resize-check) decided t))
     (when (and (eq :letters *appearance-control*) case (letter-scene-kind (ttest-case-id case))
                (eq :unobservable outcome) (consp observed) (eq (first observed) :glyph-scaled)
                (eq :absent (getf (rest observed) :report-class))

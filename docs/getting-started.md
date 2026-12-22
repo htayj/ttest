@@ -325,6 +325,8 @@ Before each eligible test the runner checks a fresh marker, the rightmost column
 
 During a resize the controller checks the terminal window against the PTY size. In urxvt the text occupies a separate child window. The controller tracks that same window from startup, allowing a gap smaller than one cell below its last complete row. The cursor reply used to grade the test comes from the terminal.
 
+The mode 2048 notification test asks for a mode report before it resizes the window. If that request gets only a delivery confirmation, a controller with resize support can still check the actual notification. A missing or incorrect size message after a verified resize fails the test. A correct message still leaves the mode report unconfirmed. A lost delivery confirmation stops the test before the resize.
+
 For glyph tests the planner requests the calibrated capture profile where available. Some terminals can receive the complete drawing sequence but lack an approved raster comparison. Those tests can be exercised and still have an unobservable result. The run count measures execution. It does not establish that the picture was correct.
 
 Some keyboard shortcuts affect the terminal window itself. Alacritty opens search on Ctrl+Shift+F and changes font size on Ctrl+=. WezTerm opens Quick Select on Ctrl+Shift+Space. The controller leaves these bindings in effect during each test. During cleanup it dismisses local overlays or resets the font and verifies the original geometry. Shortcuts that would launch another terminal or remove the measured window from view can be unavailable on that configuration.

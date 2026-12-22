@@ -2290,6 +2290,51 @@
             (progn (setf (symbol-function ',name) ,replacement) ,@body)
          (setf (symbol-function ',name) ,original)))))
 
+(define-test unanswered-mode-before-resize
+  :parent runner
+  (let ((id "in-band-resize-2048/reports/resize-completion-notifies#notification")
+        (probe '(:geometry (24 80) :da1 "?6c" :level 1 :decrqm :unanswered))
+        (enable '(:input (:send (:csi "?2048" #\h))
+                         (:expect-input (:one-of (:bytes) (:resize-report 24 80 :pixels :measured)))))
+        (change '(:input (:resize 30 100) (:expect-input (:resize-report 30 100 :pixels :measured))))
+        (restore '(:input (:resize 24 80) (:expect-input (:bytes)))))
+    (flet ((exercise (resize-outcome &key (name id) (available t) (sent t) (da1 "?6c") (cleanup :pass))
+             ;; Exercise the real mode request and splitter. Stand in
+             ;; for the two controller-verified window transitions.
+             (let* ((session (make-fake-session :chunk-size 1 :da1 da1))
+                    (steps (list enable '(:expect-mode (:dec 2048) :set) change restore))
+                    (case (runner-case name steps))
+                    (calls 0))
+               (setf (t::session-controller session) (t::%make-controller :capabilities (list :resize available)))
+               (t::session-clear-transcript session)
+               (with-test-function
+                   (t::perform-input-block
+                    (lambda (s actions env)
+                      (declare (ignore env))
+                      (let ((outcome (case (incf calls)
+                                       (1 (when sent (t::session-send s '(:csi "?2048" #\h)))
+                                          (t::session-observe-io s :rx :octets (t::encode-form '(:csi "?6" #\c)) t)
+                                          :pass)
+                                       (2 resize-outcome)
+                                       (3 cleanup)))
+                            (expect (second (second actions))))
+                        (values outcome (list :input :outcome outcome :expected expect :actual #())
+                                (list :input expect) nil 1))))
+                 (multiple-value-bind (result observed expected note)
+                     (t::perform-steps session steps '(24 80) t case (t::probe-geometry-env session probe t))
+                   (list result calls observed expected note))))))
+      (let ((bad (exercise :fail)) (unknown (exercise :pass)))
+        (is eq :fail (first bad))
+        (is = 3 (second bad))
+        (is equalp #() (getf (rest (third bad)) :actual))
+        (is equal '(:input (:resize-report 30 100 :pixels :measured)) (fourth bad))
+        (is equal '(:unobservable 3 nil (:mode (:dec 2048) :set) "DECRQM not answered") unknown))
+      (is eq :error (first (exercise :fail :cleanup :error)))
+      (is eq :unobservable (first (exercise :unobservable)))
+      (dolist (args '((:available nil) (:sent nil) (:da1 "?62c")
+                      (:name "in-band-resize-2048/reports/resize-reset-suppresses#notification")))
+        (is equal '(:unobservable 1) (subseq (apply #'exercise :fail args) 0 2))))))
+
 (define-test blocked-cursor-report
   :parent runner
   (let* ((catalog (t::load-catalog (t::system-root)))
