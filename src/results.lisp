@@ -651,6 +651,7 @@
                       ((numbered "cursor-grid-ink-") :cursor-ink)
                       ((numbered "cursor-grid-cleared-") :cursor-cleared)
                       ((equal suffix *cursor-hide-control-name*) :cursor-visible)
+                      ((equal suffix *wide-line-control-name*) :wide-line)
                       ((numbered "cursor-grid-before-") :cursor-before)
                       ((numbered "cursor-grid-after-") :cursor-after))))))))))
 

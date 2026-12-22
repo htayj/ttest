@@ -1821,12 +1821,11 @@
 
 (defvar *case-evidence* nil)
 (defvar *case-visual* nil)
-(defvar *measure-cursor-hide* nil)
+(defvar *appearance-control* nil)
 (defparameter *cursor-hide-control-name* "cursor-grid-visible-1")
-(defparameter *cursor-hide-step*
-  '(:send (:csi "8;1" #\H) (:text "Cursor target: [ ]") (:csi "8;17" #\H) (:csi "?25" #\l)))
+(defparameter *wide-line-control-name* "cursor-grid-wide-1")
 
-(defun cursor-hide-policy-p (environment config)
+(defun steady-appearance-policy-p (environment config)
   (let ((adapter (getf environment :terminal))
         (profile (getf environment :render-profile))
         (flags (getf config :terminal-flags)))
@@ -1837,11 +1836,24 @@
            (:wezterm (eq :steady (getf flags :cursor)))
            (otherwise (steady-cursor-policy-p adapter flags))))))
 
-(defun measure-cursor-hide-p (id environment config e2e)
-  (and (member id '("dec-vt220/rendering/dectcem-hides-cursor#scored"
-                    "dec-vt220/rendering/dectcem-hides-cursor#demo") :test #'equal)
-       (getf e2e :source-hash)
-       (cursor-hide-policy-p environment config)))
+(defun selected-appearance-control (id environment config e2e)
+  ;; Match the entire authored send and split only at a form boundary.
+  ;; The measurement may ask DA1 but must never redraw or move the cursor.
+  (when (and (getf e2e :source-hash) (steady-appearance-policy-p environment config))
+    (let ((xterm (and (eq :xterm (getf environment :terminal))
+                      (equal "xterm-412" (getf environment :version)))))
+      (cond
+        ((member id '("dec-vt220/rendering/dectcem-hides-cursor#scored"
+                      "dec-vt220/rendering/dectcem-hides-cursor#demo") :test #'equal)
+         (list *cursor-hide-control-name* 3
+               '(:send (:csi "8;1" #\H) (:text "Cursor target: [ ]") (:csi "8;17" #\H) (:csi "?25" #\l))))
+        ((and xterm (equal id "dec-vt100/rendering/decswl-draws-single-width-again#demo"))
+         (list *wide-line-control-name* 3
+               '(:send (:csi "5;1" #\H) (:esc "#6") (:text "BIG") (:csi "5;1" #\H) (:esc "#5")
+                 (:csi "5;30" #\H) (:text "Z") (:csi "?25" #\l))))
+        ((and xterm (equal id "dec-vt100/rendering/erase-draws-single-width-again#demo"))
+         (list *wide-line-control-name* 4
+               '(:send (:csi "2" #\J) (:csi "5;1" #\H) (:esc "#6") (:text "WIDE") (:csi "2" #\J))))))))
 
 (defvar *rgb-placement-environment* nil)
 (defvar *rgb-placement-reference* nil)
@@ -1853,7 +1865,7 @@
 
 (defun perform-steps (session steps geometry required &optional case
                       (env (default-step-env session geometry required (list :geometry geometry))))
-  (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes cursor-reference
+  (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes reference
         conformance-p visual decided shown deferred-snapshot (routes '()))
     (flet ((snapshot (arguments &optional next-step)
              (multiple-value-bind (items capture-note deferred)
@@ -1881,16 +1893,13 @@
                       (show-observation session (rest test-step) shown geometry))
                      ((eq kind :snapshot)
                       (snapshot (rest test-step) (first later)))
-                     ((and *measure-cursor-hide* case (not decided) (equal test-step *cursor-hide-step*))
-                      ;; Preserve the command order. Photograph the blank
-                      ;; between the brackets immediately before DECTCEM.
-                      ;; A cursor already absent cannot prove a hide.
-                      (perform-step session (butlast test-step) env)
-                      (multiple-value-bind (items problem)
-                          (perform-snapshot session (list :name *cursor-hide-control-name*) case)
-                        (setf cursor-reference items)
-                        (when problem (push problem capture-notes)))
-                      (perform-step session (cons :send (last test-step)) env))
+                     ((and *appearance-control* case (not decided) (equal test-step (third *appearance-control*)))
+                      (destructuring-bind (name count step) *appearance-control*
+                        (perform-step session (subseq step 0 (1+ count)) env)
+                        (multiple-value-bind (items problem) (perform-snapshot session (list :name name) case)
+                          (setf reference items)
+                          (when problem (push problem capture-notes)))
+                        (perform-step session (cons :send (nthcdr (1+ count) step)) env)))
                      ((eq kind :expect-golden)
                       (multiple-value-bind (observation items)
                           (handler-case (observe-golden session case (rest test-step))
@@ -1930,7 +1939,7 @@
         (snapshot nil)
         (setf *case-evidence* evidence *case-visual* (reverse visual))))
     (when *rgb-placement-presentation* (push *rgb-placement-presentation* visual))
-    (setf evidence (append evidence cursor-reference *glyph-case-evidence* (reverse *rgb-placement-evidence*)))
+    (setf evidence (append evidence reference *glyph-case-evidence* (reverse *rgb-placement-evidence*)))
     (let ((capture-note (join-notes (reverse capture-notes)))
           (route-notes (join-notes (reverse routes))))
       (if (and skipped (eq outcome :pass) (null expected))
@@ -2796,8 +2805,8 @@
                   (eq :wezterm (getf semantic-config :terminal))
                   (equal *wezterm-store* (getf (getf (getf semantic-config :render-policy) :terminal-package) :store))
                   (member (wezterm-config-options subject) '(nil (:enable-kitty-keyboard t)) :test #'equal)))
-           (*measure-cursor-hide* (and (not (resolved-context entry)) (session-controller session)
-                                       (measure-cursor-hide-p case-id environment semantic-config e2e)))
+           (*appearance-control* (and (not (resolved-context entry)) (session-controller session)
+                                      (selected-appearance-control case-id environment semantic-config e2e)))
            (*rgb-placement-environment* (and (rgb-placement-case-p case-id)
                                                (rgb-placement-scope run-id session environment semantic-config e2e)))
            (*selected-link-observer* (selected-link-observer (subject-id subject) (catalog-id standard-id)

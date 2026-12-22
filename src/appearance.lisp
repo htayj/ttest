@@ -11,7 +11,11 @@
     ("dec-vt220/rendering/dectcem-hides-cursor" :hide "appearance" "Hiding the text cursor")
     ("dec-vt100/rendering/decscnm-reverses-screen" :reverse "appearance" "Reversing the screen colours")
     ("dec-vt520/rendering/decscusr-selects-visible-shape" :shape ("block" "underline")
-     "A block cursor and an underline cursor")))
+     "A block cursor and an underline cursor")
+    ("dec-vt100/rendering/decswl-draws-single-width-again" :single "appearance"
+     "A wide line drawn at normal width again")
+    ("dec-vt100/rendering/erase-draws-single-width-again" :erase "appearance"
+     "An erased wide line drawn at normal width again")))
 
 (defun appearance-test (result)
   (let ((id (result-behaviour-id result)))
@@ -28,6 +32,12 @@
     (let ((clear '((:csi "2" #\J) (:csi "1;1" #\H)))
           (hide '(:csi "?25" #\l)))
       (case kind
+        (:single
+         (list (apply #'wire-event :tx clear)
+               (wire-event :tx (list :text title))
+               (wire-event :tx '(:csi "5;1" #\H) '(:esc "#6") '(:text "BIG"))))
+        (:erase
+         (list (wire-event :tx (first clear) '(:csi "5;1" #\H) '(:esc "#6") '(:text "WIDE"))))
         (:hide
          (list (apply #'wire-event :tx clear)
                (wire-event :tx (list :text title))
@@ -72,6 +82,14 @@
            (case (second test)
              (:shape (delivered (list (wire-event :tx '(:csi "4 " #\q)))))
              (:hide (delivered (list (wire-event :tx '(:csi "?25" #\l)))))
+             (:single
+              (delivered (list (wire-event :tx '(:csi "5;1" #\H) '(:esc "#5")
+                                           '(:csi "5;30" #\H) '(:text "Z") '(:csi "?25" #\l)))))
+             (:erase
+              (delivered (list (wire-event :tx '(:csi "2" #\J))
+                               (wire-event :tx '(:csi "1;1" #\H) (list :text (fourth test))
+                                           '(:csi "5;1" #\H) '(:text "BIG")
+                                           '(:csi "5;30" #\H) '(:text "Z") '(:csi "?25" #\l)))))
              (otherwise t))
            (null events)))))
 
@@ -89,12 +107,12 @@
              (not (or (member :elapsed-ms capture) (member :retry-count capture)))
              (and (>= (getf capture :elapsed-ms 0) 200) (>= (getf capture :retry-count 0) 2))))))
 
-(defun visible-cursor-reference-p (result env)
+(defun appearance-reference-p (result env name role)
   ;; Both launches must supply the extra frame from their own instance.
   ;; It is measurement evidence only, never an authored snapshot.
   (let* ((evidence (result-evidence result)) (item (second evidence)))
-    (and (= 2 (length evidence)) (eq :cursor-visible (reader-frame-role result item))
-         (appearance-capture-p item (result-test-id result) *cursor-hide-control-name* env)
+    (and (= 2 (length evidence)) (eq role (reader-frame-role result item))
+         (appearance-capture-p item (result-test-id result) name env)
          (equal (pathname-directory (getf item :path)) (pathname-directory (getf (first evidence) :path)))
          (not (getf item :repeat)) (member (getf item :comparison) '(nil :not-tested)))))
 
@@ -123,9 +141,12 @@
          (appearance-delivery-p test result (getf instance :probe))
          (eq item (nth index evidence))
          (appearance-capture-p item id name env)
-         (if (eq (second test) :hide)
-             (visible-cursor-reference-p result env)
-             (= (length names) (length evidence)))
+         (case (second test)
+           (:hide (appearance-reference-p result env *cursor-hide-control-name* :cursor-visible))
+           ((:single :erase)
+            (and (equal id (concatenate 'string (first test) "#demo"))
+                 (appearance-reference-p result env *wide-line-control-name* :wide-line)))
+           (otherwise (= (length names) (length evidence))))
          (every (lambda (frame)
                   (eql (getf (getf frame :capture) :geometry-epoch) (getf capture :geometry-epoch))) evidence)
          (eq :static (getf item :comparison))
@@ -218,6 +239,49 @@
                         (eq :two-level (getf env :color-class))
                         (equal "2.14.3" (getf env :freetype-version)))))
       profile)))
+
+;; These short runs are drawn with exactly the same FreeType settings
+;; as ABCDEFGH above. No pixel from a terminal supplies a reference.
+(defparameter *appearance-width-references*
+  '((:m3-static
+     :wide-big "00c8df1fd0a2b8a5522cf3f37b8bab72fe6f2c520b6492c452d7cb6fd4c62453"
+     :wide-word "4a7b3dc1a6376fd53c1f9e68e60e622b85b996b9b5e84e0223007cdee37918f6"
+     :wide-z "beceb19c8b949e80205f538e77a82f0e2b893fcf563648aedf4bf7892d32c39b"
+     :big "6bd5afb867a356d201e16ad4a0729b9c9a7c04a13b5f94ec67565740801bfad6"
+     :z "5359aecbe7aa8f8017c131362e427204cbf6c6ccbea8a01115def68227331939")
+    (:m4-glyph
+     :wide-big "7d90e73c49f364df90d58d217fcb298f53ddc3d5a647d1563127f4f8cbb8fb22"
+     :wide-word "b1b20f7804e4c9ad6c8c676f80bb38c2d6a46aa13e15fb67177ec007a8386644"
+     :wide-z "c8af36212848fb3c1cfc8f06e4daa4d33b8c77d8eea1ba8e6eb6ca485d9e4b73"
+     :big "9c1906fd1d07816276f2179d3a9239ab7fe21b8a948dcb61573c16b7b7fef88a"
+     :z "49bb17add31db26952cc4b761cadde37e79a2b1d2916e62ffcb047c9028e8f76")))
+
+(defun appearance-restored-width (test before after size profile)
+  (let* ((references (cdr (assoc profile *appearance-width-references*)))
+         (erase (eq :erase (second test)))
+         (word-end (if erase 8 6))
+         (scene (list (list 1 (fourth test)) '(5 :target)))
+         (black '(0 0 0 255)))
+    (flet ((band (image start end)
+             (cell-window-pixels image (list :cells 5 start 5 end) size)))
+      (when (and before after references (equal size '(10 19))
+                 (appearance-layout-p before size (if erase (rest scene) scene) black)
+                 (appearance-layout-p after size scene black)
+                 (or erase (pixel-images-equal-p (cell-window-pixels before '(:cells 1 1 1 80) size)
+                                                 (cell-window-pixels after '(:cells 1 1 1 80) size)))
+                 ;; Prove the wide precondition, including its two-cell cursor.
+                 (equal (getf references (if erase :wide-word :wide-big))
+                        (pixels-fingerprint (band before 1 word-end)))
+                 (background-only-p (band before (1+ word-end) (+ 2 word-end)) '(255 255 255 255))
+                 (background-only-p (band before (+ 3 word-end) 80) black))
+        (flet ((match (scale letters z)
+                 (let ((z-start (1+ (* scale 29))) (z-end (* scale 30)))
+                   (and (equal (getf references letters) (pixels-fingerprint (band after 1 (* 3 scale))))
+                        (background-only-p (band after (1+ (* 3 scale)) (1- z-start)) black)
+                        (equal (getf references z) (pixels-fingerprint (band after z-start z-end)))
+                        (background-only-p (band after (1+ z-end) 80) black)))))
+          (cond ((match 1 :big :z) :restored-width)
+                ((match 2 :wide-big :wide-z) :stayed-wide)))))))
 
 (defun appearance-letter-size (test image size background &optional profile)
   (let* ((tall (eq (second test) :tall))
@@ -378,6 +442,7 @@
   (when reading
     (let* ((tall (eq :tall (second test)))
            (expected (ecase (second test) (:wide :double-width) (:tall :double-size)
+                              ((:single :erase) :restored-width)
                               (:download :hollow-box) (:reverse :reversed-colours) (:shape :block-then-underline)
                               (:hide :cursor-hidden)))
            (observed (case reading
@@ -392,6 +457,8 @@
                    (:double-size "Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.")
                    (:font-double-width "The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width on row 8.")
                    (:font-double-size "The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width and height across rows 8 and 9.")
+                   (:restored-width "Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.")
+                   (:stayed-wide "Row 5 started with double-width letters. BIG stayed twice as wide and the Z still fills columns 59 and 60.")
                    (:reversed-colours "The entire background took the configured text colour. The title and NORMAL COLOURS are black.")
                    (:normal-colours "The background stayed black and the text kept its original colour. They should have exchanged colours.")
                    (:block-then-underline "The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.")
@@ -403,13 +470,13 @@
       (list (if (eq observed expected) :pass :fail) (list :appearance reading) note
             :expected (list :appearance expected) :tier 4))))
 
-(defun before-hide-image (primary repeat result path)
+(defun appearance-reference-image (primary repeat result path)
   ;; appearance-pair-image checked the scene and both reference frames.
   ;; Recheck the steady cursor policy and compare the references directly.
   (let ((env (run-environment primary))
         (other (find (result-test-id result) (run-results repeat) :key #'result-test-id :test #'equal)))
-    (when (and other (cursor-hide-policy-p env (appearance-policy primary result path))
-               (cursor-hide-policy-p env (appearance-policy repeat other path)))
+    (when (and other (steady-appearance-policy-p env (appearance-policy primary result path))
+               (steady-appearance-policy-p env (appearance-policy repeat other path)))
       (matching-appearance-image (second (result-evidence result)) (second (result-evidence other)) env path))))
 
 (defun reviewed-appearance-verdicts (primary repeat path)
@@ -420,7 +487,7 @@
           for level = (when (and image (eq :reverse (second test)))
                         (let ((value (appearance-grey-level primary result path)))
                           (and value (eql value (appearance-grey-level repeat result path)) value)))
-          for profile = (when (and image (member (second test) '(:wide :tall)))
+          for profile = (when (and image (member (second test) '(:wide :tall :single :erase)))
                           (let ((value (appearance-letter-profile (run-environment primary)
                                                                   (appearance-policy primary result path))))
                             (and value (eq value (appearance-letter-profile (run-environment repeat)
@@ -431,6 +498,10 @@
                           (case (second test)
                             (:shape (appearance-cursor-shape test image
                                                             (appearance-pair-image test primary repeat result path 1) size))
-                            (:hide (appearance-cursor-shape test (before-hide-image primary repeat result path) image size))
+                            (:hide (appearance-cursor-shape test (appearance-reference-image primary repeat result path)
+                                                            image size))
+                            ((:single :erase)
+                             (appearance-restored-width test (appearance-reference-image primary repeat result path)
+                                                        image size profile))
                             (otherwise (appearance-reading test image size level profile))))
           when reading collect (cons (result-test-id result) (appearance-verdict test reading)))))

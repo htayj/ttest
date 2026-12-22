@@ -271,6 +271,8 @@ Some rendering tests put a control and a target on the same screen. The comparis
 
 Xterm can draw the larger letters directly from the font outlines. In the 10 × 19 xterm 412 profiles, the comparison also accepts an exact match to DejaVu Sans Mono drawn at both sizes. The unit tests use FreeType to draw ABCDEFGH at 12 × 12, 24 × 12 and 24 × 24 points at 96 dpi. They check the fingerprints of these rows for both greyscale and monochrome rendering. The control and target must match the same profile, including the blank space to the right. Other scaling stays inconclusive.
 
+For the two xterm examples that restore normal width, each launch also records row 5 immediately before the change. The letters BIG or WIDE must match the double-width font with the cursor just beyond them. After the change the reader checks BIG, the gaps and the Z written at column 30. A normal Z occupies one cell there. A double-width Z occupies screen columns 59 and 60. Both letters and position must agree on the width. Without the initial wide line the result stays inconclusive.
+
 For the downloaded hollow box, seeing the same exclamation mark with a gap above its dot before, during and after the change disproves the requested shape. An unfamiliar shape stays inconclusive.
 
 These measurements appear in the comparisons and scorecards. The original captures and their status against a separately approved regression picture stay intact.
