@@ -7778,3 +7778,6 @@
 ("ghostty-vt/references/2026-12-22T091132Z-9fe6/run.lisp" :legacy)
 ("ghostty-vt/references/2026-12-22T091247Z-a825/run.lisp" :legacy)
 ("ghostty-vt/references/2026-12-22T091403Z-fcc2/run.lisp" :legacy)
+("ghostty-vt/references/2026-12-22T103307Z-1e03/run.lisp" :legacy)
+("ghostty-vt/references/2026-12-22T103422Z-28a1/run.lisp" :legacy)
+("ghostty-vt/references/2026-12-22T103538Z-94c0/run.lisp" :legacy)
