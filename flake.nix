@@ -17,9 +17,12 @@
         ps.ironclad
       ]);
       coreExecutable = pkgs: "${self.packages.${pkgs.stdenv.hostPlatform.system}.ttest-core}/bin/ttest-core";
-      # Evidence extracted on tmpfs counts toward the builder's memory limit.
-      # Load the same saved core with a smaller heap so SBCL collects earlier.
-      pageCommand = ''sbcl --noinform --dynamic-space-size 3456 --core "$TTEST_CORE" "$PWD/"'';
+      # Extracted evidence on tmpfs shares the builder's memory budget. The
+      # site holds scorecards and comparison pages together for size checks,
+      # while the Markdown library and report run in separate processes.
+      pageCommand = command:
+        let heap = if command == "site" then "4352" else "3456";
+        in ''sbcl --noinform --dynamic-space-size ${heap} --core "$TTEST_CORE" "$PWD/" ${command}'';
       lockFile = ./flake.lock;
       lock = builtins.fromJSON (builtins.readFile lockFile);
       commonTerm = pkgs: pkgs.callPackage ./nix/common-term.nix {
@@ -357,12 +360,12 @@
                 cp -r library/. "$generated/library/"
                 while IFS= read -r page; do rm "$page"; done < <(rg --files "$generated/library" -g '*.md')
               fi
-              ${pageCommand} library --out "$generated/library" > "$TMPDIR/library.txt" || {
+              ${pageCommand "library"} --out "$generated/library" > "$TMPDIR/library.txt" || {
                 echo "ttest library failed (a page links to a picture that is not in the repository?):" >&2
                 cat "$TMPDIR/library.txt" >&2
                 exit 1
               }
-              ${pageCommand} report --out "$generated/README.md" > /dev/null
+              ${pageCommand "report"} --out "$generated/README.md" > /dev/null
               bash bin/ttest validate > "$TMPDIR/validate.txt" || {
                 cat "$TMPDIR/validate.txt" >&2
                 exit 1
@@ -427,8 +430,8 @@
               cd source
               python3 -I scripts/evidence.py check --snapshot
               python3 -I scripts/evidence.py materialize
-              ${pageCommand} site --out "$out"
-              ${pageCommand} site --out "$TMPDIR/again" > /dev/null
+              ${pageCommand "site"} --out "$out"
+              ${pageCommand "site"} --out "$TMPDIR/again" > /dev/null
               diff -r "$out" "$TMPDIR/again" || {
                 echo "ttest site is not deterministic: two builds differ" >&2
                 exit 1
