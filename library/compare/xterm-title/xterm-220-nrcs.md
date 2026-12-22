@@ -1,0 +1,26 @@
+# xterm VT220 (German) · titles
+
+**10 of 10 applicable tests passed.** [Compare terminals on titles](../xterm-title.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/xterm-title.card.md)
+
+[10 passed](#tests-passed)
+
+Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
+
+<a id="tests-passed"></a>
+
+## Passed (10)
+
+| Behaviour | Test | Result | Recorded for |
+|---|---|---|---|
+| <a id="t-778b83bda229"></a>[Setting the window title](../../xterm-title/title/osc-two-sets-window-title/README.md) | [`reported`](_tests-1.md#t-778b83bda229) | Passed | [titles](../../../results/xterm-220-nrcs/xterm-title.card.md#xterm-title-title-osc-two-sets-window-title) |
+| <a id="t-446f01b719ad"></a>[Setting the window title](../../xterm-title/title/osc-two-sets-window-title/README.md) | [`demo`](_tests-1.md#t-446f01b719ad) | Passed | [titles](../../../results/xterm-220-nrcs/xterm-title.card.md#xterm-title-title-osc-two-sets-window-title) |
+| <a id="t-a50e85da9922"></a>[Setting the window title and the icon name together](../../xterm-title/title/osc-zero-sets-title-and-icon-label/README.md) | [`icon-label`](_tests-1.md#t-a50e85da9922) | Passed | [titles](../../../results/xterm-220-nrcs/xterm-title.card.md#xterm-title-title-osc-zero-sets-title-and-icon-label) |
+| <a id="t-160c27d8bb73"></a>[Setting the window title and the icon name together](../../xterm-title/title/osc-zero-sets-title-and-icon-label/README.md) | [`window-title`](_tests-1.md#t-160c27d8bb73) | Passed | [titles](../../../results/xterm-220-nrcs/xterm-title.card.md#xterm-title-title-osc-zero-sets-title-and-icon-label) |
+| <a id="t-dd3f01ce46cc"></a>[Setting the window title and the icon name together](../../xterm-title/title/osc-zero-sets-title-and-icon-label/README.md) | [`demo`](_tests-1.md#t-dd3f01ce46cc) | Passed | [titles](../../../results/xterm-220-nrcs/xterm-title.card.md#xterm-title-title-osc-zero-sets-title-and-icon-label) |
+| <a id="t-0ce528239757"></a>[Saving the window title and putting it back later](../../xterm-title/title/title-stack-push-and-pop/README.md) | [`pop-restores`](_tests-1.md#t-0ce528239757) | Passed | [titles](../../../results/xterm-220-nrcs/xterm-title.card.md#xterm-title-title-title-stack-push-and-pop) |
+| <a id="t-9a0f4b0fdab4"></a>[Saving the window title and putting it back later](../../xterm-title/title/title-stack-push-and-pop/README.md) | [`demo`](_tests-1.md#t-9a0f4b0fdab4) | Passed | [titles](../../../results/xterm-220-nrcs/xterm-title.card.md#xterm-title-title-title-stack-push-and-pop) |
+| <a id="t-33b8306fe3d9"></a>[Getting the window title back as hexadecimal digits](../../xterm-title/title/xtsmtitle-reports-title-in-hexadecimal/README.md) | [`hex-report`](_tests-1.md#t-33b8306fe3d9) | Passed | [titles](../../../results/xterm-220-nrcs/xterm-title.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) |
+| <a id="t-595ba50bad76"></a>[Getting the window title back as hexadecimal digits](../../xterm-title/title/xtsmtitle-reports-title-in-hexadecimal/README.md) | [`status-report`](_tests-1.md#t-595ba50bad76) | Passed | [titles](../../../results/xterm-220-nrcs/xterm-title.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) |
+| <a id="t-25fe7ebf8d61"></a>[Getting the window title back as hexadecimal digits](../../xterm-title/title/xtsmtitle-reports-title-in-hexadecimal/README.md) | [`demo`](_tests-1.md#t-25fe7ebf8d61) | Passed | [titles](../../../results/xterm-220-nrcs/xterm-title.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) |
+
+Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

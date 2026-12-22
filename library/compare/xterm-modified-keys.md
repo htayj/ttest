@@ -1,8 +1,43 @@
-# Compare terminals: XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys)
+# Compare terminals · XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys)
+
+**[Compare individual tests](xterm-modified-keys/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](xterm-modified-keys/alacritty.md) | [0/11](xterm-modified-keys/alacritty.md) | [6](xterm-modified-keys/alacritty.md#tests-failed) | [3](xterm-modified-keys/alacritty.md#tests-unsupported) | [2](xterm-modified-keys/alacritty.md#tests-inconclusive) | 0 |
+| [common-term (cross-check)](xterm-modified-keys/common-term.md) | [0/11](xterm-modified-keys/common-term.md) | [6](xterm-modified-keys/common-term.md#tests-failed) | [5](xterm-modified-keys/common-term.md#tests-unsupported) | 0 | 0 |
+| [contour](xterm-modified-keys/contour.md) | [2/11](xterm-modified-keys/contour.md) | [4](xterm-modified-keys/contour.md#tests-failed) | [3](xterm-modified-keys/contour.md#tests-unsupported) | [2](xterm-modified-keys/contour.md#tests-inconclusive) | 0 |
+| [foot](xterm-modified-keys/foot.md) | [5/11](xterm-modified-keys/foot.md) | [4](xterm-modified-keys/foot.md#tests-failed) | [2](xterm-modified-keys/foot.md#tests-unsupported) | 0 | 0 |
+| [Ghostty](xterm-modified-keys/ghostty.md) | [2/11](xterm-modified-keys/ghostty.md) | [4](xterm-modified-keys/ghostty.md#tests-failed) | [3](xterm-modified-keys/ghostty.md#tests-unsupported) | [2](xterm-modified-keys/ghostty.md#tests-inconclusive) | 0 |
+| [libghostty-vt (engine)](xterm-modified-keys/ghostty-vt.md) | [0/11](xterm-modified-keys/ghostty-vt.md) | [6](xterm-modified-keys/ghostty-vt.md#tests-failed) | [3](xterm-modified-keys/ghostty-vt.md#tests-unsupported) | [2](xterm-modified-keys/ghostty-vt.md#tests-inconclusive) | 0 |
+| [kitty](xterm-modified-keys/kitty.md) | [0/11](xterm-modified-keys/kitty.md) | [6](xterm-modified-keys/kitty.md#tests-failed) | [5](xterm-modified-keys/kitty.md#tests-unsupported) | 0 | 0 |
+| [rio](xterm-modified-keys/rio.md) | [0/11](xterm-modified-keys/rio.md) | [6](xterm-modified-keys/rio.md#tests-failed) | [3](xterm-modified-keys/rio.md#tests-unsupported) | [2](xterm-modified-keys/rio.md#tests-inconclusive) | 0 |
+| [st](xterm-modified-keys/st.md) | [0/11](xterm-modified-keys/st.md) | [6](xterm-modified-keys/st.md#tests-failed) | [3](xterm-modified-keys/st.md#tests-unsupported) | [2](xterm-modified-keys/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](xterm-modified-keys/terminal-simulator-vt100.md) | [0/11](xterm-modified-keys/terminal-simulator-vt100.md) | [6](xterm-modified-keys/terminal-simulator-vt100.md#tests-failed) | [3](xterm-modified-keys/terminal-simulator-vt100.md#tests-unsupported) | [2](xterm-modified-keys/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](xterm-modified-keys/tmux-in-xterm.md) | [0/11](xterm-modified-keys/tmux-in-xterm.md) | [6](xterm-modified-keys/tmux-in-xterm.md#tests-failed) | [5](xterm-modified-keys/tmux-in-xterm.md#tests-unsupported) | 0 | 0 |
+| [rxvt-unicode](xterm-modified-keys/urxvt.md) | [0/11](xterm-modified-keys/urxvt.md) | [6](xterm-modified-keys/urxvt.md#tests-failed) | [3](xterm-modified-keys/urxvt.md#tests-unsupported) | [2](xterm-modified-keys/urxvt.md#tests-inconclusive) | 0 |
+| [WezTerm](xterm-modified-keys/wezterm.md) | [4/11](xterm-modified-keys/wezterm.md) | [2](xterm-modified-keys/wezterm.md#tests-failed) | [5](xterm-modified-keys/wezterm.md#tests-unsupported) | 0 | 0 |
+| [WezTerm (kitty keys)](xterm-modified-keys/wezterm-kitty-keyboard.md) | [4/11](xterm-modified-keys/wezterm-kitty-keyboard.md) | [2](xterm-modified-keys/wezterm-kitty-keyboard.md#tests-failed) | [5](xterm-modified-keys/wezterm-kitty-keyboard.md#tests-unsupported) | 0 | 0 |
+| [xterm](xterm-modified-keys/xterm.md) | [11/11](xterm-modified-keys/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](xterm-modified-keys/xterm-102.md) | [11/11](xterm-modified-keys/xterm-102.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220](xterm-modified-keys/xterm-220.md) | [11/11](xterm-modified-keys/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](xterm-modified-keys/xterm-220-8bit.md) | [11/11](xterm-modified-keys/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](xterm-modified-keys/xterm-220-nrcs.md) | [11/11](xterm-modified-keys/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](xterm-modified-keys/xterm-220-udk.md) | [11/11](xterm-modified-keys/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](xterm-modified-keys/xterm-320.md) | [11/11](xterm-modified-keys/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](xterm-modified-keys/xterm-420.md) | [11/11](xterm-modified-keys/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](xterm-modified-keys/xterm-520.md) | [11/11](xterm-modified-keys/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](xterm-modified-keys/xterm-525.md) | [11/11](xterm-modified-keys/xterm-525.md) | 0 | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/xterm-modified-keys.card.md) | [common-term · cross-checks only](../../results/common-term/xterm-modified-keys.card.md) | [contour](../../results/contour/xterm-modified-keys.card.md) | [foot](../../results/foot/xterm-modified-keys.card.md) | [Ghostty](../../results/ghostty/xterm-modified-keys.card.md) | [libghostty-vt](../../results/ghostty-vt/xterm-modified-keys.card.md) | [kitty](../../results/kitty/xterm-modified-keys.card.md) | [rio](../../results/rio/xterm-modified-keys.card.md) | [st](../../results/st/xterm-modified-keys.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/xterm-modified-keys.card.md) | [tmux in xterm](../../results/tmux-in-xterm/xterm-modified-keys.card.md) | [rxvt-unicode](../../results/urxvt/xterm-modified-keys.card.md) | [WezTerm](../../results/wezterm/xterm-modified-keys.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/xterm-modified-keys.card.md) | [xterm](../../results/xterm/xterm-modified-keys.card.md) | [xterm VT102](../../results/xterm-102/xterm-modified-keys.card.md) | [xterm VT220](../../results/xterm-220/xterm-modified-keys.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/xterm-modified-keys.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/xterm-modified-keys.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/xterm-modified-keys.card.md) | [xterm VT320](../../results/xterm-320/xterm-modified-keys.card.md) | [xterm VT420](../../results/xterm-420/xterm-modified-keys.card.md) | [xterm VT520](../../results/xterm-520/xterm-modified-keys.card.md) | [xterm VT525](../../results/xterm-525/xterm-modified-keys.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,3 +49,5 @@ Each row is one behaviour that the XTerm keyboard encoding extensions (modifyOth
 | gave a definite result | 4 of 5 | 5 of 5 | 4 of 5 | 5 of 5 | 4 of 5 | 4 of 5 | 5 of 5 | 4 of 5 | 4 of 5 | 4 of 5 | 5 of 5 | 4 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
 
 See also: [the behaviours of XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys)](../README.md#xterm-modified-keys) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

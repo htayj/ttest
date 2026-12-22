@@ -1,8 +1,43 @@
-# Compare terminals: XTWINOPS window manipulation (CSI Ps;Ps;Ps t)
+# Compare terminals · XTWINOPS window manipulation (CSI Ps;Ps;Ps t)
+
+**[Compare individual tests](xterm-winops/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](xterm-winops/alacritty.md) | [3/9](xterm-winops/alacritty.md) | 0 | [6](xterm-winops/alacritty.md#tests-unsupported) | 0 | 0 |
+| [common-term (cross-check)](xterm-winops/common-term.md) | [4/9](xterm-winops/common-term.md) | 0 | [5](xterm-winops/common-term.md#tests-unsupported) | 0 | 0 |
+| [contour](xterm-winops/contour.md) | [9/9](xterm-winops/contour.md) | 0 | 0 | 0 | 0 |
+| [foot](xterm-winops/foot.md) | [9/9](xterm-winops/foot.md) | 0 | 0 | 0 | 0 |
+| [Ghostty](xterm-winops/ghostty.md) | [7/9](xterm-winops/ghostty.md) | 0 | [2](xterm-winops/ghostty.md#tests-unsupported) | 0 | 0 |
+| [libghostty-vt (engine)](xterm-winops/ghostty-vt.md) | [0/9](xterm-winops/ghostty-vt.md) | 0 | [9](xterm-winops/ghostty-vt.md#tests-unsupported) | 0 | 0 |
+| [kitty](xterm-winops/kitty.md) | [5/9](xterm-winops/kitty.md) | 0 | [4](xterm-winops/kitty.md#tests-unsupported) | 0 | 0 |
+| [rio](xterm-winops/rio.md) | [5/9](xterm-winops/rio.md) | 0 | [4](xterm-winops/rio.md#tests-unsupported) | 0 | 0 |
+| [st](xterm-winops/st.md) | [0/9](xterm-winops/st.md) | 0 | [9](xterm-winops/st.md#tests-unsupported) | 0 | 0 |
+| [VT100 (emulated)](xterm-winops/terminal-simulator-vt100.md) | [0/9](xterm-winops/terminal-simulator-vt100.md) | 0 | [9](xterm-winops/terminal-simulator-vt100.md#tests-unsupported) | 0 | 0 |
+| [tmux in xterm](xterm-winops/tmux-in-xterm.md) | [7/9](xterm-winops/tmux-in-xterm.md) | 0 | [2](xterm-winops/tmux-in-xterm.md#tests-unsupported) | 0 | 0 |
+| [rxvt-unicode](xterm-winops/urxvt.md) | [7/9](xterm-winops/urxvt.md) | 0 | [2](xterm-winops/urxvt.md#tests-unsupported) | 0 | 0 |
+| [WezTerm](xterm-winops/wezterm.md) | [5/9](xterm-winops/wezterm.md) | 0 | [4](xterm-winops/wezterm.md#tests-unsupported) | 0 | 0 |
+| [WezTerm (kitty keys)](xterm-winops/wezterm-kitty-keyboard.md) | [5/9](xterm-winops/wezterm-kitty-keyboard.md) | 0 | [4](xterm-winops/wezterm-kitty-keyboard.md#tests-unsupported) | 0 | 0 |
+| [xterm](xterm-winops/xterm.md) | [9/9](xterm-winops/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](xterm-winops/xterm-102.md) | [9/9](xterm-winops/xterm-102.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220](xterm-winops/xterm-220.md) | [9/9](xterm-winops/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](xterm-winops/xterm-220-8bit.md) | [9/9](xterm-winops/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](xterm-winops/xterm-220-nrcs.md) | [9/9](xterm-winops/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](xterm-winops/xterm-220-udk.md) | [9/9](xterm-winops/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](xterm-winops/xterm-320.md) | [9/9](xterm-winops/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](xterm-winops/xterm-420.md) | [9/9](xterm-winops/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](xterm-winops/xterm-520.md) | [9/9](xterm-winops/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](xterm-winops/xterm-525.md) | [9/9](xterm-winops/xterm-525.md) | 0 | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the XTWINOPS window manipulation (CSI Ps;Ps;Ps t) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/xterm-winops.card.md) | [common-term · cross-checks only](../../results/common-term/xterm-winops.card.md) | [contour](../../results/contour/xterm-winops.card.md) | [foot](../../results/foot/xterm-winops.card.md) | [Ghostty](../../results/ghostty/xterm-winops.card.md) | [libghostty-vt](../../results/ghostty-vt/xterm-winops.card.md) | [kitty](../../results/kitty/xterm-winops.card.md) | [rio](../../results/rio/xterm-winops.card.md) | [st](../../results/st/xterm-winops.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/xterm-winops.card.md) | [tmux in xterm](../../results/tmux-in-xterm/xterm-winops.card.md) | [rxvt-unicode](../../results/urxvt/xterm-winops.card.md) | [WezTerm](../../results/wezterm/xterm-winops.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/xterm-winops.card.md) | [xterm](../../results/xterm/xterm-winops.card.md) | [xterm VT102](../../results/xterm-102/xterm-winops.card.md) | [xterm VT220](../../results/xterm-220/xterm-winops.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/xterm-winops.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/xterm-winops.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/xterm-winops.card.md) | [xterm VT320](../../results/xterm-320/xterm-winops.card.md) | [xterm VT420](../../results/xterm-420/xterm-winops.card.md) | [xterm VT520](../../results/xterm-520/xterm-winops.card.md) | [xterm VT525](../../results/xterm-525/xterm-winops.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -13,3 +48,5 @@ Each row is one behaviour that the XTWINOPS window manipulation (CSI Ps;Ps;Ps t)
 | gave a definite result | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
 
 See also: [the behaviours of XTWINOPS window manipulation (CSI Ps;Ps;Ps t)](../README.md#xterm-winops) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

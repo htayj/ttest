@@ -1,8 +1,43 @@
-# Compare terminals: DEC VT52 DECscope
+# Compare terminals · DEC VT52 DECscope
+
+**[Compare individual tests](dec-vt52/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](dec-vt52/alacritty.md) | [0/30](dec-vt52/alacritty.md) | [25](dec-vt52/alacritty.md#tests-failed) | 0 | 0 | [5](dec-vt52/alacritty.md#tests-blocked) |
+| [common-term (cross-check)](dec-vt52/common-term.md) | [30/30](dec-vt52/common-term.md) | 0 | 0 | 0 | 0 |
+| [contour](dec-vt52/contour.md) | [15/30](dec-vt52/contour.md) | [10](dec-vt52/contour.md#tests-failed) | 0 | 0 | [5](dec-vt52/contour.md#tests-blocked) |
+| [foot](dec-vt52/foot.md) | [0/30](dec-vt52/foot.md) | [23](dec-vt52/foot.md#tests-failed) | [2](dec-vt52/foot.md#tests-unsupported) | 0 | [5](dec-vt52/foot.md#tests-blocked) |
+| [Ghostty](dec-vt52/ghostty.md) | [0/30](dec-vt52/ghostty.md) | [25](dec-vt52/ghostty.md#tests-failed) | 0 | 0 | [5](dec-vt52/ghostty.md#tests-blocked) |
+| [libghostty-vt (engine)](dec-vt52/ghostty-vt.md) | [0/30](dec-vt52/ghostty-vt.md) | [25](dec-vt52/ghostty-vt.md#tests-failed) | 0 | 0 | [5](dec-vt52/ghostty-vt.md#tests-blocked) |
+| [kitty](dec-vt52/kitty.md) | [0/30](dec-vt52/kitty.md) | [23](dec-vt52/kitty.md#tests-failed) | [2](dec-vt52/kitty.md#tests-unsupported) | 0 | [5](dec-vt52/kitty.md#tests-blocked) |
+| [rio](dec-vt52/rio.md) | [0/30](dec-vt52/rio.md) | [25](dec-vt52/rio.md#tests-failed) | 0 | 0 | [5](dec-vt52/rio.md#tests-blocked) |
+| [st](dec-vt52/st.md) | [0/30](dec-vt52/st.md) | [25](dec-vt52/st.md#tests-failed) | 0 | 0 | [5](dec-vt52/st.md#tests-blocked) |
+| [VT100 (emulated)](dec-vt52/terminal-simulator-vt100.md) | [30/30](dec-vt52/terminal-simulator-vt100.md) | 0 | 0 | 0 | 0 |
+| [tmux in xterm](dec-vt52/tmux-in-xterm.md) | [0/30](dec-vt52/tmux-in-xterm.md) | [23](dec-vt52/tmux-in-xterm.md#tests-failed) | [2](dec-vt52/tmux-in-xterm.md#tests-unsupported) | 0 | [5](dec-vt52/tmux-in-xterm.md#tests-blocked) |
+| [rxvt-unicode](dec-vt52/urxvt.md) | [27/30](dec-vt52/urxvt.md) | [3](dec-vt52/urxvt.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm](dec-vt52/wezterm.md) | [0/30](dec-vt52/wezterm.md) | [23](dec-vt52/wezterm.md#tests-failed) | [2](dec-vt52/wezterm.md#tests-unsupported) | 0 | [5](dec-vt52/wezterm.md#tests-blocked) |
+| [WezTerm (kitty keys)](dec-vt52/wezterm-kitty-keyboard.md) | [0/30](dec-vt52/wezterm-kitty-keyboard.md) | [23](dec-vt52/wezterm-kitty-keyboard.md#tests-failed) | [2](dec-vt52/wezterm-kitty-keyboard.md#tests-unsupported) | 0 | [5](dec-vt52/wezterm-kitty-keyboard.md#tests-blocked) |
+| [xterm](dec-vt52/xterm.md) | [30/30](dec-vt52/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](dec-vt52/xterm-102.md) | [30/30](dec-vt52/xterm-102.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220](dec-vt52/xterm-220.md) | [30/30](dec-vt52/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](dec-vt52/xterm-220-8bit.md) | [30/30](dec-vt52/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](dec-vt52/xterm-220-nrcs.md) | [30/30](dec-vt52/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](dec-vt52/xterm-220-udk.md) | [30/30](dec-vt52/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](dec-vt52/xterm-320.md) | [30/30](dec-vt52/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](dec-vt52/xterm-420.md) | [30/30](dec-vt52/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](dec-vt52/xterm-520.md) | [30/30](dec-vt52/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](dec-vt52/xterm-525.md) | [30/30](dec-vt52/xterm-525.md) | 0 | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the DEC VT52 DECscope scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/dec-vt52.card.md) | [common-term · cross-checks only](../../results/common-term/dec-vt52.card.md) | [contour](../../results/contour/dec-vt52.card.md) | [foot](../../results/foot/dec-vt52.card.md) | [Ghostty](../../results/ghostty/dec-vt52.card.md) | [libghostty-vt](../../results/ghostty-vt/dec-vt52.card.md) | [kitty](../../results/kitty/dec-vt52.card.md) | [rio](../../results/rio/dec-vt52.card.md) | [st](../../results/st/dec-vt52.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/dec-vt52.card.md) | [tmux in xterm](../../results/tmux-in-xterm/dec-vt52.card.md) | [rxvt-unicode](../../results/urxvt/dec-vt52.card.md) | [WezTerm](../../results/wezterm/dec-vt52.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/dec-vt52.card.md) | [xterm](../../results/xterm/dec-vt52.card.md) | [xterm VT102](../../results/xterm-102/dec-vt52.card.md) | [xterm VT220](../../results/xterm-220/dec-vt52.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/dec-vt52.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/dec-vt52.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/dec-vt52.card.md) | [xterm VT320](../../results/xterm-320/dec-vt52.card.md) | [xterm VT420](../../results/xterm-420/dec-vt52.card.md) | [xterm VT520](../../results/xterm-520/dec-vt52.card.md) | [xterm VT525](../../results/xterm-525/dec-vt52.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,3 +54,5 @@ Each row is one behaviour that the DEC VT52 DECscope scorecard counts, and each 
 | gave a definite result | 8 of 10 | 10 of 10 | 8 of 10 | 8 of 10 | 8 of 10 | 8 of 10 | 8 of 10 | 8 of 10 | 8 of 10 | 10 of 10 | 8 of 10 | 10 of 10 | 8 of 10 | 8 of 10 | 10 of 10 | 6 of 10 | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
 
 See also: [the behaviours of DEC VT52 DECscope](../README.md#dec-vt52) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

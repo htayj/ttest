@@ -1,8 +1,43 @@
-# Compare terminals: kitty terminal graphics protocol (APC G)
+# Compare terminals · kitty terminal graphics protocol (APC G)
+
+**[Compare individual tests](kitty-graphics-protocol/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](kitty-graphics-protocol/alacritty.md) | [0/16](kitty-graphics-protocol/alacritty.md) | 0 | [16](kitty-graphics-protocol/alacritty.md#tests-unsupported) | 0 | 0 |
+| [common-term (cross-check)](kitty-graphics-protocol/common-term.md) | [0/16](kitty-graphics-protocol/common-term.md) | 0 | [14](kitty-graphics-protocol/common-term.md#tests-unsupported) | [2](kitty-graphics-protocol/common-term.md#tests-inconclusive) | 0 |
+| [contour](kitty-graphics-protocol/contour.md) | [4/16](kitty-graphics-protocol/contour.md) | [12](kitty-graphics-protocol/contour.md#tests-failed) | 0 | 0 | 0 |
+| [foot](kitty-graphics-protocol/foot.md) | [0/16](kitty-graphics-protocol/foot.md) | 0 | [16](kitty-graphics-protocol/foot.md#tests-unsupported) | 0 | 0 |
+| [Ghostty](kitty-graphics-protocol/ghostty.md) | [16/16](kitty-graphics-protocol/ghostty.md) | 0 | 0 | 0 | 0 |
+| [libghostty-vt (engine)](kitty-graphics-protocol/ghostty-vt.md) | [12/16](kitty-graphics-protocol/ghostty-vt.md) | 0 | [2](kitty-graphics-protocol/ghostty-vt.md#tests-unsupported) | [2](kitty-graphics-protocol/ghostty-vt.md#tests-inconclusive) | 0 |
+| [kitty](kitty-graphics-protocol/kitty.md) | [16/16](kitty-graphics-protocol/kitty.md) | 0 | 0 | 0 | 0 |
+| [rio](kitty-graphics-protocol/rio.md) | [16/16](kitty-graphics-protocol/rio.md) | 0 | 0 | 0 | 0 |
+| [st](kitty-graphics-protocol/st.md) | [0/16](kitty-graphics-protocol/st.md) | 0 | [16](kitty-graphics-protocol/st.md#tests-unsupported) | 0 | 0 |
+| [VT100 (emulated)](kitty-graphics-protocol/terminal-simulator-vt100.md) | [0/16](kitty-graphics-protocol/terminal-simulator-vt100.md) | 0 | [14](kitty-graphics-protocol/terminal-simulator-vt100.md#tests-unsupported) | [2](kitty-graphics-protocol/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](kitty-graphics-protocol/tmux-in-xterm.md) | [0/16](kitty-graphics-protocol/tmux-in-xterm.md) | 0 | [16](kitty-graphics-protocol/tmux-in-xterm.md#tests-unsupported) | 0 | 0 |
+| [rxvt-unicode](kitty-graphics-protocol/urxvt.md) | [0/16](kitty-graphics-protocol/urxvt.md) | 0 | [14](kitty-graphics-protocol/urxvt.md#tests-unsupported) | [2](kitty-graphics-protocol/urxvt.md#tests-inconclusive) | 0 |
+| [WezTerm](kitty-graphics-protocol/wezterm.md) | [4/16](kitty-graphics-protocol/wezterm.md) | 0 | [12](kitty-graphics-protocol/wezterm.md#tests-unsupported) | 0 | 0 |
+| [WezTerm (kitty keys)](kitty-graphics-protocol/wezterm-kitty-keyboard.md) | [4/16](kitty-graphics-protocol/wezterm-kitty-keyboard.md) | 0 | [12](kitty-graphics-protocol/wezterm-kitty-keyboard.md#tests-unsupported) | 0 | 0 |
+| [xterm](kitty-graphics-protocol/xterm.md) | [0/16](kitty-graphics-protocol/xterm.md) | 0 | [16](kitty-graphics-protocol/xterm.md#tests-unsupported) | 0 | 0 |
+| [xterm VT102](kitty-graphics-protocol/xterm-102.md) | [0/16](kitty-graphics-protocol/xterm-102.md) | 0 | [16](kitty-graphics-protocol/xterm-102.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220](kitty-graphics-protocol/xterm-220.md) | [0/16](kitty-graphics-protocol/xterm-220.md) | 0 | [16](kitty-graphics-protocol/xterm-220.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (8-bit)](kitty-graphics-protocol/xterm-220-8bit.md) | [0/16](kitty-graphics-protocol/xterm-220-8bit.md) | 0 | [16](kitty-graphics-protocol/xterm-220-8bit.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (German)](kitty-graphics-protocol/xterm-220-nrcs.md) | [0/16](kitty-graphics-protocol/xterm-220-nrcs.md) | 0 | [16](kitty-graphics-protocol/xterm-220-nrcs.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (UDK)](kitty-graphics-protocol/xterm-220-udk.md) | [0/16](kitty-graphics-protocol/xterm-220-udk.md) | 0 | [16](kitty-graphics-protocol/xterm-220-udk.md#tests-unsupported) | 0 | 0 |
+| [xterm VT320](kitty-graphics-protocol/xterm-320.md) | [0/16](kitty-graphics-protocol/xterm-320.md) | 0 | [16](kitty-graphics-protocol/xterm-320.md#tests-unsupported) | 0 | 0 |
+| [xterm VT420](kitty-graphics-protocol/xterm-420.md) | [0/16](kitty-graphics-protocol/xterm-420.md) | 0 | [16](kitty-graphics-protocol/xterm-420.md#tests-unsupported) | 0 | 0 |
+| [xterm VT520](kitty-graphics-protocol/xterm-520.md) | [0/16](kitty-graphics-protocol/xterm-520.md) | 0 | [16](kitty-graphics-protocol/xterm-520.md#tests-unsupported) | 0 | 0 |
+| [xterm VT525](kitty-graphics-protocol/xterm-525.md) | [0/16](kitty-graphics-protocol/xterm-525.md) | 0 | [16](kitty-graphics-protocol/xterm-525.md#tests-unsupported) | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the kitty terminal graphics protocol (APC G) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/kitty-graphics-protocol.card.md) | [common-term · cross-checks only](../../results/common-term/kitty-graphics-protocol.card.md) | [contour](../../results/contour/kitty-graphics-protocol.card.md) | [foot](../../results/foot/kitty-graphics-protocol.card.md) | [Ghostty](../../results/ghostty/kitty-graphics-protocol.card.md) | [libghostty-vt](../../results/ghostty-vt/kitty-graphics-protocol.card.md) | [kitty](../../results/kitty/kitty-graphics-protocol.card.md) | [rio](../../results/rio/kitty-graphics-protocol.card.md) | [st](../../results/st/kitty-graphics-protocol.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/kitty-graphics-protocol.card.md) | [tmux in xterm](../../results/tmux-in-xterm/kitty-graphics-protocol.card.md) | [rxvt-unicode](../../results/urxvt/kitty-graphics-protocol.card.md) | [WezTerm](../../results/wezterm/kitty-graphics-protocol.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/kitty-graphics-protocol.card.md) | [xterm](../../results/xterm/kitty-graphics-protocol.card.md) | [xterm VT102](../../results/xterm-102/kitty-graphics-protocol.card.md) | [xterm VT220](../../results/xterm-220/kitty-graphics-protocol.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/kitty-graphics-protocol.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/kitty-graphics-protocol.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/kitty-graphics-protocol.card.md) | [xterm VT320](../../results/xterm-320/kitty-graphics-protocol.card.md) | [xterm VT420](../../results/xterm-420/kitty-graphics-protocol.card.md) | [xterm VT520](../../results/xterm-520/kitty-graphics-protocol.card.md) | [xterm VT525](../../results/xterm-525/kitty-graphics-protocol.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -17,3 +52,5 @@ Each row is one behaviour that the kitty terminal graphics protocol (APC G) scor
 | gave a definite result | 8 of 8 | 7 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 7 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 7 of 8 | 8 of 8 | 7 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 |
 
 See also: [the behaviours of kitty terminal graphics protocol (APC G)](../README.md#kitty-graphics-protocol) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

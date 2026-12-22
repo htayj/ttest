@@ -1,8 +1,43 @@
-# Compare terminals: Bracketed paste (DECSET 2004) and xterm readline paste modes
+# Compare terminals · Bracketed paste (DECSET 2004) and xterm readline paste modes
+
+**[Compare individual tests](bracketed-paste/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](bracketed-paste/alacritty.md) | [6/6](bracketed-paste/alacritty.md) | 0 | 0 | 0 | 0 |
+| [common-term (cross-check)](bracketed-paste/common-term.md) | [6/6](bracketed-paste/common-term.md) | 0 | 0 | 0 | 0 |
+| [contour](bracketed-paste/contour.md) | [6/6](bracketed-paste/contour.md) | 0 | 0 | 0 | 0 |
+| [foot](bracketed-paste/foot.md) | [6/6](bracketed-paste/foot.md) | 0 | 0 | 0 | 0 |
+| [Ghostty](bracketed-paste/ghostty.md) | [6/6](bracketed-paste/ghostty.md) | 0 | 0 | 0 | 0 |
+| [libghostty-vt (engine)](bracketed-paste/ghostty-vt.md) | [6/6](bracketed-paste/ghostty-vt.md) | 0 | 0 | 0 | 0 |
+| [kitty](bracketed-paste/kitty.md) | [6/6](bracketed-paste/kitty.md) | 0 | 0 | 0 | 0 |
+| [rio](bracketed-paste/rio.md) | [6/6](bracketed-paste/rio.md) | 0 | 0 | 0 | 0 |
+| [st](bracketed-paste/st.md) | [4/6](bracketed-paste/st.md) | 0 | 0 | [2](bracketed-paste/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](bracketed-paste/terminal-simulator-vt100.md) | [0/6](bracketed-paste/terminal-simulator-vt100.md) | 0 | 0 | [2](bracketed-paste/terminal-simulator-vt100.md#tests-inconclusive) | [4](bracketed-paste/terminal-simulator-vt100.md#tests-blocked) |
+| [tmux in xterm](bracketed-paste/tmux-in-xterm.md) | [6/6](bracketed-paste/tmux-in-xterm.md) | 0 | 0 | 0 | 0 |
+| [rxvt-unicode](bracketed-paste/urxvt.md) | [6/6](bracketed-paste/urxvt.md) | 0 | 0 | 0 | 0 |
+| [WezTerm](bracketed-paste/wezterm.md) | [6/6](bracketed-paste/wezterm.md) | 0 | 0 | 0 | 0 |
+| [WezTerm (kitty keys)](bracketed-paste/wezterm-kitty-keyboard.md) | [6/6](bracketed-paste/wezterm-kitty-keyboard.md) | 0 | 0 | 0 | 0 |
+| [xterm](bracketed-paste/xterm.md) | [6/6](bracketed-paste/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](bracketed-paste/xterm-102.md) | [6/6](bracketed-paste/xterm-102.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220](bracketed-paste/xterm-220.md) | [6/6](bracketed-paste/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](bracketed-paste/xterm-220-8bit.md) | [6/6](bracketed-paste/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](bracketed-paste/xterm-220-nrcs.md) | [6/6](bracketed-paste/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](bracketed-paste/xterm-220-udk.md) | [6/6](bracketed-paste/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](bracketed-paste/xterm-320.md) | [6/6](bracketed-paste/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](bracketed-paste/xterm-420.md) | [6/6](bracketed-paste/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](bracketed-paste/xterm-520.md) | [6/6](bracketed-paste/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](bracketed-paste/xterm-525.md) | [6/6](bracketed-paste/xterm-525.md) | 0 | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the Bracketed paste (DECSET 2004) and xterm readline paste modes scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/bracketed-paste.card.md) | [common-term · cross-checks only](../../results/common-term/bracketed-paste.card.md) | [contour](../../results/contour/bracketed-paste.card.md) | [foot](../../results/foot/bracketed-paste.card.md) | [Ghostty](../../results/ghostty/bracketed-paste.card.md) | [libghostty-vt](../../results/ghostty-vt/bracketed-paste.card.md) | [kitty](../../results/kitty/bracketed-paste.card.md) | [rio](../../results/rio/bracketed-paste.card.md) | [st](../../results/st/bracketed-paste.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/bracketed-paste.card.md) | [tmux in xterm](../../results/tmux-in-xterm/bracketed-paste.card.md) | [rxvt-unicode](../../results/urxvt/bracketed-paste.card.md) | [WezTerm](../../results/wezterm/bracketed-paste.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/bracketed-paste.card.md) | [xterm](../../results/xterm/bracketed-paste.card.md) | [xterm VT102](../../results/xterm-102/bracketed-paste.card.md) | [xterm VT220](../../results/xterm-220/bracketed-paste.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/bracketed-paste.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/bracketed-paste.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/bracketed-paste.card.md) | [xterm VT320](../../results/xterm-320/bracketed-paste.card.md) | [xterm VT420](../../results/xterm-420/bracketed-paste.card.md) | [xterm VT520](../../results/xterm-520/bracketed-paste.card.md) | [xterm VT525](../../results/xterm-525/bracketed-paste.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -12,3 +47,5 @@ Each row is one behaviour that the Bracketed paste (DECSET 2004) and xterm readl
 | gave a definite result | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 2 of 3 | 0 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
 
 See also: [the behaviours of Bracketed paste (DECSET 2004) and xterm readline paste modes](../README.md#bracketed-paste) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

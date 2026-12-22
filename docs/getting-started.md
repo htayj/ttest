@@ -125,11 +125,13 @@ The [adapter contract tests](../tests/views.lisp) check every configuration in t
 
 ### Run or audit the overview matrices
 
-The planner starts with the terminal configurations and targets in both overview tables. It includes draft cases. On x86-64 Linux, `scripts/dev-env` supplies the flat VT100 simulator and both pinned Telnet clients. The Telnet tests run on loopback in a private network namespace.
+The planner starts with the terminal configurations and targets in the overview. It includes draft cases. On x86-64 Linux, `scripts/dev-env` supplies the flat VT100 simulator and both pinned Telnet clients. The Telnet tests run on loopback in a private network namespace.
 
 Use the first command below to see every scheduled batch, and the second to get a tab-separated inventory with one row per case per comparison. The inventory requires a materialized evidence tree.
 
-In the overview, follow the **run** count to see the breakdown for that terminal and target. Each nonzero prerequisite, unconfirmed input, missing record or error count links to its case IDs and any recorded reasons. Comparisons with no applicable cases appear as **n/a** and are excluded from the completion fractions. Coverage excludes level-limited runs. A historical whole run with a level limit can still appear on a direct scorecard when it is the only source for a behaviour.
+The [overview](../README.md) shows **tests passed / applicable tests**. Select a score to see that terminal’s results, including what failed and why. Select a column heading to compare terminals, then **Compare individual tests** to see how each handled the same test. Each mark links to that result. Blocked and inconclusive tests stay in the denominator. **n/a** means no tests apply.
+
+The [coverage report](../library/coverage.md#case-coverage) tracks execution separately. Each nonzero prerequisite, unconfirmed input, missing record or error count links to its case IDs and any recorded reasons. Coverage excludes level-limited runs. A historical whole run with a level limit can still appear on a direct scorecard when it is the only source for a behaviour.
 
 ```sh
 scripts/dev-env -- python3 -IB scripts/matrix-acquire.py

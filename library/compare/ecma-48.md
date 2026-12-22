@@ -1,8 +1,43 @@
-# Compare terminals: ECMA-48 Control Functions for Coded Character Sets (5th edition)
+# Compare terminals · ECMA-48 Control Functions for Coded Character Sets (5th edition)
+
+**[Compare individual tests](ecma-48/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](ecma-48/alacritty.md) | [126/142](ecma-48/alacritty.md) | 0 | 0 | [16](ecma-48/alacritty.md#tests-inconclusive) | 0 |
+| [common-term (cross-check)](ecma-48/common-term.md) | [142/142](ecma-48/common-term.md) | 0 | 0 | 0 | 0 |
+| [contour](ecma-48/contour.md) | [142/142](ecma-48/contour.md) | 0 | 0 | 0 | 0 |
+| [foot](ecma-48/foot.md) | [142/142](ecma-48/foot.md) | 0 | 0 | 0 | 0 |
+| [Ghostty](ecma-48/ghostty.md) | [142/142](ecma-48/ghostty.md) | 0 | 0 | 0 | 0 |
+| [libghostty-vt (engine)](ecma-48/ghostty-vt.md) | [140/142](ecma-48/ghostty-vt.md) | [2](ecma-48/ghostty-vt.md#tests-failed) | 0 | 0 | 0 |
+| [kitty](ecma-48/kitty.md) | [137/142](ecma-48/kitty.md) | [5](ecma-48/kitty.md#tests-failed) | 0 | 0 | 0 |
+| [rio](ecma-48/rio.md) | [126/142](ecma-48/rio.md) | 0 | 0 | [16](ecma-48/rio.md#tests-inconclusive) | 0 |
+| [st](ecma-48/st.md) | [126/142](ecma-48/st.md) | 0 | 0 | [16](ecma-48/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](ecma-48/terminal-simulator-vt100.md) | [73/142](ecma-48/terminal-simulator-vt100.md) | [50](ecma-48/terminal-simulator-vt100.md#tests-failed) | 0 | [16](ecma-48/terminal-simulator-vt100.md#tests-inconclusive) | [3](ecma-48/terminal-simulator-vt100.md#tests-blocked) |
+| [tmux in xterm](ecma-48/tmux-in-xterm.md) | [133/142](ecma-48/tmux-in-xterm.md) | [9](ecma-48/tmux-in-xterm.md#tests-failed) | 0 | 0 | 0 |
+| [rxvt-unicode](ecma-48/urxvt.md) | [126/142](ecma-48/urxvt.md) | 0 | 0 | [16](ecma-48/urxvt.md#tests-inconclusive) | 0 |
+| [WezTerm](ecma-48/wezterm.md) | [142/142](ecma-48/wezterm.md) | 0 | 0 | 0 | 0 |
+| [WezTerm (kitty keys)](ecma-48/wezterm-kitty-keyboard.md) | [142/142](ecma-48/wezterm-kitty-keyboard.md) | 0 | 0 | 0 | 0 |
+| [xterm](ecma-48/xterm.md) | [142/142](ecma-48/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](ecma-48/xterm-102.md) | [142/142](ecma-48/xterm-102.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220](ecma-48/xterm-220.md) | [142/142](ecma-48/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](ecma-48/xterm-220-8bit.md) | [142/142](ecma-48/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](ecma-48/xterm-220-nrcs.md) | [142/142](ecma-48/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](ecma-48/xterm-220-udk.md) | [142/142](ecma-48/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](ecma-48/xterm-320.md) | [142/142](ecma-48/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](ecma-48/xterm-420.md) | [142/142](ecma-48/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](ecma-48/xterm-520.md) | [142/142](ecma-48/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](ecma-48/xterm-525.md) | [142/142](ecma-48/xterm-525.md) | 0 | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the ECMA-48 Control Functions for Coded Character Sets (5th edition) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/ecma-48.card.md) | [common-term · cross-checks only](../../results/common-term/ecma-48.card.md) | [contour](../../results/contour/ecma-48.card.md) | [foot](../../results/foot/ecma-48.card.md) | [Ghostty](../../results/ghostty/ecma-48.card.md) | [libghostty-vt](../../results/ghostty-vt/ecma-48.card.md) | [kitty](../../results/kitty/ecma-48.card.md) | [rio](../../results/rio/ecma-48.card.md) | [st](../../results/st/ecma-48.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/ecma-48.card.md) | [tmux in xterm](../../results/tmux-in-xterm/ecma-48.card.md) | [rxvt-unicode](../../results/urxvt/ecma-48.card.md) | [WezTerm](../../results/wezterm/ecma-48.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/ecma-48.card.md) | [xterm](../../results/xterm/ecma-48.card.md) | [xterm VT102](../../results/xterm-102/ecma-48.card.md) | [xterm VT220](../../results/xterm-220/ecma-48.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/ecma-48.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/ecma-48.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/ecma-48.card.md) | [xterm VT320](../../results/xterm-320/ecma-48.card.md) | [xterm VT420](../../results/xterm-420/ecma-48.card.md) | [xterm VT520](../../results/xterm-520/ecma-48.card.md) | [xterm VT525](../../results/xterm-525/ecma-48.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -60,3 +95,5 @@ Each row is one behaviour that the ECMA-48 Control Functions for Coded Character
 | gave a definite result | 45 of 51 | 51 of 51 | 51 of 51 | 51 of 51 | 51 of 51 | 51 of 51 | 51 of 51 | 45 of 51 | 17 of 51 | 44 of 51 | 51 of 51 | 17 of 51 | 51 of 51 | 51 of 51 | 12 of 51 | 51 of 51 | 51 of 51 | 15 of 51 | 51 of 51 | 51 of 51 | 51 of 51 | 51 of 51 | 51 of 51 | 51 of 51 |
 
 See also: [the behaviours of ECMA-48 Control Functions for Coded Character Sets (5th edition)](../README.md#ecma-48) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

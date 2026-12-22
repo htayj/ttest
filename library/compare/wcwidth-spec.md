@@ -1,8 +1,43 @@
-# Compare terminals: wcwidth specification (python-wcwidth, measured by ucs-detect)
+# Compare terminals · wcwidth specification (python-wcwidth, measured by ucs-detect)
+
+**[Compare individual tests](wcwidth-spec/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](wcwidth-spec/alacritty.md) | [258/298](wcwidth-spec/alacritty.md) | [40](wcwidth-spec/alacritty.md#tests-failed) | 0 | 0 | 0 |
+| [common-term (cross-check)](wcwidth-spec/common-term.md) | [255/298](wcwidth-spec/common-term.md) | [43](wcwidth-spec/common-term.md#tests-failed) | 0 | 0 | 0 |
+| [contour](wcwidth-spec/contour.md) | [275/298](wcwidth-spec/contour.md) | [23](wcwidth-spec/contour.md#tests-failed) | 0 | 0 | 0 |
+| [foot](wcwidth-spec/foot.md) | [279/298](wcwidth-spec/foot.md) | [19](wcwidth-spec/foot.md#tests-failed) | 0 | 0 | 0 |
+| [Ghostty](wcwidth-spec/ghostty.md) | [270/298](wcwidth-spec/ghostty.md) | [28](wcwidth-spec/ghostty.md#tests-failed) | 0 | 0 | 0 |
+| [libghostty-vt (engine)](wcwidth-spec/ghostty-vt.md) | [258/298](wcwidth-spec/ghostty-vt.md) | [40](wcwidth-spec/ghostty-vt.md#tests-failed) | 0 | 0 | 0 |
+| [kitty](wcwidth-spec/kitty.md) | [270/298](wcwidth-spec/kitty.md) | [28](wcwidth-spec/kitty.md#tests-failed) | 0 | 0 | 0 |
+| [rio](wcwidth-spec/rio.md) | [259/298](wcwidth-spec/rio.md) | [39](wcwidth-spec/rio.md#tests-failed) | 0 | 0 | 0 |
+| [st](wcwidth-spec/st.md) | [260/298](wcwidth-spec/st.md) | [38](wcwidth-spec/st.md#tests-failed) | 0 | 0 | 0 |
+| [VT100 (emulated)](wcwidth-spec/terminal-simulator-vt100.md) | [n/a](wcwidth-spec/terminal-simulator-vt100.md) | 0 | 0 | 0 | 0 |
+| [tmux in xterm](wcwidth-spec/tmux-in-xterm.md) | [287/298](wcwidth-spec/tmux-in-xterm.md) | [11](wcwidth-spec/tmux-in-xterm.md#tests-failed) | 0 | 0 | 0 |
+| [rxvt-unicode](wcwidth-spec/urxvt.md) | [260/298](wcwidth-spec/urxvt.md) | [38](wcwidth-spec/urxvt.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm](wcwidth-spec/wezterm.md) | [271/298](wcwidth-spec/wezterm.md) | [27](wcwidth-spec/wezterm.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm (kitty keys)](wcwidth-spec/wezterm-kitty-keyboard.md) | [271/298](wcwidth-spec/wezterm-kitty-keyboard.md) | [27](wcwidth-spec/wezterm-kitty-keyboard.md#tests-failed) | 0 | 0 | 0 |
+| [xterm](wcwidth-spec/xterm.md) | [260/298](wcwidth-spec/xterm.md) | [38](wcwidth-spec/xterm.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT102](wcwidth-spec/xterm-102.md) | [260/298](wcwidth-spec/xterm-102.md) | [38](wcwidth-spec/xterm-102.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220](wcwidth-spec/xterm-220.md) | [260/298](wcwidth-spec/xterm-220.md) | [38](wcwidth-spec/xterm-220.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](wcwidth-spec/xterm-220-8bit.md) | [n/a](wcwidth-spec/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](wcwidth-spec/xterm-220-nrcs.md) | [n/a](wcwidth-spec/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](wcwidth-spec/xterm-220-udk.md) | [260/298](wcwidth-spec/xterm-220-udk.md) | [38](wcwidth-spec/xterm-220-udk.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT320](wcwidth-spec/xterm-320.md) | [260/298](wcwidth-spec/xterm-320.md) | [38](wcwidth-spec/xterm-320.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT420](wcwidth-spec/xterm-420.md) | [260/298](wcwidth-spec/xterm-420.md) | [38](wcwidth-spec/xterm-420.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT520](wcwidth-spec/xterm-520.md) | [260/298](wcwidth-spec/xterm-520.md) | [38](wcwidth-spec/xterm-520.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT525](wcwidth-spec/xterm-525.md) | [260/298](wcwidth-spec/xterm-525.md) | [38](wcwidth-spec/xterm-525.md#tests-failed) | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the wcwidth specification (python-wcwidth, measured by ucs-detect) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/wcwidth-spec.card.md) | [common-term · cross-checks only](../../results/common-term/wcwidth-spec.card.md) | [contour](../../results/contour/wcwidth-spec.card.md) | [foot](../../results/foot/wcwidth-spec.card.md) | [Ghostty](../../results/ghostty/wcwidth-spec.card.md) | [libghostty-vt](../../results/ghostty-vt/wcwidth-spec.card.md) | [kitty](../../results/kitty/wcwidth-spec.card.md) | [rio](../../results/rio/wcwidth-spec.card.md) | [st](../../results/st/wcwidth-spec.card.md) | [tmux in xterm](../../results/tmux-in-xterm/wcwidth-spec.card.md) | [rxvt-unicode](../../results/urxvt/wcwidth-spec.card.md) | [WezTerm](../../results/wezterm/wcwidth-spec.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/wcwidth-spec.card.md) | [xterm](../../results/xterm/wcwidth-spec.card.md) | [xterm VT102](../../results/xterm-102/wcwidth-spec.card.md) | [xterm VT220](../../results/xterm-220/wcwidth-spec.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/wcwidth-spec.card.md) | [xterm VT320](../../results/xterm-320/wcwidth-spec.card.md) | [xterm VT420](../../results/xterm-420/wcwidth-spec.card.md) | [xterm VT520](../../results/xterm-520/wcwidth-spec.card.md) | [xterm VT525](../../results/xterm-525/wcwidth-spec.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -21,3 +56,5 @@ Each row is one behaviour that the wcwidth specification (python-wcwidth, measur
 | gave a definite result | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 |
 
 See also: [the behaviours of wcwidth specification (python-wcwidth, measured by ucs-detect)](../README.md#wcwidth-spec) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

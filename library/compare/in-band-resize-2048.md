@@ -1,8 +1,43 @@
-# Compare terminals: In-band window resize notifications (DEC 2048)
+# Compare terminals · In-band window resize notifications (DEC 2048)
+
+**[Compare individual tests](in-band-resize-2048/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](in-band-resize-2048/alacritty.md) | [0/10](in-band-resize-2048/alacritty.md) | [10](in-band-resize-2048/alacritty.md#tests-failed) | 0 | 0 | 0 |
+| [common-term (cross-check)](in-band-resize-2048/common-term.md) | [0/10](in-band-resize-2048/common-term.md) | [10](in-band-resize-2048/common-term.md#tests-failed) | 0 | 0 | 0 |
+| [contour](in-band-resize-2048/contour.md) | [6/10](in-band-resize-2048/contour.md) | [4](in-band-resize-2048/contour.md#tests-failed) | 0 | 0 | 0 |
+| [foot](in-band-resize-2048/foot.md) | [10/10](in-band-resize-2048/foot.md) | 0 | 0 | 0 | 0 |
+| [Ghostty](in-band-resize-2048/ghostty.md) | [10/10](in-band-resize-2048/ghostty.md) | 0 | 0 | 0 | 0 |
+| [libghostty-vt (engine)](in-band-resize-2048/ghostty-vt.md) | [6/10](in-band-resize-2048/ghostty-vt.md) | [4](in-band-resize-2048/ghostty-vt.md#tests-failed) | 0 | 0 | 0 |
+| [kitty](in-band-resize-2048/kitty.md) | [10/10](in-band-resize-2048/kitty.md) | 0 | 0 | 0 | 0 |
+| [rio](in-band-resize-2048/rio.md) | [0/10](in-band-resize-2048/rio.md) | [10](in-band-resize-2048/rio.md#tests-failed) | 0 | 0 | 0 |
+| [st](in-band-resize-2048/st.md) | [0/10](in-band-resize-2048/st.md) | [4](in-band-resize-2048/st.md#tests-failed) | 0 | [6](in-band-resize-2048/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](in-band-resize-2048/terminal-simulator-vt100.md) | [0/10](in-band-resize-2048/terminal-simulator-vt100.md) | [4](in-band-resize-2048/terminal-simulator-vt100.md#tests-failed) | 0 | [6](in-band-resize-2048/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](in-band-resize-2048/tmux-in-xterm.md) | [0/10](in-band-resize-2048/tmux-in-xterm.md) | [10](in-band-resize-2048/tmux-in-xterm.md#tests-failed) | 0 | 0 | 0 |
+| [rxvt-unicode](in-band-resize-2048/urxvt.md) | [0/10](in-band-resize-2048/urxvt.md) | [10](in-band-resize-2048/urxvt.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm](in-band-resize-2048/wezterm.md) | [0/10](in-band-resize-2048/wezterm.md) | [10](in-band-resize-2048/wezterm.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm (kitty keys)](in-band-resize-2048/wezterm-kitty-keyboard.md) | [0/10](in-band-resize-2048/wezterm-kitty-keyboard.md) | [10](in-band-resize-2048/wezterm-kitty-keyboard.md#tests-failed) | 0 | 0 | 0 |
+| [xterm](in-band-resize-2048/xterm.md) | [0/10](in-band-resize-2048/xterm.md) | [10](in-band-resize-2048/xterm.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT102](in-band-resize-2048/xterm-102.md) | [0/10](in-band-resize-2048/xterm-102.md) | [10](in-band-resize-2048/xterm-102.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220](in-band-resize-2048/xterm-220.md) | [0/10](in-band-resize-2048/xterm-220.md) | [10](in-band-resize-2048/xterm-220.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](in-band-resize-2048/xterm-220-8bit.md) | [0/10](in-band-resize-2048/xterm-220-8bit.md) | [10](in-band-resize-2048/xterm-220-8bit.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (German)](in-band-resize-2048/xterm-220-nrcs.md) | [0/10](in-band-resize-2048/xterm-220-nrcs.md) | [10](in-band-resize-2048/xterm-220-nrcs.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](in-band-resize-2048/xterm-220-udk.md) | [0/10](in-band-resize-2048/xterm-220-udk.md) | [10](in-band-resize-2048/xterm-220-udk.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT320](in-band-resize-2048/xterm-320.md) | [0/10](in-band-resize-2048/xterm-320.md) | [10](in-band-resize-2048/xterm-320.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT420](in-band-resize-2048/xterm-420.md) | [0/10](in-band-resize-2048/xterm-420.md) | [10](in-band-resize-2048/xterm-420.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT520](in-band-resize-2048/xterm-520.md) | [0/10](in-band-resize-2048/xterm-520.md) | [10](in-band-resize-2048/xterm-520.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT525](in-band-resize-2048/xterm-525.md) | [0/10](in-band-resize-2048/xterm-525.md) | [10](in-band-resize-2048/xterm-525.md#tests-failed) | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the In-band window resize notifications (DEC 2048) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/in-band-resize-2048.card.md) | [common-term · cross-checks only](../../results/common-term/in-band-resize-2048.card.md) | [contour](../../results/contour/in-band-resize-2048.card.md) | [foot](../../results/foot/in-band-resize-2048.card.md) | [Ghostty](../../results/ghostty/in-band-resize-2048.card.md) | [libghostty-vt](../../results/ghostty-vt/in-band-resize-2048.card.md) | [kitty](../../results/kitty/in-band-resize-2048.card.md) | [rio](../../results/rio/in-band-resize-2048.card.md) | [st](../../results/st/in-band-resize-2048.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/in-band-resize-2048.card.md) | [tmux in xterm](../../results/tmux-in-xterm/in-band-resize-2048.card.md) | [rxvt-unicode](../../results/urxvt/in-band-resize-2048.card.md) | [WezTerm](../../results/wezterm/in-band-resize-2048.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/in-band-resize-2048.card.md) | [xterm](../../results/xterm/in-band-resize-2048.card.md) | [xterm VT102](../../results/xterm-102/in-band-resize-2048.card.md) | [xterm VT220](../../results/xterm-220/in-band-resize-2048.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/in-band-resize-2048.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/in-band-resize-2048.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/in-band-resize-2048.card.md) | [xterm VT320](../../results/xterm-320/in-band-resize-2048.card.md) | [xterm VT420](../../results/xterm-420/in-band-resize-2048.card.md) | [xterm VT520](../../results/xterm-520/in-band-resize-2048.card.md) | [xterm VT525](../../results/xterm-525/in-band-resize-2048.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,3 +49,5 @@ Each row is one behaviour that the In-band window resize notifications (DEC 2048
 | gave a definite result | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 2 of 5 | 2 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
 
 See also: [the behaviours of In-band window resize notifications (DEC 2048)](../README.md#in-band-resize-2048) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

@@ -1,6 +1,6 @@
 # Test coverage
 
-For people working on ttest. A behaviour is *measured* when it passes, fails, deviates in a documented way, or shows that a required feature is missing. The scores on the [overview](../README.md) are the *passed* column, which includes provisional rules, rules awaiting re-verification and drafts.
+For people working on ttest. A behaviour is *measured* when it passes, fails, deviates in a documented way, or shows that a required feature is missing. The [overview](../README.md) compares individual tests. One behaviour can have several tests.
 
 See also: [overview](../README.md) · [behaviour library](README.md) · [all standards](standards.md)
 
@@ -12,13 +12,13 @@ Awaiting re-verification means the available test runs do not back up the record
 
 Each scorecard uses current case results. A partial rerun replaces only the cases it covers. See [case coverage across both matrices](coverage.md#case-coverage).
 
-Each scorecard row counts behaviours for one terminal and target. *Selected* includes every behaviour the catalogue assigns to that comparison, including drafts. *Do not apply* counts exclusions from the denominator. *No scorecard result* counts behaviours without an eligible result on this card. Cases may already have run under another target or lack the independent captures needed for a score. *Could not be decided* covers inconclusive results, including observations that need human review and errors. *Measured* counts the behaviours that gave a definite answer, out of those that apply. *Passed* is the score on the overview. *Verified only* repeats the measured and passed counts for verified behaviours alone.
+Each scorecard row counts behaviours for one terminal and target. *Selected* includes every behaviour the catalogue assigns to that comparison, including drafts. *Do not apply* counts exclusions from the denominator. *No scorecard result* counts behaviours without an eligible result on this card. Cases may already have run under another target or lack the independent captures needed for a score. *Could not be decided* covers inconclusive results, including observations that need human review and errors. *Measured* counts the behaviours that gave a definite answer, out of those that apply. *Passed* counts how many of those behaviours passed. *Verified only* repeats the measured and passed counts for verified behaviours alone.
 
 Under *could not be decided*, behaviours that ran but could not be observed are split three ways. – cannot be checked here: the terminal has no way to show or report this at all, for example a library with no screen or no printer. ⏸️ blocked by another check: the behaviour relies on another one that failed, is not supported or cannot be checked on this terminal; its scorecard lists such behaviours once, next to the one they rely on. ❔ not checked yet: ttest cannot observe this on that terminal yet. All three stay in *selected* and in *could not be decided*, so they lower the *measured* share; none of them changes *passed*. Anything else in that column needed a person, hit an error, was refused by the terminal's policy, or was not counted.
 
 ## Compatibility targets
 
-Whole terminals, as in the overview's first table. Each row counts everything the target includes.
+Whole terminals. Each row counts everything the target includes.
 
 | terminal | scorecard | selected | do not apply | no scorecard result | could not be decided | measured | passed | verified only |
 |---|---|--:|--:|--:|--:|---|---|---|
@@ -289,7 +289,7 @@ Whole terminals, as in the overview's first table. Each row counts everything th
 
 ## Standards
 
-Documents, protocols and extension sets, as in the overview's second table. Each row counts only what that standard defines; for xterm and kitty that is their own row on the scorecard.
+Documents, protocols and extension sets. Each row counts only what that standard defines. For xterm and kitty this corresponds to their own row on the scorecard.
 
 | terminal | scorecard | selected | do not apply | no scorecard result | could not be decided | measured | passed | verified only |
 |---|---|--:|--:|--:|--:|---|---|---|

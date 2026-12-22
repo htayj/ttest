@@ -3,7 +3,7 @@
 ;; A case survey is independent of a score, reference vote or regression
 ;; baseline. Index only observations, never construct runs for other targets.
 (defstruct matrix-index
-  catalog root
+  catalog root describe-result
   (targets (make-id-table))
   (configs (make-id-table))
   (groups (make-id-table))
@@ -14,7 +14,12 @@
   (groups (make-id-table)) (pins (make-id-table)))
 
 (defstruct matrix-observation
-  standard run path kind state outcome reason required-row paired-row)
+  standard run path kind state outcome reason required-row paired-row detail)
+
+;; The report can display the exact observations behind a count without
+;; holding on to a run, its transcript or its terminal configuration.
+(defstruct (matrix-test (:constructor matrix-test (id group entry state reason observation)))
+  id group entry state reason observation)
 
 (defun matrix-target-for (index subject-id standard-id)
   (let* ((key (list subject-id standard-id))
@@ -321,10 +326,17 @@
                            ((member test (getf candidate :reviewed-esc-y) :test #'equal)
                             :unsupported)
                            (t (result-shown-outcome result))))))
-    (cond ((null source)
-           (push (cons standard observation) (gethash key (matrix-index-groups index))))
-          ((matrix-prefer-observation-p observation (cdr source))
-           (setf (cdr source) observation)))))
+    (when (matrix-prefer-observation-p observation (cdr source))
+      (when (and (matrix-index-describe-result index) (eq state :executed)
+                 (or (not (eq (matrix-observation-outcome observation) :pass))
+                     ;; A scaled image can match even when its recording
+                     ;; does not qualify for a behaviour verdict.
+                     (glyph-scaled-result-observation result)))
+        (setf (matrix-observation-detail observation)
+              (funcall (matrix-index-describe-result index) result candidate)))
+      (if source
+          (setf (cdr source) observation)
+          (push (cons standard observation) (gethash key (matrix-index-groups index)))))))
 
 (defun matrix-record-run (index run repeat candidate superseded hash-file)
   (let* ((standard (run-standard-id run))
@@ -415,7 +427,7 @@
                (target (matrix-target-for index subject-id standard))
                (counts (list :subject subject-id :standard standard :selected 0 :inapplicable 0
                              :executed 0 :shared 0 :unobserved 0 :prerequisite 0 :missing 0
-                             :error 0 :not-applicable 0 :open-cases nil
+                             :error 0 :not-applicable 0 :open-cases nil :tests nil
                              :passed 0 :failed 0 :unsupported 0 :unobservable 0 :refused 0 :visual 0)))
           (when target
             (dolist (entry (matrix-entries catalog subject standard))
@@ -428,6 +440,12 @@
                                       (t :missing))))
                     (incf (getf counts :selected))
                     (incf (getf counts state 0))
+                    (when (matrix-index-describe-result index)
+                      (push (matrix-test test
+                                         (matrix-case-group entry (matrix-target-scopes target)
+                                                            (matrix-target-groups target))
+                                         entry state reason observation)
+                            (getf counts :tests)))
                     (when (member state *matrix-open-states*)
                       ;; Retain only names and explanations. No report page
                       ;; needs to keep the loaded result trees alive.
@@ -439,7 +457,8 @@
                       (incf (getf counts :shared)))
                     (when visit-case
                       (funcall visit-case target entry test state reason observation))))))
-            (setf (getf counts :open-cases) (nreverse (getf counts :open-cases)))
+            (setf (getf counts :open-cases) (nreverse (getf counts :open-cases))
+                  (getf counts :tests) (nreverse (getf counts :tests)))
             (push counts cells)))))))
 
 (defun matrix-applicable (cell)

@@ -1,8 +1,43 @@
-# Compare terminals: Indexed (88/256) and direct-colour SGR 38/48
+# Compare terminals · Indexed (88/256) and direct-colour SGR 38/48
+
+**[Compare individual tests](xterm-extended-sgr-color/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](xterm-extended-sgr-color/alacritty.md) | [0/10](xterm-extended-sgr-color/alacritty.md) | 0 | 0 | [10](xterm-extended-sgr-color/alacritty.md#tests-inconclusive) | 0 |
+| [common-term (cross-check)](xterm-extended-sgr-color/common-term.md) | [10/10](xterm-extended-sgr-color/common-term.md) | 0 | 0 | 0 | 0 |
+| [contour](xterm-extended-sgr-color/contour.md) | [10/10](xterm-extended-sgr-color/contour.md) | 0 | 0 | 0 | 0 |
+| [foot](xterm-extended-sgr-color/foot.md) | [10/10](xterm-extended-sgr-color/foot.md) | 0 | 0 | 0 | 0 |
+| [Ghostty](xterm-extended-sgr-color/ghostty.md) | [10/10](xterm-extended-sgr-color/ghostty.md) | 0 | 0 | 0 | 0 |
+| [libghostty-vt (engine)](xterm-extended-sgr-color/ghostty-vt.md) | [10/10](xterm-extended-sgr-color/ghostty-vt.md) | 0 | 0 | 0 | 0 |
+| [kitty](xterm-extended-sgr-color/kitty.md) | [10/10](xterm-extended-sgr-color/kitty.md) | 0 | 0 | 0 | 0 |
+| [rio](xterm-extended-sgr-color/rio.md) | [0/10](xterm-extended-sgr-color/rio.md) | 0 | 0 | [10](xterm-extended-sgr-color/rio.md#tests-inconclusive) | 0 |
+| [st](xterm-extended-sgr-color/st.md) | [0/10](xterm-extended-sgr-color/st.md) | 0 | 0 | [10](xterm-extended-sgr-color/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](xterm-extended-sgr-color/terminal-simulator-vt100.md) | [0/10](xterm-extended-sgr-color/terminal-simulator-vt100.md) | 0 | 0 | [10](xterm-extended-sgr-color/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](xterm-extended-sgr-color/tmux-in-xterm.md) | [0/10](xterm-extended-sgr-color/tmux-in-xterm.md) | 0 | [10](xterm-extended-sgr-color/tmux-in-xterm.md#tests-unsupported) | 0 | 0 |
+| [rxvt-unicode](xterm-extended-sgr-color/urxvt.md) | [0/10](xterm-extended-sgr-color/urxvt.md) | 0 | 0 | [10](xterm-extended-sgr-color/urxvt.md#tests-inconclusive) | 0 |
+| [WezTerm](xterm-extended-sgr-color/wezterm.md) | [0/10](xterm-extended-sgr-color/wezterm.md) | 0 | [10](xterm-extended-sgr-color/wezterm.md#tests-unsupported) | 0 | 0 |
+| [WezTerm (kitty keys)](xterm-extended-sgr-color/wezterm-kitty-keyboard.md) | [0/10](xterm-extended-sgr-color/wezterm-kitty-keyboard.md) | 0 | [10](xterm-extended-sgr-color/wezterm-kitty-keyboard.md#tests-unsupported) | 0 | 0 |
+| [xterm](xterm-extended-sgr-color/xterm.md) | [10/10](xterm-extended-sgr-color/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](xterm-extended-sgr-color/xterm-102.md) | [10/10](xterm-extended-sgr-color/xterm-102.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220](xterm-extended-sgr-color/xterm-220.md) | [10/10](xterm-extended-sgr-color/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](xterm-extended-sgr-color/xterm-220-8bit.md) | [10/10](xterm-extended-sgr-color/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](xterm-extended-sgr-color/xterm-220-nrcs.md) | [10/10](xterm-extended-sgr-color/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](xterm-extended-sgr-color/xterm-220-udk.md) | [10/10](xterm-extended-sgr-color/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](xterm-extended-sgr-color/xterm-320.md) | [10/10](xterm-extended-sgr-color/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](xterm-extended-sgr-color/xterm-420.md) | [10/10](xterm-extended-sgr-color/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](xterm-extended-sgr-color/xterm-520.md) | [10/10](xterm-extended-sgr-color/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](xterm-extended-sgr-color/xterm-525.md) | [10/10](xterm-extended-sgr-color/xterm-525.md) | 0 | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the Indexed (88/256) and direct-colour SGR 38/48 scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/xterm-extended-sgr-color.card.md) | [common-term · cross-checks only](../../results/common-term/xterm-extended-sgr-color.card.md) | [contour](../../results/contour/xterm-extended-sgr-color.card.md) | [foot](../../results/foot/xterm-extended-sgr-color.card.md) | [Ghostty](../../results/ghostty/xterm-extended-sgr-color.card.md) | [libghostty-vt](../../results/ghostty-vt/xterm-extended-sgr-color.card.md) | [kitty](../../results/kitty/xterm-extended-sgr-color.card.md) | [rio](../../results/rio/xterm-extended-sgr-color.card.md) | [st](../../results/st/xterm-extended-sgr-color.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/xterm-extended-sgr-color.card.md) | [tmux in xterm](../../results/tmux-in-xterm/xterm-extended-sgr-color.card.md) | [rxvt-unicode](../../results/urxvt/xterm-extended-sgr-color.card.md) | [WezTerm](../../results/wezterm/xterm-extended-sgr-color.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/xterm-extended-sgr-color.card.md) | [xterm](../../results/xterm/xterm-extended-sgr-color.card.md) | [xterm VT102](../../results/xterm-102/xterm-extended-sgr-color.card.md) | [xterm VT220](../../results/xterm-220/xterm-extended-sgr-color.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/xterm-extended-sgr-color.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/xterm-extended-sgr-color.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/xterm-extended-sgr-color.card.md) | [xterm VT320](../../results/xterm-320/xterm-extended-sgr-color.card.md) | [xterm VT420](../../results/xterm-420/xterm-extended-sgr-color.card.md) | [xterm VT520](../../results/xterm-520/xterm-extended-sgr-color.card.md) | [xterm VT525](../../results/xterm-525/xterm-extended-sgr-color.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -12,3 +47,5 @@ Each row is one behaviour that the Indexed (88/256) and direct-colour SGR 38/48 
 | gave a definite result | 0 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 0 of 3 | 0 of 3 | 0 of 3 | 3 of 3 | 0 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
 
 See also: [the behaviours of Indexed (88/256) and direct-colour SGR 38/48](../README.md#xterm-extended-sgr-color) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

@@ -1,8 +1,43 @@
-# Compare terminals: XTerm alternate screen buffer (47, 1046-1049, ED 3)
+# Compare terminals · XTerm alternate screen buffer (47, 1046-1049, ED 3)
+
+**[Compare individual tests](xterm-alt-screen/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](xterm-alt-screen/alacritty.md) | [7/13](xterm-alt-screen/alacritty.md) | [6](xterm-alt-screen/alacritty.md#tests-failed) | 0 | 0 | 0 |
+| [common-term (cross-check)](xterm-alt-screen/common-term.md) | [11/13](xterm-alt-screen/common-term.md) | [2](xterm-alt-screen/common-term.md#tests-failed) | 0 | 0 | 0 |
+| [contour](xterm-alt-screen/contour.md) | [11/13](xterm-alt-screen/contour.md) | [2](xterm-alt-screen/contour.md#tests-failed) | 0 | 0 | 0 |
+| [foot](xterm-alt-screen/foot.md) | [13/13](xterm-alt-screen/foot.md) | 0 | 0 | 0 | 0 |
+| [Ghostty](xterm-alt-screen/ghostty.md) | [11/13](xterm-alt-screen/ghostty.md) | [2](xterm-alt-screen/ghostty.md#tests-failed) | 0 | 0 | 0 |
+| [libghostty-vt (engine)](xterm-alt-screen/ghostty-vt.md) | [11/13](xterm-alt-screen/ghostty-vt.md) | [2](xterm-alt-screen/ghostty-vt.md#tests-failed) | 0 | 0 | 0 |
+| [kitty](xterm-alt-screen/kitty.md) | [7/13](xterm-alt-screen/kitty.md) | [6](xterm-alt-screen/kitty.md#tests-failed) | 0 | 0 | 0 |
+| [rio](xterm-alt-screen/rio.md) | [7/13](xterm-alt-screen/rio.md) | [6](xterm-alt-screen/rio.md#tests-failed) | 0 | 0 | 0 |
+| [st](xterm-alt-screen/st.md) | [10/13](xterm-alt-screen/st.md) | [2](xterm-alt-screen/st.md#tests-failed) | 0 | [1](xterm-alt-screen/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](xterm-alt-screen/terminal-simulator-vt100.md) | [0/13](xterm-alt-screen/terminal-simulator-vt100.md) | [10](xterm-alt-screen/terminal-simulator-vt100.md#tests-failed) | 0 | [1](xterm-alt-screen/terminal-simulator-vt100.md#tests-inconclusive) | [2](xterm-alt-screen/terminal-simulator-vt100.md#tests-blocked) |
+| [tmux in xterm](xterm-alt-screen/tmux-in-xterm.md) | [9/13](xterm-alt-screen/tmux-in-xterm.md) | [4](xterm-alt-screen/tmux-in-xterm.md#tests-failed) | 0 | 0 | 0 |
+| [rxvt-unicode](xterm-alt-screen/urxvt.md) | [11/13](xterm-alt-screen/urxvt.md) | [2](xterm-alt-screen/urxvt.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm](xterm-alt-screen/wezterm.md) | [10/13](xterm-alt-screen/wezterm.md) | [3](xterm-alt-screen/wezterm.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm (kitty keys)](xterm-alt-screen/wezterm-kitty-keyboard.md) | [10/13](xterm-alt-screen/wezterm-kitty-keyboard.md) | [3](xterm-alt-screen/wezterm-kitty-keyboard.md#tests-failed) | 0 | 0 | 0 |
+| [xterm](xterm-alt-screen/xterm.md) | [13/13](xterm-alt-screen/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](xterm-alt-screen/xterm-102.md) | [13/13](xterm-alt-screen/xterm-102.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220](xterm-alt-screen/xterm-220.md) | [13/13](xterm-alt-screen/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](xterm-alt-screen/xterm-220-8bit.md) | [13/13](xterm-alt-screen/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](xterm-alt-screen/xterm-220-nrcs.md) | [13/13](xterm-alt-screen/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](xterm-alt-screen/xterm-220-udk.md) | [13/13](xterm-alt-screen/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](xterm-alt-screen/xterm-320.md) | [13/13](xterm-alt-screen/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](xterm-alt-screen/xterm-420.md) | [13/13](xterm-alt-screen/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](xterm-alt-screen/xterm-520.md) | [13/13](xterm-alt-screen/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](xterm-alt-screen/xterm-525.md) | [13/13](xterm-alt-screen/xterm-525.md) | 0 | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the XTerm alternate screen buffer (47, 1046-1049, ED 3) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/xterm-alt-screen.card.md) | [common-term · cross-checks only](../../results/common-term/xterm-alt-screen.card.md) | [contour](../../results/contour/xterm-alt-screen.card.md) | [foot](../../results/foot/xterm-alt-screen.card.md) | [Ghostty](../../results/ghostty/xterm-alt-screen.card.md) | [libghostty-vt](../../results/ghostty-vt/xterm-alt-screen.card.md) | [kitty](../../results/kitty/xterm-alt-screen.card.md) | [rio](../../results/rio/xterm-alt-screen.card.md) | [st](../../results/st/xterm-alt-screen.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/xterm-alt-screen.card.md) | [tmux in xterm](../../results/tmux-in-xterm/xterm-alt-screen.card.md) | [rxvt-unicode](../../results/urxvt/xterm-alt-screen.card.md) | [WezTerm](../../results/wezterm/xterm-alt-screen.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/xterm-alt-screen.card.md) | [xterm](../../results/xterm/xterm-alt-screen.card.md) | [xterm VT102](../../results/xterm-102/xterm-alt-screen.card.md) | [xterm VT220](../../results/xterm-220/xterm-alt-screen.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/xterm-alt-screen.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/xterm-alt-screen.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/xterm-alt-screen.card.md) | [xterm VT320](../../results/xterm-320/xterm-alt-screen.card.md) | [xterm VT420](../../results/xterm-420/xterm-alt-screen.card.md) | [xterm VT520](../../results/xterm-520/xterm-alt-screen.card.md) | [xterm VT525](../../results/xterm-525/xterm-alt-screen.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,3 +50,5 @@ Each row is one behaviour that the XTerm alternate screen buffer (47, 1046-1049,
 | gave a definite result | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 5 of 6 | 5 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 |
 
 See also: [the behaviours of XTerm alternate screen buffer (47, 1046-1049, ED 3)](../README.md#xterm-alt-screen) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

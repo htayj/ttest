@@ -200,8 +200,8 @@ thead th { background: var(--surface); font-weight: 600; }
 tbody tr:last-child td { border-bottom: none; }
 th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.matrix-wrap { max-height: min(80vh, 48rem); overflow: auto; overscroll-behavior: contain; }
-table.matrix { width: auto; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
+.matrix-wrap { max-height: min(80vh, 54rem); overflow: auto; }
+table.matrix { border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
 .matrix th, .matrix td {
   padding: 0;
   vertical-align: middle;
@@ -238,9 +238,7 @@ table.matrix { width: auto; border-collapse: separate; border-spacing: 0; font-s
   line-height: 1.2;
 }
 .matrix td { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.matrix td > br { display: none; }
-.matrix td > small { display: block; padding: 0.15rem 0.4rem; }
-.matrix .score { display: flex; min-width: 3.5rem; }
+.matrix .score { display: flex; min-width: 4.6rem; }
 .matrix .score a, .matrix .score a:visited {
   flex: 1;
   display: flex;
@@ -248,7 +246,11 @@ table.matrix { width: auto; border-collapse: separate; border-spacing: 0; font-s
   justify-content: center;
   padding: 0.3rem 0.4rem;
   color: inherit;
+  text-decoration: none;
 }
+.matrix .score a:is(:hover, :focus-visible) { text-decoration: underline; outline: 2px solid currentColor; outline-offset: -2px; }
+.matrix tbody tr:is(:hover, :focus-within) th, .test-totals tbody tr:is(:hover, :focus-within) th { background: var(--surface); }
+.matrix tbody tr:is(:hover, :focus-within) td { box-shadow: inset 0 -2px var(--border); }
 .score-all { background: var(--pass-bg); color: var(--pass-fg); }
 .score-most { background: var(--most-bg); color: var(--most-fg); }
 .score-some { background: var(--warn-bg); color: var(--warn-fg); }
@@ -278,6 +280,35 @@ table.matrix { width: auto; border-collapse: separate; border-spacing: 0; font-s
 .part-8 { --measured: 80%; }
 .part-9 { --measured: 90%; }
 .matrix .count { display: block; min-width: 2.5rem; padding: 0.3rem 0.4rem; font-variant-numeric: tabular-nums; }
+.test-totals { border-collapse: separate; border-spacing: 0; }
+.test-totals-wrap { max-height: min(80vh, 52rem); }
+.test-totals thead th { position: sticky; top: 0; z-index: 2; }
+.test-totals tbody th { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+.test-totals thead th:first-child { left: 0; z-index: 3; }
+.test-totals tbody tr:is(:hover, :focus-within) td { background: var(--surface); }
+.test-totals td:nth-child(2) { font-weight: 600; }
+/* A link from a chart can open the middle of a long table. */
+@media screen {
+  main:has(.test-results) h1 {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+    padding-block: 0.55rem;
+    font-size: 1.35rem;
+    border-bottom: 1px solid var(--border);
+  }
+  main:has(.test-results) h2, .test-results a:target { scroll-margin-top: 6.5rem; }
+}
+.test-results tbody th { width: 29%; font-weight: 400; }
+.test-results tbody tr:is(:hover, :focus-within) { background: var(--surface); }
+.test-results :is(td, th, code) { overflow-wrap: anywhere; white-space: normal; }
+.test-results td:first-of-type { min-width: 6rem; }
+.test-results td:last-child { min-width: 6rem; }
+.test-results td span { font-weight: 600; }
+.test-results .test-passed { color: var(--pass-fg); }
+.test-results .test-failed { color: var(--fail-fg); }
+.test-results .test-unsupported { color: var(--warn-fg); }
 .case-coverage-wrap { max-height: min(76vh, 44rem); }
 .case-coverage { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
 .case-coverage thead th { position: sticky; top: 0; z-index: 2; }
@@ -294,22 +325,55 @@ table.made-of td:first-child { min-width: 10rem; }
 table.gaps td:first-child { width: 50%; }
 table.gaps code { white-space: normal; overflow-wrap: anywhere; }
 table.gaps .terminal { white-space: nowrap; }
-.compare-wrap { max-height: min(80vh, 48rem); overflow: auto; overscroll-behavior: contain; }
-table.compare { width: auto; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
-.compare th, .compare td { padding: 0.25rem 0.45rem; vertical-align: middle; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
-.compare thead th { position: sticky; top: 0; z-index: 2; vertical-align: bottom; text-align: center; background: var(--surface); }
-.compare thead th:first-child { left: 0; z-index: 3; text-align: left; }
-.compare tbody th { position: sticky; left: 0; z-index: 1; min-width: 14rem; max-width: 22rem; line-height: 1.3; font-weight: 400; text-align: left; background: var(--bg); }
-.compare tbody th code { white-space: normal; overflow-wrap: anywhere; }
+.test-chart-wrap, .compare-wrap { max-height: min(80vh, 48rem); overflow: auto; }
+table.test-chart, table.compare { width: auto; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
+.test-chart th, .test-chart td, .compare th, .compare td { padding: 0.25rem 0.45rem; vertical-align: middle; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+.test-chart thead th, .compare thead th { position: sticky; top: 0; z-index: 2; vertical-align: bottom; text-align: center; background: var(--surface); }
+.test-chart thead th:first-child, .compare thead th:first-child { left: 0; z-index: 3; text-align: left; }
+.test-chart tbody th, .compare tbody th { position: sticky; left: 0; z-index: 1; min-width: 14rem; max-width: 22rem; line-height: 1.3; font-weight: 400; text-align: left; background: var(--bg); }
+.test-chart tbody th code, .compare tbody th code { white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 40rem) { .compare tbody th { min-width: 6rem; max-width: 8.5rem; font-size: 0.85rem; overflow-wrap: anywhere; } }
-.compare .col-label { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; line-height: 1.2; }
+.test-chart .col-label, .compare .col-label { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; line-height: 1.2; }
 .compare td { text-align: center; white-space: nowrap; }
 .compare td a, .compare td a:visited { color: inherit; text-decoration: none; }
 .compare tbody tr:last-child th, .compare tbody tr:last-child td { font-weight: 600; background: var(--surface); }
-@media print { .compare-wrap { max-height: none; overflow: visible; } .compare thead th, .compare tbody th { position: static; } }
+main:has(.test-chart) { max-width: 74rem; }
+.test-chart-wrap { scroll-padding: 14rem 0 0 14rem; }
+.test-chart td { position: relative; padding: 0; text-align: center; font-weight: 600; }
+.test-chart td a, .test-chart td a:visited { display: block; min-width: 2rem; line-height: 2.2rem; color: inherit; text-decoration: none; }
+.test-chart td a span::before { content: \"\"; position: absolute; inset: 0; }
+.test-chart td:has(.test-passed) { background: var(--pass-bg); color: var(--pass-fg); }
+.test-chart td:has(.test-failed) { background: var(--fail-bg); color: var(--fail-fg); }
+.test-chart td:has(.test-unsupported) { background: var(--warn-bg); color: var(--warn-fg); }
+.test-chart td:has(.test-inconclusive, .test-blocked) { background: var(--other-bg); color: var(--other-fg); }
+.test-chart td:has(.test-excluded) { color: var(--muted); }
+.test-chart td a:is(:hover, :focus-visible) { outline: 2px solid currentColor; outline-offset: -2px; }
+.test-chart tbody tr:is(:hover, :focus-within) > * { box-shadow: inset 0 -2px var(--muted); }
+.test-chart tr:has(:target) > *, .test-results tr:has(:target) > * { box-shadow: inset 0 2px var(--focus), inset 0 -2px var(--focus); }
+.test-chart tr:has(:target) th, .test-results tr:has(:target) { background: var(--surface); }
+@media print {
+  .test-chart-wrap, .compare-wrap { max-height: none; overflow: visible; }
+  .test-chart thead th, .test-chart tbody th, .compare thead th, .compare tbody th { position: static; }
+}
 
 @media (max-width: 40rem) {
+  .site-header nav { gap: 0.25rem; font-size: 0.9rem; }
+  .site-header li + li::before { display: none; }
+  .site-header ul { gap: 0 0.75rem; }
+  .test-chart-wrap { scroll-padding-left: 8.5rem; }
+  .test-chart tbody th { min-width: 7rem; max-width: 8.5rem; font-size: 0.85rem; overflow-wrap: anywhere; }
+  .test-results tr:has(:target) > * { box-shadow: none; }
+  .test-results tr:has(:target) { outline: 2px solid var(--focus); outline-offset: -2px; }
   .matrix tbody th { min-width: 7rem; max-width: 8.5rem; font-size: 0.85rem; }
+  .test-totals th:first-child { min-width: 7rem; max-width: 8.5rem; }
+  .test-totals th, .test-totals td { font-size: 0.85rem; padding: 0.45rem; }
+  .test-results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .test-results tbody tr { display: block; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); }
+  .test-results tbody tr:last-child { border-bottom: none; }
+  .test-results tbody th, .test-results tbody td { display: block; padding: 0.1rem 0; width: auto; border: none; }
+  .test-results tbody th { font-weight: 600; }
+  .test-results td:first-of-type::before { content: \"Test \"; }
+  .test-results td:last-child:not(:empty)::before { content: \"Recorded for \"; }
   table.gaps thead { display: none; }
   table.gaps tr { display: block; padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--border); }
   table.gaps tbody tr:last-child { border-bottom: none; }
@@ -387,6 +451,8 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
   figure, table { break-inside: avoid; }
   .matrix-wrap { max-height: none; overflow: visible; }
   .matrix thead th, .matrix tbody th { position: static; }
+  .test-totals-wrap { max-height: none; overflow: visible; }
+  .test-totals thead th, .test-totals tbody th { position: static; }
   .case-coverage-wrap { max-height: none; overflow: visible; }
   .case-coverage thead th, .case-coverage tbody th { position: static; }
   a { color: inherit; }
@@ -530,9 +596,13 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
                                      source))))
 
 (defun site-library-pages (catalog root library-directory commit cards)
-  (loop for (nil site-path location document current) in (library-documents catalog root library-directory
+  (append
+   (loop for (nil site-path location document current) in (library-documents catalog root library-directory
                                                                              :site t :cards cards)
-        collect (cons site-path (site-page document location commit :current current))))
+         collect (cons site-path (site-page document location commit :current current)))
+   (map-test-results cards
+                     (lambda (target location document)
+                       (cons (target-path target :html) (site-page document location commit :current :library))))))
 
 (defun site-contents (catalog root commit)
   (when (missing-media catalog root (merge-pathnames "library/" root))

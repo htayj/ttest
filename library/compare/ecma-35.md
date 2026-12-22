@@ -1,8 +1,43 @@
-# Compare terminals: ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)
+# Compare terminals · ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)
+
+**[Compare individual tests](ecma-35/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](ecma-35/alacritty.md) | [12/20](ecma-35/alacritty.md) | [8](ecma-35/alacritty.md#tests-failed) | 0 | 0 | 0 |
+| [common-term (cross-check)](ecma-35/common-term.md) | [20/20](ecma-35/common-term.md) | 0 | 0 | 0 | 0 |
+| [contour](ecma-35/contour.md) | [20/20](ecma-35/contour.md) | 0 | 0 | 0 | 0 |
+| [foot](ecma-35/foot.md) | [20/20](ecma-35/foot.md) | 0 | 0 | 0 | 0 |
+| [Ghostty](ecma-35/ghostty.md) | [20/20](ecma-35/ghostty.md) | 0 | 0 | 0 | 0 |
+| [libghostty-vt (engine)](ecma-35/ghostty-vt.md) | [20/20](ecma-35/ghostty-vt.md) | 0 | 0 | 0 | 0 |
+| [kitty](ecma-35/kitty.md) | [12/20](ecma-35/kitty.md) | [8](ecma-35/kitty.md#tests-failed) | 0 | 0 | 0 |
+| [rio](ecma-35/rio.md) | [12/20](ecma-35/rio.md) | [8](ecma-35/rio.md#tests-failed) | 0 | 0 | 0 |
+| [st](ecma-35/st.md) | [16/20](ecma-35/st.md) | [4](ecma-35/st.md#tests-failed) | 0 | 0 | 0 |
+| [VT100 (emulated)](ecma-35/terminal-simulator-vt100.md) | [12/20](ecma-35/terminal-simulator-vt100.md) | [8](ecma-35/terminal-simulator-vt100.md#tests-failed) | 0 | 0 | 0 |
+| [tmux in xterm](ecma-35/tmux-in-xterm.md) | [12/20](ecma-35/tmux-in-xterm.md) | [8](ecma-35/tmux-in-xterm.md#tests-failed) | 0 | 0 | 0 |
+| [rxvt-unicode](ecma-35/urxvt.md) | [16/20](ecma-35/urxvt.md) | [4](ecma-35/urxvt.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm](ecma-35/wezterm.md) | [12/20](ecma-35/wezterm.md) | [8](ecma-35/wezterm.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm (kitty keys)](ecma-35/wezterm-kitty-keyboard.md) | [12/20](ecma-35/wezterm-kitty-keyboard.md) | [8](ecma-35/wezterm-kitty-keyboard.md#tests-failed) | 0 | 0 | 0 |
+| [xterm](ecma-35/xterm.md) | [20/20](ecma-35/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](ecma-35/xterm-102.md) | [12/20](ecma-35/xterm-102.md) | [8](ecma-35/xterm-102.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220](ecma-35/xterm-220.md) | [20/20](ecma-35/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](ecma-35/xterm-220-8bit.md) | [20/20](ecma-35/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](ecma-35/xterm-220-nrcs.md) | [20/20](ecma-35/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](ecma-35/xterm-220-udk.md) | [20/20](ecma-35/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](ecma-35/xterm-320.md) | [20/20](ecma-35/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](ecma-35/xterm-420.md) | [20/20](ecma-35/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](ecma-35/xterm-520.md) | [20/20](ecma-35/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](ecma-35/xterm-525.md) | [20/20](ecma-35/xterm-525.md) | 0 | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/ecma-35.card.md) | [common-term · cross-checks only](../../results/common-term/ecma-35.card.md) | [contour](../../results/contour/ecma-35.card.md) | [foot](../../results/foot/ecma-35.card.md) | [Ghostty](../../results/ghostty/ecma-35.card.md) | [libghostty-vt](../../results/ghostty-vt/ecma-35.card.md) | [kitty](../../results/kitty/ecma-35.card.md) | [rio](../../results/rio/ecma-35.card.md) | [st](../../results/st/ecma-35.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/ecma-35.card.md) | [tmux in xterm](../../results/tmux-in-xterm/ecma-35.card.md) | [rxvt-unicode](../../results/urxvt/ecma-35.card.md) | [WezTerm](../../results/wezterm/ecma-35.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/ecma-35.card.md) | [xterm](../../results/xterm/ecma-35.card.md) | [xterm VT102](../../results/xterm-102/ecma-35.card.md) | [xterm VT220](../../results/xterm-220/ecma-35.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/ecma-35.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/ecma-35.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/ecma-35.card.md) | [xterm VT320](../../results/xterm-320/ecma-35.card.md) | [xterm VT420](../../results/xterm-420/ecma-35.card.md) | [xterm VT520](../../results/xterm-520/ecma-35.card.md) | [xterm VT525](../../results/xterm-525/ecma-35.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -17,3 +52,5 @@ Each row is one behaviour that the ECMA-35 / ISO/IEC 2022 Character Code Structu
 | gave a definite result | 4 of 8 | 8 of 8 | 8 of 8 | 0 of 8 | 8 of 8 | 8 of 8 | 4 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 4 of 8 | 8 of 8 | 4 of 8 | 4 of 8 | 4 of 8 | 4 of 8 | 8 of 8 | 8 of 8 | 4 of 8 | 0 of 8 | 4 of 8 | 8 of 8 |
 
 See also: [the behaviours of ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](../README.md#ecma-35) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

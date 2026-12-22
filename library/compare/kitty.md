@@ -1,8 +1,43 @@
-# Compare terminals: kitty terminal protocol extensions
+# Compare terminals · kitty terminal protocol extensions
+
+**[Compare individual tests](kitty/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](kitty/alacritty.md) | [0/4](kitty/alacritty.md) | 0 | 0 | [4](kitty/alacritty.md#tests-inconclusive) | 0 |
+| [common-term (cross-check)](kitty/common-term.md) | [0/4](kitty/common-term.md) | [4](kitty/common-term.md#tests-failed) | 0 | 0 | 0 |
+| [contour](kitty/contour.md) | [0/4](kitty/contour.md) | [4](kitty/contour.md#tests-failed) | 0 | 0 | 0 |
+| [foot](kitty/foot.md) | [0/4](kitty/foot.md) | [4](kitty/foot.md#tests-failed) | 0 | 0 | 0 |
+| [Ghostty](kitty/ghostty.md) | [0/4](kitty/ghostty.md) | [4](kitty/ghostty.md#tests-failed) | 0 | 0 | 0 |
+| [libghostty-vt (engine)](kitty/ghostty-vt.md) | [0/4](kitty/ghostty-vt.md) | [4](kitty/ghostty-vt.md#tests-failed) | 0 | 0 | 0 |
+| [kitty](kitty/kitty.md) | [4/4](kitty/kitty.md) | 0 | 0 | 0 | 0 |
+| [rio](kitty/rio.md) | [0/4](kitty/rio.md) | 0 | 0 | [4](kitty/rio.md#tests-inconclusive) | 0 |
+| [st](kitty/st.md) | [0/4](kitty/st.md) | 0 | 0 | [4](kitty/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](kitty/terminal-simulator-vt100.md) | [0/4](kitty/terminal-simulator-vt100.md) | 0 | 0 | [4](kitty/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](kitty/tmux-in-xterm.md) | [0/4](kitty/tmux-in-xterm.md) | [4](kitty/tmux-in-xterm.md#tests-failed) | 0 | 0 | 0 |
+| [rxvt-unicode](kitty/urxvt.md) | [0/4](kitty/urxvt.md) | 0 | 0 | [4](kitty/urxvt.md#tests-inconclusive) | 0 |
+| [WezTerm](kitty/wezterm.md) | [0/4](kitty/wezterm.md) | [4](kitty/wezterm.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm (kitty keys)](kitty/wezterm-kitty-keyboard.md) | [0/4](kitty/wezterm-kitty-keyboard.md) | [4](kitty/wezterm-kitty-keyboard.md#tests-failed) | 0 | 0 | 0 |
+| [xterm](kitty/xterm.md) | [0/4](kitty/xterm.md) | [4](kitty/xterm.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT102](kitty/xterm-102.md) | [0/4](kitty/xterm-102.md) | [4](kitty/xterm-102.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220](kitty/xterm-220.md) | [0/4](kitty/xterm-220.md) | [4](kitty/xterm-220.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](kitty/xterm-220-8bit.md) | [0/4](kitty/xterm-220-8bit.md) | [4](kitty/xterm-220-8bit.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (German)](kitty/xterm-220-nrcs.md) | [0/4](kitty/xterm-220-nrcs.md) | [4](kitty/xterm-220-nrcs.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](kitty/xterm-220-udk.md) | [0/4](kitty/xterm-220-udk.md) | [4](kitty/xterm-220-udk.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT320](kitty/xterm-320.md) | [0/4](kitty/xterm-320.md) | [4](kitty/xterm-320.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT420](kitty/xterm-420.md) | [0/4](kitty/xterm-420.md) | [4](kitty/xterm-420.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT520](kitty/xterm-520.md) | [0/4](kitty/xterm-520.md) | [4](kitty/xterm-520.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT525](kitty/xterm-525.md) | [0/4](kitty/xterm-525.md) | [4](kitty/xterm-525.md#tests-failed) | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the kitty terminal protocol extensions scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/kitty.card.md) | [common-term · cross-checks only](../../results/common-term/kitty.card.md) | [contour](../../results/contour/kitty.card.md) | [foot](../../results/foot/kitty.card.md) | [Ghostty](../../results/ghostty/kitty.card.md) | [libghostty-vt](../../results/ghostty-vt/kitty.card.md) | [kitty](../../results/kitty/kitty.card.md) | [rio](../../results/rio/kitty.card.md) | [st](../../results/st/kitty.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/kitty.card.md) | [tmux in xterm](../../results/tmux-in-xterm/kitty.card.md) | [rxvt-unicode](../../results/urxvt/kitty.card.md) | [WezTerm](../../results/wezterm/kitty.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/kitty.card.md) | [xterm](../../results/xterm/kitty.card.md) | [xterm VT102](../../results/xterm-102/kitty.card.md) | [xterm VT220](../../results/xterm-220/kitty.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/kitty.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/kitty.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/kitty.card.md) | [xterm VT320](../../results/xterm-320/kitty.card.md) | [xterm VT420](../../results/xterm-420/kitty.card.md) | [xterm VT520](../../results/xterm-520/kitty.card.md) | [xterm VT525](../../results/xterm-525/kitty.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -11,3 +46,5 @@ Each row is one behaviour that the kitty terminal protocol extensions scorecard 
 | gave a definite result | 0 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 0 of 2 | 0 of 2 | 0 of 2 | 2 of 2 | 0 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 |
 
 See also: [the behaviours of kitty terminal protocol extensions](../README.md#kitty) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

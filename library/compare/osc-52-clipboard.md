@@ -1,8 +1,43 @@
-# Compare terminals: OSC 52 Manipulate Selection Data
+# Compare terminals · OSC 52 Manipulate Selection Data
+
+**[Compare individual tests](osc-52-clipboard/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](osc-52-clipboard/alacritty.md) | [0/3](osc-52-clipboard/alacritty.md) | 0 | [3](osc-52-clipboard/alacritty.md#tests-unsupported) | 0 | 0 |
+| [common-term (cross-check)](osc-52-clipboard/common-term.md) | [0/3](osc-52-clipboard/common-term.md) | 0 | 0 | [3](osc-52-clipboard/common-term.md#tests-inconclusive) | 0 |
+| [contour](osc-52-clipboard/contour.md) | [0/3](osc-52-clipboard/contour.md) | 0 | [3](osc-52-clipboard/contour.md#tests-unsupported) | 0 | 0 |
+| [foot](osc-52-clipboard/foot.md) | [0/3](osc-52-clipboard/foot.md) | 0 | [3](osc-52-clipboard/foot.md#tests-unsupported) | 0 | 0 |
+| [Ghostty](osc-52-clipboard/ghostty.md) | [0/3](osc-52-clipboard/ghostty.md) | 0 | [3](osc-52-clipboard/ghostty.md#tests-unsupported) | 0 | 0 |
+| [libghostty-vt (engine)](osc-52-clipboard/ghostty-vt.md) | [0/3](osc-52-clipboard/ghostty-vt.md) | 0 | [3](osc-52-clipboard/ghostty-vt.md#tests-unsupported) | 0 | 0 |
+| [kitty](osc-52-clipboard/kitty.md) | [0/3](osc-52-clipboard/kitty.md) | 0 | [3](osc-52-clipboard/kitty.md#tests-unsupported) | 0 | 0 |
+| [rio](osc-52-clipboard/rio.md) | [3/3](osc-52-clipboard/rio.md) | 0 | 0 | 0 | 0 |
+| [st](osc-52-clipboard/st.md) | [0/3](osc-52-clipboard/st.md) | 0 | [3](osc-52-clipboard/st.md#tests-unsupported) | 0 | 0 |
+| [VT100 (emulated)](osc-52-clipboard/terminal-simulator-vt100.md) | [0/3](osc-52-clipboard/terminal-simulator-vt100.md) | 0 | [3](osc-52-clipboard/terminal-simulator-vt100.md#tests-unsupported) | 0 | 0 |
+| [tmux in xterm](osc-52-clipboard/tmux-in-xterm.md) | [0/3](osc-52-clipboard/tmux-in-xterm.md) | 0 | [3](osc-52-clipboard/tmux-in-xterm.md#tests-unsupported) | 0 | 0 |
+| [rxvt-unicode](osc-52-clipboard/urxvt.md) | [0/3](osc-52-clipboard/urxvt.md) | 0 | [3](osc-52-clipboard/urxvt.md#tests-unsupported) | 0 | 0 |
+| [WezTerm](osc-52-clipboard/wezterm.md) | [0/3](osc-52-clipboard/wezterm.md) | 0 | [3](osc-52-clipboard/wezterm.md#tests-unsupported) | 0 | 0 |
+| [WezTerm (kitty keys)](osc-52-clipboard/wezterm-kitty-keyboard.md) | [0/3](osc-52-clipboard/wezterm-kitty-keyboard.md) | 0 | [3](osc-52-clipboard/wezterm-kitty-keyboard.md#tests-unsupported) | 0 | 0 |
+| [xterm](osc-52-clipboard/xterm.md) | [3/3](osc-52-clipboard/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](osc-52-clipboard/xterm-102.md) | [3/3](osc-52-clipboard/xterm-102.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220](osc-52-clipboard/xterm-220.md) | [3/3](osc-52-clipboard/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](osc-52-clipboard/xterm-220-8bit.md) | [3/3](osc-52-clipboard/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](osc-52-clipboard/xterm-220-nrcs.md) | [3/3](osc-52-clipboard/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](osc-52-clipboard/xterm-220-udk.md) | [3/3](osc-52-clipboard/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](osc-52-clipboard/xterm-320.md) | [3/3](osc-52-clipboard/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](osc-52-clipboard/xterm-420.md) | [3/3](osc-52-clipboard/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](osc-52-clipboard/xterm-520.md) | [3/3](osc-52-clipboard/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](osc-52-clipboard/xterm-525.md) | [0/3](osc-52-clipboard/xterm-525.md) | 0 | [3](osc-52-clipboard/xterm-525.md#tests-unsupported) | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the OSC 52 Manipulate Selection Data scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/osc-52-clipboard.card.md) | [common-term · cross-checks only](../../results/common-term/osc-52-clipboard.card.md) | [contour](../../results/contour/osc-52-clipboard.card.md) | [foot](../../results/foot/osc-52-clipboard.card.md) | [Ghostty](../../results/ghostty/osc-52-clipboard.card.md) | [libghostty-vt](../../results/ghostty-vt/osc-52-clipboard.card.md) | [kitty](../../results/kitty/osc-52-clipboard.card.md) | [rio](../../results/rio/osc-52-clipboard.card.md) | [st](../../results/st/osc-52-clipboard.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/osc-52-clipboard.card.md) | [tmux in xterm](../../results/tmux-in-xterm/osc-52-clipboard.card.md) | [rxvt-unicode](../../results/urxvt/osc-52-clipboard.card.md) | [WezTerm](../../results/wezterm/osc-52-clipboard.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/osc-52-clipboard.card.md) | [xterm](../../results/xterm/osc-52-clipboard.card.md) | [xterm VT102](../../results/xterm-102/osc-52-clipboard.card.md) | [xterm VT220](../../results/xterm-220/osc-52-clipboard.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/osc-52-clipboard.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/osc-52-clipboard.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/osc-52-clipboard.card.md) | [xterm VT320](../../results/xterm-320/osc-52-clipboard.card.md) | [xterm VT420](../../results/xterm-420/osc-52-clipboard.card.md) | [xterm VT520](../../results/xterm-520/osc-52-clipboard.card.md) | [xterm VT525](../../results/xterm-525/osc-52-clipboard.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -10,3 +45,5 @@ Each row is one behaviour that the OSC 52 Manipulate Selection Data scorecard co
 | gave a definite result | 1 of 1 | 0 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 |
 
 See also: [the behaviours of OSC 52 Manipulate Selection Data](../README.md#osc-52-clipboard) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

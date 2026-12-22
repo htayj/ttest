@@ -1,8 +1,43 @@
-# Compare terminals: Synchronized output (DEC private mode 2026)
+# Compare terminals · Synchronized output (DEC private mode 2026)
+
+**[Compare individual tests](synchronized-output-2026/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](synchronized-output-2026/alacritty.md) | [2/6](synchronized-output-2026/alacritty.md) | [4](synchronized-output-2026/alacritty.md#tests-failed) | 0 | 0 | 0 |
+| [common-term (cross-check)](synchronized-output-2026/common-term.md) | [2/6](synchronized-output-2026/common-term.md) | [4](synchronized-output-2026/common-term.md#tests-failed) | 0 | 0 | 0 |
+| [contour](synchronized-output-2026/contour.md) | [6/6](synchronized-output-2026/contour.md) | 0 | 0 | 0 | 0 |
+| [foot](synchronized-output-2026/foot.md) | [6/6](synchronized-output-2026/foot.md) | 0 | 0 | 0 | 0 |
+| [Ghostty](synchronized-output-2026/ghostty.md) | [6/6](synchronized-output-2026/ghostty.md) | 0 | 0 | 0 | 0 |
+| [libghostty-vt (engine)](synchronized-output-2026/ghostty-vt.md) | [6/6](synchronized-output-2026/ghostty-vt.md) | 0 | 0 | 0 | 0 |
+| [kitty](synchronized-output-2026/kitty.md) | [6/6](synchronized-output-2026/kitty.md) | 0 | 0 | 0 | 0 |
+| [rio](synchronized-output-2026/rio.md) | [2/6](synchronized-output-2026/rio.md) | [4](synchronized-output-2026/rio.md#tests-failed) | 0 | 0 | 0 |
+| [st](synchronized-output-2026/st.md) | [0/6](synchronized-output-2026/st.md) | 0 | 0 | [6](synchronized-output-2026/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](synchronized-output-2026/terminal-simulator-vt100.md) | [0/6](synchronized-output-2026/terminal-simulator-vt100.md) | 0 | 0 | [6](synchronized-output-2026/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](synchronized-output-2026/tmux-in-xterm.md) | [6/6](synchronized-output-2026/tmux-in-xterm.md) | 0 | 0 | 0 | 0 |
+| [rxvt-unicode](synchronized-output-2026/urxvt.md) | [0/6](synchronized-output-2026/urxvt.md) | [6](synchronized-output-2026/urxvt.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm](synchronized-output-2026/wezterm.md) | [2/6](synchronized-output-2026/wezterm.md) | 0 | 0 | [4](synchronized-output-2026/wezterm.md#tests-inconclusive) | 0 |
+| [WezTerm (kitty keys)](synchronized-output-2026/wezterm-kitty-keyboard.md) | [2/6](synchronized-output-2026/wezterm-kitty-keyboard.md) | 0 | 0 | [4](synchronized-output-2026/wezterm-kitty-keyboard.md#tests-inconclusive) | 0 |
+| [xterm](synchronized-output-2026/xterm.md) | [0/6](synchronized-output-2026/xterm.md) | [6](synchronized-output-2026/xterm.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT102](synchronized-output-2026/xterm-102.md) | [0/6](synchronized-output-2026/xterm-102.md) | [6](synchronized-output-2026/xterm-102.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220](synchronized-output-2026/xterm-220.md) | [0/6](synchronized-output-2026/xterm-220.md) | [6](synchronized-output-2026/xterm-220.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](synchronized-output-2026/xterm-220-8bit.md) | [0/6](synchronized-output-2026/xterm-220-8bit.md) | [6](synchronized-output-2026/xterm-220-8bit.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (German)](synchronized-output-2026/xterm-220-nrcs.md) | [0/6](synchronized-output-2026/xterm-220-nrcs.md) | [6](synchronized-output-2026/xterm-220-nrcs.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](synchronized-output-2026/xterm-220-udk.md) | [0/6](synchronized-output-2026/xterm-220-udk.md) | [6](synchronized-output-2026/xterm-220-udk.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT320](synchronized-output-2026/xterm-320.md) | [0/6](synchronized-output-2026/xterm-320.md) | [6](synchronized-output-2026/xterm-320.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT420](synchronized-output-2026/xterm-420.md) | [0/6](synchronized-output-2026/xterm-420.md) | [6](synchronized-output-2026/xterm-420.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT520](synchronized-output-2026/xterm-520.md) | [0/6](synchronized-output-2026/xterm-520.md) | [6](synchronized-output-2026/xterm-520.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT525](synchronized-output-2026/xterm-525.md) | [0/6](synchronized-output-2026/xterm-525.md) | [6](synchronized-output-2026/xterm-525.md#tests-failed) | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the Synchronized output (DEC private mode 2026) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/synchronized-output-2026.card.md) | [common-term · cross-checks only](../../results/common-term/synchronized-output-2026.card.md) | [contour](../../results/contour/synchronized-output-2026.card.md) | [foot](../../results/foot/synchronized-output-2026.card.md) | [Ghostty](../../results/ghostty/synchronized-output-2026.card.md) | [libghostty-vt](../../results/ghostty-vt/synchronized-output-2026.card.md) | [kitty](../../results/kitty/synchronized-output-2026.card.md) | [rio](../../results/rio/synchronized-output-2026.card.md) | [st](../../results/st/synchronized-output-2026.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/synchronized-output-2026.card.md) | [tmux in xterm](../../results/tmux-in-xterm/synchronized-output-2026.card.md) | [rxvt-unicode](../../results/urxvt/synchronized-output-2026.card.md) | [WezTerm](../../results/wezterm/synchronized-output-2026.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/synchronized-output-2026.card.md) | [xterm](../../results/xterm/synchronized-output-2026.card.md) | [xterm VT102](../../results/xterm-102/synchronized-output-2026.card.md) | [xterm VT220](../../results/xterm-220/synchronized-output-2026.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/synchronized-output-2026.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/synchronized-output-2026.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/synchronized-output-2026.card.md) | [xterm VT320](../../results/xterm-320/synchronized-output-2026.card.md) | [xterm VT420](../../results/xterm-420/synchronized-output-2026.card.md) | [xterm VT520](../../results/xterm-520/synchronized-output-2026.card.md) | [xterm VT525](../../results/xterm-525/synchronized-output-2026.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -12,3 +47,5 @@ Each row is one behaviour that the Synchronized output (DEC private mode 2026) s
 | gave a definite result | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 0 of 3 | 0 of 3 | 3 of 3 | 3 of 3 | 1 of 3 | 1 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
 
 See also: [the behaviours of Synchronized output (DEC private mode 2026)](../README.md#synchronized-output-2026) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

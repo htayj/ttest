@@ -130,6 +130,12 @@
          (values (if markdown "library/gaps.md" "library/gaps.html") (first arguments)))
         (:compare
          (values (format nil "library/compare/~A.~:[html~;md~]" (first arguments) markdown) (second arguments)))
+        (:tests
+         (destructuring-bind (standard subject &optional anchor) arguments
+           (values (format nil "library/compare/~A/~A.~:[html~;md~]" standard subject markdown) anchor)))
+        (:by-test
+         (destructuring-bind (standard page &optional anchor) arguments
+           (values (format nil "library/compare/~A/_tests-~D.~:[html~;md~]" standard page markdown) anchor)))
         (:target
          (destructuring-bind (persona subject &optional anchor) arguments
            (values (format nil "library/targets/~A/~A.~:[html~;md~]" persona subject markdown) anchor)))
@@ -218,18 +224,23 @@
          (destructuring-bind (summary thumbnails) arguments
            (format nil "~A ~A~%" (text summary) (text (join-inlines thumbnails " ")))))
         (:table
-         (destructuring-bind (header rows &key align class row-headers) arguments
+         (destructuring-bind (header rows &key align class row-headers repeat-header) arguments
            (declare (ignore class row-headers))
            (let ((columns (length (or header (first rows)))))
              (with-output-to-string (stream)
-               (if header
-                   (write-string (markdown-table-row header resolver) stream)
-                   (format stream "|~{~A~}~%" (make-list columns :initial-element " |")))
-               (format stream "|~{~:[---~;--:~]|~}~%"
-                       (loop for index below columns
-                             collect (eq :right (nth index align))))
-               (dolist (row rows)
-                 (write-string (markdown-table-row row resolver) stream))))))
+               ;; Repository viewers cannot pin the column labels on scroll.
+               (flet ((start-table ()
+                        (if header
+                            (write-string (markdown-table-row header resolver) stream)
+                            (format stream "|~{~A~}~%" (make-list columns :initial-element " |")))
+                        (format stream "|~{~:[---~;--:~]|~}~%"
+                                (loop for index below columns
+                                      collect (eq :right (nth index align))))))
+                 (start-table)
+                 (loop for row in rows for n from 0
+                       when (and repeat-header (plusp n) (zerop (mod n repeat-header)))
+                         do (terpri stream) (start-table)
+                       do (write-string (markdown-table-row row resolver) stream)))))))
         (:image
          (destructuring-bind (target alt &key caption poster) arguments
            (declare (ignore poster))
@@ -250,6 +261,10 @@
          (destructuring-bind (summary items) arguments
            (format nil "<details><summary>~A</summary>~%~%~{- ~A~%~}~%</details>~%"
                    (text summary) (mapcar #'text items))))
+        (:disclosure
+         (destructuring-bind (summary blocks) arguments
+           (format nil "<details><summary>~A</summary>~%~%~{~A~^~%~}~%</details>~%"
+                   (text summary) (mapcar (lambda (child) (render-markdown-block child resolver)) blocks))))
         (:code-block
          (let* ((body (first arguments))
                 (fence (code-fence body)))
@@ -360,7 +375,8 @@
                               (text thumbnail) number (html-escape (third thumbnail))))
              (format stream "</div></details>~%"))))
         (:table
-         (destructuring-bind (header rows &key align class row-headers) arguments
+         (destructuring-bind (header rows &key align class row-headers repeat-header) arguments
+           (declare (ignore repeat-header))
            (render-html-table header rows align resolver :class class :row-headers row-headers)))
         (:image
          (destructuring-bind (target alt &key caption poster) arguments
@@ -385,6 +401,10 @@
          (destructuring-bind (summary items) arguments
            (format nil "<details class=\"about\"><summary>~A</summary>~%<ul>~%~{<li>~A</li>~%~}</ul>~%</details>~%"
                    (text summary) (mapcar #'text items))))
+        (:disclosure
+         (destructuring-bind (summary blocks) arguments
+           (format nil "<details><summary>~A</summary>~%~{~A~}</details>~%"
+                   (text summary) (mapcar (lambda (child) (render-html-block child resolver)) blocks))))
         (:code-block
          (format nil "<pre><code>~A</code></pre>~%" (html-escape (first arguments))))))))
 

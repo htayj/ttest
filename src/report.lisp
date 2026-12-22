@@ -758,11 +758,11 @@
 
 (defparameter *standards-groups*
   '((:compatibility "Whole terminals"
-     "Hardware terminals and software terminals described as a whole. On the overview each one with results is a column of “Can it stand in for these terminals?”, scored on everything it includes.")
+     "Hardware and software terminals described as a whole. Comparisons include the tests they inherit from other terminals and standards.")
     (:standards "Standards, protocols and extension sets"
-     "Written standards, published protocols and a terminal's own extension set. On the overview each one with results is a column of “Which standards does it follow?”, scored only on what it defines itself. “First defined by” names the terminal whose own documents define a protocol, not a separate standards body.")
+     "Written standards, published protocols and terminal extensions. Comparisons cover the tests each defines itself. “First defined by” names the terminal whose own documents define a protocol.")
     (:unclassified "Lineage and not yet classified"
-     "Entries kept to record where things came from, and emulators whose sources have not been read yet. They appear in neither table on the overview.")))
+     "Entries kept to record where things came from, and emulators whose sources have not been read yet. These have no comparison on the overview.")))
 
 (defun standard-basis-inlines (catalog root standard-id linked)
   (let ((text (basis-counts-text (basis-counts catalog root (standard-assertions catalog standard-id)))))
@@ -803,7 +803,7 @@
       (list
        (list :heading 1 (inlines "Standards"))
        (list :paragraph
-             (inlines "Every standard in the catalog: written specifications, hardware terminals, emulators and protocols, sorted by tier and split by the table they appear in on the overview. "
+             (inlines "The catalog groups written specifications, hardware terminals, emulators and protocols by what they describe. "
                       '(:em "Kind") " says in plain words what each one is; " '(:em "tier")
                       " groups standards by family, from the formal standards and the DEC terminals built on them through to emulator families and protocols; "
                       '(:em "status")
@@ -1969,15 +1969,19 @@
                  (string< (run-subject left-run) (run-subject right-run))))))
    groups))
 
+(defun matrix-result-detail (result candidate)
+  ;; Use the same reviewed readings and explanations as the source card.
+  (result-problem-inlines (reviewed-scorecard-result result candidate)))
+
 (defun current-scorecards (catalog root &key history)
   (with-read-memo
     ;; Scores hold their own projections of the selected sources.
     (let* ((*retain-run-snapshots* nil)
-           (index (make-matrix-index :catalog catalog :root root))
+           (index (make-matrix-index :catalog catalog :root root :describe-result #'matrix-result-detail))
            (groups (current-result-groups catalog root index))
            (cards (scorecards-from-groups catalog root groups history index))
            (survey (matrix-survey index)))
-      ;; Share counts and the names of open cases across the report.
+      ;; The overview, comparison and test pages share one selection.
       (when survey
         (dolist (card cards) (nconc card (list :matrix-survey survey))))
       cards)))
@@ -2072,8 +2076,16 @@
           #'string< :key #'first)))
 
 (defun library-pages (catalog root library-directory)
-  (loop for (relative nil location document) in (library-documents catalog root library-directory)
-        collect (cons relative (render-markdown document location))))
+  (let ((cards (current-scorecards catalog root :history t)))
+    (merge 'list
+           (loop for (relative nil location document) in (library-documents catalog root library-directory :cards cards)
+                 collect (cons relative (render-markdown document location)))
+           (sort (map-test-results cards
+                                   (lambda (target location document)
+                                     (cons (subseq (target-path target :markdown) (length "library/"))
+                                           (render-markdown document location))))
+                 #'string< :key #'car)
+           #'string< :key #'car)))
 
 (defun existing-markdown-pages (library-directory)
   (mapcar (lambda (path) (root-relative path library-directory))
@@ -2531,12 +2543,55 @@
 (defun matrix-cell-id (cell)
   (format nil "~A--~A" (matrix-section-id (getf cell :standard)) (getf cell :subject)))
 
-(defun matrix-case-link (cell)
-  (let ((applicable (matrix-applicable cell)))
-    (list :sub
-          (list :link (list :coverage (matrix-cell-id cell))
-                (if (zerop applicable) "n/a"
-                    (format nil "~D/~D run" (getf cell :executed) applicable))))))
+(defun comparison-survey (cards)
+  ;; Historical and standalone cards can predate the case inventory. Never
+  ;; present a fraction of behaviours as a fraction of individual tests.
+  (let ((survey (getf (first cards) :matrix-survey)))
+    (when (some (lambda (row) (and (getf row :tests)
+                                   (> (matrix-applicable row) (getf row :missing)))) survey)
+      survey)))
+
+(defun test-page-target (row &optional anchor)
+  (list :tests (getf row :standard) (getf row :subject) anchor))
+
+(defun comparison-subject-name (id)
+  (cond ((equal id "wezterm-kitty-keyboard") "WezTerm (kitty keys)")
+        ((equal id "ghostty-vt") "libghostty-vt (engine)")
+        ((equal id "common-term") "common-term (cross-check)")
+        ((equal id "inetutils-telnet") "GNU Telnet")
+        ((equal id "plink-telnet") "Plink")
+        (t (subject-short-name id))))
+
+(defun comparison-target-name (id)
+  (cond ((equal id "xterm-terminal") "xterm (VT420)")
+        ((equal id "kitty-terminal") "kitty protocols")
+        ((equal id "xterm") "xterm extensions")
+        ((equal id "kitty") "kitty extensions")
+        ((equal id "telnet-nvt") "Telnet NVT")
+        (t (standard-short-name id))))
+
+(defun matrix-undecided (row)
+  (+ (getf row :unobservable) (getf row :visual) (getf row :refused)))
+
+(defun test-fraction (row)
+  (let ((n (matrix-applicable row)))
+    (if (plusp n) (format nil "~D/~D" (getf row :passed) n) "n/a")))
+
+(defun test-comparison-cell (row)
+  (let* ((n (matrix-applicable row))
+         (passed (getf row :passed))
+         (band (cond ((zerop n) "none")
+                     ((= passed n) "all")
+                     ((>= passed (* 9/10 n)) "most")
+                     ((>= passed (* 1/2 n)) "some")
+                     ((plusp (getf row :failed)) "low")
+                     (t "small")))
+         (title (if (zerop n) "No applicable tests"
+                    (format nil "~D of ~D tests passed. ~D failed, ~D unsupported, ~D inconclusive, ~D blocked."
+                            passed n (getf row :failed) (getf row :unsupported)
+                            (matrix-undecided row) (matrix-open-count row)))))
+    (inlines (list :span (list :class (format nil "score score-~A" band) :title title :label title)
+                   (list :link (test-page-target row) (test-fraction row))))))
 
 (defun overview-matrix-block (catalog runs &optional cells survey)
   (let ((subjects (sort (union (run-subjects runs)
@@ -2574,9 +2629,8 @@
                                                              (let ((projection (nth-value 1 (standard-role catalog standard))))
                                                                (matrix-cell scored projection
                                                                             (coverage-accounting catalog scored projection :provisional)))))))
-                                          (cond (counts (inlines score (when score '(:br)) (matrix-case-link counts)))
-                                                (score score)
-                                                (survey (inlines '(:sub "n/a"))))))
+                                          (cond (score score)
+                                                (counts (inlines "—")))))
                                       standards)))
           :class "matrix" :row-headers t)))
 
@@ -2597,53 +2651,119 @@
         " “xterm, the terminal” is xterm as it ships, in its default VT420 personality with its own extensions; “kitty, the terminal” is kitty's own protocols, since what kitty does as an ordinary VT-style terminal is not yet described."
         " xterm and kitty have no column here yet. For xterm, see VT420 in this table and “xterm own” below.")))
 
+(defparameter *comparison-sections*
+  '(("DEC terminals" "dec-vt52" "dec-vt100" "dec-vt102" "dec-vt220" "dec-vt320" "dec-vt420" "dec-vt520")
+    ("Terminal emulators" "xterm-terminal" "rxvt-unicode" "st" "kitty-terminal")
+    ("Text and character width" "ecma-48" "ecma-35" "wcwidth-spec" "terminal-unicode-core")
+    ("Keyboard, mouse and clipboard" "kitty-keyboard-protocol" "xterm-modified-keys" "xterm-mouse"
+     "bracketed-paste" "osc-52-clipboard")
+    ("Colour, graphics and links" "xterm-color-control" "xterm-extended-sgr-color"
+     "kitty-graphics-protocol" "osc8-hyperlinks")
+    ("Screen and window controls" "xterm-alt-screen" "xterm-title" "xterm-winops"
+     "synchronized-output-2026" "in-band-resize-2048")
+    ("Terminal extensions and queries" "xterm" "xterm-queries" "kitty")
+    ("Telnet clients" "telnet-nvt")))
+
+(defun test-overview-table (catalog cards survey standards)
+  (let ((subjects (run-subjects cards)))
+    (list :table
+          (cons (inlines (if (equal standards '("telnet-nvt")) "Client" "Terminal"))
+                (loop for id in standards
+                      for name = (comparison-target-name id)
+                      collect (inlines (list :span (list :title (standard-display-name catalog id))
+                                             (list :link (list :compare id) name)))))
+          (loop for subject in (sort (remove-duplicates (mapcar (lambda (row) (getf row :subject)) survey)
+                                                       :test #'equal) #'string<)
+                for name = (comparison-subject-name subject)
+                collect (cons (inlines (list :span (list :title (subject-display-name catalog subject))
+                                             (if (member subject subjects :test #'equal)
+                                                 (list :link (format nil "#~A" (subject-anchor subject)) name)
+                                                 name)))
+                              (loop for standard in standards
+                                    for row = (matrix-survey-for survey subject standard)
+                                    collect (if row (test-comparison-cell row) (inlines "—")))))
+          :class "matrix" :row-headers t)))
+
+(defun test-overview-blocks (catalog cards survey)
+  ;; Section names are presentation only. A newly added target must appear
+  ;; even before it has been assigned a section.
+  (let ((remaining (copy-list survey))
+        (blocks nil) (links nil))
+    (loop for (title . group) in (append *comparison-sections* '(("Other targets")))
+          for rows = (if group (loop for row in remaining when (member (getf row :standard) group :test #'equal)
+                                     collect row)
+                         remaining)
+          when rows
+            do (let* ((ids (remove-duplicates (mapcar (lambda (row) (getf row :standard)) rows) :test #'equal))
+                      (standards (if group (loop for id in group when (member id ids :test #'equal) collect id)
+                                     (sort ids #'string<)))
+                      (anchor (concatenate 'string "compare-" (first standards))))
+                 (setf remaining (set-difference remaining rows))
+                 (push (list :link (format nil "#~A" anchor) title) links)
+                 (push (list :heading 3 (inlines title) :id anchor) blocks)
+                 (when (member "xterm-terminal" standards :test #'equal)
+                   (push (list :paragraph (inlines "The xterm target includes its VT420 behaviour and extensions. The kitty target covers kitty’s own protocols.")) blocks))
+                 (when (member "telnet-nvt" standards :test #'equal)
+                   (push (list :paragraph (inlines "These tests check the connection between a client and a server. They do not exercise a terminal display.")) blocks))
+                 (push (test-overview-table catalog cards rows standards) blocks)))
+    (append
+     (list (list :paragraph
+                 (inlines '(:strong "Tests passed / applicable tests") ". Select a score for that terminal’s results or a column heading to compare terminals. "
+                          '(:link "#test-counts" "How to read the scores") "."))
+           (list :paragraph (join-inlines (nreverse links) " · ")))
+     (nreverse blocks)
+     (list (list :heading 3 (inlines "How to read the results") :id "test-counts")
+           (list :paragraph
+                 (inlines "Each score counts individual tests, including drafts and demos. Blocked and inconclusive tests stay in the total and appear separately from failures. "
+                          '(:em "n/a") " means no tests apply. A test can count for several targets when the terminal, test, setup and prerequisites match. "
+                          "A cross-check does not imply a claim of compatibility. "
+                          '(:link (:coverage "case-coverage") "Check test coverage") "."))))))
+
 (defun overview-matrix-blocks (catalog runs repository)
-  (if (null runs)
-      (list (list :paragraph (inlines "No runs have been recorded yet.")))
-      (let ((cells (persona-cells catalog runs))
-            (survey (getf (first runs) :matrix-survey)))
-        (append
-         (list (list :paragraph
-                     (inlines "Scores are "
-                              '(:strong "passed/total")
-                              " for behaviours with a definite result, including drafts and rules awaiting re-verification. A dot (·) after a score means part of that target has no definite result yet"
-                              (if repository
-                                  "."
-                                  "; the line under the score shows how much of the target does.")
-                              " Where less than a tenth of the target has a definite result, the dot is followed by how many behaviours that apply gave one, out of how many apply."
-                              (when (some (lambda (run)
-                                            (selected-route-gaps catalog run
-                                                                 (or (nth-value 1 (standard-role catalog (run-standard-id (getf run :run))))
-                                                                     :direct)))
-                                          runs)
-                                " A double dagger (‡) means some behaviours cannot be run on this route and count in neither part of passed/total; the scorecard names them.")
-                              " The first table asks whether a terminal can stand in for another, whole terminal; the second asks which standards and protocols it follows."
-                              (unless repository
-                                " Hover a score for details or a column for the full name."))))
-         (when survey
-           (list (list :paragraph
-                       (inlines "The " '(:strong "run") " line counts individual cases executed out of all applicable cases. It includes failures and exact matches from other targets on the same terminal. Open a run count for its breakdown or see "
-                                '(:link (:coverage "case-coverage") "totals for both matrices")
-                                ". A missing score means there is no scorecard for this comparison. “n/a” marks an incompatible route or a target with no applicable cases."))))
-         (overview-table-blocks
-          catalog (role-runs catalog runs :compatibility)
-          "Can it stand in for these terminals?"
-          (inlines "Each column is a whole terminal: its own behaviour and what it takes from older terminals and standards. A score counts the behaviours measured for that target that gave a definite answer; the "
-                   '(:link (:coverage) "test coverage")
-                   " page says how much of each target that is."
-                   (persona-columns-text catalog runs cells))
-          "A dash (—) means no result counts toward a score yet."
-          cells (loop for row in survey when (eq :compatibility (standard-role catalog (getf row :standard))) collect row))
-         (overview-table-blocks
-          catalog (role-runs catalog runs :standards)
-          "Which standards does it follow?"
-          (inlines "Each column is one document or protocol, and counts only what that document defines. “xterm own” and “kitty own” are the control functions, modes and protocols xterm and kitty define themselves.")
-          "A dash (—) means no result counts toward a score yet."
-          nil (loop for row in survey when (eq :standards (standard-role catalog (getf row :standard))) collect row))
-         (list (list :paragraph
-                     (inlines "Click a score for the full scorecard, with a picture of every demo. How much of each target ttest can measure yet is on the "
-                              '(:link (:coverage) "test coverage")
-                              " page.")))))))
+  (when (null runs)
+    (return-from overview-matrix-blocks (list (list :paragraph (inlines "No runs have been recorded yet.")))))
+  (let ((survey (comparison-survey runs)))
+    (when survey
+      (return-from overview-matrix-blocks (test-overview-blocks catalog runs survey))))
+  (let ((cells (persona-cells catalog runs))
+        (survey (getf (first runs) :matrix-survey)))
+    (append
+     (list (list :paragraph
+                 (inlines "Scores are "
+                          '(:strong "passed/total")
+                          " for behaviours with a definite result, including drafts and rules awaiting re-verification. A dot (·) after a score means part of that target has no definite result yet"
+                          (if repository
+                              "."
+                              "; the line under the score shows how much of the target does.")
+                          " Where less than a tenth of the target has a definite result, the dot is followed by how many behaviours that apply gave one, out of how many apply."
+                          (when (some (lambda (run)
+                                        (selected-route-gaps catalog run
+                                                             (or (nth-value 1 (standard-role catalog (run-standard-id (getf run :run))))
+                                                                 :direct)))
+                                      runs)
+                            " A double dagger (‡) means some behaviours cannot be run on this route and count in neither part of passed/total; the scorecard names them.")
+                          " The first table asks whether a terminal can stand in for another, whole terminal; the second asks which standards and protocols it follows."
+                          (unless repository
+                            " Hover a score for details or a column for the full name."))))
+     (overview-table-blocks
+      catalog (role-runs catalog runs :compatibility)
+      "Can it stand in for these terminals?"
+      (inlines "Each column is a whole terminal: its own behaviour and what it takes from older terminals and standards. A score counts the behaviours measured for that target that gave a definite answer; the "
+               '(:link (:coverage) "test coverage")
+               " page says how much of each target that is."
+               (persona-columns-text catalog runs cells))
+      "A dash (—) means no result counts toward a score yet."
+      cells (loop for row in survey when (eq :compatibility (standard-role catalog (getf row :standard))) collect row))
+     (overview-table-blocks
+      catalog (role-runs catalog runs :standards)
+      "Which standards does it follow?"
+      (inlines "Each column is one document or protocol, and counts only what that document defines. “xterm own” and “kitty own” are the control functions, modes and protocols xterm and kitty define themselves.")
+      "A dash (—) means no result counts toward a score yet."
+      nil (loop for row in survey when (eq :standards (standard-role catalog (getf row :standard))) collect row))
+     (list (list :paragraph
+                 (inlines "Click a score for the full scorecard, with a picture of every demo. How much of each target ttest can measure yet is on the "
+                          '(:link (:coverage) "test coverage")
+                          " page."))))))
 
 (defun overview-document (catalog runs &key repository)
   (make-document
@@ -2652,15 +2772,13 @@
    (append
     (list (list :heading 1 (inlines "ttest"))
           (list :paragraph
-                (inlines "ttest is a terminal conformance suite. It sends a terminal the control sequences programs rely on — moving the cursor, asking the terminal what it is, wrapping at the end of a line — checks what the terminal does, and compares the results with standards and hardware terminals. A cross-check is a comparison, not a claim the terminal makes. Every behaviour is explained in plain language in the "
-                         '(:link (:library) "behaviour library")
-                         ", next to a capture of how it looked on the system it comes from."))
-          (list :heading 2 (inlines "Latest scorecards")))
+                (inlines "ttest is a terminal conformance suite. It checks how terminals handle text, cursor movement, graphics and input."))
+          (list :heading 2 (inlines (if (comparison-survey runs) "Compare terminals" "Latest scorecards"))))
     (overview-matrix-blocks catalog runs repository)
     (when (and repository (catalog-root catalog)
                (probe-file (merge-pathnames "results/acquisitions.lisp" (catalog-root catalog))))
       (list (list :paragraph (inlines '(:link (:acquisition "index") "Cold-run matrix")
-                                      " — selected cases, declared and cross-check families, both cold outcomes, and their captures. These are separate from the scorecards above. A ratchet can match its known gaps without covering every case: the matrix lists how many cases were blocked by prerequisites and identifies them by case ID. They are not passes."))))
+                                      " shows repeated runs of selected tests, their captures and any unmet prerequisites."))))
     (overview-subject-blocks catalog runs)
     (list (list :heading 2 (inlines "Find your way"))
           (list :list (append
@@ -2850,9 +2968,9 @@
 
 (defparameter *coverage-groups*
   '((:compatibility "Compatibility targets"
-     "Whole terminals, as in the overview's first table. Each row counts everything the target includes.")
+     "Whole terminals. Each row counts everything the target includes.")
     (:standards "Standards"
-     "Documents, protocols and extension sets, as in the overview's second table. Each row counts only what that standard defines; for xterm and kitty that is their own row on the scorecard.")
+     "Documents, protocols and extension sets. Each row counts only what that standard defines. For xterm and kitty this corresponds to their own row on the scorecard.")
     (:unclassified "Not yet classified"
      "Targets with a scorecard but no table on the overview. Each row counts everything the target includes.")))
 
@@ -3074,9 +3192,11 @@
           (list :paragraph
                 (inlines "For people working on ttest. A behaviour is "
                          '(:em "measured")
-                         " when it passes, fails, deviates in a documented way, or shows that a required feature is missing. The scores on the "
+                         " when it passes, fails, deviates in a documented way, or shows that a required feature is missing. The "
                          '(:link (:overview) "overview")
-                         " are the " '(:em "passed") " column, which includes provisional rules, rules awaiting re-verification and drafts."))
+                         (if (comparison-survey runs)
+                             " compares individual tests. One behaviour can have several tests."
+                             " compares behaviours that gave a definite result.")))
           (list :paragraph (inlines "See also: " '(:link (:overview) "overview") " · "
                                     '(:link (:library) "behaviour library") " · "
                                     '(:link (:standards) "all standards")))
@@ -3098,7 +3218,7 @@
                          '(:em "No scorecard result") " counts behaviours without an eligible result on this card. Cases may already have run under another target or lack the independent captures needed for a score. "
                          '(:em "Could not be decided") " covers inconclusive results, including observations that need human review and errors. "
                          '(:em "Measured") " counts the behaviours that gave a definite answer, out of those that apply. "
-                         '(:em "Passed") " is the score on the overview. "
+                         '(:em "Passed") " counts how many of those behaviours passed. "
                          '(:em "Verified only") " repeats the measured and passed counts for verified behaviours alone."))
           (list :paragraph
                 (inlines "Under " '(:em "could not be decided") ", behaviours that ran but could not be observed are split three ways. "
@@ -3242,8 +3362,11 @@
              (standard (run-standard-id run)))
         (when (and (getf card :card) (nth-value 1 (standard-role catalog standard)))
           (pushnew (run-subject run) (gethash standard subjects) :test #'string=))))
-    (sort (loop for standard being the hash-keys of subjects using (hash-value ids)
-                when (rest ids) collect standard)
+    (sort (union (loop for standard being the hash-keys of subjects using (hash-value ids)
+                       when (rest ids) collect standard)
+                 (remove-duplicates (mapcar (lambda (row) (getf row :standard)) (comparison-survey cards))
+                                    :test #'equal)
+                 :test #'equal)
           #'string<)))
 
 (defun refuse-compare-directory-clashes (catalog)
@@ -3299,6 +3422,304 @@
   (let ((behaviour (resolved-behaviour resolved)))
     (or (resolved-plain-title resolved) (behaviour-title behaviour) (behaviour-id behaviour))))
 
+;; The same cases feed the overview fraction, the comparison across
+;; terminals and the results for a single terminal. Only links back to an
+;; exact source recording can lead to a behaviour scorecard.
+(defparameter *test-sections*
+  '((:failed "Failed") (:unsupported "Unsupported") (:inconclusive "Inconclusive")
+    (:blocked "Blocked") (:passed "Passed") (:excluded "Not applicable")))
+
+(defun test-section-count (row section)
+  (case section
+    (:excluded (+ (getf row :inapplicable) (getf row :not-applicable)))
+    (:inconclusive (matrix-undecided row))
+    (:blocked (matrix-open-count row))
+    (t (getf row section))))
+
+(defun test-section (test)
+  (case (matrix-test-state test)
+    ((:inapplicable :not-applicable) :excluded)
+    (:executed
+     (let ((category (matrix-execution-category (matrix-observation-outcome (matrix-test-observation test)))))
+       (if (member category '(:refused :visual :unobservable)) :inconclusive category)))
+    (otherwise :blocked)))
+
+(defun test-section-anchor (key)
+  (format nil "tests-~(~A~)" key))
+
+(defun comparison-count-link (row key)
+  (let ((count (test-section-count row key)))
+    (if (plusp count)
+        (inlines (list :link (test-page-target row (test-section-anchor key)) (princ-to-string count)))
+        (inlines "0"))))
+
+(defun compare-test-blocks (rows)
+  (when rows
+    (list
+     (list :paragraph
+           (inlines (when (some (lambda (row) (getf row :tests)) rows)
+                      (inlines (list :strong (list :link (list :by-test (getf (first rows) :standard) 1)
+                                                   "Compare individual tests"))
+                               " · "))
+                    '(:link (:overview) "All targets")
+                    ". Select a terminal for its results or a count to see those tests."))
+     (list :table (mapcar #'inlines '("Terminal" "Passed / applicable" "Failed" "Unsupported"
+                                       "Inconclusive" "Blocked"))
+           (loop for row in rows
+                 collect (list* (inlines (list :link (test-page-target row)
+                                               (comparison-subject-name (getf row :subject))))
+                                (inlines (list :link (test-page-target row) (test-fraction row)))
+                                (loop for key in '(:failed :unsupported :inconclusive :blocked)
+                                      collect (comparison-count-link row key))))
+           :align '(:left :right :right :right :right :right)
+           :class "test-totals" :row-headers t)
+     (list :paragraph
+           (inlines "The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. "
+                    "An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.")))))
+
+;; Compare only identical tests. The group also covers setup, overrides and
+;; prerequisite definitions. A different definition gets its own row.
+(defstruct compared-test sample anchor page (by-subject (make-id-table)))
+
+(defun comparison-test-key (test)
+  (list (matrix-test-id test) (matrix-test-group test)))
+
+(defparameter *tests-per-comparison* 280) ; keep linked tables readable on GitHub
+
+(defun align-comparison-tests (rows)
+  (let ((index (make-id-table)) (anchors (make-id-table)) (ordered nil))
+    (dolist (row rows)
+      (let ((subject (getf row :subject)))
+        (dolist (test (getf row :tests))
+          (let* ((key (comparison-test-key test))
+                 (line (gethash key index)))
+            (unless line
+              (let ((anchor (concatenate 'string "t-" (subseq (scope-digest key) 0 12))))
+                (when (gethash anchor anchors)
+                  (error "Duplicate test anchor ~A" anchor))
+                (setf line (make-compared-test :sample test :anchor anchor
+                                               :page (1+ (floor (hash-table-count index) *tests-per-comparison*)))
+                      (gethash anchor anchors) t
+                      (gethash key index) line)
+                (push line ordered)))
+            (let ((cells (compared-test-by-subject line)))
+              (when (gethash subject cells)
+                (error "Duplicate test ~A on ~A" key subject))
+              (setf (gethash subject cells) test))))))
+    (values (nreverse ordered) index)))
+
+(defparameter *test-marks*
+  '((:passed "✓" "Passed") (:failed "×" "Failed") (:unsupported "U" "Unsupported")
+    (:inconclusive "?" "Inconclusive") (:blocked "B" "Blocked") (:excluded "–" "Not applicable")))
+
+(defun test-behaviour-link (test)
+  (let ((entry (matrix-test-entry test)))
+    (list :link (list :behaviour (behaviour-id (resolved-behaviour entry))
+                      (when (resolved-overridden-in entry) (override-anchor (resolved-overridden-in entry))))
+          (compare-row-title entry))))
+
+(defun compared-test-cell (row line)
+  (let* ((subject (getf row :subject))
+         (test (gethash subject (compared-test-by-subject line))))
+    (when test
+      (destructuring-bind (key mark label) (assoc (test-section test) *test-marks*)
+        (let ((title (format nil "~A · ~A" (comparison-subject-name subject) label)))
+          (inlines (list :link (test-page-target row (compared-test-anchor line))
+                         (list :span (list :class (format nil "test-~(~A~)" key) :title title :label title) mark))))))))
+
+(defun test-chart-document (standard rows lines page total)
+  (let* ((title (format nil "~A · Test by test" (comparison-target-name standard)))
+         (pages (ceiling total *tests-per-comparison*)))
+    (make-document
+     :title title
+     :blocks
+     (append
+      (list (list :heading 1 (inlines title))
+            (list :paragraph
+                  (inlines (list :link (list :compare standard) "Compare totals") " · "
+                           '(:link (:overview) "All targets")
+                           ". Select a mark to open the exact result on that terminal."))
+            (list :paragraph
+                  (inlines (join-inlines
+                            (loop for (nil mark word) in *test-marks* collect (inlines (list :strong mark) " " word))
+                            " · ")
+                           (when (some (lambda (line) (< (hash-table-count (compared-test-by-subject line))
+                                                         (length rows))) lines)
+                             ". A blank means this test definition was not selected."))))
+      (when (> pages 1)
+        (list (list :paragraph
+                    (inlines "Tests "
+                             (join-inlines
+                              (loop for n from 1 to pages
+                                    for end = (* n *tests-per-comparison*)
+                                    for range = (format nil "~D–~D" (1+ (- end *tests-per-comparison*)) (min end total))
+                                    collect (if (= n page) (list :strong range) (list :link (list :by-test standard n) range)))
+                              " · ")))))
+      (list
+       (list :table
+             (cons (inlines "Test · " (comparison-target-name standard))
+                   (loop for row in rows
+                         collect (inlines (list :span '(:class "col-label")
+                                                (list :link (test-page-target row) (comparison-subject-name (getf row :subject)))))))
+             (loop for line in lines
+                   for test = (compared-test-sample line)
+                   collect (cons (inlines (list :anchor (compared-test-anchor line)) (test-behaviour-link test)
+                                          " " (list :code (test-slug-text (matrix-test-id test))))
+                                 (loop for row in rows collect (compared-test-cell row line))))
+             :class "test-chart" :row-headers t :repeat-header 12))
+      (when (< page pages)
+        (list (list :paragraph (inlines (list :link (list :by-test standard (1+ page)) "Next tests →")))))))))
+
+(defun test-source-cards (cards)
+  ;; A current card might display another batch or a later run of this
+  ;; behaviour. Never send readers there as proof of an earlier result.
+  (let ((links (make-id-table)))
+    (dolist (card cards links)
+      (when (getf card :card)
+        (dolist (entry (getf (getf card :score) :behaviours))
+          (let ((target (card-target card (behaviour-anchor (getf entry :id)))))
+            (dolist (result (getf entry :results))
+              (let* ((source (or (case-source entry result) (getf entry :source)))
+                     (run (getf source :run)))
+                (when run
+                  (setf (gethash (list (run-subject run) (run-standard-id run) (run-id run)
+                                       (result-test-id result)) links)
+                        target))))))))))
+
+(defun test-source-inlines (row test links)
+  (let ((record (matrix-test-observation test)))
+    (when record
+      (let* ((id (matrix-observation-run record))
+             (standard (matrix-observation-standard record))
+             (card (gethash (list (getf row :subject) standard id (matrix-test-id test)) links)))
+        (if card
+            (inlines (list :link card (comparison-target-name standard)))
+            (inlines (comparison-target-name standard) " " (list :code id)))))))
+
+(defun test-prerequisite-inlines (row reason)
+  ;; Describe the recorded prerequisite, even if its latest outcome differs.
+  (let ((dependencies (and (stringp reason) (note-assumptions reason))))
+    (if dependencies
+        (join-inlines
+         (loop for (id . outcome) in dependencies
+               for dependency = (find id (getf row :tests) :test #'equal
+                                      :key (lambda (test) (behaviour-id (resolved-behaviour (matrix-test-entry test)))))
+               collect (inlines "Required check "
+                                (if dependency (test-behaviour-link dependency) (list :code id))
+                                (case outcome
+                                  (:fail " failed")
+                                  (:unsupported " was unsupported")
+                                  (:unobservable " was inconclusive")
+                                  (:refused-by-policy " was refused by policy")
+                                  (otherwise " did not pass"))))
+         ". ")
+        (inlines "Prerequisite not met" (when reason (inlines ". " (census-field reason)))))))
+
+(defun test-detail-inlines (row test)
+  (let* ((record (matrix-test-observation test))
+         (reason (or (matrix-test-reason test) (when record (matrix-observation-reason record)))))
+    (case (matrix-test-state test)
+      (:executed
+       (or (matrix-observation-detail record)
+           (when reason
+             (inlines
+              (cond ((and (eq :pass (matrix-observation-outcome record)) (stringp reason)
+                          (uiop:string-prefix-p "grid assertions skipped: no route:" reason))
+                     "The available checks passed. The screen contents could not be checked.")
+                    ((equal reason "grid reader unavailable: screen print cannot show attributes on this terminal")
+                     "The printed screen could not show text attributes.")
+                    (t (census-field reason)))))))
+      (:prerequisite (test-prerequisite-inlines row reason))
+      (:unobserved (inlines "Input not confirmed" (when reason (inlines ". " (census-field reason)))))
+      (:missing (inlines "No current recording"))
+      (:error (inlines "Harness error" (when reason (inlines ". " (census-field reason)))))
+      (otherwise (inlines (if reason (census-field reason) "Excluded by the terminal configuration"))))))
+
+(defun test-section-blocks (row section title tests links index)
+  (let ((n (test-section-count row section)))
+    (unless (= n (length tests))
+      (error "Test list disagrees with ~A for ~A / ~A" section (getf row :subject) (getf row :standard)))
+    (when tests
+      (let ((label (list :span (list :class (format nil "test-~(~A~)" section)) title)))
+        (list
+         (list :heading 2 (inlines (format nil "~A (~D)" title n)) :id (test-section-anchor section))
+         (list :table
+               (mapcar #'inlines '("Behaviour" "Test" "Result" "Recorded for"))
+               (loop for test in tests
+                     for line = (gethash (comparison-test-key test) index)
+                     for anchor = (compared-test-anchor line)
+                     for detail = (test-detail-inlines row test)
+                     collect (list (inlines (list :anchor anchor) (test-behaviour-link test))
+                                   (inlines (list :link (list :by-test (getf row :standard) (compared-test-page line) anchor)
+                                                  (list :code (test-slug-text (matrix-test-id test)))))
+                                   (inlines label (when detail " · ") detail)
+                                   (test-source-inlines row test links)))
+               :class "test-results" :row-headers t))))))
+
+(defun test-results-document (row cards links index)
+  (let* ((subject (getf row :subject)) (standard (getf row :standard))
+         (name (comparison-target-name standard))
+         (title (format nil "~A · ~A" (comparison-subject-name subject) name))
+         (applicable (matrix-applicable row))
+         (card (find-scored cards subject standard))
+         (sections (make-id-table)))
+    (dolist (test (getf row :tests))
+      (push test (gethash (test-section test) sections)))
+    (make-document
+     :title title
+     :blocks
+     (append
+      (list
+       (list :heading 1 (inlines title))
+       (list :paragraph
+             (inlines (list :strong (if (zerop applicable) "No applicable tests."
+                                        (format nil "~D of ~D applicable tests passed." (getf row :passed) applicable)))
+                      " " (list :link (list :compare standard) (format nil "Compare terminals on ~A" name))
+                      " · " '(:link (:overview) "All targets")
+                      (when (and card (getf card :card))
+                        (inlines " · " (list :link (card-target card) "Behaviour scorecard")))))
+       (list :paragraph
+             (join-inlines (loop for (key label) in *test-sections*
+                                 for count = (test-section-count row key)
+                                 when (plusp count)
+                                   collect (list :link (format nil "#~A" (test-section-anchor key))
+                                                 (format nil "~D ~A" count (string-downcase label))))
+                           " · "))
+       (list :paragraph
+             (inlines "Select a test to compare it across terminals. "
+                      '(:em "Recorded for") " links to the source scorecard when it includes that run.")))
+      (loop for (key label) in *test-sections*
+            append (test-section-blocks row key label (nreverse (gethash key sections)) links index))
+      (list (list :paragraph
+                  (inlines (when (plusp (getf row :shared))
+                             (format nil "~D test~:P used identical checks recorded for another target on this terminal with the same setup. "
+                                     (getf row :shared)))
+                           "Behaviour scorecards group tests and apply separate rules for a conformance verdict. "
+                           (list :link (list :overview "test-counts") "How to read the results") ".")))))))
+
+(defun map-test-results (cards render)
+  ;; Render one comparison at a time. Keeping a document tree for all tests
+  ;; until the last page would defeat the compact projection in the survey.
+  (let ((survey (comparison-survey cards)))
+    (when survey
+      (let ((links (test-source-cards cards))
+            (pages nil))
+        (dolist (standard (remove-duplicates (mapcar (lambda (row) (getf row :standard)) survey) :test #'equal))
+          (let ((location (list "library" "compare" standard))
+                (rows (loop for row in survey when (equal standard (getf row :standard)) collect row)))
+            (multiple-value-bind (lines index) (align-comparison-tests rows)
+              (loop with total = (length lines)
+                    for page from 1
+                    for start from 0 below total by *tests-per-comparison*
+                    for block = (subseq lines start (min total (+ start *tests-per-comparison*)))
+                    do (push (funcall render (list :by-test standard page) location
+                                      (test-chart-document standard rows block page total))
+                             pages))
+              (dolist (row rows)
+                (push (funcall render (test-page-target row) location
+                               (test-results-document row cards links index)) pages)))))
+        (nreverse pages)))))
+
 (defun compare-cell (card selected entry id gaps)
   (cond ((not selected) (inlines *compare-unselected-text*))
         ((find id gaps :key (lambda (row) (getf row :behaviour)) :test #'equal)
@@ -3315,10 +3736,10 @@
                          collect (format nil "~A ~A" (cdr (assoc class *compare-marks*)) text)))
            (when (some #'identity route-gaps)
              (inlines " " *route-gap-mark* " cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total."))
-           " A blank cell has not been run on that terminal. The last row, “" *compare-footer-label*
+           " A blank cell has no result on that behaviour scorecard. The last row, “" *compare-footer-label*
            "”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply."))
 
-(defun compare-document (catalog cards standard-id)
+(defun compare-scorecard-blocks (catalog cards standard-id)
   (multiple-value-bind (role projection) (standard-role catalog standard-id)
     (let* ((columns (compare-columns cards standard-id))
            (runs (role-runs catalog cards role))
@@ -3335,53 +3756,67 @@
                             columns))
            (route-gaps (mapcar (lambda (card) (selected-route-gaps catalog card projection)) columns))
            (name (standard-display-name catalog standard-id)))
-      (make-document
-       :title (format nil "Compare terminals: ~A" (standard-short-name standard-id))
-       :blocks
-       (list (list :heading 1 (inlines "Compare terminals: " name))
-             (list :paragraph
-                   (inlines "Each row is one behaviour that the " name
-                            " scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the "
-                            '(:link (:overview) "overview")
-                            ". A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the "
-                            '(:link (:library) "behaviour library")
-                            (if (some #'identity route-gaps)
-                                ". No result is taken from another terminal or another standard."
-                                ". Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.")))
-             (list :paragraph (compare-legend-inlines route-gaps))
-             (list :table
-                   (cons (inlines "behaviour")
-                         (loop for card in columns
-                               for subject = (run-subject (getf card :run))
-                               collect (inlines (list :span (list :class "col-label" :title (subject-display-name catalog subject))
-                                                      (list :link (card-target card)
-                                                            (format nil "~A~@[~A~]" (subject-short-name subject)
-                                                                    (overview-subject-suffix catalog runs subject)))))))
-                   (append
-                    (loop for resolved in (compare-rows selections)
-                          for id = (behaviour-id (resolved-behaviour resolved))
-                          collect (cons (inlines (list :link (list :behaviour id) (compare-row-title resolved))
-                                                 " " (list :sub (list :code id)))
-                                        (loop for card in columns
-                                              for chosen in selected
-                                              for by-id in entries
-                                              for gaps in route-gaps
-                                              collect (compare-cell card (gethash id chosen) (gethash id by-id) id gaps))))
-                    (list (cons (inlines *compare-footer-label*)
-                                (loop for card in columns
-                                      for accounting = (coverage-accounting catalog card projection :provisional)
-                                      collect (inlines (format nil "~D of ~D" (getf accounting :definite)
-                                                               (- (getf accounting :selected)
-                                                                  (getf accounting :not-applicable))))))))
-                   :class "compare" :row-headers t)
-             (list :paragraph
-                   (inlines "See also: "
-                            (when (or (own-behaviours catalog standard-id)
-                                      (gethash standard-id (catalog-overrides catalog)))
-                              (inlines (list :link (list :library standard-id) (format nil "the behaviours of ~A" name))
-                                       " · "))
-                            '(:link (:overview) "overview") " · "
-                            '(:link (:coverage) "test coverage"))))))))
+      (when columns
+        (list
+         (list :paragraph
+               (inlines "Each row is one behaviour that the " name
+                        " scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the "
+                        '(:link (:overview) "overview")
+                        ". A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the "
+                        '(:link (:library) "behaviour library")
+                        (if (some #'identity route-gaps)
+                            ". No result is taken from another terminal or another standard."
+                            ". Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.")))
+         (list :paragraph (compare-legend-inlines route-gaps))
+         (list :table
+               (cons (inlines "behaviour")
+                     (loop for card in columns
+                           for subject = (run-subject (getf card :run))
+                           collect (inlines (list :span (list :class "col-label" :title (subject-display-name catalog subject))
+                                                  (list :link (card-target card)
+                                                        (format nil "~A~@[~A~]" (subject-short-name subject)
+                                                                (overview-subject-suffix catalog runs subject)))))))
+               (append
+                (loop for resolved in (compare-rows selections)
+                      for id = (behaviour-id (resolved-behaviour resolved))
+                      collect (cons (inlines (list :link (list :behaviour id) (compare-row-title resolved))
+                                             " " (list :sub (list :code id)))
+                                    (loop for card in columns
+                                          for chosen in selected
+                                          for by-id in entries
+                                          for gaps in route-gaps
+                                          collect (compare-cell card (gethash id chosen) (gethash id by-id) id gaps))))
+                (list (cons (inlines *compare-footer-label*)
+                            (loop for card in columns
+                                  for accounting = (coverage-accounting catalog card projection :provisional)
+                                  collect (inlines (format nil "~D of ~D" (getf accounting :definite)
+                                                           (- (getf accounting :selected)
+                                                              (getf accounting :not-applicable))))))))
+               :class "compare" :row-headers t)
+         (list :paragraph
+               (inlines "See also: "
+                        (when (or (own-behaviours catalog standard-id)
+                                  (gethash standard-id (catalog-overrides catalog)))
+                          (inlines (list :link (list :library standard-id) (format nil "the behaviours of ~A" name))
+                                   " · "))
+                        '(:link (:overview) "overview") " · "
+                        '(:link (:coverage) "test coverage"))))))))
+
+(defun compare-document (catalog cards standard-id)
+  (let ((tests (loop for row in (comparison-survey cards) when (equal standard-id (getf row :standard)) collect row))
+        (scorecards (compare-scorecard-blocks catalog cards standard-id)))
+    (make-document
+     :title (format nil "~A · Compare terminals" (comparison-target-name standard-id))
+     :blocks
+     (append
+      (list (list :heading 1 (inlines "Compare terminals · " (standard-display-name catalog standard-id))))
+      (compare-test-blocks tests)
+      (cond ((not tests) scorecards)
+            (scorecards
+             (list (list :disclosure (inlines "Behaviour scorecards for direct runs")
+                         (cons (list :paragraph
+                                     (inlines "One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets."))
+                               scorecards)))))))))
 
 (defun compare-documents (catalog cards compared)
   (loop for standard-id in compared

@@ -1,8 +1,43 @@
-# Compare terminals: XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS)
+# Compare terminals · XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS)
+
+**[Compare individual tests](xterm-color-control/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](xterm-color-control/alacritty.md) | [10/10](xterm-color-control/alacritty.md) | 0 | 0 | 0 | 0 |
+| [common-term (cross-check)](xterm-color-control/common-term.md) | [9/10](xterm-color-control/common-term.md) | [1](xterm-color-control/common-term.md#tests-failed) | 0 | 0 | 0 |
+| [contour](xterm-color-control/contour.md) | [9/10](xterm-color-control/contour.md) | [1](xterm-color-control/contour.md#tests-failed) | 0 | 0 | 0 |
+| [foot](xterm-color-control/foot.md) | [10/10](xterm-color-control/foot.md) | 0 | 0 | 0 | 0 |
+| [Ghostty](xterm-color-control/ghostty.md) | [10/10](xterm-color-control/ghostty.md) | 0 | 0 | 0 | 0 |
+| [libghostty-vt (engine)](xterm-color-control/ghostty-vt.md) | [10/10](xterm-color-control/ghostty-vt.md) | 0 | 0 | 0 | 0 |
+| [kitty](xterm-color-control/kitty.md) | [9/10](xterm-color-control/kitty.md) | [1](xterm-color-control/kitty.md#tests-failed) | 0 | 0 | 0 |
+| [rio](xterm-color-control/rio.md) | [10/10](xterm-color-control/rio.md) | 0 | 0 | 0 | 0 |
+| [st](xterm-color-control/st.md) | [1/10](xterm-color-control/st.md) | [9](xterm-color-control/st.md#tests-failed) | 0 | 0 | 0 |
+| [VT100 (emulated)](xterm-color-control/terminal-simulator-vt100.md) | [0/10](xterm-color-control/terminal-simulator-vt100.md) | 0 | [10](xterm-color-control/terminal-simulator-vt100.md#tests-unsupported) | 0 | 0 |
+| [tmux in xterm](xterm-color-control/tmux-in-xterm.md) | [10/10](xterm-color-control/tmux-in-xterm.md) | 0 | 0 | 0 | 0 |
+| [rxvt-unicode](xterm-color-control/urxvt.md) | [6/10](xterm-color-control/urxvt.md) | [4](xterm-color-control/urxvt.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm](xterm-color-control/wezterm.md) | [9/10](xterm-color-control/wezterm.md) | [1](xterm-color-control/wezterm.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm (kitty keys)](xterm-color-control/wezterm-kitty-keyboard.md) | [9/10](xterm-color-control/wezterm-kitty-keyboard.md) | [1](xterm-color-control/wezterm-kitty-keyboard.md#tests-failed) | 0 | 0 | 0 |
+| [xterm](xterm-color-control/xterm.md) | [10/10](xterm-color-control/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](xterm-color-control/xterm-102.md) | [10/10](xterm-color-control/xterm-102.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220](xterm-color-control/xterm-220.md) | [10/10](xterm-color-control/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](xterm-color-control/xterm-220-8bit.md) | [10/10](xterm-color-control/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](xterm-color-control/xterm-220-nrcs.md) | [10/10](xterm-color-control/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](xterm-color-control/xterm-220-udk.md) | [10/10](xterm-color-control/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](xterm-color-control/xterm-320.md) | [10/10](xterm-color-control/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](xterm-color-control/xterm-420.md) | [10/10](xterm-color-control/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](xterm-color-control/xterm-520.md) | [10/10](xterm-color-control/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](xterm-color-control/xterm-525.md) | [10/10](xterm-color-control/xterm-525.md) | 0 | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/xterm-color-control.card.md) | [common-term · cross-checks only](../../results/common-term/xterm-color-control.card.md) | [contour](../../results/contour/xterm-color-control.card.md) | [foot](../../results/foot/xterm-color-control.card.md) | [Ghostty](../../results/ghostty/xterm-color-control.card.md) | [libghostty-vt](../../results/ghostty-vt/xterm-color-control.card.md) | [kitty](../../results/kitty/xterm-color-control.card.md) | [rio](../../results/rio/xterm-color-control.card.md) | [st](../../results/st/xterm-color-control.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/xterm-color-control.card.md) | [tmux in xterm](../../results/tmux-in-xterm/xterm-color-control.card.md) | [rxvt-unicode](../../results/urxvt/xterm-color-control.card.md) | [WezTerm](../../results/wezterm/xterm-color-control.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/xterm-color-control.card.md) | [xterm](../../results/xterm/xterm-color-control.card.md) | [xterm VT102](../../results/xterm-102/xterm-color-control.card.md) | [xterm VT220](../../results/xterm-220/xterm-color-control.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/xterm-color-control.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/xterm-color-control.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/xterm-color-control.card.md) | [xterm VT320](../../results/xterm-320/xterm-color-control.card.md) | [xterm VT420](../../results/xterm-420/xterm-color-control.card.md) | [xterm VT520](../../results/xterm-520/xterm-color-control.card.md) | [xterm VT525](../../results/xterm-525/xterm-color-control.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -12,3 +47,5 @@ Each row is one behaviour that the XTerm palette and dynamic colour control (OSC
 | gave a definite result | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
 
 See also: [the behaviours of XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS)](../README.md#xterm-color-control) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

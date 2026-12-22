@@ -1,8 +1,43 @@
-# Compare terminals: DEC VT220 (DEC Level 2)
+# Compare terminals · DEC VT220 (DEC Level 2)
+
+**[Compare individual tests](dec-vt220/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](dec-vt220/alacritty.md) | [258/472](dec-vt220/alacritty.md) | [95](dec-vt220/alacritty.md#tests-failed) | [6](dec-vt220/alacritty.md#tests-unsupported) | [60](dec-vt220/alacritty.md#tests-inconclusive) | [53](dec-vt220/alacritty.md#tests-blocked) |
+| [common-term (cross-check)](dec-vt220/common-term.md) | [391/472](dec-vt220/common-term.md) | [28](dec-vt220/common-term.md#tests-failed) | [6](dec-vt220/common-term.md#tests-unsupported) | [35](dec-vt220/common-term.md#tests-inconclusive) | [12](dec-vt220/common-term.md#tests-blocked) |
+| [contour](dec-vt220/contour.md) | [367/472](dec-vt220/contour.md) | [44](dec-vt220/contour.md#tests-failed) | [1](dec-vt220/contour.md#tests-unsupported) | [27](dec-vt220/contour.md#tests-inconclusive) | [33](dec-vt220/contour.md#tests-blocked) |
+| [foot](dec-vt220/foot.md) | [317/472](dec-vt220/foot.md) | [67](dec-vt220/foot.md#tests-failed) | [8](dec-vt220/foot.md#tests-unsupported) | [44](dec-vt220/foot.md#tests-inconclusive) | [36](dec-vt220/foot.md#tests-blocked) |
+| [Ghostty](dec-vt220/ghostty.md) | [360/472](dec-vt220/ghostty.md) | [63](dec-vt220/ghostty.md#tests-failed) | [6](dec-vt220/ghostty.md#tests-unsupported) | [25](dec-vt220/ghostty.md#tests-inconclusive) | [18](dec-vt220/ghostty.md#tests-blocked) |
+| [libghostty-vt (engine)](dec-vt220/ghostty-vt.md) | [346/472](dec-vt220/ghostty-vt.md) | [73](dec-vt220/ghostty-vt.md#tests-failed) | [6](dec-vt220/ghostty-vt.md#tests-unsupported) | [26](dec-vt220/ghostty-vt.md#tests-inconclusive) | [21](dec-vt220/ghostty-vt.md#tests-blocked) |
+| [kitty](dec-vt220/kitty.md) | [319/472](dec-vt220/kitty.md) | [72](dec-vt220/kitty.md#tests-failed) | [8](dec-vt220/kitty.md#tests-unsupported) | [37](dec-vt220/kitty.md#tests-inconclusive) | [36](dec-vt220/kitty.md#tests-blocked) |
+| [rio](dec-vt220/rio.md) | [260/472](dec-vt220/rio.md) | [93](dec-vt220/rio.md#tests-failed) | [6](dec-vt220/rio.md#tests-unsupported) | [60](dec-vt220/rio.md#tests-inconclusive) | [53](dec-vt220/rio.md#tests-blocked) |
+| [st](dec-vt220/st.md) | [258/472](dec-vt220/st.md) | [96](dec-vt220/st.md#tests-failed) | [9](dec-vt220/st.md#tests-unsupported) | [56](dec-vt220/st.md#tests-inconclusive) | [53](dec-vt220/st.md#tests-blocked) |
+| [VT100 (emulated)](dec-vt220/terminal-simulator-vt100.md) | [300/470](dec-vt220/terminal-simulator-vt100.md) | [72](dec-vt220/terminal-simulator-vt100.md#tests-failed) | [6](dec-vt220/terminal-simulator-vt100.md#tests-unsupported) | [69](dec-vt220/terminal-simulator-vt100.md#tests-inconclusive) | [23](dec-vt220/terminal-simulator-vt100.md#tests-blocked) |
+| [tmux in xterm](dec-vt220/tmux-in-xterm.md) | [287/472](dec-vt220/tmux-in-xterm.md) | [91](dec-vt220/tmux-in-xterm.md#tests-failed) | [8](dec-vt220/tmux-in-xterm.md#tests-unsupported) | [33](dec-vt220/tmux-in-xterm.md#tests-inconclusive) | [53](dec-vt220/tmux-in-xterm.md#tests-blocked) |
+| [rxvt-unicode](dec-vt220/urxvt.md) | [299/472](dec-vt220/urxvt.md) | [80](dec-vt220/urxvt.md#tests-failed) | [6](dec-vt220/urxvt.md#tests-unsupported) | [51](dec-vt220/urxvt.md#tests-inconclusive) | [36](dec-vt220/urxvt.md#tests-blocked) |
+| [WezTerm](dec-vt220/wezterm.md) | [326/472](dec-vt220/wezterm.md) | [75](dec-vt220/wezterm.md#tests-failed) | [8](dec-vt220/wezterm.md#tests-unsupported) | [39](dec-vt220/wezterm.md#tests-inconclusive) | [24](dec-vt220/wezterm.md#tests-blocked) |
+| [WezTerm (kitty keys)](dec-vt220/wezterm-kitty-keyboard.md) | [317/472](dec-vt220/wezterm-kitty-keyboard.md) | [73](dec-vt220/wezterm-kitty-keyboard.md#tests-failed) | [8](dec-vt220/wezterm-kitty-keyboard.md#tests-unsupported) | [39](dec-vt220/wezterm-kitty-keyboard.md#tests-inconclusive) | [35](dec-vt220/wezterm-kitty-keyboard.md#tests-blocked) |
+| [xterm](dec-vt220/xterm.md) | [437/472](dec-vt220/xterm.md) | [20](dec-vt220/xterm.md#tests-failed) | 0 | [12](dec-vt220/xterm.md#tests-inconclusive) | [3](dec-vt220/xterm.md#tests-blocked) |
+| [xterm VT102](dec-vt220/xterm-102.md) | [392/470](dec-vt220/xterm-102.md) | [33](dec-vt220/xterm-102.md#tests-failed) | [6](dec-vt220/xterm-102.md#tests-unsupported) | [24](dec-vt220/xterm-102.md#tests-inconclusive) | [15](dec-vt220/xterm-102.md#tests-blocked) |
+| [xterm VT220](dec-vt220/xterm-220.md) | [423/472](dec-vt220/xterm-220.md) | [18](dec-vt220/xterm-220.md#tests-failed) | 0 | [22](dec-vt220/xterm-220.md#tests-inconclusive) | [9](dec-vt220/xterm-220.md#tests-blocked) |
+| [xterm VT220 (8-bit)](dec-vt220/xterm-220-8bit.md) | [421/475](dec-vt220/xterm-220-8bit.md) | [18](dec-vt220/xterm-220-8bit.md#tests-failed) | 0 | [27](dec-vt220/xterm-220-8bit.md#tests-inconclusive) | [9](dec-vt220/xterm-220-8bit.md#tests-blocked) |
+| [xterm VT220 (German)](dec-vt220/xterm-220-nrcs.md) | [421/475](dec-vt220/xterm-220-nrcs.md) | [18](dec-vt220/xterm-220-nrcs.md#tests-failed) | 0 | [27](dec-vt220/xterm-220-nrcs.md#tests-inconclusive) | [9](dec-vt220/xterm-220-nrcs.md#tests-blocked) |
+| [xterm VT220 (UDK)](dec-vt220/xterm-220-udk.md) | [429/472](dec-vt220/xterm-220-udk.md) | [12](dec-vt220/xterm-220-udk.md#tests-failed) | 0 | [22](dec-vt220/xterm-220-udk.md#tests-inconclusive) | [9](dec-vt220/xterm-220-udk.md#tests-blocked) |
+| [xterm VT320](dec-vt220/xterm-320.md) | [421/470](dec-vt220/xterm-320.md) | [18](dec-vt220/xterm-320.md#tests-failed) | 0 | [22](dec-vt220/xterm-320.md#tests-inconclusive) | [9](dec-vt220/xterm-320.md#tests-blocked) |
+| [xterm VT420](dec-vt220/xterm-420.md) | [437/470](dec-vt220/xterm-420.md) | [18](dec-vt220/xterm-420.md#tests-failed) | 0 | [12](dec-vt220/xterm-420.md#tests-inconclusive) | [3](dec-vt220/xterm-420.md#tests-blocked) |
+| [xterm VT520](dec-vt220/xterm-520.md) | [437/470](dec-vt220/xterm-520.md) | [18](dec-vt220/xterm-520.md#tests-failed) | 0 | [12](dec-vt220/xterm-520.md#tests-inconclusive) | [3](dec-vt220/xterm-520.md#tests-blocked) |
+| [xterm VT525](dec-vt220/xterm-525.md) | [421/470](dec-vt220/xterm-525.md) | [18](dec-vt220/xterm-525.md#tests-failed) | 0 | [22](dec-vt220/xterm-525.md#tests-inconclusive) | [9](dec-vt220/xterm-525.md#tests-blocked) |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the DEC VT220 (DEC Level 2) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). No result is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. ‡ cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. ‡ cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/dec-vt220.card.md) | [common-term · cross-checks only](../../results/common-term/dec-vt220.card.md) | [contour](../../results/contour/dec-vt220.card.md) | [foot](../../results/foot/dec-vt220.card.md) | [Ghostty](../../results/ghostty/dec-vt220.card.md) | [libghostty-vt](../../results/ghostty-vt/dec-vt220.card.md) | [kitty](../../results/kitty/dec-vt220.card.md) | [rio](../../results/rio/dec-vt220.card.md) | [st](../../results/st/dec-vt220.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/dec-vt220.card.md) | [tmux in xterm](../../results/tmux-in-xterm/dec-vt220.card.md) | [rxvt-unicode](../../results/urxvt/dec-vt220.card.md) | [WezTerm](../../results/wezterm/dec-vt220.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/dec-vt220.card.md) | [xterm](../../results/xterm/dec-vt220.card.md) | [xterm VT102](../../results/xterm-102/dec-vt220.card.md) | [xterm VT220](../../results/xterm-220/dec-vt220.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/dec-vt220.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/dec-vt220.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/dec-vt220.card.md) | [xterm VT320](../../results/xterm-320/dec-vt220.card.md) | [xterm VT420](../../results/xterm-420/dec-vt220.card.md) | [xterm VT520](../../results/xterm-520/dec-vt220.card.md) | [xterm VT525](../../results/xterm-525/dec-vt220.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -173,3 +208,5 @@ Each row is one behaviour that the DEC VT220 (DEC Level 2) scorecard counts, and
 | gave a definite result | 31 of 164 | 35 of 164 | 36 of 164 | 35 of 164 | 39 of 164 | 145 of 164 | 34 of 164 | 31 of 164 | 29 of 164 | 27 of 164 | 30 of 164 | 31 of 164 | 35 of 164 | 35 of 164 | 2 of 164 | 34 of 164 | 106 of 163 | 107 of 164 | 39 of 164 | 38 of 164 | 133 of 162 | 149 of 162 | 132 of 162 | 37 of 164 |
 
 See also: [the behaviours of DEC VT220 (DEC Level 2)](../README.md#dec-vt220) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

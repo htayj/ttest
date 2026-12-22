@@ -1,12 +1,12 @@
 # Standards
 
-Every standard in the catalog: written specifications, hardware terminals, emulators and protocols, sorted by tier and split by the table they appear in on the overview. *Kind* says in plain words what each one is; *tier* groups standards by family, from the formal standards and the DEC terminals built on them through to emulator families and protocols; *status* is how far its description has got (a stub is named but has no behaviours of its own yet; stubs with no behaviours at all, of their own or from the standards they include, are folded away under each table). *Own* counts the behaviours that live in the standard plus those it changes for itself (overrides), as the scorecards' *(own)* rows do; *effective* counts every behaviour it ends up with, including those it takes from the standards it includes. *How we know* says whether anyone has checked that a manual or standard, the original terminal or a long-standing test suite supports each behaviour. It counts a standard's own behaviours, and for a whole terminal everything it includes; a behaviour a standard changes for itself is counted as its own rule. “Not yet audited” means nobody has checked yet, not that the behaviour lacks support.
+The catalog groups written specifications, hardware terminals, emulators and protocols by what they describe. *Kind* says in plain words what each one is; *tier* groups standards by family, from the formal standards and the DEC terminals built on them through to emulator families and protocols; *status* is how far its description has got (a stub is named but has no behaviours of its own yet; stubs with no behaviours at all, of their own or from the standards they include, are folded away under each table). *Own* counts the behaviours that live in the standard plus those it changes for itself (overrides), as the scorecards' *(own)* rows do; *effective* counts every behaviour it ends up with, including those it takes from the standards it includes. *How we know* says whether anyone has checked that a manual or standard, the original terminal or a long-standing test suite supports each behaviour. It counts a standard's own behaviours, and for a whole terminal everything it includes; a behaviour a standard changes for itself is counted as its own rule. “Not yet audited” means nobody has checked yet, not that the behaviour lacks support.
 
 See also: [behaviour library](README.md) · [what each terminal is made of](made-of.md) · [overview](../README.md)
 
 ## Whole terminals
 
-Hardware terminals and software terminals described as a whole. On the overview each one with results is a column of “Can it stand in for these terminals?”, scored on everything it includes.
+Hardware and software terminals described as a whole. Comparisons include the tests they inherit from other terminals and standards.
 
 | standard | id | kind | tier | status | own | effective | how we know | summary |
 |---|---|---|--:|---|--:|--:|---|---|
@@ -100,7 +100,7 @@ Hardware terminals and software terminals described as a whole. On the overview 
 
 ## Standards, protocols and extension sets
 
-Written standards, published protocols and a terminal's own extension set. On the overview each one with results is a column of “Which standards does it follow?”, scored only on what it defines itself. “First defined by” names the terminal whose own documents define a protocol, not a separate standards body.
+Written standards, published protocols and terminal extensions. Comparisons cover the tests each defines itself. “First defined by” names the terminal whose own documents define a protocol.
 
 | standard | id | kind | tier | status | own | effective | how we know | summary |
 |---|---|---|--:|---|--:|--:|---|---|
@@ -203,7 +203,7 @@ Written standards, published protocols and a terminal's own extension set. On th
 
 ## Lineage and not yet classified
 
-Entries kept to record where things came from, and emulators whose sources have not been read yet. They appear in neither table on the overview.
+Entries kept to record where things came from, and emulators whose sources have not been read yet. These have no comparison on the overview.
 
 | standard | id | kind | tier | status | own | effective | how we know | summary |
 |---|---|---|--:|---|--:|--:|---|---|

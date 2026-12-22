@@ -1,8 +1,43 @@
-# Compare terminals: XTerm extensions (xterm-originated control functions, modes and protocols)
+# Compare terminals · XTerm extensions (xterm-originated control functions, modes and protocols)
+
+**[Compare individual tests](xterm/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](xterm/alacritty.md) | [3/20](xterm/alacritty.md) | [5](xterm/alacritty.md#tests-failed) | [9](xterm/alacritty.md#tests-unsupported) | [3](xterm/alacritty.md#tests-inconclusive) | 0 |
+| [common-term (cross-check)](xterm/common-term.md) | [6/20](xterm/common-term.md) | [8](xterm/common-term.md#tests-failed) | [6](xterm/common-term.md#tests-unsupported) | 0 | 0 |
+| [contour](xterm/contour.md) | [15/20](xterm/contour.md) | [4](xterm/contour.md#tests-failed) | [1](xterm/contour.md#tests-unsupported) | 0 | 0 |
+| [foot](xterm/foot.md) | [11/20](xterm/foot.md) | [6](xterm/foot.md#tests-failed) | [3](xterm/foot.md#tests-unsupported) | 0 | 0 |
+| [Ghostty](xterm/ghostty.md) | [8/20](xterm/ghostty.md) | [3](xterm/ghostty.md#tests-failed) | [9](xterm/ghostty.md#tests-unsupported) | 0 | 0 |
+| [libghostty-vt (engine)](xterm/ghostty-vt.md) | [11/20](xterm/ghostty-vt.md) | [3](xterm/ghostty-vt.md#tests-failed) | [6](xterm/ghostty-vt.md#tests-unsupported) | 0 | 0 |
+| [kitty](xterm/kitty.md) | [8/20](xterm/kitty.md) | [3](xterm/kitty.md#tests-failed) | [9](xterm/kitty.md#tests-unsupported) | 0 | 0 |
+| [rio](xterm/rio.md) | [6/20](xterm/rio.md) | [5](xterm/rio.md#tests-failed) | [6](xterm/rio.md#tests-unsupported) | [3](xterm/rio.md#tests-inconclusive) | 0 |
+| [st](xterm/st.md) | [0/20](xterm/st.md) | [2](xterm/st.md#tests-failed) | [12](xterm/st.md#tests-unsupported) | [6](xterm/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](xterm/terminal-simulator-vt100.md) | [0/20](xterm/terminal-simulator-vt100.md) | [8](xterm/terminal-simulator-vt100.md#tests-failed) | [6](xterm/terminal-simulator-vt100.md#tests-unsupported) | [6](xterm/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](xterm/tmux-in-xterm.md) | [8/20](xterm/tmux-in-xterm.md) | [3](xterm/tmux-in-xterm.md#tests-failed) | [9](xterm/tmux-in-xterm.md#tests-unsupported) | 0 | 0 |
+| [rxvt-unicode](xterm/urxvt.md) | [8/20](xterm/urxvt.md) | 0 | [9](xterm/urxvt.md#tests-unsupported) | [3](xterm/urxvt.md#tests-inconclusive) | 0 |
+| [WezTerm](xterm/wezterm.md) | [11/20](xterm/wezterm.md) | [3](xterm/wezterm.md#tests-failed) | [6](xterm/wezterm.md#tests-unsupported) | 0 | 0 |
+| [WezTerm (kitty keys)](xterm/wezterm-kitty-keyboard.md) | [11/20](xterm/wezterm-kitty-keyboard.md) | [3](xterm/wezterm-kitty-keyboard.md#tests-failed) | [6](xterm/wezterm-kitty-keyboard.md#tests-unsupported) | 0 | 0 |
+| [xterm](xterm/xterm.md) | [20/20](xterm/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](xterm/xterm-102.md) | [17/20](xterm/xterm-102.md) | 0 | [3](xterm/xterm-102.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220](xterm/xterm-220.md) | [17/20](xterm/xterm-220.md) | 0 | [3](xterm/xterm-220.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (8-bit)](xterm/xterm-220-8bit.md) | [17/20](xterm/xterm-220-8bit.md) | 0 | [3](xterm/xterm-220-8bit.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (German)](xterm/xterm-220-nrcs.md) | [17/20](xterm/xterm-220-nrcs.md) | 0 | [3](xterm/xterm-220-nrcs.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (UDK)](xterm/xterm-220-udk.md) | [17/20](xterm/xterm-220-udk.md) | 0 | [3](xterm/xterm-220-udk.md#tests-unsupported) | 0 | 0 |
+| [xterm VT320](xterm/xterm-320.md) | [17/20](xterm/xterm-320.md) | 0 | [3](xterm/xterm-320.md#tests-unsupported) | 0 | 0 |
+| [xterm VT420](xterm/xterm-420.md) | [20/20](xterm/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](xterm/xterm-520.md) | [20/20](xterm/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](xterm/xterm-525.md) | [20/20](xterm/xterm-525.md) | 0 | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the XTerm extensions (xterm-originated control functions, modes and protocols) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/xterm.card.md) | [common-term · cross-checks only](../../results/common-term/xterm.card.md) | [contour](../../results/contour/xterm.card.md) | [foot](../../results/foot/xterm.card.md) | [Ghostty](../../results/ghostty/xterm.card.md) | [libghostty-vt](../../results/ghostty-vt/xterm.card.md) | [kitty](../../results/kitty/xterm.card.md) | [rio](../../results/rio/xterm.card.md) | [st](../../results/st/xterm.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/xterm.card.md) | [tmux in xterm](../../results/tmux-in-xterm/xterm.card.md) | [rxvt-unicode](../../results/urxvt/xterm.card.md) | [WezTerm](../../results/wezterm/xterm.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/xterm.card.md) | [xterm](../../results/xterm/xterm.card.md) | [xterm VT102](../../results/xterm-102/xterm.card.md) | [xterm VT220](../../results/xterm-220/xterm.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/xterm.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/xterm.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/xterm.card.md) | [xterm VT320](../../results/xterm-320/xterm.card.md) | [xterm VT420](../../results/xterm-420/xterm.card.md) | [xterm VT520](../../results/xterm-520/xterm.card.md) | [xterm VT525](../../results/xterm-525/xterm.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -16,3 +51,5 @@ Each row is one behaviour that the XTerm extensions (xterm-originated control fu
 | gave a definite result | 6 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 6 of 7 | 5 of 7 | 5 of 7 | 7 of 7 | 6 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 |
 
 See also: [the behaviours of XTerm extensions (xterm-originated control functions, modes and protocols)](../README.md#xterm) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

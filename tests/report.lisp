@@ -440,6 +440,99 @@
     (true (search "| Standards | 3/7 | 0/2 | 1/2 | 1 | 1 | 1 | 1 | 1 | 1 |" page))
     (true (search "| Both matrices | 6/10 | 1/3 | 2/3 | 1 | 3 | 1 | 1 | 1 | 1 |" page))))
 
+(define-test compare-individual-tests
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (cards (t::current-scorecards catalog (report-fixture-root root catalog)))
+           (standard "dec-vt102") (subject "xterm-102")
+           (fixture (t::matrix-survey-for (getf (first cards) :matrix-survey) subject standard))
+           (sample (find "ecma-48/cursor/cup#positions" (getf fixture :tests) :test #'equal :key #'t::matrix-test-id))
+           (entry (t::matrix-test-entry sample)) (group (t::matrix-test-group sample))
+           (t::*tests-per-comparison* 4))
+      (flet ((record (slug state &optional outcome reason)
+               (let ((shared (eq outcome :fail)))
+                 (t::matrix-test
+                  (format nil "ecma-48/cursor/cup#~A" slug) group entry state nil
+                  (unless (eq state :inapplicable)
+                    (t::make-matrix-observation
+                     :standard (if shared "ecma-48" standard)
+                     :run (if shared "other-run" "2026-11-15T120000Z-bbbb")
+                     :state state :outcome outcome :reason reason
+                     :detail (when shared (t::inlines "expected row 3, received row 1"))))))))
+        (let* ((hit (record "positions" :executed :pass))
+               (other (record "other" :executed :fail))
+               (tests (list hit other (record "unsupported" :executed :unsupported)
+                            (record "photo" :executed :visual-unconfirmed)
+                            (record "missing-observer" :executed :unobservable)
+                            (record "dependent" :prerequisite :unobservable "assumes ecma-48/cursor/cup, which came out fail")
+                            (record "excluded" :not-applicable :not-applicable)
+                            (record "inapplicable" :inapplicable)))
+               (row (list :subject subject :standard standard :tests tests
+                          :selected 8 :executed 5 :shared 1 :inapplicable 1 :not-applicable 1
+                          :passed 1 :failed 1 :unsupported 1 :unobservable 1 :visual 1 :refused 0
+                          :prerequisite 1 :unobserved 0 :missing 0 :error 0))
+               (na (list :subject "tmux-in-xterm" :standard standard :tests (list (record "positions" :inapplicable))
+                         :selected 1 :executed 0 :shared 0 :inapplicable 1 :not-applicable 0
+                         :passed 0 :failed 0 :unsupported 0 :unobservable 0 :visual 0 :refused 0
+                         :prerequisite 0 :unobserved 0 :missing 0 :error 0)))
+          (setf (getf (first cards) :matrix-survey) (list row na))
+          (let* ((home (t::overview-document catalog cards))
+                 (readme (t::render-markdown home nil))
+                 (compare (t::render-markdown (t::compare-document catalog cards standard) '("library" "compare")))
+                 (pages (t::map-test-results
+                         cards (lambda (target location document)
+                                 (list (t::target-path target :markdown)
+                                       (t::render-markdown document location)
+                                       (t::render-html-body document location)))))
+                 (page (assoc "library/compare/dec-vt102/xterm-102.md" pages :test #'equal))
+                 (chart (assoc "library/compare/dec-vt102/_tests-1.md" pages :test #'equal))
+                 (anchor (t::compared-test-anchor (second (t::align-comparison-tests (list row na))))))
+            (true (search "[1/6](library/compare/dec-vt102/xterm-102.md) |" readme))
+            (true (search "[n/a](library/compare/dec-vt102/tmux-in-xterm.md)" readme))
+            (false (search " run](" readme))
+            (false (search "library/coverage.md#cases-" readme))
+            (true (search "href=\"library/compare/dec-vt102/xterm-102.html\">1/6</a>" (t::render-html-body home nil)))
+            (true (search "[Compare individual tests](dec-vt102/_tests-1.md)" compare))
+            (true (search "[2](dec-vt102/xterm-102.md#tests-inconclusive)" compare))
+            (true (search "[1](dec-vt102/xterm-102.md#tests-blocked)" compare))
+            (true (search "<details><summary>Behaviour scorecards for direct runs" compare))
+            (is = 4 (length pages))
+            (true (search "1 of 6 applicable tests passed" (second page)))
+            (true (search "Failed · expected row 3, received row 1" (second page)))
+            (true (search "[2 not applicable](#tests-excluded)" (second page)))
+            (true (search "Required check [Fixture cursor jump]" (second page)))
+            (true (search "[VT102](../../../results/xterm-102/dec-vt102.card.md#ecma-48-cursor-cup)" (second page)))
+            (true (search "ECMA-48 `other-run`" (second page)))
+            (false (search "results/xterm-102/ecma-48.card" (second page)))
+            (true (search (format nil "(_tests-1.md#~A)" anchor) (second page)))
+            (true (search (format nil "[×](xterm-102.md#~A)" anchor) (second chart)))
+            (true (search (format nil "href=\"xterm-102.html#~A\"" anchor) (third chart)))
+            (dolist (html (list (third page) (third chart)))
+              (true (search (format nil "<a id=\"~A\"></a>" anchor) html)))
+            (true (search "[5–8](_tests-2.md)" (second chart)))
+            (true (search "(_tests-2.md#" (second page))))
+          ;; The same name with a different context must not align.
+          (setf (t::matrix-test-group (first (getf na :tests))) "different")
+          (is = 9 (length (t::align-comparison-tests (list row na))))
+          (fail (t::align-comparison-tests (list row row))))))))
+
+(define-test comparison-table-headers
+  :parent "report"
+  ;; Repeat headings between short Markdown tables. HTML keeps a single
+  ;; table so the column and row headings can stay pinned while scrolling.
+  (let* ((rows (loop for i from 1 to 5
+                     collect (list (t::inlines (format nil "case ~D" i)) (t::inlines "✓"))))
+         (table (list :table (mapcar #'t::inlines '("Test" "Terminal")) rows
+                      :class "test-chart" :row-headers t :repeat-header 2))
+         (doc (t::make-document :title "Tests" :blocks (list table)))
+         (md (t::render-markdown doc nil)) (html (t::render-html-body doc nil)))
+    (is = 3 (site-count-substrings "| Test | Terminal |" md))
+    (is = 1 (site-count-substrings "<thead>" html))
+    (is = 5 (site-count-substrings "<th scope=\"row\">case " html))
+    (is = 5 (site-count-substrings "| case " md))
+    (true (search (format nil "| case 2 | ✓ |~%~%| Test | Terminal |") md))))
+
 (define-test readme-matrix
   :parent "report"
   (with-results-directory (root)
@@ -450,7 +543,8 @@
       (true (search "| terminal | VT52 | VT100 | [VT102](library/compare/dec-vt102.md) |" readme))
       ;; A fixture score without pinned execution evidence cannot populate
       ;; the case survey, even when every behaviour on the card passed.
-      (true (search "[10/10](results/xterm-102/dec-vt102.card.md)<br><sub>[0/34 run](library/coverage.md#cases-dec-vt102--xterm-102)</sub>" readme))
+      (true (search "[10/10](results/xterm-102/dec-vt102.card.md) |" readme))
+      (false (search " run](" readme))
       (true (search "[6/9·](results/tmux-in-xterm/dec-vt102.card.md)" readme))
       (true (scorecard-before-p readme "| [tmux in xterm]" "| [xterm VT102]"))
       (true (search "Scores are **passed/total** for behaviours with a definite result, including drafts and rules awaiting re-verification. A dot (·) after a score means part of that target has no definite result yet. Where less than a tenth of the target has a definite result, the dot is followed by how many behaviours that apply gave one, out of how many apply. The first table asks" readme))
@@ -458,8 +552,7 @@
       (true (search "### Can it stand in for these terminals?" readme))
       (true (search "A dash (—) means no result counts toward a score yet." readme))
       (true (search "### Which standards does it follow?" readme))
-      (true (search "0/14 run](library/coverage.md#cases-ecma-48--xterm-102)" readme))
-      (true (search "[totals for both matrices](library/coverage.md#case-coverage)" readme))
+      (false (search "library/coverage.md#cases-" readme))
       (false (search "Hover a score" readme))
       (true (search "[Test coverage](library/coverage.md)" readme))
       (true (search "## The terminals" readme))
@@ -754,7 +847,7 @@
             (t::behaviour-status (t::find-behaviour catalog "ecma-48/cursor/cup")) :verified)
       (let* ((cards (t::current-scorecards catalog root))
              (coverage (t::render-markdown (t::coverage-document catalog cards) '("library"))))
-        (true (search "are the *passed* column, which includes provisional rules, rules awaiting re-verification and drafts" coverage))
+        (true (search "[overview](../README.md) compares behaviours that gave a definite result." coverage))
         (true (search "deviates in a documented way, or shows that a required feature is missing" coverage))
         (true (search "Catalogue behaviours (each counted once): " coverage))
         (true (search "Its measured outcome still counts" coverage))

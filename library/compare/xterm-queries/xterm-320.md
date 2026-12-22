@@ -1,0 +1,36 @@
+# xterm VT320 · xterm queries
+
+**11 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-320/xterm-queries.card.md)
+
+[2 unsupported](#tests-unsupported) · [11 passed](#tests-passed)
+
+Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
+
+<a id="tests-unsupported"></a>
+
+## Unsupported (2)
+
+| Behaviour | Test | Result | Recorded for |
+|---|---|---|---|
+| <a id="t-15df344c3c3a"></a>[Switching how the screen checksum is worked out](../../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md) | [`plain-total`](_tests-1.md#t-15df344c3c3a) | Unsupported · the terminal did not answer at all, so it does not support this | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) |
+| <a id="t-f553162412ca"></a>[Switching how the screen checksum is worked out](../../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md) | [`demo`](_tests-1.md#t-f553162412ca) | Unsupported · the terminal did not answer at all, so it does not support this | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) |
+
+<a id="tests-passed"></a>
+
+## Passed (11)
+
+| Behaviour | Test | Result | Recorded for |
+|---|---|---|---|
+| <a id="t-3474498655b4"></a>[Asking the terminal for its name and version](../../xterm-queries/queries/xtversion-reports-name-and-version/README.md) | [`no-parameter`](_tests-1.md#t-3474498655b4) | Passed | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-queries-xtversion-reports-name-and-version) |
+| <a id="t-10a1c47fe80e"></a>[Asking the terminal for its name and version](../../xterm-queries/queries/xtversion-reports-name-and-version/README.md) | [`zero-parameter`](_tests-1.md#t-10a1c47fe80e) | Passed | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-queries-xtversion-reports-name-and-version) |
+| <a id="t-b962c0c3993e"></a>[Asking the terminal for its name and version](../../xterm-queries/queries/xtversion-reports-name-and-version/README.md) | [`demo`](_tests-1.md#t-b962c0c3993e) | Passed | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-queries-xtversion-reports-name-and-version) |
+| <a id="t-c63bf6ff5468"></a>[Asking the terminal for one of its capabilities by name](../../xterm-queries/queries/xtgettcap-answers-known-capability/README.md) | [`colours`](_tests-1.md#t-c63bf6ff5468) | Passed | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-queries-xtgettcap-answers-known-capability) |
+| <a id="t-c9ed7794a5d9"></a>[Asking the terminal for one of its capabilities by name](../../xterm-queries/queries/xtgettcap-answers-known-capability/README.md) | [`terminal-name`](_tests-1.md#t-c9ed7794a5d9) | Passed | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-queries-xtgettcap-answers-known-capability) |
+| <a id="t-90bd7c83e018"></a>[Asking the terminal for one of its capabilities by name](../../xterm-queries/queries/xtgettcap-answers-known-capability/README.md) | [`demo`](_tests-1.md#t-90bd7c83e018) | Passed | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-queries-xtgettcap-answers-known-capability) |
+| <a id="t-44993203a015"></a>[Being told plainly that a capability is unknown](../../xterm-queries/queries/xtgettcap-rejects-unknown-capability/README.md) | [`unknown-name`](_tests-1.md#t-44993203a015) | Passed | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-queries-xtgettcap-rejects-unknown-capability) |
+| <a id="t-3fbac2b16e6e"></a>[Being told plainly that a capability is unknown](../../xterm-queries/queries/xtgettcap-rejects-unknown-capability/README.md) | [`demo`](_tests-1.md#t-3fbac2b16e6e) | Passed | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-queries-xtgettcap-rejects-unknown-capability) |
+| <a id="t-ca9e0ed601cc"></a>[Asking which text styles a stretch of the screen has](../../xterm-queries/queries/xtreportsgr-reports-common-attributes/README.md) | [`shared-attributes`](_tests-1.md#t-ca9e0ed601cc) | Passed | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-queries-xtreportsgr-reports-common-attributes) |
+| <a id="t-09f3e4c20832"></a>[Asking which text styles a stretch of the screen has](../../xterm-queries/queries/xtreportsgr-reports-common-attributes/README.md) | [`nothing-in-common`](_tests-1.md#t-09f3e4c20832) | Passed | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-queries-xtreportsgr-reports-common-attributes) |
+| <a id="t-af069a719ab2"></a>[Asking which text styles a stretch of the screen has](../../xterm-queries/queries/xtreportsgr-reports-common-attributes/README.md) | [`demo`](_tests-1.md#t-af069a719ab2) | Passed | [xterm queries](../../../results/xterm-320/xterm-queries.card.md#xterm-queries-queries-xtreportsgr-reports-common-attributes) |
+
+Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

@@ -1,8 +1,43 @@
-# Compare terminals: XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)
+# Compare terminals · XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)
+
+**[Compare individual tests](xterm-mouse/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](xterm-mouse/alacritty.md) | [22/30](xterm-mouse/alacritty.md) | [8](xterm-mouse/alacritty.md#tests-failed) | 0 | 0 | 0 |
+| [common-term (cross-check)](xterm-mouse/common-term.md) | [4/30](xterm-mouse/common-term.md) | [26](xterm-mouse/common-term.md#tests-failed) | 0 | 0 | 0 |
+| [contour](xterm-mouse/contour.md) | [19/30](xterm-mouse/contour.md) | [11](xterm-mouse/contour.md#tests-failed) | 0 | 0 | 0 |
+| [foot](xterm-mouse/foot.md) | [26/30](xterm-mouse/foot.md) | [4](xterm-mouse/foot.md#tests-failed) | 0 | 0 | 0 |
+| [Ghostty](xterm-mouse/ghostty.md) | [21/30](xterm-mouse/ghostty.md) | [9](xterm-mouse/ghostty.md#tests-failed) | 0 | 0 | 0 |
+| [libghostty-vt (engine)](xterm-mouse/ghostty-vt.md) | [21/30](xterm-mouse/ghostty-vt.md) | [9](xterm-mouse/ghostty-vt.md#tests-failed) | 0 | 0 | 0 |
+| [kitty](xterm-mouse/kitty.md) | [23/30](xterm-mouse/kitty.md) | [7](xterm-mouse/kitty.md#tests-failed) | 0 | 0 | 0 |
+| [rio](xterm-mouse/rio.md) | [22/30](xterm-mouse/rio.md) | [8](xterm-mouse/rio.md#tests-failed) | 0 | 0 | 0 |
+| [st](xterm-mouse/st.md) | [10/30](xterm-mouse/st.md) | [8](xterm-mouse/st.md#tests-failed) | 0 | [12](xterm-mouse/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](xterm-mouse/terminal-simulator-vt100.md) | [0/30](xterm-mouse/terminal-simulator-vt100.md) | [16](xterm-mouse/terminal-simulator-vt100.md#tests-failed) | 0 | [12](xterm-mouse/terminal-simulator-vt100.md#tests-inconclusive) | [2](xterm-mouse/terminal-simulator-vt100.md#tests-blocked) |
+| [tmux in xterm](xterm-mouse/tmux-in-xterm.md) | [20/30](xterm-mouse/tmux-in-xterm.md) | [10](xterm-mouse/tmux-in-xterm.md#tests-failed) | 0 | 0 | 0 |
+| [rxvt-unicode](xterm-mouse/urxvt.md) | [22/30](xterm-mouse/urxvt.md) | [8](xterm-mouse/urxvt.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm](xterm-mouse/wezterm.md) | [21/30](xterm-mouse/wezterm.md) | [9](xterm-mouse/wezterm.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm (kitty keys)](xterm-mouse/wezterm-kitty-keyboard.md) | [21/30](xterm-mouse/wezterm-kitty-keyboard.md) | [9](xterm-mouse/wezterm-kitty-keyboard.md#tests-failed) | 0 | 0 | 0 |
+| [xterm](xterm-mouse/xterm.md) | [30/30](xterm-mouse/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](xterm-mouse/xterm-102.md) | [30/30](xterm-mouse/xterm-102.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220](xterm-mouse/xterm-220.md) | [30/30](xterm-mouse/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](xterm-mouse/xterm-220-8bit.md) | [30/30](xterm-mouse/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](xterm-mouse/xterm-220-nrcs.md) | [30/30](xterm-mouse/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](xterm-mouse/xterm-220-udk.md) | [30/30](xterm-mouse/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](xterm-mouse/xterm-320.md) | [30/30](xterm-mouse/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](xterm-mouse/xterm-420.md) | [30/30](xterm-mouse/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](xterm-mouse/xterm-520.md) | [30/30](xterm-mouse/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](xterm-mouse/xterm-525.md) | [30/30](xterm-mouse/xterm-525.md) | 0 | 0 | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/xterm-mouse.card.md) | [common-term · cross-checks only](../../results/common-term/xterm-mouse.card.md) | [contour](../../results/contour/xterm-mouse.card.md) | [foot](../../results/foot/xterm-mouse.card.md) | [Ghostty](../../results/ghostty/xterm-mouse.card.md) | [libghostty-vt](../../results/ghostty-vt/xterm-mouse.card.md) | [kitty](../../results/kitty/xterm-mouse.card.md) | [rio](../../results/rio/xterm-mouse.card.md) | [st](../../results/st/xterm-mouse.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/xterm-mouse.card.md) | [tmux in xterm](../../results/tmux-in-xterm/xterm-mouse.card.md) | [rxvt-unicode](../../results/urxvt/xterm-mouse.card.md) | [WezTerm](../../results/wezterm/xterm-mouse.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/xterm-mouse.card.md) | [xterm](../../results/xterm/xterm-mouse.card.md) | [xterm VT102](../../results/xterm-102/xterm-mouse.card.md) | [xterm VT220](../../results/xterm-220/xterm-mouse.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/xterm-mouse.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/xterm-mouse.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/xterm-mouse.card.md) | [xterm VT320](../../results/xterm-320/xterm-mouse.card.md) | [xterm VT420](../../results/xterm-420/xterm-mouse.card.md) | [xterm VT520](../../results/xterm-520/xterm-mouse.card.md) | [xterm VT525](../../results/xterm-525/xterm-mouse.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -22,3 +57,5 @@ Each row is one behaviour that the XTerm mouse tracking (9, 1000-1007, 1015, 101
 | gave a definite result | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 9 of 13 | 8 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 | 13 of 13 |
 
 See also: [the behaviours of XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)](../README.md#xterm-mouse) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

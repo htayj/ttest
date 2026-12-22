@@ -1,8 +1,43 @@
-# Compare terminals: Terminal Unicode Core (DEC mode 2027 grapheme clustering)
+# Compare terminals · Terminal Unicode Core (DEC mode 2027 grapheme clustering)
+
+**[Compare individual tests](terminal-unicode-core/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](terminal-unicode-core/alacritty.md) | [0/14](terminal-unicode-core/alacritty.md) | [4](terminal-unicode-core/alacritty.md#tests-failed) | [10](terminal-unicode-core/alacritty.md#tests-unsupported) | 0 | 0 |
+| [common-term (cross-check)](terminal-unicode-core/common-term.md) | [0/14](terminal-unicode-core/common-term.md) | [4](terminal-unicode-core/common-term.md#tests-failed) | [10](terminal-unicode-core/common-term.md#tests-unsupported) | 0 | 0 |
+| [contour](terminal-unicode-core/contour.md) | [12/14](terminal-unicode-core/contour.md) | 0 | 0 | [2](terminal-unicode-core/contour.md#tests-inconclusive) | 0 |
+| [foot](terminal-unicode-core/foot.md) | [10/14](terminal-unicode-core/foot.md) | [2](terminal-unicode-core/foot.md#tests-failed) | 0 | [2](terminal-unicode-core/foot.md#tests-inconclusive) | 0 |
+| [Ghostty](terminal-unicode-core/ghostty.md) | [10/14](terminal-unicode-core/ghostty.md) | [2](terminal-unicode-core/ghostty.md#tests-failed) | 0 | [2](terminal-unicode-core/ghostty.md#tests-inconclusive) | 0 |
+| [libghostty-vt (engine)](terminal-unicode-core/ghostty-vt.md) | [12/14](terminal-unicode-core/ghostty-vt.md) | [2](terminal-unicode-core/ghostty-vt.md#tests-failed) | 0 | 0 | 0 |
+| [kitty](terminal-unicode-core/kitty.md) | [0/14](terminal-unicode-core/kitty.md) | [4](terminal-unicode-core/kitty.md#tests-failed) | [10](terminal-unicode-core/kitty.md#tests-unsupported) | 0 | 0 |
+| [rio](terminal-unicode-core/rio.md) | [10/14](terminal-unicode-core/rio.md) | [2](terminal-unicode-core/rio.md#tests-failed) | 0 | [2](terminal-unicode-core/rio.md#tests-inconclusive) | 0 |
+| [st](terminal-unicode-core/st.md) | [0/14](terminal-unicode-core/st.md) | 0 | 0 | [14](terminal-unicode-core/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](terminal-unicode-core/terminal-simulator-vt100.md) | [n/a](terminal-unicode-core/terminal-simulator-vt100.md) | 0 | 0 | 0 | 0 |
+| [tmux in xterm](terminal-unicode-core/tmux-in-xterm.md) | [0/14](terminal-unicode-core/tmux-in-xterm.md) | [4](terminal-unicode-core/tmux-in-xterm.md#tests-failed) | [10](terminal-unicode-core/tmux-in-xterm.md#tests-unsupported) | 0 | 0 |
+| [rxvt-unicode](terminal-unicode-core/urxvt.md) | [0/14](terminal-unicode-core/urxvt.md) | [4](terminal-unicode-core/urxvt.md#tests-failed) | [10](terminal-unicode-core/urxvt.md#tests-unsupported) | 0 | 0 |
+| [WezTerm](terminal-unicode-core/wezterm.md) | [0/14](terminal-unicode-core/wezterm.md) | [14](terminal-unicode-core/wezterm.md#tests-failed) | 0 | 0 | 0 |
+| [WezTerm (kitty keys)](terminal-unicode-core/wezterm-kitty-keyboard.md) | [0/14](terminal-unicode-core/wezterm-kitty-keyboard.md) | [14](terminal-unicode-core/wezterm-kitty-keyboard.md#tests-failed) | 0 | 0 | 0 |
+| [xterm](terminal-unicode-core/xterm.md) | [0/14](terminal-unicode-core/xterm.md) | [4](terminal-unicode-core/xterm.md#tests-failed) | [10](terminal-unicode-core/xterm.md#tests-unsupported) | 0 | 0 |
+| [xterm VT102](terminal-unicode-core/xterm-102.md) | [0/14](terminal-unicode-core/xterm-102.md) | [4](terminal-unicode-core/xterm-102.md#tests-failed) | [10](terminal-unicode-core/xterm-102.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220](terminal-unicode-core/xterm-220.md) | [0/14](terminal-unicode-core/xterm-220.md) | [4](terminal-unicode-core/xterm-220.md#tests-failed) | [10](terminal-unicode-core/xterm-220.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (8-bit)](terminal-unicode-core/xterm-220-8bit.md) | [n/a](terminal-unicode-core/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](terminal-unicode-core/xterm-220-nrcs.md) | [n/a](terminal-unicode-core/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](terminal-unicode-core/xterm-220-udk.md) | [0/14](terminal-unicode-core/xterm-220-udk.md) | [4](terminal-unicode-core/xterm-220-udk.md#tests-failed) | [10](terminal-unicode-core/xterm-220-udk.md#tests-unsupported) | 0 | 0 |
+| [xterm VT320](terminal-unicode-core/xterm-320.md) | [0/14](terminal-unicode-core/xterm-320.md) | [4](terminal-unicode-core/xterm-320.md#tests-failed) | [10](terminal-unicode-core/xterm-320.md#tests-unsupported) | 0 | 0 |
+| [xterm VT420](terminal-unicode-core/xterm-420.md) | [0/14](terminal-unicode-core/xterm-420.md) | [4](terminal-unicode-core/xterm-420.md#tests-failed) | [10](terminal-unicode-core/xterm-420.md#tests-unsupported) | 0 | 0 |
+| [xterm VT520](terminal-unicode-core/xterm-520.md) | [0/14](terminal-unicode-core/xterm-520.md) | [4](terminal-unicode-core/xterm-520.md#tests-failed) | [10](terminal-unicode-core/xterm-520.md#tests-unsupported) | 0 | 0 |
+| [xterm VT525](terminal-unicode-core/xterm-525.md) | [0/14](terminal-unicode-core/xterm-525.md) | [4](terminal-unicode-core/xterm-525.md#tests-failed) | [10](terminal-unicode-core/xterm-525.md#tests-unsupported) | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the Terminal Unicode Core (DEC mode 2027 grapheme clustering) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/terminal-unicode-core.card.md) | [common-term · cross-checks only](../../results/common-term/terminal-unicode-core.card.md) | [contour](../../results/contour/terminal-unicode-core.card.md) | [foot](../../results/foot/terminal-unicode-core.card.md) | [Ghostty](../../results/ghostty/terminal-unicode-core.card.md) | [libghostty-vt](../../results/ghostty-vt/terminal-unicode-core.card.md) | [kitty](../../results/kitty/terminal-unicode-core.card.md) | [rio](../../results/rio/terminal-unicode-core.card.md) | [st](../../results/st/terminal-unicode-core.card.md) | [tmux in xterm](../../results/tmux-in-xterm/terminal-unicode-core.card.md) | [rxvt-unicode](../../results/urxvt/terminal-unicode-core.card.md) | [WezTerm](../../results/wezterm/terminal-unicode-core.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/terminal-unicode-core.card.md) | [xterm](../../results/xterm/terminal-unicode-core.card.md) | [xterm VT102](../../results/xterm-102/terminal-unicode-core.card.md) | [xterm VT220](../../results/xterm-220/terminal-unicode-core.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/terminal-unicode-core.card.md) | [xterm VT320](../../results/xterm-320/terminal-unicode-core.card.md) | [xterm VT420](../../results/xterm-420/terminal-unicode-core.card.md) | [xterm VT520](../../results/xterm-520/terminal-unicode-core.card.md) | [xterm VT525](../../results/xterm-525/terminal-unicode-core.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -16,3 +51,5 @@ Each row is one behaviour that the Terminal Unicode Core (DEC mode 2027 grapheme
 | gave a definite result | 7 of 7 | 7 of 7 | 6 of 7 | 6 of 7 | 6 of 7 | 7 of 7 | 7 of 7 | 6 of 7 | 0 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 7 of 7 |
 
 See also: [the behaviours of Terminal Unicode Core (DEC mode 2027 grapheme clustering)](../README.md#terminal-unicode-core) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

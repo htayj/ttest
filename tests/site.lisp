@@ -198,7 +198,8 @@
                                 (t::subject-display-name catalog "xterm-102"))
                         index))
           (true (search "<td><span class=\"score score-all\" title=\"100% passed\"><a href=\"cards/xterm-102/dec-vt102.html\">10/10</a></span>" index))
-          (true (search "<a href=\"library/coverage.html#cases-dec-vt102--xterm-102\">0/34 run</a>" index))
+          (false (search "library/coverage.html#cases-" index))
+          (false (search " run</a>" index))
           (true (search "id=\"cases-dec-vt102\"" (site-page-text pages "library/coverage.html")))
           (is = 1 (site-count-substrings "<a id=\"cases-dec-vt102--xterm-102\"></a>"
                                          (site-page-text pages "library/coverage.html")))

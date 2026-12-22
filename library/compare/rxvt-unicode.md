@@ -1,8 +1,43 @@
-# Compare terminals: rxvt-unicode (urxvt) own extensions
+# Compare terminals · rxvt-unicode (urxvt) own extensions
+
+**[Compare individual tests](rxvt-unicode/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](rxvt-unicode/alacritty.md) | [234/382](rxvt-unicode/alacritty.md) | [73](rxvt-unicode/alacritty.md#tests-failed) | 0 | [43](rxvt-unicode/alacritty.md#tests-inconclusive) | [32](rxvt-unicode/alacritty.md#tests-blocked) |
+| [common-term (cross-check)](rxvt-unicode/common-term.md) | [346/382](rxvt-unicode/common-term.md) | [13](rxvt-unicode/common-term.md#tests-failed) | 0 | [23](rxvt-unicode/common-term.md#tests-inconclusive) | 0 |
+| [contour](rxvt-unicode/contour.md) | [302/382](rxvt-unicode/contour.md) | [36](rxvt-unicode/contour.md#tests-failed) | [1](rxvt-unicode/contour.md#tests-unsupported) | [23](rxvt-unicode/contour.md#tests-inconclusive) | [20](rxvt-unicode/contour.md#tests-blocked) |
+| [foot](rxvt-unicode/foot.md) | [272/382](rxvt-unicode/foot.md) | [52](rxvt-unicode/foot.md#tests-failed) | [2](rxvt-unicode/foot.md#tests-unsupported) | [32](rxvt-unicode/foot.md#tests-inconclusive) | [24](rxvt-unicode/foot.md#tests-blocked) |
+| [Ghostty](rxvt-unicode/ghostty.md) | [299/382](rxvt-unicode/ghostty.md) | [50](rxvt-unicode/ghostty.md#tests-failed) | 0 | [21](rxvt-unicode/ghostty.md#tests-inconclusive) | [12](rxvt-unicode/ghostty.md#tests-blocked) |
+| [libghostty-vt (engine)](rxvt-unicode/ghostty-vt.md) | [302/382](rxvt-unicode/ghostty-vt.md) | [47](rxvt-unicode/ghostty-vt.md#tests-failed) | 0 | [21](rxvt-unicode/ghostty-vt.md#tests-inconclusive) | [12](rxvt-unicode/ghostty-vt.md#tests-blocked) |
+| [kitty](rxvt-unicode/kitty.md) | [275/382](rxvt-unicode/kitty.md) | [58](rxvt-unicode/kitty.md#tests-failed) | [2](rxvt-unicode/kitty.md#tests-unsupported) | [25](rxvt-unicode/kitty.md#tests-inconclusive) | [22](rxvt-unicode/kitty.md#tests-blocked) |
+| [rio](rxvt-unicode/rio.md) | [232/382](rxvt-unicode/rio.md) | [75](rxvt-unicode/rio.md#tests-failed) | 0 | [43](rxvt-unicode/rio.md#tests-inconclusive) | [32](rxvt-unicode/rio.md#tests-blocked) |
+| [st](rxvt-unicode/st.md) | [239/382](rxvt-unicode/st.md) | [76](rxvt-unicode/st.md#tests-failed) | 0 | [35](rxvt-unicode/st.md#tests-inconclusive) | [32](rxvt-unicode/st.md#tests-blocked) |
+| [VT100 (emulated)](rxvt-unicode/terminal-simulator-vt100.md) | [290/380](rxvt-unicode/terminal-simulator-vt100.md) | [44](rxvt-unicode/terminal-simulator-vt100.md#tests-failed) | 0 | [46](rxvt-unicode/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](rxvt-unicode/tmux-in-xterm.md) | [256/382](rxvt-unicode/tmux-in-xterm.md) | [73](rxvt-unicode/tmux-in-xterm.md#tests-failed) | [2](rxvt-unicode/tmux-in-xterm.md#tests-unsupported) | [21](rxvt-unicode/tmux-in-xterm.md#tests-inconclusive) | [30](rxvt-unicode/tmux-in-xterm.md#tests-blocked) |
+| [rxvt-unicode](rxvt-unicode/urxvt.md) | [273/382](rxvt-unicode/urxvt.md) | [60](rxvt-unicode/urxvt.md#tests-failed) | 0 | [34](rxvt-unicode/urxvt.md#tests-inconclusive) | [15](rxvt-unicode/urxvt.md#tests-blocked) |
+| [WezTerm](rxvt-unicode/wezterm.md) | [284/382](rxvt-unicode/wezterm.md) | [57](rxvt-unicode/wezterm.md#tests-failed) | [2](rxvt-unicode/wezterm.md#tests-unsupported) | [27](rxvt-unicode/wezterm.md#tests-inconclusive) | [12](rxvt-unicode/wezterm.md#tests-blocked) |
+| [WezTerm (kitty keys)](rxvt-unicode/wezterm-kitty-keyboard.md) | [275/382](rxvt-unicode/wezterm-kitty-keyboard.md) | [55](rxvt-unicode/wezterm-kitty-keyboard.md#tests-failed) | [2](rxvt-unicode/wezterm-kitty-keyboard.md#tests-unsupported) | [27](rxvt-unicode/wezterm-kitty-keyboard.md#tests-inconclusive) | [23](rxvt-unicode/wezterm-kitty-keyboard.md#tests-blocked) |
+| [xterm](rxvt-unicode/xterm.md) | [357/382](rxvt-unicode/xterm.md) | [14](rxvt-unicode/xterm.md#tests-failed) | 0 | [8](rxvt-unicode/xterm.md#tests-inconclusive) | [3](rxvt-unicode/xterm.md#tests-blocked) |
+| [xterm VT102](rxvt-unicode/xterm-102.md) | [349/382](rxvt-unicode/xterm-102.md) | [18](rxvt-unicode/xterm-102.md#tests-failed) | 0 | [12](rxvt-unicode/xterm-102.md#tests-inconclusive) | [3](rxvt-unicode/xterm-102.md#tests-blocked) |
+| [xterm VT220](rxvt-unicode/xterm-220.md) | [355/380](rxvt-unicode/xterm-220.md) | [12](rxvt-unicode/xterm-220.md#tests-failed) | 0 | [10](rxvt-unicode/xterm-220.md#tests-inconclusive) | [3](rxvt-unicode/xterm-220.md#tests-blocked) |
+| [xterm VT220 (8-bit)](rxvt-unicode/xterm-220-8bit.md) | [350/380](rxvt-unicode/xterm-220-8bit.md) | [12](rxvt-unicode/xterm-220-8bit.md#tests-failed) | 0 | [15](rxvt-unicode/xterm-220-8bit.md#tests-inconclusive) | [3](rxvt-unicode/xterm-220-8bit.md#tests-blocked) |
+| [xterm VT220 (German)](rxvt-unicode/xterm-220-nrcs.md) | [350/380](rxvt-unicode/xterm-220-nrcs.md) | [12](rxvt-unicode/xterm-220-nrcs.md#tests-failed) | 0 | [15](rxvt-unicode/xterm-220-nrcs.md#tests-inconclusive) | [3](rxvt-unicode/xterm-220-nrcs.md#tests-blocked) |
+| [xterm VT220 (UDK)](rxvt-unicode/xterm-220-udk.md) | [359/380](rxvt-unicode/xterm-220-udk.md) | [8](rxvt-unicode/xterm-220-udk.md#tests-failed) | 0 | [10](rxvt-unicode/xterm-220-udk.md#tests-inconclusive) | [3](rxvt-unicode/xterm-220-udk.md#tests-blocked) |
+| [xterm VT320](rxvt-unicode/xterm-320.md) | [355/380](rxvt-unicode/xterm-320.md) | [12](rxvt-unicode/xterm-320.md#tests-failed) | 0 | [10](rxvt-unicode/xterm-320.md#tests-inconclusive) | [3](rxvt-unicode/xterm-320.md#tests-blocked) |
+| [xterm VT420](rxvt-unicode/xterm-420.md) | [357/380](rxvt-unicode/xterm-420.md) | [12](rxvt-unicode/xterm-420.md#tests-failed) | 0 | [8](rxvt-unicode/xterm-420.md#tests-inconclusive) | [3](rxvt-unicode/xterm-420.md#tests-blocked) |
+| [xterm VT520](rxvt-unicode/xterm-520.md) | [357/380](rxvt-unicode/xterm-520.md) | [12](rxvt-unicode/xterm-520.md#tests-failed) | 0 | [8](rxvt-unicode/xterm-520.md#tests-inconclusive) | [3](rxvt-unicode/xterm-520.md#tests-blocked) |
+| [xterm VT525](rxvt-unicode/xterm-525.md) | [355/380](rxvt-unicode/xterm-525.md) | [12](rxvt-unicode/xterm-525.md#tests-failed) | 0 | [10](rxvt-unicode/xterm-525.md#tests-inconclusive) | [3](rxvt-unicode/xterm-525.md#tests-blocked) |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the rxvt-unicode (urxvt) own extensions scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). No result is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. ‡ cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. ‡ cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/rxvt-unicode.card.md) | [common-term · cross-checks only](../../results/common-term/rxvt-unicode.card.md) | [contour](../../results/contour/rxvt-unicode.card.md) | [foot](../../results/foot/rxvt-unicode.card.md) | [Ghostty](../../results/ghostty/rxvt-unicode.card.md) | [libghostty-vt](../../results/ghostty-vt/rxvt-unicode.card.md) | [kitty](../../results/kitty/rxvt-unicode.card.md) | [rio](../../results/rio/rxvt-unicode.card.md) | [st](../../results/st/rxvt-unicode.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/rxvt-unicode.card.md) | [tmux in xterm](../../results/tmux-in-xterm/rxvt-unicode.card.md) | [rxvt-unicode](../../results/urxvt/rxvt-unicode.card.md) | [WezTerm](../../results/wezterm/rxvt-unicode.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/rxvt-unicode.card.md) | [xterm](../../results/xterm/rxvt-unicode.card.md) | [xterm VT102](../../results/xterm-102/rxvt-unicode.card.md) | [xterm VT220](../../results/xterm-220/rxvt-unicode.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/rxvt-unicode.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/rxvt-unicode.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/rxvt-unicode.card.md) | [xterm VT320](../../results/xterm-320/rxvt-unicode.card.md) | [xterm VT420](../../results/xterm-420/rxvt-unicode.card.md) | [xterm VT520](../../results/xterm-520/rxvt-unicode.card.md) | [xterm VT525](../../results/xterm-525/rxvt-unicode.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -138,3 +173,5 @@ Each row is one behaviour that the rxvt-unicode (urxvt) own extensions scorecard
 | gave a definite result | 2 of 129 | 0 of 129 | 2 of 129 | 2 of 129 | 2 of 129 | 116 of 129 | 2 of 129 | 2 of 129 | 2 of 129 | 1 of 129 | 2 of 129 | 70 of 129 | 2 of 129 | 2 of 129 | 2 of 129 | 2 of 129 | 2 of 129 | 2 of 129 | 2 of 129 | 2 of 129 | 2 of 129 | 2 of 129 | 2 of 129 | 2 of 129 |
 
 See also: [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

@@ -1,8 +1,43 @@
-# Compare terminals: XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM)
+# Compare terminals · XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM)
+
+**[Compare individual tests](xterm-queries/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](xterm-queries/alacritty.md) | [0/13](xterm-queries/alacritty.md) | 0 | [13](xterm-queries/alacritty.md#tests-unsupported) | 0 | 0 |
+| [common-term (cross-check)](xterm-queries/common-term.md) | [5/13](xterm-queries/common-term.md) | [3](xterm-queries/common-term.md#tests-failed) | [5](xterm-queries/common-term.md#tests-unsupported) | 0 | 0 |
+| [contour](xterm-queries/contour.md) | [7/13](xterm-queries/contour.md) | [3](xterm-queries/contour.md#tests-failed) | [3](xterm-queries/contour.md#tests-unsupported) | 0 | 0 |
+| [foot](xterm-queries/foot.md) | [8/13](xterm-queries/foot.md) | 0 | [5](xterm-queries/foot.md#tests-unsupported) | 0 | 0 |
+| [Ghostty](xterm-queries/ghostty.md) | [5/13](xterm-queries/ghostty.md) | [3](xterm-queries/ghostty.md#tests-failed) | [5](xterm-queries/ghostty.md#tests-unsupported) | 0 | 0 |
+| [libghostty-vt (engine)](xterm-queries/ghostty-vt.md) | [3/13](xterm-queries/ghostty-vt.md) | 0 | [10](xterm-queries/ghostty-vt.md#tests-unsupported) | 0 | 0 |
+| [kitty](xterm-queries/kitty.md) | [8/13](xterm-queries/kitty.md) | 0 | [5](xterm-queries/kitty.md#tests-unsupported) | 0 | 0 |
+| [rio](xterm-queries/rio.md) | [5/13](xterm-queries/rio.md) | [3](xterm-queries/rio.md#tests-failed) | [5](xterm-queries/rio.md#tests-unsupported) | 0 | 0 |
+| [st](xterm-queries/st.md) | [0/13](xterm-queries/st.md) | 0 | [13](xterm-queries/st.md#tests-unsupported) | 0 | 0 |
+| [VT100 (emulated)](xterm-queries/terminal-simulator-vt100.md) | [0/13](xterm-queries/terminal-simulator-vt100.md) | 0 | [13](xterm-queries/terminal-simulator-vt100.md#tests-unsupported) | 0 | 0 |
+| [tmux in xterm](xterm-queries/tmux-in-xterm.md) | [3/13](xterm-queries/tmux-in-xterm.md) | 0 | [10](xterm-queries/tmux-in-xterm.md#tests-unsupported) | 0 | 0 |
+| [rxvt-unicode](xterm-queries/urxvt.md) | [0/13](xterm-queries/urxvt.md) | 0 | [13](xterm-queries/urxvt.md#tests-unsupported) | 0 | 0 |
+| [WezTerm](xterm-queries/wezterm.md) | [5/13](xterm-queries/wezterm.md) | [3](xterm-queries/wezterm.md#tests-failed) | [5](xterm-queries/wezterm.md#tests-unsupported) | 0 | 0 |
+| [WezTerm (kitty keys)](xterm-queries/wezterm-kitty-keyboard.md) | [5/13](xterm-queries/wezterm-kitty-keyboard.md) | [3](xterm-queries/wezterm-kitty-keyboard.md#tests-failed) | [5](xterm-queries/wezterm-kitty-keyboard.md#tests-unsupported) | 0 | 0 |
+| [xterm](xterm-queries/xterm.md) | [13/13](xterm-queries/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](xterm-queries/xterm-102.md) | [11/13](xterm-queries/xterm-102.md) | 0 | [2](xterm-queries/xterm-102.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220](xterm-queries/xterm-220.md) | [11/13](xterm-queries/xterm-220.md) | 0 | [2](xterm-queries/xterm-220.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (8-bit)](xterm-queries/xterm-220-8bit.md) | [11/13](xterm-queries/xterm-220-8bit.md) | 0 | [2](xterm-queries/xterm-220-8bit.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (German)](xterm-queries/xterm-220-nrcs.md) | [11/13](xterm-queries/xterm-220-nrcs.md) | 0 | [2](xterm-queries/xterm-220-nrcs.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (UDK)](xterm-queries/xterm-220-udk.md) | [11/13](xterm-queries/xterm-220-udk.md) | 0 | [2](xterm-queries/xterm-220-udk.md#tests-unsupported) | 0 | 0 |
+| [xterm VT320](xterm-queries/xterm-320.md) | [11/13](xterm-queries/xterm-320.md) | 0 | [2](xterm-queries/xterm-320.md#tests-unsupported) | 0 | 0 |
+| [xterm VT420](xterm-queries/xterm-420.md) | [13/13](xterm-queries/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](xterm-queries/xterm-520.md) | [13/13](xterm-queries/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](xterm-queries/xterm-525.md) | [11/13](xterm-queries/xterm-525.md) | 0 | [2](xterm-queries/xterm-525.md#tests-unsupported) | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/xterm-queries.card.md) | [common-term · cross-checks only](../../results/common-term/xterm-queries.card.md) | [contour](../../results/contour/xterm-queries.card.md) | [foot](../../results/foot/xterm-queries.card.md) | [Ghostty](../../results/ghostty/xterm-queries.card.md) | [libghostty-vt](../../results/ghostty-vt/xterm-queries.card.md) | [kitty](../../results/kitty/xterm-queries.card.md) | [rio](../../results/rio/xterm-queries.card.md) | [st](../../results/st/xterm-queries.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/xterm-queries.card.md) | [tmux in xterm](../../results/tmux-in-xterm/xterm-queries.card.md) | [rxvt-unicode](../../results/urxvt/xterm-queries.card.md) | [WezTerm](../../results/wezterm/xterm-queries.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/xterm-queries.card.md) | [xterm](../../results/xterm/xterm-queries.card.md) | [xterm VT102](../../results/xterm-102/xterm-queries.card.md) | [xterm VT220](../../results/xterm-220/xterm-queries.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/xterm-queries.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/xterm-queries.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/xterm-queries.card.md) | [xterm VT320](../../results/xterm-320/xterm-queries.card.md) | [xterm VT420](../../results/xterm-420/xterm-queries.card.md) | [xterm VT520](../../results/xterm-520/xterm-queries.card.md) | [xterm VT525](../../results/xterm-525/xterm-queries.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,3 +49,5 @@ Each row is one behaviour that the XTerm identification and state queries (XTGET
 | gave a definite result | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
 
 See also: [the behaviours of XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM)](../README.md#xterm-queries) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

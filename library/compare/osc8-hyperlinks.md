@@ -1,8 +1,43 @@
-# Compare terminals: OSC 8 hyperlinks
+# Compare terminals · OSC 8 hyperlinks
+
+**[Compare individual tests](osc8-hyperlinks/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](osc8-hyperlinks/alacritty.md) | [2/10](osc8-hyperlinks/alacritty.md) | 0 | 0 | [8](osc8-hyperlinks/alacritty.md#tests-inconclusive) | 0 |
+| [common-term (cross-check)](osc8-hyperlinks/common-term.md) | [10/10](osc8-hyperlinks/common-term.md) | 0 | 0 | 0 | 0 |
+| [contour](osc8-hyperlinks/contour.md) | [2/10](osc8-hyperlinks/contour.md) | 0 | 0 | [8](osc8-hyperlinks/contour.md#tests-inconclusive) | 0 |
+| [foot](osc8-hyperlinks/foot.md) | [2/10](osc8-hyperlinks/foot.md) | 0 | 0 | [8](osc8-hyperlinks/foot.md#tests-inconclusive) | 0 |
+| [Ghostty](osc8-hyperlinks/ghostty.md) | [2/10](osc8-hyperlinks/ghostty.md) | 0 | 0 | [8](osc8-hyperlinks/ghostty.md#tests-inconclusive) | 0 |
+| [libghostty-vt (engine)](osc8-hyperlinks/ghostty-vt.md) | [10/10](osc8-hyperlinks/ghostty-vt.md) | 0 | 0 | 0 | 0 |
+| [kitty](osc8-hyperlinks/kitty.md) | [10/10](osc8-hyperlinks/kitty.md) | 0 | 0 | 0 | 0 |
+| [rio](osc8-hyperlinks/rio.md) | [2/10](osc8-hyperlinks/rio.md) | 0 | 0 | [8](osc8-hyperlinks/rio.md#tests-inconclusive) | 0 |
+| [st](osc8-hyperlinks/st.md) | [2/10](osc8-hyperlinks/st.md) | 0 | [8](osc8-hyperlinks/st.md#tests-unsupported) | 0 | 0 |
+| [VT100 (emulated)](osc8-hyperlinks/terminal-simulator-vt100.md) | [0/10](osc8-hyperlinks/terminal-simulator-vt100.md) | [2](osc8-hyperlinks/terminal-simulator-vt100.md#tests-failed) | 0 | [8](osc8-hyperlinks/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](osc8-hyperlinks/tmux-in-xterm.md) | [10/10](osc8-hyperlinks/tmux-in-xterm.md) | 0 | 0 | 0 | 0 |
+| [rxvt-unicode](osc8-hyperlinks/urxvt.md) | [2/10](osc8-hyperlinks/urxvt.md) | 0 | [8](osc8-hyperlinks/urxvt.md#tests-unsupported) | 0 | 0 |
+| [WezTerm](osc8-hyperlinks/wezterm.md) | [10/10](osc8-hyperlinks/wezterm.md) | 0 | 0 | 0 | 0 |
+| [WezTerm (kitty keys)](osc8-hyperlinks/wezterm-kitty-keyboard.md) | [10/10](osc8-hyperlinks/wezterm-kitty-keyboard.md) | 0 | 0 | 0 | 0 |
+| [xterm](osc8-hyperlinks/xterm.md) | [2/10](osc8-hyperlinks/xterm.md) | 0 | [8](osc8-hyperlinks/xterm.md#tests-unsupported) | 0 | 0 |
+| [xterm VT102](osc8-hyperlinks/xterm-102.md) | [2/10](osc8-hyperlinks/xterm-102.md) | 0 | [8](osc8-hyperlinks/xterm-102.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220](osc8-hyperlinks/xterm-220.md) | [2/10](osc8-hyperlinks/xterm-220.md) | 0 | [8](osc8-hyperlinks/xterm-220.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (8-bit)](osc8-hyperlinks/xterm-220-8bit.md) | [2/10](osc8-hyperlinks/xterm-220-8bit.md) | 0 | [8](osc8-hyperlinks/xterm-220-8bit.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (German)](osc8-hyperlinks/xterm-220-nrcs.md) | [2/10](osc8-hyperlinks/xterm-220-nrcs.md) | 0 | [8](osc8-hyperlinks/xterm-220-nrcs.md#tests-unsupported) | 0 | 0 |
+| [xterm VT220 (UDK)](osc8-hyperlinks/xterm-220-udk.md) | [2/10](osc8-hyperlinks/xterm-220-udk.md) | 0 | [8](osc8-hyperlinks/xterm-220-udk.md#tests-unsupported) | 0 | 0 |
+| [xterm VT320](osc8-hyperlinks/xterm-320.md) | [2/10](osc8-hyperlinks/xterm-320.md) | 0 | [8](osc8-hyperlinks/xterm-320.md#tests-unsupported) | 0 | 0 |
+| [xterm VT420](osc8-hyperlinks/xterm-420.md) | [2/10](osc8-hyperlinks/xterm-420.md) | 0 | [8](osc8-hyperlinks/xterm-420.md#tests-unsupported) | 0 | 0 |
+| [xterm VT520](osc8-hyperlinks/xterm-520.md) | [2/10](osc8-hyperlinks/xterm-520.md) | 0 | [8](osc8-hyperlinks/xterm-520.md#tests-unsupported) | 0 | 0 |
+| [xterm VT525](osc8-hyperlinks/xterm-525.md) | [2/10](osc8-hyperlinks/xterm-525.md) | 0 | [8](osc8-hyperlinks/xterm-525.md#tests-unsupported) | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the OSC 8 hyperlinks scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/osc8-hyperlinks.card.md) | [common-term · cross-checks only](../../results/common-term/osc8-hyperlinks.card.md) | [contour](../../results/contour/osc8-hyperlinks.card.md) | [foot](../../results/foot/osc8-hyperlinks.card.md) | [Ghostty](../../results/ghostty/osc8-hyperlinks.card.md) | [libghostty-vt](../../results/ghostty-vt/osc8-hyperlinks.card.md) | [kitty](../../results/kitty/osc8-hyperlinks.card.md) | [rio](../../results/rio/osc8-hyperlinks.card.md) | [st](../../results/st/osc8-hyperlinks.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/osc8-hyperlinks.card.md) | [tmux in xterm](../../results/tmux-in-xterm/osc8-hyperlinks.card.md) | [rxvt-unicode](../../results/urxvt/osc8-hyperlinks.card.md) | [WezTerm](../../results/wezterm/osc8-hyperlinks.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/osc8-hyperlinks.card.md) | [xterm](../../results/xterm/osc8-hyperlinks.card.md) | [xterm VT102](../../results/xterm-102/osc8-hyperlinks.card.md) | [xterm VT220](../../results/xterm-220/osc8-hyperlinks.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/osc8-hyperlinks.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/osc8-hyperlinks.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/osc8-hyperlinks.card.md) | [xterm VT320](../../results/xterm-320/osc8-hyperlinks.card.md) | [xterm VT420](../../results/xterm-420/osc8-hyperlinks.card.md) | [xterm VT520](../../results/xterm-520/osc8-hyperlinks.card.md) | [xterm VT525](../../results/xterm-525/osc8-hyperlinks.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,3 +49,5 @@ Each row is one behaviour that the OSC 8 hyperlinks scorecard counts, and each c
 | gave a definite result | 1 of 5 | 5 of 5 | 1 of 5 | 1 of 5 | 1 of 5 | 5 of 5 | 5 of 5 | 1 of 5 | 5 of 5 | 1 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
 
 See also: [the behaviours of OSC 8 hyperlinks](../README.md#osc8-hyperlinks) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>

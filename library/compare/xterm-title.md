@@ -1,8 +1,43 @@
-# Compare terminals: XTerm window and icon titles (OSC 0/1/2, title stack, title modes)
+# Compare terminals · XTerm window and icon titles (OSC 0/1/2, title stack, title modes)
+
+**[Compare individual tests](xterm-title/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+
+| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+|---|--:|--:|--:|--:|--:|
+| [Alacritty](xterm-title/alacritty.md) | [0/10](xterm-title/alacritty.md) | 0 | [9](xterm-title/alacritty.md#tests-unsupported) | [1](xterm-title/alacritty.md#tests-inconclusive) | 0 |
+| [common-term (cross-check)](xterm-title/common-term.md) | [0/10](xterm-title/common-term.md) | 0 | [10](xterm-title/common-term.md#tests-unsupported) | 0 | 0 |
+| [contour](xterm-title/contour.md) | [9/10](xterm-title/contour.md) | 0 | 0 | [1](xterm-title/contour.md#tests-inconclusive) | 0 |
+| [foot](xterm-title/foot.md) | [0/10](xterm-title/foot.md) | 0 | [10](xterm-title/foot.md#tests-unsupported) | 0 | 0 |
+| [Ghostty](xterm-title/ghostty.md) | [0/10](xterm-title/ghostty.md) | 0 | [9](xterm-title/ghostty.md#tests-unsupported) | [1](xterm-title/ghostty.md#tests-inconclusive) | 0 |
+| [libghostty-vt (engine)](xterm-title/ghostty-vt.md) | [0/10](xterm-title/ghostty-vt.md) | 0 | [9](xterm-title/ghostty-vt.md#tests-unsupported) | [1](xterm-title/ghostty-vt.md#tests-inconclusive) | 0 |
+| [kitty](xterm-title/kitty.md) | [0/10](xterm-title/kitty.md) | 0 | [10](xterm-title/kitty.md#tests-unsupported) | 0 | 0 |
+| [rio](xterm-title/rio.md) | [0/10](xterm-title/rio.md) | 0 | [9](xterm-title/rio.md#tests-unsupported) | [1](xterm-title/rio.md#tests-inconclusive) | 0 |
+| [st](xterm-title/st.md) | [0/10](xterm-title/st.md) | 0 | [9](xterm-title/st.md#tests-unsupported) | [1](xterm-title/st.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](xterm-title/terminal-simulator-vt100.md) | [0/10](xterm-title/terminal-simulator-vt100.md) | 0 | [9](xterm-title/terminal-simulator-vt100.md#tests-unsupported) | [1](xterm-title/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](xterm-title/tmux-in-xterm.md) | [0/10](xterm-title/tmux-in-xterm.md) | 0 | [10](xterm-title/tmux-in-xterm.md#tests-unsupported) | 0 | 0 |
+| [rxvt-unicode](xterm-title/urxvt.md) | [0/10](xterm-title/urxvt.md) | [9](xterm-title/urxvt.md#tests-failed) | 0 | [1](xterm-title/urxvt.md#tests-inconclusive) | 0 |
+| [WezTerm](xterm-title/wezterm.md) | [0/10](xterm-title/wezterm.md) | 0 | [10](xterm-title/wezterm.md#tests-unsupported) | 0 | 0 |
+| [WezTerm (kitty keys)](xterm-title/wezterm-kitty-keyboard.md) | [0/10](xterm-title/wezterm-kitty-keyboard.md) | 0 | [10](xterm-title/wezterm-kitty-keyboard.md#tests-unsupported) | 0 | 0 |
+| [xterm](xterm-title/xterm.md) | [10/10](xterm-title/xterm.md) | 0 | 0 | 0 | 0 |
+| [xterm VT102](xterm-title/xterm-102.md) | [10/10](xterm-title/xterm-102.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220](xterm-title/xterm-220.md) | [10/10](xterm-title/xterm-220.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (8-bit)](xterm-title/xterm-220-8bit.md) | [10/10](xterm-title/xterm-220-8bit.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (German)](xterm-title/xterm-220-nrcs.md) | [10/10](xterm-title/xterm-220-nrcs.md) | 0 | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](xterm-title/xterm-220-udk.md) | [10/10](xterm-title/xterm-220-udk.md) | 0 | 0 | 0 | 0 |
+| [xterm VT320](xterm-title/xterm-320.md) | [10/10](xterm-title/xterm-320.md) | 0 | 0 | 0 | 0 |
+| [xterm VT420](xterm-title/xterm-420.md) | [10/10](xterm-title/xterm-420.md) | 0 | 0 | 0 | 0 |
+| [xterm VT520](xterm-title/xterm-520.md) | [10/10](xterm-title/xterm-520.md) | 0 | 0 | 0 | 0 |
+| [xterm VT525](xterm-title/xterm-525.md) | [1/10](xterm-title/xterm-525.md) | 0 | [9](xterm-title/xterm-525.md#tests-unsupported) | 0 | 0 |
+
+The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+
+<details><summary>Behaviour scorecards for direct runs</summary>
+
+One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
 
 Each row is one behaviour that the XTerm window and icon titles (OSC 0/1/2, title stack, title modes) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has not been run on that terminal. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
 
 | behaviour | [Alacritty](../../results/alacritty/xterm-title.card.md) | [common-term · cross-checks only](../../results/common-term/xterm-title.card.md) | [contour](../../results/contour/xterm-title.card.md) | [foot](../../results/foot/xterm-title.card.md) | [Ghostty](../../results/ghostty/xterm-title.card.md) | [libghostty-vt](../../results/ghostty-vt/xterm-title.card.md) | [kitty](../../results/kitty/xterm-title.card.md) | [rio](../../results/rio/xterm-title.card.md) | [st](../../results/st/xterm-title.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/xterm-title.card.md) | [tmux in xterm](../../results/tmux-in-xterm/xterm-title.card.md) | [rxvt-unicode](../../results/urxvt/xterm-title.card.md) | [WezTerm](../../results/wezterm/xterm-title.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/xterm-title.card.md) | [xterm](../../results/xterm/xterm-title.card.md) | [xterm VT102](../../results/xterm-102/xterm-title.card.md) | [xterm VT220](../../results/xterm-220/xterm-title.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/xterm-title.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/xterm-title.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/xterm-title.card.md) | [xterm VT320](../../results/xterm-320/xterm-title.card.md) | [xterm VT420](../../results/xterm-420/xterm-title.card.md) | [xterm VT520](../../results/xterm-520/xterm-title.card.md) | [xterm VT525](../../results/xterm-525/xterm-title.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -13,3 +48,5 @@ Each row is one behaviour that the XTerm window and icon titles (OSC 0/1/2, titl
 | gave a definite result | 4 of 4 | 4 of 4 | 3 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
 
 See also: [the behaviours of XTerm window and icon titles (OSC 0/1/2, title stack, title modes)](../README.md#xterm-title) · [overview](../../README.md) · [test coverage](../coverage.md)
+
+</details>
