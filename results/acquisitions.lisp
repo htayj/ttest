@@ -7946,3 +7946,8 @@
 ("contour/pairs/2026-12-22T174136Z-7815/run.lisp" :pair :cross-check)
 ("foot/pairs/2026-12-22T174310Z-b67d/run.lisp" :pair :cross-check)
 ("rio/pairs/2026-12-22T174646Z-9f5c/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-22T174936Z-3556/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-22T175608Z-1c01/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-22T180043Z-68f0/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-22T180245Z-9771/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-22T181043Z-8cbd/run.lisp" :pair :cross-check)
