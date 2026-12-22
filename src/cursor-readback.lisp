@@ -282,7 +282,7 @@
       (make-cursor-view :session session :case-id (ttest-case-id case)
                         :size size :crop crop :firmware-p firmware :tab-adapter tabs
                         :ascii-grid (cond (printer :printer) (deletion :deletion))
-                        :neighbours (when (and (eq terminal :rio) (or tabs (demo-case-p case)))
+                        :neighbours (when (and (eq terminal :rio) (or tabs screen-origin (demo-case-p case)))
                                       (make-hash-table :test #'equal))
                         :letters (or printer deletion (and screen-origin (demo-case-p case) "."))
                         :epoch (session-geometry-epoch session)))))
@@ -377,16 +377,20 @@
                           (cursor-view-patterns view))
       (cursor-view-snapshot view phase)))
 
+(defparameter *rio-prefixes* " RwWX")
+
 (defparameter *rio-neighbour-rows*
-  ;; On the pinned Rio renderer R and w can draw into the first pixel
-  ;; column of the following cell. Show each ASCII character in each
-  ;; context, separated by a blank. Leave row 12 for the fresh marker.
-  (loop for row in '(6 7 8 9 10 11 13 14 15 16 17 18)
-        for i from 0 for start = (+ 32 (* 24 (mod i 4)))
+  ;; Letter strokes can extend into the first pixel column of the next
+  ;; cell, including the space after an isolated X. Measure complete
+  ;; tiles in each context, never discard the overlapping column.
+  ;; Nineteen rows of 25 triples leave the two ASCII rows, challenge,
+  ;; and cursor samples untouched. The first triple starts on a blank.
+  (loop for row in '(1 2 3 6 7 8 9 10 11 13 14 15 16 17 18 20 21 22 24)
+        for start from 0 by 25
         collect (cons row (with-output-to-string (out)
-                            (loop for code from start to (min 126 (+ start 23))
-                                  do (write-char (char " Rw" (floor i 4)) out)
-                                     (write-char (code-char code) out)
+                            (loop for i from start repeat 25
+                                  do (write-char (char *rio-prefixes* (floor i 95)) out)
+                                     (write-char (code-char (+ 32 (mod i 95))) out)
                                      (write-char #\Space out))))))
 
 (defun cursor-view-reference-tiles (space marked cleared nonce &optional pairs)
@@ -414,7 +418,7 @@
         (when (and joined (< col (length joined)) (= 1 (mod col 3)))
           (setf (gethash (cons (char joined (1- col)) char) pairs) ordinary))))
     (unless (and (= 95 (hash-table-count seen))
-                 (or (not pairs) (= (* 95 3) (hash-table-count pairs)))
+                 (or (not pairs) (= (* 95 (length *rio-prefixes*)) (hash-table-count pairs)))
                  (not (gethash blank-cursor reference)) (not (gethash letter-cursor reference))
                  (not (equalp blank-cursor letter-cursor)))
       (grid-readback-fail "ambiguous cursor or plain text reference"))
@@ -440,7 +444,7 @@
            (setf found (list (1+ (floor i 80)) (1+ (mod i 80)))))
           (t (when (and pairs (not (equalp tile (gethash (cons prefix char) pairs))))
                (grid-readback-fail "unexpected adjacent glyphs in screen image"))))
-        (when pairs (setf prefix (if (member char '(#\R #\w)) char #\Space)))))
+        (when pairs (setf prefix (if (and (characterp char) (find char *rio-prefixes*)) char #\Space)))))
     (or found (grid-readback-fail "cursor not visible in image"))))
 
 (defun cursor-view-read (view read &optional decode)
