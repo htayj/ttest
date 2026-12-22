@@ -8048,3 +8048,5 @@
 ("xterm-525/pairs/2026-12-22T221059Z-8c35/run.lisp" :pair :cross-check)
 ("xterm-525/pairs/2026-12-22T221137Z-16f1/run.lisp" :pair :cross-check)
 ("alacritty/pairs/2026-12-22T221402Z-ebde/run.lisp" :pair :cross-check)
+("ghostty-vt/references/2026-12-22T221242Z-9234/run.lisp" :legacy)
+("ghostty-vt/references/2026-12-22T221503Z-f9dd/run.lisp" :legacy)
