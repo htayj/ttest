@@ -1534,6 +1534,7 @@
            (append (when (member adapter '(:kitty :wezterm :xterm :st :urxvt :alacritty :rio :tmux :contour :ghostty))
                      '("src/link-readback.lisp" "src/cursor-readback.lisp"))
                    (when (eq adapter :xterm) '("src/xterm-print.lisp"))
+                   (when (eq adapter :st) '("src/native-sgr.lisp" "src/style-chart.lisp"))
                    (when (eq adapter :urxvt) '("src/e2e/adapters/urxvt-attributes.pl"))
                    (when (eq adapter :alacritty) '("src/e2e/alacritty-grid.lisp"))
                    (when (member adapter '(:kitty :wezterm :urxvt))

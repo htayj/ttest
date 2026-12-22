@@ -16,7 +16,7 @@
     ((:common-term :wezterm) '(:bold :underline :blink :reverse :invisible))
     ;; On the pinned base VT100 the single video bit is either plain
     ;; or reverse. Separate bold, underline and blink flags cannot be set.
-    ((:kitty :urxvt :vt100) '(:bold :underline :blink :reverse))
+    ((:kitty :urxvt :vt100 :st :foot) '(:bold :underline :blink :reverse))
     (otherwise '())))
 
 (defun native-sgr-observer-p (&optional (observer *selected-text-observer*))
@@ -56,7 +56,7 @@
                 ((#\t #\r) (and (uiop:string-suffix-p params "$") (numbers (1- (length params)))))
                 (#\x (member params '("0*" "2*") :test #'equal)))))))))
 
-(defun vt100-style-case-p (case)
+(defun single-style-read-p (case)
   ;; The observer parks the cursor temporarily. Stay in the full,
   ;; unshifted page and admit one stored-rendition check only.
   (let ((id (ttest-case-id case)) (steps (case-steps case)))
@@ -69,9 +69,39 @@
          (loop for step in steps
                always (or (not (eq :send (first step))) (every #'vt100-style-form-p (rest step)))))))
 
+(defun chart-style-case-p (case adapter)
+  ;; Only four flags can be set by this stimulus. Control cells occupy
+  ;; rows 20 to 24 during the single cell assertion. Spaces have no
+  ;; reliable style signature, but do not hide a contradiction elsewhere.
+  (and (member adapter '(:st :foot))
+       (single-style-read-p case)
+       (loop for step in (case-steps case) always
+         (case (first step)
+           (:send (loop for form in (rest step)
+                        always (or (not (and (eq :csi (first form)) (eql #\m (third form))))
+                                   (member (second form) '("" "0" "1" "4" "5" "7" "1;4" "1;4;5;7" "1;4;7" "22" "24" "25" "27")
+                                           :test #'equal))))
+           (:via (loop for group in (rest step)
+                       always
+                       (or (eq :decrqss (first group))
+                           (and (member (first group) '(:checksum :grid-attributes))
+                                (= 2 (length group)) (eq :expect-grid (first (second group)))
+                                (some (lambda (clause)
+                                        (and (eq (fifth clause) :attrs)
+                                             (not (equal " " (fourth clause)))))
+                                      (rest (second group)))
+                                (every (lambda (clause)
+                                         (or (eq :cursor (first clause))
+                                             (and (eq :cell (first clause))
+                                                  (typep (second clause) '(integer 1 19))
+                                                  (typep (third clause) '(integer 1 80)))))
+                                       (rest (second group)))))))
+           (:snapshot t)))))
+
 (defun native-sgr-case-p (entry case &optional adapter)
   (when (and (or (member adapter '(:kitty :wezterm :common-term :urxvt))
-                 (and (eq adapter :vt100) (vt100-style-case-p case)))
+                 (and (eq adapter :vt100) (single-style-read-p case))
+                 (chart-style-case-p case adapter))
              (not (native-text-case-p entry case adapter)))
     (let ((steps (case-steps case)) (reads 0))
       (labels ((printable (form)
@@ -97,7 +127,7 @@
                            (has-decrqss (find-if (lambda (g) (member :decrqss (route-spec-routes (first g)))) groups)))
                       (cond (ga (incf reads)
                                 (and (rest ga) (every (lambda (s) (grid-step-p s nil)) (rest ga))))
-                            ((and cs (not any-grid) (or (member adapter '(:wezterm :urxvt :vt100)) (not has-decrqss)))
+                            ((and cs (not any-grid) (or (member adapter '(:wezterm :urxvt :vt100 :st)) (not has-decrqss)))
                              (incf reads)
                              (and (rest cs) (every (lambda (s) (native-sgr-checksum-step-p s adapter)) (rest cs)))))))
                    (:send (every #'printable (rest step)))

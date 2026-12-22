@@ -32,7 +32,8 @@
     (let* ((sources (loop for relative in '("src/e2e/adapter.lisp" "src/e2e/wayland.lisp"
                                            "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                                            "src/e2e/harness.lisp" "src/terminal-adapters.lisp" "src/control.lisp" "src/cli.lisp"
-                                           "src/e2e/adapters/foot.lisp" "src/link-readback.lisp" "src/cursor-readback.lisp" "scripts/e2e-wayland-receiver.c"
+                                           "src/e2e/adapters/foot.lisp" "src/link-readback.lisp" "src/cursor-readback.lisp"
+                                           "src/native-sgr.lisp" "src/style-chart.lisp" "scripts/e2e-wayland-receiver.c"
                                            "scripts/e2e-wayland-seat.c" "scripts/e2e-foot-text.py" "scripts/xkb/symbols/ttest"
                                            "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"
                                            "scripts/capture-animation.sh")

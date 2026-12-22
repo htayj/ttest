@@ -4,10 +4,13 @@
                 native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes calibrate-text-grid
                 show-observation-arguments-p vt100-grid-frame vt100-style-grid tab-selection-view read-tab-selection
                 xterm-print-encoding parse-xterm-graphics-print calibrate-xterm-view xterm-verified-print
-                printer-screen-letters ascii-screen-view cursor-screen-reading hint-link-reading))
+                printer-screen-letters ascii-screen-view cursor-screen-reading hint-link-reading
+                chart-style-grid))
 
 (defvar *xterm-print-view* nil)
 (defvar *native-sgr-probe* nil)
+(defvar *style-chart-view* nil)
+(defvar *style-chart-clauses* nil)
 (defvar *selected-link-observer* nil)
 (defvar *selected-link-stimulus* nil)
 (defvar *selected-link-session* nil)
@@ -378,13 +381,15 @@
     (multiple-value-bind (bytes problem) (session-print-screen session)
       (when problem (grid-readback-fail "~A" problem))
       (return-from native-link-dump (map 'string #'code-char bytes))))
-  (when (and (member (first observer) '(:st :urxvt)) (eq :text (third observer)))
+  (when (and (member (first observer) '(:st :urxvt)) (member (third observer) '(:text :sgr))
+             (or (eq :st (first observer)) (eq :text (third observer))))
     ;; st.c:tdumpline encodes each stored rune, and rxvt-unicode's
     ;; scr_printscreen writes the stored row with wctomb. Keep the
     ;; nonce-bracketed print receipt as well as the exact unwrapped bytes.
     (unless (and (typep session (ecase (first observer)
                                   (:st 'iofile-print-session) (:urxvt 'pipe-print-session)))
-                 (equal *print-text-graphics* (fourth observer))
+                 (or (and (eq :text (third observer)) (equal *print-text-graphics* (fourth observer)))
+                     (and *style-chart-view* (eq :st (first observer)) (eq :sgr (third observer))))
                  (zerop (hash-table-count (session-printer-marks session)))
                  (not (print-case-sent-p session #'media-copy-control-p)))
       (grid-readback-fail "no independent character set screen print"))
@@ -856,6 +861,8 @@
     (when (and pin (not cap) mode
                (eq adapter (getf environment :terminal))
                (native-text-profile-p adapter (getf environment :render-profile))
+               (or (not (and (eq mode :sgr) (member adapter '(:st :foot))))
+                   (eq :m3-static (getf environment :render-profile)))
                (or (not accent) (eq :m3-static (getf environment :render-profile)))
                (equal (second pin) (getf environment :package-store))
                (case adapter
@@ -867,11 +874,12 @@
                  (:foot (eq :pipe-visible (getf flags :text-reader)))
                  (:tmux (and extra (tmux-copy-policy-p probe environment semantic-config)))
                  ((:st :urxvt)
-                  (if (eq mode :sgr)
-                      (and (eq adapter :urxvt) (eq :m3-static (getf environment :render-profile))
+                  (if (and (eq mode :sgr) (eq adapter :urxvt))
+                      (and (eq :m3-static (getf environment :render-profile))
                            (equal '(:ttest-attributes) (getf flags :perl-extensions)))
                       (let ((print (print-calibration probe)))
-                        (and extra (eq :text (getf print :format)) (eql 24 (getf print :rows))))))
+                        (and (or extra (eq mode :sgr))
+                             (eq :text (getf print :format)) (eql 24 (getf print :rows))))))
                  (:vt100 (and (eq :video-line (getf flags :text-reader))
                               (eq :terminal-simulator-flat (getf flags :simulator))
                               (null (getf flags :avo :missing))
@@ -1206,11 +1214,12 @@
       (unless ok (return-from calibrate-native-text (values nil reason)))))
   (when (native-sgr-observer-p)
     (multiple-value-bind (ok problem)
-        (if (eq :vt100 (first *selected-text-observer*))
-            (if *vt100-grid-proof*
-                (calibrate-text-grid session)
-                (values nil "missing VT100 video calibration"))
-            (calibrate-native-sgr session))
+        (case (first *selected-text-observer*)
+          (:vt100 (if *vt100-grid-proof* (calibrate-text-grid session)
+                      (values nil "missing VT100 video calibration")))
+          ((:st :foot) (if *style-chart-view* (calibrate-text-grid session)
+                           (values nil "no calibrated style chart display")))
+          (otherwise (calibrate-native-sgr session)))
       (let ((terminal (first *selected-text-observer*)))
         (setf *native-sgr-probe*
               (if ok (list :calibrated :terminal terminal :attributes (native-sgr-supported-attributes terminal))
@@ -1330,7 +1339,9 @@
            (return-from native-text-reading (values (native-text-dump session :read) nil)))
          (multiple-value-bind (row col) (session-cpr session)
            (unless (and row col) (grid-readback-fail "native screen copy has no cursor fence"))
-           (let ((grid (cond ((and *vt100-grid-proof* (native-sgr-observer-p))
+           (let ((grid (cond (*style-chart-view*
+                              (chart-style-grid session *style-chart-view* (list row col) *style-chart-clauses*))
+                             ((and *vt100-grid-proof* (native-sgr-observer-p))
                               (vt100-style-grid session (list row col)))
                              (*vt100-grid-proof* (vt100-grid-frame session (list row col)))
                              ((eq :acute (fifth *selected-text-observer*)) (read-accent-screen session row col))

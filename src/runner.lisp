@@ -544,10 +544,26 @@
           when (clause-attributes-tail-p clause)
             collect (let* ((row (second clause)) (col (third clause))
                            (cells (and (<= 1 row (length rows)) (svref rows (1- row)))))
-                      (unless (and cells (<= 1 col (length cells)))
+                      (unless (and cells (<= 1 col (length cells)) (not (eq :unread (svref cells (1- col)))))
                         (return-from grid-attribute-clauses nil))
                       (cons (list row col) (svref cells (1- col)))) into styles
           finally (return (checksum-observed-clauses grid styles clauses)))))
+
+(defun expect-chart-grid (grid clauses)
+  ;; A bare space cannot show whether a bold or blinking glyph would
+  ;; have been drawn. Retain its character check and every other cell.
+  (let* ((checked (loop for clause in clauses
+                        collect (if (and (eq :cell (first clause))
+                                         (equal " " (grid-cell grid (second clause) (third clause))))
+                                    (clause-without-attributes clause) clause)))
+         (partial (not (equal checked clauses)))
+         (observed (grid-attribute-clauses grid checked))
+         (note (and partial "The style chart cannot show all attributes of a blank cell.")))
+    (cond ((not observed) (values :unobservable nil (cons :grid clauses) "Incomplete style chart"))
+          ((not (equal checked observed))
+           (values :fail (cons :grid observed) (cons :grid checked) note 2))
+          (partial (values :unobservable nil (cons :grid clauses) note))
+          (t (values :pass (cons :grid observed) (cons :grid checked) nil 2)))))
 
 (defun expect-cursor-view (view clauses read-other-cells)
   ;; The text reader (if needed) must leave the screen unchanged.
@@ -645,11 +661,15 @@
                    (values :unobservable nil (cons :grid clauses) reason)
                    (values :no-grid nil nil reason))))
             ((member route '(:grid :grid-attributes))
-             (multiple-value-bind (grid problem) (session-read-grid session)
+             (multiple-value-bind (grid problem)
+                 (let ((*style-chart-clauses* (and (eq route :grid-attributes) clauses)))
+                   (session-read-grid session))
                (cond (problem (values :unobservable nil (cons :grid clauses) problem))
                      ((and (find :cursor clauses :key #'first) (not (and grid (grid-cursor grid))))
                       (values :unobservable nil (cons :grid clauses)
                               "the grid backend has no cursor position"))
+                     ((and (eq route :grid-attributes) grid *style-chart-view*)
+                      (expect-chart-grid grid clauses))
                      ((eq route :grid-attributes)
                       (let ((observed (and grid (grid-attribute-clauses grid clauses))))
                         (if observed
@@ -1304,6 +1324,7 @@
                                           (case (first *selected-text-observer*)
                                             (:common-term "Common-Term’s private cell reader")
                                             (:urxvt "rxvt-unicode’s cell attributes")
+                                            ((:foot :st) "the screen copy and both phases of the style chart")
                                             (otherwise "the terminal's own screen copy")))))))
     (let* ((candidates (remove-if-not (lambda (group) (and (not (via-group-available-p group env))
                                                            (print-substitute-group-p group env)))
@@ -3033,6 +3054,9 @@
                                           (selected-text-observer (subject-id subject) entry max-level probe
                                                                   environment semantic-config)))
            (*selected-text-session* (and *selected-text-observer* session))
+           (*style-chart-view*
+             (when (and (native-sgr-observer-p) (member (first *selected-text-observer*) '(:st :foot)))
+               (selected-style-chart-view session case-id environment semantic-config e2e)))
            (*xterm-protection-candidate*
              (selected-xterm-protection session entry max-level probe environment semantic-config e2e))
            (*xterm-protection-session* nil)
@@ -3087,6 +3111,7 @@
               when result do (check-glyph-demo-picture case result)))
       (let ((frames (cond (*cursor-view* (reverse (cursor-view-frames *cursor-view*)))
                           (*link-hint-view* (reverse (cursor-view-frames *link-hint-view*)))
+                          (*style-chart-view* (reverse (cursor-view-frames *style-chart-view*)))
                           (*xterm-print-view* (reverse (cursor-view-frames *xterm-print-view*)))
                           (*tmux-text-proof* (nreverse (tmux-text-proof-evidence *tmux-text-proof*)))
                           (*vt100-grid-proof* (vt100-grid-proof-evidence *vt100-grid-proof*)))))
