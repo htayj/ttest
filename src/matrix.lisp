@@ -317,7 +317,7 @@
             :reason (or (matrix-skipped-grid-note shown)
                         (when (or (unobservable-result-p shown)
                                   (member (result-outcome shown) '(:needs-interaction :not-applicable
-                                                                    :unsupported :error)))
+                                                                    :unsupported :refused-by-policy :error)))
                           (or (result-note shown) (second (result-unobservable-reason shown))))
                         (case state
                           (:unobserved "No verified stimulus or observation")
