@@ -2171,6 +2171,16 @@
     (values (and (>= size 0) (equalp marker (subseq received size)) (subseq received 0 size))
             events)))
 
+(defun cursor-calibration-note-p (event)
+  ;; The controller records the completed screen calibration between
+  ;; its last DA1 reply and the first send. It has no terminal bytes.
+  (let* ((data (getf event :data))
+         (nonce (and (consp data) (eq :cursor-grid (first data)) (eq :calibration (second data))
+                     (fourth data))))
+    (and (eq :control (getf event :direction)) (not (member :octets event))
+         (stringp nonce) (= 16 (length nonce)) (every (lambda (c) (digit-char-p c 16)) nonce)
+         (equal data (list :cursor-grid :calibration :challenge nonce :status :calibrated :reason nil)))))
+
 (defun fenced-report-bytes (result probe request)
   ;; Account for every reply in the case, including DA1s used by
   ;; screenshots. Only the requested report may precede its sentinel.
@@ -2199,6 +2209,17 @@
                    (and at (not (search (second question) sent :start2 (1+ at))))))
       (return-from fenced-report-bytes nil))
     (let ((marker (concatenate 'vector #(27 91) (map 'vector #'char-code da))))
+      ;; A calibration before the cursor request must not obscure a
+      ;; malformed answer. Keep every send and reply, including the
+      ;; calibration's own delivery checks. Never skip an intervening
+      ;; event once the request has been sent.
+      (when origin
+        (let ((i (position :control events :key #'first))
+              (q (position question events :test #'equalp)))
+          (when (and i q (< 0 i q) (eq :rx (first (nth (1- i) events)))
+                     (eq :tx (first (nth (1+ i) events)))
+                     (cursor-calibration-note-p (nth i (result-io result))))
+            (setf events (remove (nth i events) events :count 1)))))
       (loop while events for event = (pop events)
             for asked = (equalp event question)
             for mode = (equalp event origin)

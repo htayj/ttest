@@ -246,7 +246,7 @@
                (not (transport-grid (session-transport session))))
       (make-cursor-view :session session :case-id (ttest-case-id case)
                         :size size :crop crop :firmware-p firmware :tab-adapter tabs :printer-letters printer
-                        :neighbours (when (and (eq terminal :rio) (or tabs (and screen-origin (demo-case-p case))))
+                        :neighbours (when (and (eq terminal :rio) (or tabs (demo-case-p case)))
                                       (make-hash-table :test #'equal))
                         :origin-letters (and screen-origin (demo-case-p case) ".")
                         :epoch (session-geometry-epoch session)))))
