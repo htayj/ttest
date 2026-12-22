@@ -203,16 +203,33 @@
                                               (background-only-p image background
                                                                  (list (* (1- col) cw) (* (1- row) ch) cw ch))))))))))
 
-(defun exact-doubling-p (normal target tall)
+(defun letter-row-span (image background)
+  ;; Ignore only complete background rows above and below the letters.
+  ;; Keep the full width, internal gaps and all antialiased pixels.
+  (let ((w (pixel-image-width image)) (h (pixel-image-height image)))
+    (flet ((ink-p (y) (not (background-only-p image background (list 0 y w 1)))))
+      (let ((top (loop for y below h when (ink-p y) return y)))
+        (when top
+          (values top (loop for y downfrom (1- h) to top when (ink-p y) return (1+ y))))))))
+
+(defun exact-doubling-p (normal target tall background)
   (let* ((w (pixel-image-width normal)) (h (pixel-image-height normal))
          (a (pixel-image-rgba normal)) (b (pixel-image-rgba target)))
     (and (= (* 2 w) (pixel-image-width target))
          (= (* (if tall 2 1) h) (pixel-image-height target))
-         (loop for y below (pixel-image-height target)
-               always (loop for x below (* 2 w)
-                            always (rgba-at-equal-p a b
-                                                    (* 4 (+ (* (if tall (floor y 2) y) w) (floor x 2)))
-                                                    (* 4 (+ (* y 2 w) x))))))))
+         (flet ((row-matches-p (src dst)
+                  (loop for x below (* 2 w)
+                        always (rgba-at-equal-p a b (* 4 (+ (* src w) (floor x 2)))
+                                                (* 4 (+ (* dst 2 w) x))))))
+           (if tall
+               ;; The baseline can move within the two rows. Both halves
+               ;; must contribute to one complete, unclipped enlargement.
+               (multiple-value-bind (start end) (letter-row-span normal background)
+                 (multiple-value-bind (top bottom) (letter-row-span target background)
+                   (and start top (< top h bottom) (= (- bottom top) (* 2 (- end start)))
+                        (loop for src from start below end for dst from top by 2
+                              always (and (row-matches-p src dst) (row-matches-p src (1+ dst)))))))
+               (loop for y below h always (row-matches-p y y)))))))
 
 ;; FreeType draws a fresh outline for each size. These are the RGBA
 ;; fingerprints of ABCDEFGH produced from the font alone (normal, wide,
@@ -304,7 +321,7 @@
                      (cell-window-pixels image (list :cells 8 17 (if tall 9 8) 80) size) background))
              (reference (cdr (assoc profile *appearance-letter-references*))))
         (when clear
-          (cond ((exact-doubling-p letters target tall)
+          (cond ((exact-doubling-p letters target tall background)
                  (unless normal (if tall :double-size :double-width)))
                 (normal :single)
                 ((and reference (equal size '(10 19))

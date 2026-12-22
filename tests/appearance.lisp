@@ -118,7 +118,7 @@
                                (setf (aref (t::pixel-image-rgba scene) i)
                                      (aref (t::pixel-image-rgba scene) (1+ i)))))))))))))))
 
-(defun appearance-fixture (test &optional double)
+(defun appearance-fixture (test &optional double (offset 0))
   (let ((image (glyph-test-frame '(24 80))))
     (labels ((draw (row text)
                (loop for c across text for col from 1
@@ -133,7 +133,7 @@
                      for y = (* (if tall 2 1) (mod (floor col 4) 4))
                      do (dotimes (i 2)
                           (dotimes (j (if tall 2 1))
-                            (glyph-test-dot image '(8 1) (+ x i) (+ y j)))))))
+                            (glyph-test-dot image '(8 1) (+ x i) (+ y j offset)))))))
       (draw 1 (fourth test))
       (if (eq :download (second test))
           (progn (draw 6 "ASCII: !!!") (draw 8 "Custom: !!!") (draw 10 "Back to ASCII: !!!"))
@@ -166,6 +166,34 @@
              (false (read-frame normal))
              (setf (aref (t::pixel-image-rgba enlarged) 3) 0)
              (false (read-frame enlarged)))))
+
+(define-test tall-letters-use-both-rows
+  :parent appearance
+  (let ((test (second t::*appearance-tests*)))
+    (flet ((measure (frame) (t::appearance-reading test frame '(4 4))))
+      (dolist (offset '(1 2))
+        (let ((shifted (appearance-fixture test t offset)))
+          (is eq :double-size (measure shifted))
+          ;; Lose one of the bottom pixels. Even one clipped stroke matters.
+          (glyph-test-dot shifted '(8 1) 56 (+ offset 5) *glyph-test-background*)
+          (false (measure shifted))))
+      (let ((shifted (appearance-fixture test t 1)))
+        (glyph-test-dot shifted '(8 1) 2 0)
+        (false (measure shifted)))
+      (let* ((frame (appearance-fixture test t 1))
+             (bytes (t::pixel-image-rgba frame))
+             (stride (* 4 4 (t::pixel-image-width frame))))
+        ;; A repeated top half cannot stand in for the bottom.
+        (replace bytes bytes :start1 (* 8 stride) :start2 (* 7 stride) :end2 (* 8 stride))
+        (false (measure frame)))
+      (let ((bg *glyph-test-background*)
+            (normal (glyph-test-frame '(1 1))) (target (glyph-test-frame '(2 2))))
+        (false (t::exact-doubling-p normal target t bg))
+        (glyph-test-dot normal '(1 1) 1 0)
+        (dotimes (i 2)
+          (dotimes (j 2) (glyph-test-dot target '(1 1) (+ 2 i) j)))
+        ;; Perfect enlargement confined to one row does not join two halves.
+        (false (t::exact-doubling-p normal target t bg))))))
 
 (define-test letter-scene-has-an-independent-control
   :parent appearance
