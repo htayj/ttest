@@ -518,7 +518,7 @@
    :sha256 "261c417a4eed2f5f3437ad4b53795bec7c913e35b855d6107385fc17b1f817d4"
    :class :cadr-live-files-only :routes ("cadr:live_files"))
   ("tests/script-harnesses.sh"
-   :sha256 "188bcfae0bca9e21f71393f1e5525e994514533a218e019d7c105470fa80ce4f"
+   :sha256 "c1f00dc1950184098362343912b4377634ee8c1b79e12607df28c622fecf602d"
    :class :cadr-live-files-only :routes ("cadr:live_files"))
   ("tests/serve-peer.py"
    :sha256 "c8f64eca5861d41ca010227e175718710025263ef4880fbaf8507e05d2296834"

@@ -17,6 +17,7 @@ def pages_budget():
 
 
 SITE_BYTE_LIMIT = pages_budget()["site-bytes"]
+NEW_MEDIA_BYTE_LIMIT = 100 * 1024 * 1024
 
 
 def git(root, *args, data=None):
@@ -96,8 +97,20 @@ def inventory(root, site=None, baseline_file=None):
             "projected_pack_bytes": pack_bytes + pack_growth if pack_bytes is not None else None,
             "projection_method": "independent zlib objects plus pack/index framing; no delta compression; estimate, not a git repack measurement",
             "site_bytes": site_bytes, "oversized_files": oversized,
-            "new_media_budget_ok": new_unique <= 100 * 1024 * 1024,
+            "new_media_budget_ok": new_unique <= NEW_MEDIA_BYTE_LIMIT,
             "site_budget_ok": site_bytes <= SITE_BYTE_LIMIT if site_bytes is not None else None}
+
+
+def storage_problems(result):
+    if not result["new_media_budget_ok"]:
+        yield (f'{result["new_unique_bytes"]} new media bytes since {result["baseline"]} '
+               f'exceed the {NEW_MEDIA_BYTE_LIMIT} byte limit')
+    if result["site_bytes"] is None:
+        yield "site measurement is required"
+    elif not result["site_budget_ok"]:
+        yield f'{result["site_bytes"]} site bytes exceed the {SITE_BYTE_LIMIT} byte limit'
+    for path in result["oversized_files"]:
+        yield f'{path} exceeds the {LIMITS[pathlib.Path(path).suffix.lower()]} byte file limit'
 
 
 def main():
@@ -122,9 +135,10 @@ def main():
         args.out.write_text(text, encoding="utf-8")
     else:
         print(text, end="")
-    if args.check and (not result["new_media_budget_ok"] or
-                       result["site_budget_ok"] is not True or result["oversized_files"]):
-        parser.exit(1, "storage admission failed (site measurement is required)\n")
+    if args.check:
+        problems = list(storage_problems(result))
+        if problems:
+            parser.exit(1, "storage admission failed\n" + "\n".join(problems) + "\n")
 
 
 if __name__ == "__main__":
