@@ -9,6 +9,7 @@
             ascii-grid letters)
 (defvar *cursor-view* nil)
 (defvar *screen-origin* nil)
+(defvar *line-erase-view* nil)
 
 (defparameter *relative-report* "dec-vt100/reports/cpr-honours-origin-mode")
 
@@ -243,7 +244,7 @@
          (equal '(10 20) (getf environment :cell-size))
          (glyph-ready-environment-p session '(24 80) (glyph-capture-environment environment config)))))
 
-(defun selected-cursor-view (session entry cap probe environment config e2e &optional screen-origin)
+(defun selected-cursor-view (session entry cap probe environment config e2e &optional screen-origin line-erase)
   (let* ((case (first (resolved-tests entry))) (size (getf environment :cell-size))
          (crop (getf environment :crop)) (terminal (getf environment :terminal))
          (firmware (eq :vt100 terminal))
@@ -269,7 +270,7 @@
                         (eq :m3-static (getf config :render-profile))))
                ;; Kitty already reports the absolute cursor over its socket.
                ;; Only its compressed tabs need the picture.
-               (or printer deletion graphics tabs screen-origin
+               (or printer deletion graphics tabs screen-origin line-erase
                    (and (not (eq terminal :kitty)) (cursor-view-steps-p (case-steps case))))
                (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)
                (equal '(24 80) (getf probe :geometry)) (equal '(24 80) (getf environment :geometry))
@@ -319,6 +320,76 @@
     (dotimes (i 1920 tiles)
       (let ((cell (list (1+ (floor i 80)) (1+ (mod i 80)))))
         (setf (svref tiles i) (pixel-image-rgba (cell-window-pixels image (glyph-cell-window cell) size)))))))
+
+;; On xterm 412 a cursor position report can say column 80 on a
+;; double-width row. GetLineDblCS still controls the width of the
+;; cursor block (ptyx.h, LineCharSet and LineCursorX, charproc.c,
+;; ShowCursor). Observe the row flag changing in this very test.
+;; Never use the report alone as proof of a change of line size.
+(defun line-erase-test-p (test)
+  (let ((steps (case-steps test)))
+    (and (equal (case-behaviour-id test) "dec-vt100/lines/erase-restores-single-width")
+         (null (ttest-case-setup test)) (null (ttest-case-restore test))
+         (case (ttest-case-slug test)
+           ((:ed-two :ed-zero-from-above)
+            (equal steps
+                   (list (append '(:send (:csi "5;1" #\H) (:esc "#6"))
+                                 (if (eq :ed-two (ttest-case-slug test))
+                                     '((:csi "2" #\J))
+                                     '((:csi "4;1" #\H) (:csi "0" #\J)))
+                                 '((:csi "5;999" #\H)))
+                         '(:expect-cursor 5 (:cols)))))
+           (:demo
+            (and (equal (subseq steps 0 (min 2 (length steps)))
+                        '((:send (:csi "2" #\J) (:csi "" #\H))
+                          (:send (:csi "5;1" #\H) (:esc "#6") (:text "this was a wide line") (:csi "2" #\J))))
+                 (equal (nthcdr 3 steps)
+                        '((:send (:csi "5;999" #\H)) (:expect-cursor 5 80)
+                          (:send (:text "Z") (:csi "8;1" #\H)) (:snapshot)))
+                 (let ((drawing (third steps)))
+                   (and (eq (first drawing) :send) (= 9 (length drawing))
+                        (loop for (cup text) on (rest drawing) by #'cddr
+                              for position in '("1;1" "3;1" "4;1" "5;1")
+                              always (and (equal cup (list :csi position #\H))
+                                          (eq (first text) :text) (= 2 (length text))
+                                          (print-readable-text-p (second text)) (< (length (second text)) 80)))
+                        (equal (car (last drawing)) '(:text "ordinary again"))))))))))
+
+(defun xterm-line-erase-p (entry probe environment config e2e)
+  (let ((pin (second (assoc :xterm *link-pins*)))
+        (package (getf (getf config :render-policy) :terminal-package)))
+    (and (eq :xterm (getf environment :terminal)) (eq :xterm (getf config :terminal))
+         (equal "XTerm(412)" (getf probe :xtversion)) (not (getf probe :max-level))
+         (equal pin (getf environment :package-store)) (equal pin (getf package :store))
+         (equal '(10 19) (getf environment :cell-size))
+         (equal '(0 0 800 456) (getf environment :crop))
+         (eql 1 (getf e2e :schema)) (not (getf e2e :session-cases))
+         (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
+         (equal '(24 80) (getf (getf e2e :startup) :geometry))
+         (line-erase-test-p (first (resolved-tests entry))))))
+
+(defun line-erase-frame-p (image phase demo)
+  ;; All three readings use the very same empty cell background and
+  ;; solid cursor colours. The example writes a caption after the erase.
+  (let ((size '(10 19)))
+    (flet ((solid (r c end-row end-col &optional filled)
+             (background-only-p
+              (cell-window-pixels image (list :cells r c end-row end-col) size)
+              (if filled '(255 255 255 255) '(0 0 0 255)))))
+      (and (glyph-grid-image-p image '(24 80) size)
+           (solid 6 1 24 80)
+           (if (and demo (eq phase :line-edge)) (solid 2 1 2 80) (solid 1 1 4 80))
+           (ecase phase
+             (:line-normal (and (solid 5 1 5 1 t) (solid 5 2 5 80)))
+             (:line-wide (and (solid 5 1 5 2 t) (solid 5 3 5 80)))
+             (:line-edge (and (solid 5 (if demo 15 1) 5 79) (solid 5 80 5 80 t))))))))
+
+(defun read-line-erase-frame (view phase demo)
+  (multiple-value-bind (ok reason)
+      (call-with-native-readback
+       (lambda () (line-erase-frame-p (cursor-view-snapshot view phase) phase demo)))
+    (if ok (push phase (cursor-view-reference view))
+        (setf (cursor-view-problem view) (or reason phase)))))
 
 ;; Rio 0.5.28 sorts OSC 8 spans in row order and gives each a label
 ;; (HintState::update_matches, generate_labels). A label replaces the

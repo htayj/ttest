@@ -303,6 +303,8 @@ Xterm can draw the larger letters directly from the font outlines. In the 10 × 
 
 For the two xterm examples that restore normal width, each launch also records row 5 immediately before the change. The letters BIG or WIDE must match the double-width font with the cursor just beyond them. After the change the reader checks BIG, the gaps and the Z written at column 30. A normal Z occupies one cell there. A double-width Z occupies screen columns 59 and 60. Both letters and position must agree on the width. Without the initial wide line the result stays inconclusive.
 
+The separate ED cursor tests on xterm 412 can check line width even if the double-width cursor report failed. In this build, the stored line flag controls how xterm draws the cursor. A fresh window must show one filled cell on an empty row 5, then two filled cells at the same position immediately after DECDWL. After ED and the jump to column 999, a single cursor cell must occupy column 80. The test still checks the original cursor report. If any picture or the fenced reply is missing or ambiguous, the failed prerequisite still blocks the test. A successful erase leaves the original failure of DECDWL on record.
+
 For the downloaded hollow box, seeing the same exclamation mark with a gap above its dot before, during and after the change disproves the requested shape. An unfamiliar shape stays inconclusive.
 
 These measurements appear in the comparisons and scorecards. The original captures and their status against a separately approved regression picture stay intact.

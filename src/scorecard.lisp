@@ -1323,6 +1323,9 @@
     (:cursor-letter "cursor on A")
     (:cursor-ink "cursor on a printed character")
     (:cursor-cleared "cleared screen")
+    (:line-normal "one cursor cell before changing the line width")
+    (:line-wide "two cursor cells before erasing the line")
+    (:line-edge "cursor at the right edge after erasure")
     (:cursor-visible "cursor between the brackets before the hide request")
     (:wide-line "double-width line before restoring normal width")
     (:letter-scene "letter size before the control")
@@ -2021,7 +2024,7 @@
     ((nil) nil)
     (t (format nil "found by ~(~A~)" source))))
 
-(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text
+(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text :line-width
                                    :native-sgr :exit-grid :text-graphics :text-accent :absolute-cursor :print-encoding :print-protection :printer-grid :policy :max-level))
 
 (defun probe-route-plist (probe)
@@ -2189,6 +2192,8 @@
                      "For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.")
                    (when (eq :ascii (getf probe :printer-grid))
                      "To check the screen independently while testing the printer, ttest records each printable ASCII character on that terminal. Every cell must match its reference in two stable pictures. The separate printer sink records the printed bytes.")
+                   (when (eq :xterm-412 (getf probe :line-width))
+                     "On xterm 412, the cursor block follows the stored line width even when the reported column does not. Three pictures show the width changing on row 5. The original cursor report is checked separately.")
                    (case (getf probe :absolute-cursor)
                      (:graphics
                       "When a graphics query goes unanswered but the screen changes, ttest checks whether the terminal printed the commands. It matches the query ID and placement command against characters measured in the same window.")

@@ -2063,6 +2063,20 @@
               (equalp #() (fenced-report-bytes (make-result :io (nthcdr (1+ start) io))
                                                 (env-probe env) query))))))
 
+(defun perform-line-erase-step (session step env view demo)
+  ;; Split the authored send only at command boundaries. The observer
+  ;; asks for DA1, never an extra cursor report or cursor movement.
+  (cond ((and (eq (first step) :send) (equal (third step) '(:esc "#6")))
+         (perform-step session (list :send (second step)) env)
+         (read-line-erase-frame view :line-normal demo)
+         (perform-step session (list :send (third step)) env)
+         (read-line-erase-frame view :line-wide demo)
+         (perform-step session (cons :send (cdddr step)) env))
+        ((eq (first step) :expect-cursor)
+         (multiple-value-prog1 (perform-step session step env)
+           (read-line-erase-frame view :line-edge demo)))
+        (t (perform-step session step env))))
+
 (defun perform-steps (session steps geometry required &optional case
                       (env (default-step-env session geometry required (list :geometry geometry))))
   (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes reference
@@ -2112,7 +2126,9 @@
                         (setf evidence (append evidence items))))
                      ((not decided)
                       (multiple-value-bind (step-outcome step-observed step-expected step-note step-tier route)
-                          (perform-step session test-step env)
+                          (if *line-erase-view*
+                              (perform-line-erase-step session test-step env *line-erase-view* (demo-case-p case))
+                              (perform-step session test-step env))
                         (when (or step-expected (not (eq :pass step-outcome)))
                           (setf conformance-p t))
                         (when route
@@ -2913,6 +2929,31 @@
                  (result-note result) (assumption-note assumed outcome))))
     (values (list result) after)))
 
+(defun line-erase-verdict (view result probe assumed)
+  (let ((seen (result-observed result)))
+    (cond ((or (result-leaked result) (eq :error (result-outcome result))))
+          ((and (not (cursor-view-problem view))
+                (equal '(:line-edge :line-wide :line-normal) (cursor-view-reference view))
+                (equal '(:cursor 5 80) (result-expected result))
+                (eq :cursor (first seen)) (= 3 (length seen))
+                (every (lambda (n) (typep n '(integer 1 *))) (rest seen))
+                (eq (if (equal seen (result-expected result)) :pass :fail) (result-outcome result))
+                (equalp (encode-form (list :csi (format nil "~D;~D" (second seen) (third seen)) #\R))
+                        (fenced-report-bytes result probe *cpr-request*)))
+           (setf (result-tier result) 2
+                 (result-conformance result) (list :outcome (result-outcome result) :tier 2)
+                 (result-note result)
+                 (join-notes (list (result-note result)
+                                   "On row 5 the cursor grew from one cell to two before erasure. After erasure it filled one cell at column 80. The separate width report test failed."))))
+          (t
+           (setf (result-outcome result) :unobservable
+                 (result-conformance result) '(:outcome :unobservable :tier 1)
+                 (result-tier result) 1
+                 (result-unobservable-reason result) (blocked-reason assumed :fail)
+                 (result-expected result) nil (result-observed result) nil
+                 (result-note result) (assumption-note assumed :fail))))
+    result))
+
 (defun run-blocked-behaviour (session entry probe assumed outcome &key selected)
   ;; Page memory, for example, can be ruled out by DECRQM even on a
   ;; terminal whose extended cursor report lacks the page number. Never
@@ -3240,9 +3281,21 @@
            (unmet (find-if (lambda (id) (let ((outcome (gethash id outcomes)))
                                            (not (or (eq :pass outcome) (measured-without-report-p id outcome)))))
                           (behaviour-assumes behaviour)))
+           (*line-erase-view*
+             (and (equal unmet "dec-vt100/lines/decdwl-halves-line-width")
+                  (eq :fail (gethash unmet outcomes))
+                  (eq :pass (gethash "ecma-48/reports/cpr-reply" outcomes))
+                  (equal (behaviour-assumes behaviour) (list "ecma-48/reports/cpr-reply" unmet))
+                  (not initial-probe) (not *cursor-view*) (getf probe :da1)
+                  (xterm-line-erase-p entry probe environment semantic-config e2e)
+                  (selected-cursor-view session entry max-level probe environment semantic-config e2e nil t)))
            (results (cond ((not unmet)
                            (run-behaviour session entry probe outcomes
                                           (resolve-subject-version catalog subject) subject))
+                          (*line-erase-view*
+                           (list (line-erase-verdict *line-erase-view*
+                                                     (reset-then-run-case session (first (resolved-tests entry)) probe t nil)
+                                                     probe unmet)))
                           ((and (not initial-probe) (not max-level) (eql 1 (getf e2e :schema))
                                 (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
                                 (not (getf e2e :session-cases))
@@ -3265,6 +3318,7 @@
               for result = (find (ttest-case-id case) results :key #'result-test-id :test #'equal)
               when result do (check-glyph-demo-picture case result)))
       (let ((frames (cond (*cursor-view* (reverse (cursor-view-frames *cursor-view*)))
+                          (*line-erase-view* (reverse (cursor-view-frames *line-erase-view*)))
                           (*link-hint-view* (reverse (cursor-view-frames *link-hint-view*)))
                           (*style-chart-view* (reverse (cursor-view-frames *style-chart-view*)))
                           (*xterm-print-view* (reverse (cursor-view-frames *xterm-print-view*)))
@@ -3292,6 +3346,8 @@
                                (when (eq :xterm (first *selected-text-observer*))
                                  (list :print-encoding (fifth *selected-text-observer*)))
                                (when *xterm-protection-session* '(:print-protection :xterm-412))
+                               (when (and *line-erase-view* (member (result-outcome (first results)) '(:pass :fail)))
+                                 '(:line-width :xterm-412))
                                (when *native-absolute-cursor* (list :absolute-cursor *native-absolute-cursor*))
                                (when (and *cursor-view* (cursor-view-reference *cursor-view*))
                                  (cond ((rgb-placement-case-p case-id) '(:absolute-cursor :graphics))

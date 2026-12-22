@@ -1003,6 +1003,9 @@
                         ("xterm" "cursor-grid-wide-1" :wide-line)
                         ("st" "cursor-grid-ink-3" :cursor-ink)
                         ("xterm-102" "cursor-grid-cleared-3" :cursor-cleared)
+                        ("xterm" "cursor-grid-line-normal-1" :line-normal)
+                        ("xterm" "cursor-grid-line-wide-2" :line-wide)
+                        ("xterm" "cursor-grid-line-edge-3" :line-edge)
                         ("common-term" "cursor-grid-before-4" :cursor-before)
                         ("alacritty" "cursor-grid-after-5" :cursor-after)))
         (destructuring-bind (subject name role) sample
