@@ -259,6 +259,29 @@
                 collect (cons (enough-namestring path directory) (t::read-octets path)))
         #'string< :key #'car))
 
+(define-test site-writes-checked-utf8
+  :parent "site"
+  (with-results-directory (root)
+    (with-results-directory (sites)
+      (let* ((catalog (report-catalog))
+             (site (merge-pathnames "first/" sites))
+             (t::*read-memo* (t::make-read-memo)))
+        (site-fixture root catalog)
+        (multiple-value-bind (pages media revision) (t::write-site catalog root site)
+          (is = 0 (hash-table-count (t::read-memo-runs t::*read-memo*)))
+          (let* ((text (t::site-contents catalog root revision))
+                 (written (site-tree-contents site))
+                 (bytes (loop for (nil . contents) in written sum (length contents))))
+            (is equal pages (mapcar #'car text))
+            (is = (length written) (+ (length pages) (length media)))
+            (loop for (path . html) in text
+                  do (is equalp (t::utf8-octets html) (cdr (assoc path written :test #'equal)) "~A" path))
+            (let ((t::*site-byte-limit* (1- bytes))
+                  (previous (merge-pathnames "cards/previous.html" site)))
+              (t::write-text-file previous "previous")
+              (fail (t::write-site catalog root site) error)
+              (true (probe-file previous)))))))))
+
 (define-test site-compare-pages-pass-the-link-inventory
   :parent "site"
   (with-results-directory (root)
