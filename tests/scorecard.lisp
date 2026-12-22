@@ -631,6 +631,10 @@
         (dolist (label '("both origin mode" "Mode reports and jumps" "previously printed cell"
                          "invalid region" "same column count" "Markers in the test window" "Three VT52 cursor jumps"))
           (true (search label controls))))
+      (let ((marked (markdown-with :kitty-erase-rows '(3 4))))
+        (true (search "rows checked for erased spaces in Kitty" marked))
+        (true (search "Only spaces actually returned" marked))
+        (false (search "Only spaces actually returned" (markdown-with))))
       (let ((printed (markdown-with :decrqcra :unanswered
                                     :print '(:calibrated :format :attributed
                                              :attributes (:bold :underline :blink :reverse :invisible)
