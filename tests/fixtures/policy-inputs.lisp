@@ -362,7 +362,7 @@
    :sha256 "5f33ebe7305343e51d40098abdc08404bd18b183535bacbe8217fd67e7cb127d"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/link-readback.lisp"
-   :sha256 "e9d5497e2014bddbc9626fd35d57f6dc716e14478077a56a38b3e8c8118ba4f6"
+   :sha256 "a0b5064cbe7d6a067fdd043f9ba33ba0958275ddb35b5e9fad8b965fc6ad1466"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "x11:static-union"))
   ("src/cursor-readback.lisp"
    :sha256 "7cc5f420746c6df53f4c8a5fc6caaa51ea37e745dfbb6ba140b28eb348ee4a71"
@@ -371,7 +371,7 @@
    :sha256 "9d8fad7673a6fe8693a69dd91bf42fd3142594c5f66a468ee31fdfeba586da60"
    :class :explicit :routes ("dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "x11:static-union"))
   ("src/native-sgr.lisp"
-   :sha256 "d9f66e8ab0ff449473d7d820df7f76bb7bd4d9f46d13b10ee7100b96ff1cbf02"
+   :sha256 "b7dbc12f564524a022eefb4dd53151db3f684c96d746eab821accb96f1b19061"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static" "dump:m4-glyph" "foot" "x11:static-union"))
   ("src/style-chart.lisp"
    :sha256 "5432880a664da6f6e6f7a4d748041f66a2bcf667a6ee9e524cda3278673ab731"
@@ -389,7 +389,7 @@
    :sha256 "e0b56af05463e1c7f040de020b50bb08cdac058148ebce82ae27976ac2700c9e"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/runner.lisp"
-   :sha256 "99c882feccac86db2a7f94b9aa5c177dde801bb1c3cac5a8eb9d489b97a862a1"
+   :sha256 "ac26cfc12f428f256259ec7b7391769fdfd33b71e717fa813976f7d4aa9e90a3"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/serve.lisp"
    :sha256 "de00ca85cd2cdb612d12bf7772d541a3a48d928dc5b05d4bade7621e00cf19b6"

@@ -5,10 +5,12 @@
                 show-observation-arguments-p vt100-grid-frame vt100-style-grid tab-selection-view read-tab-selection
                 xterm-print-encoding parse-xterm-graphics-print calibrate-xterm-view xterm-verified-print
                 printer-screen-letters ascii-screen-view cursor-screen-reading hint-link-reading
-                chart-style-grid))
+                chart-style-grid kitty-erase-grid))
 
 (defvar *xterm-print-view* nil)
 (defvar *native-sgr-probe* nil)
+(defvar *kitty-erase-rows* nil)
+(defvar *kitty-erase-read* nil)
 (defvar *style-chart-view* nil)
 (defvar *style-chart-clauses* nil)
 (defvar *selected-link-observer* nil)
@@ -1347,6 +1349,7 @@
                               (vt100-style-grid session (list row col)))
                              (*vt100-grid-proof* (vt100-grid-frame session (list row col)))
                              ((eq :acute (fifth *selected-text-observer*)) (read-accent-screen session row col))
+                             (*kitty-erase-rows* (kitty-erase-grid session (list row col)))
                              ((native-sgr-observer-p) (native-sgr-dump session :read))
                              (t (native-text-dump session :read)))))
              (unless (or (grid-cursor grid) (eq :kitty (first *selected-text-observer*)))

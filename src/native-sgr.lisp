@@ -365,7 +365,75 @@
 (defun native-sgr-calibration-cells (terminal)
   (ecase terminal
     ((:common-term :wezterm) *pane-calibration-cells*)
-    ((:kitty :urxvt) *four-style-calibration-cells*)))
+    ((:kitty :urxvt)
+     (if (and (eq terminal :kitty) *kitty-erase-rows*)
+         ;; Before examining an erased space, distinguish adjacent
+         ;; reversed spaces from plain ones in this very window.
+         (append *four-style-calibration-cells*
+                 '((" " "7") (" " "7") (" " nil) (" " "1") (" " "4") (" " "5") (" " nil)))
+         *four-style-calibration-cells*))))
+
+(defun selected-kitty-erase-rows (entry e2e)
+  ;; Extending a row is safe only after the last stimulus, with no
+  ;; further screen assertions. The normal pin and socket checks have
+  ;; already run in selected-text-observer.
+  (let* ((test (first (resolved-tests entry))) (slug (and test (ttest-case-slug test)))
+         (check (list :expect-grid '(:cell 3 2 "B") '(:cell 3 3 " " :attrs ())
+                      (if (eq slug :el) '(:cell 3 4 " " :attrs ()) '(:cell 4 1 " " :attrs ())))))
+    (when (and (eq :kitty (first *selected-text-observer*)) (native-sgr-observer-p)
+               (eql 1 (getf e2e :schema)) (getf e2e :source-hash) (getf e2e :plan-hash)
+               (getf e2e :launch-sha256) (not (getf e2e :session-cases))
+               test (not (rest (resolved-tests entry))) (not (resolved-context entry))
+               (not (ttest-case-setup test)) (not (ttest-case-restore test))
+               (equal "dec-vt100/sgr/erase-leaves-cells-unattributed" (case-behaviour-id test))
+               (member slug '(:el :ed))
+               (equal (case-steps test)
+                      (list (list :send '(:csi "3;1" #\H) '(:text "ABCDEF") '(:csi "3;3" #\H)
+                                  '(:csi "7" #\m) (list :csi "0" (if (eq slug :el) #\K #\J)) '(:csi "0" #\m))
+                            (list :via (list :checksum check) (list :grid-attributes check)))))
+      (if (eq slug :el) '(3) '(3 4)))))
+
+(defun kitty-erase-copy-p (before after marks)
+  ;; The formatted copy omits trailing erased cells even when they
+  ;; carry attributes. Only a literal space *emitted* by the terminal
+  ;; can acquire a style. Never infer it from padding or background.
+  (and (equal '(3 3) (grid-cursor before)) (equal '(3 3) (grid-cursor after))
+       (member (mapcar #'car marks) '((3) (3 4)) :test #'equal)
+       (loop for row from 1 to 24
+             for old = (svref (grid-attributes before) (1- row))
+             for new = (svref (grid-attributes after) (1- row))
+             for tag = (cdr (assoc row marks))
+             always
+             (and (if tag
+                      (and (<= (length old) 48) (= 16 (length tag)) (= 64 (length new))
+                           (every #'equal old (subseq new 0 (length old)))
+                           (every #'null (subseq new 48)))
+                      (and (= (length old) (length new)) (every #'equal old new)))
+                  (loop for col from 1 to 80
+                        for was = (grid-cell before row col)
+                        for now = (grid-cell after row col)
+                        always (if (and tag (<= 49 col 64))
+                                   (and (equal was " ") (equal now (string (char tag (- col 49)))))
+                                   (equal was now)))))))
+
+(defun kitty-erase-grid (session cursor)
+  (let ((before (native-sgr-dump session :read))
+        (marks (loop for row in *kitty-erase-rows* collect (cons row (print-nonce)))))
+    (unless (and (equal '(3 3) cursor) (equal cursor (grid-cursor before))
+                 (every (lambda (row) (<= (length (svref (grid-attributes before) (1- row))) 48))
+                        *kitty-erase-rows*))
+      (grid-readback-fail "unexpected cursor or occupied marker position before the Kitty erase check"))
+    (unwind-protect
+         (loop for (row . tag) in marks
+               do (session-send session (list :csi (format nil "~D;49" row) #\H) (list :text tag)))
+      (session-send session '(:csi "3;3" #\H)))
+    (unless (equal cursor (multiple-value-list (session-cpr session)))
+      (grid-readback-fail "cursor moved during the Kitty erase check"))
+    (let ((after (native-sgr-dump session :interior-spaces)))
+      (unless (kitty-erase-copy-p before after marks)
+        (grid-readback-fail "Kitty did not return the complete marked rows with the original cells intact"))
+      (setf *kitty-erase-read* t)
+      after)))
 
 (defun native-sgr-expected-state (table nonce)
   (multiple-value-bind (texts styles) (pane-calibration-expected table 24 80)

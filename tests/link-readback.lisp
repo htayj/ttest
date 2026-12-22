@@ -2024,6 +2024,16 @@
                         (setf cell (cons #\Space #x80) bits #x80))
                        ((and (eq fault :reversed-erase) (= index 4) (= row 3) (>= col 3))
                         (setf bits #x20))
+                       ((and (eq fault :reverse-interior) (= index 5) (= row 3) (<= 3 col 48))
+                        (setf bits #x20))
+                       ((and (eq fault :reverse-next-row) (= index 5) (= row 4) (<= col 48))
+                        (setf bits #x20))
+                       ((and (eq fault :lost-marker) (= index 5) (= row 3) (>= col 49))
+                        (setf cell nil ch #\Space bits 0))
+                       ((and (eq fault :changed-prefix) (= index 5) (= row 3) (= col 2))
+                        (setf bits #x80))
+                       ((and (eq fault :dropped-space-style) (= index 1) (= row 1) (= col 10))
+                        (setf bits 0))
                        ((and (eq fault :unreset-b) (= index 4) (= row 5) (= col 11))
                         (setf bits #x80)))
                  (values cell ch bits))))
@@ -2079,7 +2089,7 @@
                     (when (eq terminal :urxvt) "fedcba9876543210"))
           (setf (link-fixture-previous session) raw))))))
 
-(defun selected-sgr-run (terminal standard-id case-id &key fault subject-name)
+(defun selected-sgr-run (terminal standard-id case-id &key fault subject-name (e2e '(:source-hash "test")))
   (let* ((subject (or subject-name (string-downcase (symbol-name terminal))))
          (store (second (assoc terminal t::*link-pins*)))
          (catalog (or *pane-catalog* (setf *pane-catalog* (t::load-catalog (t::system-root)))))
@@ -2093,13 +2103,43 @@
                catalog subject standard-id session case-id
                :include-draft t :prerequisite-outcomes assumed
                :run-id "2026-12-20T000000Z-f1f1" :catalog-rev "test" :nixpkgs "test"
-               :e2e '(:source-hash "test")
+               :e2e e2e
                :environment (list :terminal terminal :render-profile :m3-static :package-store store)
                :semantic-config (case terminal
                                   (:kitty '(:terminal-flags (:remote-control :socket-only)))
                                   (:urxvt (unless (eq fault :missing-reader)
                                             '(:terminal-flags (:perl-extensions (:ttest-attributes)))))))
               (text-fixture-reads session)))))
+
+(define-test kitty-erase-copy :parent runner
+  (let ((plan '(:schema 1 :source-hash "test" :plan-hash "test" :launch-sha256 "test")))
+    (flet ((trial (slug outcome count &optional fault (e2e plan))
+             (multiple-value-bind (run reads)
+                 (selected-sgr-run :kitty "dec-vt100"
+                                   (concatenate 'string "dec-vt100/sgr/erase-leaves-cells-unattributed#" slug)
+                                   :fault fault :e2e e2e)
+               (let* ((result (first (t::run-results run)))
+                      (rows (getf (t::run-probe run) :kitty-erase-rows)))
+                 (is eq outcome (t::result-outcome result))
+                 (is = count reads)
+                 (if (eq :unobservable outcome)
+                     (false rows)
+                     (progn
+                       (is equal (if (equal slug "el") '(3) '(3 4)) rows)
+                       (true (search "column 49" (t::result-note result)))
+                       (is equal '(:cell 3 2 "B" :attrs ()) (second (t::result-expected result)))
+                       (is equal '(:challenge :negative-control :cleared :read :interior-spaces)
+                           (loop for item in (t::result-io result) for data = (getf item :data)
+                                 when (eq :native-sgr (first data)) collect (getf data :phase)))))))))
+      (dolist (slug '("el" "ed"))
+        (trial slug :pass 5)
+        (trial slug :fail 5 :reverse-interior)
+        (trial slug :unobservable 5 :lost-marker)
+        (trial slug :unobservable 5 :changed-prefix)
+        (trial slug :unobservable 1 :dropped-space-style)
+        (trial slug :unobservable 4 nil (list* :session-cases 2 plan))
+        (trial slug :unobservable 4 nil '(:source-hash "test")))
+      (trial "ed" :fail 5 :reverse-next-row))))
 
 (define-test native-sgr-selected-cases :parent runner
   (dolist (spec '((:kitty "kitty") (:wezterm "wezterm") (:wezterm "wezterm-kitty-keyboard") (:urxvt "urxvt")))
