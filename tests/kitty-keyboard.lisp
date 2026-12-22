@@ -249,6 +249,42 @@
         (kitty-allowed :f3 :origin nil :terminfo receipt :modifiers '(:shift)))
     (is equal '((27 91 53 55 52 48 51 59 53 117)) (kitty-allowed :kp-4 :modifiers '(:control)))))
 
+(define-test kitty-keyboard-unnamed-function-modifiers
+  (let* ((caps '(("kf5" 27 91 49 53 126) ("kf17" 27 91 49 53 59 50 126)
+                 ("kf29" 27 91 49 53 59 53 126) ("kf41" 27 91 49 53 59 54 126)
+                 ("kf53" 27 91 49 53 59 51 126)))
+         (record (list :schema 2 :status :captured :capabilities caps))
+         (check '(:expect-input (:kitty-tap :f5 0 (:control :alt))))
+         (receipt (list :row-check (second check) :outcome :unobservable :actual #(27 91 49 53 59 55 126)
+                        :timeout-ms 1000 :quiet-ms 100 :max-bytes 65536)))
+    (is equal '((27 91 49 53 59 52 126)) (kitty-allowed :f5 :origin nil :terminfo record :modifiers '(:shift :alt)))
+    (is equal '((27 91 49 53 59 55 126)) (kitty-allowed :f5 :origin nil :terminfo record :modifiers '(:control :alt)))
+    (is eq :legacy-modifier (getf (t::kitty-key-event :f5 :origin nil :terminfo record
+                                                      :modifiers '(:control :alt)) :terminfo))
+    (false (t::row-check-measured-p check receipt :terminfo record))
+    (setf (getf receipt :outcome) :pass)
+    (true (t::row-check-measured-p check receipt :terminfo record))
+    (dolist (missing caps)
+      (false (t::row-check-measured-p check receipt :terminfo
+                                      (list* :capabilities (remove missing caps) record))))
+    (false (t::row-check-measured-p check receipt :terminfo (list* :schema 1 record)))
+    (false (t::row-check-measured-p check receipt :terminfo (list* :status :unavailable record)))
+    (false (t::row-check-measured-p check receipt :terminfo
+                                    (list* :capabilities (cons '("kf41" 27 91 51 49 126) caps) record))))
+  (flet ((family (number final)
+           (list :schema 2 :status :captured
+                 :capabilities
+                 (cons (list (format nil "kf~D" number) 27 79 final)
+                       (loop for offset in '(12 24 36 48 60) for modifier in '(50 53 54 51 52)
+                             collect (list (format nil "kf~D" (+ number offset)) 27 91 49 59 modifier final))))))
+    (let ((f1 (family 1 80)) (f3 (family 3 82)))
+      (is equal '(27 91 49 59 55 80) (t::kitty-unnamed-function-bytes :f1 6 f1))
+      (false (t::kitty-unnamed-function-bytes :f1 3 f1))
+      (false (t::kitty-unnamed-function-bytes :f3 6 f3))
+      (is equal '((27 91 49 59 52 82))
+          (kitty-allowed :f3 :origin nil :modifiers '(:shift :alt) :terminfo f3))
+      (false (kitty-allowed :f3 :origin nil :modifiers '(:control :alt) :terminfo f3)))))
+
 (define-test kitty-keyboard-receipt-failures
   (is equal '("rxvt-unicode" "rxvt-unicode-256color")
       (cdr (assoc :urxvt t::*e2e-keyboard-terminfo*)))

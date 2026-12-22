@@ -161,6 +161,25 @@
              (eq :captured (getf receipt :status)))
     (cdr (assoc name (getf receipt :capabilities) :test #'equal))))
 
+(defun kitty-unnamed-function-bytes (key chord receipt)
+  ;; Legacy functional keys, lines 475–496. The numbered capabilities
+  ;; end at kf63, partway through Shift+Alt. Only continue the protocol's
+  ;; modifier rule when the base key and *every* named modified form in
+  ;; this entry demonstrate it. Never fill a hole in a named capability.
+  ;; In particular, a family using CSI 1;m R for F3 fails this condition.
+  (let ((row (assoc key *kitty-legacy-functional*))
+        (form (second (assoc key *kitty-functional-keys*))))
+    (when (and (eql +keyboard-terminfo-schema+ (getf receipt :schema))
+               (member chord '(3 6)) (null (kitty-modified-capability key chord))
+               (member key '(:f1 :f2 :f3 :f4 :f5 :f6 :f7 :f8 :f9 :f10 :f11 :f12))
+               (equal (kitty-receipt-capability receipt (second row)) (kitty-escape-bytes (third row))))
+      (flet ((modified (mask)
+               (kitty-csi-bytes (first form) (second form) mask :press nil nil nil)))
+        (when (loop for mask in '(1 2 3 4 5)
+                    for cap = (kitty-modified-capability key mask)
+                    always (or (not cap) (equal (kitty-receipt-capability receipt cap) (modified mask))))
+          (modified chord))))))
+
 (defun kitty-normal-navigation-bytes (row bytes receipt)
   ;; terminfo(5) specifies the key while smkx is in force. Only undo
   ;; DECCKM for its exact SS3 form and a matched pair of mode switches.
@@ -243,12 +262,13 @@
                      (let* ((forms (if (eq legacy-key :menu) '((29 #\~))
                                        (cdr (assoc legacy-key *kitty-functional-keys*))))
                             (name (kitty-modified-capability legacy-key chord))
-                            (bytes (if origin (kitty-csi-bytes (caar forms) (cadar forms) chord :press nil nil nil)
-                                       (and name (kitty-receipt-capability terminfo name)))))
+                            (bytes (cond (origin (kitty-csi-bytes (caar forms) (cadar forms) chord :press nil nil nil))
+                                         (name (kitty-receipt-capability terminfo name))
+                                         (t (kitty-unnamed-function-bytes legacy-key chord terminfo)))))
                        (cell (when bytes
                                (cons bytes (unless origin (loop for (code final) in (rest forms) collect
                                              (kitty-csi-bytes code final chord :press nil nil nil)))))
-                             :capability (unless origin (or name :unlisted)))))))
+                             :capability (unless origin (or name (and bytes :legacy-modifier) :unlisted)))))))
              (legacy-c0 (legacy-key)
                (let* ((column (position chord *kitty-legacy-chords*))
                       (row (assoc legacy-key *kitty-legacy-c0*))
