@@ -346,7 +346,29 @@
   (list :route :glyph-scaled :executed nil :report-class :absent :decision :unobservable :gate :route-absent
         :note reason))
 
-(defun evaluate-glyph-scaled (plan s0 s1 s2 &key k1 foreground background tofu references cprs lookup
+(defun glyph-scaled-ascii-letters (plan)
+  ;; Include the pre-erase witness as well as the final pictures. None of
+  ;; the capital letters is replaced by a national replacement set.
+  (let ((texts (remove-duplicates (mapcar #'first (glyph-scaled-raster-needs plan)) :test #'equal)))
+    (and texts (every (lambda (s) (and (= 1 (length s)) (char<= #\A (char s 0) #\Z))) texts)
+         (sort texts #'string<))))
+
+(defun glyph-scaled-ascii-references-p (plan samples lookup foreground background)
+  ;; The eight-bit profiles cannot draw Unicode missing-character probes.
+  ;; Require an exact, distinct rendering for every letter in the test.
+  (and samples (equal (mapcar #'car samples) (glyph-scaled-ascii-letters plan))
+       (glyph-distinguishable-p (mapcar #'cdr samples))
+       (loop for (letter . actual) in samples
+             for expected = (glyph-scaled-render-window
+                             '(:cells 1 1 1 1) (list (list 1 :single (list (cons 1 letter))))
+                             (glyph-scaled-plan-cell-size plan) lookup foreground background)
+             always (and expected (not (background-only-p actual background))
+                         (pixel-images-equal-p actual expected)))))
+
+(defun glyph-scaled-letter-hashes (samples)
+  (loop for (text . image) in samples collect (list text (pixels-fingerprint image))))
+
+(defun evaluate-glyph-scaled (plan s0 s1 s2 &key k1 foreground background tofu ascii-references references cprs lookup
                                              park-picture fiducial-picture fiducial-cpr park-cprs epochs)
   (let* ((geometry (glyph-scaled-plan-geometry plan)) (cell-size (glyph-scaled-plan-cell-size plan))
          (columns (second geometry)) (window (glyph-scaled-plan-window plan))
@@ -416,7 +438,9 @@
                      :unperturbed (pixel-images-equal-p (crop s1 window) target)
                      :context (every (lambda (row) (blank-p s2 (band row))) guard-rows)
                      :width (equal cprs (loop for control in controls collect (glyph-scaled-control-cprs plan control)))
-                     :ink (and (= 2 (length tofu))
+                     :ink (and (if (eq tofu :none)
+                                   (glyph-scaled-ascii-references-p plan ascii-references lookup foreground background)
+                                   (= 2 (length tofu)))
                                (every (lambda (control)
                                         (glyph-ink-p (loop for cell in (glyph-scaled-control-cells plan control)
                                                            collect (crop s2 (glyph-cell-window cell)))
@@ -444,7 +468,7 @@
                                    for image = (crop s2 (glyph-cell-window cell))
                                    thereis (some (lambda (sentinel) (and (pixel-image-p sentinel)
                                                                          (pixel-images-equal-p image sentinel)))
-                                                 tofu))))
+                                                 (unless (eq tofu :none) tofu)))))
              (failure (glyph-scaled-gate-failure gates tofu-hit))
              (candidates (unless (member failure '(:parked :fiducial :blank-before :control-destination :unperturbed
                                                    :context :width :ink :raster :control-reference :context-reference))
@@ -459,14 +483,15 @@
              (failure (or failure (unless distinct :distinguishable)))
              (gates (append gates (list :distinguishable distinct)))
              (distances (loop for (label . image) in candidates collect (cons label (differing-pixel-count target image))))
-             (hashes (list :target (pixels-fingerprint target) :s0 (pixels-fingerprint (crop s0 window))
+             (hashes (list* :target (pixels-fingerprint target) :s0 (pixels-fingerprint (crop s0 window))
                            :s1 (pixels-fingerprint (crop s1 window))
                            :k1 (and witness (pixels-fingerprint (crop k1 window)))
                            :controls (loop for row in control-rows collect (pixels-fingerprint (crop s2 (band row))))
                            :candidates (loop for (label . image) in candidates collect (cons label (pixels-fingerprint image)))
                            :markers (mapcar #'pixels-fingerprint
                                             (append (loop for frame in parked-frames collect (crop frame (glyph-cell-window park)))
-                                                    (list (crop s2 (glyph-cell-window fiducial)))))))
+                                                    (list (crop s2 (glyph-cell-window fiducial)))))
+                            (when ascii-references (list :ascii-samples (glyph-scaled-letter-hashes ascii-references)))))
              (common (list :gates gates :class class :distances distances :hashes hashes
                            :control-mismatches control-mismatches)))
         (when failure
@@ -526,6 +551,18 @@
 
 (defun glyph-scaled-class-outcome (observation subject-id test-id)
   (when (and (glyph-scaled-subject-p subject-id) (not (getf observation :fixture))
+             (if (glyph-scaled-eight-bit-p subject-id)
+                 (let ((samples (getf (getf observation :hashes) :ascii-samples)))
+                   (and (consp samples) (proper-list-p samples)
+                        (every (lambda (pair)
+                                 (and (proper-list-p pair) (= (length pair) 2)
+                                      (stringp (first pair)) (= 1 (length (first pair)))
+                                      (char<= #\A (char (first pair) 0) #\Z)
+                                      (sha256-string-p (second pair)))) samples)
+                        (= (length samples)
+                           (length (remove-duplicates samples :key #'first :test #'equal))
+                           (length (remove-duplicates samples :key #'second :test #'equal)))))
+                 (null (getf (getf observation :hashes) :ascii-samples)))
              (eq :decided (getf observation :report-class)))
     (case (getf observation :decision)
       (:pass (and (eq :expected (getf observation :reading)) :pass))

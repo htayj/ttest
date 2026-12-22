@@ -1070,7 +1070,7 @@
     (:visual-unconfirmed . "The picture has not been compared with an approved picture for this terminal.")))
 
 (defparameter *scaled-class-explanation*
-  '("The " (:strong "scaled glyph class") " row counts only the appearance checks on the eight UTF-8 xterm terminals, once per behaviour. Enlargement checks compare the letters with the pinned DejaVu Sans Mono drawn twice as wide, or twice as wide and tall. Restore checks first witness a double-width row and then compare its final letters with the normal-width font and an in-frame control. A match is pixel for pixel in this profile, not a claim about DEC hardware. It never counts as a prerequisite for another behaviour and never supports a behaviour's verified status."))
+  '("The " (:strong "scaled glyph class") " row counts calibrated xterm appearance checks once per behaviour. Enlargement checks compare the letters with the pinned DejaVu Sans Mono drawn twice as wide, or twice as wide and tall. On eight-bit xterm the runner first matches every capital letter to its normal-size reference at two positions. Restore checks first witness a double-width row and then compare its final letters with the normal-width font and an in-frame control. A match describes the pixels in this profile. It never counts as a prerequisite for another behaviour and never supports a behaviour's verified status."))
 
 (defparameter *scaled-class-finding-texts*
   '((:spaced . "Not counted, kept as a finding: the letters sit at double-width positions but are not enlarged. Before this can count, a real capture with xterm using X core bitmap fonts must match the spaced-letter picture. In the core-font probe the character cells had a different size from the pinned profile, so there were no reference pictures for that comparison.")
@@ -1103,7 +1103,9 @@
              (cond ((equal note ":glyph-scaled needs controller screenshots, not a grid")
                     "This check measures letter sizes in a screenshot. The library provides cells without a rendered display.")
                    ((equal note ":glyph-scaled needs one of the eight UTF-8 xterm subjects")
-                    "The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group.")
+                    "This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group.")
+                   ((equal note ":glyph-scaled needs a calibrated xterm profile")
+                    "This size comparison needs a calibrated xterm font and a matching display profile.")
                    ((equal note ":glyph-scaled needs an integral UTF-8 m4-glyph capture profile")
                     "The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture.")
                    (t "This run had no calibrated way to measure the size of the letters."))))

@@ -979,11 +979,9 @@
                         :test #'equal))
            (glyph-admission-oracles (getf environment :reference-encoding) nil (getf environment :color-class) box)))))
 
-(defun glyph-ready-environment-p (session geometry environment)
-  (destructuring-bind (&key render-profile reference-encoding cell-size crop buffer-scale &allow-other-keys) environment
+(defun glyph-capture-geometry-p (session geometry environment)
+  (destructuring-bind (&key render-profile cell-size crop buffer-scale &allow-other-keys) environment
     (and (eq render-profile :m4-glyph)
-         (or (eq reference-encoding :utf-8)
-             (and (eq reference-encoding :dec-vt100) (eq :vt100 (getf environment :terminal))))
          (equal geometry (getf environment :geometry))
          (not (transport-grid (session-transport session)))
          (control-capability-p (session-controller session) :screenshot)
@@ -992,6 +990,11 @@
          (positive-integer-list-p cell-size 2) (proper-list-p crop) (= 4 (length crop))
          (equal (cddr crop) (mapcar #'* cell-size (reverse geometry)))
          (or (null buffer-scale) (eql buffer-scale 1)))))
+
+(defun glyph-ready-environment-p (session geometry environment)
+  (and (or (eq (getf environment :reference-encoding) :utf-8)
+           (and (glyph-vt100-p environment) (eq :vt100 (getf environment :terminal))))
+       (glyph-capture-geometry-p session geometry environment)))
 
 (define-condition glyph-evidence-error (ttest-error) ())
 
@@ -1130,8 +1133,8 @@
                    (error "~S has no width proof" text)))))
       (session-send session '(:csi "?6" #\l) '(:csi "" #\r) '(:csi "?7" #\l))
       (glyph-clear session)
-      (let ((blank (stable "blank")) tofu park-picture marker-picture)
-        (multiple-value-bind (park marker) (funcall prepare blank)
+      (let ((blank (stable "blank")) tofu park-picture marker-picture letters)
+        (multiple-value-bind (park marker samples) (funcall prepare blank)
           (unless (background-only-p blank bg) (error "blank screen contains ink"))
           (unless park (error "no room for clean controls"))
           (apply #'session-send session
@@ -1147,9 +1150,9 @@
             (unless (glyph-addressed-fiducials-p (stable "origin") geometry cell-size cells cprs fg bg :interleave vt100)
               (error "addressed grid origin disagrees")))
           (glyph-clear session)
-          (let ((texts (if vt100
-                           (list "q" "─" "#" "£")
-                           (list "q" "─" "#" "£" (string (code-char #x378)) (string (code-char #xf0000))))))
+          (let ((texts (cond (samples samples)
+                             (vt100 (list "q" "─" "#" "£"))
+                             (t (list "q" "─" "#" "£" (string (code-char #x378)) (string (code-char #xf0000)))))))
             (loop for text in texts for col from 1 do
               (sample text (list 1 col)) (sample text (list 3 (+ col 1))))
             (let* ((frame (stable "invariance"))
@@ -1157,10 +1160,13 @@
               (unless (loop for picture in pictures for col from 2
                             always (pixel-images-equal-p picture (crop frame (list 3 col))))
                 (error "row or column changes glyph ink"))
-              (setf tofu (if vt100 :none (nthcdr 4 pictures)))
-              (unless (and (glyph-ink-p (subseq pictures 0 4) bg tofu)
-                           (glyph-distinguishable-p (subseq pictures 0 2))
-                           (glyph-distinguishable-p (subseq pictures 2 4)))
+              (setf tofu (if (or vt100 samples) :none (nthcdr 4 pictures)))
+              (when samples (setf letters (mapcar #'cons texts pictures)))
+              (unless (if samples
+                          (and (glyph-ink-p pictures bg tofu) (glyph-distinguishable-p pictures))
+                          (and (glyph-ink-p (subseq pictures 0 4) bg tofu)
+                               (glyph-distinguishable-p (subseq pictures 0 2))
+                               (glyph-distinguishable-p (subseq pictures 2 4))))
                 (error "calibration glyphs are blank, tofu or indistinguishable"))))
           (glyph-clear session)
           (if vt100
@@ -1179,7 +1185,7 @@
             (glyph-clear session)
             (glyph-park session '(1 1))
             (unless (pixel-images-equal-p blank (stable "restored")) (error "calibration could not restore blank screen"))
-            (values blank tofu park-picture marker-picture recorded)))))))
+            (values blank tofu park-picture marker-picture recorded letters)))))))
 
 (defun glyph-write-references (session data)
   (let* ((file (capture-run-file (session-capture session)))
@@ -1251,7 +1257,7 @@
       (glyph-evidence-error (condition) (error condition))
       (error (condition) (values nil (format nil "glyph calibration failed: ~A" condition))))))
 
-(defstruct (glyph-scaled-ready (:include glyph-ready)) clause witness timeline plan margin)
+(defstruct (glyph-scaled-ready (:include glyph-ready)) clause witness timeline plan margin ascii-references)
 
 (defvar *glyph-scaled-calibration* nil)
 (defvar *glyph-scaled-absence* nil)
@@ -1306,7 +1312,11 @@
         (values (glyph-scaled-atlas-lookup single directory single-directory) fingerprint single-fingerprint)))))
 
 (defun glyph-scaled-subject-problem (subject environment)
-  (cond ((not (glyph-scaled-subject-p subject)) ":glyph-scaled needs one of the eight UTF-8 xterm subjects")
+  (cond ((not (glyph-scaled-subject-p subject)) ":glyph-scaled needs a calibrated xterm profile")
+        ((glyph-scaled-eight-bit-p subject)
+         (unless (and (eq :two-level (getf environment :color-class)) (eq :builtin (getf environment :box-drawing))
+                      (eq :8-bit (getf environment :reference-encoding)))
+           ":glyph-scaled needs the two-level eight-bit xterm profile"))
         ((not (and (eq :two-level (getf environment :color-class)) (eq :font (getf environment :box-drawing))
                    (eq :utf-8 (getf environment :reference-encoding))))
          ":glyph-scaled needs a two-level subject with raster admission")))
@@ -1361,8 +1371,11 @@
       (when environment
         (let ((problem (glyph-scaled-subject-problem subject environment)))
           (when problem (absent "~A" problem))))
-      (unless (glyph-ready-environment-p session geometry environment)
-        (absent ":glyph-scaled needs an integral UTF-8 m4-glyph capture profile"))
+      (if (glyph-scaled-eight-bit-p subject)
+          (unless (glyph-capture-geometry-p session geometry environment)
+            (absent ":glyph-scaled needs an integral eight-bit m4-glyph capture profile"))
+          (unless (glyph-ready-environment-p session geometry environment)
+            (absent ":glyph-scaled needs an integral UTF-8 m4-glyph capture profile")))
       (let ((fg (glyph-rgba-color (getf environment :foreground)))
             (bg (glyph-rgba-color (getf environment :background)))
             single lookup scaled-id single-id)
@@ -1389,12 +1402,16 @@
           (handler-case
               (let ((references (make-hash-table :test #'equal)) (disagreeing nil) (two-level t) plan)
                 (unwind-protect
-                     (multiple-value-bind (blank tofu park-picture marker-picture)
+                     (multiple-value-bind (blank tofu park-picture marker-picture recorded ascii)
                          (glyph-calibration-frames
                           session (ttest-case-id case) geometry cell-size fg bg epoch
                           (lambda (blank)
                             (setf plan (plan-glyph-scaled clause geometry cell-size blank bg :witness witness))
-                            (when plan (values (glyph-scaled-plan-park plan) (glyph-scaled-plan-fiducial plan))))
+                            (when plan
+                              (values (glyph-scaled-plan-park plan) (glyph-scaled-plan-fiducial plan)
+                                      (when (glyph-scaled-eight-bit-p subject)
+                                        (or (glyph-scaled-ascii-letters plan)
+                                            (error "eight-bit calibration needs uppercase ASCII letters"))))))
                           (lambda (stable blank tofu)
                             (declare (ignore blank))
                             (let ((row (cdr (first (glyph-scaled-control-band (first (glyph-scaled-plan-controls plan)))))))
@@ -1406,24 +1423,31 @@
                                     (setf (gethash key references) band
                                           disagreeing (union disagreeing wrong :test #'equal)
                                           two-level (and two-level level))))))))
+                       (declare (ignore recorded))
+                       (when (and (glyph-scaled-eight-bit-p subject)
+                                  (not (glyph-scaled-ascii-references-p plan ascii lookup fg bg)))
+                         (absent ":glyph-scaled needs every letter to match its single-width reference"))
                        (when disagreeing
                          (absent ":glyph-scaled needs 1× raster agreement for every glyph; disagree: ~{~A~^ ~}"
                                  disagreeing))
                        (unless two-level (absent ":glyph-scaled needs a two-level subject with raster admission"))
                        (multiple-value-bind (id relative)
                            (glyph-write-references
-                            session (list :geometry geometry :cell-size cell-size :epoch epoch :oracles '(:in-frame :raster)
+                            session (list* :geometry geometry :cell-size cell-size :epoch epoch :oracles '(:in-frame :raster)
                                           :route :glyph-scaled :scaled-atlas scaled-id :single-atlas single-id
                                           :blank (pixels-fingerprint blank) :park (pixels-fingerprint park-picture)
-                                          :fiducial (pixels-fingerprint marker-picture) :tofu (mapcar #'pixels-fingerprint tofu)
+                                          :fiducial (pixels-fingerprint marker-picture)
+                                          :tofu (if ascii :none (mapcar #'pixels-fingerprint tofu))
                                           :references (sort (loop for key being the hash-keys of references using (hash-value band)
                                                                   collect (list key (pixels-fingerprint band)))
-                                                            #'string< :key #'prin1-to-string)))
+                                                            #'string< :key #'prin1-to-string)
+                                          (when ascii (list :ascii-samples (glyph-scaled-letter-hashes ascii)))))
                          (values (make-glyph-scaled-ready
                                   :id id :path relative :cell-size cell-size :foreground fg :background bg
                                   :blank blank :tofu tofu :park park-picture :fiducial marker-picture
                                   :references references :lookup lookup :epoch epoch :oracles '(:in-frame :raster)
-                                  :clause clause :witness witness :timeline timeline :plan plan :margin margins)
+                                  :clause clause :witness witness :timeline timeline :plan plan :margin margins
+                                  :ascii-references ascii)
                                  nil)))
                   (apply #'session-send session (append *reset-forms* '((:csi "?25" #\h))))))
             (glyph-evidence-error (condition) (error condition))

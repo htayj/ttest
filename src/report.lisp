@@ -4652,6 +4652,7 @@
                                 (value (evaluate-glyph-scaled
                                         plan s0 s1 s2 :k1 k1 :foreground fg :background bg
                                         :tofu (glyph-ready-tofu calibration)
+                                        :ascii-references (glyph-scaled-ready-ascii-references calibration)
                                         :references (glyph-ready-references calibration) :cprs cprs :lookup lookup
                                         :park-picture (glyph-ready-park calibration)
                                         :fiducial-picture (glyph-ready-fiducial calibration)

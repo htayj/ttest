@@ -83,6 +83,7 @@
 
 (defun scaled-test-observe (clause &key (target :expected) (target-specs nil target-specs-p) witness k1-specs
                                         control-specs mutate bad-cpr (park-cprs-ok t) (epochs nil)
+                                        (tofu (mapcar #'glyph-test-picture '(:tofu :pua))) ascii-references
                                         (lookup (scaled-test-lookup)) (evaluation-lookup lookup))
   (let* ((plan (scaled-test-plan clause :witness witness))
          (target-specs (if target-specs-p target-specs (scaled-test-specs plan target)))
@@ -100,7 +101,7 @@
     (when mutate (funcall mutate s0 s1 s2 k1 plan))
     (when bad-cpr (incf (second (first (first cprs)))))
     (t::evaluate-glyph-scaled plan s0 s1 s2 :k1 k1 :foreground *glyph-test-foreground* :background *glyph-test-background*
-                              :tofu (mapcar #'glyph-test-picture '(:tofu :pua))
+                              :tofu tofu :ascii-references ascii-references
                               :references (scaled-test-references plan lookup) :cprs cprs :lookup evaluation-lookup
                               :park-picture (scaled-test-solid *glyph-test-foreground*)
                               :fiducial-picture (scaled-test-solid *glyph-test-foreground*)
@@ -799,6 +800,45 @@
       (refused (scaled-test-case `((:send ,@first (:csi "5;1" #\H) (:esc "#5") (:csi "5;30" #\H) (:text "Z"))
                                    (:via (:glyph-scaled (:expect-glyph ,*scaled-test-restore*)))))))))
 
+(define-test eight-bit-letter-references
+  :parent glyph-scaled
+  (let* ((env '(:color-class :two-level :box-drawing :builtin :reference-encoding :8-bit))
+         (lookup (scaled-test-lookup))
+         (plan (scaled-test-plan *scaled-test-dwl*))
+         (letters (t::glyph-scaled-ascii-letters plan))
+         (samples (loop for text in letters collect
+                        (cons text (t::glyph-scaled-render-window
+                                    '(:cells 1 1 1 1) (list (list 1 :single (list (cons 1 text))))
+                                    *glyph-test-cell-size* lookup *glyph-test-foreground* *glyph-test-background*)))))
+    (is equal '("A" "B" "C" "D" "E" "F" "G" "H") letters)
+    (dolist (subject '("xterm-220-8bit" "xterm-220-nrcs"))
+      (false (t::glyph-scaled-subject-problem subject env))
+      (false (t::glyph-scoring-subject-p subject))
+      (true (t::glyph-scaled-subject-problem subject (list* :color-class :multilevel env)))
+      (true (t::glyph-scaled-subject-problem subject (list* :box-drawing :font env))))
+    (true (t::glyph-scaled-subject-problem "xterm-220" env))
+    (flet ((read-samples (samples &optional (target :expected))
+             (scaled-test-observe *scaled-test-dwl* :lookup lookup :target target
+                                  :tofu :none :ascii-references samples)))
+      (is eq :pass (getf (read-samples samples) :decision))
+      (is eq :fail (getf (read-samples samples :single) :decision))
+      (let ((obs (read-samples samples)) (id "dec-vt100/rendering/decdwl-doubles-glyph-width#glyph"))
+        (is eq :pass (t::glyph-scaled-class-outcome obs "xterm-220-8bit" id))
+        (is eq :pass (t::glyph-scaled-class-outcome obs "xterm-220-nrcs" id))
+        (false (t::glyph-scaled-class-outcome obs "xterm-220" id))
+        (let ((other (copy-tree obs)))
+          (setf (getf (getf other :hashes) :ascii-samples) nil)
+          (false (t::glyph-scaled-class-outcome other "xterm-220-8bit" id))
+          (is eq :cold-disagreement (nth-value 1 (t::glyph-scaled-cold-agreement obs other)))))
+      (is eq :ink (getf (read-samples nil) :gate))
+      (is eq :ink (getf (read-samples (rest samples)) :gate))
+      (let ((swapped (copy-tree samples)))
+        (rotatef (cdar swapped) (cdr (second swapped)))
+        (is eq :ink (getf (read-samples swapped) :gate)))
+      (let ((same (copy-tree samples)))
+        (setf (cdar same) (cdr (second same)))
+        (is eq :ink (getf (read-samples same) :gate))))))
+
 (define-test glyph-scaled-cell-size-report
   :parent glyph-scaled
   (let ((t::*glyph-environment* '(:cell-size (4 4) :foreground "ffffff" :background "000000"
@@ -1148,7 +1188,9 @@
         (multiple-value-bind (ready absence) (t::calibrate-glyph-scaled (make-fake-session) case '(24 80))
           (false ready)
           (is eq :absent (getf absence :report-class))
-          (true (search "UTF-8 xterm subjects" (getf absence :note))))))))
+          (true (search (if (member subject '("xterm-220-8bit" "xterm-220-nrcs") :test #'equal)
+                            "two-level eight-bit xterm profile" "calibrated xterm profile")
+                        (getf absence :note))))))))
 
 (define-test glyph-scaled-review-clean-band
   :parent glyph-scaled
