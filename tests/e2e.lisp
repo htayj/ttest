@@ -1537,6 +1537,45 @@
   (is eq 't::iofile-print-session (getf (t::find-e2e-adapter :st) :session-class))
   (is eq 't::pipe-print-session (getf (t::find-e2e-adapter :urxvt) :session-class)))
 
+(define-test e2e-urxvt-style-reader
+  :parent e2e-semantic-config
+  (false (getf (t::e2e-cold-job-policy '(:adapter :urxvt) '((:id "a"))) :batch-text-reader))
+  (true (getf (t::e2e-cold-job-policy '(:adapter :urxvt) '((:id "a") (:id "b" :native-text t)))
+              :batch-text-reader))
+  (call-with-policy-pins
+   (lambda ()
+     (let ((fingerprints nil))
+       (dolist (enabled '(nil t))
+         (with-results-directory (root)
+           (let* ((config (merge-pathnames "config/" root))
+                  (context (t::make-e2e-context :work-directory root :window-class "StyleTest"
+                                                :config-directory config :native-text enabled
+                                                :render-profile :m3-static)))
+             (t::e2e-build-x11-policy :urxvt nil context)
+             (let* ((policy (t::e2e-policy-data context))
+                    (flags (getf policy :terminal-flags))
+                    (spec (t::e2e-launch-spec :urxvt nil context '("runner")))
+                    (argv (getf spec :argv))
+                    (lib (member "-perl-lib" argv :test #'equal)))
+               (push (t::semantic-config-fingerprint policy) fingerprints)
+               (is equal "" (second (member "-perl-ext-common" argv :test #'equal)))
+               (is equal (if enabled "ttest-attributes" "") (second (member "-perl-ext" argv :test #'equal)))
+               (is equal (when enabled '(:ttest-attributes)) (getf flags :perl-extensions))
+               (if enabled
+                   (let* ((path (first (getf spec :config-files)))
+                          (source "src/e2e/adapters/urxvt-attributes.pl"))
+                     (is equal (namestring config) (second lib))
+                     (is equal "ttest-attributes" (file-namestring path))
+                     (is equal (t::media-sha256 path)
+                         (second (assoc source (getf (getf policy :render-policy) :sources) :test #'equal)))
+                     (setf (t::e2e-context-value context :launch-prefix) (copy-list argv))
+                     (true (member '("-perl-lib" :generated-config)
+                                   (t::e2e-semantic-launch :urxvt context) :test #'equal))
+                     (setf (t::e2e-context-value context :launch-prefix) '("-perl-lib" "/tmp"))
+                     (fail (t::e2e-semantic-launch :urxvt context) t::protocol-error))
+                   (progn (false lib) (false (getf spec :config-files))))))))
+       (false (equal (first fingerprints) (second fingerprints)))))))
+
 (define-test e2e-native-readback-launch
   :parent e2e-semantic-config
   (call-with-policy-pins

@@ -2112,9 +2112,10 @@
   (cond ((calibrated-p sgr)
          (let ((attrs (getf (rest sgr) :attributes)))
            (format nil "~A After a cursor query, ttest checked a fresh marker, the screen edges, a one-cell attribute change and the cleared screen. This reader covers printable ASCII, ~:[bold, underline, blink and reverse~;bold, underline, blink, reverse and invisible~]. It cannot verify colours or protected cells."
-                   (if (eq :common-term (getf (rest sgr) :terminal))
-                       "Common-Term’s private reader copied the characters and stored attribute flags of all 1,920 visible cells after the engine finished processing the input."
-                       "The terminal’s get-text command supplied a formatted copy of the 24 visible rows over a private socket.")
+                   (case (getf (rest sgr) :terminal)
+                     (:common-term "Common-Term’s private reader copied the characters and stored attribute flags of all 1,920 visible cells after the engine finished processing the input.")
+                     (:urxvt "A read-only Perl extension used rxvt-unicode’s ROW_t and ROW_r methods to copy the characters and stored styles of all 1,920 visible cells in one snapshot.")
+                     (otherwise "The terminal’s get-text command supplied a formatted copy of the 24 visible rows over a private socket."))
                    (member :invisible attrs))))
         ((and (consp sgr) (eq (first sgr) :uncalibrated))
          "The screen reader did not reproduce the calibration cells on this instance, so ttest could not check the stored attributes.")))

@@ -4,16 +4,17 @@
 ;; adapter independently reproduces in the current window.
 (declaim (ftype function route-spec-routes runner-grid-clause-p))
 
-(defparameter *kitty-sgr-calibration-cells*
+(defparameter *four-style-calibration-cells*
   ;; Kitty 0.50.0 select_graphic_rendition ignores SGR 8 and 28 (invisible)
   ;; and stores bold, underline, blink and reverse in GPUCell attrs.
+  ;; These are also the four SGR attributes exposed by the rxvt-unicode reader.
   ;; Include a written plain space between styled cells as well.
   '(("A" nil) ("B" "1") ("C" nil) ("D" "4") ("E" "5") ("F" "7") (" " nil) ("H" "1;4;5;7") ("I" nil)))
 
 (defun native-sgr-supported-attributes (adapter)
   (case adapter
     ((:common-term :wezterm) '(:bold :underline :blink :reverse :invisible))
-    (:kitty '(:bold :underline :blink :reverse))
+    ((:kitty :urxvt) '(:bold :underline :blink :reverse))
     (otherwise '())))
 
 (defun native-sgr-observer-p (&optional (observer *selected-text-observer*))
@@ -39,7 +40,7 @@
               (rest step))))
 
 (defun native-sgr-case-p (entry case &optional adapter)
-  (when (and (member adapter '(:kitty :wezterm :common-term))
+  (when (and (member adapter '(:kitty :wezterm :common-term :urxvt))
              (not (native-text-case-p entry case adapter)))
     (let ((steps (case-steps case)) (reads 0))
       (labels ((printable (form)
@@ -65,7 +66,7 @@
                            (has-decrqss (find-if (lambda (g) (member :decrqss (route-spec-routes (first g)))) groups)))
                       (cond (ga (incf reads)
                                 (and (rest ga) (every (lambda (s) (grid-step-p s nil)) (rest ga))))
-                            ((and cs (not any-grid) (or (eq adapter :wezterm) (not has-decrqss)))
+                            ((and cs (not any-grid) (or (member adapter '(:wezterm :urxvt)) (not has-decrqss)))
                              (incf reads)
                              (and (rest cs) (every (lambda (s) (native-sgr-checksum-step-p s adapter)) (rest cs)))))))
                    (:send (every #'printable (rest step)))
@@ -92,7 +93,7 @@
         (unless (every (lambda (clause) (native-sgr-clause-p clause adapter)) clauses)
           (or (print-unreadable-note *selected-text-session* clauses nil)
               "native screen copy failed: unsupported grid assertion"))
-        (and (member adapter '(:wezterm :common-term))
+        (and (member adapter '(:wezterm :common-term :urxvt))
              (find :cursor clauses :key #'first)
              (print-origin-set-p *selected-text-session*)
              *native-relative-cursor-note*))))
@@ -226,6 +227,34 @@
           (setf (svref styles row) cells)))
       (make-grid :rows (grid-rows text) :attributes styles))))
 
+(defun parse-urxvt-sgr-dump (raw request)
+  ;; In the pinned 9.31 build, ROW_r returns one 32-bit rendition per
+  ;; physical cell, including trailing blanks. Require the default colour
+  ;; and font bits on every cell. Reject italic and any unknown bits.
+  (let ((offset (+ 17 (* 24 81))) (styles (make-array 24)))
+    (unless (= (length raw) (+ offset (* 24 (1+ (* 8 80)))))
+      (grid-readback-fail "incomplete rxvt-unicode attribute grid"))
+    (let ((text (parse-requested-text-dump (subseq raw 0 offset) request)))
+      (dotimes (row 24)
+        (let ((cells (make-array 80)))
+          (dotimes (col 80)
+            (let ((word 0))
+              (dotimes (i 8)
+                (let ((digit (digit-char-p (char raw offset) 16)))
+                  (unless digit (grid-readback-fail "invalid rxvt-unicode rendition"))
+                  (setf word (+ (ash word 4) digit))
+                  (incf offset)))
+              (unless (= #x00080001 (logandc2 word #xe8000000))
+                (grid-readback-fail "unknown rxvt-unicode style, font or colour"))
+              (setf (svref cells col)
+                    (loop for (bit attr) in '((27 :bold) (31 :underline) (29 :blink) (30 :reverse))
+                          when (logbitp bit word) collect attr))))
+          (unless (char= #\Newline (char raw offset))
+            (grid-readback-fail "unterminated rxvt-unicode attribute row"))
+          (incf offset)
+          (setf (svref styles row) cells)))
+      (make-grid :rows (grid-rows text) :attributes styles))))
+
 (defun native-sgr-dump (session phase &optional challenge)
   (let ((terminal (first *selected-text-observer*)))
     (check-native-text-size session)
@@ -237,13 +266,14 @@
       (check-native-text-size session)
       (ecase terminal
         (:common-term (parse-common-term-sgr-dump raw request))
+        (:urxvt (parse-urxvt-sgr-dump raw request))
         (:kitty (parse-kitty-sgr-dump raw))
         (:wezterm (parse-wezterm-sgr-dump raw))))))
 
 (defun native-sgr-calibration-cells (terminal)
   (ecase terminal
     ((:common-term :wezterm) *pane-calibration-cells*)
-    (:kitty *kitty-sgr-calibration-cells*)))
+    ((:kitty :urxvt) *four-style-calibration-cells*)))
 
 (defun native-sgr-expected-state (table nonce)
   (multiple-value-bind (texts styles) (pane-calibration-expected table 24 80)
@@ -254,7 +284,7 @@
 
 (defun native-sgr-expected-emitted (terminal row cleared)
   (ecase terminal
-    ((:common-term :wezterm) 80)
+    ((:common-term :wezterm :urxvt) 80)
     (:kitty (if cleared 0 (case row (1 20) (11 80) (12 19) (24 80) (t 0))))))
 
 (defun native-sgr-matches-expected-p (terminal grid texts styles cleared)

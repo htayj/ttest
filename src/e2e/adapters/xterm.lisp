@@ -1245,6 +1245,11 @@
                    (control-fail "Unknown printer command"))
                  (push (list "-xrm" :printer-helper (media-sha256 (e2e-printer-helper-path)) :printer-sink) result))
                (push (list "-xrm" resource) result))))
+        ((and (eq adapter :urxvt) (equal arg "-perl-lib"))
+         (unless (and (e2e-context-value context :native-text)
+                      (equal (pop argv) (namestring (e2e-context-value context :config-directory))))
+           (control-fail "Unexpected rxvt-unicode extension directory"))
+         (push (list "-perl-lib" :generated-config) result))
         ((and (eq adapter :st) (equal arg "-o"))
          (unless (equal (pop argv) (namestring (e2e-context-value context :xterm-printer)))
            (control-fail "Unknown printer sink"))
@@ -1332,6 +1337,8 @@
   (let ((flags (copy-list (e2e-x11-template-policy adapter subject))))
     (when (and (eq adapter :kitty) (e2e-context-value context :native-readback))
       (setf (getf flags :remote-control) :socket-only))
+    (when (and (eq adapter :urxvt) (e2e-context-value context :native-text))
+      (setf (getf flags :perl-extensions) '(:ttest-attributes)))
     flags))
 
 (defparameter *e2e-confined-homes*
@@ -1458,7 +1465,8 @@
            (append (when (member adapter '(:kitty :wezterm :xterm :st :urxvt :alacritty :rio :tmux :contour :ghostty))
                      '("src/link-readback.lisp" "src/cursor-readback.lisp"))
                    (when (eq adapter :xterm) '("src/xterm-print.lisp"))
-                   (when (member adapter '(:kitty :wezterm))
+                   (when (eq adapter :urxvt) '("src/e2e/adapters/urxvt-attributes.pl"))
+                   (when (member adapter '(:kitty :wezterm :urxvt))
                      '("src/native-sgr.lisp" "src/tmux-pane.lisp"))
                    (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
                  "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"

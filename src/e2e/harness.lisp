@@ -850,10 +850,10 @@
         (e2e-run-cold-instances job))))
 
 (defun e2e-cold-job-policy (job ordered)
-  ;; A publishable Common-Term pair must have the same semantic policy
+  ;; A publishable pair must have the same semantic policy
   ;; in every launch, including prerequisites. The reader is idle until
   ;; an eligible test issues a fresh request.
-  (if (and (eq (getf job :adapter) :common-term)
+  (if (and (member (getf job :adapter) '(:common-term :urxvt))
            (some (lambda (item) (getf item :native-text)) ordered))
       (list* :batch-text-reader t job)
       job))

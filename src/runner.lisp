@@ -1294,6 +1294,17 @@
                                                (list (route-note (first group)))
                                                (step-result-routes result))
                                        :test #'equal :from-end t)))))))))
+    ;; A text-only Media Copy cannot settle a checksum's style assertions.
+    ;; Prefer the calibrated cell reader, preserving implicit :attrs ().
+    (when (notany (lambda (group) (member :grid-attributes (route-spec-routes (first group)))) groups)
+      (let ((native (find-if (lambda (group) (native-sgr-substitute-group-p session group env)) groups)))
+        (when native
+          (return-from perform-via
+            (perform-attribute-substitute session native env unavailable
+                                          (case (first *selected-text-observer*)
+                                            (:common-term "Common-Term’s private cell reader")
+                                            (:urxvt "rxvt-unicode’s cell attributes")
+                                            (otherwise "the terminal's own screen copy")))))))
     (let* ((candidates (remove-if-not (lambda (group) (and (not (via-group-available-p group env))
                                                            (print-substitute-group-p group env)))
                                       groups))
@@ -1306,14 +1317,6 @@
           for reader = (attribute-substitute-reader session group env)
           when reader do (return-from perform-via
                            (perform-attribute-substitute session group env unavailable reader)))
-    (when (notany (lambda (group) (member :grid-attributes (route-spec-routes (first group)))) groups)
-      (let ((native (find-if (lambda (group) (native-sgr-substitute-group-p session group env)) groups)))
-        (when native
-          (return-from perform-via
-            (perform-attribute-substitute session native env unavailable
-                                          (if (eq :common-term (first *selected-text-observer*))
-                                              "Common-Term’s private cell reader"
-                                              "the terminal's own screen copy"))))))
     (when (and (equal specs '(:glyph-scaled)) (null unavailable))
       (let ((record (glyph-scaled-fixture-mark
                      (or *glyph-scaled-absence* (glyph-scaled-absent ":glyph-scaled is not advertised")))))

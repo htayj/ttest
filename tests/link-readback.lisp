@@ -1624,18 +1624,18 @@
          (ecma-bold (t::selected-case-entry catalog "ecma-48" "ecma-48/sgr/sgr-one-selects-bold#sets-bold"))
          (protected (t::selected-case-entry catalog "dec-vt220" "dec-vt220/erase/decsel-skips-protected-cells#to-end"))
          (plain (t::selected-case-entry catalog "ecma-48" "ecma-48/edit/ich-inserts-blank-characters#by-count")))
-    (dolist (term '(:kitty :wezterm :common-term))
+    (dolist (term '(:kitty :wezterm :common-term :urxvt))
       (true (t::native-sgr-case-p combine (first (t::resolved-tests combine)) term))
       (false (t::native-sgr-case-p protected (first (t::resolved-tests protected)) term))
       (false (t::native-sgr-case-p plain (first (t::resolved-tests plain)) term)))
-    ;; Kitty answers DECRQSS m natively; only WezTerm plans the :checksum fallback on ecma-48/sgr/*.
-    (true (t::native-sgr-case-p ecma-bold (first (t::resolved-tests ecma-bold)) :wezterm))
+    (dolist (term '(:wezterm :urxvt))
+      (true (t::native-sgr-case-p ecma-bold (first (t::resolved-tests ecma-bold)) term)))
     (dolist (term '(:kitty :common-term))
       (false (t::native-sgr-case-p ecma-bold (first (t::resolved-tests ecma-bold)) term)))
     (false (t::native-sgr-case-p combine (first (t::resolved-tests combine)) :alacritty)))
   (let* ((session (make-fake-session)) (transport (t::session-transport session))
          (t::*selected-text-session* session))
-    (dolist (term '(:kitty :wezterm))
+    (dolist (term '(:kitty :wezterm :urxvt))
       (let ((t::*selected-text-observer* (list term "store" :sgr)))
         (false (t::transport-grid-routes transport nil))
         (dolist (probe (list (list :uncalibrated :terminal term)
@@ -1651,7 +1651,7 @@
                       (t::transport-grid-refusal transport '((:cell 3 1 "P" :attrs (:protected))))))
         (true (search "printable ASCII only"
                       (t::transport-grid-refusal transport '((:cell 3 1 "─" :attrs ())))))
-        (if (eq term :kitty)
+        (if (member term '(:kitty :urxvt))
             (true (search "invisible attribute"
                           (t::transport-grid-refusal transport '((:cell 3 1 "G" :attrs (:invisible))))))
             (false (t::transport-grid-refusal transport '((:cell 3 1 "G" :attrs (:invisible))))))))
@@ -1685,6 +1685,38 @@
       (push (if (logtest #x10 bits) "4" "24") codes))
     (and codes (format nil "~C[~{~A~^;~}m" #\Escape (nreverse codes)))))
 
+(defun urxvt-sgr-fixture (nonce cell-entry)
+  (with-output-to-string (out)
+    (write-line nonce out)
+    (loop for row from 1 to 24 do
+      (loop for col from 1 to 80 do (write-char (nth-value 1 (funcall cell-entry row col)) out))
+      (terpri out))
+    (loop for row from 1 to 24 do
+      (loop for col from 1 to 80 for bits = (nth-value 2 (funcall cell-entry row col))
+            do (format out "~8,'0X" (logior #x00080001
+                                            (if (logtest bits #x80) #x08000000 0)
+                                            (if (logtest bits #x10) #x80000000 0)
+                                            (if (logtest bits #x40) #x20000000 0)
+                                            (if (logtest bits #x20) #x40000000 0))))
+      (terpri out))))
+
+(define-test urxvt-style-grid :parent runner
+  (let* ((nonce "0123456789abcdef")
+         (raw (urxvt-sgr-fixture nonce (lambda (r c)
+                                         (values nil #\Space (if (and (= r 24) (= c 80)) #xf0 0)))))
+         (first (+ 17 (* 24 81)))
+         (grid (t::parse-urxvt-sgr-dump raw nonce)))
+    (false (svref (svref (t::grid-attributes grid) 0) 0))
+    (is equal '(:bold :underline :blink :reverse) (svref (svref (t::grid-attributes grid) 23) 79))
+    (dolist (change '("10080001" "00080002" "0008000?" " 0080001"))
+      (let ((bad (replace (copy-seq raw) change :start1 first)))
+        (fail (t::parse-urxvt-sgr-dump bad nonce) t::grid-readback-error)))
+    (fail (t::parse-urxvt-sgr-dump raw "fedcba9876543210") t::grid-readback-error)
+    (fail (t::parse-urxvt-sgr-dump (subseq raw 0 (1- (length raw))) nonce) t::grid-readback-error)
+    (let ((bad (copy-seq raw)))
+      (setf (char bad (+ first 640)) #\0)
+      (fail (t::parse-urxvt-sgr-dump bad nonce) t::grid-readback-error))))
+
 (defmethod t::native-link-dump ((session sgr-fixture-session) observer)
   (unless (eq :sgr (third observer))
     (return-from t::native-link-dump (call-next-method)))
@@ -1709,6 +1741,7 @@
                  (values cell ch bits))))
       (let ((raw
               (ecase terminal
+                (:urxvt (urxvt-sgr-fixture "fedcba9876543210" #'cell-entry))
                 (:wezterm
                  (let ((attr 0) (lines '()))
                    (loop for row from 1 to 24 do
@@ -1753,9 +1786,9 @@
                                                 (setf prev bits)
                                                 (write-char ch out)))))))
                   :cursor-row (fake-row fake) :cursor-col (fake-col fake))))))
-        (prog1 (if (and (eq fault :stale-negative) (= index 2))
-                   (link-fixture-previous session)
-                   raw)
+        (multiple-value-prog1
+            (values (if (and (eq fault :stale-negative) (= index 2)) (link-fixture-previous session) raw)
+                    (when (eq terminal :urxvt) "fedcba9876543210"))
           (setf (link-fixture-previous session) raw))))))
 
 (defun selected-sgr-run (terminal standard-id case-id &key fault subject-name)
@@ -1766,7 +1799,7 @@
          (assumed (mapcar (lambda (id) (cons id :pass)) (t::behaviour-assumes (t::resolved-behaviour entry)))))
     (multiple-value-bind (session fake)
         (make-fake-session :session-class 'sgr-fixture-session
-                           :da1 (if (eq terminal :kitty) "?62c" "?65c"))
+                           :da1 (case terminal (:kitty "?62c") (:urxvt "?1;2c") (otherwise "?65c")))
       (setf (text-fixture-terminal session) fake (slot-value session 'fault) fault)
       (values (t::run-selected-case
                catalog subject standard-id session case-id
@@ -1774,11 +1807,14 @@
                :run-id "2026-12-20T000000Z-f1f1" :catalog-rev "test" :nixpkgs "test"
                :e2e '(:source-hash "test")
                :environment (list :terminal terminal :render-profile :m3-static :package-store store)
-               :semantic-config (when (eq terminal :kitty) '(:terminal-flags (:remote-control :socket-only))))
+               :semantic-config (case terminal
+                                  (:kitty '(:terminal-flags (:remote-control :socket-only)))
+                                  (:urxvt (unless (eq fault :missing-reader)
+                                            '(:terminal-flags (:perl-extensions (:ttest-attributes)))))))
               (text-fixture-reads session)))))
 
 (define-test native-sgr-selected-cases :parent runner
-  (dolist (spec '((:kitty "kitty") (:wezterm "wezterm") (:wezterm "wezterm-kitty-keyboard")))
+  (dolist (spec '((:kitty "kitty") (:wezterm "wezterm") (:wezterm "wezterm-kitty-keyboard") (:urxvt "urxvt")))
     (destructuring-bind (terminal subject) spec
       (multiple-value-bind (run reads)
           (selected-sgr-run terminal "dec-vt100" "dec-vt100/sgr/sgr-attributes-combine#one-sgr"
@@ -1803,6 +1839,20 @@
           (is eq :unobservable (t::result-outcome result))
           (is eq :no-attribute-readback (first (t::effective-unobservable-reason result)))
           (is eq :uncalibrated (first (getf (t::run-probe run) :native-sgr)))))))
+  (multiple-value-bind (run reads)
+      (selected-sgr-run :urxvt "dec-vt100" "dec-vt100/sgr/sgr-attributes-combine#one-sgr"
+                        :fault :missing-reader)
+    (is = 0 reads)
+    (is eq :unobservable (t::result-outcome (first (t::run-results run)))))
+  (dolist (check '(("dec-vt100" "dec-vt100/sgr/erase-leaves-cells-unattributed#el" :reversed-erase)
+                   ("ecma-48" "ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter" :unreset-b)))
+    (destructuring-bind (standard id fault) check
+      (let* ((run (selected-sgr-run :urxvt standard id))
+             (description (t::native-sgr-route-sentence (getf (t::run-probe run) :native-sgr))))
+        (true (search "ROW_r" description))
+        (is eq :pass (t::result-outcome (first (t::run-results run))))
+        (is eq :fail (t::result-outcome
+                      (first (t::run-results (selected-sgr-run :urxvt standard id :fault fault))))))))
   ;; Kitty trims trailing erased cells; WezTerm emits styled trailing spaces.
   (let ((kitty-erase (first (t::run-results
                              (selected-sgr-run :kitty "dec-vt100"
