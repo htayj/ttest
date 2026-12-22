@@ -894,12 +894,25 @@
                                  :expected '(:status ">4m" :params (4 2)) :io io)))
     (flet ((reason () (t::reviewed-silence-reason run result)))
       (is eq :by-design (first (reason)))
+      (setf (t::run-standard-id run) "xterm-terminal") (is eq :by-design (first (reason)))
       (setf (t::run-standard-id run) "xterm") (false (reason))
       (setf (t::run-standard-id run) "xterm-modified-keys" (t::run-max-level run) 1) (false (reason))
       (setf (t::run-max-level run) nil (t::run-version run) "other") (false (reason))
       (setf (t::run-version run) "1.4.0" (t::result-io result) (butlast io)) (false (reason))
       (setf (t::result-io result) io (getf (third io) :cleanup) t) (false (reason))
       (setf (getf (third io) :cleanup) nil (t::result-outcome result) :pass) (false (reason)))))
+
+(define-test "an incomplete reset timing window is a diagnostic" :parent "results"
+  (let* ((data (list :reset t :accounted 1 :requests 2 :sent-ms '(0 1000) :replies '(1018) :quiet t))
+         (test (t::make-result :behaviour-id "dec-vt100/reset/ris-reply-timing" :outcome :unobservable
+                               :observed (cons :reset-timing data)
+                               :expected '(:reset-timing :reset t :requests 2 :limit-ms 2500))))
+    (is eq :incomplete-timing (first (t::effective-unobservable-reason test)))
+    (true (search "1 of 2" (t::unobservable-reason-text test)))
+    (setf (getf data :quiet) nil)
+    (false (t::incomplete-reset-timing test))
+    (setf (getf data :quiet) t (getf data :accounted) 2)
+    (false (t::incomplete-reset-timing test))))
 
 (define-test "post-release bytes do not prove an in-hold reply" :parent "results"
   (let* ((io (loop for (dir . forms) in '((:tx (:csi "?2026" #\h)) (:tx (:csi "?2026$" #\p))
@@ -913,7 +926,18 @@
     (setf (t::result-io result) (append (butlast io) (list (second io)) (last io)))
     (false (t::held-report-deferred-p result))
     (setf (t::result-io result) (butlast io)) (false (t::held-report-deferred-p result))
-    (setf (t::result-io result) io (getf (fourth io) :cleanup) t) (false (t::held-report-deferred-p result))))
+    (setf (t::result-io result) io (getf (fourth io) :cleanup) t) (false (t::held-report-deferred-p result))
+    (setf (getf (fifth io) :cleanup) t) (true (t::held-report-deferred-p result))
+    (let ((run (t::make-run :id "r" :subject "wezterm-kitty-keyboard" :backend :tty
+                            :version "0-unstable-2026-11-08" :nixpkgs "d5cc6833999746cffdfe0598f7bc801a57b887a9"
+                            :standard-id "synchronized-output-2026" :probe '(:level 5))))
+      (setf (t::result-behaviour-id result) "synchronized-output-2026/modes/sync-mode-is-stored"
+            (t::result-subject result) (t::run-subject run) (t::result-run-id result) "r"
+            (t::result-note result) "DECRQM not answered" (t::result-outcome result) :unobservable
+            (t::result-expected result) '(:mode (:dec 2026) :set))
+      (is eq :by-design (first (t::reviewed-silence-reason run result)))
+      (setf (t::run-version run) "other") (false (t::reviewed-silence-reason run result)))
+    (setf (getf (third io) :cleanup) t) (false (t::held-report-deferred-p result))))
 
 (define-test "reviewed library silence requires its own fence, route and claim" :parent "results"
   (let* ((run (t::make-run :id "r" :subject "ghostty-vt" :backend :ghostty-vt :version "0.1.0-unstable-2026-08-06"
@@ -926,6 +950,7 @@
                                  :expected '(:mode (:ansi 4) :set) :io io)))
     (flet ((reason () (first (t::reviewed-silence-reason run result))))
       (is eq :by-design (reason))
+      (setf (t::run-standard-id run) "xterm-terminal") (is eq :by-design (reason))
       (setf (t::result-expected result) '(:mode (:dec 4) :set)) (false (reason))
       (setf (t::result-expected result) '(:mode (:ansi 20) :set)) (false (reason))
       (setf (t::result-expected result) '(:mode (:ansi 4) :set) (t::result-io result) (list (first io) (third io)))
@@ -936,6 +961,7 @@
             (t::result-behaviour-id result) "dec-vt420/checksum/decrqcra-echoes-request-id"
             (t::result-note result) "DECRQCRA not answered" (t::result-expected result) '(:checksum (3 1 3 12) :pid 11))
       (is eq :no-report-route (reason))
+      (setf (t::run-standard-id run) "xterm-terminal") (is eq :no-report-route (reason))
       (setf (getf (t::run-probe run) :decrqcra) :answered) (false (reason)))))
 
 (define-test "reviewed eight-bit width silence requires the decoded identification reply" :parent "results"

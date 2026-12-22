@@ -1592,6 +1592,87 @@
   (or (report-verdict result (run-probe run))
       (reviewed-rectangle-verdict run result)))
 
+(defun unanswered-report-request (expected note)
+  (when (and (consp expected) (consp (rest expected)))
+    (case (first expected)
+      (:mode
+       (when (and (equal note "DECRQM not answered") (mode-designator-p (second expected)))
+         (values (mode-request-form (second expected)) "mode report (DECRQM)")))
+      (:status
+       (when (and (equal note "DECRQSS not answered") (stringp (second expected)))
+         (values (list :dcs (concatenate 'string "$q" (second expected))) "setting report (DECRQSS)")))
+      (:cursor-report
+       (when (equal note "DECRQPSR not answered")
+         (values '(:csi "1$" #\w) "cursor information report (DECCIR)")))
+      (:tab-stops
+       (when (equal note "DECRQPSR not answered")
+         (values '(:csi "2$" #\w) "tab stop report (DECTABSR)"))))))
+
+(defun skipped-report-name (result)
+  ;; A startup probe is not a request made by this test. In particular,
+  ;; an answered DA1 in the demo may belong only to its screenshot.
+  (let* ((note (result-note result))
+         (expected (result-expected result))
+         (events (case-wire-events result))
+         (writes (loop for (direction bytes) in events when (eq direction :tx) collect bytes)))
+    (when (and writes (every (lambda (event) (eq t (getf event :cleanup)))
+                             (nthcdr (length events) (result-io result))))
+      (let ((sent (join-octets writes)))
+        (cond ((and (equal note "DECRQCRA not answered") (consp expected) (eq (first expected) :checksum)
+                    (not (search #(42 121) sent))) "screen checksum (DECRQCRA)")
+              ((and (equal note "no route: needs one of :decrqpsr") (not (search #(36 119) sent)))
+               "presentation state (DECRQPSR)")
+              ((and (equal note "no route: needs one of :decrqss") (not (search #(36 113) sent)))
+               "setting (DECRQSS)"))))))
+
+(defun resize-mode-delivery-check-p (result probe)
+  ;; Input blocks resynchronise in the middle of a case. Those events
+  ;; belong to input cleanup. Require the complete subsequent exchange
+  ;; in the test itself, independent of either cleanup or a screenshot.
+  (when (and (equal (result-expected result) '(:mode (:dec 2048) :set))
+             (uiop:string-prefix-p "in-band-resize-2048/" (result-behaviour-id result)))
+    (let* ((request '(:csi "?2048$" #\p))
+           (query (wire-event :tx request))
+           (io (result-io result))
+           (tail (member query io :test #'equalp
+                         :key (lambda (entry) (list (getf entry :direction) (getf entry :octets))))))
+      (when (third tail)
+        (let ((exchange (copy-result result)))
+          (setf (result-io exchange)
+                (list* (first tail) (second tail)
+                       (loop for event in (cddr tail) while (eq :rx (getf event :direction)) collect event)))
+          (equalp #() (fenced-report-bytes exchange probe request)))))))
+
+(defun recorded-report-reason (run result)
+  ;; Reconstruct what was tried, without changing an outcome or the
+  ;; explanation stored in the recording.
+  (when (and (eq :unobservable (result-outcome result)) (not (result-leaked result))
+             (member (first (effective-unobservable-reason result)) '(:reply-silent :no-report-route)))
+    (or (reviewed-silence-reason run result)
+        (let ((name (skipped-report-name result)))
+          (when name
+            (list :skipped-report
+                  (format nil "The test had no available reader for this report. It did not send a ~A request." name))))
+        (multiple-value-bind (request name) (unanswered-report-request (result-expected result) (result-note result))
+          (when (and request (or (equalp #() (fenced-report-bytes result (run-probe run) request))
+                                 (resize-mode-delivery-check-p result (run-probe run))))
+            (list :fenced-silence
+                  (format nil "The terminal answered the delivery check. No ~A arrived before that answer." name)))))))
+
+(defun reviewed-report-reasons (run repeat)
+  (when (or (and (eq (run-backend run) :ghostty-vt) (not repeat))
+            (and (eq (run-backend run) :tty) (getf (run-e2e run) :admitted)
+                 (eq :verified (getf (run-e2e run) :cleanup))
+                 (if repeat (row-replay-pair-p run repeat) (eql 1 (getf (run-e2e run) :replays)))))
+    (loop for result in (run-results run)
+          for id = (result-test-id result)
+          for reason = (recorded-report-reason run result)
+          when (and reason
+                    (or (not repeat)
+                        (let ((other (find id (run-results repeat) :key #'result-test-id :test #'equal)))
+                          (and other (equal reason (recorded-report-reason repeat other))))))
+            collect (cons id reason))))
+
 (defun reviewed-report-verdicts (run repeat)
   ;; Re-read old wire evidence only after the caller verifies admission
   ;; and completion. For pairs require the identical verdict, including
@@ -1629,6 +1710,7 @@
            :reviewed-reports (when indexed
                                (append (reviewed-report-verdicts run repeat)
                                        (reviewed-appearance-verdicts run repeat path)))
+           :reviewed-report-reasons (when indexed (reviewed-report-reasons run repeat))
            :reviewed-esc-y (and indexed (reviewed-esc-y-cases run repeat path))
            :reviewed-print-length (and indexed (reviewed-print-length-cases run repeat path))
            :incomplete-families incomplete
@@ -1801,7 +1883,9 @@
   ;; The review receipts cover both halves of a pair. Use the same
   ;; projection for direct rows, loans and their cold checks, leaving
   ;; the sealed results available to other readers.
-  (let ((test (result-test-id result)))
+  (let* ((test (result-test-id result))
+         (verdict (cdr (assoc test (getf candidate :reviewed-reports) :test #'equal)))
+         (reason (cdr (assoc test (getf candidate :reviewed-report-reasons) :test #'equal))))
     (cond ((member test (getf candidate :reviewed-print-length) :test #'equal)
            (let ((view (copy-result result)))
              (setf (result-conformance view) (list :outcome :unobservable :tier (result-conformance-tier result))
@@ -1814,7 +1898,11 @@
              (setf (result-conformance view) (list :outcome :unsupported :tier (result-conformance-tier result))
                    (result-observed view) (list :esc-y-delivered :source *esc-y-source* :measured (result-observed result)))
              (project-result view)))
-          (t (apply-report-verdict result (cdr (assoc test (getf candidate :reviewed-reports) :test #'equal)))))))
+          (verdict (apply-report-verdict result verdict))
+          (reason (let ((view (copy-result result)))
+                    (setf (result-unobservable-reason view) reason)
+                    view))
+          (t result))))
 
 (defun load-selected-runs (selected)
   (let ((loaded (make-hash-table :test 'eq)))

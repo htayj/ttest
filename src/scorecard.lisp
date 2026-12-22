@@ -966,7 +966,11 @@
       (:no-terminfo "the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord")
       (:rows-incomplete "not all required rows were checked")
       (:no-approved-comparison "The picture has not been compared with an approved picture for this terminal.")
-      (:reply-silent "the terminal did not answer a question the test needed to check this")
+      ((:fenced-silence :skipped-report :incomplete-timing) detail)
+      (:reply-silent
+       (if (equal detail "the sentinel was not answered")
+           "the delivery check received no answer, so the test cannot tell whether the request was processed"
+           "the terminal did not answer a question the test needed to check this"))
       (:blocked-by-prerequisite (format nil "requires ~A (recorded outcome: ~(~A~))" (car detail) (cdr detail)))
       (:by-design detail)
       (otherwise "this could not be checked"))))
@@ -1085,7 +1089,10 @@
      (inlines (unobservable-reason-text result (scorecard-result-reason entry result))))
     (:error (inlines "the test could not run"))
     (:deviant (inlines "the terminal deviates in a documented way"))
-    (:refused-by-policy (inlines "the terminal refused this by policy"))
+    (:refused-by-policy
+     (inlines (if (search "policy refuses DECRQCRA" (or (result-note result) ""))
+                  "this terminal’s policy disables the screen checksum request (DECRQCRA)"
+                  "the terminal refused this by policy")))
     (t (inlines (list :verbatim (format nil "~(~A~)" (result-outcome result)))))))
 
 (defun note-about-items (entry)

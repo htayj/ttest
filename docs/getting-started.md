@@ -131,6 +131,10 @@ Use the first command below to see every scheduled batch, and the second to get 
 
 The [overview](../README.md) shows **tests passed / applicable tests**. Select a score to see that terminal’s results, including what failed and why. Select a column heading to compare terminals, then **Compare individual tests** to see how each handled the same test. Each mark links to that result. Blocked and inconclusive tests stay in the denominator. **n/a** means no tests apply.
 
+In **Blocked**, follow **Required check** to the prerequisite on the same terminal. Follow another link if that check was itself blocked. The page identifies cases where the current prerequisite result comes from a different run or has changed since the dependent test was skipped. A newer prerequisite result cannot show how a skipped test would have behaved.
+
+Some draft picture tests have a directly measurable result. The report checks the commands and delivery replies, matches the named captures to their terminal settings and requires identical pixels from two independent launches. For example, the cursor test must first show a filled block. The second picture must show a thin underline in that cell, with every pixel outside it unchanged. An unchanged block fails. A missing cursor or a change elsewhere leaves the comparison inconclusive. These measurements leave the recorded pictures and the separate regression baseline review intact.
+
 The [coverage report](../library/coverage.md#case-coverage) tracks execution separately. Each nonzero prerequisite, unconfirmed input, missing record or error count links to its case IDs and any recorded reasons. Coverage excludes level-limited runs. A historical whole run with a level limit can still appear on a direct scorecard when it is the only source for a behaviour.
 
 ```sh
@@ -198,6 +202,8 @@ A reply can arrive even when the normal decoder cannot read it. For example, a c
 Two tests give a missing reply a specific meaning. A terminal that identifies at level 3 or higher and answers setting requests must send an empty report for the unknown setting `z`. Omitting that report fails the test. The synchronized output specification defines the absence of mode reporting as lack of support. This requires both an unanswered probe and a missing mode 2026 reply. In each case the terminal must answer the delivery check. A deferred answer during a screen update cannot meet this condition.
 
 The same checks apply to the original bytes in completed recordings. The results view keeps the sealed record intact and requires both halves of a pair to agree.
+
+When the test and the delivery check were both sent, the details say which report was missing before the delivery answer. A test that skipped the report request says so separately. A screenshot can have its own delivery check even when the test never requested a report. If the delivery check itself goes unanswered, the test cannot tell whether the terminal processed the request.
 
 Original VT100 firmware can print the payload of a status request. The planner gives each such direct test a fresh instance of the pinned simulator. Only the catalog’s reviewed printable DECRQSS selectors are allowed there. A silent response stays unobservable. The runner never advertises general device control string support on that basis.
 
