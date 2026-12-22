@@ -7969,3 +7969,4 @@
 ("st/pairs/2026-12-22T183537Z-e802/run.lisp" :pair :cross-check)
 ("st/pairs/2026-12-22T183734Z-f4b8/run.lisp" :pair :cross-check)
 ("st/pairs/2026-12-22T183903Z-0a5a/run.lisp" :pair :cross-check)
+("rio/pairs/2026-12-22T190233Z-e6aa/run.lisp" :pair :cross-check)
