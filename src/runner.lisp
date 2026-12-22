@@ -2554,10 +2554,46 @@
            (read-line-erase-frame view :line-edge demo)))
         (t (perform-step session step env))))
 
+(defun isolated-tap-reference (step)
+  ;; Each of these blocks arms a new input transaction, delivers one tap,
+  ;; waits for quiet and releases the keys. A hold or a compound gesture
+  ;; could affect a later step and must retain the normal stopping rule.
+  (when (and (eq :input (first step)) (= 3 (length step))
+             (eq :press (first (second step)))
+             (eq :expect-input (first (third step))))
+    (let ((action (input-step-action (second step)))
+          (tap (second (third step))))
+      (when (and (eq :kitty-tap (first tap)) (eq :tap (getf action :event))
+                 (eq (getf action :key) (second tap))
+                 (equal (getf action :mods) (fourth tap))
+                 (equal (getf action :locks) (seventh tap)))
+        tap))))
+
+(defun later-tap-check-p (step observed expected later)
+  ;; Only a missing reference may be deferred. A key that the controller
+  ;; could not deliver or a broken input fence still ends the test.
+  (and *record-row-checks* (not *kitty-tap-origin*) (equal expected '(:input nil))
+       (isolated-tap-reference step)
+       (eq :input (first observed))
+       (vectorp (getf (rest observed) :actual))
+       (let ((actions (getf (rest observed) :actions)))
+         (and (= 1 (length actions))
+              (equal (getf (first actions) :action) (input-step-action (second step)))
+              (eq :ok (getf (getf (first actions) :ack) :status))))
+       (let ((measurable nil))
+         (dolist (next later measurable)
+           (unless (member next '((:send (:csi "=0" #\u)) (:send (:csi "=1" #\u))
+                                  (:send (:csi "=8" #\u)) (:send (:csi "=10" #\u))) :test #'equal)
+             (let ((tap (isolated-tap-reference next)))
+               (unless tap (return nil))
+               (when (and (seventh tap) (eq :vt100 (getf *kitty-tap-terminfo* :adapter)))
+                 (return measurable))
+               (when (resolve-kitty-tap tap nil *kitty-tap-terminfo*) (setf measurable t))))))))
+
 (defun perform-steps (session steps geometry required &optional case
                       (env (default-step-env session geometry required (list :geometry geometry))))
   (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes reference
-        conformance-p visual decided shown deferred-snapshot resize-check (routes '()))
+        conformance-p visual decided shown deferred-snapshot resize-check missing-tap (routes '()))
     (flet ((snapshot (arguments &optional next-step)
              (multiple-value-bind (items capture-note deferred)
                  (perform-snapshot session arguments case next-step)
@@ -2617,6 +2653,9 @@
                         (cond ((skip-outcome-p step-outcome)
                                (setf skipped step-note
                                      skipped-outcome (worse-skip-outcome skipped-outcome step-outcome)))
+                              ((and (eq step-outcome :unobservable)
+                                    (later-tap-check-p test-step step-observed step-expected later))
+                               (unless missing-tap (setf missing-tap (list step-observed step-expected step-note))))
                               ((and (eq step-outcome :unobservable) (equal step-note "DECRQM not answered")
                                     (independent-resize-check-p session env case test-step (first later) observed))
                                (setf resize-check (list :unobservable nil step-expected step-note)))
@@ -2646,6 +2685,14 @@
       (when (and case (glyph-demo-test-p case) (not (glyph-scene-capture (glyph-observed-record observed))))
         (snapshot nil)
         (setf *case-evidence* evidence *case-visual* (reverse visual))))
+    ;; A mismatch with a known reference refutes the conjunction. A
+    ;; missing comparison can never turn into a pass or a complete row.
+    (when missing-tap
+      (cond ((or (eq outcome :pass) (and (eq outcome :unobservable) (equal expected '(:input nil))))
+             (setf outcome :unobservable observed (first missing-tap) expected (second missing-tap)
+                   note (third missing-tap) decided t))
+            ((eq outcome :fail)
+             (setf note (join-notes (list "An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check." note))))))
     ;; Never convert a missing mode report to a pass. Preserve errors,
     ;; including a failed input cleanup, over either observation.
     (when (and resize-check (or (eq outcome :pass)

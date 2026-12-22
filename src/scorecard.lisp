@@ -951,19 +951,22 @@
   (or (search "no route" part) (search "(:route " part)))
 
 (defun recorded-terminfo-tap (result)
-  ;; A row can contain many chords. Name one only when the last check
-  ;; and the controller's account of this press agree.
+  ;; A later tap can have a known expectation. Identify the first
+  ;; missing comparison by matching the recorded press and its receipt.
   (when (terminfo-comparison-missing-p result)
     (let* ((input (rest (result-observed result)))
            (actions (getf input :actions))
-           (last (last (row-input-events result) 2))
-           (check (second last))
+           (pair (loop for tail on (row-input-events result)
+                       when (and (eq :action (caar tail)) (eq :row-check (first (second tail)))
+                                 (eq :unobservable (getf (second tail) :outcome)))
+                         return tail))
+           (check (second pair))
            (tap (getf check :row-check))
-           (action (getf (first last) :action)))
+           (action (getf (first pair) :action)))
       (when (and (eq :unobservable (getf check :outcome))
                  (equalp (getf input :actual) (getf check :actual))
                  (consp tap) (eq :kitty-tap (first tap)) (input-expectation-p tap)
-                 (equalp actions (list (first last)))
+                 (equalp actions (list (first pair)))
                  (eq :press (getf action :kind)) (eq :tap (getf action :event))
                  (eq (second tap) (getf action :key))
                  (equal (fourth tap) (getf action :mods))
