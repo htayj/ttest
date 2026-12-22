@@ -1092,6 +1092,25 @@ def identity_forgery_control(case):
             assert case.check(*options)[0] == 1 and case.decoded == case.count
 
 
+def identity_changed_bundle_count(case):
+    m = case.tool
+    root = case.fresh()
+    bundle = m.Unit(BARE).bundle
+    for present in (False, True):
+        if present:
+            shutil.copyfile(case.source / bundle, root / bundle)
+        else:
+            (root / bundle).unlink()
+        with patch.object(m, "verify_tree", wraps=m.verify_tree) as verify:
+            case.materialize()
+        # The rebuilt tree still gets a full verification before sealing.
+        # A second scan against the previous stamp could never succeed.
+        verify.assert_called_once()
+        assert verify.call_args.args[2] is None and verify.call_args.kwargs["capture"]
+        assert (root / BARE).is_file() == present
+        case.equivalent(0, ci=True)
+
+
 def identity_coverage(case):
     root = case.fresh()
     m = case.tool
@@ -1336,7 +1355,7 @@ def identity_links_and_stamp_text(case):
 def test_identity(work):
     case = IdentityFixture(work)
     for scenario in (identity_clean, identity_invariants, identity_sidecars, identity_edits,
-                     identity_intervening_edits, identity_forgery_control, identity_coverage,
+                     identity_intervening_edits, identity_forgery_control, identity_changed_bundle_count, identity_coverage,
                      identity_stamp_binding, identity_layout_binding, identity_family,
                      identity_drift_by_class, identity_racy_by_class, identity_links_and_stamp_text):
         scenario(case)

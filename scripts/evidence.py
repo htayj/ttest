@@ -1344,11 +1344,15 @@ def materialize(results, jobs=1):
         shutil.rmtree(work, ignore_errors=True)
         stamp = read_stamp(results)
         owned = read_owned(results)
-        unchanged = seal(results, work, jobs, existing=stamp, owned=owned) if stamp else None
-        if unchanged is not None:
-            shutil.rmtree(work, ignore_errors=True)
-            print(f"materialize: {unchanged} bundle(s), 0 written, {unchanged} already in place")
-            return 0
+        # Reusing a seal requires exactly one bundle for each owned unit.
+        # After an import, avoid decoding the entire archive just to find
+        # that the sets differ. The rebuild below verifies every bundle.
+        if stamp and len(owned) == len(found.bundles):
+            unchanged = seal(results, work, jobs, existing=stamp, owned=owned)
+            if unchanged is not None:
+                shutil.rmtree(work, ignore_errors=True)
+                print(f"materialize: {unchanged} bundle(s), 0 written, {unchanged} already in place")
+                return 0
         ours = stamped_keys(stamp) | owned
         if (results / STAMP).exists():
             write_owned(results, ours, work)
