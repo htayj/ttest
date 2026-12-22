@@ -710,7 +710,11 @@
            (out (if (getf options :out)
                     (user-pathname (getf options :out))
                     (merge-pathnames "README.md" root))))
-      (let* ((catalog (load-catalog root))
+      ;; The selected cards already hold their projections. Revisiting
+      ;; recordings for the known-result checks must not pin another
+      ;; complete set of transcripts until the last card is written.
+      (let* ((*retain-run-snapshots* nil)
+             (catalog (load-catalog root))
              (cards (current-scorecards catalog root)))
         (write-acquisition-cards catalog root (uiop:pathname-directory-pathname out))
         (write-text-file out (readme-text catalog root cards))

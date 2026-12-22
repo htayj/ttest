@@ -18,10 +18,10 @@
       ]);
       coreExecutable = pkgs: "${self.packages.${pkgs.stdenv.hostPlatform.system}.ttest-core}/bin/ttest-core";
       # Extracted evidence on tmpfs shares the builder's memory budget. The
-      # site holds scorecards and comparison pages together for size checks,
-      # while the Markdown library and report run in separate processes.
+      # site holds scorecards and comparisons together for size checks.
+      # The report keeps the selected cards while printing their evidence.
       pageCommand = command:
-        let heap = if command == "site" then "4352" else "3456";
+        let heap = if command == "library" then "3456" else "4352";
         in ''sbcl --noinform --dynamic-space-size ${heap} --core "$TTEST_CORE" "$PWD/" ${command}'';
       lockFile = ./flake.lock;
       lock = builtins.fromJSON (builtins.readFile lockFile);
