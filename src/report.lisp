@@ -1539,6 +1539,27 @@
   (let ((table (getf candidate :case-coverage)))
     (when table (gethash id table))))
 
+(defun reviewed-report-verdicts (run repeat)
+  ;; Re-read old wire evidence only after the caller verifies admission
+  ;; and completion. For pairs require the identical verdict, including
+  ;; the exact malformed reply, from each independent measurement.
+  (let ((e2e (run-e2e run)))
+    (when (and (eq :tty (run-backend run)) (getf e2e :admitted)
+               (eq :verified (getf e2e :cleanup))
+               (if repeat
+                   (and (eql 2 (getf e2e :replays))
+                        (equal (run-id run) (getf (run-e2e repeat) :paired-run))
+                        (eq :verified (getf (run-e2e repeat) :cleanup)))
+                   (eql 1 (getf e2e :replays))))
+      (loop for result in (run-results run)
+            for id = (result-test-id result)
+            for verdict = (report-verdict result (run-probe run))
+            when (and verdict
+                      (or (not repeat)
+                          (let ((other (find id (run-results repeat) :key #'result-test-id :test #'equal)))
+                            (and other (equal verdict (report-verdict other (run-probe repeat)))))))
+              collect (cons id verdict)))))
+
 (defun result-candidate (root run path &key indexed catalog repeat target)
   (refuse-dev-run run path)
   (when repeat (refuse-dev-run repeat (sibling-pathname path ".repeat.lisp")))
@@ -1552,6 +1573,7 @@
                              (not (and (or repeat (setf repeat (read-reference-run (sibling-pathname path ".repeat.lisp"))))
                                        (row-family-pair-p behaviour run repeat :require-match nil)))) collect id))))
     (list* :case-coverage (and catalog (candidate-case-coverage run catalog target repeat))
+           :reviewed-reports (and indexed (reviewed-report-verdicts run repeat))
            :reviewed-esc-y (and indexed (reviewed-esc-y-cases run repeat path))
            :reviewed-print-length (and indexed (reviewed-print-length-cases run repeat path))
            :incomplete-families incomplete
@@ -1737,7 +1759,7 @@
              (setf (result-conformance view) (list :outcome :unsupported :tier (result-conformance-tier result))
                    (result-observed view) (list :esc-y-delivered :source *esc-y-source* :measured (result-observed result)))
              (project-result view)))
-          (t result))))
+          (t (apply-report-verdict result (cdr (assoc test (getf candidate :reviewed-reports) :test #'equal)))))))
 
 (defun load-selected-runs (selected)
   (let ((loaded (make-hash-table :test 'eq)))

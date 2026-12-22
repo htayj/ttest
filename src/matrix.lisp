@@ -301,31 +301,28 @@
             return (format nil "absolute cursor unavailable: ~A" part))))
 
 (defun matrix-observe-case (index target entry run repeat kind candidate result)
-  (let* ((test (result-test-id result))
+  (let* ((shown (reviewed-scorecard-result result candidate))
+         (test (result-test-id result))
          (standard (run-standard-id run))
          (key (matrix-group-key target entry test))
          (old (gethash key (matrix-index-groups index)))
          (source (assoc standard old :test #'equal))
-         (state (matrix-result-state result))
+         (state (matrix-result-state shown))
          (observation
            (make-matrix-observation
             :standard standard :run (run-id run) :kind kind :path (getf candidate :path)
             :state state
             :required-row (not (null (matrix-required-row entry test)))
             :paired-row (matrix-paired-row-p entry test run repeat)
-            :reason (or (matrix-skipped-grid-note result)
-                        (when (or (unobservable-result-p result)
-                                  (member (result-outcome result) '(:needs-interaction :not-applicable
+            :reason (or (matrix-skipped-grid-note shown)
+                        (when (or (unobservable-result-p shown)
+                                  (member (result-outcome shown) '(:needs-interaction :not-applicable
                                                                     :unsupported :error)))
-                          (or (result-note result) (second (result-unobservable-reason result))))
+                          (or (result-note shown) (second (result-unobservable-reason shown))))
                         (case state
                           (:unobserved "No verified stimulus or observation")
                           (:error "Controller or cleanup failed")))
-            :outcome (cond ((member test (getf candidate :reviewed-print-length) :test #'equal)
-                            :unobservable)
-                           ((member test (getf candidate :reviewed-esc-y) :test #'equal)
-                            :unsupported)
-                           (t (result-shown-outcome result))))))
+            :outcome (result-shown-outcome shown))))
     (when (matrix-prefer-observation-p observation (cdr source))
       (when (and (matrix-index-describe-result index) (eq state :executed)
                  (or (not (eq (matrix-observation-outcome observation) :pass))

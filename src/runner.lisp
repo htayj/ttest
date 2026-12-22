@@ -1953,6 +1953,114 @@
     (ttest-error (condition)
       (values probe (format nil "restore failed: ~A" (ttest-error-message condition)) t))))
 
+(defun case-wire-events (result)
+  (loop for entry in (result-io result)
+        while (eq nil (getf entry :cleanup :missing))
+        collect (list (getf entry :direction) (getf entry :octets))))
+
+(defun wire-event (direction &rest forms)
+  (list direction (encode-forms forms)))
+
+(defun fenced-report-bytes (result probe request)
+  ;; Account for every reply in the case, including DA1s used by
+  ;; screenshots. Only the requested report may precede its sentinel.
+  ;; A held or missing sentinel, stray bytes or a second request leaves
+  ;; the observation undecided. A zero-length vector means proved silence.
+  (let* ((da (getf probe :da1))
+         (question (wire-event :tx request))
+         (fence (wire-event :tx *da1-request*))
+         (events (case-wire-events result))
+         (answer nil))
+    (unless (and (every (lambda (entry) (eq t (getf entry :cleanup))) (nthcdr (length events) (result-io result)))
+                 (stringp da) (> (length da) 2)
+                 (char= #\? (char da 0)) (char= #\c (char da (1- (length da))))
+                 (every (lambda (c) (or (digit-char-p c) (char= #\; c))) (subseq da 1 (1- (length da))))
+                 (da1-level (first (da1-parameters probe))))
+      (return-from fenced-report-bytes nil))
+    (let ((marker (concatenate 'vector #(27 91) (map 'vector #'char-code da))))
+      (loop while events for event = (pop events)
+            for asked = (equalp event question)
+            do (unless (eq (first event) :tx) (return-from fenced-report-bytes nil))
+               (when asked
+                 (when (or answer (not (equalp fence (pop events))))
+                   (return-from fenced-report-bytes nil)))
+               (when (or asked (equalp fence event))
+                 (let* ((received (join-octets (loop while (eq :rx (caar events))
+                                                     collect (second (pop events)))))
+                        (size (- (length received) (length marker))))
+                   (unless (and (>= size 0) (or asked (zerop size))
+                                (equalp marker (subseq received size)))
+                     (return-from fenced-report-bytes nil))
+                   (when asked (setf answer (subseq received 0 size)))))))
+    answer))
+
+(defun negative-row-cpr-p (bytes)
+  ;; A minus sign is a CSI intermediate byte, so the ordinary decoder
+  ;; cannot parse a subsequent digit as a coordinate. Never teach it to
+  ;; use this malformed answer as an actual cursor position.
+  (and (<= 7 (length bytes) 17)
+       (equalp #(27 91 45) (subseq bytes 0 3)) (= 82 (elt bytes (1- (length bytes))))
+       (let ((separator (position (char-code #\;) bytes)))
+         (and separator (< 3 separator (- (length bytes) 2))
+              (loop for i from 3 below (1- (length bytes))
+                    always (or (= i separator) (<= 48 (elt bytes i) 57)))))))
+
+(defun received-report-bytes (result)
+  ;; A late answer may invalidate a negative finding. Never use a
+  ;; reply from cleanup to satisfy the original request.
+  (join-octets (loop for event in (result-io result) when (eq (getf event :direction) :rx)
+                     collect (getf event :octets))))
+
+(defun report-verdict (result probe)
+  (when (and (eq :unobservable (result-conformance-outcome result))
+             (eq :unobservable (result-outcome result))
+             (null (result-observed result)) (not (result-leaked result))
+             (consp (result-expected result)))
+    (let ((id (result-behaviour-id result)) (expected (result-expected result))
+          (note (result-note result)))
+      (cond
+        ((and (equal id "dec-vt100/reports/cpr-honours-origin-mode")
+              (eq (first expected) :cursor) (equal note "no CPR reply"))
+         (let ((bytes (fenced-report-bytes result probe *cpr-request*)))
+           (when (negative-row-cpr-p bytes)
+             (list :fail (list :reply (concatenate 'string "CSI " (map 'string #'code-char (subseq bytes 2))))
+                   "A cursor report cannot have a negative row."))))
+        ;; The assertion is specifically about the empty reply required
+        ;; for an unknown selector. Prove support for the setting report
+        ;; and the VT300 level first. Silence cannot diagnose a setting.
+        ((and (equal id "dec-vt320/reports/decrqss-unknown-request-has-no-data")
+              (equal expected '(:status "z" :empty)) (equal note "DECRQSS not answered")
+              (eq (getf probe :decrqss) :answered) (probe-level-allows-p probe 3)
+              (>= (or (getf probe :level) 0) 3)
+              (>= (or (da1-level (first (da1-parameters probe))) 0) 3)
+              (equalp #() (fenced-report-bytes result probe '(:dcs "$qz")))
+              (let ((received (received-report-bytes result)))
+                (not (or (search #(36 114 27 92) received) (search #(36 114 156) received)))))
+         (list :fail '(:no-reply :da1)
+               "The terminal answers setting requests and identified at level 3 or higher. It answered the delivery check without sending the required empty report."))
+        ;; Synchronized Output, Feature detection, explicitly defines
+        ;; no DECRQM support as a negative. Other modes have no such rule.
+        ((and (uiop:string-prefix-p "synchronized-output-2026/" id)
+              (eq :mode (first expected)) (equal '(:dec 2026) (second expected))
+              (equal note "DECRQM not answered") (eq :unanswered (getf probe :decrqm))
+              (equalp #() (fenced-report-bytes result probe (mode-request-form '(:dec 2026))))
+              (not (search (utf8-octets "?2026;") (received-report-bytes result))))
+         (list :unsupported '(:no-reply :da1)
+               "The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported."))))))
+
+(defun apply-report-verdict (result verdict)
+  (if (not verdict) result
+      (destructuring-bind (outcome observed note) verdict
+        (let ((view (copy-result result)))
+          (setf (result-conformance view) (list :outcome outcome :tier (result-conformance-tier result))
+                (result-unobservable-reason view) nil
+                (result-observed view) observed (result-note view) note)
+          (project-result view)))))
+
+(defun project-measured-result (result probe)
+  (project-result result)
+  (apply-report-verdict result (report-verdict result probe)))
+
 (defun run-case (session case probe &key (required t) context detection)
   (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil) (*executing-case-id* (ttest-case-id case))
         (*case-evidence* nil) (*case-visual* nil)
@@ -1976,7 +2084,8 @@
           (unwind-protect (progn (setf (session-cleaning-p session) t)
                                  (restore-case session case probe))
             (setf (session-cleaning-p session) nil))
-        (values (project-result (make-result :test-id (ttest-case-id case)
+        (values (project-measured-result
+                 (make-result :test-id (ttest-case-id case)
                              :behaviour-id (case-behaviour-id case)
                              :outcome (if restore-failed :error outcome)
                              :tier tier
@@ -1993,7 +2102,8 @@
                              :unobservable-reason (and (eq outcome :unobservable)
                                                        (not (or restore-failed *input-cleanup-leaked*))
                                                        *rgb-placement-unobservable-reason*)
-                             :evidence evidence))
+                             :evidence evidence)
+                 probe)
                 probe-after)))))
 
 (defun skipped-results (tests outcome note &optional unobservable-reason)

@@ -1057,6 +1057,9 @@
                  (getf reading :source) "). Taken at face value the printed copy fails this check: "
                  (failure-inlines (result-expected result) (getf reading :measured))
                  ". The run keeps that reading, but it is not counted here"))))
+  (when (and (member (result-outcome result) '(:fail :unsupported))
+             (equal '(:no-reply :da1) (result-observed result)))
+    (return-from result-problem-inlines (inlines (result-note result))))
   (case (result-outcome result)
     ((:visual-match :visual-mismatch)
      (inlines (cdr (assoc (result-outcome result) *visual-plain-text*))))

@@ -380,7 +380,8 @@
   ;; of the catalog, source inventory and display admission records.
   (let ((view (copy-run run))
         (e2e (run-e2e run)))
-    (when (or (getf candidate :reviewed-print-length) (getf candidate :reviewed-esc-y))
+    (when (or (getf candidate :reviewed-print-length) (getf candidate :reviewed-esc-y)
+              (getf candidate :reviewed-reports))
       (setf (run-results view)
             (mapcar (lambda (result) (reviewed-scorecard-result result candidate)) (run-results run))))
     (flet ((fields (plist keys)

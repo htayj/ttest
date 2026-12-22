@@ -191,6 +191,12 @@ Foot generates repeated keys inside the client. The controller cannot independen
 
 A silent startup probe for one setting does not establish how a terminal answers requests for other settings. A direct mode, status or presentation report test can still send its own request on a session with cursor and reply support. Level limits and control-string restrictions still apply. The pinned builds of Alacritty, st and rxvt-unicode identify as level 1 but can consume a complete device control string. Uncapped E2E runs on those builds can send a direct status request. Silence on that request is recorded as unobservable. Tests with a choice of routes keep using the calibrated routes.
 
+A reply can arrive even when the normal decoder cannot read it. For example, a cursor report with a negative row fails the origin-mode reporting test. The runner checks the raw bytes up to the device attributes answer (DA1). It never uses a malformed report to locate the cursor in another test.
+
+Two tests give a missing reply a specific meaning. A terminal that identifies at level 3 or higher and answers setting requests must send an empty report for the unknown setting `z`. Omitting that report fails the test. The synchronized output specification defines the absence of mode reporting as lack of support. This requires both an unanswered probe and a missing mode 2026 reply. In each case the terminal must answer the delivery check. A deferred answer during a screen update cannot meet this condition.
+
+The same checks apply to the original bytes in completed recordings. The results view keeps the sealed record intact and requires both halves of a pair to agree.
+
 Original VT100 firmware can print the payload of a status request. The planner gives each such direct test a fresh instance of the pinned simulator. Only the catalog’s reviewed printable DECRQSS selectors are allowed there. A silent response stays unobservable. The runner never advertises general device control string support on that basis.
 
 On the VT100 simulator, the runner leaves the serial line quiet for ten seconds after a full reset (RIS) before asking for device attributes. The VT100 User Guide, section 3.2, specifies this delay for hosts that do not wait for XON. A query sent during self-test can lose its first bytes and leave text on the reset screen. The separate RIS timing diagnostic sends its own requests on the schedule in the test.

@@ -374,13 +374,13 @@
    :sha256 "a7e70a3cc23e98b5efb1522e8570d6d08a8f2995e5f8b976e591402acab1e367"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/results.lisp"
-   :sha256 "e27ba8f736e7d17acd8d3396b26a436fc55a9e16497a214e8e0c395f673c2aed"
+   :sha256 "3de75cd57a28c0638314c52583bdefd7a8e8bc83bee05610d471474be61c4013"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/rgb-placement.lisp"
    :sha256 "149bb156002ebf51b7f50261ad23559e7affa2e28f183bc15fb78e57fed1c276"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/runner.lisp"
-   :sha256 "648da3767dbf66eee8dd7c4b111a52fbad3fff90866805ddad3dd6d2d70a2379"
+   :sha256 "edea1b3acb3c050517184bb458861451bd9db2f6190beea1e7bf9502d515042b"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/serve.lisp"
    :sha256 "de00ca85cd2cdb612d12bf7772d541a3a48d928dc5b05d4bade7621e00cf19b6"

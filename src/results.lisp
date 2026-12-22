@@ -452,14 +452,6 @@
       (data-fail file form "invalid unobservable reason ~S" reason)))
   result)
 
-(defun case-wire-events (result)
-  (loop for entry in (result-io result)
-        while (eq nil (getf entry :cleanup :missing))
-        collect (list (getf entry :direction) (getf entry :octets))))
-
-(defun wire-event (direction &rest forms)
-  (list direction (encode-forms forms)))
-
 (defun held-report-deferred-p (result)
   (let* ((io (case-wire-events result))
          (query (list (wire-event :tx '(:csi "?2026" #\h))
