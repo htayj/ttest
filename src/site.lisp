@@ -738,11 +738,7 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
                                     (loop for (nil . source) in files sum (site-file-size source))))
       (check-site-manifest (append (mapcar #'car pages) (mapcar #'car files)))
       (prepare-site-directory directory)
-      (loop for (relative . bytes) in pages
-            for target = (merge-pathnames (uiop:parse-unix-namestring relative) directory)
-            do (ensure-directories-exist target)
-               (with-open-file (stream target :direction :output :if-exists :supersede :element-type 'octet)
-                 (write-sequence bytes stream)))
+      (write-rendered-pages directory pages)
       (loop for (relative . source) in files
             for target = (merge-pathnames (uiop:parse-unix-namestring relative) directory)
             do (ensure-directories-exist target)

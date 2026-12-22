@@ -1415,7 +1415,12 @@
       (let ((tiers (loop for id in (t::tier-order catalog)
                          collect (or (t::standard-tier (t::find-standard catalog id)) most-positive-fixnum))))
         (is equal (sort (copy-list tiers) #'<) tiers))
-      (is equal pages (t::library-pages catalog root library)))))
+      (is equal pages (t::library-pages catalog root library))
+      (multiple-value-bind (written stale) (t::write-library catalog root library)
+        (is equal (mapcar #'car pages) written)
+        (false stale)
+        (loop for (relative . text) in pages
+              do (is equalp (t::utf8-octets text) (report-read-octets (merge-pathnames relative library))))))))
 
 (defparameter *basis-page-behaviours*
   '(("position" "Cursor position") ("seen" "Seen on the original") ("suite" "Suite convention")

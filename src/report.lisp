@@ -2152,15 +2152,15 @@
                   documents)
           #'string< :key #'first)))
 
-(defun library-pages (catalog root library-directory)
+(defun library-pages (catalog root library-directory &key (encode #'identity))
   (let ((cards (current-scorecards catalog root :history t)))
     (merge 'list
            (loop for (relative nil location document) in (library-documents catalog root library-directory :cards cards)
-                 collect (cons relative (render-markdown document location)))
+                 collect (cons relative (funcall encode (render-markdown document location))))
            (sort (map-test-results cards
                                    (lambda (target location document)
                                      (cons (subseq (target-path target :markdown) (length "library/"))
-                                           (render-markdown document location))))
+                                           (funcall encode (render-markdown document location)))))
                  #'string< :key #'car)
            #'string< :key #'car)))
 
@@ -2208,11 +2208,18 @@
 (defun missing-media (catalog root library-directory)
   (append (missing-run-evidence root catalog) (missing-exemplar-evidence catalog library-directory)))
 
+(defun write-rendered-pages (directory pages)
+  (loop for (relative . bytes) in pages
+        for target = (merge-pathnames (uiop:parse-unix-namestring relative) directory)
+        do (ensure-directories-exist target)
+           (with-open-file (stream target :direction :output :if-exists :supersede :element-type 'octet)
+             (write-sequence bytes stream))))
+
 (defun write-library (catalog root library-directory)
-  (let ((pages (library-pages catalog root library-directory)))
-    (loop for (relative . text) in pages
-          do (write-text-file (merge-pathnames (uiop:parse-unix-namestring relative) library-directory)
-                              text))
+  ;; Finish rendering before replacing any files. Keep only the UTF-8
+  ;; bytes of each completed page while the rest of the matrix is built.
+  (let ((pages (library-pages catalog root library-directory :encode #'utf8-octets)))
+    (write-rendered-pages library-directory pages)
     (values (mapcar #'car pages)
             (sort (set-difference (existing-markdown-pages library-directory) (mapcar #'car pages)
                                   :test #'string=)
