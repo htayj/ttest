@@ -507,6 +507,16 @@
         (fail (t::site-file-size tagged))
         (is = (length (report-read-octets clean)) (t::site-file-size clean))))))
 
+(define-test glyph-strip-publishes-verbatim
+  :parent "site"
+  (with-results-directory (directory)
+    (let ((path (merge-pathnames "glyph.png" directory))
+          (sample (t::solid-pixel-image 4 6 #(64 96 128 255))))
+      (t::glyph-strip-file path (list (list nil (list (list sample "Target")))))
+      (let ((bytes (report-read-octets path)))
+        (is equalp t::*png-signature* (subseq bytes 0 8))
+        (is = (length bytes) (t::site-file-size path))))))
+
 (define-test animated-image-rendering
   :parent "site"
   (let* ((block '(:image "blink.gif" "Blinking text" :poster "poster.png"

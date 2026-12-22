@@ -4596,7 +4596,9 @@
                  (dolist (panel panels) (apply #'glyph-strip-panel out panel))
                  (write-line "</svg>" out))))
       (with-input-from-string (input svg)
-        (uiop:run-program (list "magick" "svg:-" (namestring path)) :input input :output nil :error-output nil)))))
+        ;; The sealed file is published byte for byte. Suppress the encoder's
+        ;; clock and text chunks before computing the evidence digest.
+        (uiop:run-program (list "magick" "svg:-" "-strip" (namestring path)) :input input :output nil :error-output nil)))))
 
 (defun observe-glyph (session case clauses s0 epoch0 item0)
   (let* ((calibration (glyph-calibration)) (geometry (first *glyph-case-state*))
