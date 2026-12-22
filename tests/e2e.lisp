@@ -1139,11 +1139,12 @@
        (with-results-directory (root)
          (let ((context (t::make-e2e-context :work-directory root :window-class "FootLinks" :copy-hyperlink enabled)))
            (t::foot-e2e-build-policy context)
-           (is eq (when enabled :f8-url-mode) (getf (getf (t::e2e-policy-data context) :terminal-flags) :copy-hyperlink))
+           (is eq (when enabled :f8-osc8-only) (getf (getf (t::e2e-policy-data context) :terminal-flags) :copy-hyperlink))
            (let* ((launch (t::e2e-launch-spec :foot nil context '("runner")))
                   (file (uiop:read-file-string (first (getf launch :config-files)))))
              (is eq enabled (not (null (search "show-urls-copy=F8" file))))
              (is eq enabled (not (null (search "style=single" file))))
+             (is eq enabled (not (null (search "regex=^(ttest-no-auto-url)$" file))))
              (false (search "show-urls-launch" file)))))))))
 
 (define-test e2e-preflight-independent-geometry
@@ -2112,6 +2113,7 @@
       (false (t::copy-hyperlink-job-p (append change job) links)))
     (false (search "input_mapping" (t::contour-e2e-config plain)))
     (true (search "key: F8, action: CopyHyperlink" (t::contour-e2e-config readback)))
+    (true (search "mouse: Middle, action: PasteSelection" (t::contour-e2e-config readback)))
     (false (getf (t::e2e-x11-terminal-flags :contour nil plain) :copy-hyperlink))
     (is eq :f8 (getf (t::e2e-x11-terminal-flags :contour nil readback) :copy-hyperlink))
     (true (t::copy-hyperlink-job-p (list* :adapter :rio job) links))

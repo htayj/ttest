@@ -105,7 +105,7 @@
                 (:common-term (common-term-observer-pin semantic-config))
                 (:foot (let ((flags (getf semantic-config :terminal-flags)))
                          (when (and (eq :m3-static (getf environment :render-profile))
-                                    (eq :f8-url-mode (getf flags :copy-hyperlink))
+                                    (eq :f8-osc8-only (getf flags :copy-hyperlink))
                                     (getf flags :standalone) (not (getf flags :cursor-blink))
                                     (equal '(0 0) (getf flags :pad)))
                            *foot-text-pin*)))

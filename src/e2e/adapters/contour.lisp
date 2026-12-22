@@ -17,7 +17,10 @@
         (format out "remember_window_position: false~%snap_to_rows: false~%tab_bar_visibility: Never~%")
         (format out "folding:~%    show_markers: false~%gutter:~%    exit_status: false~%    user_marks: false~%")
         (when (e2e-context-value context :copy-hyperlink)
-          (format out "input_mapping:~%    - { mods: [], key: F8, action: CopyHyperlink }~%"))
+          ;; A custom table replaces the default mouse bindings too.
+          ;; Preserve primary paste for the standard preflight challenge.
+          (format out "input_mapping:~%    - { mods: [], key: F8, action: CopyHyperlink }~%")
+          (format out "    - { mods: [], mouse: Middle, action: PasteSelection }~%"))
         (format out "default_profile: main~%profiles:~%    main:~%")
         (format out "        show_title_bar: true~%        size_indicator_on_resize: false~%")
         (format out "        bell:~%            sound: \"off\"~%            alert: false~%")

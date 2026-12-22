@@ -46,7 +46,7 @@
                        :render-profile (e2e-context-value context :render-profile :m3-static)
                        :terminal-flags (append '(:standalone t :pad (0 0) :resize-by-cells t :decorations nil :cursor-blink nil :dpi-aware nil)
                                                (when (e2e-context-value context :copy-hyperlink)
-                                                 '(:copy-hyperlink :f8-url-mode))
+                                                 '(:copy-hyperlink :f8-osc8-only))
                                                (when (e2e-context-value context :native-text)
                                                  '(:text-reader :pipe-visible)))
                        :render-policy (list :font-family "DejaVu Sans Mono" :sources sources :renderer :pixman
@@ -83,7 +83,9 @@
       (loop for color in (e2e-policy-value context :palette *foot-e2e-palette*) for index from 0
             do (format stream "~A~D=~A~%" (if (< index 8) "regular" "bright") (mod index 8) color))
       (when (e2e-context-value context :copy-hyperlink)
-        (format stream "~%[url]~%label-letters=abcdefg~%style=single~%"))
+        ;; The demo prints an ordinary URL in its caption. Restrict the
+        ;; text matcher to a literal absent from every stimulus and marker.
+        (format stream "~%[url]~%label-letters=abcdefg~%style=single~%regex=^(ttest-no-auto-url)$~%"))
       (when (or (e2e-context-value context :copy-hyperlink) (e2e-context-value context :native-text))
         (format stream "~%[key-bindings]~%"))
       (when (e2e-context-value context :copy-hyperlink)

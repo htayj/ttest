@@ -251,10 +251,10 @@
    :sha256 "42c60d834e41806e42467da7e5f64d9b7e6dcf5f956330fa96fe1f1c2d9f921e"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/e2e/adapters/contour.lisp"
-   :sha256 "d5416f3a636e660824f53ea895242dea9ff7dd8f725afd4624893091fa014427"
+   :sha256 "1ca9d7b2740f06be453709bd5b5aba1b1009f8d0c04097edc3a01bc96fb29bca"
    :class :explicit :routes ("dump:m3-static"))
   ("src/e2e/adapters/foot.lisp"
-   :sha256 "f7d908de4dfde86c829a8a5ff212a67bc8033ba709596cc63fae8bfbb69be199"
+   :sha256 "1ea6d0f84c8e25ca641bb2df99434dcec52ff72f47b4923c39014df138d56fc3"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph" "foot"))
   ("src/e2e/adapters/ghostty.lisp"
    :sha256 "cac44a997d7eefd979600ec041b2e396d4d1159d1363be7f26a5ab2f5766bcd4"
@@ -362,7 +362,7 @@
    :sha256 "5f33ebe7305343e51d40098abdc08404bd18b183535bacbe8217fd67e7cb127d"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/link-readback.lisp"
-   :sha256 "bc029b214b2723c07665f1ba5a2e17c7bfe075aaec03a2e60d95e7d5977426c4"
+   :sha256 "e23f142438421055d8ed60700a649ad553c72928cc8d2fdfc923ddff2bc166b8"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "x11:static-union"))
   ("src/cursor-readback.lisp"
    :sha256 "b403cc47d7d5b1b781b859fa0d7ce97a30b35584fd97503f8738a8aaf61fe02a"
