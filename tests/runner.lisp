@@ -2550,6 +2550,66 @@
                   (is equal '(nil 1 24 1 1) (list (fake-origin-mode fake) (fake-top fake) (fake-bottom fake)
                                                   (fake-row fake) (fake-col fake))))))))))))
 
+(define-test scroll-region-control
+  :parent runner
+  (let* ((catalog (t::load-catalog (t::system-root)))
+         (outcomes (make-hash-table :test #'equal))
+         (probe '(:geometry (24 80) :da1 "?6c"))
+         (defaults "dec-vt100/scroll/decstbm-defaults-to-full-screen#")
+         (reject "dec-vt100/scroll/decstbm-rejects-single-line-region#")
+         (home "dec-vt100/scroll/decstbm-homes-cursor"))
+    (setf (gethash t::*cud-margin-behaviour* outcomes) :fail
+          (gethash "ecma-48/reports/cpr-reply" outcomes) :pass
+          (gethash home outcomes) :pass)
+    (labels ((entry (prefix slug)
+               (t::selected-case-entry catalog "dec-vt100" (concatenate 'string prefix slug)))
+             (select (prefix slug)
+               (t::selected-scroll-check (entry prefix slug) outcomes :relative))
+             (exercise (prefix slug kind)
+               (let* ((item (entry prefix slug))
+                      (test (first (t::resolved-tests item)))
+                      (session (make-fake-session :da1 "?6c" :tmux-like (eq kind :absolute)))
+                      (t::*scroll-check* (t::selected-scroll-check item outcomes kind)))
+                 (true (t::measured-without-report-p t::*cud-margin-behaviour* :fail))
+                 (false (t::measured-without-report-p t::*cuu-margin-behaviour* :fail))
+                 (multiple-value-bind (verdict seen expected note)
+                     (t::perform-steps session (t::case-steps test) '(24 80) t test
+                                       (t::default-step-env session '(24 80) t probe))
+                   (case verdict
+                     (:unobservable (false (or seen expected (t::scroll-check-confirmed t::*scroll-check*)))
+                                    (true (search t::*cud-margin-behaviour* note)))
+                     (:pass (true (t::scroll-check-confirmed t::*scroll-check*))
+                            (is equal '(:cursor 24 1) seen))
+                     (:fail (true (t::scroll-check-confirmed t::*scroll-check*))
+                            (is equal '(:cursor 7 7) expected)
+                            (is equal '(:cursor 1 1) seen)))
+                   verdict))))
+      (dolist (slug '("top-only" "bottom-only" "demo")) (false (select defaults slug)))
+      (true (select reject "demo"))
+      (setf (gethash home outcomes) :fail)
+      (false (select reject "one-line"))
+      (setf (gethash home outcomes) :pass)
+      (dolist (kind '(:relative :absolute))
+        (is eq :pass (exercise defaults "no-parameters" kind))
+        ;; CUD runs off the region with or without an empty DECSTBM.
+        ;; A false report of row 24 alone cannot give this test a pass.
+        (with-test-function (fake-cursor-down
+                             (lambda (fake n) (fake-move-to fake (min 24 (+ (fake-row fake) n)) (fake-col fake))))
+          (let ((ordinary #'fake-set-margins))
+            (with-test-function (fake-set-margins
+                                 (lambda (fake control)
+                                   (when (second (t::control-params control))
+                                     (funcall ordinary fake control))))
+              (is eq :unobservable (exercise defaults "no-parameters" kind)))))
+        (dolist (slug '("one-line" "bottom-above-top"))
+          (is eq :unobservable (exercise reject slug kind))
+          (with-test-function (fake-set-margins
+                               (lambda (fake control) (declare (ignore control)) (fake-move-to fake 1 1)))
+            (is eq :fail (exercise reject slug kind)))
+          (with-test-function (fake-cup
+                               (lambda (fake control) (declare (ignore control)) (fake-move-to fake 1 1)))
+            (is eq :unobservable (exercise reject slug kind))))))))
+
 (define-test column-report-control
   :parent runner
   (let* ((catalog (t::load-catalog (t::system-root)))

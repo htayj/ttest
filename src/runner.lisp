@@ -2089,25 +2089,27 @@
 (defvar *timing-margins* nil)
 (defvar *timing-margins-verified* nil)
 
-(defun timing-margin-reader (entry outcomes probe env config e2e)
-  ;; On these builds CUU can cross the top margin with DECOM off.
-  ;; Only the RIS diagnostic has a second, independent way to verify
-  ;; the margins after its last read, outside the timed interval.
-  (let* ((rule (resolved-behaviour entry)) (test (first (resolved-tests entry)))
-         (adapter (getf env :terminal))
+(defun margin-reader-profile (probe env config e2e)
+  (let* ((adapter (getf env :terminal))
          (pin (case adapter
                 (:foot (second *foot-text-pin*))
                 (:st (second (assoc adapter *link-pins*)))
-                ((:alacritty :rio) (third (find adapter *selection-text-pins* :key #'second)))))
-         (steps (and test (case-steps test))))
+                ((:alacritty :rio) (third (find adapter *selection-text-pins* :key #'second))))))
     (when (and pin (eq adapter (getf config :terminal)) (equal pin (getf env :package-store))
                (equal pin (getf (getf (getf config :render-policy) :terminal-package) :store))
                (equal '(24 80) (getf env :geometry)) (equal '(24 80) (getf probe :geometry))
                (not (getf probe :max-level)) (getf probe :da1)
                (eql 1 (getf e2e :schema)) (not (getf e2e :session-cases))
                (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
-               (equal '(24 80) (getf (getf e2e :startup) :geometry))
-               test (null (rest (resolved-tests entry))) (null (resolved-context entry))
+               (equal '(24 80) (getf (getf e2e :startup) :geometry)))
+      (if (eq :foot adapter) :relative :absolute))))
+
+(defun timing-margin-reader (entry outcomes probe env config e2e)
+  ;; On these builds CUU can cross the top margin with DECOM off.
+  ;; Check the margins again after the last read, outside the timer.
+  (let* ((rule (resolved-behaviour entry)) (test (first (resolved-tests entry)))
+         (steps (and test (case-steps test))))
+    (when (and test (null (rest (resolved-tests entry))) (null (resolved-context entry))
                (equal "dec-vt100/reset/ris-reply-timing" (behaviour-id rule))
                (eq :none (behaviour-detection rule))
                (equal (list "ecma-48/reports/cpr-reply" *cup-clamp-behaviour* *cuu-margin-behaviour*)
@@ -2122,7 +2124,14 @@
                (equal (remove-if-not (lambda (step) (eq :expect-cursor (first step))) steps)
                       (if (demo-case-p test) '((:expect-cursor 24 1))
                           '((:expect-cursor (:rows) 1) (:expect-cursor 1 1)))))
-      (if (eq :foot adapter) :relative :absolute))))
+      (margin-reader-profile probe env config e2e))))
+
+(defun check-region-ends (session probe profile narrow)
+  (session-send session '(:csi "?6" #\h) '(:csi "1;5" #\H))
+  (and (exact-cursor-control-p session probe (if (and narrow (eq profile :absolute)) 5 1) 5)
+       (progn
+         (session-send session '(:csi "99;8" #\H))
+         (exact-cursor-control-p session probe (cond ((not narrow) 24) ((eq profile :relative) 6) (t 10)) 8))))
 
 (defun check-timing-margins (session probe narrow)
   ;; Save the current origin mode before setting DECOM for the height
@@ -2136,9 +2145,8 @@
              (exact-cursor-control-p session probe row column)))
       (unwind-protect
            (progn
-             (session-send session '(:esc "7") '(:csi "?6" #\h))
-             (and (jump "1;5" (if narrow top 1) 5)
-                  (jump "99;8" (if narrow bottom 24) 8)
+             (session-send session '(:esc "7"))
+             (and (check-region-ends session probe *timing-margins* narrow)
                   (progn
                     (when narrow (session-send session '(:csi "?6" #\l)))
                     (session-send session '(:esc "8") '(:csi "5;10" #\r))
@@ -2157,6 +2165,77 @@
        (progn
          (session-send session '(:csi "7;1" #\H) '(:csi "99" #\A))
          (exact-cursor-control-p session probe 1 1))))
+
+(defparameter *cud-margin-behaviour* "dec-vt100/cursor/cud-stops-at-bottom-margin")
+(defstruct scroll-check kind profile stimulus column start confirmed)
+(defvar *scroll-check* nil)
+
+(defun selected-scroll-check (entry outcomes profile)
+  ;; Discover a cursor contradiction before CUD, or independently
+  ;; confirm both ends when resetting to the full screen. Neither can
+  ;; prove that CUD itself respects a partial scrolling region.
+  (let* ((rule (resolved-behaviour entry)) (test (first (resolved-tests entry)))
+         (assumes (behaviour-assumes rule)) (steps (and test (case-steps test))))
+    (when (and profile test (null (rest (resolved-tests entry))) (null (resolved-context entry))
+               (eq :none (behaviour-detection rule)) (not (or (ttest-case-setup test) (ttest-case-restore test)))
+               (member *cud-margin-behaviour* assumes :test #'equal)
+               (member "ecma-48/reports/cpr-reply" assumes :test #'equal)
+               (loop for id in assumes
+                     always (eq (gethash id outcomes) (if (equal id *cud-margin-behaviour*) :fail :pass))))
+      (cond ((and (equal (behaviour-id rule) "dec-vt100/scroll/decstbm-defaults-to-full-screen")
+                  (eq (ttest-case-slug test) :no-parameters)
+                  (equal steps '((:send (:csi "5;10" #\r) (:csi "" #\r) (:csi "7;1" #\H) (:csi "99" #\B))
+                                 (:expect-cursor (:rows) 1))))
+             (make-scroll-check :kind :full :profile profile :stimulus (first steps)))
+            ((and (equal (behaviour-id rule) "dec-vt100/scroll/decstbm-rejects-single-line-region")
+                  (member (ttest-case-slug test) '(:one-line :bottom-above-top :demo)))
+             (let* ((col (if (eq (ttest-case-slug test) :demo) 20 7))
+                    (pos (position :expect-cursor steps :key #'first)))
+               (when (and pos (plusp pos)
+                          (equal (nth pos steps) (list :expect-cursor 7 col))
+                          (equal (nth (1- pos) steps)
+                                 (list :send '(:csi "5;10" #\r) (list :csi (format nil "7;~D" col) #\H)
+                                       (if (eq (ttest-case-slug test) :bottom-above-top)
+                                           '(:csi "9;6" #\r) '(:csi "8;8" #\r)))))
+                 (make-scroll-check :kind :invalid :profile profile :column col
+                                    :stimulus (nth (1- pos) steps)))))))))
+
+(defun perform-scroll-check (session step env check)
+  (let ((probe (env-probe env)) (full (eq (scroll-check-kind check) :full)))
+    (cond ((equal step (scroll-check-stimulus check))
+           (if full
+               (progn
+                 ;; Run a control without the empty DECSTBM first.
+                 ;; The same jumps must still expose the six-row region.
+                 (session-send session (second step) (fourth step) (fifth step))
+                 (unwind-protect
+                      (setf (scroll-check-start check)
+                            (check-region-ends session probe (scroll-check-profile check) t))
+                   (session-send session '(:csi "?6" #\l) '(:csi "1;24" #\r) '(:csi "1;1" #\H)))
+                 (perform-step session step env))
+               (progn
+                 (session-send session (second step) (third step))
+                 (setf (scroll-check-start check)
+                       (exact-cursor-control-p session probe 7 (scroll-check-column check)))
+                 (perform-step session (list :send (fourth step)) env))))
+          ((and (scroll-check-start check) (eq (first step) :expect-cursor))
+           (setf (scroll-check-start check) nil)
+           (let ((offset (length (session-ordered-io session))))
+             (multiple-value-bind (outcome seen expected note tier route) (perform-step session step env)
+               (when (and (eq outcome (if full :pass :fail))
+                          (eq :cursor (first seen)) (= 3 (length seen))
+                          (equal expected (if full '(:cursor 24 1) (list :cursor 7 (scroll-check-column check))))
+                          (eq outcome (if (equal seen expected) :pass :fail))
+                          (typep (second seen) '(integer 1 24)) (typep (third seen) '(integer 1 80))
+                          (equalp (encode-form (list :csi (format nil "~D;~D" (second seen) (third seen)) #\R))
+                                  (fenced-report-bytes (make-result :io (nthcdr offset (session-ordered-io session)))
+                                                       probe *cpr-request*))
+                          (or (not full)
+                              (unwind-protect (check-region-ends session probe (scroll-check-profile check) nil)
+                                (session-send session '(:csi "?6" #\l)))))
+                 (setf (scroll-check-confirmed check) t))
+               (values outcome seen expected note tier route))))
+          (t (perform-step session step env)))))
 
 (defvar *column-control* nil)
 
@@ -2386,7 +2465,8 @@
                         (setf evidence (append evidence items))))
                      ((not decided)
                       (multiple-value-bind (step-outcome step-observed step-expected step-note step-tier route)
-                          (cond (*line-erase-view*
+                          (cond (*scroll-check* (perform-scroll-check session test-step env *scroll-check*))
+                                (*line-erase-view*
                                  (perform-line-erase-step session test-step env *line-erase-view* (demo-case-p case)))
                                 ((and *column-control* (eq :expect-cursor (first test-step)))
                                  (measure-column-report session test-step env))
@@ -2458,6 +2538,11 @@
         (when problem (push problem capture-notes))))
     (when *rgb-placement-presentation* (push *rgb-placement-presentation* visual))
     (setf evidence (append evidence reference *glyph-case-evidence* (reverse *rgb-placement-evidence*)))
+    (when (and *scroll-check* (not (scroll-check-confirmed *scroll-check*))
+               (not (eq :error outcome)))
+      (return-from perform-steps
+        (values :unobservable nil nil (assumption-note *cud-margin-behaviour* :fail)
+                1 evidence :legacy (nreverse visual))))
     ;; Keep the original timing window, CPRs and final snapshot intact.
     ;; A reply gap, cleanup error or other non-verdict stays as recorded.
     (when (and *timing-margins* (member outcome '(:pass :fail)))
@@ -3046,6 +3131,7 @@
 (defun measured-without-report-p (assumed outcome)
   (and (eq outcome :fail)
        (or (and *screen-origin* (equal assumed *relative-report*))
+           (and *scroll-check* (equal assumed *cud-margin-behaviour*))
            (and *timing-margins* (equal assumed *cuu-margin-behaviour*))
            (and *vt52-address-control* (equal assumed *vt52-address-behaviour*))
            (and (or *placement-view* *column-control*) (equal assumed *cup-clamp-behaviour*))
@@ -3599,6 +3685,11 @@
                                   (not *delivery-mutation*) (typep (session-transport session) 'tty-transport)
                                   (timing-margin-reader entry outcomes probe environment semantic-config e2e)))
            (*timing-margins-verified* nil)
+           (*scroll-check*
+             (and (not initial-probe) (not max-level) (session-controller session)
+                  (not *delivery-mutation*) (typep (session-transport session) 'tty-transport)
+                  (selected-scroll-check entry outcomes
+                                         (margin-reader-profile probe environment semantic-config e2e))))
            (*column-control* (and *selected-wezterm-reports* (not initial-probe) (not max-level)
                                   (session-controller session)
                                   (typep (session-transport session) 'tty-transport)
@@ -3639,6 +3730,16 @@
                            (check-blocked-report session entry probe unmet (gethash unmet outcomes)))
                           (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
       (dolist (result results)
+        (when *scroll-check*
+          (cond ((scroll-check-confirmed *scroll-check*)
+                 (setf (result-note result)
+                       (join-notes
+                        (list (result-note result)
+                              (if (eq (scroll-check-kind *scroll-check*) :full)
+                                  "Cursor jumps in origin mode showed six rows without the empty margin command and all 24 rows with it. The separate cursor-down test failed."
+                                  "The cursor moved when the invalid region was requested. The two position reports came before any cursor-down command.")))))
+                ((eq (result-outcome result) :unobservable)
+                 (setf (result-unobservable-reason result) (blocked-reason *cud-margin-behaviour* :fail)))))
         (when *timing-margins*
           (cond (*timing-margins-verified*
                  (setf (result-note result)
@@ -3725,6 +3826,8 @@
                                  '(:pending-wrap :screen))
                                (when (eq *vt52-address-control* :confirmed) '(:vt52-addressing :cursor))
                                (when *timing-margins-verified* (list :reset-margins *timing-margins*))
+                               (when (and *scroll-check* (scroll-check-confirmed *scroll-check*))
+                                 (list :scroll-region (scroll-check-kind *scroll-check*)))
                                (when (integerp *column-control*) (list :tty-columns *column-control*))
                                (when (and *placement-view* (cursor-view-reference *placement-view*))
                                  '(:cursor-placement :screen))
