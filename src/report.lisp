@@ -1539,6 +1539,59 @@
   (let ((table (getf candidate :case-coverage)))
     (when table (gethash id table))))
 
+(defun recorded-rectangle-print (result probe)
+  ;; The original runner stopped at the first blank. Bind the single
+  ;; recorded dump to the rectangle operation, its own printer markers
+  ;; and the answer to the delivery check before reading any cells.
+  (let* ((events (case-wire-events result))
+         (index (position :control events :key #'first))
+         (data (and index (getf (nth index (result-io result)) :data)))
+         (nonce (second data)) (bytes (getf (cddr data) :bytes))
+         (da (getf probe :da1)))
+    (when (and index (>= index 4) (= 1 (count :control events :key #'first))
+               (eq :screen-print (first data))
+               (stringp nonce) (= 16 (length nonce)) (every (lambda (c) (digit-char-p c 16)) nonce)
+               (typep (getf (cddr data) :offset) '(integer 0))
+               (vectorp bytes) (<= (length bytes) 65536) (every (lambda (b) (typep b 'octet)) bytes)
+               (stringp da) (da1-level (first (da1-parameters probe))))
+      (multiple-value-bind (forms begin end) (xterm-print-frame nonce)
+        (when (equalp (subseq events (- index 4) index)
+                      (list (wire-event :tx '(:csi "20;1" #\H) '(:csi "8;34;8;51;7$" #\r))
+                            (apply #'wire-event :tx forms)
+                            (wire-event :tx *da1-request*)
+                            (list :rx (concatenate 'vector #(27 91) (map 'vector #'char-code da)))))
+          (let ((dump (print-unwrap bytes begin end)))
+            (and dump (parse-print-dump dump 24 :attributed))))))))
+
+(defun reviewed-rectangle-verdict (run result)
+  (when (and (eq :unobservable (result-outcome result))
+             (eq :unobservable (result-conformance-outcome result))
+             (not (result-leaked result)) (null (result-observed result))
+             (equal "dec-vt420/rectangles/deccara-changes-attributes#demo" (result-test-id result))
+             (eq :xterm (getf (run-environment run) :terminal)) (equal "412" (run-version run))
+             (search "screen print cannot show the attributes of the blank cell" (result-note result)))
+    (let* ((probe (run-probe run)) (calibration (print-calibration probe))
+           (dumps (getf calibration :dumps))
+           (expected (result-expected result)))
+      (when (and (equal (getf probe :geometry) '(24 80))
+                 (eq :attributed (getf calibration :format)) (eql 24 (getf calibration :rows))
+                 (member :reverse (getf calibration :attributes))
+                 (= 2 (length dumps)) (every #'sha256-string-p dumps) (not (equal (first dumps) (second dumps)))
+                 (equal expected '(:grid (:cell 8 33 " " :attrs ()) (:cell 8 34 "T" :attrs (:reverse))
+                                         (:cell 8 51 "D" :attrs (:reverse)) (:cell 8 52 "," :attrs ()))))
+        (let ((lines (recorded-rectangle-print result probe)))
+          (when lines
+            (multiple-value-bind (observed problem contradicted) (print-grid-clauses lines (rest expected))
+              (when contradicted
+                (list :fail (cons :grid observed)
+                      (format nil "A readable cell in the recorded print contradicts the expected style. ~A."
+                              (string-capitalize problem :end 1))
+                      :expected (cons :grid contradicted) :tier 2)))))))))
+
+(defun recorded-verdict (run result)
+  (or (report-verdict result (run-probe run))
+      (reviewed-rectangle-verdict run result)))
+
 (defun reviewed-report-verdicts (run repeat)
   ;; Re-read old wire evidence only after the caller verifies admission
   ;; and completion. For pairs require the identical verdict, including
@@ -1553,11 +1606,11 @@
                    (eql 1 (getf e2e :replays))))
       (loop for result in (run-results run)
             for id = (result-test-id result)
-            for verdict = (report-verdict result (run-probe run))
+            for verdict = (recorded-verdict run result)
             when (and verdict
                       (or (not repeat)
                           (let ((other (find id (run-results repeat) :key #'result-test-id :test #'equal)))
-                            (and other (equal verdict (report-verdict other (run-probe repeat)))))))
+                            (and other (equal verdict (recorded-verdict repeat other))))))
               collect (cons id verdict)))))
 
 (defun result-candidate (root run path &key indexed catalog repeat target)

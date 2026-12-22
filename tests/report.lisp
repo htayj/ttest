@@ -158,6 +158,55 @@
                   :outcome :unobservable :note note :expected expected :tier 1 :io io
                   :conformance '(:outcome :unobservable :tier 1)))
 
+(define-test recorded-rectangle-needs-its-own-print
+  :parent "report"
+  (let* ((nonce "0123456789abcdef")
+         (expected '(:grid (:cell 8 33 " " :attrs ()) (:cell 8 34 "T" :attrs (:reverse))
+                            (:cell 8 51 "D" :attrs (:reverse)) (:cell 8 52 "," :attrs ())))
+         (probe (list :da1 "?6c" :geometry '(24 80) :print
+                      (list :calibrated :format :attributed :attributes '(:reverse) :rows 24
+                            :dumps (list (make-string 64 :initial-element #\a)
+                                         (make-string 64 :initial-element #\b)))))
+         (run (t::make-run :probe probe :version "412" :environment '(:terminal :xterm)))
+         (result (unanswered-test "dec-vt420/rectangles/deccara-changes-attributes" expected
+                                  "screen print cannot show the attributes of the blank cell at row 8, column 33" nil)))
+    (setf (t::result-test-id result) "dec-vt420/rectangles/deccara-changes-attributes#demo")
+    (multiple-value-bind (forms begin end) (t::xterm-print-frame nonce)
+      (labels ((receipt (style)
+                 (let* ((row (format nil "^#5^[0m~33A~AT~16A~AD,^[0m" "" style "" style))
+                        (dump (print-dump 24 (append (make-list 7) (list row)))))
+                   (list (report-event :tx '(:csi "20;1" #\H) '(:csi "8;34;8;51;7$" #\r))
+                         (apply #'report-event :tx forms)
+                         (report-event :tx t::*da1-request*) (report-event :rx '(:csi "?6" #\c))
+                         (list :direction :control :ms 2 :cleanup nil
+                               :data (list :screen-print nonce :offset 0 :bytes (t::join-octets (list begin dump end)))))))
+               (verdict (io)
+                 (setf (t::result-io result) io)
+                 (t::reviewed-rectangle-verdict run result)))
+        (let* ((events (receipt ""))
+               (view (t::apply-report-verdict result (verdict events))))
+          (is eq :fail (t::result-outcome view))
+          (is = 2 (t::result-tier view))
+          (is equal '(:grid (:cell 8 34 "T" :attrs ()) (:cell 8 51 "D" :attrs ()) (:cell 8 52 "," :attrs ()))
+              (t::result-observed view))
+          (is equal (cons :grid (cddr expected)) (t::result-expected view))
+          (is eq :unobservable (t::result-outcome result))
+          (is equal expected (t::result-expected result))
+          (false (verdict (receipt "^[0;7m")))
+          (loop for event in events do (false (verdict (remove event events))))
+          (false (verdict (append events (last events))))
+          (let ((copy (receipt "")))
+            (setf (getf (fourth copy) :cleanup) t)
+            (false (verdict copy)))
+          (let ((copy (receipt "")))
+            (setf (second (getf (fifth copy) :data)) "0000000000000000")
+            (false (verdict copy)))
+          (let ((copy (receipt "")))
+            (setf (aref (getf (cddr (getf (fifth copy) :data)) :bytes) 0) 42)
+            (false (verdict copy)))
+          (setf (getf (t::run-probe run) :print) nil)
+          (false (verdict events)))))))
+
 (define-test negative-row-is-a-malformed-report
   :parent "report"
   (let* ((probe '(:da1 "?65;1c" :level 5))

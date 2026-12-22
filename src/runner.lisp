@@ -666,13 +666,15 @@
         (if (env-forced-routes env)
             (values :unobservable nil (cons :grid clauses) *print-relative-cursor-note*)
             (values :no-grid nil nil *print-relative-cursor-note*))
-        (multiple-value-bind (observed problem)
+        (multiple-value-bind (observed problem contradicted)
             (let ((view (tab-selection-view session :urxvt)))
               (if (and view (every (lambda (x) (and (eq :cell (first x)) (= 4 (length x)))) queried))
                   (multiple-value-bind (grid problem) (read-tab-print view)
                     (values (when grid (grid-observed-clauses grid queried)) problem))
                   (print-grid session queried (print-calibration (env-probe env)) (first (env-geometry env)))))
-          (cond ((and problem (env-forced-routes env))
+          (cond (contradicted
+                 (values :fail (cons :grid observed) (cons :grid contradicted) problem 2 notes))
+                ((and problem (env-forced-routes env))
                  (values :unobservable nil (cons :grid queried) problem nil notes))
                 (problem (values :no-grid nil nil problem nil notes))
                 (t (values (if (equal observed queried) :pass :fail)
@@ -1062,10 +1064,25 @@
        (every (lambda (test-step) (and (consp test-step) (eq :expect-grid (first test-step))))
               (rest group))))
 
+(defun checksum-attribute-steps (steps)
+  ;; On :checksum a four-element (:cell R C TEXT) asserts zero attributes as
+  ;; well as TEXT. Make that empty attribute expectation explicit before
+  ;; evaluating the group on a different route.
+  (mapcar (lambda (step)
+            (cons :expect-grid
+                  (mapcar (lambda (clause)
+                            (if (and (consp clause) (eq :cell (first clause)) (= 4 (length clause)))
+                                (append clause '(:attrs ()))
+                                clause))
+                          (rest step))))
+          steps))
+
 (defun perform-print-substitute (session group env unavailable)
   (let ((inner (copy-step-env env)))
     (setf (env-forced-routes inner) '(:print))
-    (let* ((result (perform-step-list session (rest group) inner))
+    (let* ((steps (if (equal '(:checksum) (route-spec-routes (first group)))
+                      (checksum-attribute-steps (rest group)) (rest group)))
+           (result (perform-step-list session steps inner))
            (note (format nil "~A read through the screen print route" (route-note (first group)))))
       (values (step-result-outcome result)
               (step-result-observed result)
@@ -1095,19 +1112,6 @@
        (equal '(:checksum) (route-spec-routes (first group)))
        (rest group)
        (checksum-grid-reader (session-transport session) (env-probe env) (rest group))))
-
-(defun checksum-attribute-steps (steps)
-  ;; On :checksum a four-element (:cell R C TEXT) asserts zero attributes as
-  ;; well as TEXT. Make that empty attribute expectation explicit before
-  ;; evaluating the group on :grid-attributes.
-  (mapcar (lambda (step)
-            (cons :expect-grid
-                  (mapcar (lambda (clause)
-                            (if (and (consp clause) (eq :cell (first clause)) (= 4 (length clause)))
-                                (append clause '(:attrs ()))
-                                clause))
-                          (rest step))))
-          steps))
 
 (defun perform-attribute-substitute (session group env unavailable reader)
   (let ((inner (copy-step-env env)))
@@ -2050,9 +2054,11 @@
 
 (defun apply-report-verdict (result verdict)
   (if (not verdict) result
-      (destructuring-bind (outcome observed note) verdict
+      (destructuring-bind (outcome observed note &key (expected (result-expected result))
+                                                  (tier (result-conformance-tier result))) verdict
         (let ((view (copy-result result)))
-          (setf (result-conformance view) (list :outcome outcome :tier (result-conformance-tier result))
+          (setf (result-conformance view) (list :outcome outcome :tier tier)
+                (result-expected view) expected
                 (result-unobservable-reason view) nil
                 (result-observed view) observed (result-note view) note)
           (project-result view)))))

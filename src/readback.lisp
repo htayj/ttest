@@ -590,6 +590,9 @@
 (defmethod session-print-lossy-p ((session session)) nil)
 
 (defmethod session-print-frame ((session session) nonce)
+  (xterm-print-frame nonce))
+
+(defun xterm-print-frame (nonce)
   (let ((begin (print-bracket-octets :begin nonce))
         (end (print-bracket-octets :end nonce)))
     (values (list '(:csi "5" #\i) (cons :bytes (coerce begin 'list)) '(:csi "4" #\i)
@@ -752,24 +755,36 @@
                      ((not (clause-attributes-tail-p clause)) (list :cell row col (car cell)))
                      ((eq :unknown (cdr cell))
                       (values nil (format nil "screen print cannot show the attributes of ~:[the cell~;the blank cell~] at row ~D, column ~D"
-                                          (string= " " (car cell)) row col)))
+                                          (string= " " (car cell)) row col)
+                              (and (string= " " (car cell)) :blank-attributes)))
                      (t (list :cell row col (car cell) :attrs (cdr cell)))))))))
+
+(defun print-grid-clauses (lines clauses &optional session)
+  ;; A blank may have no SGR information even on an attributed print.
+  ;; Keep testing independent cells in the same dump. An incomplete
+  ;; reading can only disprove a conjunction, never confirm it.
+  (let ((observed nil) (checked nil) (missing nil))
+    (dolist (clause clauses)
+      (if (eq :cursor (first clause))
+          (multiple-value-bind (row col) (session-cpr session)
+            (unless row (return-from print-grid-clauses (values nil "no CPR reply")))
+            (push (list :cursor row col) observed)
+            (push clause checked))
+          (multiple-value-bind (reading note kind) (print-observe-clause lines clause)
+            (cond (reading (push reading observed) (push clause checked))
+                  ((and (eq kind :blank-attributes) (not (assoc :cursor clauses)))
+                   (unless missing (setf missing note)))
+                  (t (return-from print-grid-clauses (values nil note)))))))
+    (cond ((not missing) (values (nreverse observed) nil))
+          ((equal observed checked) (values nil missing))
+          (t (values (nreverse observed) missing (nreverse checked))))))
 
 (defun print-grid (session clauses calibration rows)
   (multiple-value-bind (dump problem) (session-print-screen session)
     (when problem (return-from print-grid (values nil problem)))
     (multiple-value-bind (lines parse-problem) (parse-print-dump dump rows (getf calibration :format))
       (when parse-problem (return-from print-grid (values nil parse-problem)))
-      (let ((observed '()))
-        (dolist (clause clauses)
-          (if (eq :cursor (first clause))
-              (multiple-value-bind (row col) (session-cpr session)
-                (unless row (return-from print-grid (values nil "no CPR reply")))
-                (push (list :cursor row col) observed))
-              (multiple-value-bind (reading note) (print-observe-clause lines clause)
-                (unless reading (return-from print-grid (values nil note)))
-                (push reading observed))))
-        (values (nreverse observed) nil)))))
+      (print-grid-clauses lines clauses session))))
 
 (defun print-calibration-draw (session geometry)
   (destructuring-bind (rows cols) geometry
