@@ -133,6 +133,8 @@ The [overview](../README.md) shows **tests passed / applicable tests**. Select a
 
 In **Blocked**, follow **Required check** to the prerequisite on the same terminal. Follow another link if that check was itself blocked. The page identifies cases where the current prerequisite result comes from a different run or has changed since the dependent test was skipped. A newer prerequisite result cannot show how a skipped test would have behaved.
 
+An **Inconclusive** result can also link to a prerequisite. In that case the original test ran, but a later attempt stopped before it could repeat the test. The date refers to the later attempt. The result and its evidence still come from the run that reached the test.
+
 **Unsupported** refers to the feature or report requested by that test. A mode query can return “not recognised” and a settings query can return an empty negative report. Both are replies. In a test for a particular reply, the terminal can answer a separate delivery check without returning the requested reply first. When a missing report only prevents the test from inspecting another effect, the result stays **Inconclusive** unless the specification gives that absence an explicit meaning.
 
 Some draft picture tests have a directly measurable result. The report checks the commands and delivery replies, matches the named captures to their terminal settings and requires identical pixels from two independent launches.

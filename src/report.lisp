@@ -368,19 +368,23 @@
                     collect (cons (behaviour-id behaviour) nil))
               (override-assertions catalog standard-id))))
 
+(defun run-timestamp (name)
+  (and (stringp name)
+       (loop for index from 10 below (- (length name) 7)
+             for date = (subseq name (- index 10) index)
+             when (and (char= #\T (char name index))
+                       (char= #\Z (char name (+ index 7)))
+                       (every (lambda (character position)
+                                (if (member position '(4 7)) (char= #\- character) (digit-char-p character)))
+                              date '(0 1 2 3 4 5 6 7 8 9))
+                       (every #'digit-char-p (subseq name (1+ index) (+ index 7))))
+               return (subseq name (- index 10) (+ index 8)))))
+
 (defun run-name-time (name)
-  (let ((at (loop for index from 10 below (- (length name) 7)
-                  for date = (subseq name (- index 10) index)
-                  when (and (char= #\T (char name index))
-                            (char= #\Z (char name (+ index 7)))
-                            (every (lambda (character position)
-                                     (if (member position '(4 7)) (char= #\- character) (digit-char-p character)))
-                                   date '(0 1 2 3 4 5 6 7 8 9))
-                            (every #'digit-char-p (subseq name (1+ index) (+ index 7))))
-                    return (- index 10))))
-    (if at
-        (format nil "run of ~A ~A:~A UTC" (subseq name at (+ at 10))
-                (subseq name (+ at 11) (+ at 13)) (subseq name (+ at 13) (+ at 15)))
+  (let ((stamp (run-timestamp name)))
+    (if stamp
+        (format nil "run of ~A ~A:~A UTC" (subseq stamp 0 10)
+                (subseq stamp 11 13) (subseq stamp 13 15))
         (format nil "run ~A" name))))
 
 (defun witness-row (root behaviour-id rows subject run)
@@ -4064,20 +4068,38 @@
         (reason (sentence-text (census-field reason)))
         (t "Input not confirmed.")))
 
+(defun later-attempt-inlines (row record index)
+  (let* ((skip (matrix-observation-prerequisite-skip record))
+         (reason (when skip (matrix-observation-reason skip)))
+         (dependency (when (stringp reason) (first (note-assumptions reason))))
+         (earlier (and dependency (run-timestamp (matrix-observation-run record))))
+         (later (and earlier (run-timestamp (matrix-observation-run skip)))))
+    (when (and later (string> later earlier))
+      (let* ((test (prerequisite-test row (car dependency) (cdr dependency) skip))
+             (line (and test (gethash (comparison-test-key test) index))))
+        (when line
+          (inlines "The " (run-name-time (matrix-observation-run skip)) " stopped at the prerequisite "
+                   (list :link (format nil "#~A" (compared-test-result-anchor line))
+                         (compare-row-title (matrix-test-entry test))) "."
+                   (when (eq :passed (test-section test))
+                     " That check passed in a different run.")))))))
+
 (defun test-detail-inlines (row test index)
   (let* ((record (matrix-test-observation test))
          (reason (or (matrix-test-reason test) (when record (matrix-observation-reason record)))))
     (case (matrix-test-state test)
       (:executed
-       (or (matrix-observation-detail record)
-           (when reason
-             (inlines
-              (cond ((and (eq :pass (matrix-observation-outcome record)) (stringp reason)
-                          (uiop:string-prefix-p "grid assertions skipped: no route:" reason))
-                     "The available checks passed. The screen contents could not be checked.")
-                    ((equal reason "grid reader unavailable: screen print cannot show attributes on this terminal")
-                     "The printed screen could not show text attributes.")
-                    (t (census-field reason)))))))
+       (let ((detail (or (matrix-observation-detail record)
+                         (when reason
+                           (inlines
+                            (cond ((and (eq :pass (matrix-observation-outcome record)) (stringp reason)
+                                        (uiop:string-prefix-p "grid assertions skipped: no route:" reason))
+                                   "The available checks passed. The screen contents could not be checked.")
+                                  ((equal reason "grid reader unavailable: screen print cannot show attributes on this terminal")
+                                   "The printed screen could not show text attributes.")
+                                  (t (census-field reason)))))))
+             (later (and (eq (test-section test) :inconclusive) (later-attempt-inlines row record index))))
+         (if later (inlines detail (when detail " · ") later) detail)))
       (:prerequisite (test-prerequisite-inlines row reason record index))
       (:unobserved (inlines (unconfirmed-input-text (getf row :subject) reason)))
       (:not-applicable

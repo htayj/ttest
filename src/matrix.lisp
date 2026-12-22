@@ -14,7 +14,8 @@
   (groups (make-id-table)) (pins (make-id-table)))
 
 (defstruct matrix-observation
-  standard run path kind state outcome reason required-row paired-row paired-appearance mode-exclusion skipped-report detail)
+  standard run path kind state outcome reason required-row paired-row paired-appearance mode-exclusion skipped-report detail
+  prerequisite-skip)
 
 ;; The report can display the exact observations behind a count without
 ;; holding on to a run, its transcript or its terminal configuration.
@@ -265,6 +266,18 @@
       (and (= (matrix-observation-rank new) (matrix-observation-rank old))
            (string> (matrix-observation-run new) (matrix-observation-run old)))))
 
+(defun matrix-note-skip (kept other)
+  ;; Called within a single recording standard and case group. An actual
+  ;; execution takes precedence over a later prerequisite skip, but the
+  ;; latter explains why a better reader could not yet repeat that test.
+  (when (and other (eq :executed (matrix-observation-state kept)))
+    (let ((skip (if (eq :prerequisite (matrix-observation-state other))
+                    other (matrix-observation-prerequisite-skip other))))
+      (when (and skip (eq :pair (matrix-observation-kind skip))
+                 (equal (matrix-observation-standard kept) (matrix-observation-standard skip))
+                 (matrix-prefer-observation-p skip (matrix-observation-prerequisite-skip kept)))
+        (setf (matrix-observation-prerequisite-skip kept) skip)))))
+
 (defun matrix-current-prerequisites-p (target entry entries sizes)
   ;; A dependent's source hash records the names of its prerequisites.
   ;; Verify their actual case sets and pins on this same recording before
@@ -350,8 +363,13 @@
                         (case state
                           (:unobserved "No verified stimulus or observation")
                           (:error "Controller or cleanup failed")))
-            :outcome (result-shown-outcome shown))))
-    (when (matrix-prefer-observation-p observation (cdr source))
+            :outcome (result-shown-outcome shown)))
+         (preferred (matrix-prefer-observation-p observation (cdr source))))
+    (when (matrix-index-describe-result index)
+      (if preferred
+          (matrix-note-skip observation (cdr source))
+          (matrix-note-skip (cdr source) observation)))
+    (when preferred
       (when (and (matrix-index-describe-result index) (eq state :executed)
                  (or (not (eq (matrix-observation-outcome observation) :pass))
                      ;; A scaled image can match even when its recording

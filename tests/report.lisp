@@ -1015,6 +1015,32 @@
               (is eq same (t::prerequisite-test (list :tests (list hit other same)) id :fail blocked))
               ;; The only available result now contradicts the recorded reason.
               (setf (gethash (t::comparison-test-key other) index) line)
+              (let* ((pending (fifth tests))
+                     (saved (t::matrix-test-observation pending))
+                     (skip (t::copy-matrix-observation blocked))
+                     (here (list :tests (list hit other))))
+                (setf (t::matrix-observation-kind skip) :pair
+                      (t::matrix-observation-run skip) "2026-11-16T121203Z-abcd")
+                (true (t::matrix-prefer-observation-p saved skip))
+                (false (t::matrix-prefer-observation-p skip saved))
+                (t::matrix-note-skip saved skip)
+                (is eq :unobservable (t::matrix-observation-outcome saved))
+                (true (search (format nil "The run of 2026-11-16 12:12 UTC stopped at the prerequisite [Fixture cursor jump](#~A)"
+                                      result-id)
+                              (t::render-markdown-inlines (t::test-detail-inlines here pending index) #'identity)))
+                (setf (gethash (t::comparison-test-key hit) index) line)
+                (true (search "That check passed in a different run."
+                              (t::render-markdown-inlines
+                               (t::test-detail-inlines (list :tests (list hit)) pending index) #'identity)))
+                ;; The random suffix does not establish order within the same second.
+                (dolist (name '("2026-11-16T121203Z-0000" "2026-11-17T121203Z-abcd" "undated"))
+                  (let ((newer (t::make-matrix-observation :standard standard :run name :state :executed)))
+                    (t::matrix-note-skip newer saved)
+                    (false (t::later-attempt-inlines here newer index))))
+                (setf (t::matrix-observation-prerequisite-skip saved) nil
+                      (t::matrix-observation-standard skip) "elsewhere")
+                (t::matrix-note-skip saved skip)
+                (false (t::later-attempt-inlines here saved index)))
               (let ((changed (t::prerequisite-link (list :tests (list hit other)) id :unsupported blocked index)))
                 (true (search (format nil "Required check was unsupported at the time. The linked test now shows “Failed”. [Fixture cursor jump](#~A)"
                                       result-id)
