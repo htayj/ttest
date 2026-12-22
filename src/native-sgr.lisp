@@ -114,8 +114,23 @@
                                        (rest (second group)))))))
            (:snapshot t)))))
 
+(defparameter *rendition-reset-id* "dec-vt220/reset/decstr-resets-character-attributes#rendition")
+(defparameter *selective-erase-behaviour* "dec-vt220/erase/decsel-skips-protected-cells")
+
+(defun rendition-reset-case-p (entry case)
+  ;; The other two cases use both DECSCA and DECSEL. This one only
+  ;; needs the stored rendition of a letter written after DECSTR.
+  (and (equal (ttest-case-id case) *rendition-reset-id*)
+       (null (resolved-context entry)) (null (ttest-case-setup case))
+       (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)
+       (equal (case-steps case)
+              '((:send (:csi "3;1" #\H) (:csi "1;4;5;7" #\m) (:csi "!" #\p) (:text "R"))
+                (:via (:checksum (:expect-grid (:cell 3 1 "R"))))))
+       (equal (ttest-case-restore case) '((:send (:csi "0" #\m))))))
+
 (defun native-sgr-case-p (entry case &optional adapter)
   (when (and (or (member adapter '(:kitty :wezterm :common-term :urxvt))
+                 (and (member adapter '(:st :foot :vt100 :rio)) (rendition-reset-case-p entry case))
                  (and (eq adapter :vt100) (single-style-read-p case))
                  (chart-style-case-p case adapter))
              (not (native-text-case-p entry case adapter)))

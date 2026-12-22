@@ -19,7 +19,10 @@
   (and (eq :alacritty (getf job :adapter))
        (eq :m3-static (getf job :render-profile)) (eql 2 (getf job :replays))
        (not (getf (getf job :options) :session)) (not (getf (getf job :options) :max-level))
-       (some (lambda (item) (alacritty-grid-behaviour-p (getf item :behaviour))) cases)))
+       (some (lambda (item)
+               (or (equal (getf item :id) *rendition-reset-id*)
+                   (alacritty-grid-behaviour-p (getf item :behaviour))))
+             cases)))
 
 (defun alacritty-grid-form-p (form)
   (and (consp form)
@@ -60,10 +63,12 @@
          (sends (loop while (eq :send (caar steps)) collect (pop steps)))
          (links (loop while (eq :expect-link (caar steps)) collect (rest (pop steps))))
          (cells (unless links (alacritty-grid-clauses (pop steps)))))
-    (when (and (alacritty-grid-behaviour-p (case-behaviour-id case))
+    (when (and (or (rendition-reset-case-p entry case)
+                   (and (alacritty-grid-behaviour-p (case-behaviour-id case))
+                        (every (lambda (step) (every #'alacritty-grid-form-p (rest step))) sends)))
                (not (resolved-context entry)) (not (ttest-case-setup case))
                (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)
-               sends (every (lambda (step) (every #'alacritty-grid-form-p (rest step))) sends)
+               sends
                (if (member (case-behaviour-id case) *link-cases* :test #'equal)
                    (and links (every (lambda (link)
                                        (and (= 4 (length link)) (eql 6 (first link))
@@ -107,9 +112,11 @@
                (eq :on-exit (getf (getf policy :terminal-flags) :reference-grid))
                (eq :unobservable (result-conformance-outcome result)) (not (result-leaked result))
                (not (getf (run-e2e run) :session-cases)) (null (rest (run-results run)))
-               (member (result-note result) '("cell hyperlink metadata is unavailable"
-                                              "no route: needs one of :checksum, :grid-attributes"
-                                              "no route: needs one of :decrqss, :checksum") :test #'equal))
+               (or (and (equal (result-test-id result) *rendition-reset-id*)
+                        (equal (result-note result) "no route: needs one of :checksum"))
+                   (member (result-note result) '("cell hyperlink metadata is unavailable"
+                                                  "no route: needs one of :checksum, :grid-attributes"
+                                                  "no route: needs one of :decrqss, :checksum") :test #'equal)))
       (let* ((entry (alacritty-grid-entry catalog run))
              (plan (alacritty-grid-plan entry))
              (nonce (print-nonce)))
@@ -290,7 +297,10 @@
                               (list (list :direction :control :ms (result-ms result) :data data :cleanup nil)))
                       (result-observed result) observed (result-expected result) expected
                       (result-unobservable-reason result) nil
-                      (result-note result) "Read from Alacritty's final grid after replaying the commands in the same window"
+                      (result-note result)
+                      (join-notes
+                       (list "Read from Alacritty's final grid after replaying the commands in the same window"
+                             (when (getf (run-probe run) :rendition-reset) *rendition-reset-note*)))
                       (getf (run-probe run) :exit-grid) kind
                       (result-conformance result) (list :outcome (if (equal observed expected) :pass :fail) :tier 2))
                 (project-result result)))

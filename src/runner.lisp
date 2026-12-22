@@ -579,6 +579,12 @@
 
 (defparameter *blank-style-note* "The style chart cannot show all attributes of a blank cell.")
 
+(defun hidden-chart-blink-p ()
+  ;; Rio retains the blink bit without displaying it. In this case the
+  ;; stimulus sets it, so only a contradiction in a visible field counts.
+  (and (eq :rio (first *selected-text-observer*)) *style-chart-view*
+       (equal *rendition-reset-id* (cursor-view-case-id *style-chart-view*))))
+
 (defun blank-style-note-p (part)
   ;; An unsuccessful read-only :via branch includes its route name in
   ;; the same note part as the observation that stopped it.
@@ -599,6 +605,9 @@
           ((not (equal checked observed))
            (values :fail (cons :grid observed) (cons :grid checked) note 2))
           (partial (values :unobservable nil (cons :grid clauses) note))
+          ((hidden-chart-blink-p)
+           (values :unobservable nil (cons :grid clauses)
+                   "Rio's style chart cannot show whether the reset cleared the stored blink attribute."))
           (t (values :pass (cons :grid observed) (cons :grid checked) nil 2)))))
 
 (defun expect-cursor-view (view clauses read-other-cells)
@@ -3267,9 +3276,34 @@
       (mapc #'visit entries))
     (nreverse order)))
 
+(defvar *rendition-reset-reader* nil)
+
+(defparameter *rendition-reset-note*
+  "This case checks the letter R and its styles after a soft reset. The separate selective erase check failed.")
+
+(defun independent-rendition-reader (entry outcomes probe environment config e2e transport)
+  (let ((adapter (getf environment :terminal)))
+    (when (and (equal (behaviour-assumes (resolved-behaviour entry)) (list *selective-erase-behaviour*))
+               (eq :fail (gethash *selective-erase-behaviour* outcomes))
+               (null (rest (resolved-tests entry)))
+               (rendition-reset-case-p entry (first (resolved-tests entry)))
+               (eql 1 (getf e2e :schema)) (getf e2e :source-hash)
+               (getf e2e :launch-sha256) (getf e2e :plan-hash) (null (getf e2e :session-cases))
+               (eq adapter (getf config :terminal)) (equal '(24 80) (getf probe :geometry)))
+      (cond ((and (native-sgr-observer-p) (eq adapter (first *selected-text-observer*)))
+             (if (member adapter '(:st :foot :rio)) (and *style-chart-view* :chart) :native-sgr))
+            ((and (eq :tmux adapter) (typep transport 'tmux-pane-mixin)
+                  (tmux-copy-policy-p probe environment config)) :pane)
+            ((and (eq :alacritty adapter) (eq :m3-static (getf environment :render-profile))
+                  (equal (third (assoc "alacritty" *selection-text-pins* :test #'equal))
+                         (getf environment :package-store))
+                  (eq :on-exit (getf (getf config :terminal-flags) :reference-grid)))
+             :exit-grid)))))
+
 (defun measured-without-report-p (assumed outcome)
   (and (eq outcome :fail)
        (or (and *screen-origin* (equal assumed *relative-report*))
+           (and *rendition-reset-reader* (equal assumed *selective-erase-behaviour*))
            (and *origin-check* (equal assumed *cup-origin-behaviour*))
            (and *scroll-check* (equal assumed *cud-margin-behaviour*))
            (and *timing-margins* (equal assumed *cuu-margin-behaviour*))
@@ -3851,6 +3885,11 @@
                                   (not *cursor-view*)
                                   (placement-control-p entry outcomes)
                                   (selected-movement-view session entry probe environment semantic-config e2e)))
+           (*rendition-reset-reader*
+             (and (not initial-probe) (not max-level) (not *delivery-mutation*)
+                  (session-controller session) (typep (session-transport session) 'tty-transport)
+                  (independent-rendition-reader entry outcomes probe environment semantic-config e2e
+                                                (session-transport session))))
            (unmet (find-if (lambda (id) (let ((outcome (gethash id outcomes)))
                                            (not (or (eq :pass outcome) (measured-without-report-p id outcome)))))
                           (behaviour-assumes behaviour)))
@@ -3878,6 +3917,8 @@
                            (check-blocked-report session entry probe unmet (gethash unmet outcomes)))
                           (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
       (dolist (result results)
+        (when (and *rendition-reset-reader* (member (result-outcome result) '(:pass :fail)))
+          (setf (result-note result) (join-notes (list (result-note result) *rendition-reset-note*))))
         (when *xterm-spaces-read*
           (setf (result-note result)
                 (join-notes
@@ -3987,6 +4028,7 @@
                                  (list :print-encoding (fifth *selected-text-observer*)))
                                (when *xterm-protection-session* '(:print-protection :xterm-412))
                                (when *xterm-spaces-read* (list :print-spaces *xterm-space-case*))
+                               (when *rendition-reset-reader* (list :rendition-reset *rendition-reset-reader*))
                                (when (and *line-erase-view* (member (result-outcome (first results)) '(:pass :fail)))
                                  '(:line-width :xterm-412))
                                (when (and *wrap-view* (cursor-view-reference *wrap-view*))

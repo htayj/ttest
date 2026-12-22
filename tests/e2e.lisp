@@ -1557,6 +1557,7 @@
   (let ((job '(:adapter :alacritty :render-profile :m3-static :replays 2))
         (cases '((:behaviour "dec-vt100/sgr/erase-leaves-cells-unattributed"))))
     (true (getf (t::e2e-cold-job-policy job cases) :reference-grid))
+    (true (t::alacritty-grid-job-p job (list (list :id t::*rendition-reset-id*))))
     (dolist (other '((:adapter :kitty) (:replays 1) (:render-profile :m4-glyph)
                      (:options (:session t)) (:options (:max-level 3))))
       (false (t::alacritty-grid-job-p (append other job) cases)))
@@ -1579,6 +1580,10 @@
              (t::alacritty-grid-plan
               (t::selected-case-entry catalog (subseq id 0 (position #\/ id)) id :include-draft t))))
       (true (getf (plan "ecma-48/sgr/sgr-one-selects-bold#sets-bold") :cells))
+      (is equal '((:cell 3 1 "R" :attrs nil)) (getf (plan t::*rendition-reset-id*) :cells))
+      (false (plan "dec-vt220/reset/decstr-resets-character-attributes#protection"))
+      (false (plan "dec-vt220/reset/decstr-resets-character-attributes#demo"))
+      (false (t::alacritty-grid-form-p '(:csi "!" #\p)))
       (true (getf (plan "osc8-hyperlinks/cells/direct-switch-changes-target#scored") :links))
       (true (member '(:cell 3 2 "B" :attrs nil)
                     (getf (plan "dec-vt100/sgr/erase-leaves-cells-unattributed#ed") :cells)
