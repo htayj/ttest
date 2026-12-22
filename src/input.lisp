@@ -246,9 +246,35 @@
         ack)
     (error (condition) (setf (input-transaction-failure transaction) :error) (error condition))))
 
+(defvar *kitty-reset-input* nil)
+
+(defun kitty-reset-action-p (action)
+  (let ((mods (getf action :mods)))
+    (and (eq :press (getf action :kind)) (eq :delete (getf action :key))
+         (eq :tap (getf action :event)) (not (getf action :locks))
+         (= 2 (length mods)) (subsetp '(:control :shift) mods))))
+
+(defun restore-input-after-reset (transport)
+  ;; Kitty's clear_terminal reset calls Child.reset_termios_state on the
+  ;; master. Canonical input then withholds both key bytes and DA1. Use
+  ;; TCSANOW on our own slave, never TCSAFLUSH or a synthetic newline.
+  (let* ((fd (tty-open-fd transport)) (state (sb-posix:tcgetattr fd)))
+    (when (logtest sb-posix:icanon (sb-posix:termios-lflag state))
+      (sb-posix:tcsetattr fd sb-posix:tcsanow (make-raw-termios state (tty-transport-flow-control transport)))
+      (when (logtest sb-posix:icanon (sb-posix:termios-lflag (sb-posix:tcgetattr fd)))
+        (control-fail "The terminal reset left input in canonical mode"))
+      t)))
+
 (defun input-collect-quiet (transaction timeout-ms quiet-ms)
-  (let ((deadline (deadline-after (/ timeout-ms 1000))))
+  (let* ((deadline (deadline-after (/ timeout-ms 1000)))
+         (transport (session-transport (input-transaction-session transaction)))
+         (reset (and *kitty-reset-input* (typep transport 'tty-transport)
+                     (kitty-reset-action-p (getf (first (input-transaction-actions transaction)) :action)))))
     (loop
+      ;; Wait for the full quiet interval after a change, within the
+      ;; original deadline. The application may react after the X event.
+      (when (and reset (restore-input-after-reset transport))
+        (setf (input-transaction-last-activity transaction) (get-internal-real-time)))
       (input-pump transaction (min 0.005 (seconds-until deadline)))
       (let ((quiet (/ (- (get-internal-real-time) (input-transaction-last-activity transaction))
                       internal-time-units-per-second)))

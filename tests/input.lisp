@@ -145,6 +145,33 @@
           (false (t::input-transaction-holds transaction))
           (is eq :pass (getf (t::session-input-end transaction) :outcome)))))))
 
+(define-test input-after-tty-reset
+  :parent input
+  (let ((action '(:kind :press :key :delete :event :tap :mods (:shift :control))))
+    (true (t::kitty-reset-action-p action))
+    (false (t::kitty-reset-action-p (list* :event :up action)))
+    (false (t::kitty-reset-action-p (list* :mods '(:alt :control) action)))
+    (false (t::kitty-reset-action-p (list* :locks '(:num-lock) action)))
+    (with-pty (master path slave)
+      (t::with-transport (transport (make-instance 't::tty-transport :path path))
+        (let* ((session (make-instance 't::session :transport transport))
+               (transaction (t::%make-input-transaction :session session :actions (list (list :action action))))
+               (bytes (session-bytes 27 91 51 59 54 126)))
+          (setf (t::session-input-transaction session) transaction)
+          (false (t::restore-input-after-reset transport))
+          (sb-posix:tcsetattr master sb-posix:tcsanow (t::tty-transport-saved-termios transport))
+          (true (canonical-p slave))
+          (sb-unix:unix-write master bytes 0 (length bytes))
+          (let ((t::*kitty-reset-input* nil))
+            (t::input-collect-quiet transaction 1000 20)
+            (true (canonical-p slave))
+            (is = 0 (length (t::input-transaction-buffer transaction))))
+          (let ((t::*kitty-reset-input* t))
+            (t::input-collect-quiet transaction 1000 20)
+            (false (canonical-p slave))
+            (is equalp bytes (t::input-transaction-buffer transaction)))))
+      (true (canonical-p slave)))))
+
 (define-test input-late-and-overflow
   :parent input-lifetimes
   (let ((transport (make-input-test-transport :reply #(65 66))))

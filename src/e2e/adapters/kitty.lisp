@@ -45,9 +45,7 @@
   ;; Ctrl+Shift+Delete resets this terminal in place. The original
   ;; child can still measure its input. Never reuse the instance.
   (loop for (key mods locks event) in (case-key-stimuli case)
-        thereis (and (eq key :delete)
-                     (e2e-x11-shortcut-p (list :kind :press :mods mods :locks locks :event (or event :tap))
-                                         '(:control :shift)))))
+        thereis (kitty-reset-action-p (list :kind :press :key key :mods mods :locks locks :event (or event :tap)))))
 
 (defmethod e2e-action ((adapter (eql :kitty)) context action)
   (e2e-x11-shortcut-action adapter context action))
