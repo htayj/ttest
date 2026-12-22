@@ -136,8 +136,9 @@
                      (cons '(:csi "16#" #\y) forms)
                      forms)))
 
-(defun query-checksum (session rect &key (pid 1) (page 1))
-  (let* ((replies (checksum-replies (checksum-query session (list (decrqcra-form pid page rect)))))
+(defun query-checksum (session rect &key (pid 1) (page 1) standard-only)
+  (let* ((forms (list (decrqcra-form pid page rect)))
+         (replies (checksum-replies (if standard-only (session-query session forms) (checksum-query session forms))))
          (reply (or (find pid replies :key #'first) (first replies))))
     (if reply
         (destructuring-bind (reply-pid value control) reply

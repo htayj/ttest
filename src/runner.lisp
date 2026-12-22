@@ -129,6 +129,8 @@
   (let ((id (ttest-case-id case)))
     (subseq id 0 (position #\# id))))
 
+(defvar *executing-case-id* nil)
+
 (defun elapsed-ms (start)
   (round (* 1000 (- (get-internal-real-time) start)) internal-time-units-per-second))
 
@@ -982,12 +984,47 @@
                (differs-p (checksum-rectangle-p differs-from))
                (t (eq reply-shape t))))))
 
+(defparameter *checksum-report-tests*
+  '(("dec-vt420/checksum/decrqcra-echoes-request-id" . :pid)
+    ("dec-vt420/checksum/decrqcra-same-text-same-sum" . :equals)
+    ("dec-vt420/checksum/decrqcra-one-cell-changes-sum" . :differs-from)))
+
+;; WezTerm 0-unstable-2026-11-08. The pinned source has two distinct
+;; reasons for silence. CSI ... $ w falls through parse_next to
+;; Unspecified (wezterm-escape-parser/src/csi.rs:1832-1995,2973).
+;; term/src/terminalstate/performer.rs:577 only logs it. CSI ... * y
+;; has a handler in terminalstate/mod.rs:2188 but config/src/config.rs:269
+;; disables it by default. Neither of our two launch profiles enables it.
+(defvar *selected-wezterm-reports* nil)
+
+(defun wezterm-report-build-p (subject cap probe environment)
+  (and (member subject '("wezterm" "wezterm-kitty-keyboard") :test #'equal)
+       (not cap) (not (getf probe :max-level))
+       (eq :wezterm (getf environment :terminal))
+       (equal *wezterm-store* (getf environment :package-store))
+       (equal "wezterm-0-unstable-2026-11-08" (getf environment :version))
+       (equal "WezTerm 0-unstable-2026-11-08" (getf probe :xtversion))
+       (equal "?65;4;6;18;22;52c" (getf probe :da1))
+       (eql 5 (getf probe :level))))
+
 (defun checksum-route-outcome (env)
   (let ((probe (env-probe env)))
     (cond ((not (probe-level-allows-p probe 4))
            (values :unobservable (no-route-note '(:checksum))))
-          ((eq :refused (getf probe :decrqcra))
+          ((or (eq :refused (getf probe :decrqcra)) (policy-refuses-checksum-p (getf probe :policy)))
            (values :refused-by-policy "the terminal's policy refuses DECRQCRA"))
+          ((and *selected-wezterm-reports* (eq :unanswered (getf probe :decrqcra)))
+           (values :refused-by-policy "WezTerm's policy refuses DECRQCRA (enable_checksum_rectangular_area is off)"))
+          ;; The checksum tests ask for the wire report itself. They
+          ;; need neither a cell decoder nor xterm's XTCHECKSUM setting.
+          ;; Never enable grid readback or a :via route on this basis.
+          ((and (eq :unanswered (getf probe :decrqcra)) (not (getf probe :max-level))
+                (env-required env) (not (env-forced-routes env))
+                (member :reply (env-routes env)) (member :cpr (env-routes env))
+                *executing-case-id*
+                (assoc (subseq *executing-case-id* 0 (position #\# *executing-case-id*))
+                       *checksum-report-tests* :test #'equal))
+           (values nil nil :direct))
           ((not (decrqcra-answered-p probe))
            (values :unobservable "DECRQCRA not answered")))))
 
@@ -1003,14 +1040,14 @@
            (expected (cond (reply-shape (list :checksum rectangle :pid *checksum-pid*))
                            (equals-p (list :checksum rectangle :equals other))
                            (t (list :checksum rectangle :differs-from other)))))
-      (multiple-value-bind (outcome note) (checksum-route-outcome env)
+      (multiple-value-bind (outcome note direct) (checksum-route-outcome env)
         (cond (outcome (values outcome nil expected note))
               ((or (null rectangle) (and other-spec (null other)))
                (values :unobservable nil expected
                        "the probe found no geometry to resolve the rectangle"))
               (t
                (multiple-value-bind (value reply-pid)
-                   (query-checksum session rectangle :pid *checksum-pid*)
+                   (query-checksum session rectangle :pid *checksum-pid* :standard-only direct)
                  (cond ((null value)
                         (values :unobservable nil expected "DECRQCRA not answered"))
                        (reply-shape
@@ -1018,7 +1055,8 @@
                                 (list :checksum rectangle :pid reply-pid :value value)
                                 expected))
                        (t
-                        (let ((other-value (query-checksum session other :pid *checksum-other-pid*)))
+                        (let ((other-value (query-checksum session other :pid *checksum-other-pid*
+                                                          :standard-only direct)))
                           (if (null other-value)
                               (values :unobservable nil expected "DECRQCRA not answered")
                               (values (if (eq (= value other-value) (and equals-p t)) :pass :fail)
@@ -1740,7 +1778,6 @@
                  :probe probe
                  :routes (session-routes session probe)))
 
-(defvar *executing-case-id* nil)
 (defvar *case-evidence* nil)
 (defvar *case-visual* nil)
 (defvar *measure-cursor-hide* nil)
@@ -2107,7 +2144,11 @@
          (values '(:csi "1$" #\w) "cursor information report (DECCIR)")))
       (:tab-stops
        (when (equal note "DECRQPSR not answered")
-         (values '(:csi "2$" #\w) "tab stop report (DECTABSR)"))))))
+         (values '(:csi "2$" #\w) "tab stop report (DECTABSR)")))
+      (:checksum
+       (when (and (equal note "DECRQCRA not answered") (checksum-rectangle-p (second expected))
+                  (every (lambda (n) (typep n '(integer 1))) (second expected)))
+         (values (decrqcra-form *checksum-pid* 1 (second expected)) "screen checksum (DECRQCRA)"))))))
 
 (defun verified-report-reset-p (result probe)
   ;; Session reset verifies the bottom right corner with CPR. It can
@@ -2168,16 +2209,36 @@
     ("decrqss-reports-character-protection" :status "\"q")
     ("decrqss-unknown-request-has-no-data" :status "z")))
 
+(defun missing-level-report (result probe minimum terminal &optional source)
+  (let ((level (getf probe :level)))
+    (when (and (not (getf probe :max-level)) (integerp level) (or source (< 0 level minimum))
+               (eql (getf probe :da1-pp) (first (da1-parameters probe)))
+               (eql level (da1-level (getf probe :da1-pp))))
+      (multiple-value-bind (request name)
+          (unanswered-report-request (result-expected result) (result-note result))
+        (when (and request (equalp #() (fenced-report-bytes result probe request))
+                   (verified-report-reset-p result probe))
+          (list :unsupported '(:no-reply :da1)
+                (format nil "~A It answered the delivery check and the reset check without sending the requested ~A ~A. This result covers only that report."
+                        (or source (format nil "The terminal identified as level ~D." level)) terminal name)))))))
+
+(defun absent-checksum-report (result probe)
+  (let* ((expected (result-expected result))
+         (predicate (cdr (assoc (result-behaviour-id result) *checksum-report-tests* :test #'equal))))
+    (when (and predicate (eq (first expected) :checksum) (eq predicate (third expected))
+               (if (eq predicate :pid) (eql (fourth expected) *checksum-pid*)
+                   (checksum-rectangle-p (fourth expected)))
+               (eq :unanswered (getf probe :decrqcra))
+               (not (policy-refuses-checksum-p (getf probe :policy))))
+      (missing-level-report result probe 4 "VT420"))))
+
 (defun absent-vt320-report (result probe)
   (let* ((id (result-behaviour-id result)) (prefix "dec-vt320/reports/")
-         (expected (result-expected result)) (level (getf probe :level))
+         (expected (result-expected result))
          (check (and (uiop:string-prefix-p prefix id)
                      (assoc (subseq id (length prefix)) *vt320-report-checks* :test #'equal))))
     (when (and check (eq (second check) (first expected))
                (member (second expected) (cddr check) :test #'equal)
-               (not (getf probe :max-level)) (member level '(1 2))
-               (eql (getf probe :da1-pp) (first (da1-parameters probe)))
-               (eql level (da1-level (getf probe :da1-pp)))
                (case (first expected)
                  ((:cursor-report :tab-stops) (eq :unanswered (getf probe :decrqpsr)))
                  (:status (eq :unanswered (getf probe :decrqss)))
@@ -2186,12 +2247,9 @@
                  (:mode (or (eq :unanswered (getf probe :decrqm))
                             (and (eq :answered (getf probe :decrqm))
                                  (eq :ansi (first (second expected))))))))
-      (multiple-value-bind (request name) (unanswered-report-request expected (result-note result))
-        (when (and request (equalp #() (fenced-report-bytes result probe request))
-                   (verified-report-reset-p result probe))
-          (list :unsupported '(:no-reply :da1)
-                (format nil "The terminal identified as level ~D. It answered the delivery check and the reset check without sending the requested VT320 ~A. This result covers only that report."
-                        level name)))))))
+      (missing-level-report result probe 3 "VT320"
+                            (and *selected-wezterm-reports* (member (first expected) '(:cursor-report :tab-stops))
+                                 "This WezTerm build has no handler for presentation state requests (DECRQPSR).")))))
 
 (defun report-verdict (result probe)
   ;; Older demos labelled a malformed CSI as no answer on the picture.
@@ -2240,6 +2298,7 @@
               (not (search (utf8-octets "?2026;") (received-report-bytes result))))
          (list :unsupported '(:no-reply :da1)
                "The terminal answered the delivery check. Neither the probe nor the mode 2026 query received a mode report. The synchronized output specification defines this as unsupported."))
+        ((eq :checksum (first expected)) (absent-checksum-report result probe))
         (t (absent-vt320-report result probe))))))
 
 (defun apply-report-verdict (result verdict)
@@ -2689,7 +2748,13 @@
                    (not (nth-value 1 (gethash (car pair) outcomes))))
         (step-fail "invalid or duplicate prerequisite outcome ~S" pair))
       (setf (gethash (car pair) outcomes) (cdr pair)))
-    (let* ((*measure-cursor-hide* (and (not (resolved-context entry)) (session-controller session)
+    (let* ((*selected-wezterm-reports*
+             (and (getf e2e :source-hash)
+                  (wezterm-report-build-p (subject-id subject) max-level probe environment)
+                  (eq :wezterm (getf semantic-config :terminal))
+                  (equal *wezterm-store* (getf (getf (getf semantic-config :render-policy) :terminal-package) :store))
+                  (member (wezterm-config-options subject) '(nil (:enable-kitty-keyboard t)) :test #'equal)))
+           (*measure-cursor-hide* (and (not (resolved-context entry)) (session-controller session)
                                        (measure-cursor-hide-p case-id environment semantic-config e2e)))
            (*rgb-placement-environment* (and (rgb-placement-case-p case-id)
                                                (rgb-placement-scope run-id session environment semantic-config e2e)))

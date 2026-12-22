@@ -46,13 +46,16 @@
     ("kitty" :kitty 2 nil) ("wezterm" :wezterm 5 nil) ("wezterm-kitty-keyboard" :wezterm 5 nil)
     ("tmux-in-xterm" :tmux 1 nil)))
 
+(defparameter *wezterm-store*
+  "/nix/store/z6k7fs0dql3lzyspn532z59fz6fxxr17-wezterm-0-unstable-2026-11-08")
+
 (defparameter *link-pins*
   `((:xterm "/nix/store/rcy63xy511sbymajzxkgsp0xdriq10nf-xterm-412" "xterm 412, misc.c:do_osc has no OSC 8 selector")
     (:st "/nix/store/swvqp9s1ck4id5zcmnn28cpzwal37pci-st-0.9.3" "st 0.9.3, st.c:strhandle has no OSC 8 selector")
     (:urxvt "/nix/store/bv6cvs80svpwcl02mj6431cz3vrjswwi-rxvt-unicode-9.31" "rxvt-unicode 9.31, src/command.C:process_xterm_seq and src/rxvt.h have no OSC 8 selector")
     (:tmux ,*tmux-pane-store*)
     (:kitty "/nix/store/50lqvkgn9j7akpdd7rcjxnhsg40qmp5x-kitty-0.50.0")
-    (:wezterm "/nix/store/z6k7fs0dql3lzyspn532z59fz6fxxr17-wezterm-0-unstable-2026-11-08")))
+    (:wezterm ,*wezterm-store*)))
 
 ;; A block selection must preserve the positions of all visible cells.
 ;; It cannot establish the presence or target of a hyperlink.

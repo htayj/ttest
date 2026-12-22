@@ -209,6 +209,10 @@ Some VT320 tests ask whether the terminal sends a specific mode, setting, cursor
 
 A reply can arrive even when the normal decoder cannot read it. For example, a cursor report with a negative row fails the origin-mode reporting test. The runner checks the raw bytes up to the device attributes answer (DA1). It never uses a malformed report to locate the cursor in another test.
 
+The VT420 checksum tests can send a direct request even when startup found no checksum reader. They use the standard request without changing the terminal’s checksum settings. An unanswered request below level 4 needs the same delivery and reset checks as the VT320 reports. The direct request never enables screen readback. A policy refusal stops the request.
+
+The pinned WezTerm build identifies at level 5. Its parser has no handler for the presentation state request (DECRQPSR). A recorded request for that report with both checks answered establishes that the report is unavailable. WezTerm does have a screen checksum handler, which its default configuration disables. Both tested profiles leave that setting off.
+
 Two tests give a missing reply a specific meaning. A terminal that identifies at level 3 or higher and answers setting requests must send an empty report for the unknown setting `z`. Omitting that report fails the test. The synchronized output specification defines the absence of mode reporting as lack of support. This requires both an unanswered probe and a missing mode 2026 reply. In each case the terminal must answer the delivery check. A deferred answer during a screen update cannot meet this condition.
 
 The same checks apply to the original bytes in completed recordings. The results view keeps the sealed record intact and requires both halves of a pair to agree.

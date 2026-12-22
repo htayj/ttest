@@ -1715,8 +1715,13 @@
                       :expected (cons :grid contradicted) :tier 2)))))))))
 
 (defun recorded-verdict (run result)
-  (or (and (not (run-max-level run)) (report-verdict result (run-probe run)))
-      (reviewed-rectangle-verdict run result)))
+  (let ((*selected-wezterm-reports*
+          (and (eq :tty (run-backend run)) (equal (run-subject run) (result-subject result))
+               (equal (run-id run) (result-run-id result))
+               (wezterm-report-build-p (run-subject run) (run-max-level run) (run-probe run)
+                                       (run-environment run)))))
+    (or (and (not (run-max-level run)) (report-verdict result (run-probe run)))
+        (reviewed-rectangle-verdict run result))))
 
 (defun skipped-report-name (result)
   ;; A startup probe is not a request made by this test. In particular,

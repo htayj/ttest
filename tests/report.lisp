@@ -266,6 +266,9 @@
       (is eq :skipped-report (first (t::recorded-report-reason run test)))
       (true (search "did not send" (second (t::recorded-report-reason run test))))
       (setf (t::result-io test) (list (report-event :tx '(:csi "11;1;1;1;4;8*" #\y)) fence da))
+      (is eq :fenced-silence (first (t::recorded-report-reason run test)))
+      (false (t::report-verdict test (t::run-probe run)))
+      (setf (t::result-io test) (list (report-event :tx '(:csi "12;1;1;1;4;8*" #\y)) fence da))
       (false (t::recorded-report-reason run test))
       (setf (t::result-io test) nil)
       (false (t::recorded-report-reason run test))
@@ -477,6 +480,72 @@
                         note '(:csi "?6$" #\p) private check))
         (false (verdict id mode note '(:csi "20$" #\p)))
         (false (verdict "ecma-48/modes/irm" mode note form))))))
+
+(define-test direct-checksums-respect-policy-and-level
+  :parent "report"
+  (let* ((probe '(:da1 "?62c" :level 2 :da1-pp 62 :geometry (24 80) :decrqcra :unanswered))
+         (id "dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape")
+         (test (runner-case id '((:expect-checksum (3 1 3 12) :reply-shape t))))
+         (question (t::encode-form (t::decrqcra-form 11 1 '(3 1 3 12)))))
+    (flet ((measure (properties &optional (session (make-fake-session :da1 "?62c" :chunk-size 2)))
+             (with-test-function (t::session-finish-case (lambda (instance) (eq instance session)))
+               (t::run-case session test (append properties probe)))))
+      (let ((result (measure nil)))
+        (is eq :unsupported (t::result-outcome result))
+        (true (search question (t::result-transcript result)))
+        (true (search "VT420 screen checksum" (t::result-note result)))
+        (is equal '(:no-reply :da1) (t::result-observed result)))
+      (dolist (limit '((:max-level 3) (:max-level 4) (:decrqcra :refused)
+                       (:policy (:allowed nil :disallowed-window-ops ("GetChecksum")))))
+        (let ((result (measure limit)))
+          (is eq (if (getf limit :max-level) :unobservable :refused-by-policy) (t::result-outcome result))
+          (false (search question (t::result-transcript result)))))
+      (let* ((t::*selected-wezterm-reports* t) (result (measure nil)))
+        (is eq :refused-by-policy (t::result-outcome result))
+        (false (search question (t::result-transcript result))))
+      (let* ((session (make-reporting-session :checksum (lambda (params) (values (first params) 42))))
+             (result (t::run-case session test probe)))
+        (is eq :pass (t::result-outcome result))
+        (false (member :checksum (t::session-routes session probe))))
+      (let ((result (measure '(:level 4 :da1-pp 64 :da1 "?64c") (make-fake-session :da1 "?64c"))))
+        (is eq :unobservable (t::result-outcome result))
+        (true (search question (t::result-transcript result))))
+      ;; Only a screenshot delivery check was present in some older runs.
+      (let ((result (unanswered-test "dec-vt420/checksum/decrqcra-echoes-request-id"
+                                     '(:checksum (3 1 3 12) :pid 11) "DECRQCRA not answered"
+                                     (list (report-event :tx t::*da1-request*)
+                                           (report-event :rx '(:csi "?62" #\c))))))
+        (false (t::report-verdict result probe))
+        (true (t::skipped-report-name result))))))
+
+(define-test wezterm-report-evidence-requires-the-reviewed-build
+  :parent "report"
+  (let* ((environment (list :terminal :wezterm :package-store t::*wezterm-store*
+                            :version "wezterm-0-unstable-2026-11-08"))
+         (probe '(:da1 "?65;4;6;18;22;52c" :da1-pp 65 :level 5 :geometry (24 80)
+                  :xtversion "WezTerm 0-unstable-2026-11-08" :decrqpsr :unanswered))
+         (session (make-fake-session :da1 (getf probe :da1)))
+         (test (runner-case "dec-vt320/reports/dectabsr-lists-tab-stops#three"
+                            '((:expect-tab-stops (5 12 30))))))
+    (dolist (subject '("wezterm" "wezterm-kitty-keyboard"))
+      (true (t::wezterm-report-build-p subject nil probe environment))
+      (false (t::wezterm-report-build-p subject 5 probe environment))
+      (false (t::wezterm-report-build-p subject nil (list* :xtversion "WezTerm" probe) environment))
+      (false (t::wezterm-report-build-p subject nil probe (list* :package-store "/other" environment))))
+    (false (t::wezterm-report-build-p "xterm" nil probe environment))
+    (with-test-function (t::session-finish-case (lambda (instance) (eq instance session)))
+      (let* ((result (t::run-case session test probe))
+             (run (t::make-run :subject "wezterm" :id "one" :probe probe :environment environment
+                               :e2e '(:admitted t :cleanup :verified :replays 1) :results (list result))))
+        (is eq :unobservable (t::result-outcome result))
+        (false (t::reviewed-report-verdicts run nil))
+        (setf (t::result-subject result) "wezterm" (t::result-run-id result) "one")
+        (let* ((t::*selected-wezterm-reports* t) (direct (t::run-case session test probe)))
+          (is eq :unsupported (t::result-outcome direct))
+          (true (search "DECRQPSR" (t::result-note direct)))
+          (is equal (t::result-note direct) (third (cdar (t::reviewed-report-verdicts run nil)))))
+        (setf (t::run-environment run) (list* :package-store "/other" environment))
+        (false (t::reviewed-report-verdicts run nil))))))
 
 (define-test vt320-report-absence-in-the-live-session
   :parent "report"

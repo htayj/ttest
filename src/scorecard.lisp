@@ -1231,9 +1231,12 @@
     (:error (inlines "the test could not run"))
     (:deviant (inlines "the terminal deviates in a documented way"))
     (:refused-by-policy
-     (inlines (if (search "policy refuses DECRQCRA" (or (result-note result) ""))
-                  "this terminal’s policy disables the screen checksum request (DECRQCRA)"
-                  "the terminal refused this by policy")))
+     (let ((note (or (result-note result) "")))
+       (inlines (cond ((search "WezTerm's policy refuses DECRQCRA" note)
+                       "WezTerm disables screen checksum requests (DECRQCRA) by default. This profile leaves that setting off.")
+                      ((search "policy refuses DECRQCRA" note)
+                       "this terminal’s policy disables the screen checksum request (DECRQCRA)")
+                      (t "the terminal refused this by policy")))))
     (t (inlines (list :verbatim (format nil "~(~A~)" (result-outcome result)))))))
 
 (defun note-about-items (entry)
