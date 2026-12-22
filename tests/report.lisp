@@ -440,6 +440,16 @@
     (true (search "| Standards | 3/7 | 0/2 | 1/2 | 1 | 1 | 1 | 1 | 1 | 1 |" page))
     (true (search "| Both matrices | 6/10 | 1/3 | 2/3 | 1 | 3 | 1 | 1 | 1 | 1 |" page))))
 
+(define-test markdown-comparison-labels
+  :parent "report"
+  (let ((mark (list :span (list :title (format nil "A & \"B\"~%Passed")) "✓")))
+    (flet ((link (&rest nodes)
+             (t::render-markdown-inlines (list* :link "test.md" nodes) #'identity)))
+      (is string= "[✓](test.md \"A &amp; &quot;B&quot; Passed\")" (link mark))
+      (is string= "[✓ and more](test.md)" (link mark " and more"))
+      (is string= "[test](test.md)" (link '(:span (:class "label") "test")))
+      (is string= "[\"test\"](test.md)" (link "\"test\"")))))
+
 (define-test compare-individual-tests
   :parent "report"
   (with-results-directory (root)
@@ -510,7 +520,7 @@
             (false (equal result-id chart-id))
             (true (search (format nil "(_tests-1.md#~A)" chart-id) (second page)))
             (true (search (format nil "href=\"_tests-1.html#~A\"" chart-id) (third page)))
-            (true (search (format nil "[×](xterm-102.md#~A)" result-id) (second chart)))
+            (true (search (format nil "[×](xterm-102.md#~A \"xterm VT102 · Failed\")" result-id) (second chart)))
             (true (search (format nil "href=\"xterm-102.html#~A\"" result-id) (third chart)))
             (dolist (text (rest page))
               (true (search (format nil "<a id=\"~A\"></a>" result-id) text)))

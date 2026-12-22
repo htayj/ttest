@@ -33,7 +33,7 @@
                (#\Newline (write-char #\Space stream))
                (t (write-char character stream))))))
 
-(defun markdown-text (text)
+(defun markdown-text (text &key link-title)
   (with-output-to-string (stream)
     (loop for character across (princ-to-string text)
           do (case character
@@ -41,6 +41,8 @@
                (#\< (write-string "&lt;" stream))
                (#\> (write-string "&gt;" stream))
                (#\& (write-string "&amp;" stream))
+               (#\" (if link-title (write-string "&quot;" stream) (write-char character stream)))
+               ((#\Return #\Newline) (write-char (if link-title #\Space character) stream))
                (t (write-char character stream))))))
 
 (defun markdown-code (text)
@@ -165,6 +167,14 @@
 (defun ensure-inlines (content)
   (if (or (stringp content) (inline-node-p content)) (list content) content))
 
+(defun markdown-link-title (items)
+  ;; Markdown drops spans. Preserve the title of a span that labels the
+  ;; entire link, so a mark identifies its terminal even far from the header.
+  (let ((span (first items)))
+    (when (and (null (rest items)) (consp span) (eq :span (first span)))
+      (let ((title (getf (second span) :title)))
+        (when title (markdown-text title :link-title t))))))
+
 (defun render-markdown-inlines (content resolver)
   (with-output-to-string (stream)
     (dolist (node (ensure-inlines content))
@@ -194,7 +204,8 @@
                 (:link (let ((href (funcall resolver (first arguments)))
                              (text (inner (rest arguments))))
                          (if href
-                             (format stream "[~A](~A)" text href)
+                             (format stream "[~A](~A~@[ \"~A\"~])" text href
+                                     (markdown-link-title (rest arguments)))
                              (write-string text stream)))))))))))
 
 (defun code-fence (text)
