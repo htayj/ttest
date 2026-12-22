@@ -2085,6 +2085,79 @@
            (session-send session '(:decscl :probed) '(:csi "2" #\J) '(:csi "1;1" #\H))
            (exact-cursor-control-p session probe 1 1)))))
 
+(defparameter *cuu-margin-behaviour* "dec-vt100/cursor/cuu-stops-at-top-margin")
+(defvar *timing-margins* nil)
+(defvar *timing-margins-verified* nil)
+
+(defun timing-margin-reader (entry outcomes probe env config e2e)
+  ;; On these builds CUU can cross the top margin with DECOM off.
+  ;; Only the RIS diagnostic has a second, independent way to verify
+  ;; the margins after its last read, outside the timed interval.
+  (let* ((rule (resolved-behaviour entry)) (test (first (resolved-tests entry)))
+         (adapter (getf env :terminal))
+         (pin (case adapter
+                (:foot (second *foot-text-pin*))
+                (:st (second (assoc adapter *link-pins*)))
+                ((:alacritty :rio) (third (find adapter *selection-text-pins* :key #'second)))))
+         (steps (and test (case-steps test))))
+    (when (and pin (eq adapter (getf config :terminal)) (equal pin (getf env :package-store))
+               (equal pin (getf (getf (getf config :render-policy) :terminal-package) :store))
+               (equal '(24 80) (getf env :geometry)) (equal '(24 80) (getf probe :geometry))
+               (not (getf probe :max-level)) (getf probe :da1)
+               (eql 1 (getf e2e :schema)) (not (getf e2e :session-cases))
+               (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
+               (equal '(24 80) (getf (getf e2e :startup) :geometry))
+               test (null (rest (resolved-tests entry))) (null (resolved-context entry))
+               (equal "dec-vt100/reset/ris-reply-timing" (behaviour-id rule))
+               (eq :none (behaviour-detection rule))
+               (equal (list "ecma-48/reports/cpr-reply" *cup-clamp-behaviour* *cuu-margin-behaviour*)
+                      (behaviour-assumes rule))
+               (eq :pass (gethash "ecma-48/reports/cpr-reply" outcomes))
+               (eq :pass (gethash *cup-clamp-behaviour* outcomes))
+               (eq :fail (gethash *cuu-margin-behaviour* outcomes))
+               (not (or (ttest-case-setup test) (ttest-case-restore test)))
+               (member (ttest-case-slug test) '(:immediate-control :delayed-control :immediate :delayed :demo))
+               (eq :expect-reset-timing (first (second steps)))
+               (= 1 (count :expect-reset-timing steps :key #'first))
+               (equal (remove-if-not (lambda (step) (eq :expect-cursor (first step))) steps)
+                      (if (demo-case-p test) '((:expect-cursor 24 1))
+                          '((:expect-cursor (:rows) 1) (:expect-cursor 1 1)))))
+      (if (eq :foot adapter) :relative :absolute))))
+
+(defun check-timing-margins (session probe narrow)
+  ;; Save the current origin mode before setting DECOM for the height
+  ;; measurement. Then challenge the saved mode in a six-row region.
+  ;; In both coordinate systems only an absolute jump can reach row 24
+  ;; in that region. Check both possible saved states during calibration.
+  (let ((top (if (eq *timing-margins* :relative) 1 5))
+        (bottom (if (eq *timing-margins* :relative) 6 10)))
+    (flet ((jump (params row column)
+             (session-send session (list :csi params #\H))
+             (exact-cursor-control-p session probe row column)))
+      (unwind-protect
+           (progn
+             (session-send session '(:esc "7") '(:csi "?6" #\h))
+             (and (jump "1;5" (if narrow top 1) 5)
+                  (jump "99;8" (if narrow bottom 24) 8)
+                  (progn
+                    (when narrow (session-send session '(:csi "?6" #\l)))
+                    (session-send session '(:esc "8") '(:csi "5;10" #\r))
+                    (jump "99;11" (if narrow bottom 24) 11))
+                  (progn
+                    (session-send session '(:csi "?6" #\h))
+                    (and (jump "1;12" top 12) (jump "99;13" bottom 13)))))
+        (session-send session '(:csi "?6" #\l) '(:csi "" #\r) '(:csi "1;1" #\H))))))
+
+(defun calibrate-timing-margins (session probe)
+  (and (equal '(24 80) (session-geometry-dimensions session))
+       (progn
+         (session-send session '(:csi "5;10" #\r) '(:csi "?6" #\h))
+         (check-timing-margins session probe t))
+       (check-timing-margins session probe nil)
+       (progn
+         (session-send session '(:csi "7;1" #\H) '(:csi "99" #\A))
+         (exact-cursor-control-p session probe 1 1))))
+
 (defvar *column-control* nil)
 
 (defun column-report-control-p (entry outcomes probe e2e)
@@ -2385,6 +2458,16 @@
         (when problem (push problem capture-notes))))
     (when *rgb-placement-presentation* (push *rgb-placement-presentation* visual))
     (setf evidence (append evidence reference *glyph-case-evidence* (reverse *rgb-placement-evidence*)))
+    ;; Keep the original timing window, CPRs and final snapshot intact.
+    ;; A reply gap, cleanup error or other non-verdict stays as recorded.
+    (when (and *timing-margins* (member outcome '(:pass :fail)))
+      (unless (and (equal '(24 80) (session-geometry-dimensions session))
+                   (check-timing-margins session (env-probe env) nil)
+                   (exact-cursor-control-p session (env-probe env) 1 1))
+        (return-from perform-steps
+          (values :unobservable nil nil (assumption-note *cuu-margin-behaviour* :fail)
+                  1 evidence :legacy (nreverse visual))))
+      (setf *timing-margins-verified* t))
     (let ((capture-note (join-notes (reverse capture-notes)))
           (route-notes (join-notes (reverse routes))))
       (if (and skipped (eq outcome :pass) (null expected))
@@ -2463,6 +2546,10 @@
     ;; These are prerequisite controls. If one is inconclusive, return
     ;; the same unexecuted result as skipped-results. No authored send,
     ;; assertion or snapshot has run. Keep the control evidence and I/O.
+    (when (and *timing-margins* (not (calibrate-timing-margins session probe)))
+      (return-from perform-case
+        (values :unobservable nil nil (assumption-note *cuu-margin-behaviour* :fail)
+                1 nil :legacy nil)))
     (when *vt52-address-control*
       (unless (confirm-vt52-addressing session probe)
         (return-from perform-case
@@ -2959,6 +3046,7 @@
 (defun measured-without-report-p (assumed outcome)
   (and (eq outcome :fail)
        (or (and *screen-origin* (equal assumed *relative-report*))
+           (and *timing-margins* (equal assumed *cuu-margin-behaviour*))
            (and *vt52-address-control* (equal assumed *vt52-address-behaviour*))
            (and (or *placement-view* *column-control*) (equal assumed *cup-clamp-behaviour*))
            (and *wrap-view* (equal assumed *pending-wrap-behaviour*)))))
@@ -3507,6 +3595,10 @@
                              (case (getf environment :terminal)
                                (:kitty t) (:tmux (tmux-copy-policy-p probe environment semantic-config)))
                              (selected-movement-view session entry probe environment semantic-config e2e)))
+           (*timing-margins* (and (not initial-probe) (not max-level) (session-controller session)
+                                  (not *delivery-mutation*) (typep (session-transport session) 'tty-transport)
+                                  (timing-margin-reader entry outcomes probe environment semantic-config e2e)))
+           (*timing-margins-verified* nil)
            (*column-control* (and *selected-wezterm-reports* (not initial-probe) (not max-level)
                                   (session-controller session)
                                   (typep (session-transport session) 'tty-transport)
@@ -3547,6 +3639,14 @@
                            (check-blocked-report session entry probe unmet (gethash unmet outcomes)))
                           (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
       (dolist (result results)
+        (when *timing-margins*
+          (cond (*timing-margins-verified*
+                 (setf (result-note result)
+                       (join-notes (list (result-note result)
+                                         "Cursor jumps in a six-row region and on the full screen verified the margins and origin mode outside the timed interval. The separate cursor-up test failed."))))
+                ((and (eq (result-outcome result) :unobservable)
+                      (equal (result-note result) (assumption-note *cuu-margin-behaviour* :fail)))
+                 (setf (result-unobservable-reason result) (blocked-reason *cuu-margin-behaviour* :fail)))))
         (when *vt52-address-control*
           (cond ((eq *vt52-address-control* :confirmed)
                  (setf (result-note result)
@@ -3624,6 +3724,7 @@
                                (when (and *wrap-view* (cursor-view-reference *wrap-view*))
                                  '(:pending-wrap :screen))
                                (when (eq *vt52-address-control* :confirmed) '(:vt52-addressing :cursor))
+                               (when *timing-margins-verified* (list :reset-margins *timing-margins*))
                                (when (integerp *column-control*) (list :tty-columns *column-control*))
                                (when (and *placement-view* (cursor-view-reference *placement-view*))
                                  '(:cursor-placement :screen))

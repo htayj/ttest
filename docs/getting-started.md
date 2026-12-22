@@ -313,6 +313,8 @@ WezTerm can report column 80 while a letter written after a jump to column 999 i
 
 The column count test in WezTerm checks a cursor report. Before switching widths, the runner verifies reports at column 79 and after jumping past the right edge on rows 1 and 7. It returns home and runs the original case. The reported column must agree with the operating system’s terminal width before the test restores 80 columns. Disagreement leaves the case blocked.
 
+On Alacritty, Foot, Rio and st, moving up can cross a scrolling margin. The reset timing diagnostic can check the margins separately. Before the timer starts, the runner distinguishes a six-row region from the full screen and checks that it can save and restore origin mode both ways. The reset, scheduled requests, quiet period, cursor checks and example picture run unchanged. Afterwards a jump in origin mode must span the full screen. Restoring the saved mode and setting a six-row region must still allow a jump to row 24. Each report needs its own terminal identification reply. An incomplete control leaves the case blocked.
+
 Contour can place the cursor correctly in VT52 mode and still fail the screen example after restoring its conformance level. The cases for out-of-range coordinates and the return to ANSI mode first check three in-range jumps in the same window. The runner checks every reply, restores the probed level and verifies the home position and terminal identity. The original screen example keeps its own result.
 
 For the downloaded hollow box, seeing the same exclamation mark with a gap above its dot before, during and after the change disproves the requested shape. An unfamiliar shape stays inconclusive.

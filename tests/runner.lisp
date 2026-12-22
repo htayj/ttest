@@ -2485,6 +2485,71 @@
           (is eq :legacy grade)
           (false (or obs exp evidence (t::session-ordered-io session))))))))
 
+(define-test timing-margin-control
+  :parent runner
+  (let* ((catalog (t::load-catalog (t::system-root)))
+         (outcomes (make-hash-table :test #'equal))
+         (probe '(:geometry (24 80) :da1 "?6c"))
+         (receipt '(:schema 1 :source-hash "S" :plan-hash "P" :launch-sha256 "L" :startup (:geometry (24 80))))
+         (id "dec-vt100/reset/ris-reply-timing#"))
+    (setf (gethash t::*cuu-margin-behaviour* outcomes) :fail
+          (gethash t::*cup-clamp-behaviour* outcomes) :pass
+          (gethash "ecma-48/reports/cpr-reply" outcomes) :pass)
+    (flet ((admit (slug adapter pin &optional (instance receipt))
+             (t::timing-margin-reader
+              (t::selected-case-entry catalog "dec-vt100" (concatenate 'string id slug) :include-draft t) outcomes probe
+              (list :geometry '(24 80) :terminal adapter :package-store pin)
+              (list :terminal adapter :render-policy (list :terminal-package (list :store pin))) instance)))
+      (let ((foot (second t::*foot-text-pin*)) (st (second (assoc :st t::*link-pins*))))
+        (dolist (slug '("immediate-control" "immediate" "delayed-control" "delayed" "demo"))
+          (is eq :relative (admit slug :foot foot))
+          (is eq :absolute (admit slug :st st))
+          (dolist (kind '(:alacritty :rio))
+            (is eq :absolute (admit slug kind (third (find kind t::*selection-text-pins* :key #'second))))))
+        (false (admit "demo" :foot st))
+        (false (admit "demo" :st st (list* :session-cases t receipt)))
+        (false (admit "demo" :st st (list* :startup '(:geometry (24 132)) receipt)))
+        (setf (gethash t::*cuu-margin-behaviour* outcomes) :unsupported)
+        (false (admit "demo" :st st))
+        (setf (gethash t::*cuu-margin-behaviour* outcomes) :fail
+              (gethash t::*cup-clamp-behaviour* outcomes) :fail)
+        (false (admit "demo" :foot foot))))
+    (dolist (kind '(:absolute :relative))
+      (let ((t::*timing-margins* kind) (absolute (eq kind :absolute)) (saved nil))
+        (true (t::measured-without-report-p t::*cuu-margin-behaviour* :fail))
+        (false (t::measured-without-report-p t::*cuu-margin-behaviour* :unsupported))
+        (false (t::measured-without-report-p t::*cup-clamp-behaviour* :fail))
+        (with-test-function (t::session-geometry-dimensions (constantly '(24 80)))
+          ;; The basic fake ignores both DECSC and DECRC.
+          (false (t::calibrate-timing-margins (make-fake-session :da1 "?6c" :tmux-like absolute) probe))
+          (with-test-function (fake-esc
+                               (lambda (fake control)
+                                 (case (t::control-final control)
+                                   (#\7 (setf saved (fake-origin-mode fake)))
+                                   (#\8 (setf (fake-origin-mode fake) saved)))
+                                 nil))
+            (false (t::calibrate-timing-margins (make-fake-session :da1 "?6c" :tmux-like (not absolute)) probe))
+            (false (t::calibrate-timing-margins (make-fake-session :da1 "?1;2c" :tmux-like absolute) probe))
+            (multiple-value-bind (session fake) (make-fake-session :da1 "?6c" :tmux-like absolute :chunk-size 1)
+              (true (t::calibrate-timing-margins session probe))
+              (dolist (state '(nil ((:csi "5;10" #\r)) ((:csi "?6" #\h))
+                               ((:csi "5;10" #\r) (:csi "?6" #\h))))
+                (let ((t::*timing-margins-verified* nil))
+                  (apply #'t::session-send session state)
+                  ;; A report of row 1 can hide a partial region or a
+                  ;; retained mode. Both independent checks must succeed.
+                  (multiple-value-bind (verdict seen expected why)
+                      (t::perform-steps session '((:send (:csi "1;1" #\H))
+                                                  (:expect-cursor 1 1))
+                                        '(24 80) t nil (t::default-step-env session '(24 80) t probe))
+                    (if state
+                        (progn (is eq :unobservable verdict)
+                               (false (or seen expected t::*timing-margins-verified*))
+                               (true (search t::*cuu-margin-behaviour* why)))
+                        (progn (is eq :pass verdict) (true t::*timing-margins-verified*))))
+                  (is equal '(nil 1 24 1 1) (list (fake-origin-mode fake) (fake-top fake) (fake-bottom fake)
+                                                  (fake-row fake) (fake-col fake))))))))))))
+
 (define-test column-report-control
   :parent runner
   (let* ((catalog (t::load-catalog (t::system-root)))
