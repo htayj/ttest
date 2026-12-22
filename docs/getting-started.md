@@ -305,6 +305,8 @@ For the two xterm examples that restore normal width, each launch also records r
 
 The separate ED cursor tests on xterm 412 can check line width even if the double-width cursor report failed. In this build, the stored line flag controls how xterm draws the cursor. A fresh window must show one filled cell on an empty row 5, then two filled cells at the same position immediately after DECDWL. After ED and the jump to column 999, a single cursor cell must occupy column 80. The test still checks the original cursor report. If any picture or the fenced reply is missing or ambiguous, the failed prerequisite still blocks the test. A successful erase leaves the original failure of DECDWL on record.
 
+Kitty and tmux can give an incorrect cursor report at the right edge. A fresh instance can still demonstrate delayed wrapping for the dependent cursor motion, rendition, insertion, reset and margin tests. The runner measures X, Y and a cursor over X in the middle of the screen. At column 80, the cursor over X must look identical. After Y, the screen must show X at the edge, Y at the start of the following row and a cursor in column 2. The cleared screen gives the cursor reference. Every other cell must be blank in each picture. Only then does the test start. All its original cursor reports and grid checks still apply.
+
 For the downloaded hollow box, seeing the same exclamation mark with a gap above its dot before, during and after the change disproves the requested shape. An unfamiliar shape stays inconclusive.
 
 These measurements appear in the comparisons and scorecards. The original captures and their status against a separately approved regression picture stay intact.

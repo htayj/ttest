@@ -1326,6 +1326,10 @@
     (:line-normal "one cursor cell before changing the line width")
     (:line-wide "two cursor cells before erasing the line")
     (:line-edge "cursor at the right edge after erasure")
+    (:wrap-reference "plain X and Y and cursor over X")
+    (:wrap-waiting "after writing X at the right edge")
+    (:wrap-advanced "after writing the next letter")
+    (:wrap-cleared "cleared screen with the cursor at home")
     (:cursor-visible "cursor between the brackets before the hide request")
     (:wide-line "double-width line before restoring normal width")
     (:letter-scene "letter size before the control")
@@ -2024,7 +2028,7 @@
     ((nil) nil)
     (t (format nil "found by ~(~A~)" source))))
 
-(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text :line-width
+(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text :line-width :pending-wrap
                                    :native-sgr :exit-grid :text-graphics :text-accent :absolute-cursor :print-encoding :print-protection :printer-grid :policy :max-level))
 
 (defun probe-route-plist (probe)
@@ -2194,6 +2198,8 @@
                      "To check the screen independently while testing the printer, ttest records each printable ASCII character on that terminal. Every cell must match its reference in two stable pictures. The separate printer sink records the printed bytes.")
                    (when (eq :xterm-412 (getf probe :line-width))
                      "On xterm 412, the cursor block follows the stored line width even when the reported column does not. Three pictures show the width changing on row 5. The original cursor report is checked separately.")
+                   (when (eq :screen (getf probe :pending-wrap))
+                     "A control in the same window checks that wrapping waits for the next letter. The cursor must stay on X at the right edge until Y appears on the next row. The test then runs with its original cursor and text checks.")
                    (case (getf probe :absolute-cursor)
                      (:graphics
                       "When a graphics query goes unanswered but the screen changes, ttest checks whether the terminal printed the commands. It matches the query ID and placement command against characters measured in the same window.")

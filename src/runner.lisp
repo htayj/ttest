@@ -2006,6 +2006,42 @@
 (defun appearance-control-policy-p (env config)
   (or (steady-appearance-policy-p env config) (vt100-appearance-policy-p env config)))
 
+(defun pending-wrap-control-p (entry outcomes)
+  ;; Only tests whose dependency is the delay before wrapping, or a
+  ;; comparison with replace mode. A test of a report still needs the
+  ;; original report. Check every other prerequisite as usual.
+  (let* ((rule (resolved-behaviour entry)) (assumes (behaviour-assumes rule)))
+    (and (not (resolved-context entry)) (eq :none (behaviour-detection rule))
+         (member (behaviour-id rule)
+                 '("dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion"
+                   "dec-vt100/wrap/pending-wrap-survives-sgr"
+                   "dec-vt102/edit/irm-cursor-advances-as-in-replace"
+                   "dec-vt220/reset/decstr-turns-autowrap-off"
+                   "dec-vt420/margins/decawm-wraps-at-right-margin") :test #'equal)
+         (member *pending-wrap-behaviour* assumes :test #'equal)
+         (member "ecma-48/reports/cpr-reply" assumes :test #'equal)
+         (loop for id in assumes
+               always (eq (gethash id outcomes) (if (equal id *pending-wrap-behaviour*) :fail :pass))))))
+
+(defun selected-wrap-view (session entry outcomes probe env config e2e)
+  (let ((adapter (getf env :terminal)) (test (first (resolved-tests entry))))
+    (when (and (pending-wrap-control-p entry outcomes)
+               (eql 1 (getf e2e :schema)) (not (getf e2e :session-cases))
+               (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
+               (equal '(24 80) (getf (getf e2e :startup) :geometry))
+               (case adapter (:kitty t) (:tmux (tmux-copy-policy-p probe env config)))
+               (equal (getf env :package-store) (second (assoc adapter *link-pins*)))
+               (eq :m3-static (getf env :render-profile)) (steady-appearance-policy-p env config)
+               (environment-p env) (environment-pixels-p env) (eql 1 (getf env :scale))
+               (equal (getf env :semantic-config-sha256) (semantic-config-fingerprint config))
+               (equal '(0 0 800 456) (getf env :crop)) (equal '(10 19) (getf env :cell-size))
+               (equal '(24 80) (getf env :geometry)) (equal '(24 80) (getf probe :geometry))
+               (member (ttest-case-geometry test) '((:probe) (24 80)) :test #'equal)
+               (not (getf probe :max-level)) (getf probe :da1)
+               (session-capture session) (control-capability-p (session-controller session) :screenshot))
+      (make-cursor-view :session session :case-id (ttest-case-id test) :size '(10 19)
+                        :crop (getf env :crop) :epoch (session-geometry-epoch session)))))
+
 (defun selected-appearance-control (id environment config e2e)
   ;; A before-picture may only split an exact send at a form boundary.
   ;; The letter control instead runs after the entire authored scene.
@@ -2265,6 +2301,10 @@
       (calibrate-cursor-view *cursor-view*))
     (when (and *selected-text-observer* (eq session *selected-text-session*))
       (setf *text-calibration-error* (nth-value 1 (calibrate-native-text session))))
+    (when (and *wrap-view* (not (confirm-pending-wrap *wrap-view*)))
+      (return-from perform-case
+        (values :unobservable nil nil (assumption-note *pending-wrap-behaviour* :fail)
+                1 nil '(:outcome :unobservable :tier 1) nil)))
     (when (and group (not (transport-grid (session-transport session)))
                (not (and (selected-text-transport-p (session-transport session))
                          (null *text-calibration-error*))))
@@ -2741,7 +2781,9 @@
     (nreverse order)))
 
 (defun measured-without-report-p (assumed outcome)
-  (and *screen-origin* (eq outcome :fail) (equal assumed *relative-report*)))
+  (and (eq outcome :fail)
+       (or (and *screen-origin* (equal assumed *relative-report*))
+           (and *wrap-view* (equal assumed *pending-wrap-behaviour*)))))
 
 (defun unmet-assumption (behaviour outcomes)
   (dolist (assumed (behaviour-assumes behaviour))
@@ -2837,7 +2879,11 @@
   (let* ((rule (resolved-behaviour entry))
          (test (first (resolved-tests entry)))
          (steps (and test (ttest-case-steps test))))
-    (and (member outcome '(:fail :unsupported :deviant))
+    (and (or (member outcome '(:fail :unsupported :deviant))
+             ;; On the pinned WezTerm build the wrap check can itself
+             ;; be blocked by the CUP demo. Only ask about availability.
+             (and *selected-wezterm-reports* (eq outcome :unobservable)
+                  (equal assumed "dec-vt100/wrap/decawm-pending-wrap")))
          (member assumed '("dec-vt100/wrap/decawm-pending-wrap"
                            "dec-vt100/cursor/cup-honours-origin-mode") :test #'equal)
          (equal (behaviour-id rule) "dec-vt320/reports/deccir-reports-origin-and-wrap-flags")
@@ -3278,6 +3324,8 @@
            (*glyph-environment* (glyph-capture-environment environment semantic-config))
            (*glyph-context* (list :subject (subject-id subject)
                                   :goldens-directory (merge-pathnames "goldens/" (catalog-root catalog))))
+           (*wrap-view* (and (not initial-probe) (not max-level) (not *cursor-view*)
+                             (selected-wrap-view session entry outcomes probe environment semantic-config e2e)))
            (unmet (find-if (lambda (id) (let ((outcome (gethash id outcomes)))
                                            (not (or (eq :pass outcome) (measured-without-report-p id outcome)))))
                           (behaviour-assumes behaviour)))
@@ -3305,6 +3353,13 @@
                            (check-blocked-report session entry probe unmet (gethash unmet outcomes)))
                           (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
       (dolist (result results)
+        (when *wrap-view*
+          (cond ((cursor-view-reference *wrap-view*)
+                 (setf (result-note result)
+                       (join-notes (list (result-note result)
+                                         "A screen check in this window showed the cursor waiting on X in column 80 and Y wrapping to the next row. The separate cursor report test failed."))))
+                ((eq (result-outcome result) :unobservable)
+                 (setf (result-unobservable-reason result) (blocked-reason *pending-wrap-behaviour* :fail)))))
         (when (and *screen-origin* (not unmet) (member (result-outcome result) '(:pass :fail)))
           (setf (result-note result)
                 (join-notes (list (result-note result)
@@ -3318,6 +3373,7 @@
               for result = (find (ttest-case-id case) results :key #'result-test-id :test #'equal)
               when result do (check-glyph-demo-picture case result)))
       (let ((frames (cond (*cursor-view* (reverse (cursor-view-frames *cursor-view*)))
+                          (*wrap-view* (reverse (cursor-view-frames *wrap-view*)))
                           (*line-erase-view* (reverse (cursor-view-frames *line-erase-view*)))
                           (*link-hint-view* (reverse (cursor-view-frames *link-hint-view*)))
                           (*style-chart-view* (reverse (cursor-view-frames *style-chart-view*)))
@@ -3348,6 +3404,8 @@
                                (when *xterm-protection-session* '(:print-protection :xterm-412))
                                (when (and *line-erase-view* (member (result-outcome (first results)) '(:pass :fail)))
                                  '(:line-width :xterm-412))
+                               (when (and *wrap-view* (cursor-view-reference *wrap-view*))
+                                 '(:pending-wrap :screen))
                                (when *native-absolute-cursor* (list :absolute-cursor *native-absolute-cursor*))
                                (when (and *cursor-view* (cursor-view-reference *cursor-view*))
                                  (cond ((rgb-placement-case-p case-id) '(:absolute-cursor :graphics))

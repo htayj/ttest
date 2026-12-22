@@ -10,6 +10,9 @@
 (defvar *cursor-view* nil)
 (defvar *screen-origin* nil)
 (defvar *line-erase-view* nil)
+(defvar *wrap-view* nil)
+
+(defparameter *pending-wrap-behaviour* "dec-vt100/wrap/decawm-pending-wrap")
 
 (defparameter *relative-report* "dec-vt100/reports/cpr-honours-origin-mode")
 
@@ -390,6 +393,53 @@
        (lambda () (line-erase-frame-p (cursor-view-snapshot view phase) phase demo)))
     (if ok (push phase (cursor-view-reference view))
         (setf (cursor-view-problem view) (or reason phase)))))
+
+;; A cursor report at the right edge can disagree with what is on
+;; screen. For tests that need a pending wrap, first demonstrate one
+;; directly. Do not substitute a picture for any authored cursor query.
+(defun pending-wrap-pictures-p (reference waiting advanced cleared)
+  (let* ((black (pixel-image-rgba (solid-pixel-image 10 19 '(0 0 0 255))))
+         (row3 (* 2 80)) (row6 (* 5 80))
+         (x (svref reference (+ row3 7))) (y (svref reference (+ row3 9)))
+         (marked (svref reference (+ row3 13)))
+         (cursor (svref cleared 0)))
+    (labels ((matches (tiles &rest samples)
+               (and (= (length tiles) 1920)
+                    (loop for tile across tiles for i from 0
+                          always (equalp tile (or (second (assoc i samples)) black)))))
+             (ink (tile)
+               (loop for offset from 0 below (length tile) by 4
+                     thereis (not (rgba-at-equal-p tile tile offset 0)))))
+      (and (every #'ink (list x y marked)) (not (ink cursor))
+           (>= (aref cursor 0) 128) (= (aref cursor 0) (aref cursor 1) (aref cursor 2))
+           (= 255 (aref cursor 3))
+           (not (equalp x y)) (rgba-at-equal-p x black 0 0) (rgba-at-equal-p y black 0 0)
+           (rgba-at-equal-p marked cursor 0 0)
+           (matches reference (list (+ row3 7) x) (list (+ row3 9) y) (list (+ row3 13) marked))
+           (matches waiting (list (1- row6) marked))
+           (matches advanced (list (1- row6) x) (list row6 y) (list (1+ row6) cursor))
+           (matches cleared (list 0 cursor))))))
+
+(defun confirm-pending-wrap (view)
+  (let ((session (cursor-view-session view)))
+    (flet ((picture (phase) (cursor-tiles (cursor-view-snapshot view phase) '(10 19))))
+      (multiple-value-bind (ok reason)
+          (call-with-native-readback
+           (lambda ()
+             (let (reference waiting advanced)
+               (unwind-protect
+                    (progn
+                      (session-send session '(:csi "3;8" #\H) '(:text "X") '(:csi "3;10" #\H) '(:text "Y")
+                                    '(:csi "3;14" #\H) '(:text "X") '(:csi "3;14" #\H))
+                      (setf reference (picture :wrap-reference))
+                      (session-send session '(:csi "2" #\J) '(:csi "?7" #\h) '(:csi "5;999" #\H) '(:text "X"))
+                      (setf waiting (picture :wrap-waiting))
+                      (session-send session '(:text "Y"))
+                      (setf advanced (picture :wrap-advanced)))
+                 (session-send session '(:csi "1;1" #\H) '(:c0 :cr) '(:csi "2" #\J)))
+               (pending-wrap-pictures-p reference waiting advanced (picture :wrap-cleared)))))
+        (setf (cursor-view-problem view) reason
+              (cursor-view-reference view) ok)))))
 
 ;; Rio 0.5.28 sorts OSC 8 spans in row order and gives each a label
 ;; (HintState::update_matches, generate_labels). A label replaces the

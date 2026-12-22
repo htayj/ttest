@@ -2335,6 +2335,66 @@
                       (:name "in-band-resize-2048/reports/resize-reset-suppresses#notification")))
         (is equal '(:unobservable 1) (subseq (apply #'exercise :fail args) 0 2))))))
 
+(define-test pending-wrap-screen
+  :parent runner
+  (let* ((catalog (t::load-catalog (t::system-root)))
+         (outcomes (make-hash-table :test #'equal))
+         (name "dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero")
+         (entry (t::selected-case-entry catalog "dec-vt100" name))
+         (probe '(:geometry (24 80) :da1 "?62c"))
+         (black (t::pixel-image-rgba (t::solid-pixel-image 10 19 '(0 0 0 255))))
+         (white (t::pixel-image-rgba (t::solid-pixel-image 10 19 '(255 255 255 255))))
+         (x (copy-seq black)) (y (copy-seq black)) (marked (copy-seq white)))
+    (setf (gethash t::*pending-wrap-behaviour* outcomes) :fail
+          (gethash "ecma-48/reports/cpr-reply" outcomes) :pass
+          (gethash "dec-vt100/cursor/cup-clamps-to-screen" outcomes) :pass
+          (aref x 10) 255 (aref y 20) 255 (aref marked 10) 0)
+    (dolist (id (list name "dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo"
+                      "dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column"
+                      "dec-vt220/reset/decstr-turns-autowrap-off#demo"
+                      "dec-vt420/margins/decawm-wraps-at-right-margin#wraps"))
+      (let ((e (t::selected-case-entry catalog (subseq id 0 (position #\/ id)) id :include-draft t)))
+        (true (t::pending-wrap-control-p e outcomes))
+        (setf (gethash "ecma-48/reports/cpr-reply" outcomes) :fail)
+        (false (t::pending-wrap-control-p e outcomes))
+        (setf (gethash "ecma-48/reports/cpr-reply" outcomes) :pass)))
+    (false (t::pending-wrap-control-p
+            (t::selected-case-entry catalog "dec-vt320" "dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin"
+                                    :include-draft t) outcomes))
+    (is equal t::*pending-wrap-behaviour* (t::unmet-assumption (t::resolved-behaviour entry) outcomes))
+    (labels ((screen (&rest cells)
+               (let ((tiles (make-array 1920 :initial-element black)))
+                 (loop for (index value) on cells by #'cddr do (setf (svref tiles index) value))
+                 tiles))
+             (reference () (screen 167 x 169 y 173 marked))
+             (waiting () (screen 399 marked))
+             (advanced () (screen 399 x 400 y 401 white))
+             (cleared () (screen 0 white))
+             (check (ready)
+               (let* ((session (make-fake-session :da1 "?62c"))
+                      (test (first (t::resolved-tests entry)))
+                      (view (t::make-cursor-view :session session))
+                      (t::*wrap-view* view))
+                 (with-test-function (t::confirm-pending-wrap (lambda (v) (is eq v view) ready))
+                   (with-test-function (t::session-finish-case (lambda (s) (declare (ignore s)) t))
+                     (t::reset-then-run-case session test probe t nil))))))
+      (true (t::pending-wrap-pictures-p (reference) (waiting) (advanced) (cleared)))
+      (dolist (wrong (list (screen) (screen 399 x) (screen 399 x 400 white)
+                           (screen 398 marked) (screen 399 marked 1919 y)))
+        (false (t::pending-wrap-pictures-p (reference) wrong (advanced) (cleared))))
+      (dolist (wrong (list (screen 399 y 400 x 401 white) (screen 399 marked)
+                           (screen 399 x 400 y 402 white) (screen 399 x 400 y)))
+        (false (t::pending-wrap-pictures-p (reference) (waiting) wrong (cleared))))
+      (false (t::pending-wrap-pictures-p (screen 167 x 169 x 173 marked) (waiting) (advanced) (cleared)))
+      (false (t::pending-wrap-pictures-p (reference) (waiting) (advanced) (screen)))
+      (let ((result (check nil)))
+        (is eq :unobservable (t::result-outcome result))
+        (true (t::assumption-note-p (t::result-note result)))
+        (false (search (t::encode-form '(:text "X")) (t::result-transcript result))))
+      (let ((result (check t)))
+        (true (search (t::encode-form '(:text "X")) (t::result-transcript result)))
+        (true (search (t::encode-form '(:csi "6" #\n)) (t::result-transcript result)))))))
+
 (define-test erased-line-width
   :parent runner
   (let* ((catalog (t::load-catalog (t::system-root)))
@@ -2424,8 +2484,12 @@
         (false (t::blocked-cursor-report-p entry probe "another/check" :fail))
         (false (t::blocked-cursor-report-p entry probe assumed nil))
         (false (t::blocked-cursor-report-p entry probe assumed :error))
+        (false (t::blocked-cursor-report-p entry probe assumed :unobservable))
         (let ((t::*selected-wezterm-reports* t))
-          (true (t::blocked-cursor-report-p entry (list* :level 5 probe) assumed :fail)))
+          (true (t::blocked-cursor-report-p entry (list* :level 5 probe) assumed :fail))
+          (true (t::blocked-cursor-report-p entry (list* :level 5 probe) assumed :unobservable))
+          (false (t::blocked-cursor-report-p entry probe assumed :error))
+          (false (t::blocked-cursor-report-p entry probe "dec-vt100/cursor/cup-honours-origin-mode" :unobservable)))
         (let ((result (check entry (make-fake-session :da1 "?62c"))))
           ;; A missing reset witness cannot establish support or absence.
           (true (t::assumption-skip-p result))

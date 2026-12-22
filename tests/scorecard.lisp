@@ -1006,6 +1006,10 @@
                         ("xterm" "cursor-grid-line-normal-1" :line-normal)
                         ("xterm" "cursor-grid-line-wide-2" :line-wide)
                         ("xterm" "cursor-grid-line-edge-3" :line-edge)
+                        ("kitty" "cursor-grid-wrap-reference-1" :wrap-reference)
+                        ("kitty" "cursor-grid-wrap-waiting-2" :wrap-waiting)
+                        ("tmux-in-xterm" "cursor-grid-wrap-advanced-3" :wrap-advanced)
+                        ("tmux-in-xterm" "cursor-grid-wrap-cleared-4" :wrap-cleared)
                         ("common-term" "cursor-grid-before-4" :cursor-before)
                         ("alacritty" "cursor-grid-after-5" :cursor-after)))
         (destructuring-bind (subject name role) sample
