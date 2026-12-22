@@ -44,7 +44,7 @@
     ("xterm-420" :xterm 4 4) ("xterm-520" :xterm 5 5) ("xterm-525" :xterm 5 5)
     ("st" :st 1 nil) ("urxvt" :urxvt 1 nil) ("common-term" :common-term 1 nil)
     ("kitty" :kitty 2 nil) ("wezterm" :wezterm 5 nil) ("wezterm-kitty-keyboard" :wezterm 5 nil)
-    ("tmux-in-xterm" :tmux 1 nil)))
+    ("tmux-in-xterm" :tmux 1 nil) ("ghostty" :ghostty 2 nil)))
 
 (defparameter *wezterm-store*
   "/nix/store/z6k7fs0dql3lzyspn532z59fz6fxxr17-wezterm-0-unstable-2026-11-08")
@@ -57,8 +57,8 @@
     (:kitty "/nix/store/50lqvkgn9j7akpdd7rcjxnhsg40qmp5x-kitty-0.50.0")
     (:wezterm ,*wezterm-store*)))
 
-;; A block selection must preserve the positions of all visible cells.
-;; It cannot establish the presence or target of a hyperlink.
+;; Plain text selections only establish the positions of visible cells.
+;; Ghostty also offers a formatted copy with a separate calibration below.
 (defparameter *selection-text-pins*
   '(("alacritty" :alacritty "/nix/store/n0lsxfjkd2csn6pk3rlavfp31n65i74b-alacritty-0.17.0")
     ("contour" :contour "/nix/store/pbphr7dx16c7pslbvbdvwf2anblmaw68-contour-0.8.0.9335")
@@ -85,11 +85,18 @@
          (eq :xterm-102 (getf flags :host))
          (eq :tmux-capture-pane (getf flags :grid-observer)))))
 
+(defun ghostty-copy-policy-p (flags)
+  (and (eq :steady (getf flags :cursor)) (getf flags :checksum-report)
+       (not (getf flags :default-config-files)) (not (getf flags :single-instance))))
+
 (defun selected-link-observer (subject standard behaviour cap probe environment semantic-config)
   (let* ((scope (assoc subject *link-scopes* :test #'equal))
-         (pin (if (eq :common-term (second scope))
-                  (common-term-observer-pin semantic-config)
-                  (assoc (second scope) *link-pins*))))
+         (pin (case (second scope)
+                (:common-term (common-term-observer-pin semantic-config))
+                (:ghostty (when (and (eq :m3-static (getf environment :render-profile))
+                                     (ghostty-copy-policy-p (getf semantic-config :terminal-flags)))
+                            (rest (assoc subject *selection-text-pins* :test #'equal))))
+                (t (assoc (second scope) *link-pins*)))))
     (and scope pin (equal standard "osc8-hyperlinks")
          (or (member behaviour *link-cases* :test #'equal)
              (and (member (first pin) '(:kitty :wezterm :common-term :tmux))
@@ -115,7 +122,7 @@
          (nth-value 1 (session-query session '())))))
 
 (defun native-link-observer-p ()
-  (member (first *selected-link-observer*) '(:kitty :wezterm :common-term :tmux)))
+  (member (first *selected-link-observer*) '(:kitty :wezterm :common-term :tmux :ghostty)))
 
 (defparameter *native-text-graphics* "┘┐┌└┼─├┤┴┬│£")
 (defparameter *native-text-plain-control* "jklmnqtuvwx}")
@@ -310,11 +317,11 @@
       (multiple-value-prog1 (values (read-link-dump-file ready) nonce)
         (delete-file ready)))))
 
-(defun x11-selected-text (session &optional extra adapter)
+(defun x11-selected-text (session &optional extra adapter target)
   (let ((controller (session-controller session)))
     (unless (and (control-capability-p controller :mouse-pixel) (control-capability-p controller :key))
       (grid-readback-fail "screen selection requires calibrated keys and mouse"))
-    (let* ((ack (control-request controller :screen-selection nil))
+    (let* ((ack (control-request controller :screen-selection (when target (list :target target))))
            (observed (getf ack :observed))
            (bytes (getf observed :bytes)))
       (when (eq :error (getf ack :status))
@@ -322,7 +329,9 @@
       (unless (and (eq :ok (getf ack :status)) (getf observed :focus)
                    (getf observed :window) (getf observed :released)
                    (vectorp bytes)
-                   (<= (if (eq adapter :ghostty) 0 23) (length bytes) (+ (* 24 80 (if extra 3 1)) 23))
+                   (equal target (getf observed :target))
+                   (<= (if (eq adapter :ghostty) 0 23) (length bytes)
+                       (if target 4096 (+ (* 24 80 (if extra 3 1)) 23)))
                    (every (lambda (b)
                             (and (typep b 'octet)
                                  (or extra (eql b 10) (<= 32 b 126)
@@ -367,6 +376,8 @@
   (when (and (selection-text-adapter-p (first observer)) (eq :text (third observer)))
     (return-from native-link-dump
       (x11-selected-text session (or (fourth observer) (eq :acute (fifth observer))) (first observer))))
+  (when (eq :ghostty (first observer))
+    (return-from native-link-dump (x11-selected-text session nil :ghostty "text/html")))
   (when (eq :foot (first observer))
     (return-from native-link-dump (foot-visible-text session)))
   (when (or (and (member (first observer) '(:common-term :vt100)) (eq :text (third observer)))
@@ -405,6 +416,43 @@
           (unless (eql 0 status) (grid-readback-fail "native dump exited with status ~A" status)))
         (read-link-dump-file out)))))
 
+;; Ghostty 1.4's rectangular HTML copy trims trailing spaces. The marker in
+;; column 80 forces the final row to be present. Read only literal ASCII and
+;; the anchor syntax used by the authored cases. Never render or fetch HTML.
+(defun parse-ghostty-link-dump (raw)
+  (let ((start "<div style=\"font-family: monospace; white-space: pre;\">") (end "</div>")
+        (anchor "<a href=\"") (close "</a>") (domain "https://example.invalid/")
+        (rows (make-array 24)) (links (make-array '(24 80) :initial-element nil)))
+    (unless (and (<= (+ (length start) 23 (length end)) (length raw) 4096)
+                 (uiop:string-prefix-p start raw) (uiop:string-suffix-p raw end)
+                 (= 23 (count #\Newline raw)))
+      (grid-readback-fail "incomplete Ghostty link copy"))
+    (loop with body = (subseq raw (length start) (- (length raw) (length end)))
+          for line in (uiop:split-string body :separator '(#\Newline)) for r from 0
+          for cells = (make-array 80 :initial-element " ")
+          do (let ((i 0) (col 0))
+               (flet ((put (c uri)
+                        (unless (and (< col 80) (<= 32 (char-code c) 126) (not (find c "<>&")))
+                          (grid-readback-fail "unexpected cell in Ghostty link copy"))
+                        (setf (svref cells col) (string c) (aref links r col) uri)
+                        (incf col)))
+                 (loop while (< i (length line)) for c = (char line i) do
+                   (if (char/= c #\<)
+                       (progn (put c nil) (incf i))
+                       (let* ((url (+ i (length anchor)))
+                              (quote (and (uiop:string-prefix-p anchor (subseq line i))
+                                          (search "\">" line :start2 url)))
+                              (uri (and quote (subseq line url quote)))
+                              (stop (and quote (search close line :start2 (+ quote 2)))))
+                         (unless (and stop (> stop (+ quote 2))
+                                      (uiop:string-prefix-p domain uri) (> (length uri) (length domain))
+                                      (every (lambda (x) (find x "0123456789abcdef")) (subseq uri (length domain))))
+                           (grid-readback-fail "unexpected anchor in Ghostty link copy"))
+                         (loop for p from (+ quote 2) below stop do (put (char line p) uri))
+                         (setf i (+ stop (length close)))))))
+               (setf (svref rows r) cells)))
+    (values (make-grid :rows rows) links)))
+
 (defun native-link-reading (session require-link)
   (let* ((nonce (print-nonce)) (uri (concatenate 'string "https://example.invalid/" nonce))
          (marker (concatenate 'string nonce "!")))
@@ -415,16 +463,20 @@
                    (session-send session '(:esc "7") '(:csi "24;64" #\H) (list :osc (concatenate 'string "8;;" uri))
                                  (list :text nonce) '(:osc "8;;") '(:text "!") '(:esc "8"))
                    (unless (nth-value 1 (session-query session '())) (grid-readback-fail "native dump sentinel unanswered"))
-                   (let ((raw (native-link-dump session *selected-link-observer*)))
-                     (multiple-value-bind (grid links) (parse-native-link-dump raw (first *selected-link-observer*))
+                   (multiple-value-bind (raw request) (native-link-dump session *selected-link-observer*)
+                     (multiple-value-bind (grid links)
+                         (if (eq :ghostty (first *selected-link-observer*))
+                             (parse-ghostty-link-dump raw)
+                             (parse-native-link-dump raw (first *selected-link-observer*)))
                        (unless (and (equal marker (subseq (grid-row-text grid 24) (min 63 (length (grid-row-text grid 24)))))
                                     (or (not require-link)
                                         (and (loop for c from 63 below 79 always (equal uri (aref links 23 c)))
                                              (null (aref links 23 79)))))
                          (grid-readback-fail "native dump did not reproduce this read's control cells"))
                        (session-observe-io session :control :data
-                                           (list :native-screen (first *selected-link-observer*) :challenge nonce
-                                                 :bytes (map 'octet-vector #'char-code raw)) nil)
+                                           (list* :native-screen (first *selected-link-observer*) :challenge nonce
+                                                  :bytes (map 'octet-vector #'char-code raw)
+                                                  (when request (list :request request))) nil)
                        (values grid links nil))))
               (session-send session '(:esc "7") '(:csi "24;64" #\H) '(:csi "0" #\K) '(:esc "8")))
           (unless (nth-value 1 (session-query session '())) (grid-readback-fail "native dump marker erase unanswered")))
@@ -708,8 +760,7 @@
                                 (eql 0 (getf flags :history)) (eq :steady (getf flags :cursor))
                                 (getf flags :gui-config-locked) (not (getf flags :transitions))))
                  (:ghostty (and (or accent (and extra (eq :m4-glyph (getf environment :render-profile))))
-                                (eq :steady (getf flags :cursor)) (getf flags :checksum-report)
-                                (not (getf flags :default-config-files)) (not (getf flags :single-instance))))
+                                (ghostty-copy-policy-p flags)))
                  (:kitty (eq :socket-only (getf flags :remote-control)))
                  (:foot (eq :pipe-visible (getf flags :text-reader)))
                  (:tmux (and extra (tmux-copy-policy-p probe environment semantic-config)))
@@ -1236,7 +1287,9 @@
 (defmethod transport-cell-link :around (transport row col)
   (if (and (native-link-observer-p) (selected-link-transport-p transport) (= row 6) (<= 1 col 80))
       (multiple-value-bind (grid links problem) (native-link-reading *selected-link-session* t)
-        (values (and grid (aref links (1- row) (1- col))) (not (null grid)) problem))
+        (if (and grid (eq :ghostty (first *selected-link-observer*)) (equal " " (grid-cell grid row col)))
+            (values nil nil "no character in the requested cell of the Ghostty copy")
+            (values (and grid (aref links (1- row) (1- col))) (not (null grid)) problem)))
       (call-next-method)))
 
 (defun vt100-printed-link-p (session)

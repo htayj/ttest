@@ -588,7 +588,7 @@
                      (e2e-x11-device context :button "1" nil))))))
     (drag (e2e-x11-selection-keys adapter))))
 
-(defun e2e-x11-screen-selection (adapter context)
+(defun e2e-x11-screen-selection (adapter context &optional target)
   (let* ((caps (e2e-context-value context :admitted-capabilities))
          (selection :clipboard)
          (rect (e2e-context-value context :text-rectangle))
@@ -624,7 +624,8 @@
                                          (and (plusp id) (/= id marker) id))) 1))
                     ;; Preserve the exact bytes. Only the calibrated
                     ;; reader can decode the admitted UTF-8 repertoire.
-                    (text (e2e-x11-command (list "xclip" "-selection" (control-enum-name selection) "-out")
+                    (text (e2e-x11-command (append (list "xclip" "-selection" (control-enum-name selection) "-out")
+                                                  (when target (list "-target" target)))
                                            :external-format :latin-1)))
                (unless (= owner (getf (e2e-x11-input-state) selection))
                  (control-fail "Selection owner changed during screen copy"))
@@ -645,7 +646,7 @@
       (list :status :ok
             :observed (list* :selection selection :released t :bytes raw
                              :window (list :id (e2e-x11-window-number context) :pid (e2e-context-value context :pid))
-                             copy)))))
+                             (append (when target (list :target target)) copy))))))
 
 (defun e2e-x11-shortcut-action (adapter context action)
   ;; Keep the terminal's bindings active while measuring the key. Undo
@@ -673,7 +674,7 @@
         (e2e-x11-check-window context)
         (case kind
           (:screen-selection
-           (return-from e2e-x11-perform-action (e2e-x11-screen-selection adapter context)))
+           (return-from e2e-x11-perform-action (e2e-x11-screen-selection adapter context (getf action :target))))
           (:release-all (e2e-x11-release-all context))
           (:finish-input (e2e-x11-release-clipboard context))
           (:finish-case

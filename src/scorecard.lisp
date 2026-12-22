@@ -2102,6 +2102,7 @@
   (let ((how (case terminal
                (:tmux "two matching capture-pane copies from the calibrated private tmux server")
                (:kitty "kitty's remote-control command get-text, on a private socket of this instance")
+               (:ghostty "the HTML links in the window's rectangular Copy selection, read as plain data on a private X11 display")
                (:wezterm "WezTerm's command cli get-text, on the private socket of this instance")
                (:common-term "an observer in the packaged common-term that writes the cells of its running window to a private file"))))
     (when how

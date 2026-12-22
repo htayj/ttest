@@ -822,10 +822,14 @@
 (defmethod t::native-link-dump ((session link-fixture-session) observer)
   (let* ((nonce (or (link-challenge session) (error "no challenge in this fixture")))
          (fault (link-fixture-fault session))
-         (raw (link-fixture-dump (first observer)
-                                 (cons 6 (link-fixture-row (case fault (:parser :parser) (:wrong-uri :wrong) (t :linked))))
-                                 (cons 24 (link-fixture-marker (if (eq :lost-links fault) "other" nonce)
-                                                               (if (eq :other-instance fault) "0123456789abcdef" nonce))))))
+         (raw (if (eq :ghostty (first observer))
+                  (format nil "<div style=\"font-family: monospace; white-space: pre;\">~5%<a href=\"https://example.invalid/~A\">A</a>~A~18%~63@A<a href=\"https://example.invalid/~A\">~A</a>!</div>"
+                          (if (eq fault :wrong-uri) "b" "a") (if (eq fault :missing) "" "B") ""
+                          (if (eq fault :lost-links) "b" nonce) nonce)
+                  (link-fixture-dump (first observer)
+                                     (cons 6 (link-fixture-row (case fault (:parser :parser) (:wrong-uri :wrong) (t :linked))))
+                                     (cons 24 (link-fixture-marker (if (eq :lost-links fault) "other" nonce)
+                                                                   (if (eq :other-instance fault) "0123456789abcdef" nonce)))))))
     (prog1 (case fault
              (:truncated (subseq raw 0 (floor (length raw) 2)))
              (:malformed (concatenate 'string (format nil "~C]8;;broken" #\Escape) raw))
@@ -838,14 +842,24 @@
 
 (defun selected-link-run (terminal fault &key (slug "cells/linked-cell-and-unlinked-neighbor") cap bad-pin subject-name da1 pin-of)
   (let* ((subject (or subject-name (string-downcase (symbol-name terminal))))
-         (store (if (eq :common-term terminal) "/nix/store/test-common-term" (second (assoc (or pin-of terminal) t::*link-pins*))))
-         (session (make-fake-session :session-class 'link-fixture-session :da1 (or da1 (case terminal (:kitty "?62c") (:wezterm "?65c") (t "?6c"))))))
+         (store (case terminal
+                  (:common-term "/nix/store/test-common-term")
+                  (:ghostty (third (assoc "ghostty" t::*selection-text-pins* :test #'equal)))
+                  (t (second (assoc (or pin-of terminal) t::*link-pins*)))))
+         (session (make-fake-session :session-class 'link-fixture-session :da1 (or da1 (case terminal ((:kitty :ghostty) "?62c") (:wezterm "?65c") (t "?6c"))))))
     (setf (slot-value session 'fault) fault)
     (t::run-selected-case (or *pane-catalog* (setf *pane-catalog* (t::load-catalog (t::system-root)))) subject
                           "osc8-hyperlinks" session (format nil "osc8-hyperlinks/~A#scored" slug)
                           :max-level cap :include-draft t :run-id "2026-11-29T000000Z-f1f1" :nixpkgs "test" :catalog-rev "test"
-                          :environment (list :terminal terminal :package-store (if bad-pin "wrong" store))
-                          :semantic-config (list :render-policy (list :terminal-package (list :program subject :store store))))))
+                          :environment (list :terminal terminal :package-store (if bad-pin "wrong" store) :render-profile :m3-static)
+                          :semantic-config (list :render-policy (list :terminal-package (list :program subject :store store))
+                                                 :terminal-flags (when (eq :ghostty terminal) '(:cursor :steady :checksum-report t))))))
+
+(define-test ghostty-link-reads-check-both-copies :parent runner
+  (is eq :pass (t::result-outcome (selected-link-result :ghostty nil)))
+  (is eq :fail (t::result-outcome (selected-link-result :ghostty :wrong-uri)))
+  (dolist (fault '(:missing :stale :truncated :marker-silence :lost-links :erase-silence))
+    (is eq :unobservable (t::result-outcome (selected-link-result :ghostty fault)))))
 
 (define-test osc8-native-readback :parent runner
   (dolist (terminal '(:kitty :wezterm :common-term))
@@ -880,7 +894,8 @@
           (is eq :unobservable (t::result-outcome (selected-link-result adapter nil :cap cap :da1 (if (= level 1) "?62c" "?6c")
                                                                                     :subject-name subject)))
           (is eq :unobservable (t::result-outcome (selected-link-result adapter nil :cap cap :da1 "?61c" :subject-name subject :bad-pin t)))))))
-  (dolist (terminal '(:alacritty :ghostty :foot))
+  (is eq :unobservable (t::result-outcome (selected-link-result :ghostty nil :bad-pin t)))
+  (dolist (terminal '(:alacritty :foot))
     (is eq :unobservable (t::result-outcome (selected-link-result terminal nil)))))
 
 (defun native-dump-lines (&rest rows)
@@ -964,6 +979,63 @@
       (fail (t::native-link-dump (make-fake-pane-session
                                  :capture-filter (lambda (text) (if (= 1 (incf n)) text "different"))) pin)
           t::grid-readback-error))))
+
+(define-test ghostty-copy-links :parent runner
+  (let* ((anchor "<a href=\"https://example.invalid/a\">A</a>")
+         (next "<a href=\"https://example.invalid/b\">B</a>")
+         (marker "<a href=\"https://example.invalid/0123456789abcdef\">0123456789abcdef</a>"))
+    (flet ((copy-html (cells &optional (pad 63))
+             (format nil "<div style=\"font-family: monospace; white-space: pre;\">~5%~A~18%~A~A!</div>"
+                     cells (make-string pad :initial-element #\Space) marker)))
+      (multiple-value-bind (grid links) (t::parse-ghostty-link-dump (copy-html (concatenate 'string anchor next "X")))
+        (is equal "ABX" (t::grid-row-text grid 6))
+        (is equal "https://example.invalid/a" (aref links 5 0))
+        (is equal "https://example.invalid/b" (aref links 5 1))
+        (false (aref links 5 2))
+        (is equal "0123456789abcdef!" (subseq (t::grid-row-text grid 24) 63))
+        (is equal "https://example.invalid/0123456789abcdef" (aref links 23 78))
+        (false (aref links 23 79)))
+      (dolist (cells (list "<b>A</b>" "A&amp;B" "</a>A" "<a href=\"https://example.invalid/a\">"
+                           "<a href=\"https://example.invalid/a\"></a>" "<a href=\"file:///\">A</a>"
+                           (format nil "<a href=\"https://example.invalid/b\">~A</a>" anchor)
+                           (format nil "A~%B") (string #\Escape) (make-string 81 :initial-element #\R)))
+        (fail (t::parse-ghostty-link-dump (copy-html cells)) t::grid-readback-error))
+      (fail (t::parse-ghostty-link-dump (copy-html "A" 64)) t::grid-readback-error)
+      (fail (t::parse-ghostty-link-dump (subseq (copy-html anchor) 1)) t::grid-readback-error))))
+
+(define-test ghostty-link-reader-scope :parent runner
+  (let* ((pin (rest (assoc "ghostty" t::*selection-text-pins* :test #'equal)))
+         (flags '(:cursor :steady :checksum-report t :single-instance nil :default-config-files nil)))
+    (flet ((selected (&key (profile :m3-static) (config flags) (store (second pin)) (level 2)
+                       (behaviour (first t::*link-cases*)))
+             (t::selected-link-observer "ghostty" "osc8-hyperlinks" behaviour nil
+                                        (list :level level :geometry '(24 80))
+                                        (list :terminal :ghostty :render-profile profile :package-store store)
+                                        (list :terminal-flags config))))
+      (dolist (behaviour t::*link-cases*) (is equal pin (selected :behaviour behaviour)))
+      (false (selected :behaviour "osc8-hyperlinks/parser/st-keeps-control-text-invisible"))
+      (false (selected :store "/other"))
+      (false (selected :profile :m4-glyph))
+      (false (selected :level 1))
+      (false (selected :config (list* :single-instance t flags)))
+      (false (selected :config (list* :default-config-files t flags))))))
+
+(define-test ghostty-link-receipt :parent runner
+  (let* ((session (make-fake-session))
+         (receipt (list :focus t :released t :window '(:pid 13 :id 9) :delivery '(:proved t)
+                        :selection "clipboard" :bytes #(65) :target "text/html")))
+    (setf (t::session-controller session) (t::%make-controller :capabilities '(:key t :mouse-pixel t)))
+    (with-test-function (t::control-request
+                         (lambda (controller operation args)
+                           (declare (ignore controller))
+                           (assert (and (eq :screen-selection operation) (equal '(:target "text/html") args)))
+                           (list :status :ok :observed receipt)))
+      (multiple-value-bind (raw proof) (t::native-link-dump session '(:ghostty "store"))
+        (is equal "A" raw)
+        (is equal "text/html" (getf proof :target))
+        (false (getf proof :bytes)))
+      (remf receipt :target)
+      (fail (t::native-link-dump session '(:ghostty "store")) t::grid-readback-error))))
 
 (define-test osc8-native-dump-parser :parent runner
   (let ((esc (string #\Escape)))

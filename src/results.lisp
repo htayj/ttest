@@ -1637,6 +1637,8 @@ instance, a reference, or a repeat for keyboard row proofs."
                                                  (when (or (and (member adapter '(:vt100 :kitty :wezterm :foot :common-term
                                                                                  :alacritty :rio :contour :ghostty))
                                                                 (native-text-case-p entry case adapter))
+                                                           (and (eq adapter :ghostty)
+                                                                (member (behaviour-id behaviour) *link-cases* :test #'equal))
                                                            (native-sgr-case-p entry case adapter))
                                                    (list :native-text t))))
                                              (when keys (list :key-stimuli keys))))))))

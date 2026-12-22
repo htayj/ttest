@@ -159,7 +159,7 @@
   (control-json-keys object nil
                      '("focus" "path" "poster" "crop" "rgba_sha256" "sha256" "geometry_epoch"
                        "geometry" "pixels" "token" "offset" "bytes" "delivered" "input_source"
-                       "animation" "capture" "window" "released" "selection" "stimulus" "delivery" "fixture"
+                       "animation" "capture" "window" "released" "selection" "target" "stimulus" "delivery" "fixture"
                        "challenge" "frames"))
   (maphash
    (lambda (key value)
@@ -187,6 +187,7 @@
        ((equal key "frames") (control-json-integer value 1 64))
        ((equal key "input_source") (control-json-enum value '("gui" "library-api")))
        ((equal key "selection") (control-json-enum value '("primary" "clipboard")))
+       ((equal key "target") (control-json-enum value '("text/html")))
        ((equal key "capture")
         (control-json-keys value nil '("geometry_epoch" "elapsed_ms" "retry_count" "crop" "timestamps_ms"
                                        "stability_excluded"))
@@ -425,7 +426,11 @@
                ((equal op "geometry-end") (keys '("op" "token" "geometry"))
                 (control-json-string (gethash "token" message) 128)
                 (control-json-geometry (gethash "geometry" message)))
-               ((member op '("release-all" "finish-input" "finish-case" "printer-mark" "screen-selection"
+               ((equal op "screen-selection")
+                (keys '("op") '("target"))
+                (when (nth-value 1 (gethash "target" message))
+                  (control-json-enum (gethash "target" message) '("text/html"))))
+               ((member op '("release-all" "finish-input" "finish-case" "printer-mark"
                              "chat-fence-begin" "chat-fence-present" "chat-fence-clear") :test #'equal)
                 (keys '("op")))
                (t (control-fail "Unknown control operation")))))

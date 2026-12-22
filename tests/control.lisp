@@ -42,6 +42,8 @@
   :parent control
   (dolist (selection '("primary" "clipboard"))
     (true (t::validate-control-observed (t::control-json-object "selection" selection))))
+  (true (t::validate-control-observed (t::control-json-object "selection" "clipboard" "target" "text/html")))
+  (fail (t::validate-control-observed (t::control-json-object "target" "image/png")) t::protocol-error)
   (fail (t::validate-control-observed (t::control-json-object "selection" "other")) t::protocol-error)
   (fail (t::validate-control-observed (t::control-json-object "selection" 1)) t::protocol-error))
 
