@@ -1315,6 +1315,8 @@
     (:cursor-cleared "cleared screen")
     (:cursor-visible "cursor between the brackets before the hide request")
     (:wide-line "double-width line before restoring normal width")
+    (:letter-scene "letter size before the control")
+    (:letter-check "the same rows with a fresh control on row 16")
     (:cursor-before "before reading the screen")
     (:cursor-after "after reading the screen")))
 

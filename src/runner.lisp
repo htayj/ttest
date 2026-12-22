@@ -1860,6 +1860,26 @@
 (defvar *appearance-control* nil)
 (defparameter *cursor-hide-control-name* "cursor-grid-visible-1")
 (defparameter *wide-line-control-name* "cursor-grid-wide-1")
+(defparameter *letter-scene-name* "letter-grid-scene-1")
+(defparameter *letter-check-name* "letter-grid-control-1")
+
+(defun letter-scene-kind (id)
+  (cond ((equal id "dec-vt100/rendering/decdwl-doubles-glyph-width#glyph") :wide)
+        ((equal id "dec-vt100/rendering/decdhl-draws-two-halves#glyph") :tall)))
+
+(defun capture-letter-scene (session case)
+  ;; Leave the atlas result alone. A reader can separately compare the
+  ;; actual rows, provided a fresh draw outside them leaves them intact.
+  (unwind-protect
+       (progn
+         (session-send session '(:csi "?25" #\l))
+         (multiple-value-bind (items note) (perform-snapshot session (list :name *letter-scene-name*) case)
+           (when (or note (not items)) (return-from capture-letter-scene (values items note)))
+           (session-send session '(:csi "16;1" #\H) '(:text "HGFEDCBA") '(:csi "24;1" #\H))
+           (multiple-value-bind (control problem)
+               (perform-snapshot session (list :name *letter-check-name*) case)
+             (values (append items control) problem))))
+    (session-send session '(:csi "?25" #\h))))
 
 (defun steady-appearance-policy-p (environment config)
   (let ((adapter (getf environment :terminal))
@@ -1873,12 +1893,15 @@
            (otherwise (steady-cursor-policy-p adapter flags))))))
 
 (defun selected-appearance-control (id environment config e2e)
-  ;; Match the entire authored send and split only at a form boundary.
-  ;; The measurement may ask DA1 but must never redraw or move the cursor.
+  ;; A before-picture may only split an exact send at a form boundary.
+  ;; The letter control instead runs after the entire authored scene.
   (when (and (getf e2e :source-hash) (steady-appearance-policy-p environment config))
     (let ((xterm (and (eq :xterm (getf environment :terminal))
                       (equal "xterm-412" (getf environment :version)))))
       (cond
+        ((and (letter-scene-kind id) (not (eq :xterm (getf environment :terminal)))
+              (not *delivery-mutation*))
+         :letters)
         ((member id '("dec-vt220/rendering/dectcem-hides-cursor#scored"
                       "dec-vt220/rendering/dectcem-hides-cursor#demo") :test #'equal)
          (list *cursor-hide-control-name* 3
@@ -1929,7 +1952,7 @@
                       (show-observation session (rest test-step) shown geometry))
                      ((eq kind :snapshot)
                       (snapshot (rest test-step) (first later)))
-                     ((and *appearance-control* case (not decided) (equal test-step (third *appearance-control*)))
+                     ((and (consp *appearance-control*) case (not decided) (equal test-step (third *appearance-control*)))
                       (destructuring-bind (name count step) *appearance-control*
                         (perform-step session (subseq step 0 (1+ count)) env)
                         (multiple-value-bind (items problem) (perform-snapshot session (list :name name) case)
@@ -1974,6 +1997,13 @@
       (when (and case (glyph-demo-test-p case) (not (glyph-scene-capture (glyph-observed-record observed))))
         (snapshot nil)
         (setf *case-evidence* evidence *case-visual* (reverse visual))))
+    (when (and (eq :letters *appearance-control*) case (letter-scene-kind (ttest-case-id case))
+               (eq :unobservable outcome) (consp observed) (eq (first observed) :glyph-scaled)
+               (eq :absent (getf (rest observed) :report-class))
+               (not (or *delivery-mutation* reference evidence *glyph-case-evidence*)))
+      (multiple-value-bind (items problem) (capture-letter-scene session case)
+        (setf reference items)
+        (when problem (push problem capture-notes))))
     (when *rgb-placement-presentation* (push *rgb-placement-presentation* visual))
     (setf evidence (append evidence reference *glyph-case-evidence* (reverse *rgb-placement-evidence*)))
     (let ((capture-note (join-notes (reverse capture-notes)))

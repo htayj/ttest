@@ -26,7 +26,7 @@
                                                      (concatenate 'string id "#demo")) :test #'equal))
       (assoc id *appearance-tests* :test #'equal))))
 
-(defun appearance-stimulus (test)
+(defun appearance-stimulus (test &optional letters)
   (destructuring-bind (id kind snapshot title) test
     (declare (ignore id snapshot))
     (let ((clear '((:csi "2" #\J) (:csi "1;1" #\H)))
@@ -57,16 +57,17 @@
                             '(:csi "8;1" #\H) '(:text "Custom: ") '(:esc "( @") '(:text "!!!") '(:esc "(B")
                             '(:csi "10;1" #\H) '(:text "Back to ASCII: !!!") hide)))
         (otherwise
-          (list (apply #'wire-event :tx clear)
+          (list* (apply #'wire-event :tx clear)
                 (wire-event :tx (list :text title))
                 (apply #'wire-event :tx '(:csi "6;1" #\H) '(:text "ABCDEFGH") '(:csi "8;1" #\H)
                        (append (ecase kind
                                  (:wide '((:esc "#6") (:text "ABCDEFGH")))
                                  (:tall '((:esc "#3") (:text "ABCDEFGH")
                                           (:csi "9;1" #\H) (:esc "#4") (:text "ABCDEFGH"))))
-                               (list hide)))))))))
+                               (unless letters (list hide))))
+                (when letters (list (wire-event :tx hide)))))))))
 
-(defun appearance-delivery-p (test result probe)
+(defun appearance-delivery-p (test result probe &optional letters)
   ;; Each capture needs its own answered DA1 immediately after the
   ;; corresponding stimulus. Never let the second reply cover both.
   (let ((events (case-wire-events result)) (da (getf probe :da1)))
@@ -78,8 +79,11 @@
       (and (stringp da) (da1-level (first (da1-parameters probe)))
            (every (lambda (event) (eq t (getf event :cleanup)))
                   (nthcdr (length events) (result-io result)))
-           (delivered (appearance-stimulus test))
-           (case (second test)
+           (delivered (appearance-stimulus test letters))
+           (case (if letters :letters (second test))
+             (:letters
+              (and (delivered (list (wire-event :tx '(:csi "16;1" #\H) '(:text "HGFEDCBA") '(:csi "24;1" #\H))))
+                   (equalp (pop events) (wire-event :tx '(:csi "?25" #\h)))))
              (:shape (delivered (list (wire-event :tx '(:csi "4 " #\q)))))
              (:hide (delivered (list (wire-event :tx '(:csi "?25" #\l)))))
              (:single
@@ -479,8 +483,80 @@
                (steady-appearance-policy-p env (appearance-policy repeat other path)))
       (matching-appearance-image (second (result-evidence result)) (second (result-evidence other)) env path))))
 
+(defun letter-scene-test (result)
+  ;; Only the two visible comparisons with an absent atlas. Never
+  ;; override a failed calibration, an experiment or a restore witness.
+  (let* ((kind (letter-scene-kind (result-test-id result)))
+         (test (and kind (assoc (result-behaviour-id result) *appearance-tests* :test #'equal)))
+         (record (and test (glyph-scaled-result-observation result))))
+    (when (and record (eq kind (second test)) (eq :unobservable (result-outcome result))
+               (eq :unobservable (result-conformance-outcome result))
+               (not (or (result-leaked result) (result-visual result)))
+               (equal record (glyph-scaled-absent ":glyph-scaled needs a calibrated xterm profile"))
+               (equal (result-expected result)
+                      (list :glyph-scaled
+                            (list :block
+                                  (append '((:row 6 "ABCDEFGH") (:row 7 ""))
+                                          (ecase kind
+                                            (:wide '((:row 8 "ABCDEFGH" :scale :double-width)))
+                                            (:tall '((:row 8 "ABCDEFGH" :scale :top)
+                                                     (:row 9 "ABCDEFGH" :scale :bottom)))))
+                                  :versus '(:single :spaced) :about :visible :attribute-before-write t))))
+      test)))
+
+(defun letter-scene-evidence-p (test run result source)
+  (let* ((id (result-test-id result)) (env (run-environment run))
+         (instance (find id (getf (run-e2e run) :instances) :test #'equal :key (lambda (i) (getf i :case))))
+         (items (result-evidence result)))
+    (and test (equal test (letter-scene-test result))
+         (eq :tty (run-backend run)) (equal env (getf instance :environment))
+         (not (eq :xterm (getf env :terminal))) (environment-pixels-p env)
+         (equal '(24 80) (getf env :geometry)) (sha256-string-p source)
+         (eq result (pinned-run-result run (list :id id :behaviour (first test) :source-hash source)))
+         (appearance-delivery-p test result (getf instance :probe) t)
+         (= 2 (length items))
+         (loop for item in items for role in '(:letter-scene :letter-check)
+               for name in (list *letter-scene-name* *letter-check-name*)
+               always (and (eq role (reader-frame-role result item)) (appearance-capture-p item id name env)
+                           (not (or (getf item :repeat) (getf item :nondeterministic)))
+                           (member (getf item :comparison) '(nil :not-tested))))
+         (equal (pathname-directory (getf (first items) :path)) (pathname-directory (getf (second items) :path)))
+         (eql (getf (getf (first items) :capture) :geometry-epoch)
+              (getf (getf (second items) :capture) :geometry-epoch)))))
+
+(defun letter-scene-reading (test scene check size)
+  (when (and scene check (pixel-image-size-equal-p scene check))
+    (let ((reading (appearance-reading test scene size)))
+      (when (and reading
+                 (loop for window in '((:cells 1 1 15 80) (:cells 16 9 16 80) (:cells 17 1 24 80))
+                       always (pixel-images-equal-p (cell-window-pixels scene window size)
+                                                    (cell-window-pixels check window size)))
+                 (loop for i from 1 to 8 for j downfrom 8
+                       always (pixel-images-equal-p (cell-window-pixels scene (list :cells 6 i 6 i) size)
+                                                    (cell-window-pixels check (list :cells 16 j 16 j) size))))
+        reading))))
+
+(defun letter-scene-pair (test primary repeat result path)
+  ;; These reader frames have no authored snapshot names or regression
+  ;; receipts. Verify both complete captures in both cold instances.
+  (let* ((id (result-test-id result))
+         (peer (find id (run-results repeat) :key #'result-test-id :test #'equal))
+         (instance (find id (getf (run-e2e primary) :instances) :key (lambda (i) (getf i :case)) :test #'equal))
+         (source (getf (getf instance :e2e) :source-hash))
+         (env (run-environment primary)))
+    (when (and peer (equal env (run-environment repeat))
+               (letter-scene-evidence-p test primary result source)
+               (letter-scene-evidence-p test repeat peer source)
+               (steady-appearance-policy-p env (appearance-policy primary result path))
+               (steady-appearance-policy-p env (appearance-policy repeat peer path)))
+      (flet ((frame (n)
+               (matching-appearance-image (nth n (result-evidence result)) (nth n (result-evidence peer)) env path)))
+        (letter-scene-reading test (frame 0) (frame 1) (getf env :cell-size))))))
+
 (defun reviewed-appearance-verdicts (primary repeat path)
-  (when (and repeat (some #'appearance-test (run-results primary)) (row-replay-pair-p primary repeat))
+  (when (and repeat (or (some #'appearance-test (run-results primary))
+                        (some #'letter-scene-test (run-results primary)))
+             (row-replay-pair-p primary repeat))
     (loop for result in (run-results primary)
           for test = (appearance-test result)
           for image = (and test (appearance-pair-image test primary repeat result path))
@@ -504,4 +580,6 @@
                              (appearance-restored-width test (appearance-reference-image primary repeat result path)
                                                         image size profile))
                             (otherwise (appearance-reading test image size level profile))))
-          when reading collect (cons (result-test-id result) (appearance-verdict test reading)))))
+          for letters = (and (not test) (letter-scene-test result))
+          for measured = (or reading (and letters (letter-scene-pair letters primary repeat result path)))
+          when measured collect (cons (result-test-id result) (appearance-verdict (or test letters) measured)))))

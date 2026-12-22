@@ -167,6 +167,21 @@
              (setf (aref (t::pixel-image-rgba enlarged) 3) 0)
              (false (read-frame enlarged)))))
 
+(define-test letter-scene-has-an-independent-control
+  :parent appearance
+  (loop for test in (subseq t::*appearance-tests* 0 2)
+        for kind in '(:double-width :double-size)
+        do (dolist (wide '(nil t))
+             (let ((scene (appearance-fixture test wide)) (check (appearance-fixture test wide)))
+               (flet ((reading () (t::letter-scene-reading test scene check '(4 4))))
+                 (false (reading))
+                 (loop for i from 1 to 8 for j downfrom 8
+                       do (glyph-test-dot check (list 16 j) (mod i 4) (mod (floor i 4) 4))
+                          (when (< i 8) (false (reading))))
+                 (is eq (if wide kind :single) (reading))
+                 (glyph-test-dot check '(8 25) 0 0)
+                 (false (reading)))))))
+
 (define-test unchanged-custom-letter
   :parent appearance
   (let* ((test (third t::*appearance-tests*)) (frame (appearance-fixture test))
@@ -354,6 +369,49 @@
                   (true (search "--demo-cursor-grid-visible-1.png" (getf (second (t::result-evidence result)) :path)))
                   (true (t::appearance-delivery-p test result probe)))
                 (false (t::appearance-delivery-p test result probe)))))))))
+
+(define-test letter-scene-captures
+  :parent appearance
+  (let* ((test (first t::*appearance-tests*))
+         (id (concatenate 'string (first test) "#glyph"))
+         (env '(:terminal :kitty :render-profile :m3-static))
+         (config '(:terminal :kitty :render-profile :m3-static :terminal-flags (:cursor :steady)))
+         (e2e (list :source-hash (make-string 64 :initial-element #\a)))
+         (probe '(:geometry (24 80) :da1 "?6c"))
+         (case (runner-case id
+                 '((:send (:csi "2" #\J) (:csi "1;1" #\H))
+                   (:send (:text "A line of wider letters"))
+                   (:send (:csi "6;1" #\H) (:text "ABCDEFGH") (:csi "8;1" #\H) (:esc "#6") (:text "ABCDEFGH"))
+                   (:via (:glyph-scaled
+                          (:expect-glyph (:block ((:row 6 "ABCDEFGH") (:row 7 "") (:row 8 "ABCDEFGH" :scale :double-width))
+                                          :versus (:single :spaced) :about :visible :attribute-before-write t)))))
+                 :slug :glyph :geometry '(24 80))))
+    (is eq :letters (t::selected-appearance-control id env config e2e))
+    (false (t::selected-appearance-control id env config nil))
+    (let ((t::*delivery-mutation* :stale-target))
+      (false (t::selected-appearance-control id env config e2e)))
+    (with-capture-directory (directory)
+      (let* ((t::*glyph-environment* env) (t::*glyph-context* '(:subject "kitty"))
+             (t::*appearance-control* :letters)
+             (result (t::run-case (capturing-session directory) case probe)))
+        (is eq :unobservable (t::result-outcome result))
+        (is equal test (t::letter-scene-test result))
+        ;; The controller flattens the capture stem into a file name.
+        ;; The fake session writes the same stem in subdirectories.
+        (dolist (item (t::result-evidence result))
+          (let ((path (getf item :path)))
+            (setf (getf item :path) (t::file-name-safe (subseq path (1+ (position #\/ path)))))))
+        (is equal '(:letter-scene :letter-check)
+            (mapcar (lambda (item) (t::reader-frame-role result item)) (t::result-evidence result)))
+        (false (t::non-reader-evidence result))
+        (true (t::appearance-delivery-p test result probe t))
+        (let ((events (t::result-io result)))
+          (loop for item in events when (and (not (getf item :cleanup)) (eq :rx (getf item :direction)))
+                do (setf (t::result-io result) (remove item events))
+                   (false (t::appearance-delivery-p test result probe t)))
+          (setf (t::result-io result) events))
+        (setf (getf (rest (t::result-observed result)) :report-class) :gate-failed)
+        (false (t::letter-scene-test result))))))
 
 (define-test wide-line-reference-captures
   :parent appearance
