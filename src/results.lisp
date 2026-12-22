@@ -301,7 +301,8 @@
 (defparameter *unobservable-classes*
   '((:no-screen-readback . :grid) (:no-attribute-readback . :attr)
     (:no-glyph-observer . :glyph) (:no-report-route . :mode) (:no-link-readback . :link)
-    (:stimulus-undelivered . :key) (:no-terminfo . :terminfo) (:rows-incomplete . :rows)
+    (:stimulus-undelivered . :key) (:no-terminfo . :terminfo) (:navigation-reference . :terminfo)
+    (:rows-incomplete . :rows)
     (:no-approved-comparison . :visual) (:reply-silent . :silent)
     (:fenced-silence . :silent) (:skipped-report . :mode) (:incomplete-timing . :silent)
     (:blocked-by-prerequisite . :prereq) (:by-design . :design)))

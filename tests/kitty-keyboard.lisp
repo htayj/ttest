@@ -125,6 +125,53 @@
       (is equal '((27 91 55 126)) (kitty-allowed :home :origin nil :cursor-mode mode :terminfo record))
       (is equal '((27 91 56 126)) (kitty-allowed :end :origin nil :cursor-mode mode :terminfo record)))))
 
+(defun old-navigation-receipt (name)
+  (destructuring-bind (term provider hash mode) (assoc name t::*reviewed-keyboard-modes* :test #'equal)
+    (declare (ignore mode))
+    (list :schema 1 :status :captured :adapter :foot :term term :provider provider :sha256 hash
+          :capabilities '(("cud1" 10) ("kcud1" 27 79 66)))))
+
+(define-test historical-navigation-pins
+  (dolist (pin t::*reviewed-keyboard-modes*)
+    (let* ((term (first pin)) (receipt (old-navigation-receipt term))
+           (current (t::reviewed-navigation-terminfo receipt))
+           (reader (uiop:getenv "TTEST_TERMINFO_TPUT"))
+           (root (uiop:getenv (format nil "TTEST_TERMINFO_~A" (second pin)))))
+      (true (t::sha256-string-p (third pin)))
+      (true (t::kitty-receipt-capability current "smkx"))
+      (true (t::kitty-receipt-capability current "rmkx"))
+      (false (t::reviewed-navigation-terminfo current))
+      ;; The development shell includes the actual pinned files and tput.
+      (when (and root reader)
+        (let ((file (merge-pathnames (format nil "~C/~A" (char term 0) term)
+                                     (uiop:ensure-directory-pathname root))))
+          (is equal (third pin) (t::e2e-sha256-file file))
+          (dolist (mode '("smkx" "rmkx"))
+            (is equal (t::kitty-receipt-capability current mode)
+                (cdr (t::e2e-read-terminfo-capability reader root term mode))))))))
+  (let* ((receipt (old-navigation-receipt "foot"))
+         (step '(:expect-input (:kitty-tap :down 0 ())))
+         (check (list :row-check (second step) :actual #(27 91 66) :outcome :fail
+                      :timeout-ms 1000 :quiet-ms 100 :max-bytes 65536)))
+    (dolist (mutation '((:schema 2) (:status :unavailable) (:term "xterm") (:provider :ncurses)
+                        (:sha256 "different") (:capabilities (("smkx" 27 61))) (:capabilities (("rmkx" 27 62)))))
+      (false (t::reviewed-navigation-terminfo (append mutation receipt))))
+    (true (t::row-check-measured-p step check :terminfo receipt))
+    (false (t::current-row-check-p step check :terminfo receipt))
+    (let ((unknown (copy-list receipt)))
+      (setf (getf unknown :sha256) "unknown"
+            (getf unknown :capabilities) (append '(("kf1" 27 79 80)) (getf receipt :capabilities)))
+      (false (t::current-row-check-p step check :terminfo unknown))
+      (let ((f1 '(:kitty-tap :f1 0 nil)))
+        (true (t::current-row-check-p (list :expect-input f1)
+                                      (list :row-check f1 :actual #(27 79 80) :outcome :pass
+                                            :timeout-ms 1000 :quiet-ms 100 :max-bytes 65536)
+                                      :terminfo unknown))))
+    (setf (getf check :outcome) :pass)
+    (false (t::current-row-check-p step check :terminfo receipt))
+    (true (t::current-row-check-p step check :terminfo (t::reviewed-navigation-terminfo receipt)))
+    (is equal '(:bytes 10) (t::resolve-kitty-tap (second step) nil receipt))))
+
 (define-test terminfo-reuse-requires-identical-immutable-inputs
   (let* ((file "/nix/store/fixture/share/terminfo/x/xterm")
          (tput "/nix/store/fixture/bin/tput")

@@ -966,7 +966,7 @@
       (:no-terminfo "the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord")
       (:rows-incomplete "not all required rows were checked")
       (:no-approved-comparison "The picture has not been compared with an approved picture for this terminal.")
-      ((:fenced-silence :skipped-report :incomplete-timing) detail)
+      ((:fenced-silence :skipped-report :incomplete-timing :navigation-reference) detail)
       (:reply-silent
        (if (equal detail "the sentinel was not answered")
            "the delivery check received no answer, so the test cannot tell whether the request was processed"

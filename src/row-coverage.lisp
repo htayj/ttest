@@ -94,6 +94,36 @@
                  when (eq (first event) :row-check) collect event)))
     (equalp (checks first) (checks second))))
 
+;; Schema 1 recorded the pinned entry, its digest and its input keys,
+;; but omitted smkx and rmkx. These are the switch pairs read with
+;; tput -T TERM from those exact files. Never infer them from a name
+;; alone or borrow a different terminal's capabilities.
+(defparameter *reviewed-keyboard-modes*
+  '(("alacritty" :alacritty "fc0cdbd223eb02528f74e73b7aaf71d14927f258b6acd56d98544fb119a9d7e3" :both)
+    ("contour" :contour "b4de96a23b2da09bbfefe5b8d004eb6de7d895b37ab1dd152082af00d6ed2e57" :cursor)
+    ("foot" :foot "f8e7920e74a6fff94daeab3de75baf9c56344fcd9620718ac719bd4a458e190e" :both)
+    ("rxvt-unicode-256color" :urxvt "8855f7a9c77a4447f16398cc2542eb56ee80f3e066ad0a01e7183673d0e9e3c9" :keypad)
+    ("st-256color" :ncurses "332f4c6fbec2b9d21c4128d34bf9496f53a57301a5d1f6782560357f9824b3fc" :both)
+    ("tmux-256color" :ncurses "7f2870efd2bc94ba6ff2c6dd6e84777b687f4331920ad388991c5ffcfc444cca" :both)
+    ("vt100" :ncurses "779a219d6ed2ed282f9416ee04fe65f92a1c90606cf6e93a61cebfc3aa96c982" :both)
+    ("xterm" :ncurses "258dbccf3cb114079baf5d3f870fbe0b6b1470303fa8399d2fca1dc56e9527c1" :both)
+    ("xterm-256color" :ncurses "1eb6ddea79d7512693e3be76ee66939984d134b5ad179b9418e73a651df9e5ef" :both)
+    ("xterm-ghostty" :ghostty "7b9448b1abe6f0f36410f424fd269da67116e31aea600dfbbfca863d09a5bc20" :both)
+    ("xterm-rio" :rio "b4aba5adc808acf5f272581ae65eb7310ac7ae8d2c736c54428b658094fda22f" :both)))
+
+(defun reviewed-navigation-terminfo (receipt)
+  (when (and (eql 1 (getf receipt :schema)) (eq :captured (getf receipt :status)))
+    (let ((pin (assoc (getf receipt :term) *reviewed-keyboard-modes* :test #'equal))
+          (caps (getf receipt :capabilities)))
+      (when (and pin (eq (second pin) (getf receipt :provider))
+                 (equal (third pin) (getf receipt :sha256))
+                 (not (assoc "smkx" caps :test #'equal)) (not (assoc "rmkx" caps :test #'equal)))
+        (let ((modes (ecase (fourth pin)
+                       (:both '(("smkx" 27 91 63 49 104 27 61) ("rmkx" 27 91 63 49 108 27 62)))
+                       (:cursor '(("smkx" 27 91 63 49 104) ("rmkx" 27 91 63 49 108)))
+                       (:keypad '(("smkx" 27 61) ("rmkx" 27 62))))))
+          (list :schema 2 :status :captured :capabilities (append modes caps)))))))
+
 (defun row-check-measured-p (step receipt &key kitty-origin terminfo)
   (unless (recognized-plist-p receipt '(:row-check :actual :outcome :timeout-ms :quiet-ms :max-bytes))
     (return-from row-check-measured-p nil))
@@ -109,6 +139,22 @@
            resolved
            (eq (getf receipt :outcome) (if (match-input resolved actual) :pass :fail))))))
 
+(defun current-row-check-p (step receipt &key kitty-origin terminfo)
+  ;; A disagreement with today's key input reference can invalidate a
+  ;; historical comparison. It cannot complete a missing row or turn
+  ;; a partial recording into a family measurement.
+  (and (row-check-measured-p step receipt :kitty-origin kitty-origin :terminfo terminfo)
+       (or kitty-origin (not (eq :kitty-tap (first (second step)))) (not (eql 1 (getf terminfo :schema)))
+           (let ((reviewed (reviewed-navigation-terminfo terminfo)))
+             ;; Without a recognised digest the old entry cannot supply
+             ;; either switch. This still permits unrelated key checks.
+             (row-check-measured-p
+              step receipt :terminfo
+              (or reviewed
+                  (list :schema +keyboard-terminfo-schema+ :status :captured
+                        :capabilities (remove-if (lambda (name) (member name '("smkx" "rmkx") :test #'equal))
+                                                 (getf terminfo :capabilities) :key #'first))))))))
+
 (defun required-row-evidence (behaviour case run)
   (let* ((id (ttest-case-id case))
          (instance (find id (getf (run-e2e run) :instances) :test #'equal :key (lambda (i) (getf i :case))))
@@ -119,9 +165,10 @@
       (let ((events (row-input-events result)))
         (loop for step in (row-input-plan case) for receipt = (pop events) do
           (cond ((eq :expect-input (first step))
-                 (unless (and receipt (row-check-measured-p step receipt
-                                                             :kitty-origin (equal "kitty" (run-subject run))
-                                                             :terminfo (getf (getf instance :e2e) :terminfo)))
+                 (unless (and receipt
+                              (current-row-check-p step receipt
+                                                   :kitty-origin (equal "kitty" (run-subject run))
+                                                   :terminfo (getf (getf instance :e2e) :terminfo)))
                    (setf complete nil) (return))
                  (unless (eq :pass (getf receipt :outcome)) (setf matched nil))
                  (push (getf receipt :actual) samples))

@@ -1303,9 +1303,10 @@
               for receipt = (pop events)
               do (if (eq :expect-input (first step))
                      (progn
-                       (unless (and receipt (row-check-measured-p step receipt
-                                                                  :kitty-origin (equal "kitty" (run-subject run))
-                                                                  :terminfo (getf (getf instance :e2e) :terminfo)))
+                       (unless (and receipt
+                                    (current-row-check-p step receipt
+                                                         :kitty-origin (equal "kitty" (run-subject run))
+                                                         :terminfo (getf (getf instance :e2e) :terminfo)))
                          (return nil))
                        (push (getf receipt :actual) samples)
                        (unless (eq :pass (getf receipt :outcome))
@@ -1539,6 +1540,131 @@
   (let ((table (getf candidate :case-coverage)))
     (when table (gethash id table))))
 
+(defun navigation-first-press-p (result case probe actual action check)
+  ;; The first input block starts with the runner's DA1 barrier. Bind
+  ;; the original mode setup, answer and raw bytes to this one keypress.
+  ;; The controller's acknowledgement may arrive during the reply.
+  (let* ((steps (case-steps case))
+         (events (case-wire-events result))
+         (controls (loop for entry in (result-io result) repeat (length events)
+                         when (eq :control (getf entry :direction)) collect (getf entry :data)))
+         (da (getf probe :da1)))
+    (and (equal (first steps) '(:send (:csi "?1" #\l) (:csi "=0" #\u)))
+         (loop for step in steps until (eq :input (first step))
+               always (and (eq :send (first step))
+                           (equalp (apply #'wire-event :tx (rest step)) (pop events))))
+         (equalp (pop events) (wire-event :tx *da1-request*))
+         (stringp da) (da1-level (first (da1-parameters probe)))
+         (equal (if check (list action check) (list action)) controls)
+         (every (lambda (event) (member (first event) '(:control :rx))) events)
+         (or (not check) (eq :control (caar (last events))))
+         (equalp (join-octets (loop for (kind bytes) in events when (eq kind :rx) collect bytes))
+                 (concatenate 'vector #(27 91) (map 'vector #'char-code da) actual)))))
+
+(defun navigation-verdict (old new actual complete)
+  ;; Rechecking the first comparison cannot say anything about a later
+  ;; gesture which the original runner never reached.
+  (let* ((match (and new (match-input new actual)))
+         (outcome (cond ((null new) :unobservable) ((not match) :fail)
+                        (complete :pass) (t :unobservable)))
+         (note (cond ((null new) "The original comparison used a cursor movement command. The pinned entry has no key input for this check.")
+                     ((not match) "The first key did not match the input bytes from the terminal’s pinned terminfo entry.")
+                     (complete "The key matched the input bytes from the terminal’s pinned terminfo entry.")
+                     (old "The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.")
+                     (t "The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference."))))
+    (list outcome (list :input :outcome outcome :expected new :actual actual) note
+          :expected (list :input new) :tier 1
+          :reason (when (eq outcome :unobservable) (list :navigation-reference note)))))
+
+(defun recorded-navigation-verdict (run result case)
+  (let* ((id (ttest-case-id case))
+         (instances (getf (run-e2e run) :instances))
+         (instance (if (session-run-p run) (first instances)
+                       (find id instances :test #'equal :key (lambda (i) (getf i :case)))))
+         (receipt (getf (getf instance :e2e) :terminfo))
+         (reference (reviewed-navigation-terminfo receipt))
+         (plan (row-input-plan case))
+         (step (second plan))
+         (tap (second step)))
+    (when (and reference (getf receipt :adapter) (eq (getf receipt :adapter) (getf (run-environment run) :terminal))
+               (equal id (result-test-id result)) (equal (run-subject run) (result-subject result))
+               (eq :executed (matrix-result-state result))
+               (eq :press (caar plan)) (eq :expect-input (first step))
+               (equal tap (list :kitty-tap (second (first plan)) 0 nil))
+               (equal (input-step-action (first plan))
+                      (list :kind :press :key (second tap) :mods nil :event :tap)))
+      (let* ((old (resolve-kitty-tap tap nil receipt))
+             (new (resolve-kitty-tap tap nil reference))
+             (events (row-input-events result))
+             (action (first events))
+             (check (second events))
+             (demo (and (demo-case-p case) (= 2 (length plan)) (not check)
+                        (equal id "kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo")))
+             (observation (rest (result-observed result)))
+             (record (if demo observation check))
+             (actual (getf record :actual))
+             (before (getf record :outcome)))
+        (when (and (not (equal old new))
+                   (or demo (not (session-run-p run)))
+                   (recognized-plist-p action '(:action :ack))
+                   (eq :action (first action)) (equal (second action) (input-step-action (first plan)))
+                   (stringp (getf instance :id))
+                   (equal (getf instance :id) (getf (getf action :ack) :run))
+                   (matrix-action-confirmed-p action (run-subject run))
+                   (or (equal (run-subject run) "foot")
+                       (nth-value 1 (row-stimulus-evidence :tty run instance 1 (second action) (getf action :ack))))
+                   (input-octets-p actual) (plusp (length actual)) (<= (length actual) 65536)
+                   (eql 100 (getf record :quiet-ms)) (eql 1000 (getf record :timeout-ms))
+                   (or demo
+                       (and (recognized-plist-p check '(:row-check :actual :outcome :timeout-ms :quiet-ms :max-bytes))
+                            (equal (getf check :row-check) tap) (eql 65536 (getf check :max-bytes))))
+                   (eq before (cond ((null old) :unobservable) ((match-input old actual) :pass) (t :fail)))
+                   (if (eq before :pass)
+                       ;; A later failure or missing reference replaces
+                       ;; the result's last observation, not the row log.
+                       (and (cddr events) new (not (match-input new actual)))
+                       (and (null (cddr events)) (eq before (result-conformance-outcome result))
+                            (eq :input (first (result-observed result)))
+                            (eq before (getf observation :outcome))
+                            (equalp (list action) (getf observation :actions))
+                            (equal old (getf observation :expected))
+                            (equal (list :input old) (result-expected result))
+                            (equalp actual (getf observation :actual))))
+                   (navigation-first-press-p result case (if (session-run-p run) (run-probe run) (getf instance :probe))
+                                             actual action check))
+          (navigation-verdict old new actual demo))))))
+
+(defun reviewed-navigation-verdicts (run repeat target)
+  ;; Only the one-press Up demo can be complete in a session. A
+  ;; multi-gesture row always needs both independent launch records.
+  (when (and target (eq :tty (run-backend run)) (not (equal "kitty" (run-subject run)))
+             (getf (run-e2e run) :instances)
+             (some (lambda (r) (uiop:string-prefix-p "kitty-keyboard-protocol/" (result-test-id r)))
+                   (run-results run))
+             (eq (if repeat :pair :session) (matrix-run-kind nil target run repeat nil)))
+    (loop for result in (run-results run)
+          for id = (result-test-id result)
+          for behaviour = (result-behaviour-id result)
+          for entry = (and (member behaviour '("kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys"
+                                                "kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence"
+                                                "kitty-keyboard-protocol/keyboard/keypad-distinct-identity") :test #'equal)
+                           (first (gethash behaviour (matrix-target-scopes target))))
+          for case = (and entry (find id (resolved-tests entry) :key #'ttest-case-id :test #'equal))
+          for pin = (and case (gethash id (matrix-target-pins target)))
+          for peer = (and pin repeat (pinned-run-result repeat pin))
+          for verdict = (and pin
+                             (if repeat
+                                 (and peer (eq result (pinned-run-result run pin))
+                                      (matrix-replays-agree-p result peer))
+                                 (and (demo-case-p case) (eq result (session-pinned-result run pin))))
+                             (recorded-navigation-verdict run result case))
+          when (and verdict
+                    (or (null repeat)
+                        (and (let ((policy (row-instance-policy run id)))
+                               (and policy (equal policy (row-instance-policy repeat id))))
+                             (equalp verdict (recorded-navigation-verdict repeat peer case)))))
+            collect (cons id verdict))))
+
 (defun recorded-rectangle-print (result probe)
   ;; The original runner stopped at the first blank. Bind the single
   ;; recorded dump to the rectangle operation, its own printer markers
@@ -1709,6 +1835,7 @@
     (list* :case-coverage (and catalog (candidate-case-coverage run catalog target repeat))
            :reviewed-reports (when indexed
                                (append (reviewed-report-verdicts run repeat)
+                                       (reviewed-navigation-verdicts run repeat target)
                                        (reviewed-appearance-verdicts run repeat path)))
            :reviewed-report-reasons (when indexed (reviewed-report-reasons run repeat))
            :reviewed-esc-y (and indexed (reviewed-esc-y-cases run repeat path))

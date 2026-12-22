@@ -2134,11 +2134,11 @@
 (defun apply-report-verdict (result verdict)
   (if (not verdict) result
       (destructuring-bind (outcome observed note &key (expected (result-expected result))
-                                                  (tier (result-conformance-tier result))) verdict
+                                                  (tier (result-conformance-tier result)) reason) verdict
         (let ((view (copy-result result)))
           (setf (result-conformance view) (list :outcome outcome :tier tier)
                 (result-expected view) expected
-                (result-unobservable-reason view) nil
+                (result-unobservable-reason view) reason
                 (result-observed view) observed (result-note view) note)
           (project-result view)))))
 
