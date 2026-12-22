@@ -326,7 +326,7 @@
    :sha256 "46d0ab6baf4656fe19a47be1bcdefaebaa21492b649e176212b97fb48dd30e57"
    :class :explicit :routes ("mame:firmware-route"))
   ("src/e2e/alacritty-grid.lisp"
-   :sha256 "3aa3251718aed4fb2ca2a8c6d4308e987a2d5505f8132dfdeac5c6ab4685b656"
+   :sha256 "55222221b1c2386f2efffcb966ad62276df81641494047e161df8de458edb6f3"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/harness.lisp"
    :sha256 "78ff3eaf780365d19f658f20c0c6eab5feb948eec716c6e88750e72c35da2d87"

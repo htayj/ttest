@@ -99,6 +99,20 @@
 (defun alacritty-grid-sent-p (result plan)
   ;; The replay cannot supply any missing prerequisite or stimulus.
   ;; Verify the original sends as well as the final recording.
+  (when (equal (result-test-id result) *rendition-reset-id*)
+    ;; send-step-forms checks the terminal's identity after DECSTR
+    ;; before sending the letter. Require the whole exchange in order,
+    ;; including an exact (possibly fragmented) Alacritty DA1 reply.
+    (let ((events (case-wire-events result))
+          (forms (getf plan :forms)))
+      (return-from alacritty-grid-sent-p
+        (and (= 4 (length forms))
+             (loop for form in (subseq forms 0 3)
+                   always (equalp (pop events) (wire-event :tx form)))
+             (equalp (pop events) (wire-event :tx *da1-request*))
+             (equalp (join-octets (loop while (eq :rx (caar events)) collect (second (pop events))))
+                     (encode-form '(:csi "?6" #\c)))
+             (equalp events (list (wire-event :tx (fourth forms))))))))
   (let ((sent (join-octets
                (loop for event in (result-io result)
                      when (and (eq :tx (getf event :direction)) (not (getf event :cleanup)))

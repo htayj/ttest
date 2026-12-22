@@ -1648,6 +1648,28 @@
     (dolist (flags '("BOLD | BOLD" "BLINK" "WRAPLINE" "BOLD INVERSE" "BOLD | " "BOLD | EXTRA"))
       (fail (t::alacritty-grid-style flags) t::grid-readback-error))))
 
+(define-test e2e-alacritty-grid-reset-fence
+  :parent e2e-case-isolation
+  (let* ((id t::*rendition-reset-id*)
+         (entry (t::selected-case-entry (t::load-catalog) "dec-vt220" id :include-draft t))
+         (plan (t::alacritty-grid-plan entry))
+         (before '((:tx (:csi "3;1" #\H)) (:tx (:csi "1;4;5;7" #\m)) (:tx (:csi "!" #\p))))
+         (guard '((:tx (:csi "" #\c)) (:rx (:csi "?6" #\c))))
+         (letter '((:tx (:text "R")))))
+    (flet ((sent (wire)
+             (let ((io (loop for (dir form) in wire
+                             collect (list :direction dir :cleanup nil :octets (t::encode-form form)))))
+               (t::alacritty-grid-sent-p (t::make-result :test-id id :io io) plan))))
+      (true (sent (append before guard letter)))
+      (true (sent (append before (list (first guard)) '((:rx (:bytes 27 91)) (:rx (:bytes 63 54 99))) letter)))
+      (false (sent (append before letter)))
+      (false (sent (append before (list (first guard)) letter)))
+      (false (sent (append before guard '((:rx (:bytes 65))) letter)))
+      (false (sent (append before (list (first guard)) '((:rx (:csi "?1;2" #\c))) letter)))
+      (false (sent (append before guard)))
+      (false (sent (append (butlast before) guard letter)))
+      (false (sent (append before guard letter '((:tx (:csi "0" #\m)))))))))
+
 (define-test e2e-alacritty-grid-wire
   :parent e2e
   (let ((nonce "1234567890abcdef") (forms '((:csi "4;2" #\H) (:text "X"))))
