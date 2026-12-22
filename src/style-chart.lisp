@@ -6,25 +6,34 @@
 ;; xmakeglyphfontspecs/xdrawglyphfontspecs and Foot 1.28 render.c.
 ;; Only invert this mapping on a restricted, colour-free ASCII page. The
 ;; character always comes from an independent text copy.
+(defun chart-cell-size (adapter)
+  (if (eq adapter :rio) '(7 14) '(10 19)))
+
+(defun chart-mask-count (adapter)
+  (if (eq adapter :rio) 8 16))
+
 (defun selected-style-chart-view (session id environment config e2e)
   (let ((adapter (first *selected-text-observer*)) (flags (getf config :terminal-flags)))
-    (when (and (member adapter '(:st :foot)) (eq adapter (getf environment :terminal))
+    (when (and (member adapter '(:st :foot :rio)) (eq adapter (getf environment :terminal))
                (getf e2e :source-hash) (not (getf e2e :session-cases))
                (eq :m3-static (getf environment :render-profile)) (eq :m3-static (getf config :render-profile))
                (environment-p environment) (environment-pixels-p environment)
                (equal '(24 80) (getf environment :geometry)) (eql 1 (getf environment :scale))
-               (equal '(10 19) (getf environment :cell-size))
-               (equal (if (eq adapter :st) '(2 2 800 456) '(0 0 800 456)) (getf environment :crop))
+               (equal (chart-cell-size adapter) (getf environment :cell-size))
+               (equal (case adapter (:st '(2 2 800 456)) (:foot '(0 0 800 456)) (:rio '(0 2 560 336)))
+                      (getf environment :crop))
                (equal (getf environment :semantic-config-sha256) (semantic-config-fingerprint config))
                (steady-cursor-policy-p adapter flags)
                (session-capture session) (session-controller session)
                (control-capability-p (session-controller session) :screenshot)
                (case adapter
+                 (:rio (and (eql 0 (getf flags :history)) (control-capability-p (session-controller session) :mouse-pixel)
+                            (control-capability-p (session-controller session) :key)))
                  (:foot (eq :pipe-visible (getf flags :text-reader)))
                  (:st (and (typep session 'iofile-print-session)
                            (getf (getf config :printer-policy) :enabled)
                            (control-capability-p (session-controller session) :printer)))))
-      (make-cursor-view :session session :case-id id :size '(10 19) :crop (getf environment :crop)
+      (make-cursor-view :session session :case-id id :size (chart-cell-size adapter) :crop (getf environment :crop)
                         :epoch (session-geometry-epoch session)))))
 
 (defun chart-style-flags (mask)
@@ -51,30 +60,36 @@
 (defun style-chart-row (letters)
   (string-right-trim " " (format nil "~4{~18A~}" (make-list 4 :initial-element (format nil "~{~A ~}" letters)))))
 
-(defun check-style-chart-text (before after &optional letters nonce)
+(defun check-style-chart-text (before after &optional letters nonce adapter)
   (loop for row from 1 to 24
         for original = (grid-row-text before row)
         for expected = (cond ((< row 20) original)
                              ((not letters) "")
                              ((= row 24) nonce)
+                             ((>= row (+ 20 (floor (chart-mask-count adapter) 4))) "")
                              (t (style-chart-row letters)))
         unless (and (or (< row 20) (equal original ""))
                     (equal expected (grid-row-text after row)))
           do (grid-readback-fail "unexpected text on row ~D during the style check" row)))
 
-(defun draw-style-chart (session letters marker)
-  (dotimes (mask 16)
+(defun draw-style-chart (session letters marker adapter)
+  (dotimes (mask (chart-mask-count adapter))
     (session-send session (list :csi (format nil "~D;~D" (+ 20 (floor mask 4)) (1+ (* 18 (mod mask 4)))) #\H))
     (dolist (letter letters)
       (session-send session (list :csi (chart-style-code mask) #\m) (list :text letter)
                     '(:csi "0" #\m) '(:text " "))))
   (session-send session '(:csi "24;1" #\H) (list :text marker) '(:csi "24;24" #\H)))
 
-(defun style-chart-tile (frame index)
+(defun style-chart-tile (frame index &optional adapter)
   (pixel-image-rgba
-   (cell-window-pixels frame (glyph-cell-window (list (1+ (floor index 80)) (1+ (mod index 80)))) '(10 19))))
+   (cell-window-pixels frame (glyph-cell-window (list (1+ (floor index 80)) (1+ (mod index 80))))
+                       (chart-cell-size adapter))))
 
-(defun chart-phases (view)
+(defun chart-phases (view adapter)
+  (when (eq adapter :rio)
+    (let ((a (cursor-view-snapshot view :style-chart)) (b (cursor-view-snapshot view :style-chart)))
+      (unless (pixel-images-equal-p a b) (grid-readback-fail "the steady style chart changed"))
+      (return-from chart-phases (values a b))))
   ;; A phase is identified by a blinking W next to a steady one, never
   ;; by a delay or the expected state of a test cell.
   (let ((bright nil) (dim nil))
@@ -86,14 +101,14 @@
              (when (and bright dim) (return (values bright dim)))
           finally (grid-readback-fail "the style control did not show both blink phases"))))
 
-(defun style-grey-tile-p (tile low high)
-  (and (= 760 (length tile))
-       (loop for i below 760 by 4 for v = (aref tile i)
+(defun style-grey-tile-p (tile low high octets)
+  (and (= octets (length tile))
+       (loop for i below octets by 4 for v = (aref tile i)
              always (and (= v (aref tile (+ i 1)) (aref tile (+ i 2)))
                          (= 255 (aref tile (+ i 3))) (<= low v high)))))
 
 (defun style-ink (tile)
-  (loop for i below 760 by 4 sum (aref tile i)))
+  (loop for i below (length tile) by 4 sum (aref tile i)))
 
 (defun foot-blink-palette (foreground background faded)
   ;; For each possible glyph coverage, pixman rounds the foreground
@@ -111,11 +126,14 @@
 (defun verify-style-controls (adapter bright dim)
   ;; Check the four labels independently. A table of different pictures
   ;; alone could accept a missing or transposed control.
-  (let* ((foot (eq adapter :foot))
-         (background (if foot 103 0)) (foreground (if foot 255 229))
-         (underline (if foot 15 16)))
+  (let* ((foot (eq adapter :foot)) (steady (eq adapter :rio))
+         (count (chart-mask-count adapter))
+         (size (chart-cell-size adapter))
+         (stride (* 4 (first size))) (octets (* stride (second size)))
+         (background (if foot 103 0)) (foreground (if (eq adapter :st) 229 255))
+         (underline (ecase adapter (:rio 12) (:foot 15) (:st 16))))
     (unless
-        (and (= 16 (length bright) (length dim))
+        (and (= count (length bright) (length dim))
              (loop for mask below 8
                    for reverse = (logbitp 2 mask)
                    for fg = (if reverse background foreground)
@@ -125,38 +143,40 @@
                    for faded = (if foot (if reverse 68 170) bg)
                    for palette = (if reverse *foot-reversed-blink-palette* *foot-blink-palette*)
                    for tile = (aref bright mask)
-                   for off = (aref dim (+ 8 mask))
+                   for off = (unless steady (aref dim (+ 8 mask)))
                    always
-                   (and (style-grey-tile-p tile background foreground)
-                        (style-grey-tile-p off (min faded bg) (max faded bg))
-                        (= bg (aref tile 0) (aref off 0))
-                        (not (equalp tile off))
+                   (and (style-grey-tile-p tile background foreground octets)
+                        (= bg (aref tile 0))
                         (equalp tile (aref dim mask))
-                        (equalp tile (aref bright (+ 8 mask)))
-                        (loop for p below 760 by 4
+                        (or steady
+                            (and (style-grey-tile-p off (min faded bg) (max faded bg) octets)
+                                 (= bg (aref off 0))
+                                 (not (equalp tile off))
+                                 (equalp tile (aref bright (+ 8 mask)))))
+                        (loop for p below octets by 4
                               always
                               (and (= (+ background foreground)
                                       (+ (aref tile p) (aref (aref bright (logxor mask 4)) p)))
                                    (or (not foot) (member (aref off p) (aref palette (aref tile p))))
                                    (or (logbitp 1 mask)
                                        (= (aref (aref bright (+ 2 mask)) p)
-                                          (if (= (floor p 40) underline) fg (aref tile p))))))))
-             (> (style-ink (aref bright 0)) (* 190 background))
+                                          (if (= (floor p stride) underline) fg (aref tile p))))))))
+             (> (style-ink (aref bright 0)) (* (floor octets 4) background))
              (> (style-ink (aref bright 1)) (style-ink (aref bright 0)))
-             (= 16 (length (remove-duplicates
+             (= count (length (remove-duplicates
                             (map 'list #'cons bright dim) :test #'equalp))))
       (grid-readback-fail "the style chart is ambiguous or does not match the renderer"))))
 
 (defun read-chart-style (adapter bright dim index letter)
   (flet ((samples (frame)
-           (coerce (loop for mask below 16
-                         collect (style-chart-tile frame (style-chart-index mask letter))) 'vector)))
+           (coerce (loop for mask below (chart-mask-count adapter)
+                         collect (style-chart-tile frame (style-chart-index mask letter) adapter)) 'vector)))
     (let ((on (samples bright)) (off (samples dim))
-          (a (style-chart-tile bright index)) (b (style-chart-tile dim index)))
+          (a (style-chart-tile bright index adapter)) (b (style-chart-tile dim index adapter)))
       (verify-style-controls adapter on off)
-      (let ((mask (loop for i below 16
+      (let ((mask (loop for i below (length on)
                         when (and (equalp a (aref on i)) (equalp b (aref off i))) return i)))
-        (unless mask (grid-readback-fail "test cell did not match both phases of any style"))
+        (unless mask (grid-readback-fail "test cell did not match both images of any style"))
         (chart-style-flags mask)))))
 
 (defun decode-style-grid (adapter grid positions letters bright dim)
@@ -201,11 +221,11 @@
              ;; Dimming black is invisible. Set the default background
              ;; temporarily so both blink states are distinguishable.
              (when foot (session-send session '(:osc "11;#676767")))
-             (draw-style-chart session letters nonce)
+             (draw-style-chart session letters nonce adapter)
              (unless (equal '(24 24) (multiple-value-list (session-cpr session)))
                (grid-readback-fail "cursor missed the end of the style controls"))
-             (check-style-chart-text original (native-text-dump session :style-chart nonce) letters nonce)
-             (multiple-value-bind (bright dim) (chart-phases view)
+             (check-style-chart-text original (native-text-dump session :style-chart nonce) letters nonce adapter)
+             (multiple-value-bind (bright dim) (chart-phases view adapter)
                (setf decoded (decode-style-grid adapter original positions letters bright dim))))
         (session-send session '(:csi "0" #\m) '(:csi "20;1" #\H) '(:csi "0" #\J))
         (when foot (session-send session '(:osc "111")))

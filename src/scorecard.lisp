@@ -2121,6 +2121,8 @@
 (defun native-sgr-route-sentence (sgr)
   (cond ((and (calibrated-p sgr) (eq :vt100 (getf (rest sgr) :terminal)))
          "The base VT100 stores one highlighting bit per cell. The reader checked the video-line characters against the calibrated dot patterns with the cursor in two places. In this setup the bit reverses all ten active scans. There are no separate bold, underline or blink bits.")
+        ((and (calibrated-p sgr) (eq (getf (rest sgr) :terminal) :rio))
+         "Rio supplied the letters through screen selection. On two matching frames each letter must match exactly one of eight controls for bold, underline and reverse. This reader excludes cases that can set blink.")
         ((and (calibrated-p sgr) (member (getf (rest sgr) :terminal) '(:st :foot)))
          (format nil "~A For each printed letter, the reader requires an exact match in both blink phases against all 16 combinations of bold, underline, reverse and blink. The original picture, text and cursor must return."
                  (if (eq :foot (getf (rest sgr) :terminal))

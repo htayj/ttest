@@ -1325,6 +1325,7 @@
                                             (:common-term "Common-Term’s private cell reader")
                                             (:urxvt "rxvt-unicode’s cell attributes")
                                             ((:foot :st) "the screen copy and both phases of the style chart")
+                                            (:rio "the screen selection and eight style controls")
                                             (otherwise "the terminal's own screen copy")))))))
     (let* ((candidates (remove-if-not (lambda (group) (and (not (via-group-available-p group env))
                                                            (print-substitute-group-p group env)))
@@ -3055,7 +3056,7 @@
                                                                   environment semantic-config)))
            (*selected-text-session* (and *selected-text-observer* session))
            (*style-chart-view*
-             (when (and (native-sgr-observer-p) (member (first *selected-text-observer*) '(:st :foot)))
+             (when (and (native-sgr-observer-p) (member (first *selected-text-observer*) '(:st :foot :rio)))
                (selected-style-chart-view session case-id environment semantic-config e2e)))
            (*xterm-protection-candidate*
              (selected-xterm-protection session entry max-level probe environment semantic-config e2e))

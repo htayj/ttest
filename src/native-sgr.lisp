@@ -14,6 +14,7 @@
 (defun native-sgr-supported-attributes (adapter)
   (case adapter
     ((:common-term :wezterm) '(:bold :underline :blink :reverse :invisible))
+    (:rio '(:bold :underline :reverse))
     ;; On the pinned base VT100 the single video bit is either plain
     ;; or reverse. Separate bold, underline and blink flags cannot be set.
     ((:kitty :urxvt :vt100 :st :foot) '(:bold :underline :blink :reverse))
@@ -69,18 +70,33 @@
          (loop for step in steps
                always (or (not (eq :send (first step))) (every #'vt100-style-form-p (rest step)))))))
 
+(defun chart-style-control-p (form adapter)
+  ;; Rio's pinned parser stores SGR 5 but the renderer never draws
+  ;; that bit. Only admit cases without a way to set it, including
+  ;; rectangular changes where the first four fields are coordinates.
+  (or (not (eq :csi (first form)))
+      (let ((parameters (second form)))
+        (case (third form)
+          (#\m (or (member parameters '("" "0" "1" "4" "7" "1;4" "1;4;7" "22" "24" "27") :test #'equal)
+                   (and (not (eq adapter :rio))
+                        (member parameters '("5" "1;4;5;7" "25") :test #'equal))))
+          ((#\r #\t)
+           (let ((fields (uiop:split-string (string-right-trim "$" parameters) :separator '(#\;))))
+             (and (> (length fields) 4)
+                  (loop for field in (nthcdr 4 fields)
+                        always (or (member field '("0" "1" "4" "7" "22" "24" "27") :test #'equal)
+                                   (and (not (eq adapter :rio)) (member field '("5" "25") :test #'equal)))))))
+          (t t)))))
+
 (defun chart-style-case-p (case adapter)
   ;; Only four flags can be set by this stimulus. Control cells occupy
   ;; rows 20 to 24 during the single cell assertion. Spaces have no
   ;; reliable style signature, but do not hide a contradiction elsewhere.
-  (and (member adapter '(:st :foot))
+  (and (member adapter '(:st :foot :rio))
        (single-style-read-p case)
        (loop for step in (case-steps case) always
          (case (first step)
-           (:send (loop for form in (rest step)
-                        always (or (not (and (eq :csi (first form)) (eql #\m (third form))))
-                                   (member (second form) '("" "0" "1" "4" "5" "7" "1;4" "1;4;5;7" "1;4;7" "22" "24" "25" "27")
-                                           :test #'equal))))
+           (:send (every (lambda (form) (chart-style-control-p form adapter)) (rest step)))
            (:via (loop for group in (rest step)
                        always
                        (or (eq :decrqss (first group))
@@ -127,7 +143,7 @@
                            (has-decrqss (find-if (lambda (g) (member :decrqss (route-spec-routes (first g)))) groups)))
                       (cond (ga (incf reads)
                                 (and (rest ga) (every (lambda (s) (grid-step-p s nil)) (rest ga))))
-                            ((and cs (not any-grid) (or (member adapter '(:wezterm :urxvt :vt100 :st)) (not has-decrqss)))
+                            ((and cs (not any-grid) (or (member adapter '(:wezterm :urxvt :vt100 :st :rio)) (not has-decrqss)))
                              (incf reads)
                              (and (rest cs) (every (lambda (s) (native-sgr-checksum-step-p s adapter)) (rest cs)))))))
                    (:send (every #'printable (rest step)))

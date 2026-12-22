@@ -404,7 +404,9 @@
         (unless (and (= 24 (getf info :rows)) (= 80 (getf info :cols)))
           (grid-readback-fail "tmux copy requires a 24 by 80 pane"))
         (return-from native-link-dump raw))))
-  (when (and (selection-text-adapter-p (first observer)) (eq :text (third observer)))
+  (when (and (selection-text-adapter-p (first observer))
+             (or (eq :text (third observer))
+                 (and *style-chart-view* (eq :rio (first observer)) (eq :sgr (third observer)))))
     (return-from native-link-dump
       (x11-selected-text session (or (fourth observer) (eq :acute (fifth observer))) (first observer))))
   (when (eq :ghostty (first observer))
@@ -861,7 +863,7 @@
     (when (and pin (not cap) mode
                (eq adapter (getf environment :terminal))
                (native-text-profile-p adapter (getf environment :render-profile))
-               (or (not (and (eq mode :sgr) (member adapter '(:st :foot))))
+               (or (not (and (eq mode :sgr) (member adapter '(:st :foot :rio))))
                    (eq :m3-static (getf environment :render-profile)))
                (or (not accent) (eq :m3-static (getf environment :render-profile)))
                (equal (second pin) (getf environment :package-store))
@@ -1217,7 +1219,7 @@
         (case (first *selected-text-observer*)
           (:vt100 (if *vt100-grid-proof* (calibrate-text-grid session)
                       (values nil "missing VT100 video calibration")))
-          ((:st :foot) (if *style-chart-view* (calibrate-text-grid session)
+          ((:st :foot :rio) (if *style-chart-view* (calibrate-text-grid session)
                            (values nil "no calibrated style chart display")))
           (otherwise (calibrate-native-sgr session)))
       (let ((terminal (first *selected-text-observer*)))

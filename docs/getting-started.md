@@ -273,6 +273,8 @@ For selected ASCII rendition tests, st supplies characters through Media Copy an
 
 Each requested cell must match just one of those combinations in both phases, pixel for pixel. The text, cursor position and original picture must return after the chart is cleared. This method cannot establish the style of a space or a protected cell. It is limited to the pinned fonts, renderers and fixed geometry on fresh instances.
 
+Rio stores blink but its renderer draws the same pixels in both states. The reader therefore accepts only tests that cannot set blink, including through rectangular attribute changes. On two identical frames it checks the letters copied by screen selection against all eight combinations of bold, underline and reverse. The same restoration checks apply.
+
 For selected ASCII rendition tests the flat VT100 reader combines the video-line characters with the exact 10 by 20 pixel patterns. On this base model the only stored highlighting bit reverses all ten active scans. A blinking block cursor on a blank verifies that setting. The reader checks the full character set against a fresh control page and the reviewed DEC samples. It captures both blink phases at two positions so that each cell can be read with the cursor elsewhere, then restores the cursor and checks the character copy again. A changed glyph, an unknown pattern or ink between the scans prevents a verdict.
 
 Selective erase tests check both the text and the protection flags on the remaining cells. A calibrated copy can prove a failure if a label disappears or an answer remains. If all the text matches, the test stays inconclusive until a reader can also verify the stored protection flags.
