@@ -2017,7 +2017,7 @@
     (t (format nil "found by ~(~A~)" source))))
 
 (defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text
-                                   :native-sgr :text-graphics :text-accent :absolute-cursor :print-encoding :print-protection :printer-grid :policy :max-level))
+                                   :native-sgr :exit-grid :text-graphics :text-accent :absolute-cursor :print-encoding :print-protection :printer-grid :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -2155,6 +2155,8 @@
                    (pane-route-sentence (getf probe :pane))
                    (native-dump-route-sentence (getf probe :native-dump))
                    (native-sgr-route-sentence (getf probe :native-sgr))
+                   (when (getf probe :exit-grid)
+                     "Alacritty saved its grid on exit. After the reset check, ttest repeated the commands in the same window and verified the recorded bytes, cursor replies and fresh control cells against the export.")
                    (when (eq :acute (getf probe :text-accent))
                      "For the overwrite check, the screen copy must distinguish accented and plain letters beside a fresh marker. The original cell must stay identical before, during and after this check.")
                    (when (selection-text-adapter-p (getf probe :native-text))

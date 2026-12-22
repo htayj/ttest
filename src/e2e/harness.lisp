@@ -527,6 +527,7 @@
                                    (format nil "Ttest~A~D~D" (subseq (e2e-data-hash (getf plan :run)) 0 16)
                                            (getf plan :replay) (getf plan :ordinal))
                                    :render-profile (getf job :render-profile)
+                                   :reference-grid (getf job :reference-grid)
                                    :native-text (and (native-text-profile-p adapter (getf job :render-profile))
                                                      (or (getf job :batch-text-reader)
                                                          (some (lambda (item) (getf item :native-text))
@@ -613,6 +614,10 @@
                    do (unless (plusp (seconds-until deadline)) (control-fail "Child exit receipt missing")) (sleep 0.01))
              (unless (zerop (parse-integer (string-trim '(#\Newline) (uiop:read-file-string exit))))
                (control-fail "Selected-case child exited unsuccessfully")))
+           (when (getf job :reference-grid)
+             (let ((path (e2e-finish-alacritty-grid catalog shard work process)))
+               (when path
+                 (setf shard (e2e-validate-child-shard path plan) shard-path path))))
            (setf receipt (list :case (getf plan :case) :instance (getf plan :instance)
                                :replay (getf plan :replay) :file (namestring shard-path)
                                :source-hash (getf plan :source-hash)
@@ -853,10 +858,11 @@
   ;; A publishable pair must have the same semantic policy
   ;; in every launch, including prerequisites. The reader is idle until
   ;; an eligible test issues a fresh request.
-  (if (and (member (getf job :adapter) '(:common-term :urxvt))
-           (some (lambda (item) (getf item :native-text)) ordered))
-      (list* :batch-text-reader t job)
-      job))
+  (cond ((alacritty-grid-job-p job ordered) (list* :reference-grid t job))
+        ((and (member (getf job :adapter) '(:common-term :urxvt))
+              (some (lambda (item) (getf item :native-text)) ordered))
+         (list* :batch-text-reader t job))
+        (t job)))
 
 (defun e2e-fail-case (job id instance condition)
   ;; Keep the failing case available to the batch splitter even if both

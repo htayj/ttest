@@ -208,6 +208,7 @@
                 :components ((:file "protocol")
                              (:file "adapter")
                              (:file "display")
+                             (:file "alacritty-grid")
                              (:file "harness")
                              (:file "wayland")
                              (:module "adapters"

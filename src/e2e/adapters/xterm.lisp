@@ -1339,6 +1339,8 @@
       (setf (getf flags :remote-control) :socket-only))
     (when (and (eq adapter :urxvt) (e2e-context-value context :native-text))
       (setf (getf flags :perl-extensions) '(:ttest-attributes)))
+    (when (and (eq adapter :alacritty) (e2e-context-value context :reference-grid))
+      (setf (getf flags :reference-grid) :on-exit))
     flags))
 
 (defparameter *e2e-confined-homes*
@@ -1466,6 +1468,7 @@
                      '("src/link-readback.lisp" "src/cursor-readback.lisp"))
                    (when (eq adapter :xterm) '("src/xterm-print.lisp"))
                    (when (eq adapter :urxvt) '("src/e2e/adapters/urxvt-attributes.pl"))
+                   (when (eq adapter :alacritty) '("src/e2e/alacritty-grid.lisp"))
                    (when (member adapter '(:kitty :wezterm :urxvt))
                      '("src/native-sgr.lisp" "src/tmux-pane.lisp"))
                    (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"

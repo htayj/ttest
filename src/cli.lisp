@@ -975,6 +975,8 @@
                                       :environment (getf admission :environment)
                                       :semantic-config (getf (getf admission :admission) :semantic-config)
                                       :e2e (append metadata (when terminfo (list :terminfo terminfo))))))))
+                     (when (and (eq :alacritty (getf plan :adapter)) (not (getf plan :session-cases)))
+                       (alacritty-grid-request session catalog run (getf (getf admission :admission) :semantic-config)))
                      (trace-mark :case-finished :note (result-note (first (run-results run))))
                      (write-run run out)
                      (e2e-write-completion out (run-id run) (mapcar #'result-test-id (run-results run))

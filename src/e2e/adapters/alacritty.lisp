@@ -17,11 +17,19 @@
                     (loop for name in '("black" "red" "green" "yellow" "blue" "magenta" "cyan" "white")
                           for color in (subseq (e2e-policy-value context :palette *e2e-x11-palette*) offset (+ offset 8)) do
                             (format out "~A = '#~A'~%" name color)))))))
-    (e2e-x11-spec adapter context
-                  (append (list "alacritty" "--config-file" (namestring file) "--class"
-                                (e2e-x11-safe-name (e2e-context-value context :window-class))
-                                "--title" (e2e-context-value context :window-class) "-e") runner-argv)
-                  :files (list file) :paste :shift-insert)))
+    (let* ((grid (e2e-context-value context :reference-grid))
+           (spec (e2e-x11-spec adapter context
+                               (append (list "alacritty" "--config-file" (namestring file) "--class"
+                                             (e2e-x11-safe-name (e2e-context-value context :window-class))
+                                             "--title" (e2e-context-value context :window-class))
+                                       (when grid '("--ref-test")) '("-e") runner-argv)
+                               :files (list file) :paste :shift-insert)))
+      (when grid
+        (let ((root (e2e-context-value context :work-directory)))
+          (dolist (name '("alacritty.recording" "grid.json" "size.json" "config.json"))
+            (when (probe-file (merge-pathnames name root)) (control-fail "Stale Alacritty export")))
+          (setf (getf spec :working-directory) root)))
+      spec)))
 
 (defmethod e2e-discover-window ((adapter (eql :alacritty)) context) (e2e-x11-discover context))
 (defmethod e2e-text-rectangle ((adapter (eql :alacritty)) context probe) (e2e-x11-text-rectangle context probe))
