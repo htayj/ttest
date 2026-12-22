@@ -7930,3 +7930,6 @@
 ("alacritty/pairs/2026-12-22T162428Z-5f5d/run.lisp" :pair :cross-check)
 ("alacritty/pairs/2026-12-22T162552Z-443c/run.lisp" :pair :cross-check)
 ("alacritty/pairs/2026-12-22T162839Z-b402/run.lisp" :pair :cross-check)
+("xterm-220-8bit/pairs/2026-12-22T163945Z-d7af/run.lisp" :pair :cross-check)
+("xterm-220-nrcs/pairs/2026-12-22T164212Z-8ce5/run.lisp" :pair :cross-check)
+("rio/pairs/2026-12-22T163425Z-a84f/run.lisp" :pair :cross-check)
