@@ -331,7 +331,7 @@
           (protocol-fail "The request and reply pattern leave no usable sentinel"))
         (if da1 :cpr :da1)))))
 
-(defun expect-reply (session arguments required)
+(defun expect-reply (session arguments required &optional probe)
   (unless (= 1 (length arguments))
     (step-fail ":expect-reply takes one pattern, not ~S" arguments))
   (let ((pattern (first arguments)))
@@ -339,8 +339,14 @@
     (multiple-value-bind (replies sentinel-seen)
         (session-query session '() :sentinel (reply-sentinel session pattern))
       (let ((expected (list :reply pattern))
-            (matching (match-any pattern replies)))
-        (cond (matching
+            (matching (match-any pattern replies))
+            ;; A malformed CPR can have been discarded by the CSI
+            ;; decoder. Check the fenced bytes before drawing the demo.
+            (malformed (and probe sentinel-seen (not replies) (typep session 'session)
+                            (cpr-expectation-p pattern)
+                            (fenced-negative-cpr (make-result :io (session-ordered-io session)) probe))))
+        (cond (malformed (values :fail (second malformed) expected (third malformed)))
+              (matching
                (values :pass (reply-observation (list matching)) expected))
               (replies
                (values :fail (reply-observation replies) expected))
@@ -1580,7 +1586,7 @@
            (expect-cell-link session row col uri (env-required env))))
         (:expect-width (expect-width session arguments geometry))
         (:expect-cursor (expect-cursor session arguments geometry))
-        (:expect-reply (expect-reply session arguments (env-required env)))
+        (:expect-reply (expect-reply session arguments (env-required env) (env-probe env)))
         (:expect-grid (expect-grid session arguments env))
         (:expect-glyph
          (if (equal '(:glyph-scaled) (env-forced-routes env))
@@ -1979,6 +1985,11 @@
   (let* ((da (getf probe :da1))
          (question (wire-event :tx request))
          (fence (wire-event :tx *da1-request*))
+         ;; A cursor grid check in the demo can query DECOM before
+         ;; the authored CPR. Require its own exact answer and fence.
+         (origin (and (equal request *cpr-request*)
+                      (wire-event :tx (mode-request-form '(:dec 6)))))
+         (origin-seen nil)
          (events (case-wire-events result))
          (answer nil))
     (unless (and (every (lambda (entry) (eq t (getf entry :cleanup))) (nthcdr (length events) (result-io result)))
@@ -1990,18 +2001,23 @@
     (let ((marker (concatenate 'vector #(27 91) (map 'vector #'char-code da))))
       (loop while events for event = (pop events)
             for asked = (equalp event question)
+            for mode = (equalp event origin)
             do (unless (eq (first event) :tx) (return-from fenced-report-bytes nil))
-               (when asked
-                 (when (or answer (not (equalp fence (pop events))))
+               (when (or asked mode)
+                 (when (or answer (and mode origin-seen) (not (equalp fence (pop events))))
                    (return-from fenced-report-bytes nil)))
-               (when (or asked (equalp fence event))
+               (when (or asked mode (equalp fence event))
                  (let* ((received (join-octets (loop while (eq :rx (caar events))
                                                      collect (second (pop events)))))
                         (size (- (length received) (length marker))))
-                   (unless (and (>= size 0) (or asked (zerop size))
-                                (equalp marker (subseq received size)))
+                   (unless (and (>= size 0) (equalp marker (subseq received size)))
                      (return-from fenced-report-bytes nil))
-                   (when asked (setf answer (subseq received 0 size)))))))
+                   (cond (asked (setf answer (subseq received 0 size)))
+                         (mode
+                          (unless (equalp (subseq received 0 size) (encode-form '(:csi "?6;1$" #\y)))
+                            (return-from fenced-report-bytes nil))
+                          (setf origin-seen t))
+                         ((plusp size) (return-from fenced-report-bytes nil)))))))
     answer))
 
 (defun negative-row-cpr-p (bytes)
@@ -2015,6 +2031,18 @@
               (loop for i from 3 below (1- (length bytes))
                     always (or (= i separator) (<= 48 (elt bytes i) 57)))))))
 
+(defun cpr-expectation-p (pattern)
+  (and (eq (first pattern) :csi)
+       (eql #\R (getf (rest pattern) :final))
+       (equal "" (getf (rest pattern) :private ""))
+       (equal "" (getf (rest pattern) :intermediate ""))))
+
+(defun fenced-negative-cpr (result probe)
+  (let ((bytes (fenced-report-bytes result probe *cpr-request*)))
+    (when (negative-row-cpr-p bytes)
+      (list :fail (list :reply (concatenate 'string "CSI " (map 'string #'code-char (subseq bytes 2))))
+            "A cursor report cannot have a negative row."))))
+
 (defun received-report-bytes (result)
   ;; A late answer may invalidate a negative finding. Never use a
   ;; reply from cleanup to satisfy the original request.
@@ -2022,6 +2050,20 @@
                      collect (getf event :octets))))
 
 (defun report-verdict (result probe)
+  ;; Older demos labelled a malformed CSI as no answer on the picture.
+  ;; Preserve the picture and report the actual answer from the wire.
+  (when (and (eq :unsupported (result-conformance-outcome result))
+             (eq :unsupported (result-outcome result)) (not (result-leaked result))
+             (equal (result-behaviour-id result) "dec-vt100/reports/cpr-honours-origin-mode")
+             (equal (result-observed result) '(:no-reply))
+             (equal (result-note result) "no reply before the sentinel")
+             (eq :reply (first (result-expected result)))
+             (cpr-expectation-p (second (result-expected result))))
+    (let ((verdict (fenced-negative-cpr result probe)))
+      (when verdict
+        (setf (third verdict)
+              "The original demo displayed no answer because the parser discarded the negative row. The wire recording contains a malformed cursor report.")
+        (return-from report-verdict verdict))))
   (when (and (eq :unobservable (result-conformance-outcome result))
              (eq :unobservable (result-outcome result))
              (null (result-observed result)) (not (result-leaked result))
@@ -2031,10 +2073,7 @@
       (cond
         ((and (equal id "dec-vt100/reports/cpr-honours-origin-mode")
               (eq (first expected) :cursor) (equal note "no CPR reply"))
-         (let ((bytes (fenced-report-bytes result probe *cpr-request*)))
-           (when (negative-row-cpr-p bytes)
-             (list :fail (list :reply (concatenate 'string "CSI " (map 'string #'code-char (subseq bytes 2))))
-                   "A cursor report cannot have a negative row."))))
+         (fenced-negative-cpr result probe))
         ;; The assertion is specifically about the empty reply required
         ;; for an unknown selector. Prove support for the setting report
         ;; and the VT300 level first. Silence cannot diagnose a setting.
