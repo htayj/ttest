@@ -2,7 +2,7 @@
 
 foot running in a private headless sway display, with an 80-column, 24-row text area and fixed DejaVu Sans Mono fonts. Keys and primary-selection paste are delivered through Wayland; screenshots show the text area without window borders.
 
-The newest results recorded outcomes for 51 behaviours: 17 pass, 19 fail, 5 unsupported, 10 unobservable. Of the unobservable ones: 7 blocked by another check, 3 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 18 pass, 20 fail, 5 unsupported, 8 unobservable. Of the unobservable ones: 7 blocked by another check, 1 not checked yet.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 37 awaiting re-verification; 3 draft.</sub>
 
@@ -54,9 +54,9 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ✅ pass | [Copying a block of text to another place](#dec-vt420-rectangles-deccra-copies-rectangle) | A program can ask the terminal to copy a rectangular block of the screen to another spot, without sending the text again. |
 | ✅ pass | [Filling a block of the screen with one character](#dec-vt420-rectangles-decfra-fills-rectangle) | A program can ask the terminal to fill a rectangular block of the screen with one repeated character, such as a shading pattern or the background of a window, by sending a single short request instead of every character. |
 | ✅ pass | [Erasing a block of the screen](#dec-vt420-rectangles-decera-erases-rectangle) | A program can blank out a rectangular block of the screen, such as the inside of a window, in one request, leaving everything around it as it was. |
-| ❔ not checked yet | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
-| ❔ not checked yet | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
-| ❔ not checked yet | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
+| ❔ not checked yet | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again.<br>*The screen copy shows a space. Comparing pictures cannot tell whether that blank cell also carries bold or blinking text attributes.* |
+| ✅ pass (animation not verified) | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. |
+| ❌ fail | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose. |
 | 🚫 unsupported | [Asking how much of the page is on view](#dec-vt420-reports-decrqde-reports-displayed-extent) | A program can ask the terminal how many lines and columns of the current page are on the screen, which part of the page is showing, and which page it is. |
 | ⏸️ blocked by another check | [Showing more lines on the screen](#dec-vt420-geometry-decsnls-sets-lines-per-screen) | Not scored: it relies on [“Asking how much of the page is on view”](#dec-vt420-reports-decrqde-reports-displayed-extent), which came out unsupported on this terminal. |
 | 🚫 unsupported | [Asking where the cursor is, including the page](#dec-vt420-reports-decxcpr-reports-page) | Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory. |
@@ -1363,79 +1363,128 @@ A program can make text that is already on the screen bold, underlined, blinking
 
 **What you should see:** Row 8 has THESE ARE REVERSED in reversed colours, with the words around it plain; the sentence was written plain and only the middle words were then highlighted. Row 14 was written blinking, then blinking was cleared only from STEADY: BLINKING flashes on and off while STEADY stays visible. Neither change rewrote the words.
 
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test bold)](../media/bb/bb47bcbc5fb51142a8f72e6083b4781b37158c7797be7bc6054f40a6ff289383.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test bold)](../media/0d/0d455b92e1a11a2763a9dbd2db9406eacbfd505e7620885fb4b5f5e8171a0c57.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test bold)](../media/86/8655f7ef0cf7e9608ad0f10550f2a9912e45e7976c53121502813b65d2bfa059.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test bold)](../media/bb/bb47bcbc5fb51142a8f72e6083b4781b37158c7797be7bc6054f40a6ff289383.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test clear-then-reverse)](../media/70/70eb387db6784a8efc1c5e93b4a82e44fd508a3d7024c2f68f168c57adbfed59.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test clear-then-reverse)](../media/9d/9d98c28a5f1d2e6bd3ca117aa42c745164e8fd96b9e2bcd9b336a8e2646a64ea.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test clear-then-reverse)](../media/8a/8ad7b5665b4d8e79b0936ce80eda399b4b6a9b62626e12f518e81ee90e9a036c.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test clear-then-reverse)](../media/70/70eb387db6784a8efc1c5e93b4a82e44fd508a3d7024c2f68f168c57adbfed59.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test set-clear-blink)](../media/dc/dc5fd455b7a6126b64b5abbbc53a8a11911cc82d0eabcb9daec1c2d2d28f2d00.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test set-clear-blink)](../media/d7/d767e6b90fa4c146aaf5e1f5dd19f55a789810164f5a20af67362edb964132c3.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test set-clear-blink)](../media/a0/a01324ec612ecb14c30f32a5a7913d0e322b46f4c6f4ae8366481cf244cae8b7.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test set-clear-blink)](../media/dc/dc5fd455b7a6126b64b5abbbc53a8a11911cc82d0eabcb9daec1c2d2d28f2d00.png)
+
 ![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test demo)](../media/03/0318fc2fffe7aeafaea137c360e5282839ce69c4d4887adf4b972a3fe3041f37.gif)
 
 *No change seen during 4.0 seconds (target region).*
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test demo)](../media/e3/e3657df9e50e854a8aec72409b68fea992fe0cdd22d9976f8069375d602767a0.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test demo)](../media/83/83b68162afa82ceb88635fc7afc6cf57556246c0fd59cff9c5da9f0c385ad605.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test demo)](../media/df/dfaed8a42e97911637e6c1e3b927d757fa8162db16b5ee733de7332142b551f9.png)
+
+![Highlighting a block of text that is already on the screen on foot on an isolated Wayland display (test demo)](../media/e3/e3657df9e50e854a8aec72409b68fea992fe0cdd22d9976f8069375d602767a0.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *set-clear-blink*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *bold*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *clear-then-reverse*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *demo*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
+- Test *demo*: The screen copy shows a space. Comparing pictures cannot tell whether that blank cell also carries bold or blinking text attributes.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/deccara-changes-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❔, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❔, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❔, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#bold` ✅, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ✅, `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ✅, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110720Z-0267`, single session with resets between cases, recorded 2026-12-19T11:07:20Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T182709Z-4471`, primary cold run of a paired acquisition, recorded 2026-12-22T18:27:09Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0b85994af6b60305274f307c3aeff5db60ac5e0b079409298add7074b4bac15f.
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: Readback: screen grid attributes unavailable: The style chart cannot show all attributes of a blank cell.; no route: needs one of :checksum, :grid-attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decrara-reverses-attributes"></a>
 
-## ❔ Flipping highlighting on and off over a block of text
+## ✅ (animation not verified) Flipping highlighting on and off over a block of text
 
 A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. It is a quick way to show a selection, and to undo the same flip later.
 
 **What you should see:** Rows 8 and 10 contain the same sentence, but row 10 has the reverse effect flipped: the outer words are highlighted and REVERSED WORDS is plain. On row 15, STEADY stays visible and BLINKING flashes on and off: blinking was first selected only for STEADY, then flipped over both words, turning it off on the first and on on the second.
 
-![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test demo)](../media/cc/cc4453777d8997ec0fa29d682a12caf57e879d08c8ba80e7b0456db53d4ce77a.gif)
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test demo)](../media/d1/d1692b4dc4f2042c2e4a7ae0c48a5ae6839dfb890f68421b3f4370435090081d.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test demo)](../media/01/01d9c05ce7e05f733c793f6af4af9357358b09e0426ff435fe4f71983ceab796.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test demo)](../media/e6/e621064c1f6f9a0c6aea1132285842e6e2f643dd4fef9a23762e70abf8e6097d.png)
 
-- Test *toggle-blink*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *toggle-bold*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *demo*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test demo)](../media/2f/2f3df99a815ae841b497266e1361468dc8ee06b006a185a398af18240b5b9eef.png)
+
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test demo)](../media/01/01d9c05ce7e05f733c793f6af4af9357358b09e0426ff435fe4f71983ceab796.png)
+
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test toggle-blink)](../media/a2/a215439689f7c45cdfe3947e5403012ffdf8b76a56149b1a1ba588b6a7cd20df.png)
+
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test toggle-blink)](../media/67/6773fd5a3e9f70eae1ad97578f43e2b931db9f0ef1719daaefe88cc16e2a6da6.png)
+
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test toggle-blink)](../media/bf/bf4e8f55c9a2955bf0126548c64ce27c94708c25f6a55af8a865bee1240b1154.png)
+
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test toggle-blink)](../media/dc/dc5fd455b7a6126b64b5abbbc53a8a11911cc82d0eabcb9daec1c2d2d28f2d00.png)
+
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test toggle-blink)](../media/a2/a215439689f7c45cdfe3947e5403012ffdf8b76a56149b1a1ba588b6a7cd20df.png)
+
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test toggle-bold)](../media/49/495c6640e63751904551b4398c4d1a439157aad39b7f00890d77f811ea798462.png)
+
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test toggle-bold)](../media/f1/f17886a38a889afdece89847f3d39bdf4042b216f7a2897e29259260984307c0.png)
+
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test toggle-bold)](../media/52/524d1a8319f86fd48146dc68c1d77000e416538bfe2858c206d5c2086892dda8.png)
+
+![Flipping highlighting on and off over a block of text on foot on an isolated Wayland display (test toggle-bold)](../media/49/495c6640e63751904551b4398c4d1a439157aad39b7f00890d77f811ea798462.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt420/rectangles/decrara-reverses-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#demo` ✅, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ✅, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110720Z-0267`, single session with resets between cases, recorded 2026-12-19T11:07:20Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T182709Z-4471`, primary cold run of a paired acquisition, recorded 2026-12-22T18:27:09Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0b85994af6b60305274f307c3aeff5db60ac5e0b079409298add7074b4bac15f.
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decsace-selects-rectangle-or-stream"></a>
 
-## ❔ Highlighting a rectangle or a run of text
+## ❌ Highlighting a rectangle or a run of text
 
 When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.
 
@@ -1443,28 +1492,49 @@ When a program highlights a block of text that is already on the screen, it can 
 
 ![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test demo)](../media/76/76f9c96af32e9cb2d3bbc3b417b188e97f3bcc63c7c97d35c7b4d18a783a0751.png)
 
-**Why this could not be scored**
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test demo)](../media/b4/b4af1dc4b691e13d3dc4600f5dbf23510bb7cce245d045b588437af91b686c84.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test demo)](../media/79/79ec888e586a191155d65d95e604cdbeb2be54076fa423df1f8195e16c2b6bb3.png)
 
-- Test *rectangle*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *stream*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *demo*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test demo)](../media/b4/b410e47c84274e94599218461fdd35e5a5297d0cffdbea71bf735b84c5a724a7.png)
+
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test demo)](../media/b4/b4af1dc4b691e13d3dc4600f5dbf23510bb7cce245d045b588437af91b686c84.png)
+
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test rectangle)](../media/fc/fcf464d7760f0afa1df35a6e580c2b8f5f4718e96fda9dc6f9da43999fce3797.png)
+
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test rectangle)](../media/36/365b4055c1c091b027aaad768117537ce725482201eefd1ed0d52da9c7f57caf.png)
+
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test rectangle)](../media/87/8700a8622c4dacbbc0b488cf99056c60cbf7ec96cb535fa838904ee90aca7dec.png)
+
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test rectangle)](../media/fc/fcf464d7760f0afa1df35a6e580c2b8f5f4718e96fda9dc6f9da43999fce3797.png)
+
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test stream)](../media/fc/fcf464d7760f0afa1df35a6e580c2b8f5f4718e96fda9dc6f9da43999fce3797.png)
+
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test stream)](../media/a2/a23146a9ccb259fc821614de7896a9807ee9f4234527ff14803e986ae91f33b0.png)
+
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test stream)](../media/09/09116a1baea155d57d91089f8b2e3712436f3fa65ff433e539df4305aaf2c6f0.png)
+
+![Highlighting a rectangle or a run of text on foot on an isolated Wayland display (test stream)](../media/fc/fcf464d7760f0afa1df35a6e580c2b8f5f4718e96fda9dc6f9da43999fce3797.png)
+
+**What went wrong**
+
+- Test *demo*: expected the cell at row 12, column 46 to hold “b”; the cell at row 12, column 46 held “b”
+- Test *stream*: expected the cell at row 5, column 8 to hold “H”; the cell at row 5, column 8 held “H”; expected the cell at row 6, column 2 to hold “B”; the cell at row 6, column 2 held “B”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decsace-selects-rectangle-or-stream/README.md)
 
-<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❌, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ✅, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110720Z-0267`, single session with resets between cases, recorded 2026-12-19T11:07:20Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T182709Z-4471`, primary cold run of a paired acquisition, recorded 2026-12-22T18:27:09Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0b85994af6b60305274f307c3aeff5db60ac5e0b079409298add7074b4bac15f.
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1654,8 +1724,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 41.5% (17/41) | 80.4% (41/51) | 51 | 17 | 19 | 0 | 5 | 10 | 0 | 0 |
-| dec-vt420 (own) | 18.5% (5/27) | 75% (27/36) | 36 | 5 | 17 | 0 | 5 | 9 | 0 | 0 |
+| dec-vt420 | 41.9% (18/43) | 84.3% (43/51) | 51 | 18 | 20 | 0 | 5 | 8 | 0 | 0 |
+| dec-vt420 (own) | 20.7% (6/29) | 80.6% (29/36) | 36 | 6 | 18 | 0 | 5 | 7 | 0 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1669,8 +1739,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | 91.7% (11/12) | 100% (12/12) | 12 | 11 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (1/3, n<10) | 100% (3/3) | 3 | 1 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | 19.2% (5/26) | 76.5% (26/34) | 34 | 5 | 16 | 0 | 5 | 8 | 0 | 0 |
-| cumulative L1–L4 | 41.5% (17/41) | 80.4% (41/51) | 51 | 17 | 19 | 0 | 5 | 10 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | 21.4% (6/28) | 82.4% (28/34) | 34 | 6 | 17 | 0 | 5 | 6 | 0 | 0 |
+| cumulative L1–L4 | 41.9% (18/43) | 84.3% (43/51) | 51 | 18 | 20 | 0 | 5 | 8 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1699,6 +1769,42 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T182709Z-4471`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own formatted screen copy: `(:calibrated :terminal :foot :attributes (:bold :underline :blink :reverse))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- Foot supplied the characters through pipe-visible. A temporary grey background makes dimming visible on reversed cells. For each printed letter, the reader requires an exact match in both blink phases against all 16 combinations of bold, underline, reverse and blink. The original picture, text and cursor must return.
+- Run `2026-12-22T181946Z-cc5d`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own formatted screen copy: `(:calibrated :terminal :foot :attributes (:bold :underline :blink :reverse))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- Foot supplied the characters through pipe-visible. A temporary grey background makes dimming visible on reversed cells. For each printed letter, the reader requires an exact match in both blink phases against all 16 combinations of bold, underline, reverse and blink. The original picture, text and cursor must return.
 - Run `2026-12-22T145251Z-25b1`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
@@ -1847,7 +1953,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T110720Z-0267`: single session with resets between cases · no level limit · 15 behaviours
+- Run `2026-12-19T110720Z-0267`: single session with resets between cases · no level limit · 12 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`

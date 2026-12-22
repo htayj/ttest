@@ -2,7 +2,7 @@
 
 st running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 69 behaviours: 49 pass, 9 fail, 11 unobservable. 29 more were measured only in part and are not counted. Of the unobservable ones: 5 blocked by another check, 6 not checked yet.
+The newest results counted 69 behaviours: 54 pass, 9 fail, 6 unobservable. 29 more were measured only in part and are not counted. Of the unobservable ones: 5 blocked by another check, 1 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 60 awaiting re-verification; 7 draft.</sub>
 
@@ -43,11 +43,11 @@ This card covers 69 of the 109 behaviours in [st (suckless simple terminal)](../
 | ✅ pass | [Asking the terminal whether it is working](#ecma-48-reports-dsr-five-answered-with-status) | A program can ask the terminal whether it is in working order, and the terminal answers with a short coded reply, normally meaning "ready, nothing wrong". |
 | ✅ pass | [Going to the start of the next row in one step](#ecma-48-scroll-nel-moves-to-start-of-next-line) | A program can move the cursor to the start of the next row with a single code, doing the work of a carriage return and a line feed together. |
 | ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
-| ❔ not checked yet | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
+| ✅ pass | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
+| ✅ pass | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again. |
+| ✅ pass (animation not verified) | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
+| ✅ pass | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back. |
+| ✅ pass (animation not verified) | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 | ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
 | ✅ pass | [Removing one tab stop with the short form](#ecma-48-tabs-tbc-no-parameter-means-zero) | When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. |
@@ -267,9 +267,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T075916Z-01f1`, primary cold run of a paired acquisition, recorded 2026-12-20T07:59:16Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 72776cb61150c0da2f7c4738afa30890d3b2f896d847ac1fa51c86a3fb27fc36.
+- Run `2026-12-22T183903Z-0a5a`, primary cold run of a paired acquisition, recorded 2026-12-22T18:39:03Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 29bd00ffddd5d738550956d7087017d97d28341a5a3013d7b6d6bd78d27e0380.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -752,9 +752,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T221357Z-3c54`, primary cold run of a paired acquisition, recorded 2026-12-20T22:13:57Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4505fb9176a52a68324312f6b588e14473ad32ef36276d7298e91d9c17701f3d.
+- Run `2026-12-22T183903Z-0a5a`, primary cold run of a paired acquisition, recorded 2026-12-22T18:39:03Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 29bd00ffddd5d738550956d7087017d97d28341a5a3013d7b6d6bd78d27e0380.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -869,176 +869,262 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-sgr-sgr-one-selects-bold"></a>
 
-## ❔ Bold text
+## ✅ Bold text
 
 A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. Programs use it for headings, warnings and the names of things you should notice.
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on st in an isolated X11 window (test demo)](../media/7e/7edfb91b29f4bc93c0202c1d3a085a4103b82311d09246d9c40ecc4b8b18e8d2.png)
+![Bold text on st in an isolated X11 window (test demo)](../media/da/da06872962df5b848653e92454389e5b662c0f268d9472b46e05b6706a78a5cf.png)
 
-**Why this could not be scored**
+![Bold text on st in an isolated X11 window (test demo)](../media/8b/8bb593abe68ef4f8604bbfa5171c9048aad18f148d6a3e14b2d864499784f5c4.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Bold text on st in an isolated X11 window (test demo)](../media/0e/0eebdfb6fc63449317a6342346d5426472774863c926068db82220e87ffeb85d.png)
 
-- Test *sets-bold*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+![Bold text on st in an isolated X11 window (test demo)](../media/0e/0eebdfb6fc63449317a6342346d5426472774863c926068db82220e87ffeb85d.png)
+
+![Bold text on st in an isolated X11 window (test demo)](../media/21/219f9447966392a3775b3b30c92a236b2ec1e96a6440e3b972f3562724687699.png)
+
+![Bold text on st in an isolated X11 window (test demo)](../media/8b/8bb593abe68ef4f8604bbfa5171c9048aad18f148d6a3e14b2d864499784f5c4.png)
+
+![Bold text on st in an isolated X11 window (test sets-bold)](../media/46/4639668d33a4a23173b845946dae99d0195bdbbb12c7468c83321994b093c5cc.png)
+
+![Bold text on st in an isolated X11 window (test sets-bold)](../media/89/89498ebc1d10111d65d5db113149c9ccc7b587ea84c4da0b098799f66c8f18c3.png)
+
+![Bold text on st in an isolated X11 window (test sets-bold)](../media/89/89498ebc1d10111d65d5db113149c9ccc7b587ea84c4da0b098799f66c8f18c3.png)
+
+![Bold text on st in an isolated X11 window (test sets-bold)](../media/89/89498ebc1d10111d65d5db113149c9ccc7b587ea84c4da0b098799f66c8f18c3.png)
+
+![Bold text on st in an isolated X11 window (test sets-bold)](../media/01/01c8d4ab769e23a6745a423e3c4a25b693b4484c6ee4cb9af649ac70b0f02e19.png)
+
+![Bold text on st in an isolated X11 window (test sets-bold)](../media/46/4639668d33a4a23173b845946dae99d0195bdbbb12c7468c83321994b093c5cc.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
-<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ❔, `ecma-48/sgr/sgr-one-selects-bold#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#demo` ✅, `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T183903Z-0a5a`, primary cold run of a paired acquisition, recorded 2026-12-22T18:39:03Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 29bd00ffddd5d738550956d7087017d97d28341a5a3013d7b6d6bd78d27e0380.
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-four-selects-underline"></a>
 
-## ❔ Underlined text
+## ✅ Underlined text
 
 A program can switch on underlining for whatever it writes next, until it switches it off again. Programs use it to mark links, file names and the current choice in a menu.
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on st in an isolated X11 window (test demo)](../media/35/359b59e17d900e05cbd1c65528ee0067bf79b9cc3319d2bf772b17c0cdd05c7a.png)
+![Underlined text on st in an isolated X11 window (test demo)](../media/ed/ed4132a3dbc776e9387eac3a8a25e8db29e80e5d45b388ad459ac69a7a8ff230.png)
 
-**Why this could not be scored**
+![Underlined text on st in an isolated X11 window (test demo)](../media/01/01f2b80c9f15d9625de608d4f5a1329bda17c61300a68734fd663d8285e930e8.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Underlined text on st in an isolated X11 window (test demo)](../media/23/235d2156ad0ffe651bc2b1b0a821fd26baa2bb26f224cfafcc185278574579bf.png)
 
-- Test *sets-underline*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+![Underlined text on st in an isolated X11 window (test demo)](../media/23/235d2156ad0ffe651bc2b1b0a821fd26baa2bb26f224cfafcc185278574579bf.png)
+
+![Underlined text on st in an isolated X11 window (test demo)](../media/8a/8a0701dc23154e8b8f8d8f8f166ad4a50f8b7a29813f292f447b5cb14dbfaadd.png)
+
+![Underlined text on st in an isolated X11 window (test demo)](../media/01/01f2b80c9f15d9625de608d4f5a1329bda17c61300a68734fd663d8285e930e8.png)
+
+![Underlined text on st in an isolated X11 window (test sets-underline)](../media/c5/c570bbce4446e276f9498239776fd0e1cc48dc91f4b38526cb9d8b0bd64ed344.png)
+
+![Underlined text on st in an isolated X11 window (test sets-underline)](../media/5d/5d14a50d5737380f18a7c6e56268eee01f5b1559fd04f9b03bd8b3ff19d230ac.png)
+
+![Underlined text on st in an isolated X11 window (test sets-underline)](../media/5d/5d14a50d5737380f18a7c6e56268eee01f5b1559fd04f9b03bd8b3ff19d230ac.png)
+
+![Underlined text on st in an isolated X11 window (test sets-underline)](../media/0f/0fe1ee35681e8a1212944007b1cc10e5f3a79b20b831d04ac46a475293a46c38.png)
+
+![Underlined text on st in an isolated X11 window (test sets-underline)](../media/c5/c570bbce4446e276f9498239776fd0e1cc48dc91f4b38526cb9d8b0bd64ed344.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
-<sub>`ecma-48/sgr/sgr-four-selects-underline` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ❔, `ecma-48/sgr/sgr-four-selects-underline#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-four-selects-underline` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-four-selects-underline#demo` ✅, `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T183903Z-0a5a`, primary cold run of a paired acquisition, recorded 2026-12-22T18:39:03Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 29bd00ffddd5d738550956d7087017d97d28341a5a3013d7b6d6bd78d27e0380.
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-five-selects-blink"></a>
 
-## ❔ Blinking text
+## ✅ (animation not verified) Blinking text
 
 A program can make whatever it writes next blink, until it switches blinking off again. It is used sparingly for alarms and urgent messages.
 
 **What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
-![Blinking text on st in an isolated X11 window (test demo)](../media/26/2610e541fa3a348b1d529ae51760fa637131372774ed0ae89b32a8de23f0d18b.gif)
+![Blinking text on st in an isolated X11 window (test demo)](../media/51/51780ba832d0d99151f498a8def6d3919339f4d70f2fa3a79ff41b35a1293fd5.gif)
 
-*Change seen during 4.0 seconds (target region).*
+*Change seen during 4.1 seconds (target region).*
 
-**Why this could not be scored**
+![Blinking text on st in an isolated X11 window (test demo)](../media/80/80c92d71d66c0155d09a4799538ffe4e92ecaa622d71dffbf84efc422fcaba7f.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Blinking text on st in an isolated X11 window (test demo)](../media/99/99f30a8e4c7c67f283f0aedae2fd9030cd9b63abe8d18f3538a365cb79d507b8.png)
 
-- Test *sets-blink*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+![Blinking text on st in an isolated X11 window (test demo)](../media/99/99f30a8e4c7c67f283f0aedae2fd9030cd9b63abe8d18f3538a365cb79d507b8.png)
+
+![Blinking text on st in an isolated X11 window (test demo)](../media/6b/6b80ca9cb951666cc87bbf6b16f7360b9e4e03e0a519b08c76faa3bdbdb9c559.png)
+
+![Blinking text on st in an isolated X11 window (test demo)](../media/80/80c92d71d66c0155d09a4799538ffe4e92ecaa622d71dffbf84efc422fcaba7f.png)
+
+![Blinking text on st in an isolated X11 window (test sets-blink)](../media/fe/fef26ec8c48450da747547dbdaa300655dbc3042d795ae0885c94935305195e6.png)
+
+![Blinking text on st in an isolated X11 window (test sets-blink)](../media/23/2383a70aa995060f9d0918a603768a047bdad39a0eef30176cc65cb632178a57.png)
+
+![Blinking text on st in an isolated X11 window (test sets-blink)](../media/23/2383a70aa995060f9d0918a603768a047bdad39a0eef30176cc65cb632178a57.png)
+
+![Blinking text on st in an isolated X11 window (test sets-blink)](../media/ef/ef103e8bfec1a0020b80642cdbb463c58f542a431ea97b3a73ce28dbea8e9c90.png)
+
+![Blinking text on st in an isolated X11 window (test sets-blink)](../media/fe/fef26ec8c48450da747547dbdaa300655dbc3042d795ae0885c94935305195e6.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
 
-<sub>`ecma-48/sgr/sgr-five-selects-blink` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ❔, `ecma-48/sgr/sgr-five-selects-blink#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-five-selects-blink` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-five-selects-blink#demo` ✅, `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T183903Z-0a5a`, primary cold run of a paired acquisition, recorded 2026-12-22T18:39:03Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 29bd00ffddd5d738550956d7087017d97d28341a5a3013d7b6d6bd78d27e0380.
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-seven-selects-negative-image"></a>
 
-## ❔ Reverse-video text
+## ✅ Reverse-video text
 
 A program can swap the text and background colours for whatever it writes next, until it switches back. Menus, status bars and selected items are usually drawn this way so they stand out as a solid block.
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on st in an isolated X11 window (test demo)](../media/fc/fc8f526660bb2acc817084990f81ed15f998f3a004f354bdd65bfe139098c4ea.png)
+![Reverse-video text on st in an isolated X11 window (test demo)](../media/ae/ae3e6720938c55599cfa4c97bbdf6a3265f93f230ebefae535ca375e0bbbccf9.png)
 
-**Why this could not be scored**
+![Reverse-video text on st in an isolated X11 window (test demo)](../media/cb/cb182e46b729449e11d3aba9da9cc5922f5671ef9c85fa782c766f1033e71e66.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Reverse-video text on st in an isolated X11 window (test demo)](../media/ab/abac50d48f535ecbde24934db45c2b7db06ce7f81fa9dfc6de9d38402b6dd189.png)
 
-- Test *sets-negative-image*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+![Reverse-video text on st in an isolated X11 window (test demo)](../media/ab/abac50d48f535ecbde24934db45c2b7db06ce7f81fa9dfc6de9d38402b6dd189.png)
+
+![Reverse-video text on st in an isolated X11 window (test demo)](../media/a1/a190e10bfc2f1fb2bc207520f2f2a6e2fba0c62419347182e23d01e4959e4853.png)
+
+![Reverse-video text on st in an isolated X11 window (test demo)](../media/cb/cb182e46b729449e11d3aba9da9cc5922f5671ef9c85fa782c766f1033e71e66.png)
+
+![Reverse-video text on st in an isolated X11 window (test sets-negative-image)](../media/7a/7acb2d2ede4cd2332e08a09ee0df411aa18cbe47dcd2b7ff9fe3b96634d24ad3.png)
+
+![Reverse-video text on st in an isolated X11 window (test sets-negative-image)](../media/99/991db0cc51034237d870ea40ba8274beaad37ac60e7c8315a5d5ee729bcf0ff5.png)
+
+![Reverse-video text on st in an isolated X11 window (test sets-negative-image)](../media/99/991db0cc51034237d870ea40ba8274beaad37ac60e7c8315a5d5ee729bcf0ff5.png)
+
+![Reverse-video text on st in an isolated X11 window (test sets-negative-image)](../media/cf/cf666866b78fd9587e12c201f835820b974c91f14f5f78ef9aa36151746e0610.png)
+
+![Reverse-video text on st in an isolated X11 window (test sets-negative-image)](../media/7a/7acb2d2ede4cd2332e08a09ee0df411aa18cbe47dcd2b7ff9fe3b96634d24ad3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
-<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ❔, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ✅, `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T183903Z-0a5a`, primary cold run of a paired acquisition, recorded 2026-12-22T18:39:03Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 29bd00ffddd5d738550956d7087017d97d28341a5a3013d7b6d6bd78d27e0380.
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-zero-cancels-all-renditions"></a>
 
-## ❔ Switching all text styles off at once
+## ✅ (animation not verified) Switching all text styles off at once
 
 A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. Nearly every program that uses styled text sends it after each styled word, so a terminal that misses it leaves everything after highlighted.
 
 **What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
-![Switching all text styles off at once on st in an isolated X11 window (test demo)](../media/f4/f415790d7c05eefc8195f5eb59139f647458c1b3794a31990e19a7a0530efba1.gif)
+![Switching all text styles off at once on st in an isolated X11 window (test demo)](../media/82/82404f095d22f8b80f31e4fbb7462785f0bed320330c7f12822abb1b40d73f28.gif)
 
-*No change seen during 4.0 seconds (target region).*
+*No change seen during 4.1 seconds (target region).*
 
-**Why this could not be scored**
+![Switching all text styles off at once on st in an isolated X11 window (test demo)](../media/99/994b2f1fcf4da9425782dc31339e47adbfa62214712ec1368b84327f7315a94e.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Switching all text styles off at once on st in an isolated X11 window (test demo)](../media/23/23a2580ec2fc9f163b1ad774b8eaceab056433f8d71b4b3a0c5f1fefda34efb9.png)
 
-- Test *zero-parameter*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *no-parameter*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+![Switching all text styles off at once on st in an isolated X11 window (test demo)](../media/23/23a2580ec2fc9f163b1ad774b8eaceab056433f8d71b4b3a0c5f1fefda34efb9.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test demo)](../media/23/233c89fa0354b8b5c6d086350408ccbae1bcc6265587c8d4cf6649aa872df54b.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test demo)](../media/99/994b2f1fcf4da9425782dc31339e47adbfa62214712ec1368b84327f7315a94e.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test no-parameter)](../media/5d/5d3ce48f6c535fedf58c8e682cdb45515eb1ec6bd3d50ec2c45e66c812dd9be9.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test no-parameter)](../media/3e/3ec4383554802552d8d6abe0771f88cd98b905ae70933e92e1f3d580e6889942.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test no-parameter)](../media/3e/3ec4383554802552d8d6abe0771f88cd98b905ae70933e92e1f3d580e6889942.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test no-parameter)](../media/fa/fa249c93b602f70406352427f87c47862876d551aba5918b938c15acb4d2fbbe.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test no-parameter)](../media/5d/5d3ce48f6c535fedf58c8e682cdb45515eb1ec6bd3d50ec2c45e66c812dd9be9.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test zero-parameter)](../media/5d/5d3ce48f6c535fedf58c8e682cdb45515eb1ec6bd3d50ec2c45e66c812dd9be9.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test zero-parameter)](../media/28/2817d7578dea30d842d8b22a93f2ccdac84079661e4cf9b54884328dff32787c.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test zero-parameter)](../media/28/2817d7578dea30d842d8b22a93f2ccdac84079661e4cf9b54884328dff32787c.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test zero-parameter)](../media/76/768f62549f45195f743789f64af16f4b1e7fce1de8917ee25c3bb1afecd2c721.png)
+
+![Switching all text styles off at once on st in an isolated X11 window (test zero-parameter)](../media/5d/5d3ce48f6c535fedf58c8e682cdb45515eb1ec6bd3d50ec2c45e66c812dd9be9.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
-<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ❔, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ❔, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T211226Z-b873`, primary cold run of a paired acquisition, recorded 2026-11-16T21:12:26Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment b82584715e6d6505dbb0af701d5dc7bfd89159b4bbb0f64e377cf8b7848f8dc5.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T183903Z-0a5a`, primary cold run of a paired acquisition, recorded 2026-12-22T18:39:03Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 29bd00ffddd5d738550956d7087017d97d28341a5a3013d7b6d6bd78d27e0380.
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2980,11 +3066,11 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| st | 84.5% (49/58) | 84.1% (58/69) | 69 | 49 | 9 | 0 | 0 | 11 | 0 | 0 |
+| st | 85.7% (54/63) | 91.3% (63/69) | 69 | 54 | 9 | 0 | 0 | 6 | 0 | 0 |
 | st (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | 69.2% (9/13) | 100% (13/13) | 13 | 9 | 4 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | 64.3% (9/14) | 70% (14/20) | 20 | 9 | 5 | 0 | 0 | 6 | 0 | 0 |
-| ecma-48 (own) | 100% (31/31) | 86.1% (31/36) | 36 | 31 | 0 | 0 | 0 | 5 | 0 | 0 |
+| ecma-48 (own) | 100% (36/36) | 100% (36/36) | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -3003,6 +3089,42 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T183903Z-0a5a`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-22T182417Z-7240`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-21T064909Z-9489`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
@@ -3023,7 +3145,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - To check the screen independently while testing the printer, ttest records each printable ASCII character on that terminal. Every cell must match its reference in two stable pictures. The separate printer sink records the printed bytes.
-- Run `2026-12-20T221357Z-3c54`: primary cold run of a paired acquisition · no level limit · 25 behaviours
+- Run `2026-12-20T221357Z-3c54`: primary cold run of a paired acquisition · no level limit · 24 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -3059,7 +3181,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-20T075916Z-01f1`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-12-20T075916Z-01f1`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -3225,7 +3347,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T211226Z-b873`: primary cold run of a paired acquisition · no level limit · 33 behaviours
+- Run `2026-11-16T211226Z-b873`: primary cold run of a paired acquisition · no level limit · 28 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

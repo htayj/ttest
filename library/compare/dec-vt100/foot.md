@@ -1,8 +1,8 @@
 # foot · VT100
 
-**227 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/dec-vt100.card.md)
+**234 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/dec-vt100.card.md)
 
-[56 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [16 inconclusive](#tests-inconclusive) · [24 blocked](#tests-blocked) · [227 passed](#tests-passed)
+[56 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [9 inconclusive](#tests-inconclusive) · [24 blocked](#tests-blocked) · [234 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -84,13 +84,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (16)
+## Inconclusive (9)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-8dc3bba7c688"></a>[Saving and restoring the text style](../../dec-vt100/cursor/decsc-saves-graphic-rendition/README.md) | [`restores-blink`](_tests-1.md#c-8dc3bba7c688) | Inconclusive · No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style. | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-cursor-decsc-saves-graphic-rendition) |
-| <a id="t-97e22dd8c38a"></a>[Saving and restoring the text style](../../dec-vt100/cursor/decsc-saves-graphic-rendition/README.md) | [`restores-reverse`](_tests-1.md#c-97e22dd8c38a) | Inconclusive · No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style. | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-cursor-decsc-saves-graphic-rendition) |
-| <a id="t-6c938904e8e5"></a>[Saving and restoring the text style](../../dec-vt100/cursor/decsc-saves-graphic-rendition/README.md) | [`restores-plain`](_tests-1.md#c-6c938904e8e5) | Inconclusive · No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style. | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-cursor-decsc-saves-graphic-rendition) |
 | <a id="t-fc432a6c2772"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`glyph`](_tests-1.md#c-fc432a6c2772) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | VT100 `2026-12-19T150453Z-3619` |
 | <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-1.md#c-cae22d2bc8ff) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | VT100 `2026-12-19T150453Z-3619` |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/foot/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
@@ -98,10 +95,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/foot/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/foot/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/foot/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-| <a id="t-5dde64890321"></a>[Text styles add up](../../dec-vt100/sgr/sgr-attributes-combine/README.md) | [`one-sgr`](_tests-1.md#c-5dde64890321) | Inconclusive · No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style. | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-sgr-attributes-combine) |
-| <a id="t-80ba2723787c"></a>[Text styles add up](../../dec-vt100/sgr/sgr-attributes-combine/README.md) | [`separate-sgrs`](_tests-1.md#c-80ba2723787c) | Inconclusive · No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style. | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-sgr-attributes-combine) |
-| <a id="t-aa7401041aa3"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cup`](_tests-1.md#c-aa7401041aa3) | Inconclusive · No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style. | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
-| <a id="t-abb7df19730f"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cr-lf`](_tests-1.md#c-abb7df19730f) | Inconclusive · No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style. | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-1.md#c-2a338987290e) | Inconclusive · No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style. | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-1.md#c-182fe5919590) | Inconclusive · No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style. | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 
@@ -138,7 +131,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (227)
+## Passed (234)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -180,6 +173,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-b98a0ad5f2f9"></a>[Saving and restoring the cursor position](../../dec-vt100/cursor/decsc-saves-cursor-position/README.md) | [`restores-position`](_tests-1.md#c-b98a0ad5f2f9) | Passed | [VT220](../../../results/foot/dec-vt220.card.md#dec-vt100-cursor-decsc-saves-cursor-position) |
 | <a id="t-12ce257e0569"></a>[Saving and restoring the cursor position](../../dec-vt100/cursor/decsc-saves-cursor-position/README.md) | [`after-writing`](_tests-1.md#c-12ce257e0569) | Passed | [VT220](../../../results/foot/dec-vt220.card.md#dec-vt100-cursor-decsc-saves-cursor-position) |
 | <a id="t-3d1c610e7021"></a>[Saving and restoring the cursor position](../../dec-vt100/cursor/decsc-saves-cursor-position/README.md) | [`demo`](_tests-1.md#c-3d1c610e7021) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-cursor-decsc-saves-cursor-position) |
+| <a id="t-8dc3bba7c688"></a>[Saving and restoring the text style](../../dec-vt100/cursor/decsc-saves-graphic-rendition/README.md) | [`restores-blink`](_tests-1.md#c-8dc3bba7c688) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-cursor-decsc-saves-graphic-rendition) |
+| <a id="t-97e22dd8c38a"></a>[Saving and restoring the text style](../../dec-vt100/cursor/decsc-saves-graphic-rendition/README.md) | [`restores-reverse`](_tests-1.md#c-97e22dd8c38a) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-cursor-decsc-saves-graphic-rendition) |
+| <a id="t-6c938904e8e5"></a>[Saving and restoring the text style](../../dec-vt100/cursor/decsc-saves-graphic-rendition/README.md) | [`restores-plain`](_tests-1.md#c-6c938904e8e5) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-cursor-decsc-saves-graphic-rendition) |
 | <a id="t-05af67cb2a92"></a>[Saving and restoring the text style](../../dec-vt100/cursor/decsc-saves-graphic-rendition/README.md) | [`demo`](_tests-1.md#c-05af67cb2a92) | Passed · The available checks passed. The screen contents could not be checked. | [VT100](../../../results/foot/dec-vt100.card.md#dec-vt100-cursor-decsc-saves-graphic-rendition) |
 | <a id="t-489c499c41b2"></a>[Saving and restoring the character set](../../dec-vt100/cursor/decsc-saves-character-set/README.md) | [`restores-line-drawing`](_tests-1.md#c-489c499c41b2) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-cursor-decsc-saves-character-set) |
 | <a id="t-5a629cd6ef9c"></a>[Saving and restoring the character set](../../dec-vt100/cursor/decsc-saves-character-set/README.md) | [`restores-ascii`](_tests-1.md#c-5a629cd6ef9c) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-cursor-decsc-saves-character-set) |
@@ -246,7 +242,11 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-523a90bce496"></a>[Outside the scrolling region nothing scrolls](../../dec-vt100/scroll/index-outside-region-never-scrolls/README.md) | [`ind-below-region`](_tests-1.md#c-523a90bce496) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-scroll-index-outside-region-never-scrolls) |
 | <a id="t-27fcbcf9dc4d"></a>[Outside the scrolling region nothing scrolls](../../dec-vt100/scroll/index-outside-region-never-scrolls/README.md) | [`ri-above-region`](_tests-1.md#c-27fcbcf9dc4d) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-scroll-index-outside-region-never-scrolls) |
 | <a id="t-3efa2bbe04a4"></a>[Outside the scrolling region nothing scrolls](../../dec-vt100/scroll/index-outside-region-never-scrolls/README.md) | [`demo`](_tests-1.md#c-3efa2bbe04a4) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-scroll-index-outside-region-never-scrolls) |
+| <a id="t-5dde64890321"></a>[Text styles add up](../../dec-vt100/sgr/sgr-attributes-combine/README.md) | [`one-sgr`](_tests-1.md#c-5dde64890321) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-sgr-attributes-combine) |
+| <a id="t-80ba2723787c"></a>[Text styles add up](../../dec-vt100/sgr/sgr-attributes-combine/README.md) | [`separate-sgrs`](_tests-1.md#c-80ba2723787c) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-sgr-attributes-combine) |
 | <a id="t-4722407fa12e"></a>[Text styles add up](../../dec-vt100/sgr/sgr-attributes-combine/README.md) | [`demo`](_tests-1.md#c-4722407fa12e) | Passed · The available checks passed. The screen contents could not be checked. | [VT100](../../../results/foot/dec-vt100.card.md#dec-vt100-sgr-sgr-attributes-combine) |
+| <a id="t-aa7401041aa3"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cup`](_tests-1.md#c-aa7401041aa3) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
+| <a id="t-abb7df19730f"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cr-lf`](_tests-1.md#c-abb7df19730f) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-c99f99c90cfd"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`demo`](_tests-1.md#c-c99f99c90cfd) | Passed · The available checks passed. The screen contents could not be checked. | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-2e45fb99e705"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`demo`](_tests-1.md#c-2e45fb99e705) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-89a8b1fcf2df"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`no-stops`](_tests-1.md#c-89a8b1fcf2df) | Passed | [VT102](../../../results/foot/dec-vt102.card.md#dec-vt100-tabs-ht-stops-at-last-column) |

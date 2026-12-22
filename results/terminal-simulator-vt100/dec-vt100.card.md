@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 107 behaviours: 79 pass, 3 fail, 25 unobservable. Of the unobservable ones: 25 not checked yet.
+The newest results recorded outcomes for 107 behaviours: 81 pass, 4 fail, 22 unobservable. Of the unobservable ones: 22 not checked yet.
 
 <sub>Verification of the rules themselves: 25 verified; 8 verified-provisional; 62 awaiting re-verification; 12 draft.</sub>
 
@@ -76,7 +76,7 @@ This card covers 107 of the 111 behaviours in [DEC VT100 (strict; AVO optional)]
 | ✅ pass | [Backspace in the first column stays put](#dec-vt100-cursor-bs-stops-at-left-margin) | Backspace moves the cursor one place to the left. |
 | ✅ pass | [Vertical tab and form feed act as a line feed](#dec-vt100-cursor-vt-and-ff-act-as-line-feed) | Two old printer controls, vertical tab and form feed, mean "skip to the next marked line" and "start a new page" on a printer. |
 | ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
-| ❔ not checked yet | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
+| ❌ fail | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. |
 | ✅ pass | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. |
 | ✅ pass | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
 | ✅ pass | [Erasing part of the screen leaves the cursor where it is](#dec-vt100-erase-ed-leaves-cursor-in-place) | A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. |
@@ -116,8 +116,8 @@ This card covers 107 of the 111 behaviours in [DEC VT100 (strict; AVO optional)]
 | ✅ pass | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. |
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
 | ❌ fail | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
-| ❔ not checked yet | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
-| ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
+| ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
+| ✅ pass | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
 | ❌ fail | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
@@ -580,9 +580,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T164443Z-bcbb`, primary cold run of a paired acquisition, recorded 2026-12-22T16:44:43Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment ab18acebe875cb778bdf5a5eb60847f76c783bb809350f7c474ee9e90e01db98.
+- Run `2026-12-22T174936Z-3556`, primary cold run of a paired acquisition, recorded 2026-12-22T17:49:36Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment b2054469e497e57f1b5adcf920e5ce0d02177a00964d3f22a4907a19c8cbcee5.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1831,36 +1831,40 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-cursor-decsc-saves-graphic-rendition"></a>
 
-## ❔ Saving and restoring the text style
+## ❌ Saving and restoring the text style
 
 Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. A program can therefore draw something in a different style elsewhere and return without having to remember how it was writing before.
 
 **What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
 
+Screen measurements for test restores-blink <img src="../media/45/45b16624d1707475355b4a31cf94cc2c2f4fe8485971b3717eb56b126d785461.png" alt="VT100 character reference" width="240"> <img src="../media/45/45b16624d1707475355b4a31cf94cc2c2f4fe8485971b3717eb56b126d785461.png" alt="VT100 character reference" width="240"> <img src="../media/ce/ce3cc6757a14da8bee1477c0783891210e98922e9d115e3e44200c0c4df8bca0.png" alt="VT100 character reference" width="240"> <img src="../media/45/45b16624d1707475355b4a31cf94cc2c2f4fe8485971b3717eb56b126d785461.png" alt="VT100 character reference" width="240"> <img src="../media/45/45b16624d1707475355b4a31cf94cc2c2f4fe8485971b3717eb56b126d785461.png" alt="VT100 character reference" width="240"> <img src="../media/ce/ce3cc6757a14da8bee1477c0783891210e98922e9d115e3e44200c0c4df8bca0.png" alt="VT100 character reference" width="240"> <img src="../media/74/74a36dabd6d381b76080eda40f9ce182bdbd12dc4649909ede1392c3d3b39478.png" alt="VT100 cursor blink" width="240"> <img src="../media/74/74a36dabd6d381b76080eda40f9ce182bdbd12dc4649909ede1392c3d3b39478.png" alt="VT100 cursor blink" width="240"> <img src="../media/04/046360cbf51c39eea8ea6f81678e5708b3762a50c13fb876402469a55b1e2b9f.png" alt="VT100 cursor blink" width="240"> <img src="../media/74/74a36dabd6d381b76080eda40f9ce182bdbd12dc4649909ede1392c3d3b39478.png" alt="VT100 cursor blink" width="240"> <img src="../media/74/74a36dabd6d381b76080eda40f9ce182bdbd12dc4649909ede1392c3d3b39478.png" alt="VT100 cursor blink" width="240"> <img src="../media/04/046360cbf51c39eea8ea6f81678e5708b3762a50c13fb876402469a55b1e2b9f.png" alt="VT100 cursor blink" width="240"> <img src="../media/31/3126f626395d90a8fcd21d6db40567469e8ea5503430ccebf823d59bfe7fbdf7.png" alt="VT100 cursor blink" width="240"> <img src="../media/31/3126f626395d90a8fcd21d6db40567469e8ea5503430ccebf823d59bfe7fbdf7.png" alt="VT100 cursor blink" width="240"> <img src="../media/04/046360cbf51c39eea8ea6f81678e5708b3762a50c13fb876402469a55b1e2b9f.png" alt="VT100 cursor blink" width="240"> <img src="../media/31/3126f626395d90a8fcd21d6db40567469e8ea5503430ccebf823d59bfe7fbdf7.png" alt="VT100 cursor blink" width="240"> <img src="../media/31/3126f626395d90a8fcd21d6db40567469e8ea5503430ccebf823d59bfe7fbdf7.png" alt="VT100 cursor blink" width="240"> <img src="../media/04/046360cbf51c39eea8ea6f81678e5708b3762a50c13fb876402469a55b1e2b9f.png" alt="VT100 cursor blink" width="240">
+
+Screen measurements for test restores-plain <img src="../media/27/272d0a20d869efc0309dca90be4ae41c32d8839930e440f4a37bdce116f794a1.png" alt="VT100 character reference" width="240"> <img src="../media/27/272d0a20d869efc0309dca90be4ae41c32d8839930e440f4a37bdce116f794a1.png" alt="VT100 character reference" width="240"> <img src="../media/59/596b83e57bd082864fbcdfe3f9b52d99857ae0f144b73c6a42228fd38d147a63.png" alt="VT100 character reference" width="240"> <img src="../media/27/272d0a20d869efc0309dca90be4ae41c32d8839930e440f4a37bdce116f794a1.png" alt="VT100 character reference" width="240"> <img src="../media/27/272d0a20d869efc0309dca90be4ae41c32d8839930e440f4a37bdce116f794a1.png" alt="VT100 character reference" width="240"> <img src="../media/59/596b83e57bd082864fbcdfe3f9b52d99857ae0f144b73c6a42228fd38d147a63.png" alt="VT100 character reference" width="240"> <img src="../media/73/7368bbbdc46ddfe7a202cbbe6df3f1e60f3627a4337fc9fc51750fbf77dbebbe.png" alt="VT100 cursor blink" width="240"> <img src="../media/73/7368bbbdc46ddfe7a202cbbe6df3f1e60f3627a4337fc9fc51750fbf77dbebbe.png" alt="VT100 cursor blink" width="240"> <img src="../media/2b/2bbe5d9481b6795453026b54b69dc64cd3e1e392a820e36a31eb2a940bf639af.png" alt="VT100 cursor blink" width="240"> <img src="../media/73/7368bbbdc46ddfe7a202cbbe6df3f1e60f3627a4337fc9fc51750fbf77dbebbe.png" alt="VT100 cursor blink" width="240"> <img src="../media/73/7368bbbdc46ddfe7a202cbbe6df3f1e60f3627a4337fc9fc51750fbf77dbebbe.png" alt="VT100 cursor blink" width="240"> <img src="../media/2b/2bbe5d9481b6795453026b54b69dc64cd3e1e392a820e36a31eb2a940bf639af.png" alt="VT100 cursor blink" width="240"> <img src="../media/2a/2aa76bb807239223c5a5604aeeea019e1ece777a6730bbdc9be9544e39d95d55.png" alt="VT100 cursor blink" width="240"> <img src="../media/2a/2aa76bb807239223c5a5604aeeea019e1ece777a6730bbdc9be9544e39d95d55.png" alt="VT100 cursor blink" width="240"> <img src="../media/2b/2bbe5d9481b6795453026b54b69dc64cd3e1e392a820e36a31eb2a940bf639af.png" alt="VT100 cursor blink" width="240"> <img src="../media/2a/2aa76bb807239223c5a5604aeeea019e1ece777a6730bbdc9be9544e39d95d55.png" alt="VT100 cursor blink" width="240"> <img src="../media/2a/2aa76bb807239223c5a5604aeeea019e1ece777a6730bbdc9be9544e39d95d55.png" alt="VT100 cursor blink" width="240"> <img src="../media/2b/2bbe5d9481b6795453026b54b69dc64cd3e1e392a820e36a31eb2a940bf639af.png" alt="VT100 cursor blink" width="240">
+
+Screen measurements for test restores-reverse <img src="../media/2c/2cfd725844b90e16a7074af74ea6ce748c1e27a89f326c079ff99d4a239e7697.png" alt="VT100 character reference" width="240"> <img src="../media/2c/2cfd725844b90e16a7074af74ea6ce748c1e27a89f326c079ff99d4a239e7697.png" alt="VT100 character reference" width="240"> <img src="../media/68/687106d3f54b46d05eb93c37f5e91f57a634fd98b19f827092cd6a7e3413a796.png" alt="VT100 character reference" width="240"> <img src="../media/2c/2cfd725844b90e16a7074af74ea6ce748c1e27a89f326c079ff99d4a239e7697.png" alt="VT100 character reference" width="240"> <img src="../media/2c/2cfd725844b90e16a7074af74ea6ce748c1e27a89f326c079ff99d4a239e7697.png" alt="VT100 character reference" width="240"> <img src="../media/68/687106d3f54b46d05eb93c37f5e91f57a634fd98b19f827092cd6a7e3413a796.png" alt="VT100 character reference" width="240"> <img src="../media/c0/c09b5cc283bff4a09045542b72830ab575155e0abe35e6c1676da3ebe9430448.png" alt="VT100 cursor blink" width="240"> <img src="../media/c0/c09b5cc283bff4a09045542b72830ab575155e0abe35e6c1676da3ebe9430448.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6e441ab75636c9d935fb7253ada92038258911b91f84ca70421a3ef3cc3ef1b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/c0/c09b5cc283bff4a09045542b72830ab575155e0abe35e6c1676da3ebe9430448.png" alt="VT100 cursor blink" width="240"> <img src="../media/c0/c09b5cc283bff4a09045542b72830ab575155e0abe35e6c1676da3ebe9430448.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6e441ab75636c9d935fb7253ada92038258911b91f84ca70421a3ef3cc3ef1b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/7a/7a41312961da9519ce472b775964a932db8d71f3b401302194ea3e9de1711b1c.png" alt="VT100 cursor blink" width="240"> <img src="../media/7a/7a41312961da9519ce472b775964a932db8d71f3b401302194ea3e9de1711b1c.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6e441ab75636c9d935fb7253ada92038258911b91f84ca70421a3ef3cc3ef1b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/7a/7a41312961da9519ce472b775964a932db8d71f3b401302194ea3e9de1711b1c.png" alt="VT100 cursor blink" width="240"> <img src="../media/7a/7a41312961da9519ce472b775964a932db8d71f3b401302194ea3e9de1711b1c.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6e441ab75636c9d935fb7253ada92038258911b91f84ca70421a3ef3cc3ef1b7.png" alt="VT100 cursor blink" width="240">
+
 ![Saving and restoring the text style on Genuine VT100 firmware (emulated) (test demo)](../media/2d/2db6ec414bdf1f9dc1e63295dc003d9949223783cbd578fd762b5dfc462b502b.gif)
 
 *No change seen during 4.1 seconds (target region).*
 
-**Why this could not be scored**
+**What went wrong**
 
-- Test *restores-blink*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *restores-reverse*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *restores-plain*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
+- Test *restores-blink*: expected the cell at row 3, column 1 to hold “X”; the cell at row 3, column 1 held “X”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❌, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T144128Z-ad99`, single session with resets between cases, recorded 2026-12-19T14:41:28Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T174936Z-3556`, primary cold run of a paired acquisition, recorded 2026-12-22T17:49:36Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment b2054469e497e57f1b5adcf920e5ce0d02177a00964d3f22a4907a19c8cbcee5.
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: Readback: screen grid attributes
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: Readback: screen grid attributes
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: Readback: screen grid attributes
 - Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3049,6 +3053,8 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
+Screen measurements for test separate-sgrs <img src="../media/bb/bbdb945ce7bcba10f8b0cb5610395a1d3739b24f66a2c19bef76a8c0b1970070.png" alt="VT100 character reference" width="240"> <img src="../media/bb/bbdb945ce7bcba10f8b0cb5610395a1d3739b24f66a2c19bef76a8c0b1970070.png" alt="VT100 character reference" width="240"> <img src="../media/8f/8fde767e2825f591dea30028d9f239d8c86d03a7164d512333c34aa6bf093fbc.png" alt="VT100 character reference" width="240"> <img src="../media/bb/bbdb945ce7bcba10f8b0cb5610395a1d3739b24f66a2c19bef76a8c0b1970070.png" alt="VT100 character reference" width="240"> <img src="../media/bb/bbdb945ce7bcba10f8b0cb5610395a1d3739b24f66a2c19bef76a8c0b1970070.png" alt="VT100 character reference" width="240"> <img src="../media/8f/8fde767e2825f591dea30028d9f239d8c86d03a7164d512333c34aa6bf093fbc.png" alt="VT100 character reference" width="240"> <img src="../media/c9/c96693effab72325d7149c354fe90f91a90f558890b11f1cd9874892525943f9.png" alt="VT100 cursor blink" width="240"> <img src="../media/c9/c96693effab72325d7149c354fe90f91a90f558890b11f1cd9874892525943f9.png" alt="VT100 cursor blink" width="240"> <img src="../media/fe/fe1c9088e424da6b534b11599412249b20b874be6e877c0fef6687c4318814eb.png" alt="VT100 cursor blink" width="240"> <img src="../media/c9/c96693effab72325d7149c354fe90f91a90f558890b11f1cd9874892525943f9.png" alt="VT100 cursor blink" width="240"> <img src="../media/c9/c96693effab72325d7149c354fe90f91a90f558890b11f1cd9874892525943f9.png" alt="VT100 cursor blink" width="240"> <img src="../media/fe/fe1c9088e424da6b534b11599412249b20b874be6e877c0fef6687c4318814eb.png" alt="VT100 cursor blink" width="240"> <img src="../media/90/908df0477ad1f685b22e5c04fc1bbc3772ff208bae5505f4c471236d9f47da92.png" alt="VT100 cursor blink" width="240"> <img src="../media/90/908df0477ad1f685b22e5c04fc1bbc3772ff208bae5505f4c471236d9f47da92.png" alt="VT100 cursor blink" width="240"> <img src="../media/fe/fe1c9088e424da6b534b11599412249b20b874be6e877c0fef6687c4318814eb.png" alt="VT100 cursor blink" width="240"> <img src="../media/90/908df0477ad1f685b22e5c04fc1bbc3772ff208bae5505f4c471236d9f47da92.png" alt="VT100 cursor blink" width="240"> <img src="../media/90/908df0477ad1f685b22e5c04fc1bbc3772ff208bae5505f4c471236d9f47da92.png" alt="VT100 cursor blink" width="240"> <img src="../media/fe/fe1c9088e424da6b534b11599412249b20b874be6e877c0fef6687c4318814eb.png" alt="VT100 cursor blink" width="240">
+
 Screen measurements for test one-sgr <img src="../media/1c/1c9de3faf926c8aac6e012464b0d42f0fb355d5b571c43c76c33f8d2f20c24d6.png" alt="VT100 character reference" width="240"> <img src="../media/1c/1c9de3faf926c8aac6e012464b0d42f0fb355d5b571c43c76c33f8d2f20c24d6.png" alt="VT100 character reference" width="240"> <img src="../media/7b/7b27e0b1593173a0405abb3d361b5e1d0130a2f1f62a5f8e17250495f6599959.png" alt="VT100 character reference" width="240"> <img src="../media/1c/1c9de3faf926c8aac6e012464b0d42f0fb355d5b571c43c76c33f8d2f20c24d6.png" alt="VT100 character reference" width="240"> <img src="../media/1c/1c9de3faf926c8aac6e012464b0d42f0fb355d5b571c43c76c33f8d2f20c24d6.png" alt="VT100 character reference" width="240"> <img src="../media/7b/7b27e0b1593173a0405abb3d361b5e1d0130a2f1f62a5f8e17250495f6599959.png" alt="VT100 character reference" width="240"> <img src="../media/fb/fbebf4262e5e66cbb663786cc7ec2857a74acc7318725bccfd32f620df25f486.png" alt="VT100 cursor blink" width="240"> <img src="../media/fb/fbebf4262e5e66cbb663786cc7ec2857a74acc7318725bccfd32f620df25f486.png" alt="VT100 cursor blink" width="240"> <img src="../media/01/010c315b924587acfb9d5ca561f8fbae1d8be170367506d04c3f0730651e1579.png" alt="VT100 cursor blink" width="240"> <img src="../media/fb/fbebf4262e5e66cbb663786cc7ec2857a74acc7318725bccfd32f620df25f486.png" alt="VT100 cursor blink" width="240"> <img src="../media/fb/fbebf4262e5e66cbb663786cc7ec2857a74acc7318725bccfd32f620df25f486.png" alt="VT100 cursor blink" width="240"> <img src="../media/01/010c315b924587acfb9d5ca561f8fbae1d8be170367506d04c3f0730651e1579.png" alt="VT100 cursor blink" width="240"> <img src="../media/86/86463c4e734c5900340c417c3922f96c9b515297ffe1dd645da500898ea4cb13.png" alt="VT100 cursor blink" width="240"> <img src="../media/86/86463c4e734c5900340c417c3922f96c9b515297ffe1dd645da500898ea4cb13.png" alt="VT100 cursor blink" width="240"> <img src="../media/01/010c315b924587acfb9d5ca561f8fbae1d8be170367506d04c3f0730651e1579.png" alt="VT100 cursor blink" width="240"> <img src="../media/86/86463c4e734c5900340c417c3922f96c9b515297ffe1dd645da500898ea4cb13.png" alt="VT100 cursor blink" width="240"> <img src="../media/86/86463c4e734c5900340c417c3922f96c9b515297ffe1dd645da500898ea4cb13.png" alt="VT100 cursor blink" width="240"> <img src="../media/01/010c315b924587acfb9d5ca561f8fbae1d8be170367506d04c3f0730651e1579.png" alt="VT100 cursor blink" width="240">
 
 ![Text styles add up on Genuine VT100 firmware (emulated) (test demo)](../media/ac/ac7940679f08ef7e9c1d3d50432bd2780559d90556874fe95bae189bc235f2b6.gif)
@@ -3057,25 +3063,22 @@ Screen measurements for test one-sgr <img src="../media/1c/1c9de3faf926c8aac6e01
 
 **What went wrong**
 
+- Test *separate-sgrs*: expected the cell at row 3, column 1 to hold “B”; the cell at row 3, column 1 held “B”
 - Test *one-sgr*: expected the cell at row 3, column 1 to hold “A”; the cell at row 3, column 1 held “A”
-
-**Why this could not be scored**
-
-- Test *separate-sgrs*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❌, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❌, `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❌, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T164443Z-bcbb`, primary cold run of a paired acquisition, recorded 2026-12-22T16:44:43Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment ab18acebe875cb778bdf5a5eb60847f76c783bb809350f7c474ee9e90e01db98.
+- Run `2026-12-22T174936Z-3556`, primary cold run of a paired acquisition, recorded 2026-12-22T17:49:36Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment b2054469e497e57f1b5adcf920e5ce0d02177a00964d3f22a4907a19c8cbcee5.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Readback: screen grid attributes
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen grid attributes
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum, :grid-attributes
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3083,32 +3086,33 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt100-sgr-sgr-persists-across-cursor-moves"></a>
 
-## ❔ A text style stays on when the cursor moves
+## ✅ A text style stays on when the cursor moves
 
 Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. Programs that draw a highlighted block line by line depend on not having to repeat the style each time.
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
+Screen measurements for test after-cr-lf <img src="../media/70/70bdef17a7341c68c21350f4479b11cd17c05ee40fc8c73b7d43370cc80608d8.png" alt="VT100 character reference" width="240"> <img src="../media/70/70bdef17a7341c68c21350f4479b11cd17c05ee40fc8c73b7d43370cc80608d8.png" alt="VT100 character reference" width="240"> <img src="../media/09/09ebfd7ee76432fd23b43eb0e737c22e60dd3cabc5d9f60e98d6bda53e40a96d.png" alt="VT100 character reference" width="240"> <img src="../media/70/70bdef17a7341c68c21350f4479b11cd17c05ee40fc8c73b7d43370cc80608d8.png" alt="VT100 character reference" width="240"> <img src="../media/70/70bdef17a7341c68c21350f4479b11cd17c05ee40fc8c73b7d43370cc80608d8.png" alt="VT100 character reference" width="240"> <img src="../media/09/09ebfd7ee76432fd23b43eb0e737c22e60dd3cabc5d9f60e98d6bda53e40a96d.png" alt="VT100 character reference" width="240"> <img src="../media/24/2402bd77ef57ecb54588335a864626fc5311ee0e4664a3090be0b1d194731a82.png" alt="VT100 cursor blink" width="240"> <img src="../media/24/2402bd77ef57ecb54588335a864626fc5311ee0e4664a3090be0b1d194731a82.png" alt="VT100 cursor blink" width="240"> <img src="../media/33/3383c1e076cd3c73b901716e66d2ff70eea212f7433e238e4a44d25e23d435e9.png" alt="VT100 cursor blink" width="240"> <img src="../media/24/2402bd77ef57ecb54588335a864626fc5311ee0e4664a3090be0b1d194731a82.png" alt="VT100 cursor blink" width="240"> <img src="../media/24/2402bd77ef57ecb54588335a864626fc5311ee0e4664a3090be0b1d194731a82.png" alt="VT100 cursor blink" width="240"> <img src="../media/33/3383c1e076cd3c73b901716e66d2ff70eea212f7433e238e4a44d25e23d435e9.png" alt="VT100 cursor blink" width="240"> <img src="../media/21/21c9d3d2bf9cfc080ffa1021f8535d17ae0a92cd99dcbac727e9ea81f87d5ce5.png" alt="VT100 cursor blink" width="240"> <img src="../media/21/21c9d3d2bf9cfc080ffa1021f8535d17ae0a92cd99dcbac727e9ea81f87d5ce5.png" alt="VT100 cursor blink" width="240"> <img src="../media/33/3383c1e076cd3c73b901716e66d2ff70eea212f7433e238e4a44d25e23d435e9.png" alt="VT100 cursor blink" width="240"> <img src="../media/21/21c9d3d2bf9cfc080ffa1021f8535d17ae0a92cd99dcbac727e9ea81f87d5ce5.png" alt="VT100 cursor blink" width="240"> <img src="../media/21/21c9d3d2bf9cfc080ffa1021f8535d17ae0a92cd99dcbac727e9ea81f87d5ce5.png" alt="VT100 cursor blink" width="240"> <img src="../media/33/3383c1e076cd3c73b901716e66d2ff70eea212f7433e238e4a44d25e23d435e9.png" alt="VT100 cursor blink" width="240">
+
+Screen measurements for test after-cup <img src="../media/0e/0e044702f8bdf635ea61941b5ae9c416fee53970f6b3552787de128e1d750ab2.png" alt="VT100 character reference" width="240"> <img src="../media/0e/0e044702f8bdf635ea61941b5ae9c416fee53970f6b3552787de128e1d750ab2.png" alt="VT100 character reference" width="240"> <img src="../media/43/4314683b97b56ac5b8467d005536014803b945262e80d602bdebaa6ed96926be.png" alt="VT100 character reference" width="240"> <img src="../media/0e/0e044702f8bdf635ea61941b5ae9c416fee53970f6b3552787de128e1d750ab2.png" alt="VT100 character reference" width="240"> <img src="../media/0e/0e044702f8bdf635ea61941b5ae9c416fee53970f6b3552787de128e1d750ab2.png" alt="VT100 character reference" width="240"> <img src="../media/43/4314683b97b56ac5b8467d005536014803b945262e80d602bdebaa6ed96926be.png" alt="VT100 character reference" width="240"> <img src="../media/cb/cb9d8fa8f4af74d65023aa4046e88a2051b5044148f2c0d14d924d0df782f067.png" alt="VT100 cursor blink" width="240"> <img src="../media/cb/cb9d8fa8f4af74d65023aa4046e88a2051b5044148f2c0d14d924d0df782f067.png" alt="VT100 cursor blink" width="240"> <img src="../media/e0/e0b70c2ea6c4ed1d1655bd5b0e4569a6d7ce3ae3d1c24b209f9f7210897006c3.png" alt="VT100 cursor blink" width="240"> <img src="../media/cb/cb9d8fa8f4af74d65023aa4046e88a2051b5044148f2c0d14d924d0df782f067.png" alt="VT100 cursor blink" width="240"> <img src="../media/cb/cb9d8fa8f4af74d65023aa4046e88a2051b5044148f2c0d14d924d0df782f067.png" alt="VT100 cursor blink" width="240"> <img src="../media/e0/e0b70c2ea6c4ed1d1655bd5b0e4569a6d7ce3ae3d1c24b209f9f7210897006c3.png" alt="VT100 cursor blink" width="240"> <img src="../media/ce/ce785e531642f3692a51ec6a98d09f5778f46a3919f9c9c97d453251125584c2.png" alt="VT100 cursor blink" width="240"> <img src="../media/ce/ce785e531642f3692a51ec6a98d09f5778f46a3919f9c9c97d453251125584c2.png" alt="VT100 cursor blink" width="240"> <img src="../media/e0/e0b70c2ea6c4ed1d1655bd5b0e4569a6d7ce3ae3d1c24b209f9f7210897006c3.png" alt="VT100 cursor blink" width="240"> <img src="../media/ce/ce785e531642f3692a51ec6a98d09f5778f46a3919f9c9c97d453251125584c2.png" alt="VT100 cursor blink" width="240"> <img src="../media/ce/ce785e531642f3692a51ec6a98d09f5778f46a3919f9c9c97d453251125584c2.png" alt="VT100 cursor blink" width="240"> <img src="../media/e0/e0b70c2ea6c4ed1d1655bd5b0e4569a6d7ce3ae3d1c24b209f9f7210897006c3.png" alt="VT100 cursor blink" width="240">
+
 ![A text style stays on when the cursor moves on Genuine VT100 firmware (emulated) (test demo)](../media/39/399c0aa17fca918122f0055c3535ceb81de22273202db47933e6fe9aa9773f88.png)
-
-**Why this could not be scored**
-
-- Test *after-cup*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *after-cr-lf*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
-<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T152847Z-3636`, single session with resets between cases, recorded 2026-12-19T15:28:47Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T174936Z-3556`, primary cold run of a paired acquisition, recorded 2026-12-22T17:49:36Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment b2054469e497e57f1b5adcf920e5ce0d02177a00964d3f22a4907a19c8cbcee5.
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Readback: screen grid attributes
 - Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3116,35 +3120,33 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
 
-## ❔ Erasing leaves plain blanks, whatever the style
+## ✅ Erasing leaves plain blanks, whatever the style
 
 When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
+Screen measurements for test ed <img src="../media/b7/b736e8dd5a3bd1c97502b1961a1115d39f5e8300a10ed98fe5c89396c2713542.png" alt="VT100 character reference" width="240"> <img src="../media/b7/b736e8dd5a3bd1c97502b1961a1115d39f5e8300a10ed98fe5c89396c2713542.png" alt="VT100 character reference" width="240"> <img src="../media/0a/0a846a8c56e4f4946f1743452cd73a37a1ed34ec40bd4c950f77e884ed5cf4cb.png" alt="VT100 character reference" width="240"> <img src="../media/b7/b736e8dd5a3bd1c97502b1961a1115d39f5e8300a10ed98fe5c89396c2713542.png" alt="VT100 character reference" width="240"> <img src="../media/b7/b736e8dd5a3bd1c97502b1961a1115d39f5e8300a10ed98fe5c89396c2713542.png" alt="VT100 character reference" width="240"> <img src="../media/0a/0a846a8c56e4f4946f1743452cd73a37a1ed34ec40bd4c950f77e884ed5cf4cb.png" alt="VT100 character reference" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240">
+
 Screen measurements for test el <img src="../media/f1/f1baa776c76ac539184ed738bcca31f64623291d627f9ef3e7f4ddcdb865c7b2.png" alt="VT100 character reference" width="240"> <img src="../media/f1/f1baa776c76ac539184ed738bcca31f64623291d627f9ef3e7f4ddcdb865c7b2.png" alt="VT100 character reference" width="240"> <img src="../media/84/8499fc7aff4a140904cf79e36384995c55be23ce2b67ef5aa52db47e93099ef1.png" alt="VT100 character reference" width="240"> <img src="../media/f1/f1baa776c76ac539184ed738bcca31f64623291d627f9ef3e7f4ddcdb865c7b2.png" alt="VT100 character reference" width="240"> <img src="../media/f1/f1baa776c76ac539184ed738bcca31f64623291d627f9ef3e7f4ddcdb865c7b2.png" alt="VT100 character reference" width="240"> <img src="../media/84/8499fc7aff4a140904cf79e36384995c55be23ce2b67ef5aa52db47e93099ef1.png" alt="VT100 character reference" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/ad/ad1315a4ad5041ad47ee7965ed5b75e56c783bd56f6756beeb2fb181863f9300.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/6e/6ee61a1af6420cae3811a0f02d39b094165f3f7cae2b3bf0ad3e4707286d3888.png" alt="VT100 cursor blink" width="240"> <img src="../media/b3/b3bb4f5512022b301060a70bed551937021ed07f61f2973ebcb6f40b9412c9b7.png" alt="VT100 cursor blink" width="240">
 
 ![Erasing leaves plain blanks, whatever the style on Genuine VT100 firmware (emulated) (test demo)](../media/a2/a223220dcb9092017ecb72beab606f7fd87aea13c5c0287b5e5947a02a1ebc4d.png)
 
-*No screenshot was captured for this behaviour in this run.*
-
-**Why this could not be scored**
-
-- Test *ed*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T164443Z-bcbb`, primary cold run of a paired acquisition, recorded 2026-12-22T16:44:43Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment ab18acebe875cb778bdf5a5eb60847f76c783bb809350f7c474ee9e90e01db98.
+- Run `2026-12-22T174936Z-3556`, primary cold run of a paired acquisition, recorded 2026-12-22T17:49:36Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment b2054469e497e57f1b5adcf920e5ce0d02177a00964d3f22a4907a19c8cbcee5.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen grid attributes
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen grid attributes
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum, :grid-attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3310,8 +3312,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 96.3% (79/82) | 76.6% (82/107) | 107 | 79 | 3 | 0 | 0 | 25 | 0 | 0 |
-| dec-vt100 (own) | 94.1% (48/51) | 83.6% (51/61) | 61 | 48 | 3 | 0 | 0 | 10 | 0 | 0 |
+| dec-vt100 | 95.3% (81/85) | 79.4% (85/107) | 107 | 81 | 4 | 0 | 0 | 22 | 0 | 0 |
+| dec-vt100 (own) | 92.6% (50/54) | 88.5% (54/61) | 61 | 50 | 4 | 0 | 0 | 7 | 0 | 0 |
 | ecma-48 (own) | 100% (21/21) | 65.6% (21/32) | 32 | 21 | 0 | 0 | 0 | 11 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt52 (own) | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -3332,7 +3334,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T164443Z-bcbb`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-12-22T174936Z-3556`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T164443Z-bcbb`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -3549,7 +3567,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
-- Run `2026-12-19T152847Z-3636`: single session with resets between cases · no level limit · 19 behaviours
+- Run `2026-12-19T152847Z-3636`: single session with resets between cases · no level limit · 18 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

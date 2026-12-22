@@ -2,7 +2,7 @@
 
 Rio running on a private display with a fixed font and a fresh configuration, drawn by the software Vulkan driver. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 51 behaviours: 45 pass, 6 unobservable. Of the unobservable ones: 6 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 48 pass, 3 unobservable. Of the unobservable ones: 3 not checked yet.
 
 <sub>Verification of the rules themselves: 21 verified; 30 awaiting re-verification.</sub>
 
@@ -57,10 +57,10 @@ This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Chara
 | ✅ pass | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. |
 | ✅ pass | [Going to the start of the next row in one step](#ecma-48-scroll-nel-moves-to-start-of-next-line) | A program can move the cursor to the start of the next row with a single code, doing the work of a carriage return and a line feed together. |
 | ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
-| ❔ not checked yet | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
+| ✅ pass | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
+| ✅ pass | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again. |
 | ❔ not checked yet | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
-| ❔ not checked yet | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
+| ✅ pass | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back. |
 | ❔ not checked yet | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
 | ❔ not checked yet | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
@@ -223,9 +223,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T091755Z-1d48`, primary cold run of a paired acquisition, recorded 2026-12-21T09:17:55Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
+- Run `2026-12-22T183249Z-9910`, primary cold run of a paired acquisition, recorded 2026-12-22T18:32:49Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 5bf97002c8b3f80bd404831823710c75598204797953c9ce56fec3546e33bbb5.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1008,9 +1008,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T091755Z-1d48`, primary cold run of a paired acquisition, recorded 2026-12-21T09:17:55Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
+- Run `2026-12-22T183249Z-9910`, primary cold run of a paired acquisition, recorded 2026-12-22T18:32:49Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 5bf97002c8b3f80bd404831823710c75598204797953c9ce56fec3546e33bbb5.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1206,7 +1206,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-sgr-sgr-one-selects-bold"></a>
 
-## ❔ Bold text
+## ✅ Bold text
 
 A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. Programs use it for headings, warnings and the names of things you should notice.
 
@@ -1214,33 +1214,44 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 ![Bold text on Rio in an isolated X11 window (test demo)](../media/b3/b3e0466896c04e2a26aa98add1e8c450413b02c8a0e08b3853c1fe17d3b167f9.png)
 
-**Why this could not be scored**
+![Bold text on Rio in an isolated X11 window (test demo)](../media/47/477c87603f93e81cf2830915cf0a93132f98d647a7f392edd3a9d8aac86e2478.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Bold text on Rio in an isolated X11 window (test demo)](../media/6c/6c87a82f0284f468f32b61a4f05b53541d3b7c6803d944c167d13d7bd99e6ea9.png)
 
-- Test *sets-bold*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+![Bold text on Rio in an isolated X11 window (test demo)](../media/6c/6c87a82f0284f468f32b61a4f05b53541d3b7c6803d944c167d13d7bd99e6ea9.png)
+
+![Bold text on Rio in an isolated X11 window (test demo)](../media/47/477c87603f93e81cf2830915cf0a93132f98d647a7f392edd3a9d8aac86e2478.png)
+
+![Bold text on Rio in an isolated X11 window (test sets-bold)](../media/47/47b16d584d6ebcefdfc7cb712cad91f10fea7eb72ddd5c4a661ca95eff5ecabf.png)
+
+![Bold text on Rio in an isolated X11 window (test sets-bold)](../media/c2/c2bf999c4fe5f8ef0c0e0c429fa37493dc536d84c4c3501713fb0986a23a353d.png)
+
+![Bold text on Rio in an isolated X11 window (test sets-bold)](../media/c2/c2bf999c4fe5f8ef0c0e0c429fa37493dc536d84c4c3501713fb0986a23a353d.png)
+
+![Bold text on Rio in an isolated X11 window (test sets-bold)](../media/47/47b16d584d6ebcefdfc7cb712cad91f10fea7eb72ddd5c4a661ca95eff5ecabf.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
-<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ❔, `ecma-48/sgr/sgr-one-selects-bold#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#demo` ✅, `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T184856Z-849d`, primary cold run of a paired acquisition, recorded 2026-12-17T18:48:56Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7509a3cdd0bc7b4434b60db481098e26f308e15e`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T183249Z-9910`, primary cold run of a paired acquisition, recorded 2026-12-22T18:32:49Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 5bf97002c8b3f80bd404831823710c75598204797953c9ce56fec3546e33bbb5.
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: screen checksum (DECRQCRA) read through the screen selection and eight style controls; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: screen checksum (DECRQCRA) read through the screen selection and eight style controls; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-sgr-sgr-four-selects-underline"></a>
 
-## ❔ Underlined text
+## ✅ Underlined text
 
 A program can switch on underlining for whatever it writes next, until it switches it off again. Programs use it to mark links, file names and the current choice in a menu.
 
@@ -1248,26 +1259,37 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 ![Underlined text on Rio in an isolated X11 window (test demo)](../media/35/353a7661b1886ca397ade2a204471d937e64c89f3e12cd5b221ed94e1d995273.png)
 
-**Why this could not be scored**
+![Underlined text on Rio in an isolated X11 window (test demo)](../media/28/28626ef751006815e3575b31e7cfacc938741a01ea4d2f099a97bb73f532628b.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Underlined text on Rio in an isolated X11 window (test demo)](../media/50/5010634aa38be15f4422b6fbf709d8abf4740224cbbbaaa90c92e18652656db4.png)
 
-- Test *sets-underline*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+![Underlined text on Rio in an isolated X11 window (test demo)](../media/50/5010634aa38be15f4422b6fbf709d8abf4740224cbbbaaa90c92e18652656db4.png)
+
+![Underlined text on Rio in an isolated X11 window (test demo)](../media/28/28626ef751006815e3575b31e7cfacc938741a01ea4d2f099a97bb73f532628b.png)
+
+![Underlined text on Rio in an isolated X11 window (test sets-underline)](../media/77/7771fea45cbaba851e26e1c1dbf3af9e3f6386ffe859e70561b5acb17401a525.png)
+
+![Underlined text on Rio in an isolated X11 window (test sets-underline)](../media/2b/2b6b290476399c9d045335222b71b8c901c7fb14e380a93d9ed39651d22b5f2b.png)
+
+![Underlined text on Rio in an isolated X11 window (test sets-underline)](../media/2b/2b6b290476399c9d045335222b71b8c901c7fb14e380a93d9ed39651d22b5f2b.png)
+
+![Underlined text on Rio in an isolated X11 window (test sets-underline)](../media/77/7771fea45cbaba851e26e1c1dbf3af9e3f6386ffe859e70561b5acb17401a525.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
-<sub>`ecma-48/sgr/sgr-four-selects-underline` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ❔, `ecma-48/sgr/sgr-four-selects-underline#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-four-selects-underline` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-four-selects-underline#demo` ✅, `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T184856Z-849d`, primary cold run of a paired acquisition, recorded 2026-12-17T18:48:56Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7509a3cdd0bc7b4434b60db481098e26f308e15e`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T183249Z-9910`, primary cold run of a paired acquisition, recorded 2026-12-22T18:32:49Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 5bf97002c8b3f80bd404831823710c75598204797953c9ce56fec3546e33bbb5.
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: screen checksum (DECRQCRA) read through the screen selection and eight style controls; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: screen checksum (DECRQCRA) read through the screen selection and eight style controls; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1310,7 +1332,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-sgr-sgr-seven-selects-negative-image"></a>
 
-## ❔ Reverse-video text
+## ✅ Reverse-video text
 
 A program can swap the text and background colours for whatever it writes next, until it switches back. Menus, status bars and selected items are usually drawn this way so they stand out as a solid block.
 
@@ -1318,26 +1340,37 @@ A program can swap the text and background colours for whatever it writes next, 
 
 ![Reverse-video text on Rio in an isolated X11 window (test demo)](../media/35/35054f5dbd31ae40d6b1868325684ecd3043202b1a4d3a61062c4d720c6458e2.png)
 
-**Why this could not be scored**
+![Reverse-video text on Rio in an isolated X11 window (test demo)](../media/fa/faed29759c4ab7a7b0892b644218f741e71380446c25ec23915a641654111025.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Reverse-video text on Rio in an isolated X11 window (test demo)](../media/59/599ae570953c88b744c974a9f2cabe9502c231004235e3e77f3b56e08e3ecf6a.png)
 
-- Test *sets-negative-image*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
-- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+![Reverse-video text on Rio in an isolated X11 window (test demo)](../media/59/599ae570953c88b744c974a9f2cabe9502c231004235e3e77f3b56e08e3ecf6a.png)
+
+![Reverse-video text on Rio in an isolated X11 window (test demo)](../media/fa/faed29759c4ab7a7b0892b644218f741e71380446c25ec23915a641654111025.png)
+
+![Reverse-video text on Rio in an isolated X11 window (test sets-negative-image)](../media/8e/8ecfc4402f99286b2f4ba727101370a9b22d3f9e9b4711824c66b10f36e4a8ae.png)
+
+![Reverse-video text on Rio in an isolated X11 window (test sets-negative-image)](../media/36/36327e6f881d849d95cafbf49c2fe9f7169219b94fa584cc0ff802a3f2c9f887.png)
+
+![Reverse-video text on Rio in an isolated X11 window (test sets-negative-image)](../media/36/36327e6f881d849d95cafbf49c2fe9f7169219b94fa584cc0ff802a3f2c9f887.png)
+
+![Reverse-video text on Rio in an isolated X11 window (test sets-negative-image)](../media/8e/8ecfc4402f99286b2f4ba727101370a9b22d3f9e9b4711824c66b10f36e4a8ae.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
-<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ❔, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ✅, `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T184856Z-849d`, primary cold run of a paired acquisition, recorded 2026-12-17T18:48:56Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7509a3cdd0bc7b4434b60db481098e26f308e15e`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: no route: needs one of :decrqss, :checksum
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: no route: needs one of :decrqss, :checksum
+- Run `2026-12-22T183249Z-9910`, primary cold run of a paired acquisition, recorded 2026-12-22T18:32:49Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 5bf97002c8b3f80bd404831823710c75598204797953c9ce56fec3546e33bbb5.
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: screen checksum (DECRQCRA) read through the screen selection and eight style controls; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: screen checksum (DECRQCRA) read through the screen selection and eight style controls; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1548,8 +1581,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| ecma-48 | 100% (45/45) | 88.2% (45/51) | 51 | 45 | 0 | 0 | 0 | 6 | 0 | 0 |
-| ecma-48 (own) | 100% (45/45) | 88.2% (45/51) | 51 | 45 | 0 | 0 | 0 | 6 | 0 | 0 |
+| ecma-48 | 100% (48/48) | 94.1% (48/51) | 51 | 48 | 0 | 0 | 0 | 3 | 0 | 0 |
+| ecma-48 (own) | 100% (48/48) | 94.1% (48/51) | 51 | 48 | 0 | 0 | 0 | 3 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1566,7 +1599,39 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-21T091755Z-1d48`: primary cold run of a paired acquisition · no level limit · 16 behaviours
+- Run `2026-12-22T183249Z-9910`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T182118Z-ca09`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-21T091755Z-1d48`: primary cold run of a paired acquisition · no level limit · 14 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`
@@ -1632,7 +1697,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-17T184856Z-849d`: primary cold run of a paired acquisition · no level limit · 14 behaviours
+- Run `2026-12-17T184856Z-849d`: primary cold run of a paired acquisition · no level limit · 11 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`

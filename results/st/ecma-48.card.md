@@ -2,7 +2,7 @@
 
 st running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 18 behaviours: 17 pass, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 18 behaviours: 18 pass.
 
 <sub>Verification of the rules themselves: 3 verified; 15 awaiting re-verification.</sub>
 
@@ -32,7 +32,7 @@ This card covers 18 of the 51 behaviours in [ECMA-48 Control Functions for Coded
 | ✅ pass | [Scrolling the screen content up](#ecma-48-scroll-su-moves-content-up) | A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom. |
 | ✅ pass | [Scrolling the screen content down](#ecma-48-scroll-sd-moves-content-down) | A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. |
 | ✅ pass | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. |
-| ❔ not checked yet | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold.<br>*The printed copy contains the text but omits the style of each character.* |
+| ✅ pass (animation not verified) | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold. |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 
 <a id="ecma-48-cursor-cup"></a>
@@ -55,9 +55,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111745Z-a28b`, single session with resets between cases, recorded 2026-12-19T11:17:45Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 6c8a3913cc4cfe0ade733ab193b821488b89150375e92db10103788ed8483757.
+- Run `2026-12-22T183734Z-f4b8`, primary cold run of a paired acquisition, recorded 2026-12-22T18:37:34Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 29bd00ffddd5d738550956d7087017d97d28341a5a3013d7b6d6bd78d27e0380.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -385,9 +385,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111745Z-a28b`, single session with resets between cases, recorded 2026-12-19T11:17:45Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 6c8a3913cc4cfe0ade733ab193b821488b89150375e92db10103788ed8483757.
+- Run `2026-12-22T183734Z-f4b8`, primary cold run of a paired acquisition, recorded 2026-12-22T18:37:34Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 29bd00ffddd5d738550956d7087017d97d28341a5a3013d7b6d6bd78d27e0380.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -481,42 +481,84 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-sgr-sgr-cancel-codes-clear-one-rendition"></a>
 
-## ❔ Switching one text style off
+## ✅ (animation not verified) Switching one text style off
 
 A program can switch off just one style, such as underline, while keeping the others, such as bold. Programs that nest styles, for example an underlined link inside bold text, rely on these codes to end one style without starting over.
 
 **What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
-![Switching one text style off on st in an isolated X11 window (test demo)](../media/84/84a930d92e89921f98841b811d1496a426847f803cdf7e2188f4e320fb9e4ff3.gif)
+![Switching one text style off on st in an isolated X11 window (test code-22)](../media/4e/4ee6ce80d0efe9619c182f98883a39e4e38985607a245e2a2f11f66ed1fc8c1e.png)
 
-*No change seen during 4.0 seconds (target region).*
+![Switching one text style off on st in an isolated X11 window (test code-22)](../media/f0/f0b459f493d17ec51cef10b5cd1031d750f03ee2764d9024c167ea64f4fdac97.png)
 
-**Why this could not be scored**
+![Switching one text style off on st in an isolated X11 window (test code-22)](../media/f0/f0b459f493d17ec51cef10b5cd1031d750f03ee2764d9024c167ea64f4fdac97.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Switching one text style off on st in an isolated X11 window (test code-22)](../media/89/89b427a35413c4444fbcd4aabb62c60cc5896d2afda0b42eaf1ed22b54209a6f.png)
 
-- Test *code-22*: The printed copy contains the text but omits the style of each character.
-- Test *code-24*: The printed copy contains the text but omits the style of each character.
-- Test *code-25*: The printed copy contains the text but omits the style of each character.
-- Test *code-27*: The printed copy contains the text but omits the style of each character.
-- Test *demo*: The printed copy contains the text but omits the style of each character.
+![Switching one text style off on st in an isolated X11 window (test code-22)](../media/4e/4ee6ce80d0efe9619c182f98883a39e4e38985607a245e2a2f11f66ed1fc8c1e.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-24)](../media/78/78d5aa12f82d49b6f58b295339401f34ee345dc79dcc13c99458a0f2adba9064.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-24)](../media/06/06775a276afa6d1ce0427a722b3eafba04d61d1308992bbfe697c5e4c61fd807.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-24)](../media/06/06775a276afa6d1ce0427a722b3eafba04d61d1308992bbfe697c5e4c61fd807.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-24)](../media/d5/d5dc49177b46fa57d4330f82561adebeee0725837ebda2e734041b98c92391d7.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-24)](../media/78/78d5aa12f82d49b6f58b295339401f34ee345dc79dcc13c99458a0f2adba9064.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-27)](../media/fe/fe308b7c5a470d5963632824c4064a9aa7408c2bf82ad94faa808c4759cc614a.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-27)](../media/6b/6b9c7d9c1764016dcc78a6d0ebf3e451a019ac12660fca1295884c286fa4f062.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-27)](../media/6b/6b9c7d9c1764016dcc78a6d0ebf3e451a019ac12660fca1295884c286fa4f062.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-27)](../media/cd/cd08984bc153b56cc8509794bbef54fdbb73788ddd5acac7d9e08d353236f697.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-27)](../media/fe/fe308b7c5a470d5963632824c4064a9aa7408c2bf82ad94faa808c4759cc614a.png)
+
+![Switching one text style off on st in an isolated X11 window (test demo)](../media/50/50bca1d7952b172362f77b744285f638cbefaf4fa5db22243b8631e74c4c81a0.gif)
+
+*No change seen during 4.1 seconds (target region).*
+
+![Switching one text style off on st in an isolated X11 window (test demo)](../media/2b/2b65167df00fb30a413eca52d088111d35a81a341244df3090be95976bc5a202.png)
+
+![Switching one text style off on st in an isolated X11 window (test demo)](../media/22/22c2cb942ea4777e4a2c014bcf5be861097eab40064dbc5c3f1f2d3b0437abbd.png)
+
+![Switching one text style off on st in an isolated X11 window (test demo)](../media/22/22c2cb942ea4777e4a2c014bcf5be861097eab40064dbc5c3f1f2d3b0437abbd.png)
+
+![Switching one text style off on st in an isolated X11 window (test demo)](../media/12/12539dc95a73a2c2b36891464af2576b1bdbae2ed3039469d7424a82f8a9b06e.png)
+
+![Switching one text style off on st in an isolated X11 window (test demo)](../media/2b/2b65167df00fb30a413eca52d088111d35a81a341244df3090be95976bc5a202.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-25)](../media/1a/1ae515a1f916a3a7ef1dc90ce8584359c9f345784671b14b61f88faaa890929a.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-25)](../media/6b/6bd7518165fe59beb5f5958f76c4fce5274ca92f91417c8f81ffa76bc0bb7918.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-25)](../media/6b/6bd7518165fe59beb5f5958f76c4fce5274ca92f91417c8f81ffa76bc0bb7918.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-25)](../media/be/beee96cb0d75eef3a091aa4341be11e3b298e6ce5a1120b2f4fe701a63f92316.png)
+
+![Switching one text style off on st in an isolated X11 window (test code-25)](../media/1a/1ae515a1f916a3a7ef1dc90ce8584359c9f345784671b14b61f88faaa890929a.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)
 
-<sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ❔, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ❔</sub>
+<sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111745Z-a28b`, single session with resets between cases, recorded 2026-12-19T11:17:45Z.
-- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 6c8a3913cc4cfe0ade733ab193b821488b89150375e92db10103788ed8483757.
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: screen checksum (DECRQCRA) read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: screen checksum (DECRQCRA) read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: screen checksum (DECRQCRA) read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: screen checksum (DECRQCRA) read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: screen checksum (DECRQCRA) read through the screen print route; screen print cannot show attributes on this terminal; Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents
+- Run `2026-12-22T183734Z-f4b8`, primary cold run of a paired acquisition, recorded 2026-12-22T18:37:34Z.
+- Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 29bd00ffddd5d738550956d7087017d97d28341a5a3013d7b6d6bd78d27e0380.
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -566,8 +608,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| ecma-48 | 100% (17/17) | 94.4% (17/18) | 18 | 17 | 0 | 0 | 0 | 1 | 0 | 0 |
-| ecma-48 (own) | 100% (17/17) | 94.4% (17/18) | 18 | 17 | 0 | 0 | 0 | 1 | 0 | 0 |
+| ecma-48 | 100% (18/18) | 100% (18/18) | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | 100% (18/18) | 100% (18/18) | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -584,7 +626,43 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T111745Z-a28b`: single session with resets between cases · no level limit · 18 behaviours
+- Run `2026-12-22T183734Z-f4b8`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-22T182332Z-29e8`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-19T111745Z-a28b`: single session with resets between cases · no level limit · 15 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

@@ -2,7 +2,7 @@
 
 foot running in a private headless sway display, with an 80-column, 24-row text area and fixed DejaVu Sans Mono fonts. Keys and primary-selection paste are delivered through Wayland; screenshots show the text area without window borders.
 
-The newest results counted 113 behaviours: 77 pass, 22 fail, 1 unsupported, 13 unobservable. 14 more were measured only in part and are not counted. Of the unobservable ones: 7 blocked by another check, 6 not checked yet.
+The newest results counted 113 behaviours: 78 pass, 22 fail, 1 unsupported, 12 unobservable. 14 more were measured only in part and are not counted. Of the unobservable ones: 7 blocked by another check, 5 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 75 awaiting re-verification; 21 draft.</sub>
 
@@ -85,7 +85,7 @@ This card covers 113 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ❌ fail | [Backspace in the first column stays put](#dec-vt100-cursor-bs-stops-at-left-margin) | Backspace moves the cursor one place to the left. |
 | ✅ pass | [Vertical tab and form feed act as a line feed](#dec-vt100-cursor-vt-and-ff-act-as-line-feed) | Two old printer controls, vertical tab and form feed, mean "skip to the next marked line" and "start a new page" on a printer. |
 | ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore.<br>*Not all required rows were checked.* |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore.<br>*Not all required rows were checked.* |
 | ❌ fail | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
 | ✅ pass | [Erasing part of the screen leaves the cursor where it is](#dec-vt100-erase-ed-leaves-cursor-in-place) | A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. |
@@ -118,8 +118,8 @@ This card covers 113 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Moving up at the top of the region keeps the cursor there](#dec-vt100-scroll-ri-stays-on-top-margin) | Reverse index moves the cursor up one row. |
 | ✅ pass | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. |
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
-| ❔ not checked yet | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*Not all required rows were checked.* |
+| ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
 | ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
@@ -778,9 +778,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T082058Z-2337`, primary cold run of a paired acquisition, recorded 2026-12-21T08:20:58Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
+- Run `2026-12-22T182529Z-c596`, primary cold run of a paired acquisition, recorded 2026-12-22T18:25:29Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 86dfe7044b3c7e98afb3efa6750fa9ceda7ba28365aa0a98c4dc57982383214e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2097,28 +2097,46 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
 
-*No screenshot was captured for this behaviour in this run.*
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-plain)](../media/d4/d4342902e5f76d04919c8ae99176db4dc0830381ea02f9b54db243b1ba9786aa.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-plain)](../media/0d/0dcd370f9b929299fc4cca381fad63940d4c0ad59bd638bb75a831c24f1572c2.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-plain)](../media/62/62ff1db62b6f8e6eb2bbe29175edb9fa82f3a3c76343a0fe961e1fa6b5c3a23e.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-plain)](../media/d4/d4342902e5f76d04919c8ae99176db4dc0830381ea02f9b54db243b1ba9786aa.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-reverse)](../media/94/94d408bd7b9823cb6786b417fa961dd67fbab3bcc8d29e122fdf0c737973df5c.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-reverse)](../media/c3/c3a89d9db07bcb8c8861d608771772a3fa2d839545b0fa90e1bf188039b2c669.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-reverse)](../media/a6/a65295da8af7b56dfd87cada98fe0bfc7c416258e4002f04ee12eec844b92309.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-reverse)](../media/94/94d408bd7b9823cb6786b417fa961dd67fbab3bcc8d29e122fdf0c737973df5c.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-blink)](../media/08/08f7e56f66b3c351cc0948e3e9b6849ca4bbfc0de3728e367436839493dec609.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-blink)](../media/7d/7d6ad045bf4dd65cb9f1e77a42ea761b1158d2af8d357bf9b57ace0d5deb2dab.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-blink)](../media/25/25498cbc3a7847cee4fe438c977b41ac9fa2c8bb0e4820c8e081dcccaac847c3.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-blink)](../media/ae/aedc315e5f8dab315bde68f258ff903b13ec380407f550283fbdbca46b46afe1.png)
+
+![Saving and restoring the text style on foot on an isolated Wayland display (test restores-blink)](../media/08/08f7e56f66b3c351cc0948e3e9b6849ca4bbfc0de3728e367436839493dec609.png)
 
 1 required case still lack a current result. This partial selection cannot establish a pass.
 
-**Why this could not be scored**
-
-- Test *restores-blink*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *restores-reverse*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *restores-plain*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T040601Z-cc02`, primary cold run of a paired acquisition, recorded 2026-12-18T04:06:01Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment a5f5166057ca8a0e6fb9bb2d64ddfc877aa09c123081b1e31a52bc16ef9596ab.
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T182529Z-c596`, primary cold run of a paired acquisition, recorded 2026-12-22T18:25:29Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 86dfe7044b3c7e98afb3efa6750fa9ceda7ba28365aa0a98c4dc57982383214e.
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: Readback: screen grid attributes
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: Readback: screen grid attributes
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: Readback: screen grid attributes
 
 </details>
 
@@ -3176,57 +3194,79 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
-*No screenshot was captured for this behaviour in this run.*
+![Text styles add up on foot on an isolated Wayland display (test separate-sgrs)](../media/c3/c339d190e7d7e184c47d5f4f0802b8bdad6af4e4fee06b67c21ec8f03da7d547.png)
+
+![Text styles add up on foot on an isolated Wayland display (test separate-sgrs)](../media/04/044df5ac4c12aa91556c8e9cec8a8e081da383ca87b84286895309b56b612993.png)
+
+![Text styles add up on foot on an isolated Wayland display (test separate-sgrs)](../media/8e/8ea43c77c9f11e16ebe3b18466bbd6449f24d676618e846aca33d78c22a46902.png)
+
+![Text styles add up on foot on an isolated Wayland display (test separate-sgrs)](../media/c3/c339d190e7d7e184c47d5f4f0802b8bdad6af4e4fee06b67c21ec8f03da7d547.png)
+
+![Text styles add up on foot on an isolated Wayland display (test one-sgr)](../media/2d/2d2c1092f1f5b2cc30482852931fc83dd2f33f855a65529dbc512b5efa5fc2e4.png)
+
+![Text styles add up on foot on an isolated Wayland display (test one-sgr)](../media/09/0924ef2bead036322e9ce79d8f45bcbba203e08a993c9c44a91d63eca2b50ca9.png)
+
+![Text styles add up on foot on an isolated Wayland display (test one-sgr)](../media/da/da25032b8a6988172b0dd411f47009981c93520a466c05584bd04d77d332e058.png)
+
+![Text styles add up on foot on an isolated Wayland display (test one-sgr)](../media/2d/2d2c1092f1f5b2cc30482852931fc83dd2f33f855a65529dbc512b5efa5fc2e4.png)
 
 1 required case still lack a current result. This partial selection cannot establish a pass.
 
-**Why this could not be scored**
-
-- Test *one-sgr*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *separate-sgrs*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ✅, `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T032523Z-a3a8`, primary cold run of a paired acquisition, recorded 2026-12-18T03:25:23Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment a5f5166057ca8a0e6fb9bb2d64ddfc877aa09c123081b1e31a52bc16ef9596ab.
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T182529Z-c596`, primary cold run of a paired acquisition, recorded 2026-12-22T18:25:29Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 86dfe7044b3c7e98afb3efa6750fa9ceda7ba28365aa0a98c4dc57982383214e.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen grid attributes
 
 </details>
 
 <a id="dec-vt100-sgr-sgr-persists-across-cursor-moves"></a>
 
-## ❔ A text style stays on when the cursor moves
+## ✅ A text style stays on when the cursor moves
 
 Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. Programs that draw a highlighted block line by line depend on not having to repeat the style each time.
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
+![A text style stays on when the cursor moves on foot on an isolated Wayland display (test after-cr-lf)](../media/6e/6e2cdd9113b12073da61954d7b01446cfc3f926ea824c345166dc717e227b55c.png)
+
+![A text style stays on when the cursor moves on foot on an isolated Wayland display (test after-cr-lf)](../media/a1/a14a7ff2a518f1f97c12ba6518ac46fd7debe43d9b4a6f5ca69e692ce235dd16.png)
+
+![A text style stays on when the cursor moves on foot on an isolated Wayland display (test after-cr-lf)](../media/e3/e3fce20c65209e4be2ca62f1e659d98a0bdcdea251b186a13bc1029bfd43e0fc.png)
+
+![A text style stays on when the cursor moves on foot on an isolated Wayland display (test after-cr-lf)](../media/6e/6e2cdd9113b12073da61954d7b01446cfc3f926ea824c345166dc717e227b55c.png)
+
+![A text style stays on when the cursor moves on foot on an isolated Wayland display (test after-cup)](../media/20/208d6f6d0d8576dbdc8fa58cefe31efc52e00f56377caea26e4a2d951ad15cbc.png)
+
+![A text style stays on when the cursor moves on foot on an isolated Wayland display (test after-cup)](../media/c2/c2ca5c2c8609b0c8ceec633c33685ca08c788d8dbff78cd3e5cdde0be8cb253d.png)
+
+![A text style stays on when the cursor moves on foot on an isolated Wayland display (test after-cup)](../media/1e/1e2039f6be69832aa5a67d92e6283a93b0bde049c8b7c0be5096ea681f8e9b52.png)
+
+![A text style stays on when the cursor moves on foot on an isolated Wayland display (test after-cup)](../media/20/208d6f6d0d8576dbdc8fa58cefe31efc52e00f56377caea26e4a2d951ad15cbc.png)
+
 ![A text style stays on when the cursor moves on foot on an isolated Wayland display (test demo)](../media/ea/ea604c18ebcd549785c2108efa30fb3306714f546d0d7cf463bcb02af17fcad6.png)
-
-**Why this could not be scored**
-
-- Test *after-cup*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *after-cr-lf*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
-<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T032523Z-a3a8`, primary cold run of a paired acquisition, recorded 2026-12-18T03:25:23Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a75ee2605c7d94906ccf19060dd2e545ab080757`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment a5f5166057ca8a0e6fb9bb2d64ddfc877aa09c123081b1e31a52bc16ef9596ab.
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T182529Z-c596`, primary cold run of a paired acquisition, recorded 2026-12-22T18:25:29Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 86dfe7044b3c7e98afb3efa6750fa9ceda7ba28365aa0a98c4dc57982383214e.
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Readback: screen grid attributes
 - Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3895,9 +3935,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 77% (77/100) | 88.5% (100/113) | 113 | 77 | 22 | 0 | 1 | 13 | 0 | 0 |
+| dec-vt102 | 77.2% (78/101) | 89.4% (101/113) | 113 | 78 | 22 | 0 | 1 | 12 | 0 | 0 |
 | dec-vt102 (own) | 83.3% (10/12) | 75% (12/16) | 16 | 10 | 2 | 0 | 0 | 4 | 0 | 0 |
-| dec-vt100 (own) | 71.7% (33/46) | 86.8% (46/53) | 53 | 33 | 13 | 0 | 0 | 7 | 0 | 0 |
+| dec-vt100 (own) | 72.3% (34/47) | 88.7% (47/53) | 53 | 34 | 13 | 0 | 0 | 6 | 0 | 0 |
 | ecma-48 (own) | 100% (34/34) | 100% (34/34) | 34 | 34 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
 
@@ -3905,8 +3945,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 77% (77/100) | 88.5% (100/113) | 113 | 77 | 22 | 0 | 1 | 13 | 0 | 0 |
-| cumulative L1 | 77% (77/100) | 88.5% (100/113) | 113 | 77 | 22 | 0 | 1 | 13 | 0 | 0 |
+| L1 dec-vt102 | 77.2% (78/101) | 89.4% (101/113) | 113 | 78 | 22 | 0 | 1 | 12 | 0 | 0 |
+| cumulative L1 | 77.2% (78/101) | 89.4% (101/113) | 113 | 78 | 22 | 0 | 1 | 12 | 0 | 0 |
 
 ### Verified-only set
 
@@ -3932,6 +3972,38 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T182529Z-c596`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T181818Z-11e9`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T132110Z-43a2`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
@@ -3950,7 +4022,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, Foot sends the visible screen through pipe-visible to a private file. Before each test ttest checks a fresh marker, the right edge and the cleared screen. This reader covers 24 rows and cannot verify cell attributes.
-- Run `2026-12-21T082058Z-2337`: primary cold run of a paired acquisition · no level limit · 23 behaviours
+- Run `2026-12-21T082058Z-2337`: primary cold run of a paired acquisition · no level limit · 22 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`
@@ -4048,7 +4120,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-18T040601Z-cc02`: primary cold run of a paired acquisition · no level limit · 25 behaviours
+- Run `2026-12-18T040601Z-cc02`: primary cold run of a paired acquisition · no level limit · 24 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`
@@ -4064,7 +4136,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-18T032523Z-a3a8`: primary cold run of a paired acquisition · no level limit · 22 behaviours
+- Run `2026-12-18T032523Z-a3a8`: primary cold run of a paired acquisition · no level limit · 21 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`

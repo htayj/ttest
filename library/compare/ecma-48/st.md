@@ -1,37 +1,14 @@
 # st · ECMA-48
 
-**126 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/ecma-48.card.md)
+**142 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/ecma-48.card.md)
 
-[16 inconclusive](#tests-inconclusive) · [126 passed](#tests-passed)
+[142 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (16)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-df6506743ea3"></a>[Bold text](../../ecma-48/sgr/sgr-one-selects-bold/README.md) | [`sets-bold`](_tests-1.md#c-df6506743ea3) | Inconclusive · The test could not read the text style through a settings report (DECRQSS) or a screen checksum. | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-one-selects-bold) |
-| <a id="t-6907d1e58ba5"></a>[Bold text](../../ecma-48/sgr/sgr-one-selects-bold/README.md) | [`demo`](_tests-1.md#c-6907d1e58ba5) | Inconclusive · The test could not read the text style through a settings report (DECRQSS) or a screen checksum. | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-one-selects-bold) |
-| <a id="t-e14e494d72dc"></a>[Underlined text](../../ecma-48/sgr/sgr-four-selects-underline/README.md) | [`sets-underline`](_tests-1.md#c-e14e494d72dc) | Inconclusive · The test could not read the text style through a settings report (DECRQSS) or a screen checksum. | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-four-selects-underline) |
-| <a id="t-d82d156c765b"></a>[Underlined text](../../ecma-48/sgr/sgr-four-selects-underline/README.md) | [`demo`](_tests-1.md#c-d82d156c765b) | Inconclusive · The test could not read the text style through a settings report (DECRQSS) or a screen checksum. | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-four-selects-underline) |
-| <a id="t-f2644fed726f"></a>[Blinking text](../../ecma-48/sgr/sgr-five-selects-blink/README.md) | [`sets-blink`](_tests-1.md#c-f2644fed726f) | Inconclusive · The test could not read the text style through a settings report (DECRQSS) or a screen checksum. | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-five-selects-blink) |
-| <a id="t-40631aad8fe2"></a>[Blinking text](../../ecma-48/sgr/sgr-five-selects-blink/README.md) | [`demo`](_tests-1.md#c-40631aad8fe2) | Inconclusive · The test could not read the text style through a settings report (DECRQSS) or a screen checksum. | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-five-selects-blink) |
-| <a id="t-41b4d5629d78"></a>[Reverse-video text](../../ecma-48/sgr/sgr-seven-selects-negative-image/README.md) | [`sets-negative-image`](_tests-1.md#c-41b4d5629d78) | Inconclusive · The test could not read the text style through a settings report (DECRQSS) or a screen checksum. | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-seven-selects-negative-image) |
-| <a id="t-f2f0e33c909b"></a>[Reverse-video text](../../ecma-48/sgr/sgr-seven-selects-negative-image/README.md) | [`demo`](_tests-1.md#c-f2f0e33c909b) | Inconclusive · The test could not read the text style through a settings report (DECRQSS) or a screen checksum. | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-seven-selects-negative-image) |
-| <a id="t-66c01ab23aa2"></a>[Switching all text styles off at once](../../ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md) | [`zero-parameter`](_tests-1.md#c-66c01ab23aa2) | Inconclusive · The test could not read the text style through a settings report (DECRQSS) or a screen checksum. | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-zero-cancels-all-renditions) |
-| <a id="t-696e9f3a9b65"></a>[Switching all text styles off at once](../../ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md) | [`no-parameter`](_tests-1.md#c-696e9f3a9b65) | Inconclusive · The test could not read the text style through a settings report (DECRQSS) or a screen checksum. | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-zero-cancels-all-renditions) |
-| <a id="t-53b313326617"></a>[Switching all text styles off at once](../../ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md) | [`demo`](_tests-1.md#c-53b313326617) | Inconclusive · The test could not read the text style through a settings report (DECRQSS) or a screen checksum. | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-zero-cancels-all-renditions) |
-| <a id="t-6b26cd819e55"></a>[Switching one text style off](../../ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md) | [`code-22`](_tests-1.md#c-6b26cd819e55) | Inconclusive · The printed copy contains the text but omits the style of each character. | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) |
-| <a id="t-f0e91fe98012"></a>[Switching one text style off](../../ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md) | [`code-24`](_tests-1.md#c-f0e91fe98012) | Inconclusive · The printed copy contains the text but omits the style of each character. | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) |
-| <a id="t-bc71d3f94a0e"></a>[Switching one text style off](../../ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md) | [`code-25`](_tests-1.md#c-bc71d3f94a0e) | Inconclusive · The printed copy contains the text but omits the style of each character. | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) |
-| <a id="t-b625a9f70a93"></a>[Switching one text style off](../../ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md) | [`code-27`](_tests-1.md#c-b625a9f70a93) | Inconclusive · The printed copy contains the text but omits the style of each character. | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) |
-| <a id="t-2ad8d03dda17"></a>[Switching one text style off](../../ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md) | [`demo`](_tests-1.md#c-2ad8d03dda17) | Inconclusive · The printed copy contains the text but omits the style of each character. | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) |
-
 <a id="tests-passed"></a>
 
-## Passed (126)
+## Passed (142)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -152,6 +129,22 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-aeb2d43a9522"></a>[Stepping the cursor up one row](../../ecma-48/scroll/ri-moves-cursor-up-one-line/README.md) | [`one-step`](_tests-1.md#c-aeb2d43a9522) | Passed | [st](../../../results/st/st.card.md#ecma-48-scroll-ri-moves-cursor-up-one-line) |
 | <a id="t-6117a0e23377"></a>[Stepping the cursor up one row](../../ecma-48/scroll/ri-moves-cursor-up-one-line/README.md) | [`three-steps`](_tests-1.md#c-6117a0e23377) | Passed | [st](../../../results/st/st.card.md#ecma-48-scroll-ri-moves-cursor-up-one-line) |
 | <a id="t-c4a3d166a6f8"></a>[Stepping the cursor up one row](../../ecma-48/scroll/ri-moves-cursor-up-one-line/README.md) | [`demo`](_tests-1.md#c-c4a3d166a6f8) | Passed | [st](../../../results/st/st.card.md#ecma-48-scroll-ri-moves-cursor-up-one-line) |
+| <a id="t-df6506743ea3"></a>[Bold text](../../ecma-48/sgr/sgr-one-selects-bold/README.md) | [`sets-bold`](_tests-1.md#c-df6506743ea3) | Passed | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-one-selects-bold) |
+| <a id="t-6907d1e58ba5"></a>[Bold text](../../ecma-48/sgr/sgr-one-selects-bold/README.md) | [`demo`](_tests-1.md#c-6907d1e58ba5) | Passed | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-one-selects-bold) |
+| <a id="t-e14e494d72dc"></a>[Underlined text](../../ecma-48/sgr/sgr-four-selects-underline/README.md) | [`sets-underline`](_tests-1.md#c-e14e494d72dc) | Passed | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-four-selects-underline) |
+| <a id="t-d82d156c765b"></a>[Underlined text](../../ecma-48/sgr/sgr-four-selects-underline/README.md) | [`demo`](_tests-1.md#c-d82d156c765b) | Passed | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-four-selects-underline) |
+| <a id="t-f2644fed726f"></a>[Blinking text](../../ecma-48/sgr/sgr-five-selects-blink/README.md) | [`sets-blink`](_tests-1.md#c-f2644fed726f) | Passed | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-five-selects-blink) |
+| <a id="t-40631aad8fe2"></a>[Blinking text](../../ecma-48/sgr/sgr-five-selects-blink/README.md) | [`demo`](_tests-1.md#c-40631aad8fe2) | Passed | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-five-selects-blink) |
+| <a id="t-41b4d5629d78"></a>[Reverse-video text](../../ecma-48/sgr/sgr-seven-selects-negative-image/README.md) | [`sets-negative-image`](_tests-1.md#c-41b4d5629d78) | Passed | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-seven-selects-negative-image) |
+| <a id="t-f2f0e33c909b"></a>[Reverse-video text](../../ecma-48/sgr/sgr-seven-selects-negative-image/README.md) | [`demo`](_tests-1.md#c-f2f0e33c909b) | Passed | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-seven-selects-negative-image) |
+| <a id="t-66c01ab23aa2"></a>[Switching all text styles off at once](../../ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md) | [`zero-parameter`](_tests-1.md#c-66c01ab23aa2) | Passed | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-zero-cancels-all-renditions) |
+| <a id="t-696e9f3a9b65"></a>[Switching all text styles off at once](../../ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md) | [`no-parameter`](_tests-1.md#c-696e9f3a9b65) | Passed | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-zero-cancels-all-renditions) |
+| <a id="t-53b313326617"></a>[Switching all text styles off at once](../../ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md) | [`demo`](_tests-1.md#c-53b313326617) | Passed | [st](../../../results/st/st.card.md#ecma-48-sgr-sgr-zero-cancels-all-renditions) |
+| <a id="t-6b26cd819e55"></a>[Switching one text style off](../../ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md) | [`code-22`](_tests-1.md#c-6b26cd819e55) | Passed | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) |
+| <a id="t-f0e91fe98012"></a>[Switching one text style off](../../ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md) | [`code-24`](_tests-1.md#c-f0e91fe98012) | Passed | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) |
+| <a id="t-bc71d3f94a0e"></a>[Switching one text style off](../../ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md) | [`code-25`](_tests-1.md#c-bc71d3f94a0e) | Passed | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) |
+| <a id="t-b625a9f70a93"></a>[Switching one text style off](../../ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md) | [`code-27`](_tests-1.md#c-b625a9f70a93) | Passed | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) |
+| <a id="t-2ad8d03dda17"></a>[Switching one text style off](../../ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md) | [`demo`](_tests-1.md#c-2ad8d03dda17) | Passed | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) |
 | <a id="t-619ffb7cae51"></a>[Setting a tab stop](../../ecma-48/tabs/hts-sets-tab-stop/README.md) | [`tab-reaches-stops`](_tests-1.md#c-619ffb7cae51) | Passed | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-tabs-hts-sets-tab-stop) |
 | <a id="t-ba3b1a2e64e9"></a>[Setting a tab stop](../../ecma-48/tabs/hts-sets-tab-stop/README.md) | [`from-between-stops`](_tests-1.md#c-ba3b1a2e64e9) | Passed | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-tabs-hts-sets-tab-stop) |
 | <a id="t-4b7d3dcc6d1d"></a>[Setting a tab stop](../../ecma-48/tabs/hts-sets-tab-stop/README.md) | [`demo`](_tests-1.md#c-4b7d3dcc6d1d) | Passed | [ECMA-48](../../../results/st/ecma-48.card.md#ecma-48-tabs-hts-sets-tab-stop) |

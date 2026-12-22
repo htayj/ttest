@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 49 behaviours: 9 pass, 25 fail, 5 unsupported, 10 unobservable. Of the unobservable ones: 8 blocked by another check, 2 not checked yet.
+The newest results recorded outcomes for 49 behaviours: 9 pass, 27 fail, 5 unsupported, 8 unobservable. Of the unobservable ones: 8 blocked by another check.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 35 awaiting re-verification; 3 draft.</sub>
 
@@ -53,9 +53,9 @@ This card covers 49 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ❌ fail | [Copying a block of text to another place](#dec-vt420-rectangles-deccra-copies-rectangle) | A program can ask the terminal to copy a rectangular block of the screen to another spot, without sending the text again. |
 | ❌ fail | [Filling a block of the screen with one character](#dec-vt420-rectangles-decfra-fills-rectangle) | A program can ask the terminal to fill a rectangular block of the screen with one repeated character, such as a shading pattern or the background of a window, by sending a single short request instead of every character. |
 | ❌ fail | [Erasing a block of the screen](#dec-vt420-rectangles-decera-erases-rectangle) | A program can blank out a rectangular block of the screen, such as the inside of a window, in one request, leaving everything around it as it was. |
-| ❔ not checked yet | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
+| ❌ fail | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. |
 | ❌ fail | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. |
-| ❔ not checked yet | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
+| ❌ fail | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose. |
 | 🚫 unsupported | [Asking how much of the page is on view](#dec-vt420-reports-decrqde-reports-displayed-extent) | A program can ask the terminal how many lines and columns of the current page are on the screen, which part of the page is showing, and which page it is. |
 | ⏸️ blocked by another check | [Showing more lines on the screen](#dec-vt420-geometry-decsnls-sets-lines-per-screen) | Not scored: it relies on [“Asking how much of the page is on view”](#dec-vt420-reports-decrqde-reports-displayed-extent), which came out unsupported on this terminal. |
 | 🚫 unsupported | [Asking where the cursor is, including the page](#dec-vt420-reports-decxcpr-reports-page) | Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory. |
@@ -1314,40 +1314,45 @@ It depends on [“Selective erase of the screen spares protected text”](#dec-v
 
 <a id="dec-vt420-rectangles-deccara-changes-attributes"></a>
 
-## ❔ Highlighting a block of text that is already on the screen
+## ❌ Highlighting a block of text that is already on the screen
 
 A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. Menus and forms use it to highlight the current choice.
 
 **What you should see:** Row 8 has THESE ARE REVERSED in reversed colours, with the words around it plain; the sentence was written plain and only the middle words were then highlighted. Row 14 was written blinking, then blinking was cleared only from STEADY: BLINKING flashes on and off while STEADY stays visible. Neither change rewrote the words.
 
-![Highlighting a block of text that is already on the screen on Genuine VT100 firmware (emulated) (test demo)](../media/dd/dd1955da2bf4abc83b1fa8c87cd0e58fa67e3cbb5299764bc6e14ea5a4ea8353.gif)
+![Highlighting a block of text that is already on the screen on Genuine VT100 firmware (emulated) (test demo)](../media/54/545ae1183560f2326d34bc9f93c69ef1151d75bd579538e5becda3581827912c.gif)
 
-*No change seen during 4.0 seconds (target region).*
+*No change seen during 4.1 seconds (target region).*
 
-**Why this could not be scored**
+Screen measurements for test bold <img src="../media/42/424fd10588bd43f88c7935c21f45ed7a9c721e252c1d5421ee99c29881f4d4a2.png" alt="VT100 character reference" width="240"> <img src="../media/42/424fd10588bd43f88c7935c21f45ed7a9c721e252c1d5421ee99c29881f4d4a2.png" alt="VT100 character reference" width="240"> <img src="../media/83/831104fc821b21a67adc17b2015aa38222aa282db9f86e989aa783fb6ce6f220.png" alt="VT100 character reference" width="240"> <img src="../media/42/424fd10588bd43f88c7935c21f45ed7a9c721e252c1d5421ee99c29881f4d4a2.png" alt="VT100 character reference" width="240"> <img src="../media/42/424fd10588bd43f88c7935c21f45ed7a9c721e252c1d5421ee99c29881f4d4a2.png" alt="VT100 character reference" width="240"> <img src="../media/83/831104fc821b21a67adc17b2015aa38222aa282db9f86e989aa783fb6ce6f220.png" alt="VT100 character reference" width="240"> <img src="../media/19/1979b4ac04ba4424ceb3c71a04b88db50856ee26de3ce6acc09b1e36ed19f88e.png" alt="VT100 cursor blink" width="240"> <img src="../media/19/1979b4ac04ba4424ceb3c71a04b88db50856ee26de3ce6acc09b1e36ed19f88e.png" alt="VT100 cursor blink" width="240"> <img src="../media/bc/bce19bcc8152c07b65b7b8630e961f3ed77ad5a4d6e1619dd08ce35977ff9b23.png" alt="VT100 cursor blink" width="240"> <img src="../media/19/1979b4ac04ba4424ceb3c71a04b88db50856ee26de3ce6acc09b1e36ed19f88e.png" alt="VT100 cursor blink" width="240"> <img src="../media/19/1979b4ac04ba4424ceb3c71a04b88db50856ee26de3ce6acc09b1e36ed19f88e.png" alt="VT100 cursor blink" width="240"> <img src="../media/bc/bce19bcc8152c07b65b7b8630e961f3ed77ad5a4d6e1619dd08ce35977ff9b23.png" alt="VT100 cursor blink" width="240"> <img src="../media/a4/a4837de9bcd7df81e4f9a6d678a555a50fd911b3853f86c8633f0fdf6984397d.png" alt="VT100 cursor blink" width="240"> <img src="../media/a4/a4837de9bcd7df81e4f9a6d678a555a50fd911b3853f86c8633f0fdf6984397d.png" alt="VT100 cursor blink" width="240"> <img src="../media/bc/bce19bcc8152c07b65b7b8630e961f3ed77ad5a4d6e1619dd08ce35977ff9b23.png" alt="VT100 cursor blink" width="240"> <img src="../media/a4/a4837de9bcd7df81e4f9a6d678a555a50fd911b3853f86c8633f0fdf6984397d.png" alt="VT100 cursor blink" width="240"> <img src="../media/a4/a4837de9bcd7df81e4f9a6d678a555a50fd911b3853f86c8633f0fdf6984397d.png" alt="VT100 cursor blink" width="240"> <img src="../media/bc/bce19bcc8152c07b65b7b8630e961f3ed77ad5a4d6e1619dd08ce35977ff9b23.png" alt="VT100 cursor blink" width="240">
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+Screen measurements for test clear-then-reverse <img src="../media/96/96d6656776a75530981d1c611b4d16f6104e5b77670df25be122cbfb67cea575.png" alt="VT100 character reference" width="240"> <img src="../media/96/96d6656776a75530981d1c611b4d16f6104e5b77670df25be122cbfb67cea575.png" alt="VT100 character reference" width="240"> <img src="../media/b8/b8e7eb4457132afc4d4f24f887c43232bbe025bccbbadb3449221b808938dca8.png" alt="VT100 character reference" width="240"> <img src="../media/96/96d6656776a75530981d1c611b4d16f6104e5b77670df25be122cbfb67cea575.png" alt="VT100 character reference" width="240"> <img src="../media/96/96d6656776a75530981d1c611b4d16f6104e5b77670df25be122cbfb67cea575.png" alt="VT100 character reference" width="240"> <img src="../media/b8/b8e7eb4457132afc4d4f24f887c43232bbe025bccbbadb3449221b808938dca8.png" alt="VT100 character reference" width="240"> <img src="../media/95/95fe097c12e142f9e19c8b3cfea47a5229baca2ed49d31164711a95ae33b76cb.png" alt="VT100 cursor blink" width="240"> <img src="../media/95/95fe097c12e142f9e19c8b3cfea47a5229baca2ed49d31164711a95ae33b76cb.png" alt="VT100 cursor blink" width="240"> <img src="../media/83/838b940c36bab770dedfdca5fd3ab2f9883f2be4dea2c727888e92aa254ef146.png" alt="VT100 cursor blink" width="240"> <img src="../media/95/95fe097c12e142f9e19c8b3cfea47a5229baca2ed49d31164711a95ae33b76cb.png" alt="VT100 cursor blink" width="240"> <img src="../media/95/95fe097c12e142f9e19c8b3cfea47a5229baca2ed49d31164711a95ae33b76cb.png" alt="VT100 cursor blink" width="240"> <img src="../media/83/838b940c36bab770dedfdca5fd3ab2f9883f2be4dea2c727888e92aa254ef146.png" alt="VT100 cursor blink" width="240"> <img src="../media/06/0682b5036e7ad8e297fdb5116846cb0b698a8e423abccf792347874386b8def8.png" alt="VT100 cursor blink" width="240"> <img src="../media/06/0682b5036e7ad8e297fdb5116846cb0b698a8e423abccf792347874386b8def8.png" alt="VT100 cursor blink" width="240"> <img src="../media/83/838b940c36bab770dedfdca5fd3ab2f9883f2be4dea2c727888e92aa254ef146.png" alt="VT100 cursor blink" width="240"> <img src="../media/06/0682b5036e7ad8e297fdb5116846cb0b698a8e423abccf792347874386b8def8.png" alt="VT100 cursor blink" width="240"> <img src="../media/06/0682b5036e7ad8e297fdb5116846cb0b698a8e423abccf792347874386b8def8.png" alt="VT100 cursor blink" width="240"> <img src="../media/83/838b940c36bab770dedfdca5fd3ab2f9883f2be4dea2c727888e92aa254ef146.png" alt="VT100 cursor blink" width="240">
 
-- Test *set-clear-blink*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *bold*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *clear-then-reverse*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *demo*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
+Screen measurements for test demo <img src="../media/8b/8b980e286a3a45287c45c5afaccb738911878bf428f32005742a5a42d30526d0.png" alt="VT100 character reference" width="240"> <img src="../media/8b/8b980e286a3a45287c45c5afaccb738911878bf428f32005742a5a42d30526d0.png" alt="VT100 character reference" width="240"> <img src="../media/c4/c4ad1644aefcd21a8b0d322c75d6427245d2d4d04b31cd87c45979b4aed3483e.png" alt="VT100 character reference" width="240"> <img src="../media/8b/8b980e286a3a45287c45c5afaccb738911878bf428f32005742a5a42d30526d0.png" alt="VT100 character reference" width="240"> <img src="../media/8b/8b980e286a3a45287c45c5afaccb738911878bf428f32005742a5a42d30526d0.png" alt="VT100 character reference" width="240"> <img src="../media/c4/c4ad1644aefcd21a8b0d322c75d6427245d2d4d04b31cd87c45979b4aed3483e.png" alt="VT100 character reference" width="240"> <img src="../media/91/91ea47f83dcfc6b0d7c047d4b75d81b9cdd8d726c1c6d2c1ee6a86efca382758.png" alt="VT100 cursor blink" width="240"> <img src="../media/91/91ea47f83dcfc6b0d7c047d4b75d81b9cdd8d726c1c6d2c1ee6a86efca382758.png" alt="VT100 cursor blink" width="240"> <img src="../media/5a/5af118dc3ef6ce26d8cc343522fc89f62cf0a3155558665b434de93db099bf09.png" alt="VT100 cursor blink" width="240"> <img src="../media/91/91ea47f83dcfc6b0d7c047d4b75d81b9cdd8d726c1c6d2c1ee6a86efca382758.png" alt="VT100 cursor blink" width="240"> <img src="../media/91/91ea47f83dcfc6b0d7c047d4b75d81b9cdd8d726c1c6d2c1ee6a86efca382758.png" alt="VT100 cursor blink" width="240"> <img src="../media/5a/5af118dc3ef6ce26d8cc343522fc89f62cf0a3155558665b434de93db099bf09.png" alt="VT100 cursor blink" width="240"> <img src="../media/46/468325a4439bbc6792dcf861941e7a88ca909163a892ce2167d7557301882cd1.png" alt="VT100 cursor blink" width="240"> <img src="../media/46/468325a4439bbc6792dcf861941e7a88ca909163a892ce2167d7557301882cd1.png" alt="VT100 cursor blink" width="240"> <img src="../media/5a/5af118dc3ef6ce26d8cc343522fc89f62cf0a3155558665b434de93db099bf09.png" alt="VT100 cursor blink" width="240"> <img src="../media/46/468325a4439bbc6792dcf861941e7a88ca909163a892ce2167d7557301882cd1.png" alt="VT100 cursor blink" width="240"> <img src="../media/46/468325a4439bbc6792dcf861941e7a88ca909163a892ce2167d7557301882cd1.png" alt="VT100 cursor blink" width="240"> <img src="../media/5a/5af118dc3ef6ce26d8cc343522fc89f62cf0a3155558665b434de93db099bf09.png" alt="VT100 cursor blink" width="240">
+
+Screen measurements for test set-clear-blink <img src="../media/d7/d7c0a346c273d793bb721b95648c7d50abf895a25e3aa5cc4e87bba52e938ad7.png" alt="VT100 character reference" width="240"> <img src="../media/d7/d7c0a346c273d793bb721b95648c7d50abf895a25e3aa5cc4e87bba52e938ad7.png" alt="VT100 character reference" width="240"> <img src="../media/93/93da6b5162c09b6df03f84404422b27462c7751be2a288cb17d5427964ab6637.png" alt="VT100 character reference" width="240"> <img src="../media/d7/d7c0a346c273d793bb721b95648c7d50abf895a25e3aa5cc4e87bba52e938ad7.png" alt="VT100 character reference" width="240"> <img src="../media/d7/d7c0a346c273d793bb721b95648c7d50abf895a25e3aa5cc4e87bba52e938ad7.png" alt="VT100 character reference" width="240"> <img src="../media/93/93da6b5162c09b6df03f84404422b27462c7751be2a288cb17d5427964ab6637.png" alt="VT100 character reference" width="240"> <img src="../media/5b/5bda0b9dbc69dd8a91339b557898908f72dbaf4daecda70879c26ac50ae5166e.png" alt="VT100 cursor blink" width="240"> <img src="../media/5b/5bda0b9dbc69dd8a91339b557898908f72dbaf4daecda70879c26ac50ae5166e.png" alt="VT100 cursor blink" width="240"> <img src="../media/6a/6a8a3ed7ef1d2824a8884d949a9bfda777d4f81bcb5c60340c7ae914440c18ab.png" alt="VT100 cursor blink" width="240"> <img src="../media/5b/5bda0b9dbc69dd8a91339b557898908f72dbaf4daecda70879c26ac50ae5166e.png" alt="VT100 cursor blink" width="240"> <img src="../media/5b/5bda0b9dbc69dd8a91339b557898908f72dbaf4daecda70879c26ac50ae5166e.png" alt="VT100 cursor blink" width="240"> <img src="../media/6a/6a8a3ed7ef1d2824a8884d949a9bfda777d4f81bcb5c60340c7ae914440c18ab.png" alt="VT100 cursor blink" width="240"> <img src="../media/e7/e7e07015831abc74eef37cb5896b7a7ef860b6a511511b32ab3fb6561dc46faa.png" alt="VT100 cursor blink" width="240"> <img src="../media/e7/e7e07015831abc74eef37cb5896b7a7ef860b6a511511b32ab3fb6561dc46faa.png" alt="VT100 cursor blink" width="240"> <img src="../media/6a/6a8a3ed7ef1d2824a8884d949a9bfda777d4f81bcb5c60340c7ae914440c18ab.png" alt="VT100 cursor blink" width="240"> <img src="../media/e7/e7e07015831abc74eef37cb5896b7a7ef860b6a511511b32ab3fb6561dc46faa.png" alt="VT100 cursor blink" width="240"> <img src="../media/e7/e7e07015831abc74eef37cb5896b7a7ef860b6a511511b32ab3fb6561dc46faa.png" alt="VT100 cursor blink" width="240"> <img src="../media/6a/6a8a3ed7ef1d2824a8884d949a9bfda777d4f81bcb5c60340c7ae914440c18ab.png" alt="VT100 cursor blink" width="240">
+
+**What went wrong**
+
+- Test *bold*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cursor at row 20, column 1; the cursor was at row 20, column 2
+- Test *demo*: expected the cell at row 8, column 34 to hold “T”; the cell at row 8, column 34 held “T”; expected the cell at row 8, column 51 to hold “D”; the cell at row 8, column 51 held “D”
+- Test *set-clear-blink*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/deccara-changes-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❔, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❔, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❔, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#bold` ❌, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ✅, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❌, `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153150Z-c0ed`, single session with resets between cases, recorded 2026-12-19T15:31:50Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T175608Z-1c01`, primary cold run of a paired acquisition, recorded 2026-12-22T17:56:08Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 2b636f7eb49aba21f05b554f04893a6398fbd76f4141e35cfabfeaba897bca84.
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1360,44 +1365,43 @@ A program can flip an effect such as bold or reverse video over a block of the s
 
 **What you should see:** Rows 8 and 10 contain the same sentence, but row 10 has the reverse effect flipped: the outer words are highlighted and REVERSED WORDS is plain. On row 15, STEADY stays visible and BLINKING flashes on and off: blinking was first selected only for STEADY, then flipped over both words, turning it off on the first and on on the second.
 
+![Flipping highlighting on and off over a block of text on Genuine VT100 firmware (emulated) (test demo)](../media/b6/b6d2a18d976064c2402f06415f78883529d1bf3a5283e5e6a03be070b3247dfe.gif)
+
+*No change seen during 4.1 seconds (target region).*
+
+Screen measurements for test demo <img src="../media/46/46ec38dbf54d05ec5e4b58272372fa23626f7dd9fe8b96e4c35a0e66e3c5f727.png" alt="VT100 character reference" width="240"> <img src="../media/46/46ec38dbf54d05ec5e4b58272372fa23626f7dd9fe8b96e4c35a0e66e3c5f727.png" alt="VT100 character reference" width="240"> <img src="../media/97/97c8dbc5ac6a8852edfe16213369f164271d79fd8e9f32fb6705bb3cf20c4292.png" alt="VT100 character reference" width="240"> <img src="../media/46/46ec38dbf54d05ec5e4b58272372fa23626f7dd9fe8b96e4c35a0e66e3c5f727.png" alt="VT100 character reference" width="240"> <img src="../media/46/46ec38dbf54d05ec5e4b58272372fa23626f7dd9fe8b96e4c35a0e66e3c5f727.png" alt="VT100 character reference" width="240"> <img src="../media/97/97c8dbc5ac6a8852edfe16213369f164271d79fd8e9f32fb6705bb3cf20c4292.png" alt="VT100 character reference" width="240"> <img src="../media/50/5014a9b417ef5504528d9c3535fda3433919253dcb721dff3116ee291a83abed.png" alt="VT100 cursor blink" width="240"> <img src="../media/50/5014a9b417ef5504528d9c3535fda3433919253dcb721dff3116ee291a83abed.png" alt="VT100 cursor blink" width="240"> <img src="../media/d5/d5b020f37fb665ade45286acc7b5e95f65e80ce7b843c829d18aac1a36cc2673.png" alt="VT100 cursor blink" width="240"> <img src="../media/50/5014a9b417ef5504528d9c3535fda3433919253dcb721dff3116ee291a83abed.png" alt="VT100 cursor blink" width="240"> <img src="../media/50/5014a9b417ef5504528d9c3535fda3433919253dcb721dff3116ee291a83abed.png" alt="VT100 cursor blink" width="240"> <img src="../media/d5/d5b020f37fb665ade45286acc7b5e95f65e80ce7b843c829d18aac1a36cc2673.png" alt="VT100 cursor blink" width="240"> <img src="../media/74/74adddae3c7dcf976d3ea2ebb837404089f9e9a4bc29a0a059cebd3603cfce7a.png" alt="VT100 cursor blink" width="240"> <img src="../media/74/74adddae3c7dcf976d3ea2ebb837404089f9e9a4bc29a0a059cebd3603cfce7a.png" alt="VT100 cursor blink" width="240"> <img src="../media/d5/d5b020f37fb665ade45286acc7b5e95f65e80ce7b843c829d18aac1a36cc2673.png" alt="VT100 cursor blink" width="240"> <img src="../media/74/74adddae3c7dcf976d3ea2ebb837404089f9e9a4bc29a0a059cebd3603cfce7a.png" alt="VT100 cursor blink" width="240"> <img src="../media/74/74adddae3c7dcf976d3ea2ebb837404089f9e9a4bc29a0a059cebd3603cfce7a.png" alt="VT100 cursor blink" width="240"> <img src="../media/d5/d5b020f37fb665ade45286acc7b5e95f65e80ce7b843c829d18aac1a36cc2673.png" alt="VT100 cursor blink" width="240">
+
+Screen measurements for test toggle-blink <img src="../media/55/55bbc48939bbaf102f1a8e8558685547c169624d539fa45201cf391566e1fc07.png" alt="VT100 character reference" width="240"> <img src="../media/55/55bbc48939bbaf102f1a8e8558685547c169624d539fa45201cf391566e1fc07.png" alt="VT100 character reference" width="240"> <img src="../media/80/80ef3e925737e50371f4c6ff64fc557c93ebeb6796e837eb425221432903f974.png" alt="VT100 character reference" width="240"> <img src="../media/55/55bbc48939bbaf102f1a8e8558685547c169624d539fa45201cf391566e1fc07.png" alt="VT100 character reference" width="240"> <img src="../media/55/55bbc48939bbaf102f1a8e8558685547c169624d539fa45201cf391566e1fc07.png" alt="VT100 character reference" width="240"> <img src="../media/80/80ef3e925737e50371f4c6ff64fc557c93ebeb6796e837eb425221432903f974.png" alt="VT100 character reference" width="240"> <img src="../media/7b/7b8742703b26fb94f9ee2f0f3db22ab28aff2d8a5954ed333c93982ed8416ce9.png" alt="VT100 cursor blink" width="240"> <img src="../media/7b/7b8742703b26fb94f9ee2f0f3db22ab28aff2d8a5954ed333c93982ed8416ce9.png" alt="VT100 cursor blink" width="240"> <img src="../media/92/92e9eb4a49f0ae00ac6f2b35c27d6a92546087cadbe6f431a39e80e2c43244da.png" alt="VT100 cursor blink" width="240"> <img src="../media/7b/7b8742703b26fb94f9ee2f0f3db22ab28aff2d8a5954ed333c93982ed8416ce9.png" alt="VT100 cursor blink" width="240"> <img src="../media/7b/7b8742703b26fb94f9ee2f0f3db22ab28aff2d8a5954ed333c93982ed8416ce9.png" alt="VT100 cursor blink" width="240"> <img src="../media/92/92e9eb4a49f0ae00ac6f2b35c27d6a92546087cadbe6f431a39e80e2c43244da.png" alt="VT100 cursor blink" width="240"> <img src="../media/02/02eef6784542aa9e7dd8480db3e75e065e47911440a67cbd15666797130b950a.png" alt="VT100 cursor blink" width="240"> <img src="../media/02/02eef6784542aa9e7dd8480db3e75e065e47911440a67cbd15666797130b950a.png" alt="VT100 cursor blink" width="240"> <img src="../media/92/92e9eb4a49f0ae00ac6f2b35c27d6a92546087cadbe6f431a39e80e2c43244da.png" alt="VT100 cursor blink" width="240"> <img src="../media/02/02eef6784542aa9e7dd8480db3e75e065e47911440a67cbd15666797130b950a.png" alt="VT100 cursor blink" width="240"> <img src="../media/02/02eef6784542aa9e7dd8480db3e75e065e47911440a67cbd15666797130b950a.png" alt="VT100 cursor blink" width="240"> <img src="../media/92/92e9eb4a49f0ae00ac6f2b35c27d6a92546087cadbe6f431a39e80e2c43244da.png" alt="VT100 cursor blink" width="240">
+
 Screen measurements for test toggle-bold <img src="../media/c7/c766d10b3fec8e8eabef4ed4a9a24427147a375fb5816354e919d07c2ac64038.png" alt="VT100 character reference" width="240"> <img src="../media/c7/c766d10b3fec8e8eabef4ed4a9a24427147a375fb5816354e919d07c2ac64038.png" alt="VT100 character reference" width="240"> <img src="../media/57/5731b3bda0594f4c78cb8c2eab5ebeb8f6ba6a8d7e5ac10a977a583e1eacc5cd.png" alt="VT100 character reference" width="240"> <img src="../media/c7/c766d10b3fec8e8eabef4ed4a9a24427147a375fb5816354e919d07c2ac64038.png" alt="VT100 character reference" width="240"> <img src="../media/c7/c766d10b3fec8e8eabef4ed4a9a24427147a375fb5816354e919d07c2ac64038.png" alt="VT100 character reference" width="240"> <img src="../media/57/5731b3bda0594f4c78cb8c2eab5ebeb8f6ba6a8d7e5ac10a977a583e1eacc5cd.png" alt="VT100 character reference" width="240"> <img src="../media/3e/3ee02e77d9f31850f3eefcbc318b5126349938f956254ee41336d9d79bba7f08.png" alt="VT100 cursor blink" width="240"> <img src="../media/3e/3ee02e77d9f31850f3eefcbc318b5126349938f956254ee41336d9d79bba7f08.png" alt="VT100 cursor blink" width="240"> <img src="../media/13/13d4ee771a8d311f63309d59f06db8d91b1241a8b951fe74b31220bf6274dc06.png" alt="VT100 cursor blink" width="240"> <img src="../media/3e/3ee02e77d9f31850f3eefcbc318b5126349938f956254ee41336d9d79bba7f08.png" alt="VT100 cursor blink" width="240"> <img src="../media/3e/3ee02e77d9f31850f3eefcbc318b5126349938f956254ee41336d9d79bba7f08.png" alt="VT100 cursor blink" width="240"> <img src="../media/13/13d4ee771a8d311f63309d59f06db8d91b1241a8b951fe74b31220bf6274dc06.png" alt="VT100 cursor blink" width="240"> <img src="../media/64/64ca40425524f7d1fca2b8610744b7ef66a339e3a186a1b74bb447975b5aed27.png" alt="VT100 cursor blink" width="240"> <img src="../media/64/64ca40425524f7d1fca2b8610744b7ef66a339e3a186a1b74bb447975b5aed27.png" alt="VT100 cursor blink" width="240"> <img src="../media/13/13d4ee771a8d311f63309d59f06db8d91b1241a8b951fe74b31220bf6274dc06.png" alt="VT100 cursor blink" width="240"> <img src="../media/64/64ca40425524f7d1fca2b8610744b7ef66a339e3a186a1b74bb447975b5aed27.png" alt="VT100 cursor blink" width="240"> <img src="../media/64/64ca40425524f7d1fca2b8610744b7ef66a339e3a186a1b74bb447975b5aed27.png" alt="VT100 cursor blink" width="240"> <img src="../media/13/13d4ee771a8d311f63309d59f06db8d91b1241a8b951fe74b31220bf6274dc06.png" alt="VT100 cursor blink" width="240">
-
-![Flipping highlighting on and off over a block of text on Genuine VT100 firmware (emulated) (test demo)](../media/65/652c3f332a2e2284db8f697d83b12951bcb3f0b5edc3f791e3c17aa1f168e5e6.gif)
-
-*No change seen during 4.0 seconds (target region).*
 
 **What went wrong**
 
+- Test *demo*: expected the cell at row 10, column 10 to hold “p”; the cell at row 10, column 10 held “p”; expected the cell at row 10, column 23 to hold “R”; the cell at row 10, column 23 held “R”; expected the cell at row 10, column 36 to hold “S”; the cell at row 10, column 36 held “S”; expected the cell at row 10, column 49 to hold “s”; the cell at row 10, column 49 held “s”
+- Test *toggle-blink*: expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”
 - Test *toggle-bold*: expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 13 to hold “D”; the cell at row 5, column 13 held “D”; expected the cursor at row 20, column 1; the cursor was at row 20, column 2
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *toggle-blink*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *demo*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decrara-reverses-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T164758Z-3c68`, primary cold run of a paired acquisition, recorded 2026-12-22T16:47:58Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `51c072560c001bc815eba1978fdab05ddc56a012`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 4015935ef337f365a0d172bde26fc9c1a957171b1275caab1d3ec0be85cde753.
+- Run `2026-12-22T175608Z-1c01`, primary cold run of a paired acquisition, recorded 2026-12-22T17:56:08Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 2b636f7eb49aba21f05b554f04893a6398fbd76f4141e35cfabfeaba897bca84.
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: Readback: screen grid attributes
 - Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: Readback: screen grid attributes
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: no route: needs one of :checksum, :grid-attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decsace-selects-rectangle-or-stream"></a>
 
-## ❔ Highlighting a rectangle or a run of text
+## ❌ Highlighting a rectangle or a run of text
 
 When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.
 
@@ -1405,28 +1409,32 @@ When a program highlights a block of text that is already on the screen, it can 
 
 ![Highlighting a rectangle or a run of text on Genuine VT100 firmware (emulated) (test demo)](../media/1a/1acc162130ff8b6929e71701c9d4408521294b7089e68c7783501fab6f7ad211.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/45/45ec694e1477e7a43a408c740620f50a3cf5ba569200cc7880c98d9c3a10aa0a.png" alt="VT100 character reference" width="240"> <img src="../media/45/45ec694e1477e7a43a408c740620f50a3cf5ba569200cc7880c98d9c3a10aa0a.png" alt="VT100 character reference" width="240"> <img src="../media/28/2811fa95d0d383f14a0750b3d658f96b6dddea18af34bfaf3b8312d8a4dffac1.png" alt="VT100 character reference" width="240"> <img src="../media/45/45ec694e1477e7a43a408c740620f50a3cf5ba569200cc7880c98d9c3a10aa0a.png" alt="VT100 character reference" width="240"> <img src="../media/45/45ec694e1477e7a43a408c740620f50a3cf5ba569200cc7880c98d9c3a10aa0a.png" alt="VT100 character reference" width="240"> <img src="../media/28/2811fa95d0d383f14a0750b3d658f96b6dddea18af34bfaf3b8312d8a4dffac1.png" alt="VT100 character reference" width="240"> <img src="../media/c6/c684912ecfc5b87bc9c871e381259df737882c01a2c904953d1077570040c2a7.png" alt="VT100 cursor blink" width="240"> <img src="../media/c6/c684912ecfc5b87bc9c871e381259df737882c01a2c904953d1077570040c2a7.png" alt="VT100 cursor blink" width="240"> <img src="../media/6c/6c3cfb9b4bf16e86f0cd66796f917c2231a7e5699a335f84776ad02ced40339c.png" alt="VT100 cursor blink" width="240"> <img src="../media/c6/c684912ecfc5b87bc9c871e381259df737882c01a2c904953d1077570040c2a7.png" alt="VT100 cursor blink" width="240"> <img src="../media/c6/c684912ecfc5b87bc9c871e381259df737882c01a2c904953d1077570040c2a7.png" alt="VT100 cursor blink" width="240"> <img src="../media/6c/6c3cfb9b4bf16e86f0cd66796f917c2231a7e5699a335f84776ad02ced40339c.png" alt="VT100 cursor blink" width="240"> <img src="../media/0a/0a9dd17905f267d15d38607b88a5170d19cbf81e3350b07a56753e799a21cda8.png" alt="VT100 cursor blink" width="240"> <img src="../media/0a/0a9dd17905f267d15d38607b88a5170d19cbf81e3350b07a56753e799a21cda8.png" alt="VT100 cursor blink" width="240"> <img src="../media/6c/6c3cfb9b4bf16e86f0cd66796f917c2231a7e5699a335f84776ad02ced40339c.png" alt="VT100 cursor blink" width="240"> <img src="../media/0a/0a9dd17905f267d15d38607b88a5170d19cbf81e3350b07a56753e799a21cda8.png" alt="VT100 cursor blink" width="240"> <img src="../media/0a/0a9dd17905f267d15d38607b88a5170d19cbf81e3350b07a56753e799a21cda8.png" alt="VT100 cursor blink" width="240"> <img src="../media/6c/6c3cfb9b4bf16e86f0cd66796f917c2231a7e5699a335f84776ad02ced40339c.png" alt="VT100 cursor blink" width="240">
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+Screen measurements for test rectangle <img src="../media/86/869f1ed64ef93b50538c4ce0faebb1e3817b31677ba234107e00e6b7f2a25db3.png" alt="VT100 character reference" width="240"> <img src="../media/86/869f1ed64ef93b50538c4ce0faebb1e3817b31677ba234107e00e6b7f2a25db3.png" alt="VT100 character reference" width="240"> <img src="../media/b2/b24bcf6c0ac65d40f2a6e0656172fd772c3f9f4df755c41de8e91dd7dea88f9d.png" alt="VT100 character reference" width="240"> <img src="../media/86/869f1ed64ef93b50538c4ce0faebb1e3817b31677ba234107e00e6b7f2a25db3.png" alt="VT100 character reference" width="240"> <img src="../media/86/869f1ed64ef93b50538c4ce0faebb1e3817b31677ba234107e00e6b7f2a25db3.png" alt="VT100 character reference" width="240"> <img src="../media/b2/b24bcf6c0ac65d40f2a6e0656172fd772c3f9f4df755c41de8e91dd7dea88f9d.png" alt="VT100 character reference" width="240"> <img src="../media/d3/d3f559159377e7c79f40ec6e8bd7a15a8ff6c5880ccb478d04a0c4a5ec2de4fa.png" alt="VT100 cursor blink" width="240"> <img src="../media/d3/d3f559159377e7c79f40ec6e8bd7a15a8ff6c5880ccb478d04a0c4a5ec2de4fa.png" alt="VT100 cursor blink" width="240"> <img src="../media/b8/b8dcfdb5586e5763aa2b1e7f276698fdc639599f7a73e791b3d7f08d789bed9f.png" alt="VT100 cursor blink" width="240"> <img src="../media/d3/d3f559159377e7c79f40ec6e8bd7a15a8ff6c5880ccb478d04a0c4a5ec2de4fa.png" alt="VT100 cursor blink" width="240"> <img src="../media/d3/d3f559159377e7c79f40ec6e8bd7a15a8ff6c5880ccb478d04a0c4a5ec2de4fa.png" alt="VT100 cursor blink" width="240"> <img src="../media/b8/b8dcfdb5586e5763aa2b1e7f276698fdc639599f7a73e791b3d7f08d789bed9f.png" alt="VT100 cursor blink" width="240"> <img src="../media/7d/7d4cf8a4a21962b5c0d19fadf2388c77f6d0f17ab08d47f802169c1551091cb1.png" alt="VT100 cursor blink" width="240"> <img src="../media/7d/7d4cf8a4a21962b5c0d19fadf2388c77f6d0f17ab08d47f802169c1551091cb1.png" alt="VT100 cursor blink" width="240"> <img src="../media/b8/b8dcfdb5586e5763aa2b1e7f276698fdc639599f7a73e791b3d7f08d789bed9f.png" alt="VT100 cursor blink" width="240"> <img src="../media/7d/7d4cf8a4a21962b5c0d19fadf2388c77f6d0f17ab08d47f802169c1551091cb1.png" alt="VT100 cursor blink" width="240"> <img src="../media/7d/7d4cf8a4a21962b5c0d19fadf2388c77f6d0f17ab08d47f802169c1551091cb1.png" alt="VT100 cursor blink" width="240"> <img src="../media/b8/b8dcfdb5586e5763aa2b1e7f276698fdc639599f7a73e791b3d7f08d789bed9f.png" alt="VT100 cursor blink" width="240">
 
-- Test *rectangle*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *stream*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *demo*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
+Screen measurements for test stream <img src="../media/7d/7ddf25102c495f5a02f5b640e6c6a4998843f38dc58b4e1ceb772ac151b5ea99.png" alt="VT100 character reference" width="240"> <img src="../media/7d/7ddf25102c495f5a02f5b640e6c6a4998843f38dc58b4e1ceb772ac151b5ea99.png" alt="VT100 character reference" width="240"> <img src="../media/d2/d22b7f606f928c8a1b4591c18403198a7d3f9f8964a23dc7426b8a348bee6b4a.png" alt="VT100 character reference" width="240"> <img src="../media/7d/7ddf25102c495f5a02f5b640e6c6a4998843f38dc58b4e1ceb772ac151b5ea99.png" alt="VT100 character reference" width="240"> <img src="../media/7d/7ddf25102c495f5a02f5b640e6c6a4998843f38dc58b4e1ceb772ac151b5ea99.png" alt="VT100 character reference" width="240"> <img src="../media/d2/d22b7f606f928c8a1b4591c18403198a7d3f9f8964a23dc7426b8a348bee6b4a.png" alt="VT100 character reference" width="240"> <img src="../media/d3/d3f559159377e7c79f40ec6e8bd7a15a8ff6c5880ccb478d04a0c4a5ec2de4fa.png" alt="VT100 cursor blink" width="240"> <img src="../media/d3/d3f559159377e7c79f40ec6e8bd7a15a8ff6c5880ccb478d04a0c4a5ec2de4fa.png" alt="VT100 cursor blink" width="240"> <img src="../media/b8/b8dcfdb5586e5763aa2b1e7f276698fdc639599f7a73e791b3d7f08d789bed9f.png" alt="VT100 cursor blink" width="240"> <img src="../media/d3/d3f559159377e7c79f40ec6e8bd7a15a8ff6c5880ccb478d04a0c4a5ec2de4fa.png" alt="VT100 cursor blink" width="240"> <img src="../media/d3/d3f559159377e7c79f40ec6e8bd7a15a8ff6c5880ccb478d04a0c4a5ec2de4fa.png" alt="VT100 cursor blink" width="240"> <img src="../media/b8/b8dcfdb5586e5763aa2b1e7f276698fdc639599f7a73e791b3d7f08d789bed9f.png" alt="VT100 cursor blink" width="240"> <img src="../media/7d/7d4cf8a4a21962b5c0d19fadf2388c77f6d0f17ab08d47f802169c1551091cb1.png" alt="VT100 cursor blink" width="240"> <img src="../media/7d/7d4cf8a4a21962b5c0d19fadf2388c77f6d0f17ab08d47f802169c1551091cb1.png" alt="VT100 cursor blink" width="240"> <img src="../media/b8/b8dcfdb5586e5763aa2b1e7f276698fdc639599f7a73e791b3d7f08d789bed9f.png" alt="VT100 cursor blink" width="240"> <img src="../media/7d/7d4cf8a4a21962b5c0d19fadf2388c77f6d0f17ab08d47f802169c1551091cb1.png" alt="VT100 cursor blink" width="240"> <img src="../media/7d/7d4cf8a4a21962b5c0d19fadf2388c77f6d0f17ab08d47f802169c1551091cb1.png" alt="VT100 cursor blink" width="240"> <img src="../media/b8/b8dcfdb5586e5763aa2b1e7f276698fdc639599f7a73e791b3d7f08d789bed9f.png" alt="VT100 cursor blink" width="240">
+
+**What went wrong**
+
+- Test *demo*: expected the cell at row 8, column 12 to hold “h”; the cell at row 8, column 12 held “h”; expected the cell at row 12, column 46 to hold “b”; the cell at row 12, column 46 held “b”
+- Test *rectangle*: expected the cell at row 5, column 4 to hold “D”; the cell at row 5, column 4 held “D”; expected the cell at row 5, column 6 to hold “F”; the cell at row 5, column 6 held “F”; expected the cell at row 6, column 5 to hold “E”; the cell at row 6, column 5 held “E”
+- Test *stream*: expected the cell at row 5, column 4 to hold “D”; the cell at row 5, column 4 held “D”; expected the cell at row 5, column 8 to hold “H”; the cell at row 5, column 8 held “H”; expected the cell at row 6, column 2 to hold “B”; the cell at row 6, column 2 held “B”; expected the cell at row 6, column 6 to hold “F”; the cell at row 6, column 6 held “F”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decsace-selects-rectangle-or-stream/README.md)
 
-<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❌, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❌, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153150Z-c0ed`, single session with resets between cases, recorded 2026-12-19T15:31:50Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T180043Z-68f0`, primary cold run of a paired acquisition, recorded 2026-12-22T18:00:43Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `522984d68f38caf1e3dcc72133323208f7bf35da`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 2b636f7eb49aba21f05b554f04893a6398fbd76f4141e35cfabfeaba897bca84.
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: Readback: screen grid attributes
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1616,8 +1624,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 23.1% (9/39) | 79.6% (39/49) | 49 | 9 | 25 | 0 | 5 | 10 | 0 | 0 |
-| dec-vt420 (own) | 4% (1/25) | 73.5% (25/34) | 34 | 1 | 19 | 0 | 5 | 9 | 0 | 0 |
+| dec-vt420 | 22.0% (9/41) | 83.7% (41/49) | 49 | 9 | 27 | 0 | 5 | 8 | 0 | 0 |
+| dec-vt420 (own) | 3.7% (1/27) | 79.4% (27/34) | 34 | 1 | 21 | 0 | 5 | 7 | 0 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -1631,8 +1639,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | 72.7% (8/11) | 100% (11/11) | 11 | 8 | 3 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 (not claimed on the wire) | — (0/3, n<10) | 100% (3/3) | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | 4% (1/25) | 73.5% (25/34) | 34 | 1 | 19 | 0 | 5 | 9 | 0 | 0 |
-| cumulative L1–L4 | 23.1% (9/39) | 79.6% (39/49) | 49 | 9 | 25 | 0 | 5 | 10 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | 3.7% (1/27) | 79.4% (27/34) | 34 | 1 | 21 | 0 | 5 | 7 | 0 | 0 |
+| cumulative L1–L4 | 22.0% (9/41) | 83.7% (41/49) | 49 | 9 | 27 | 0 | 5 | 8 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1661,6 +1669,42 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T180043Z-68f0`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own formatted screen copy: `(:calibrated :terminal :vt100 :attributes (:bold :underline :blink :reverse))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The base VT100 stores one highlighting bit per cell. The reader checked the video-line characters against the calibrated dot patterns with the cursor in two places. In this setup the bit reverses all ten active scans. There are no separate bold, underline or blink bits.
+- Run `2026-12-22T175608Z-1c01`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own formatted screen copy: `(:calibrated :terminal :vt100 :attributes (:bold :underline :blink :reverse))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The base VT100 stores one highlighting bit per cell. The reader checked the video-line characters against the calibrated dot patterns with the cursor in two places. In this setup the bit reverses all ten active scans. There are no separate bold, underline or blink bits.
 - Run `2026-12-22T164758Z-3c68`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
@@ -1781,7 +1825,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
-- Run `2026-12-19T153150Z-c0ed`: single session with resets between cases · no level limit · 14 behaviours
+- Run `2026-12-19T153150Z-c0ed`: single session with resets between cases · no level limit · 11 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
