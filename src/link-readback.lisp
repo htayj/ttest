@@ -4,7 +4,7 @@
                 native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes
                 show-observation-arguments-p vt100-grid-frame tab-selection-view read-tab-selection
                 xterm-print-encoding parse-xterm-graphics-print calibrate-xterm-view xterm-verified-print
-                printer-screen-letters printer-screen-view cursor-screen-reading))
+                printer-screen-letters ascii-screen-view cursor-screen-reading))
 
 (defvar *xterm-print-view* nil)
 (defvar *native-sgr-probe* nil)
@@ -365,7 +365,8 @@
           (grid-readback-fail "tmux copy requires a 24 by 80 pane"))
         (return-from native-link-dump raw))))
   (when (and (selection-text-adapter-p (first observer)) (eq :text (third observer)))
-    (return-from native-link-dump (x11-selected-text session (fourth observer) (first observer))))
+    (return-from native-link-dump
+      (x11-selected-text session (or (fourth observer) (eq :acute (fifth observer))) (first observer))))
   (when (eq :foot (first observer))
     (return-from native-link-dump (foot-visible-text session)))
   (when (and (member (first observer) '(:common-term :vt100)) (eq :text (third observer)))
@@ -439,8 +440,8 @@
 ;; Challenge the private reader before setup, then take non-mutating reads.
 (defun native-text-profile-p (adapter profile)
   (case adapter
-    ((:vt100 :ghostty) (eq :m4-glyph profile))
-    ((:alacritty :foot :kitty :wezterm :st :urxvt :xterm) (member profile '(:m3-static :m4-glyph)))
+    (:vt100 (eq :m4-glyph profile))
+    ((:alacritty :foot :ghostty :kitty :wezterm :st :urxvt :xterm) (member profile '(:m3-static :m4-glyph)))
     (t (eq :m3-static profile))))
 
 (defun native-text-graphics (adapter case)
@@ -557,7 +558,57 @@
           when (and origin (eq :expect-grid (first step)) (assoc :cursor (rest step)))
             return adapter)))
 
+(defun vt100-link-echo (entry case adapter)
+  ;; A terminal that draws the OSC payload has never entered an OSC
+  ;; string. Predict only this literal echo, including any overwrites.
+  ;; Plain link text alone tells us nothing about the stored URI.
+  (let ((id (ttest-case-id case)))
+    (when (and (eq :vt100 adapter) (null (resolved-context entry))
+               (member (subseq id 0 (position #\# id)) *link-cases* :test #'equal)
+               (equal '(24 80) (ttest-case-geometry case)))
+      (let* ((send (loop for (step next) on (case-steps case)
+                         when (and (eq :send (first step)) (eq :expect-link (first next))) return step))
+             (row (make-string 80 :initial-element #\Space)) (position 0) (payload nil))
+        (when (equal (second send) '(:csi "6;1" #\H))
+          (dolist (form (cddr send))
+            (cond ((equal form '(:csi "6;1" #\H)) (setf position 0))
+                  ((and (stringp (second form))
+                        (case (first form)
+                          (:text (print-readable-text-p (second form)))
+                          (:osc (and (member (second form) '("8;;" "8;;https://example.invalid/a"
+                                                             "8;;https://example.invalid/b") :test #'equal)
+                                     (setf payload t))))
+                        (< (+ position (length (second form))) 80))
+                   (replace row (second form) :start1 position)
+                   (incf position (length (second form))))
+                  (t (return-from vt100-link-echo nil))))
+          (when (and payload (search "8;;" row))
+            (list (string-right-trim " " row) (list 6 (1+ position)))))))))
+
+(defun native-accent-case-p (entry case adapter)
+  ;; Only this drawing leaves a clear row for an independent copy of
+  ;; both clusters. A successful calibration must preserve B + U+0301
+  ;; separately from B in the very same selection as the cell being read.
+  (let ((steps (case-steps case)))
+    (and (member adapter '(:contour :foot :ghostty :rio))
+         (not (resolved-context entry)) (equal '(24 80) (ttest-case-geometry case))
+         (member (ttest-case-id case) '("terminal-unicode-core/width/overwrite#scored"
+                                        "terminal-unicode-core/width/overwrite#demo") :test #'equal)
+         (equal (ttest-case-setup case) '((:send (:csi "?2027" #\h)) (:expect-mode (:dec 2027) :set)))
+         (equal (subseq steps 2 (min 5 (length steps)))
+                '((:send (:csi "2" #\J) (:csi "10;10" #\H) (:text "á")) (:expect-cursor 10 11)
+                  (:send (:csi "10;10" #\H) (:text "B"))))
+         (= 1 (count :via steps :key #'first))
+         (if (demo-case-p case)
+             (and (equal (sixth steps) '(:expect-cursor 10 11))
+                  (eq (first (seventh steps)) :show-observation)
+                  (equal (getf (rest (seventh steps)) :at) '(13 1))
+                  (equal (eighth steps) '(:via (:grid (:expect-grid (:cell 10 10 "B"))))))
+             (equal (nthcdr 5 steps) '((:via (:grid (:expect-grid (:cell 10 10 "B") (:cursor 10 11))))))))))
+
 (defun native-text-case-p (entry case &optional adapter)
+  (when (vt100-link-echo entry case adapter) (return-from native-text-case-p t))
+  (when (native-accent-case-p entry case adapter) (return-from native-text-case-p t))
   (let* ((steps (case-steps case)) (reads 0) (cursor nil) (reply nil)
          (absolute (native-absolute-cursor-reader adapter steps))
          (extra (native-text-graphics adapter case))
@@ -639,6 +690,8 @@
          (flags (getf semantic-config :terminal-flags))
          (case (first (resolved-tests entry)))
          (extra (native-text-graphics adapter case))
+         (accent (native-accent-case-p entry case adapter))
+         (echo (vt100-link-echo entry case adapter))
          (print-encoding (when (and (eq adapter :xterm) extra)
                            (xterm-print-encoding subject case probe environment flags)))
          (mode (cond ((native-text-case-p entry case adapter) :text)
@@ -646,13 +699,15 @@
     (when (and pin (not cap) mode
                (eq adapter (getf environment :terminal))
                (native-text-profile-p adapter (getf environment :render-profile))
+               (or (not accent) (eq :m3-static (getf environment :render-profile)))
                (equal (second pin) (getf environment :package-store))
                (case adapter
                  ((:alacritty :rio) (and (eql 0 (getf flags :history)) (eq :steady (getf flags :cursor))))
-                 (:contour (and extra (eq :xcb (getf flags :platform))
+                 (:contour (and (or extra accent) (eq :xcb (getf flags :platform))
                                 (eql 0 (getf flags :history)) (eq :steady (getf flags :cursor))
                                 (getf flags :gui-config-locked) (not (getf flags :transitions))))
-                 (:ghostty (and extra (eq :steady (getf flags :cursor)) (getf flags :checksum-report)
+                 (:ghostty (and (or accent (and extra (eq :m4-glyph (getf environment :render-profile))))
+                                (eq :steady (getf flags :cursor)) (getf flags :checksum-report)
                                 (not (getf flags :default-config-files)) (not (getf flags :single-instance))))
                  (:kitty (eq :socket-only (getf flags :remote-control)))
                  (:foot (eq :pipe-visible (getf flags :text-reader)))
@@ -671,6 +726,8 @@
                (or (member adapter '(:st :urxvt :xterm)) (not (print-calibration probe)))
                (or (member adapter '(:contour :ghostty :xterm)) (not (decrqcra-calibration probe))))
       (cond (print-encoding (list adapter (second pin) :text extra print-encoding))
+            (echo (when (eql 1 (getf probe :level)) (list adapter (second pin) :text nil :osc8 echo)))
+            (accent (list adapter (second pin) :text nil :acute))
             ((eq mode :sgr) (list adapter (second pin) :sgr))
             (t (list* adapter (second pin) :text (when extra (list extra))))))))
 
@@ -773,6 +830,35 @@
       (grid-readback-fail "expected 24 physical rows in the admitted character set"))
     (parse-native-link-dump (concatenate 'string raw (make-string (1+ omitted) :initial-element #\Newline))
                             :selection :extra extra)))
+
+(defun parse-accent-screen (raw terminal)
+  ;; The overwrite case and its controls are short, unwrapped lines.
+  ;; Decode only the two clusters used here. A copied accent belongs
+  ;; to its base cell, never to the next column. Some copies use NFC.
+  (let* ((text (native-text-characters raw t))
+         (lines (uiop:split-string text :separator '(#\Newline)))
+         (rows (make-array 24)))
+    (unless (and (<= (length lines) 24)
+                 (case terminal
+                   (:foot (or (zerop (length text)) (char/= #\Newline (char text (1- (length text))))))
+                   (:ghostty t)
+                   ((:contour :rio) (= 24 (length lines)))))
+      (grid-readback-fail "invalid row count for a cluster copy"))
+    (dotimes (i 24)
+      (let ((row (make-array 80 :initial-element " ")) (col 0))
+        (loop for c across (or (pop lines) "") do
+          (cond ((= 769 (char-code c))
+                 (unless (and (plusp col) (member (svref row (1- col)) '("a" "B") :test #'equal))
+                   (grid-readback-fail "unattached or repeated accent in cluster copy"))
+                 (setf (svref row (1- col)) (concatenate 'string (svref row (1- col)) (string c))))
+                ((and (< col 80) (or (<= 32 (char-code c) 126) (char= #\á c)))
+                 (setf (svref row col) (string c))
+                 (incf col))
+                (t (grid-readback-fail "unexpected character or column in cluster copy"))))
+        (when (and (eq terminal :foot) (= col 80))
+          (grid-readback-fail "Foot may join a full row to the next row"))
+        (setf (svref rows i) row)))
+    (make-grid :rows rows)))
 
 (defun parse-print-text-dump (raw)
   ;; Like the block selection, but each physical row has its own LF,
@@ -898,6 +984,8 @@
       (let ((view (and (eq phase :read) (not extra) (tab-selection-view session terminal))))
         (when view (return-from native-text-copy (read-tab-selection view #'capture))))
       (multiple-value-bind (raw request) (capture)
+        (when (and (eq :acute (fifth *selected-text-observer*)) (member phase '(:read :accent :restored)))
+          (return-from native-text-copy (parse-accent-screen raw terminal)))
         (ecase terminal
           ((:alacritty :rio :contour :ghostty) (parse-selection-text-dump raw extra terminal))
           (:xterm (parse-xterm-graphics-print raw (fifth *selected-text-observer*)))
@@ -1030,6 +1118,36 @@
          (eq terminal (getf (rest *native-sgr-probe*) :terminal))
          (equal attributes (getf (rest *native-sgr-probe*) :attributes)))))
 
+(defun check-accent-copy (original copy &optional nonce)
+  (loop for row from 1 to 24
+        unless (if (and nonce (= row 22))
+                   (and (member (grid-cell copy row 1) '("á" "á") :test #'equal)
+                        (equal (grid-cell copy row 2) "B́")
+                        (equal (grid-cell copy row 3) "a") (equal (grid-cell copy row 4) "B")
+                        (equal (grid-row-text copy row)
+                               (concatenate 'string (grid-cell copy row 1) "B́aB" nonce)))
+                   (every #'equal (svref (grid-rows original) (1- row)) (svref (grid-rows copy) (1- row))))
+          do (grid-readback-fail "cluster copy lost its control or changed row ~D" row)))
+
+(defun read-accent-screen (session row col)
+  ;; Capture the untouched screen first, then challenge the same copy
+  ;; mechanism while mode 2027 is still active. Check all other cells
+  ;; again, clear the control and return to the measured cursor.
+  (let ((original (native-text-dump session :read)) (nonce (print-nonce)))
+    (unless (and (<= 1 row 24) (<= 1 col 80) (equal "" (grid-row-text original 22)))
+      (grid-readback-fail "no clear line for the cluster control"))
+    (unwind-protect
+         (progn
+           (session-send session '(:csi "22;1" #\H) (list :text (concatenate 'string "áB́aB" nonce)))
+           (unless (equal (list 22 (+ 5 (length nonce))) (multiple-value-list (session-cpr session)))
+             (grid-readback-fail "cluster control did not occupy four columns"))
+           (check-accent-copy original (native-text-dump session :accent nonce) nonce))
+      (session-send session '(:csi "22;1" #\H) '(:csi "2" #\K) (list :csi (format nil "~D;~D" row col) #\H)))
+    (unless (equal (list row col) (multiple-value-list (session-cpr session)))
+      (grid-readback-fail "cursor did not return after the cluster control"))
+    (check-accent-copy original (native-text-dump session :restored))
+    original))
+
 (defun native-text-reading (session)
   (when (and (native-sgr-observer-p) (not (native-sgr-calibrated-p)))
     (return-from native-text-reading
@@ -1046,6 +1164,7 @@
          (multiple-value-bind (row col) (session-cpr session)
            (unless (and row col) (grid-readback-fail "native screen copy has no cursor fence"))
            (let ((grid (cond (*vt100-grid-proof* (vt100-grid-frame session (list row col)))
+                             ((eq :acute (fifth *selected-text-observer*)) (read-accent-screen session row col))
                              ((native-sgr-observer-p) (native-sgr-dump session :read))
                              (t (native-text-dump session :read)))))
              (unless (or (grid-cursor grid) (eq :kitty (first *selected-text-observer*)))
@@ -1088,7 +1207,7 @@
       "native OSC 8 screen observer is limited to the authored text row" (call-next-method)))
 
 (defmethod session-grid-reading :around (transport session)
-  (let ((view (printer-screen-view session)))
+  (let ((view (ascii-screen-view session)))
     (when view (return-from session-grid-reading (cursor-screen-reading view))))
   (when (and (eq session *selected-text-session*) (selected-text-transport-p transport))
     (return-from session-grid-reading (native-text-reading session)))
@@ -1104,10 +1223,21 @@
         (values (and grid (aref links (1- row) (1- col))) (not (null grid)) problem))
       (call-next-method)))
 
+(defun vt100-printed-link-p (session)
+  (and (eq :vt100 (first *selected-text-observer*)) (eq :osc8 (fifth *selected-text-observer*))
+       (eq session *selected-text-session*) (not *text-calibration-error*)
+       (authored-link-delivered-p session)
+       (let ((grid (native-text-reading session)))
+         (and grid (equal (sixth *selected-text-observer*) (list (grid-row-text grid 6) (grid-cursor grid)))))))
+
 (defun expect-cell-link (session row col uri required)
   (let ((expected (list :link row col :uri uri)))
     (multiple-value-bind (actual available problem) (transport-cell-link (session-transport session) row col)
       (cond (available (values (if (equal actual uri) :pass :fail) (list :link row col :uri actual) expected nil 2))
+            ((and (= row 6) (vt100-printed-link-p session))
+             (values (if (eq required t) :unsupported :not-applicable)
+                     (list :osc8-printed :row 6 :text (first (sixth *selected-text-observer*))) expected
+                     "The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload." 2))
             ((and (third *selected-link-observer*) (selected-link-transport-p (session-transport session))
                   (authored-link-delivered-p session))
              (values (if (eq required t) :unsupported :not-applicable)

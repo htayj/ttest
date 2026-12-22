@@ -1,10 +1,12 @@
 (in-package #:ttest)
 
+(declaim (ftype function rgb-placement-case-p))
+
 ;; The position report under DECOM is relative to a scrolling region.
 ;; The cursor image can independently establish an absolute position
 ;; on a calibrated screen without writing to that screen.
 (defstruct cursor-view session case-id size crop epoch reference problem frames (serial 0) firmware-p patterns tab-adapter neighbours
-            printer-letters origin-letters)
+            ascii-grid letters)
 (defvar *cursor-view* nil)
 (defvar *screen-origin* nil)
 
@@ -195,6 +197,34 @@
            (every #'admit steps) complete grid (not printing) letters
            (coerce (nreverse letters) 'string)))))
 
+(defun deletion-screen-letters (steps)
+  ;; rxvt-unicode 9.31 can shorten line.l past the remaining characters
+  ;; on DCH. A subsequent print of the line loses those characters.
+  ;; Accept only a plain CUP/text drawing followed by one deletion and
+  ;; a complete row check. Sample the cursor on the original alphabet
+  ;; so a character under the cursor is still readable if DCH is ignored.
+  (let* ((send (first steps)) (via (second steps)) (delete (car (last send)))
+         (grid (and (eq :via (first via)) (assoc :grid (rest via))))
+         (check (second grid)) (letters nil))
+    (when (and (= 2 (length steps)) (eq :send (first send)) (eq :via (first via))
+               (eq :csi (first delete)) (eql #\P (third delete))
+               (stringp (second delete)) (every #'digit-char-p (second delete))
+               (every (lambda (form)
+                        (case (first form)
+                          (:csi (and (eql (third form) #\H) (text-graphics-control-p form)))
+                          (:text (and (stringp (second form)) (print-readable-text-p (second form))
+                                      (loop for c across (second form) do (pushnew c letters) finally (return t))))))
+                      (butlast (rest send)))
+               letters
+               (= 2 (length grid)) (eq :expect-grid (first check)) (assoc :row (rest check))
+               (every (lambda (clause)
+                        (and (member (first clause) '(:row :cursor)) (native-text-clause-p clause nil)))
+                      (rest check))
+               (every (lambda (group)
+                        (and (member (first group) '(:grid :checksum)) (equal (rest grid) (rest group))))
+                      (rest via)))
+      (coerce (nreverse letters) 'string))))
+
 (defun steady-cursor-policy-p (adapter flags)
   (case adapter
     (:xterm (eq :render-profile (getf flags :cursor-blink-owner)))
@@ -222,6 +252,10 @@
                        (control-capability-p (session-controller session) :printer)
                        (print-calibration probe) (not (decrqcra-calibration probe))
                        (printer-screen-letters (case-steps case))))
+         (deletion (and (eq terminal :urxvt) (not (decrqcra-calibration probe))
+                        (deletion-screen-letters (case-steps case))))
+         (graphics (and (member terminal '(:urxvt :common-term :vt100))
+                        (rgb-placement-case-p (ttest-case-id case))))
          (tabs (and (or (member terminal '(:alacritty :rio :foot :kitty))
                         (and (eq :urxvt terminal) (typep session 'pipe-print-session)
                              (eq :text (getf (print-calibration probe) :format))
@@ -235,7 +269,8 @@
                         (eq :m3-static (getf config :render-profile))))
                ;; Kitty already reports the absolute cursor over its socket.
                ;; Only its compressed tabs need the picture.
-               (or printer tabs screen-origin (and (not (eq terminal :kitty)) (cursor-view-steps-p (case-steps case))))
+               (or printer deletion graphics tabs screen-origin
+                   (and (not (eq terminal :kitty)) (cursor-view-steps-p (case-steps case))))
                (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)
                (equal '(24 80) (getf probe :geometry)) (equal '(24 80) (getf environment :geometry))
                (environment-p environment) (environment-pixels-p environment)
@@ -245,10 +280,11 @@
                (session-capture session) (control-capability-p (session-controller session) :screenshot)
                (not (transport-grid (session-transport session))))
       (make-cursor-view :session session :case-id (ttest-case-id case)
-                        :size size :crop crop :firmware-p firmware :tab-adapter tabs :printer-letters printer
+                        :size size :crop crop :firmware-p firmware :tab-adapter tabs
+                        :ascii-grid (cond (printer :printer) (deletion :deletion))
                         :neighbours (when (and (eq terminal :rio) (or tabs (demo-case-p case)))
                                       (make-hash-table :test #'equal))
-                        :origin-letters (and screen-origin (demo-case-p case) ".")
+                        :letters (or printer deletion (and screen-origin (demo-case-p case) "."))
                         :epoch (session-geometry-epoch session)))))
 
 (defun cursor-view-snapshot (view phase)
@@ -498,12 +534,12 @@
                (map 'string #'code-char (subseq bytes 0 (1- (length bytes))))))))
    "screen print failed: "))
 
-(defun printer-screen-view (session)
-  (and *cursor-view* (cursor-view-printer-letters *cursor-view*)
+(defun ascii-screen-view (session)
+  (and *cursor-view* (cursor-view-ascii-grid *cursor-view*)
        (eq session (cursor-view-session *cursor-view*))
        (not (session-cleaning-p session)) *cursor-view*))
 
-(defun printer-cursor-reference (table space samples)
+(defun cursor-letter-reference (table space samples)
   ;; In each additional image the cursor moved from a blank at
   ;; (23,2) to a single known character in the original ASCII chart.
   (loop for (char target image) in samples
@@ -558,8 +594,8 @@
                     (setf space (tiles :space))
                     (session-send session '(:csi "19;41" #\H))
                     (setf marked (tiles :letter))
-                    (when (or (cursor-view-printer-letters view) (cursor-view-origin-letters view))
-                      (loop for c across (or (cursor-view-printer-letters view) (cursor-view-origin-letters view))
+                    (when (cursor-view-letters view)
+                      (loop for c across (cursor-view-letters view)
                             unless (find c " A") do
                         (multiple-value-bind (line col) (floor (- (char-code c) 33) 47)
                           (let ((row (+ 4 line)))
@@ -569,7 +605,7 @@
                                                 (list :cursor-grid :sample :row row :column (1+ col)
                                                       :character (string c)) nil))))))
                (session-send session '(:csi "2" #\J) '(:csi "1;1" #\H)))
-             (printer-cursor-reference
+             (cursor-letter-reference
               (cursor-view-reference-tiles space marked (tiles :cleared) nonce pairs) space samples)))
         (setf (cursor-view-reference view) reference (cursor-view-problem view) reason)
         (session-observe-io session :control :data

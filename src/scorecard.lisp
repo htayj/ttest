@@ -1132,7 +1132,9 @@
                      (format nil "the three squares were not drawn exactly as placed: ~D of the 256 pixels of the red square, ~D of the green and ~D of the blue had the wrong colour, and ~D pixel~:P changed elsewhere on the screen"
                              red green blue outside)))))
       ((:unsupported :not-applicable)
-       "the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this")
+       (if (getf observed :printed-commands)
+           "The terminal printed the graphics query and placement command as text. None of the three squares contained a pixel of the requested colour."
+           "the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this"))
       (t (case (getf observed :query)
            (:fenced-silence "the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew")
            (:unexpected "the terminal's answer to the graphics question was not the expected one, so the squares were not scored")
@@ -1222,6 +1224,9 @@
                                           (getf (rest (result-observed result)) :source)
                                           (human-observation (getf (rest (result-observed result)) :measured))
                                           (human-observation (result-expected result))))
+                                 ((and (consp (result-observed result))
+                                       (eq :osc8-printed (first (result-observed result))))
+                                  "The VT100 displayed the OSC 8 instructions as text. The row and cursor matched the literal payload.")
                                  ((and (consp (result-observed result))
                                        (eq :osc8-delivered (first (result-observed result))))
                                   (format nil "this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (~A) and saw the terminal answer a question sent straight after the link request, so the request did reach it"
@@ -2012,7 +2017,7 @@
     (t (format nil "found by ~(~A~)" source))))
 
 (defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text
-                                   :native-sgr :text-graphics :absolute-cursor :print-encoding :print-protection :printer-grid :policy :max-level))
+                                   :native-sgr :text-graphics :text-accent :absolute-cursor :print-encoding :print-protection :printer-grid :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -2149,6 +2154,8 @@
                    (pane-route-sentence (getf probe :pane))
                    (native-dump-route-sentence (getf probe :native-dump))
                    (native-sgr-route-sentence (getf probe :native-sgr))
+                   (when (eq :acute (getf probe :text-accent))
+                     "For the overwrite check, the screen copy must distinguish accented and plain letters beside a fresh marker. The original cell must stay identical before, during and after this check.")
                    (when (selection-text-adapter-p (getf probe :native-text))
                      "For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.")
                    (when (member (getf probe :native-text) '(:kitty :wezterm))
@@ -2156,6 +2163,10 @@
                    (when (eq :ascii (getf probe :printer-grid))
                      "To check the screen independently while testing the printer, ttest records each printable ASCII character on that terminal. Every cell must match its reference in two stable pictures. The separate printer sink records the printed bytes.")
                    (case (getf probe :absolute-cursor)
+                     (:graphics
+                      "When a graphics query goes unanswered but the screen changes, ttest checks whether the terminal printed the commands. It matches the query ID and placement command against characters measured in the same window.")
+                     (:deletion
+                      "After deletion, rxvt-unicode’s print command can omit characters still on screen. Two matching pictures must identify every cell and the cursor using character samples from the same window.")
                      (:tabs
                       "For tab checks, ttest finds physical columns in two matching images. It checks each copied character in its own cell and requires every tab to span only blank cells.")
                      (:vt100

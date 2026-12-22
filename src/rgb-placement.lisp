@@ -66,11 +66,18 @@
           (unless (and (equal (cddr crop) (list (pixel-image-width image) (pixel-image-height image)))
                        (equal (pixels-fingerprint image) (getf item :pixels-sha256)))
             (error "RGB capture ~A has mismatched pixels or dimensions" name))
-          (multiple-value-bind (background foreground) (when nonce (rgb-placement-marker-colors image size nonce))
+          (multiple-value-bind (background foreground)
+              (when nonce
+                (rgb-placement-marker-colors image size nonce
+                  :scanlines (and *cursor-view* (cursor-view-firmware-p *cursor-view*)
+                                  (eq session (cursor-view-session *cursor-view*)))))
             (list :image image :epoch epoch :pixels (getf item :pixels-sha256)
                   :nonce nonce :background background :foreground foreground :item item)))))))
 
 (define-condition rgb-placement-silent (ttest-error) ())
+
+(defun rgb-query-payload (id)
+  (format nil "Ga=q,t=d,f=24,s=1,v=1,i=~D,q=0;/wAA" id))
 
 (defun rgb-placement-query (session nonce)
   (let ((id (+ 65536 (ldb (byte 28 0) nonce))))
@@ -78,7 +85,7 @@
       (error 'rgb-placement-silent :message "No DA1 fence before the graphics query"))
     (let ((start (length (session-transcript-octets session :in))))
       (multiple-value-bind (replies seen)
-          (session-query session (list (list :apc (format nil "Ga=q,t=d,f=24,s=1,v=1,i=~D,q=0;/wAA" id)))
+          (session-query session (list (list :apc (rgb-query-payload id)))
                          :sentinel :da1 :all-controls t)
         (unless seen (error 'rgb-placement-silent :message "Graphics query silence without an answered DA1 sentinel"))
         (let* ((rx (subseq (session-transcript-octets session :in) start))
@@ -108,6 +115,37 @@
           (rgb-placement-silent (condition) (list :problem (ttest-error-message condition) :silent t))
           (error (condition) (list :problem (format nil "~A" condition)))))
   :pass)
+
+(defun rgb-command-visible-p (image size chart start text)
+  ;; START is the zero-based offset in the 80-column screen. The
+  ;; query itself wraps onto the second line on a terminal printing APC.
+  (loop for c across text for index from start
+        for cell = (list (1+ (floor index 80)) (1+ (mod index 80)))
+        for tile = (cell-window-pixels image (glyph-cell-window cell) size)
+        always (eql c (gethash (pixel-image-rgba tile) chart))))
+
+(defun rgb-printed-commands-p (session reference actual size)
+  ;; Changing pixels without a reply is ambiguous. Require the exact
+  ;; fresh query in the reference and the final placement in the proof.
+  ;; The three initial delete commands each have a 20-character body.
+  ;; ED clears their text but leaves the cursor where the third ended.
+  (let* ((view *cursor-view*) (chart (and view (cursor-view-reference view)))
+         (id (getf reference :query-id))
+         (placement (if (uiop:string-suffix-p *executing-case-id* "#demo")
+                        "Ga=p,i=41302,p=43302,C=1,q=2" "Ga=p,i=41202,p=43202,C=1,q=2")))
+    (and chart (eq session (cursor-view-session view))
+         (equal *executing-case-id* (cursor-view-case-id view))
+         (equal size (cursor-view-size view))
+         (eql (getf reference :epoch) (cursor-view-epoch view))
+         (eql id (+ 65536 (ldb (byte 28 0) (getf reference :nonce))))
+         (let ((send (join-octets (list (encode (session-encoding session) '(:csi "12;30" #\H))
+                                        (encode (session-encoding session) (list :apc placement))))))
+           (some (lambda (event)
+                   (and (eq :tx (getf event :direction)) (not (getf event :cleanup))
+                        (equalp send (getf event :octets))))
+                 (session-ordered-io session)))
+         (rgb-command-visible-p (getf reference :image) size chart 60 (rgb-query-payload id))
+         (rgb-command-visible-p (getf actual :image) size chart (+ (* 11 80) 29) placement))))
 
 (defun expect-rgb-placement (session arguments env)
   (declare (ignore arguments))
@@ -139,9 +177,12 @@
           (multiple-value-bind (inside outside changed)
               (compare-rgb-placement (getf reference :image) (getf actual :image) size (getf reference :background))
             (let* ((query (getf reference :query))
+                   (printed (and (eq :fenced-silence query) (plusp changed)
+                                 (equal inside '(256 256 256))
+                                 (rgb-printed-commands-p session reference actual size)))
                    (outcome (case query
                               (:ok (if (and (every #'zerop inside) (zerop outside)) :pass :fail))
-                              (:fenced-silence (cond ((plusp changed) :unobservable)
+                              (:fenced-silence (cond ((and (plusp changed) (not printed)) :unobservable)
                                                      ((eq t (env-required env)) :unsupported)
                                                      (t :not-applicable)))
                               (otherwise :unobservable))))
@@ -149,14 +190,18 @@
                 (setf *rgb-placement-unobservable-reason*
                       '(:no-approved-comparison "The graphics query did not establish a supported or silent route for the measured placement.")))
               (values outcome
-                      (list :rgb-placement :query query :query-id (getf reference :query-id) :replies (getf reference :replies)
+                      (list* :rgb-placement :query query :query-id (getf reference :query-id) :replies (getf reference :replies)
                             :cell-size size :epoch (getf actual :epoch) :background (getf actual :background)
                             :reference (list (getf reference :pixels) (getf reference :nonce))
                             :actual (list (getf actual :pixels) nonce) :presentation-pixels (getf presentation :pixels)
-                            :wrong-pixels-per-block inside :outside-changes outside :changed-pixels changed)
+                            :wrong-pixels-per-block inside :outside-changes outside :changed-pixels changed
+                            (when printed '(:printed-commands t)))
                       expected
                       (case outcome
-                        ((:unsupported :not-applicable) "No placement pixels changed and no graphics reply preceded the answered DA1 sentinel")
+                        ((:unsupported :not-applicable)
+                         (if printed
+                             "The graphics query and placement command appeared as text. No pixel in any square had its requested colour."
+                             "No placement pixels changed and no graphics reply preceded the answered DA1 sentinel"))
                         (:unobservable "Graphics query did not return the expected identified reply")
                         (otherwise (format nil "Wrong pixels (red/green/blue): ~{~D~^/~}; changes outside blocks: ~D" inside outside)))
                       4))))

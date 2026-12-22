@@ -133,6 +133,58 @@ pathlib.Path(dst).write_bytes(png[:20] if fault=='truncated' else b'bad png' if 
     (labels ((walk (node) (cond ((stringp node) (write-string node stream)) ((consp node) (mapc #'walk node)))))
       (walk inlines))))
 
+(define-test rgb-printed-command-controls :parent runner
+  (let* ((session (make-fake-session))
+         (chart (make-hash-table :test #'equalp))
+         (size '(1 1)) (nonce 1234) (id (+ 65536 nonce))
+         (t::*executing-case-id* "kitty-graphics-protocol/graphics/opaque-rgb-placement#scored")
+         (t::*cursor-view* (t::make-cursor-view :session session :reference chart :size size
+                                                :case-id t::*executing-case-id* :epoch 1))
+         (place "Ga=p,i=41202,p=43202,C=1,q=2")
+         (reference (list :nonce nonce :query-id id :epoch 1))
+         (actual nil))
+    (labels ((draw (start text)
+               (let ((image (t::solid-pixel-image 80 24 '(0 0 0 255))))
+                 (loop for c across text for i from start
+                       for tile = (vector (char-code c) 0 0 255) do
+                         (setf (gethash tile chart) c)
+                         (replace (t::pixel-image-rgba image) tile :start1 (* 4 i)))
+                 image))
+             (visible () (t::rgb-printed-commands-p session reference actual size)))
+      (setf (getf reference :image) (draw 60 (t::rgb-query-payload id))
+            (getf actual :image) (draw 909 place))
+      (false (visible))
+      (t::session-send session '(:csi "12;30" #\H) (list :apc place))
+      (true (visible))
+      (setf (getf reference :nonce) 1)
+      (false (visible))
+      (setf (getf reference :nonce) nonce (getf reference :epoch) 2)
+      (false (visible))
+      (setf (getf reference :epoch) 1 (getf reference :image) (draw 60 (t::rgb-query-payload (1+ id))))
+      (false (visible))
+      (setf (getf reference :image) (draw 60 (t::rgb-query-payload id)) (getf actual :image) (draw 908 place))
+      (false (visible))
+      (setf (getf actual :image) (draw 909 "Ga=p,i=41302,p=43302,C=1,q=2"))
+      (false (visible))
+      (setf (getf actual :image) (draw 909 place))
+      (true (visible))
+      (let ((t::*cursor-view* nil)) (false (visible))))))
+
+(define-test rgb-scanline-marker :parent runner
+  (let* ((fg '(170 170 170 255)) (bg '(0 0 0 255))
+         (image (t::solid-pixel-image 800 480 bg)) (nonce 127))
+    (loop for bit in (t::rgb-placement-marker-bits nonce) for x from 0 by 10 when bit do
+      (loop for y from 340 below 360 by 2 do (rgb-fixture-paint image (list x y 10 1) fg)))
+    (flet ((read-strip (n) (multiple-value-list (t::rgb-placement-marker-colors image '(10 20) n :scanlines t))))
+      (is equal (list bg fg) (read-strip nonce))
+      (fail (t::rgb-placement-marker-colors image '(10 20) nonce))
+      (fail (read-strip 126))
+      (rgb-fixture-paint image '(11 341 1 1) fg)
+      (fail (read-strip nonce))
+      (rgb-fixture-paint image '(11 341 1 1) bg)
+      (rgb-fixture-paint image '(11 342 1 1) bg)
+      (fail (read-strip nonce)))))
+
 (define-test rgb-placement-selected-case :parent runner
   (dolist (slug '("scored" "demo"))
     (let ((result (selected-rgb-fixture nil :slug slug)))

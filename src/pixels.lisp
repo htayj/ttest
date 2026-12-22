@@ -476,12 +476,19 @@
 (defun rgb-placement-marker-region (cell-size)
   (cell-region-pixels '(:cells 18 1 18 66) cell-size))
 
-(defun rgb-placement-marker-colors (image cell-size nonce)
+(defun rgb-placement-marker-colors (image cell-size nonce &key scanlines)
   (destructuring-bind (cw ch) cell-size
     (let* ((y (* 17 ch)) (background (pixel-rgba image 0 y)) (foreground (pixel-rgba image cw y)))
       (unless (and (= 255 (fourth background) (fourth foreground)) (not (equalp background foreground))
+                   (or (not scanlines) (equal cell-size '(10 20)))
                    (loop for bit in (rgb-placement-marker-bits nonce) for x from 0 by cw
-                         always (background-only-p image (if bit foreground background) (list x y cw ch))))
+                         always (if (and bit scanlines)
+                                    ;; On the flat VT100 even scan lines carry
+                                    ;; ink and every odd line stays dark.
+                                    (loop for dy below ch always
+                                      (background-only-p image (if (evenp dy) foreground background)
+                                                         (list x (+ y dy) cw 1)))
+                                    (background-only-p image (if bit foreground background) (list x y cw ch)))))
         (error "RGB placement frame marker is missing, stale or not aligned to the measured grid"))
       (values background foreground))))
 
