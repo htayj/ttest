@@ -189,7 +189,37 @@
                                                     (* 4 (+ (* (if tall (floor y 2) y) w) (floor x 2)))
                                                     (* 4 (+ (* y 2 w) x))))))))
 
-(defun appearance-letter-size (test image size background)
+;; FreeType draws a fresh outline for each size. These are the RGBA
+;; fingerprints of ABCDEFGH produced from the font alone (normal, wide,
+;; tall). The unit check regenerates all six from the pinned typeface.
+;; A match always needs BOTH the control and the requested larger size.
+(defparameter *appearance-letter-references*
+  '((:m3-static :normal "4e69263ae7bc406270165d563fe33691a7a04425c297a196d046dca62f886559"
+                :wide   "787175699f0554a2fad308574cfa5cfd0b4e0197e077564f25b111687a27aac3"
+                :tall   "1e5b2cb5c45c5b7f494be30ff9d45c06edfb81e52b6a9aa96379cf674029f375")
+    (:m4-glyph  :normal "41eeb96b247ef8ffa0f20a34dddb2a1f92d9dfd44e9caf47843905523b67794b"
+                :wide   "bff7ca1727d20f110e8a743e7221d2576a4d6d50acff32553f9f7a59d6c5fdfb"
+                :tall   "ece8f373d86ff87e695d65e904026c1f838170d601896b8c6a040ee79319eeb4")))
+
+(defun appearance-letter-profile (env policy)
+  (let ((profile (getf env :render-profile)))
+    (when (and (member profile '(:m3-static :m4-glyph))
+               (eq :xterm (getf env :terminal)) (equal "xterm-412" (getf env :version))
+               (equal '(10 19) (getf env :cell-size))
+               (eql 1 (getf env :scale)) (eql 12 (getf env :font-size)) (eql 96 (getf env :dpi))
+               (equal "ffffff" (getf policy :foreground)) (equal "000000" (getf policy :background))
+               (every (lambda (key) (equal (getf policy key) (getf env key)))
+                      '(:terminal :render-profile :font-files :scale :font-size :dpi))
+               (equal (second (assoc "DejaVuSansMono.ttf" (getf env :font-files) :test #'equal))
+                      "9d9bfebceb1c3f6f4ad383ded568a6926086208f43f7f92f92f7e93a1383fa38")
+               (or (eq profile :m3-static)
+                   (and (null (getf env :antialias :missing))
+                        (eq :hintfull (getf env :hintstyle))
+                        (eq :two-level (getf env :color-class))
+                        (equal "2.14.3" (getf env :freetype-version)))))
+      profile)))
+
+(defun appearance-letter-size (test image size background &optional profile)
   (let* ((tall (eq (second test) :tall))
          (rows (list* (list 1 (fourth test)) '(6 "ABCDEFGH") '(8 :target) (when tall '((9 :target))))))
     (when (and (appearance-layout-p image size rows background)
@@ -200,13 +230,19 @@
       (let* ((control (cell-window-pixels image '(:cells 6 1 6 80) size))
              (normal (loop for row from 8 to (if tall 9 8)
                            always (pixel-images-equal-p control (cell-window-pixels image (list :cells row 1 row 80) size))))
-             (scaled (and (exact-doubling-p
-                           (cell-window-pixels image '(:cells 6 1 6 8) size)
-                           (cell-window-pixels image (list :cells 8 1 (if tall 9 8) 16) size) tall)
-                          (background-only-p
-                           (cell-window-pixels image (list :cells 8 17 (if tall 9 8) 80) size) background))))
-        (cond ((and normal (not scaled)) :single)
-              ((and scaled (not normal)) (if tall :double-size :double-width)))))))
+             (letters (cell-window-pixels image '(:cells 6 1 6 8) size))
+             (target (cell-window-pixels image (list :cells 8 1 (if tall 9 8) 16) size))
+             (clear (background-only-p
+                     (cell-window-pixels image (list :cells 8 17 (if tall 9 8) 80) size) background))
+             (reference (cdr (assoc profile *appearance-letter-references*))))
+        (when clear
+          (cond ((exact-doubling-p letters target tall)
+                 (unless normal (if tall :double-size :double-width)))
+                (normal :single)
+                ((and reference (equal size '(10 19))
+                      (equal (pixels-fingerprint letters) (getf reference :normal))
+                      (equal (pixels-fingerprint target) (getf reference (second test))))
+                 (if tall :font-double-size :font-double-width))))))))
 
 (defun appearance-download (test image size background)
   ;; The defined hollow box has ink on every row between top and
@@ -324,7 +360,7 @@
                 ((pixel-images-equal-p before after) :still-block)
                 ((appearance-underline-p after ink background) :block-then-underline)))))))
 
-(defun appearance-reading (test image size &optional grey-level)
+(defun appearance-reading (test image size &optional grey-level letter-profile)
   (let ((background (pixel-rgba image 0 (1- (pixel-image-height image)))))
     (when (and (positive-integer-list-p size 2)
                (or (eq :reverse (second test)) (equal background '(0 0 0 255)))
@@ -332,7 +368,7 @@
                      always (= 255 (aref (pixel-image-rgba image) offset))))
       (case (second test)
         (:reverse (appearance-reversal test image size background grey-level))
-        ((:wide :tall) (appearance-letter-size test image size background))
+        ((:wide :tall) (appearance-letter-size test image size background letter-profile))
         (:download (appearance-download test image size background))))))
 
 (defun appearance-result-p (result)
@@ -344,12 +380,18 @@
            (expected (ecase (second test) (:wide :double-width) (:tall :double-size)
                               (:download :hollow-box) (:reverse :reversed-colours) (:shape :block-then-underline)
                               (:hide :cursor-hidden)))
+           (observed (case reading
+                       (:font-double-width :double-width)
+                       (:font-double-size :double-size)
+                       (otherwise reading)))
            (note (ecase reading
                    (:single (if tall
                                 "Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall."
                                 "Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide."))
                    (:double-width "Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.")
                    (:double-size "Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.")
+                   (:font-double-width "The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width on row 8.")
+                   (:font-double-size "The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width and height across rows 8 and 9.")
                    (:reversed-colours "The entire background took the configured text colour. The title and NORMAL COLOURS are black.")
                    (:normal-colours "The background stayed black and the text kept its original colour. They should have exchanged colours.")
                    (:block-then-underline "The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.")
@@ -358,7 +400,7 @@
                    (:cursor-visible "The filled cursor was still visible between the brackets after the hide request. The two pictures are identical.")
                    (:extra-before-exclamations "Four characters appeared after the Custom label. The last three match the ordinary exclamation marks above and below them pixel for pixel. The test requested three hollow boxes.")
                    (:unchanged-exclamations "The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides."))))
-      (list (if (eq reading expected) :pass :fail) (list :appearance reading) note
+      (list (if (eq observed expected) :pass :fail) (list :appearance reading) note
             :expected (list :appearance expected) :tier 4))))
 
 (defun before-hide-image (primary repeat result path)
@@ -378,11 +420,17 @@
           for level = (when (and image (eq :reverse (second test)))
                         (let ((value (appearance-grey-level primary result path)))
                           (and value (eql value (appearance-grey-level repeat result path)) value)))
+          for profile = (when (and image (member (second test) '(:wide :tall)))
+                          (let ((value (appearance-letter-profile (run-environment primary)
+                                                                  (appearance-policy primary result path))))
+                            (and value (eq value (appearance-letter-profile (run-environment repeat)
+                                                                            (appearance-policy repeat result path)))
+                                 value)))
           for size = (getf (run-environment primary) :cell-size)
           for reading = (when image
                           (case (second test)
                             (:shape (appearance-cursor-shape test image
                                                             (appearance-pair-image test primary repeat result path 1) size))
                             (:hide (appearance-cursor-shape test (before-hide-image primary repeat result path) image size))
-                            (otherwise (appearance-reading test image size level))))
+                            (otherwise (appearance-reading test image size level profile))))
           when reading collect (cons (result-test-id result) (appearance-verdict test reading)))))

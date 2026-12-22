@@ -30,9 +30,10 @@ int main(int argc, char **argv)
     if (argc == 2 && !strcmp(argv[1], "--version")) {
         printf("%d.%d.%d\n", major, minor, patch);
     } else {
-        int scaled = argc == 13 && !strcmp(argv[7], "--char-size");
+        int gray = argc == 13 && !strcmp(argv[7], "--gray-size");
+        int scaled = gray || (argc == 13 && !strcmp(argv[7], "--char-size"));
         if (argc != 7 && !scaled)
-            fail("Usage: ttest-e2e-glyph-raster FONT POINTS DPI LOAD-FLAGS CODEPOINT-HEX PBM [--char-size X-POINTS Y-POINTS WIDTH HEIGHT BASELINE]");
+            fail("Usage: ttest-e2e-glyph-raster FONT POINTS DPI LOAD-FLAGS CODEPOINT-HEX OUTPUT [--char-size|--gray-size X-POINTS Y-POINTS WIDTH HEIGHT BASELINE]");
         FT_Face face;
         FT_F26Dot6 points = number(argv[2], 10, 96) * 64;
         FT_UInt dpi = number(argv[3], 10, 600);
@@ -49,12 +50,14 @@ int main(int argc, char **argv)
             FT_Select_Charmap(face, FT_ENCODING_UNICODE) || FT_Set_Char_Size(face, x_points, y_points, dpi, dpi))
             fail("Cannot configure FreeType face");
         FT_UInt index = FT_Get_Char_Index(face, code);
-        if (!index || FT_Load_Glyph(face, index, flags) || FT_Render_Glyph(face->glyph, FT_RENDER_MODE_MONO))
+        if (!index || FT_Load_Glyph(face, index, flags) ||
+            FT_Render_Glyph(face->glyph, gray ? FT_RENDER_MODE_NORMAL : FT_RENDER_MODE_MONO))
             fail("Cannot rasterize glyph");
         FT_GlyphSlot glyph = face->glyph;
         FT_Bitmap *bitmap = &glyph->bitmap;
-        if (bitmap->pixel_mode != FT_PIXEL_MODE_MONO || !bitmap->width || !bitmap->rows || bitmap->pitch <= 0)
-            fail("Expected a nonempty top-down mono bitmap");
+        if (bitmap->pixel_mode != (gray ? FT_PIXEL_MODE_GRAY : FT_PIXEL_MODE_MONO) ||
+            (gray && bitmap->num_grays != 256) || !bitmap->width || !bitmap->rows || bitmap->pitch <= 0)
+            fail("Unexpected glyph bitmap format");
         if (!scaled) {
             width = bitmap->width;
             height = bitmap->rows;
@@ -63,19 +66,23 @@ int main(int argc, char **argv)
         long top = scaled ? (long)baseline - glyph->bitmap_top : 0;
         if (left < 0 || top < 0 || left + bitmap->width > width || top + bitmap->rows > height)
             fail("Glyph bitmap overhangs the canvas");
-        FILE *pbm = fopen(argv[6], "wx");
-        if (!pbm) fail("Cannot create PBM");
-        fprintf(pbm, "P1\n%u %u\n", width, height);
+        FILE *output = fopen(argv[6], "wbx");
+        if (!output) fail("Cannot create glyph file");
+        fprintf(output, gray ? "P5\n%u %u\n255\n" : "P1\n%u %u\n", width, height);
         for (long y = 0; y < height; y++) {
             const unsigned char *row = (y >= top && y - top < bitmap->rows)
                 ? bitmap->buffer + (size_t)(y - top) * bitmap->pitch : NULL;
             for (long x = 0; x < width; x++) {
                 long bx = x - left;
-                fputc((row && bx >= 0 && bx < bitmap->width && (row[bx / 8] & (0x80 >> (bx % 8)))) ? '1' : '0', pbm);
+                int inside = row && bx >= 0 && bx < bitmap->width;
+                if (gray)
+                    fputc(inside ? row[bx] : 0, output);
+                else
+                    fputc(inside && (row[bx / 8] & (0x80 >> (bx % 8))) ? '1' : '0', output);
             }
-            fputc('\n', pbm);
+            if (!gray) fputc('\n', output);
         }
-        if (ferror(pbm) || fclose(pbm)) fail("Cannot write PBM");
+        if (ferror(output) || fclose(output)) fail("Cannot write glyph file");
         printf("(:bitmap-left %d :bitmap-top %d :size (%u %u) :ascender %ld :descender %ld :advance-26-6 %ld)\n",
                glyph->bitmap_left, glyph->bitmap_top, width, height,
                face->size->metrics.ascender / 64, face->size->metrics.descender / 64, glyph->advance.x);

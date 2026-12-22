@@ -257,7 +257,11 @@ For VT52 erase and scroll tests, a reader that needs an ANSI cursor report can r
 
 For st and rxvt-unicode the reader uses the terminal’s screen print. It verifies the line-drawing characters, the pound sign and `↑↓→` alongside the ASCII controls, including `ABC`. Each print must have its own start and end markers and exactly 24 physical lines. Only character set tests that send printable ASCII and a limited set of controls can use this reader. The ordinary screen print route keeps its ASCII restriction because a print can lose combining characters.
 
-Some rendering tests put a control and a target on the same screen. The comparison uses two independent cold launches with the same inputs, geometry and pixels. For double-width or double-height letters, an exact twofold expansion of the normal letters passes. Repeating the normal line at its original size fails. Other scaling, including a separately drawn larger font, needs its own evidence. For the downloaded hollow box, seeing the same exclamation mark with a gap above its dot before, during and after the change disproves the requested shape. An unfamiliar shape stays inconclusive.
+Some rendering tests put a control and a target on the same screen. The comparison uses two independent cold launches with the same inputs, geometry and pixels. For double-width or double-height letters, an exact twofold expansion of the normal letters passes. Repeating the normal line at its original size fails.
+
+Xterm can draw the larger letters directly from the font outlines. In the 10 × 19 xterm 412 profiles, the comparison also accepts an exact match to DejaVu Sans Mono drawn at both sizes. The unit tests use FreeType to draw ABCDEFGH at 12 × 12, 24 × 12 and 24 × 24 points at 96 dpi. They check the fingerprints of these rows for both greyscale and monochrome rendering. The control and target must match the same profile, including the blank space to the right. Other scaling stays inconclusive.
+
+For the downloaded hollow box, seeing the same exclamation mark with a gap above its dot before, during and after the change disproves the requested shape. An unfamiliar shape stays inconclusive.
 
 These measurements appear in the comparisons and scorecards. The original captures and their status against a separately approved regression picture stay intact.
 

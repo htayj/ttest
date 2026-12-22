@@ -2,6 +2,75 @@
 
 (define-test appearance :parent "report")
 
+(defun paint-font-line (frame root font profile kind)
+  ;; Generate the reference without opening any captured image. The
+  ;; mono profile uses the same rasterizer as the reviewed glyph atlas.
+  (let* ((grey (eq profile :m3-static))
+         (wide (not (eq kind :normal))) (tall (eq kind :tall))
+         (width (if wide 20 10)) (height (if tall 38 19))
+         (top (* 19 (if wide 7 5)))
+         (data (t::pixel-image-rgba frame)))
+    (loop for ch across "ABCDEFGH" for col from 0
+          for path = (merge-pathnames (format nil "~A-~A-~A.~A" profile kind ch (if grey "pgm" "pbm")) root)
+          do (t::glyph-raster-output
+              (namestring font) "12" "96" (if grey "8" (princ-to-string t::*glyph-atlas-load-flags*))
+              (format nil "~4,'0X" (char-code ch)) (namestring path)
+              (if grey "--gray-size" "--char-size") (if wide "24" "12") (if tall "24" "12")
+              (princ-to-string width) (princ-to-string height) (if tall "30" "15"))
+             (let* ((header (format nil "P5~%~D ~D~%255~%" width height))
+                    (bytes (when grey (t::glyph-atlas-file-bytes path)))
+                    (mask (unless grey (t::load-pbm path))))
+               (when grey
+                 (is = (+ (length header) (* width height)) (length bytes))
+                 (is equal header (map 'string #'code-char (subseq bytes 0 (length header)))))
+               (dotimes (y height)
+                 (dotimes (x width)
+                   (let ((color (if grey (aref bytes (+ (length header) (* width y) x))
+                                    (* 255 (aref mask y x))))
+                         (offset (* 4 (+ (* (+ top y) 800) (* col width) x))))
+                     (fill data color :start offset :end (+ offset 3)))))))
+    (t::pixels-fingerprint (t::pixel-region frame (list 0 top (* 8 width) height)))))
+
+(define-test reference-letter-sizes
+  :parent appearance
+  (when (uiop:getenv "TTEST_E2E_GLYPH_FONTCONFIG")
+    (with-results-directory (root)
+      (ensure-directories-exist root)
+      (let* ((dir (uiop:ensure-directory-pathname (uiop:getenv "TTEST_E2E_FONT_DIR")))
+             (font (merge-pathnames "DejaVuSansMono.ttf" dir)))
+        (loop for (profile . references) in t::*appearance-letter-references*
+              for config = (list :terminal :xterm :render-profile profile :font-size 12 :dpi 96
+                                 :scale 1 :font-files (t::glyph-atlas-fonts dir))
+              for policy = (append config '(:foreground "ffffff" :background "000000"))
+              for env = (append config '(:version "xterm-412" :cell-size (10 19) :antialias nil
+                                         :hintstyle :hintfull :freetype-version "2.14.3" :color-class :two-level))
+              for other = (if (eq profile :m3-static) :m4-glyph :m3-static)
+              for control = (t::solid-pixel-image 800 456 *glyph-test-background*)
+              do (is eq profile (t::appearance-letter-profile env policy))
+                 (dolist (mutation '((:terminal :st) (:version "xterm-413") (:dpi 95) (:scale 2)
+                                     (:cell-size (10 20)) (:font-size 14) (:font-files nil)))
+                   (false (t::appearance-letter-profile (append mutation env) policy)))
+                 (false (t::appearance-letter-profile env (list* :render-profile other policy)))
+                 (false (t::appearance-letter-profile env (list* :foreground "eeeeee" policy)))
+                 (is equal (getf references :normal) (paint-font-line control root font profile :normal))
+                 (loop for kind in '(:wide :tall)
+                       for test = (find kind t::*appearance-tests* :key #'second)
+                       for frame = (t::pixel-region control '(0 0 800 456))
+                       do (loop for ch across (fourth test) for col from 0
+                                unless (char= ch #\Space)
+                                  do (fill (t::pixel-image-rgba frame) 255 :start (* 40 col) :end (+ 4 (* 40 col))))
+                          (is equal (getf references kind) (paint-font-line frame root font profile kind))
+                          (flet ((measure (selected) (t::appearance-reading test frame '(10 19) nil selected)))
+                            (is eq :pass (first (t::appearance-verdict test (measure profile))))
+                            (false (measure other))
+                            (false (measure nil))
+                            (dolist (row (if (eq kind :tall) '(6 8 9) '(6 8)))
+                              (dolist (x '(0 17 799))
+                                (let ((offset (* 4 (+ x (* 800 19 (1- row))))))
+                                  (incf (aref (t::pixel-image-rgba frame) offset))
+                                  (false (measure profile))
+                                  (decf (aref (t::pixel-image-rgba frame) offset))))))))))))
+
 (defun appearance-fixture (test &optional double)
   (let ((image (glyph-test-frame '(24 80))))
     (labels ((draw (row text)
