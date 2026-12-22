@@ -7773,3 +7773,8 @@
 ("wezterm-kitty-keyboard/pairs/2026-12-21T111318Z-e43a/run.lisp" :pair :cross-check)
 ("wezterm-kitty-keyboard/pairs/2026-12-21T111958Z-d362/run.lisp" :pair :cross-check)
 ("kitty/pairs/2026-12-21T112313Z-ecb7/run.lisp" :pair :cross-check)
+("ghostty-vt/references/2026-12-22T090824Z-9ee9/run.lisp" :legacy)
+("ghostty-vt/references/2026-12-22T091019Z-9583/run.lisp" :legacy)
+("ghostty-vt/references/2026-12-22T091132Z-9fe6/run.lisp" :legacy)
+("ghostty-vt/references/2026-12-22T091247Z-a825/run.lisp" :legacy)
+("ghostty-vt/references/2026-12-22T091403Z-fcc2/run.lisp" :legacy)
