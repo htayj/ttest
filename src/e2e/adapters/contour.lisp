@@ -16,6 +16,8 @@
         (format out "spawn_new_process: false~%live_config: false~%gui_config_locked: true~%")
         (format out "remember_window_position: false~%snap_to_rows: false~%tab_bar_visibility: Never~%")
         (format out "folding:~%    show_markers: false~%gutter:~%    exit_status: false~%    user_marks: false~%")
+        (when (e2e-context-value context :copy-hyperlink)
+          (format out "input_mapping:~%    - { mods: [], key: F8, action: CopyHyperlink }~%"))
         (format out "default_profile: main~%profiles:~%    main:~%")
         (format out "        show_title_bar: true~%        size_indicator_on_resize: false~%")
         (format out "        bell:~%            sound: \"off\"~%            alert: false~%")
@@ -74,5 +76,9 @@
            '(:kind :press :key :period :mods (:control :alt) :event :tap)))))
 
 (defmethod e2e-action ((adapter (eql :contour)) context action)
-  (e2e-x11-shortcut-action adapter context action))
+  (if (eq :copy-link (getf action :kind))
+      ;; TerminalSession::operator()(CopyHyperlink) reads the hovered
+      ;; cell and passes F8 through when there is no address.
+      (e2e-x11-link-key adapter context :f8 (getf action :row) (getf action :col))
+      (e2e-x11-shortcut-action adapter context action)))
 (defmethod e2e-capture ((adapter (eql :contour)) context request) (e2e-x11-capture context request))

@@ -648,6 +648,58 @@
                              :window (list :id (e2e-x11-window-number context) :pid (e2e-context-value context :pid))
                              (append (when target (list :target target)) copy))))))
 
+(defun e2e-x11-link-key (adapter context key &optional row col)
+  (let ((rect (e2e-context-value context :text-rectangle))
+        (caps (e2e-context-value context :admitted-capabilities))
+        (raw nil) (copy nil))
+    (unless (and (e2e-context-value context :copy-hyperlink)
+                 (case adapter
+                   (:contour (and (eq :f8 key) (copy-link-cell-p row col) (getf caps :mouse-pixel)))
+                   (:rio (and (not row) (not col) (member key '(:f8 :a :b :c :escape)))))
+                 (eq :m3-static (e2e-context-value context :render-profile))
+                 (e2e-context-value context :admitted) (getf caps :key)
+                 (not (e2e-context-value context :xinput-owner)) (not (e2e-x11-active-fixture context)))
+      (control-fail "No admitted hyperlink copy action"))
+    (flet ((check-window ()
+             (e2e-x11-check-window context)
+             (let ((measurement (e2e-x11-measure-geometry adapter context)))
+               (unless (and (equal '(24 80) (getf measurement :geometry))
+                            (equal rect (getf measurement :rectangle)) (e2e-x11-focused-p context))
+                 (control-fail "Window changed during hyperlink copy")))
+             (e2e-x11-assert-input-released)))
+      (check-window)
+      (unwind-protect
+           (let ((marker (e2e-x11-claim-selection context :clipboard)))
+             (when row
+               (e2e-x11-mouse-position context (list :cell row col))
+               (sleep 0.08))
+             (let ((ack (e2e-x11-action adapter context (list :kind :press :key key :mods nil :event :tap))))
+               (setf copy (getf ack :observed))
+               (unless (and (eq :ok (getf ack :status)) (getf copy :focus) (getf (getf copy :delivery) :proved))
+                 (control-fail "Could not prove delivery of the hyperlink key")))
+             ;; Give the asynchronous clipboard post time to arrive. A
+             ;; slow post without a key reply cannot prove a missing link.
+             (sleep 0.2)
+             (let ((owner (getf (e2e-x11-input-state) :clipboard)))
+               (unless (plusp owner) (control-fail "Lost private clipboard during hyperlink copy"))
+               (if (= owner marker)
+                   (setf raw (octet-vector-of))
+                   (let ((text (e2e-x11-command '("xclip" "-selection" "clipboard" "-out") :external-format :latin-1)))
+                     (unless (<= 1 (length text) 256) (control-fail "Invalid hyperlink copy length"))
+                     (setf raw (map 'octet-vector #'char-code text))))
+               (unless (= owner (getf (e2e-x11-input-state) :clipboard))
+                 (control-fail "Clipboard owner changed during hyperlink copy"))))
+        (e2e-x11-release-clipboard context)
+        (when (plusp (getf (e2e-x11-input-state) :clipboard))
+          (unwind-protect (e2e-x11-claim-selection context :clipboard)
+            (e2e-x11-release-clipboard context)))
+        (when row (e2e-x11-mouse-position context '(:cell 12 40)))
+        (check-window))
+      (list :status :ok
+            :observed (list* :selection :clipboard :released t :bytes raw
+                             :window (list :id (e2e-x11-window-number context) :pid (e2e-context-value context :pid))
+                             copy)))))
+
 (defun e2e-x11-shortcut-action (adapter context action)
   ;; Keep the terminal's bindings active while measuring the key. Undo
   ;; local UI changes only after all input assertions finish, before the
@@ -1352,6 +1404,10 @@
       (setf (getf flags :perl-extensions) '(:ttest-attributes)))
     (when (and (eq adapter :alacritty) (e2e-context-value context :reference-grid))
       (setf (getf flags :reference-grid) :on-exit))
+    (when (and (eq adapter :contour) (e2e-context-value context :copy-hyperlink))
+      (setf (getf flags :copy-hyperlink) :f8))
+    (when (and (eq adapter :rio) (e2e-context-value context :copy-hyperlink))
+      (setf (getf flags :copy-hyperlink) :f8-hints))
     flags))
 
 (defparameter *e2e-confined-homes*

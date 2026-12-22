@@ -45,6 +45,8 @@
                        :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us"
                        :render-profile (e2e-context-value context :render-profile :m3-static)
                        :terminal-flags (append '(:standalone t :pad (0 0) :resize-by-cells t :decorations nil :cursor-blink nil :dpi-aware nil)
+                                               (when (e2e-context-value context :copy-hyperlink)
+                                                 '(:copy-hyperlink :f8-url-mode))
                                                (when (e2e-context-value context :native-text)
                                                  '(:text-reader :pipe-visible)))
                        :render-policy (list :font-family "DejaVu Sans Mono" :sources sources :renderer :pixman
@@ -80,13 +82,19 @@
               (e2e-policy-value context :foreground "ffffff") (e2e-policy-value context :background "000000"))
       (loop for color in (e2e-policy-value context :palette *foot-e2e-palette*) for index from 0
             do (format stream "~A~D=~A~%" (if (< index 8) "regular" "bright") (mod index 8) color))
+      (when (e2e-context-value context :copy-hyperlink)
+        (format stream "~%[url]~%label-letters=abcdefg~%style=single~%"))
+      (when (or (e2e-context-value context :copy-hyperlink) (e2e-context-value context :native-text))
+        (format stream "~%[key-bindings]~%"))
+      (when (e2e-context-value context :copy-hyperlink)
+        (format stream "show-urls-copy=F8~%"))
       (when (e2e-context-value context :native-text)
         (let* ((pin (find "python3" (getf (e2e-policy-data context) :helper-pins)
                           :key (lambda (item) (getf item :program)) :test #'equal))
                (helper (namestring (merge-pathnames "scripts/e2e-foot-text.py" (system-root)))))
           (unless (and pin (not (find-if (lambda (c) (or (< (char-code c) 32) (find c "\"\\[]"))) helper)))
             (control-fail "Foot visible text helper path unavailable"))
-          (format stream "~%[key-bindings]~%pipe-visible=[~A -IB \"~A\"] Control+Shift+F35~%"
+          (format stream "pipe-visible=[~A -IB \"~A\"] Control+Shift+F35~%"
                   (getf pin :file) helper))))
     (setf (e2e-context-value context :foot-semantic-config) (foot-e2e-semantic-config)
           (e2e-context-value context :measure-geometry) #'foot-e2e-measure-geometry)
@@ -298,8 +306,55 @@
       (ignore-errors (e2e-wayland-pointer-release-all context))
       (list :status :error :observed nil :reason (princ-to-string condition)))))
 
+(defun foot-link-key (context key)
+  ;; Uppercase completion in show-urls-copy copies the target and also
+  ;; sends it to the raw PTY child. The child checks the bytes separately.
+  (let* ((window (e2e-context-value context :window))
+         (select (member key '(:a :b :c :d)))
+         (marker (print-nonce)) (raw (octet-vector-of)))
+    (unless (and (or select (member key '(:f8 :escape)))
+                 (e2e-context-value context :copy-hyperlink)
+                 (eq :m3-static (e2e-context-value context :render-profile))
+                 (e2e-context-value context :admitted) (e2e-context-value context :wayland-seat-process)
+                 (getf (e2e-context-value context :admitted-capabilities) :key)
+                 (not (e2e-context-value context :foot-fixture)))
+      (control-fail "No admitted Foot URL mode"))
+    (flet ((check-window ()
+             (let ((node (foot-e2e-find-node context)))
+               (unless (and (gethash "focused" node) (gethash "visible" node)
+                            (eql (getf window :id) (gethash "id" node))
+                            (equal (getf window :global) (e2e-wayland-rectangle (gethash "rect" node))))
+                 (control-fail "Foot window changed during URL copy"))))
+           (clipboard () (e2e-wayland-run context '("wl-paste" "--no-newline"))))
+      (check-window)
+      (unwind-protect
+           (progn
+             (when select
+               (foot-e2e-release-clipboard context)
+               (setf (e2e-context-value context :foot-clipboard)
+                     (e2e-launch-owned-program (e2e-wayland-command context '("wl-copy" "--foreground"))
+                                               :input (make-string-input-stream marker)
+                                               :output nil :error-output nil))
+               (e2e-calibration-wait (lambda () (equal marker (ignore-errors (clipboard)))) 2))
+             (foot-e2e-type context key (when select '(:shift)))
+             (when select
+               (let ((text (e2e-calibration-wait
+                            (lambda () (let ((value (ignore-errors (clipboard))))
+                                         (and value (not (equal value marker)) value))) 2)))
+                 (unless (and (<= 1 (length text) 256) (equal text (clipboard)))
+                   (control-fail "Unstable Foot URL copy"))
+                 (setf raw (map 'octet-vector #'char-code text)))))
+        (when select
+          (foot-e2e-release-clipboard context)
+          (e2e-wayland-run context '("wl-copy" "--clear")))
+        (check-window))
+      (list :status :ok :observed
+            (list :focus t :released t :selection :clipboard :bytes raw :input-source :gui
+                  :window (list :id (getf window :id) :pid (getf window :pid)))))))
+
 (defmethod e2e-action ((adapter (eql :foot)) context action)
   (case (getf action :kind)
+    (:link-hint (foot-link-key context (getf action :key)))
     (:finish-input
      (foot-e2e-release-clipboard context)
      '(:status :ok :observed nil))

@@ -15,6 +15,12 @@
         (format out "[navigation]~%mode = \"Plain\"~%[renderer]~%backend = \"Vulkan\"~%[bell]~%audio = false~%")
         (format out "[panel]~%margin = [0]~%padding = [0]~%border-width = 0~%")
         (format out "[cursor]~%shape = \"block\"~%blinking = false~%")
+        (when (e2e-context-value context :copy-hyperlink)
+          ;; No regular expression and no URL launcher. The label selects
+          ;; the URI that Rio obtained from the stored OSC 8 span.
+          (format out "[hints]~%alphabet = \"abcdefg\"~%[[hints.rules]]~%")
+          (format out "action = \"Copy\"~%hyperlinks = true~%post-processing = false~%persist = false~%")
+          (format out "binding = { key = \"F8\" }~%"))
         (format out "[fonts]~%size = ~D~%family = \"DejaVu Sans Mono\"~%" (e2e-policy-value context :font-size 12))
         (format out "[colors]~%background = '#~A'~%foreground = '#~A'~%"
                 (e2e-policy-value context :background "000000") (e2e-policy-value context :foreground "ffffff"))
@@ -76,5 +82,7 @@
              (:comma (values nil "Rio binds this shortcut to opening the configuration editor")))))))
 
 (defmethod e2e-action ((adapter (eql :rio)) context action)
-  (e2e-x11-shortcut-action adapter context action))
+  (if (eq :link-hint (getf action :kind))
+      (e2e-x11-link-key adapter context (getf action :key))
+      (e2e-x11-shortcut-action adapter context action)))
 (defmethod e2e-capture ((adapter (eql :rio)) context request) (e2e-x11-capture context request))

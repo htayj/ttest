@@ -1132,6 +1132,20 @@
            (true (search "pipe-visible=[/nix/store/fixture/bin/helper -IB " file))
            (true (search "e2e-foot-text.py\"] Control+Shift+F35" file))))))))
 
+(define-test e2e-foot-link-binding :parent e2e-semantic-config
+  (call-with-policy-pins
+   (lambda ()
+     (dolist (enabled '(nil t))
+       (with-results-directory (root)
+         (let ((context (t::make-e2e-context :work-directory root :window-class "FootLinks" :copy-hyperlink enabled)))
+           (t::foot-e2e-build-policy context)
+           (is eq (when enabled :f8-url-mode) (getf (getf (t::e2e-policy-data context) :terminal-flags) :copy-hyperlink))
+           (let* ((launch (t::e2e-launch-spec :foot nil context '("runner")))
+                  (file (uiop:read-file-string (first (getf launch :config-files)))))
+             (is eq enabled (not (null (search "show-urls-copy=F8" file))))
+             (is eq enabled (not (null (search "style=single" file))))
+             (false (search "show-urls-launch" file)))))))))
+
 (define-test e2e-preflight-independent-geometry
   :parent e2e
   (let ((context (t::make-e2e-context :measure-geometry
@@ -2080,6 +2094,35 @@
     (t::e2e-build-x11-policy adapter subject context)
     (let ((spec (t::e2e-launch-spec adapter subject context '("runner"))))
       (values spec (uiop:read-file-string (first (getf spec :config-files))) context work))))
+
+(define-test copy-hyperlink-job-policy :parent e2e
+  (let* ((opts '(:standard "osc8-hyperlinks"))
+         (job (list :adapter :contour :options opts :render-profile :m3-static :replays 2))
+         (links (list (list :behaviour (first t::*link-cases*))))
+         (parser '(:behaviour "osc8-hyperlinks/parser/st-keeps-control-text-invisible"))
+         (plain (t::make-e2e-context))
+         (readback (t::make-e2e-context :copy-hyperlink t)))
+    (true (getf (t::e2e-cold-job-policy job links) :copy-hyperlink))
+    (true (getf (t::e2e-cold-job-policy job (cons parser links)) :copy-hyperlink))
+    (false (getf (t::e2e-cold-job-policy job (list parser)) :copy-hyperlink))
+    (false (t::copy-hyperlink-job-p job (cons '(:behaviour "keyboard") links)))
+    (false (t::copy-hyperlink-job-p job (cons (list* :key-stimuli '(:f8) parser) links)))
+    (dolist (change (list '(:replays 1) '(:adapter :ghostty) '(:render-profile :m4-glyph)
+                          (list :options (list* :session t opts)) (list :options (list* :max-level 5 opts))))
+      (false (t::copy-hyperlink-job-p (append change job) links)))
+    (false (search "input_mapping" (t::contour-e2e-config plain)))
+    (true (search "key: F8, action: CopyHyperlink" (t::contour-e2e-config readback)))
+    (false (getf (t::e2e-x11-terminal-flags :contour nil plain) :copy-hyperlink))
+    (is eq :f8 (getf (t::e2e-x11-terminal-flags :contour nil readback) :copy-hyperlink))
+    (true (t::copy-hyperlink-job-p (list* :adapter :rio job) links))
+    (false (search "hints" (t::rio-e2e-config plain)))
+    (let ((config (t::rio-e2e-config readback)))
+      (true (search "action = \"Copy\"" config))
+      (true (search "hyperlinks = true" config))
+      (false (search "regex" config))
+      (false (search "Open" config)))
+    (false (getf (t::e2e-x11-terminal-flags :rio nil plain) :copy-hyperlink))
+    (is eq :f8-hints (getf (t::e2e-x11-terminal-flags :rio nil readback) :copy-hyperlink))))
 
 (define-test kr-rio-contour-adapters
   :parent e2e-semantic-config

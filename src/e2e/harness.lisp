@@ -528,6 +528,7 @@
                                            (getf plan :replay) (getf plan :ordinal))
                                    :render-profile (getf job :render-profile)
                                    :reference-grid (getf job :reference-grid)
+                                   :copy-hyperlink (getf job :copy-hyperlink)
                                    :native-text (and (native-text-profile-p adapter (getf job :render-profile))
                                                      (or (getf job :batch-text-reader)
                                                          (some (lambda (item) (getf item :native-text))
@@ -854,11 +855,27 @@
         (e2e-call-with-display-scope (getf job :work) (lambda () (e2e-run-cold-instances job)))
         (e2e-run-cold-instances job))))
 
+(defun copy-hyperlink-job-p (job ordered)
+  ;; input_mapping replaces the ordinary shortcut table. Keep the reader
+  ;; on paired OSC 8 cases only, including their parser prerequisite.
+  (let ((options (getf job :options)))
+    (and (member (getf job :adapter) '(:contour :rio :foot))
+         (equal "osc8-hyperlinks" (getf options :standard))
+         (eq :m3-static (getf job :render-profile)) (eql 2 (getf job :replays))
+         (not (getf options :session)) (not (getf options :max-level))
+         (some (lambda (item) (member (getf item :behaviour) *link-cases* :test #'equal)) ordered)
+         (every (lambda (item)
+                  (and (not (getf item :key-stimuli))
+                       (or (member (getf item :behaviour) *link-cases* :test #'equal)
+                           (equal (getf item :behaviour) "osc8-hyperlinks/parser/st-keeps-control-text-invisible"))))
+                ordered))))
+
 (defun e2e-cold-job-policy (job ordered)
   ;; A publishable pair must have the same semantic policy
   ;; in every launch, including prerequisites. The reader is idle until
   ;; an eligible test issues a fresh request.
   (cond ((alacritty-grid-job-p job ordered) (list* :reference-grid t job))
+        ((copy-hyperlink-job-p job ordered) (list* :copy-hyperlink t job))
         ((and (member (getf job :adapter) '(:common-term :urxvt))
               (some (lambda (item) (getf item :native-text)) ordered))
          (list* :batch-text-reader t job))

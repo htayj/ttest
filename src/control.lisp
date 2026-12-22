@@ -331,12 +331,16 @@
     (t (control-json-keys data nil nil)))
   data)
 
+(defun copy-link-cell-p (row col)
+  (or (and (eql 6 row) (member col '(1 2)))
+      (and (eql 24 row) (member col '(64 80)))))
+
 (defun validate-control-message (message)
   (control-json-keys message '("v" "run" "id" "type")
                      '("nonce" "pid" "geometry" "capabilities" "geometry_epoch" "op" "action"
                        "target" "rows" "cols" "name" "settle" "animation" "offset" "timeout_ms"
                        "max_bytes" "status" "observed" "elapsed_ms" "reason" "exit" "result"
-                       "step" "transitions" "token" "sequence" "stage" "data" "policy"))
+                       "step" "transitions" "token" "sequence" "stage" "data" "policy" "row" "col"))
   (unless (eql 1 (gethash "v" message)) (control-fail "Wrong control protocol version"))
   (control-json-string (gethash "run" message) 256)
   (control-json-integer (gethash "id" message) 0 (1- (expt 2 53)))
@@ -426,6 +430,13 @@
                ((equal op "geometry-end") (keys '("op" "token" "geometry"))
                 (control-json-string (gethash "token" message) 128)
                 (control-json-geometry (gethash "geometry" message)))
+               ((equal op "copy-link")
+                (keys '("op" "row" "col"))
+                (unless (copy-link-cell-p (gethash "row" message) (gethash "col" message))
+                  (control-fail "Cell outside the hyperlink observation")))
+               ((equal op "link-hint")
+                (keys '("op" "name"))
+                (control-json-enum (gethash "name" message) '("f8" "a" "b" "c" "d" "escape")))
                ((equal op "screen-selection")
                 (keys '("op") '("target"))
                 (when (nth-value 1 (gethash "target" message))
@@ -669,7 +680,7 @@
 
 (defun control-request-limit (controller operation plist timeout)
   (or timeout
-      (and (eq operation :screen-selection)
+      (and (member operation '(:screen-selection :copy-link :link-hint))
            (max (controller-request-timeout controller) *screen-selection-limit-seconds*))
       (+ (controller-request-timeout controller)
          (let ((animation (and (eq operation :screenshot) (getf plist :animation))))

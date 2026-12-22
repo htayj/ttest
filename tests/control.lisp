@@ -12,6 +12,20 @@
     (replace frame bytes :start1 4)
     frame))
 
+(define-test control-copy-link :parent control
+  (flet ((hint (name)
+           (t::validate-control-message
+            (t::control-json-object "v" 1 "id" 2 "run" "r" "type" "request" "op" "link-hint" "name" name))))
+    (dolist (key '("f8" "a" "b" "c" "d" "escape")) (true (hint key)))
+    (dolist (key '("enter" "e" "shift" "A" 8)) (fail (hint key) t::protocol-error)))
+  (flet ((request (row col)
+           (t::validate-control-message
+            (t::control-json-object "v" 1 "id" 1 "run" "r" "type" "request" "op" "copy-link"
+                                    "row" row "col" col))))
+    (dolist (position '((6 1) (6 2) (24 64) (24 80))) (true (apply #'request position)))
+    (dolist (position '((1 1) (6 3) (24 1) (6 80) (24 79) ("6" 2) (6 1.0)))
+      (fail (apply #'request position) t::protocol-error))))
+
 (define-test control-fragments
   :parent control
   (let ((frame (t::control-encode-frame (control-hello "λ🙂"))))

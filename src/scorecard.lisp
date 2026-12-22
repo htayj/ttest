@@ -2099,6 +2099,15 @@
                     (t "These pictures have not been independently verified, so the comparisons are not scored."))))))
 
 (defun native-dump-route-sentence (terminal)
+  (when (eq :foot terminal)
+    (return-from native-dump-route-sentence
+      "For these hyperlink checks only, ttest bound F8 to Foot’s URL copy mode. It located the underlined cells between two fresh links, checked each copied address against the bytes received by the application, and verified that the screen returned unchanged. The clipboard was private. No address was opened."))
+  (when (eq :rio terminal)
+    (return-from native-dump-route-sentence
+      "For these hyperlink checks only, ttest bound F8 to Rio’s Copy hints for stored links. It checked the start and extent of each highlight against a fresh control, copied each address by its label on the private display, and checked that the original screen returned. No address was opened."))
+  (when (eq :contour terminal)
+    (return-from native-dump-route-sentence
+      "For these hyperlink checks only, ttest bound F8 to Contour’s CopyHyperlink action. On a private display it pointed at each cell and checked the copied address. An unlinked cell had to leave the clipboard alone and send F8 to the application. Each read also checked a fresh link and an unlinked neighbour. No address was opened."))
   (let ((how (case terminal
                (:tmux "two matching capture-pane copies from the calibrated private tmux server")
                (:kitty "kitty's remote-control command get-text, on a private socket of this instance")

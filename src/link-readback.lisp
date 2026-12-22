@@ -4,7 +4,7 @@
                 native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes calibrate-text-grid
                 show-observation-arguments-p vt100-grid-frame vt100-style-grid tab-selection-view read-tab-selection
                 xterm-print-encoding parse-xterm-graphics-print calibrate-xterm-view xterm-verified-print
-                printer-screen-letters ascii-screen-view cursor-screen-reading))
+                printer-screen-letters ascii-screen-view cursor-screen-reading hint-link-reading))
 
 (defvar *xterm-print-view* nil)
 (defvar *native-sgr-probe* nil)
@@ -12,6 +12,7 @@
 (defvar *selected-link-stimulus* nil)
 (defvar *selected-link-session* nil)
 (defvar *selected-link-grid* nil)
+(defvar *link-hint-view* nil)
 (defvar *selected-text-observer* nil)
 (defvar *selected-text-session* nil)
 (defvar *native-absolute-cursor* nil)
@@ -44,7 +45,11 @@
     ("xterm-420" :xterm 4 4) ("xterm-520" :xterm 5 5) ("xterm-525" :xterm 5 5)
     ("st" :st 1 nil) ("urxvt" :urxvt 1 nil) ("common-term" :common-term 1 nil)
     ("kitty" :kitty 2 nil) ("wezterm" :wezterm 5 nil) ("wezterm-kitty-keyboard" :wezterm 5 nil)
-    ("tmux-in-xterm" :tmux 1 nil) ("ghostty" :ghostty 2 nil)))
+    ("tmux-in-xterm" :tmux 1 nil) ("ghostty" :ghostty 2 nil) ("contour" :contour 5 nil)
+    ("rio" :rio 2 nil) ("foot" :foot 2 nil)))
+
+(defparameter *foot-text-pin*
+  '(:foot "/nix/store/6zh8ihkd4986785dlhgvi1rpq3402c9d-foot-1.28.0"))
 
 (defparameter *wezterm-store*
   "/nix/store/z6k7fs0dql3lzyspn532z59fz6fxxr17-wezterm-0-unstable-2026-11-08")
@@ -89,10 +94,31 @@
   (and (eq :steady (getf flags :cursor)) (getf flags :checksum-report)
        (not (getf flags :default-config-files)) (not (getf flags :single-instance))))
 
+(defun contour-copy-policy-p (flags)
+  (and (eq :xcb (getf flags :platform)) (getf flags :gui-config-locked)
+       (eql 0 (getf flags :history)) (eq :steady (getf flags :cursor))
+       (not (getf flags :transitions))))
+
 (defun selected-link-observer (subject standard behaviour cap probe environment semantic-config)
   (let* ((scope (assoc subject *link-scopes* :test #'equal))
          (pin (case (second scope)
                 (:common-term (common-term-observer-pin semantic-config))
+                (:foot (let ((flags (getf semantic-config :terminal-flags)))
+                         (when (and (eq :m3-static (getf environment :render-profile))
+                                    (eq :f8-url-mode (getf flags :copy-hyperlink))
+                                    (getf flags :standalone) (not (getf flags :cursor-blink))
+                                    (equal '(0 0) (getf flags :pad)))
+                           *foot-text-pin*)))
+                (:rio (let ((flags (getf semantic-config :terminal-flags)))
+                        (when (and (eq :m3-static (getf environment :render-profile))
+                                   (eq :f8-hints (getf flags :copy-hyperlink))
+                                   (eq :vulkan (getf flags :backend)) (getf flags :confined-state)
+                                   (eql 0 (getf flags :history)) (eq :steady (getf flags :cursor)))
+                          (rest (assoc subject *selection-text-pins* :test #'equal)))))
+                (:contour (let ((flags (getf semantic-config :terminal-flags)))
+                            (when (and (eq :m3-static (getf environment :render-profile))
+                                       (eq :f8 (getf flags :copy-hyperlink)) (contour-copy-policy-p flags))
+                              (rest (assoc subject *selection-text-pins* :test #'equal)))))
                 (:ghostty (when (and (eq :m3-static (getf environment :render-profile))
                                      (ghostty-copy-policy-p (getf semantic-config :terminal-flags)))
                             (rest (assoc subject *selection-text-pins* :test #'equal))))
@@ -122,7 +148,7 @@
          (nth-value 1 (session-query session '())))))
 
 (defun native-link-observer-p ()
-  (member (first *selected-link-observer*) '(:kitty :wezterm :common-term :tmux :ghostty)))
+  (member (first *selected-link-observer*) '(:kitty :wezterm :common-term :tmux :ghostty :contour :rio :foot)))
 
 (defparameter *native-text-graphics* "┘┐┌└┼─├┤┴┬│£")
 (defparameter *native-text-plain-control* "jklmnqtuvwx}")
@@ -459,6 +485,80 @@
                 (setf i (+ stop (length close))))))))
     (values (make-grid :rows rows) links)))
 
+(defun draw-link-marker (session nonce uri &optional (row 24))
+  (session-send session '(:esc "7") (list :csi (format nil "~D;64" row) #\H) (list :osc (concatenate 'string "8;;" uri))
+                (list :text nonce) '(:osc "8;;") '(:text "!") '(:esc "8"))
+  (unless (nth-value 1 (session-query session '())) (grid-readback-fail "native dump sentinel unanswered")))
+
+(defun clear-link-marker (session &optional (row 24))
+  (session-send session '(:esc "7") (list :csi (format nil "~D;64" row) #\H) '(:csi "0" #\K) '(:esc "8")))
+
+(defun read-link-key (session key &optional row col)
+  ;; A copied link consumes the key and changes the private clipboard.
+  ;; Contour's declined binding must forward the exact F8 sequence.
+  ;; Rio's hint keys, including mode entry, must never reach the child.
+  ;; Foot sends the selected URI to both the clipboard and the raw PTY.
+  (let ((controller (session-controller session))
+        (foot (eq :foot (first *selected-link-observer*)))
+        (identity (getf (session-probe-result session) :da1-control))
+        (before (session-observation-count session)))
+    (unless (and controller identity (control-capability-p controller :key)
+                 (if row (and (copy-link-cell-p row col) (eq :f8 key)
+                              (control-capability-p controller :mouse-pixel))
+                     (or (member key '(:f8 :a :b :c :escape)) (and foot (eq :d key)))))
+      (grid-readback-fail "hyperlink copy requires a known identity and calibrated input"))
+    (let* ((ack (if row (control-request controller :copy-link (list :row row :col col))
+                    (control-request controller :link-hint (list :name key))))
+           (obs (getf ack :observed)) (delivery (getf obs :delivery)) (bytes (getf obs :bytes)))
+      (when (eq :error (getf ack :status))
+        (control-fail "Hyperlink copy failed: ~A" (getf ack :reason)))
+      (unless (and (eq :ok (getf ack :status)) (getf obs :focus) (getf obs :released)
+                   (getf (getf obs :window) :id)
+                   (if foot (equal "gui" (getf obs :input-source))
+                       (and (getf delivery :proved) (getf delivery :complete)
+                            (eql (getf (getf obs :window) :id) (getf delivery :window))
+                            (equal (control-enum-name key) (getf (getf obs :stimulus) :action-key))))
+                   (equal "clipboard" (getf obs :selection)) (vectorp bytes)
+                   (<= (length bytes) 256) (every (lambda (b) (typep b '(integer 33 126))) bytes))
+        (grid-readback-fail "incomplete or invalid hyperlink copy"))
+      (session-observe-io session :control :data (if row (list :copy-link row col :receipt obs)
+                                                    (list :link-hint key :receipt obs)) nil)
+      (let* ((copied (plusp (length bytes)))
+             (uri (and copied (map 'string #'code-char bytes)))
+             (expected (cond ((and foot copied) (join-octets (list bytes (control-raw identity))))
+                             ((and row (not copied))
+                              (join-octets (list (octet-vector-of 27 91 49 57 126) (control-raw identity))))
+                             (t (control-raw identity)))))
+        (unless (and (nth-value 1 (session-query session nil :sentinel :da1))
+                     (equalp expected
+                             (join-octets (nreverse
+                                           (loop for (index . entry) in (session-io session) while (> index before)
+                                                 when (eq (getf entry :direction) :rx) collect (getf entry :octets)))))
+                     (or row (eq copied (not (member key '(:f8 :escape)))))
+                     (or (not copied) (uiop:string-prefix-p "https://example.invalid/" uri)))
+          (grid-readback-fail "hyperlink copy and fenced key reply disagree"))
+        uri))))
+
+(defun contour-link-copy (session row col)
+  (read-link-key session :f8 row col))
+
+(defun contour-link-reading (session row col)
+  (let* ((nonce (print-nonce)) (uri (concatenate 'string "https://example.invalid/" nonce)))
+    (handler-case
+        (multiple-value-prog1
+            (unwind-protect
+                 (progn
+                   (draw-link-marker session nonce uri)
+                   (unless (and (equal uri (contour-link-copy session 24 64))
+                                (null (contour-link-copy session 24 80)))
+                     (grid-readback-fail "hyperlink copy missed the linked or unlinked control"))
+                   (let ((actual (contour-link-copy session row col)))
+                     (when (equal actual uri) (grid-readback-fail "hyperlink copy retained the control"))
+                     (values actual t nil)))
+              (clear-link-marker session))
+          (unless (nth-value 1 (session-query session '())) (grid-readback-fail "hyperlink marker erase unanswered")))
+      (grid-readback-error (condition) (values nil nil (grid-readback-error-message condition))))))
+
 (defun native-link-reading (session require-link)
   (let* ((nonce (print-nonce)) (uri (concatenate 'string "https://example.invalid/" nonce))
          (marker (concatenate 'string nonce "!")))
@@ -466,9 +566,7 @@
         (multiple-value-prog1
             (unwind-protect
                  (progn
-                   (session-send session '(:esc "7") '(:csi "24;64" #\H) (list :osc (concatenate 'string "8;;" uri))
-                                 (list :text nonce) '(:osc "8;;") '(:text "!") '(:esc "8"))
-                   (unless (nth-value 1 (session-query session '())) (grid-readback-fail "native dump sentinel unanswered"))
+                   (draw-link-marker session nonce uri)
                    (multiple-value-bind (raw request) (native-link-dump session *selected-link-observer*)
                      (multiple-value-bind (grid links)
                          (if (eq :ghostty (first *selected-link-observer*))
@@ -484,7 +582,7 @@
                                                   :bytes (map 'octet-vector #'char-code raw)
                                                   (when request (list :request request))) nil)
                        (values grid links nil))))
-              (session-send session '(:esc "7") '(:csi "24;64" #\H) '(:csi "0" #\K) '(:esc "8")))
+              (clear-link-marker session))
           (unless (nth-value 1 (session-query session '())) (grid-readback-fail "native dump marker erase unanswered")))
       (grid-readback-error (condition) (values nil nil (grid-readback-error-message condition)))
       (file-error () (values nil nil "native dump file unavailable"))
@@ -742,7 +840,7 @@
                         (t (second (assoc subject *link-scopes* :test #'equal)))))
          (pin (case adapter
                 ((:alacritty :rio :contour :ghostty) selection)
-                (:foot '(:foot "/nix/store/6zh8ihkd4986785dlhgvi1rpq3402c9d-foot-1.28.0"))
+                (:foot *foot-text-pin*)
                 (:vt100 (list :vt100 *vt100-flat-store*))
                 (:common-term (common-term-observer-pin semantic-config))
                 (otherwise (assoc adapter *link-pins*))))
@@ -762,9 +860,7 @@
                (equal (second pin) (getf environment :package-store))
                (case adapter
                  ((:alacritty :rio) (and (eql 0 (getf flags :history)) (eq :steady (getf flags :cursor))))
-                 (:contour (and (or extra accent) (eq :xcb (getf flags :platform))
-                                (eql 0 (getf flags :history)) (eq :steady (getf flags :cursor))
-                                (getf flags :gui-config-locked) (not (getf flags :transitions))))
+                 (:contour (and (or extra accent) (contour-copy-policy-p flags)))
                  (:ghostty (and (or accent (and extra (eq :m4-glyph (getf environment :render-profile))))
                                 (ghostty-copy-policy-p flags)))
                  (:kitty (eq :socket-only (getf flags :remote-control)))
@@ -1291,6 +1387,13 @@
       (call-next-method)))
 
 (defmethod transport-cell-link :around (transport row col)
+  (when (and (member (first *selected-link-observer*) '(:rio :contour :foot)) (selected-link-transport-p transport))
+    (return-from transport-cell-link
+      (if (and (eql row 6) (copy-link-cell-p row col))
+          (case (first *selected-link-observer*)
+            (:contour (contour-link-reading *selected-link-session* row col))
+            ((:rio :foot) (hint-link-reading *selected-link-session* col)))
+          (values nil nil "cell outside the hyperlink observation"))))
   (if (and (native-link-observer-p) (selected-link-transport-p transport) (= row 6) (<= 1 col 80))
       (multiple-value-bind (grid links problem) (native-link-reading *selected-link-session* t)
         (if (and grid (eq :ghostty (first *selected-link-observer*)) (equal " " (grid-cell grid row col)))

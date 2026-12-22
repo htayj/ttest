@@ -320,6 +320,146 @@
       (let ((cell (list (1+ (floor i 80)) (1+ (mod i 80)))))
         (setf (svref tiles i) (pixel-image-rgba (cell-window-pixels image (glyph-cell-window cell) size)))))))
 
+;; Rio 0.5.28 sorts OSC 8 spans in row order and gives each a label
+;; (HintState::update_matches, generate_labels). A label replaces the
+;; first glyph. The rest of the span has a different background.
+;; Derive both colours from the fresh 16-cell control in this frame.
+(defun rio-hint-shape (plain hints)
+  (let* ((control (+ (* 23 80) 63)) (test (* 5 80))
+         (start (subseq (svref hints control) 0 4))
+         (body (subseq (svref hints (1+ control)) 0 4)))
+    (labels ((visible (tile)
+               (loop for p from 0 below (length tile) by 4
+                     thereis (not (rgba-at-equal-p tile #(0 0 0 255) p 0))))
+             (background (tile color)
+               (and (rgba-at-equal-p tile color 0 0)
+                    (rgba-at-equal-p tile color (- (length tile) 4) 0)
+                    (>= (loop for p from 0 below (length tile) by 4
+                              count (rgba-at-equal-p tile color p 0))
+                        (ceiling (length tile) 16))))
+             (kind (i)
+               (let ((a (svref plain i)) (b (svref hints i)))
+                 (cond ((equalp a b) nil)
+                       ((and (visible a) (background b start)) :start)
+                       ((and (visible a) (background b body)) :body)
+                       (t (grid-readback-fail "unrecognised change under Rio hints"))))))
+      (unless (and (not (equalp start body))
+                   (loop for color in (list start body)
+                         never (= (aref color 0) (aref color 1) (aref color 2)))
+                   (visible (svref plain (+ control 16)))
+                   (loop for i below 1920
+                         always (cond ((<= test i (1+ test)) t)
+                                      ((= i control) (eq (kind i) :start))
+                                      ((< control i (+ control 16)) (eq (kind i) :body))
+                                      (t (null (kind i))))))
+        (grid-readback-fail "Rio hint highlights missed the control or changed other cells"))
+      (let ((first (kind test)) (second (kind (1+ test))))
+        (when (or (eq first :body) (and (null first) (eq second :body)))
+          (grid-readback-fail "Rio hint continuation has no label"))
+        (list first second)))))
+
+;; Foot 1.28 url-mode.c:tag_cells_for_url underlines exactly the stored
+;; ranges on its URL mode snapshot. The jump labels can overlap at the
+;; left edge. Read the entire underline below them, never the label text.
+(defun foot-hint-shape (base overlay)
+  (let ((plain (pixel-image-rgba base)) (shown (pixel-image-rgba overlay))
+        (color #(205 205 0 255)) (linked (list nil nil)))
+    (unless (and (glyph-grid-image-p base '(24 80) '(10 19)) (pixel-image-size-equal-p base overlay))
+      (grid-readback-fail "wrong dimensions for Foot URL mode"))
+    ;; With the pinned font each one-letter label is 14 by 21 pixels.
+    ;; Each underline must cover all ten pixels of scan 15 in its cell.
+    (loop for y below 456 for row = (1+ (floor y 19)) do
+      (loop for x below 800 for col = (1+ (floor x 10)) for offset = (* 4 (+ x (* y 800)))
+            for same = (rgba-at-equal-p plain shown offset)
+            do (cond
+                 ((and (= (mod y 19) 15) (or (and (= row 6) (<= col 2))
+                                              (and (member row '(4 24)) (<= 64 col 79))))
+                  (let ((line (and (not same) (rgba-at-equal-p shown color offset 0))))
+                    (unless (or line (and same (= row 6))) (grid-readback-fail "missing Foot control underline"))
+                    (when (= row 6)
+                      (if (zerop (mod x 10))
+                          (setf (nth (1- col) linked) line)
+                          (unless (eq line (nth (1- col) linked))
+                            (grid-readback-fail "partial underline in Foot URL mode"))))))
+                 ((or same (pixel-in-rectangle-p x y '(615 48 14 21))
+                           (pixel-in-rectangle-p x y '(0 86 14 21))
+                           (pixel-in-rectangle-p x y '(615 428 14 21))))
+                 (t (grid-readback-fail "unexpected change outside Foot URL highlights")))))
+    linked))
+
+(defun foot-hint-addresses (shape addresses upper lower)
+  ;; urls_assign_key_combos walks the range list backwards and reuses
+  ;; a label for identical addresses. ADDRESSES is in screen order.
+  (unless (and (equal (first addresses) upper) (equal (car (last addresses)) lower)
+               (= (length addresses) (length (remove-duplicates addresses :test #'equal))))
+    (grid-readback-fail "Foot did not return both unique URL controls"))
+  (let* ((targets (butlast (rest addresses))) (count (count t shape)))
+    (unless (or (= count (length targets)) (and (= count 2) (= (length targets) 1)))
+      (grid-readback-fail "Foot URL count disagrees with the underlined cells"))
+    (if (= (length targets) 2) targets
+        (mapcar (lambda (active) (and active (first targets))) shape))))
+
+(defun hint-targets (view uri col &optional upper)
+  (let* ((session (cursor-view-session view))
+         (base (cursor-view-snapshot view :before-hints))
+         (overlay nil) (shape nil) (targets nil))
+    (unless (pixel-image-nonblank-p (cell-window-pixels base (glyph-cell-window (list 6 col))
+                                                       (cursor-view-size view)) '(0 0 0 255))
+      (grid-readback-fail "no character in the requested cell"))
+    ;; Reopen hints for each choice, checking all pixels both while
+    ;; they are shown and after the selection clears.
+    (loop for key in (if upper '(:a :b :c :d) '(:a :b :c)) for index from 0 do
+      (read-link-key session :f8)
+      (let ((open t))
+        (unwind-protect
+             (let ((shown (cursor-view-snapshot view :link-hints)))
+               (if overlay
+                   (unless (pixel-images-equal-p shown overlay)
+                     (grid-readback-fail "hint positions changed between copies"))
+                   (setf overlay shown
+                         shape (if upper (foot-hint-shape base shown)
+                                   (rio-hint-shape (cursor-tiles base (cursor-view-size view))
+                                                   (cursor-tiles shown (cursor-view-size view))))))
+               (setf open nil)
+               (push (read-link-key session key) targets))
+          (when open (read-link-key session :escape))))
+      (unless (pixel-images-equal-p base (cursor-view-snapshot view :after-hints))
+        (grid-readback-fail "screen did not return after copying the address"))
+      (when (if upper (equal (first targets) upper) (= index (count :start shape))) (return)))
+    (when upper
+      (let ((addresses (foot-hint-addresses shape targets upper uri)))
+        (session-observe-io session :control :data
+                            (list :foot-hints :underlined shape :addresses (reverse targets)) nil)
+        (return-from hint-targets addresses)))
+    (unless (and (equal (first targets) uri) (not (member uri (rest targets) :test #'equal)))
+      (grid-readback-fail "Rio did not copy the fresh control at the final label"))
+    (session-observe-io session :control :data
+                        (list :rio-hints :spans shape :addresses (reverse targets)) nil)
+    (let ((remaining (reverse (rest targets))) (current nil))
+      (loop for kind in shape collect
+        (setf current (case kind (:start (pop remaining)) (:body current)))))))
+
+(defun hint-link-reading (session col)
+  (let* ((nonce (print-nonce)) (uri (concatenate 'string "https://example.invalid/" nonce))
+         (second (and (eq :foot (first *selected-link-observer*)) (print-nonce)))
+         (upper (and second (concatenate 'string "https://example.invalid/" second))))
+    (unless (and *link-hint-view* (eq session (cursor-view-session *link-hint-view*)))
+      (return-from hint-link-reading (values nil nil "no calibrated hint display")))
+    (handler-case
+        (multiple-value-prog1
+            (unwind-protect
+                 (progn
+                   (draw-link-marker session nonce uri)
+                   (when upper (draw-link-marker session second upper 4))
+                   (session-send session '(:esc "7") '(:csi "23;1" #\H))
+                   (unwind-protect
+                        (values (nth (1- col) (hint-targets *link-hint-view* uri col upper)) t nil)
+                     (session-send session '(:esc "8"))))
+              (when upper (clear-link-marker session 4))
+              (clear-link-marker session))
+          (native-absolute-fence session))
+      (grid-readback-error (condition) (values nil nil (grid-readback-error-message condition))))))
+
 ;; On the flat VT100 the character in the cursor cell alternates
 ;; between normal and reverse video. Check the exact two phases on
 ;; a space or the chart's A. No CPR or expected location enters here.
