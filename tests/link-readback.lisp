@@ -2077,7 +2077,7 @@
     (labels ((samples (phase)
                (let ((image (cursor-test-image phase)))
                  (when (member phase '(:space :letter))
-                   (loop for (row . text) in t::*rio-tab-rows* do
+                   (loop for (row . text) in t::*rio-neighbour-rows* do
                      (loop for c across text for col from 0
                            for prev = (and (plusp col) (char text (1- col)))
                            do (setf (aref (t::pixel-image-rgba image) (* 4 (+ (* 80 (1- row)) col)))
@@ -2092,6 +2092,11 @@
         (loop for i from 0 for code in '(82 202 119 201)
               do (setf (aref (svref tiles i) 0) code))
         (is equal '(7 4) (t::cursor-view-position tiles ref pairs))
+        ;; The examples contain words such as "Row" in ordinary prose,
+        ;; independently of tab selection. Never carry ink across a line.
+        (setf (aref (svref tiles 79) 0) 119)
+        (is equal '(7 4) (t::cursor-view-position tiles ref pairs))
+        (setf (aref (svref tiles 79) 0) 32)
         (is equal "Row" (t::grid-row-text (t::align-tab-selection (format nil "Row~23%") tiles ref) 1))
         (setf (aref (svref tiles 0) 0) 65)
         (fail (t::cursor-view-position tiles ref pairs) t::grid-readback-error)

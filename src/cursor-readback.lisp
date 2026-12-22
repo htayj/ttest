@@ -3,7 +3,7 @@
 ;; The position report under DECOM is relative to a scrolling region.
 ;; The cursor image can independently establish an absolute position
 ;; on a calibrated screen without writing to that screen.
-(defstruct cursor-view session case-id size crop epoch reference problem frames (serial 0) firmware-p patterns tab-adapter tab-pairs
+(defstruct cursor-view session case-id size crop epoch reference problem frames (serial 0) firmware-p patterns tab-adapter neighbours
             printer-letters origin-letters)
 (defvar *cursor-view* nil)
 (defvar *screen-origin* nil)
@@ -246,6 +246,8 @@
                (not (transport-grid (session-transport session))))
       (make-cursor-view :session session :case-id (ttest-case-id case)
                         :size size :crop crop :firmware-p firmware :tab-adapter tabs :printer-letters printer
+                        :neighbours (when (and (eq terminal :rio) (or tabs (and screen-origin (demo-case-p case))))
+                                      (make-hash-table :test #'equal))
                         :origin-letters (and screen-origin (demo-case-p case) ".")
                         :epoch (session-geometry-epoch session)))))
 
@@ -339,7 +341,7 @@
                           (cursor-view-patterns view))
       (cursor-view-snapshot view phase)))
 
-(defparameter *rio-tab-rows*
+(defparameter *rio-neighbour-rows*
   ;; On the pinned Rio renderer R and w can draw into the first pixel
   ;; column of the following cell. Show each ASCII character in each
   ;; context, separated by a blank. Leave row 12 for the fresh marker.
@@ -361,7 +363,7 @@
          (blank-cursor (svref space blank-index)) (letter-cursor (svref marked letter-index)))
     (dotimes (i 1920)
       (let* ((row (1+ (floor i 80))) (col (mod i 80))
-             (joined (and pairs (cdr (assoc row *rio-tab-rows*))))
+             (joined (and pairs (cdr (assoc row *rio-neighbour-rows*))))
              (text (or joined (case row (4 (first *printable-ascii-rows*)) (5 (second *printable-ascii-rows*))
                                         (12 nonce) (t ""))))
              (char (cond ((= i letter-index) #\A) ((< col (length text)) (char text col)) (t #\Space)))
@@ -419,7 +421,7 @@
                  (grid-readback-fail "cursor images disagree across the grid check"))
                (setf tiles (cursor-tiles after (cursor-view-size view)))
                (when decode (setf tiles (funcall decode tiles (cursor-view-reference view))))
-               (cursor-view-position tiles (cursor-view-reference view) (cursor-view-tab-pairs view))))))
+               (cursor-view-position tiles (cursor-view-reference view) (cursor-view-neighbours view))))))
       (session-observe-io (cursor-view-session view) :control :data
                           (list :cursor-grid :read :position position :reason problem) nil)
       (values position problem tiles))))
@@ -536,7 +538,7 @@
 
 (defun calibrate-cursor-view (view)
   (let ((session (cursor-view-session view)) (nonce (print-nonce)) (space nil) (marked nil) (samples nil)
-        (pairs (when (eq :rio (cursor-view-tab-adapter view)) (make-hash-table :test #'equal))))
+        (pairs (cursor-view-neighbours view)))
     (flet ((tiles (phase) (cursor-tiles (cursor-view-image view phase) (cursor-view-size view))))
       (multiple-value-bind (reference reason)
           (call-with-native-readback
@@ -549,7 +551,7 @@
                                   '(:csi "4;1" #\H) (list :text (first *printable-ascii-rows*))
                                   '(:csi "5;1" #\H) (list :text (second *printable-ascii-rows*)))
                     (when pairs
-                      (loop for (row . text) in *rio-tab-rows* do
+                      (loop for (row . text) in *rio-neighbour-rows* do
                         (session-send session (list :csi (format nil "~D;1" row) #\H) (list :text text))))
                     (session-send session '(:csi "12;1" #\H) (list :text nonce)
                                   '(:csi "19;41" #\H) '(:text "A") '(:csi "23;2" #\H))
@@ -569,8 +571,7 @@
                (session-send session '(:csi "2" #\J) '(:csi "1;1" #\H)))
              (printer-cursor-reference
               (cursor-view-reference-tiles space marked (tiles :cleared) nonce pairs) space samples)))
-        (setf (cursor-view-reference view) reference (cursor-view-problem view) reason
-              (cursor-view-tab-pairs view) (and reference pairs))
+        (setf (cursor-view-reference view) reference (cursor-view-problem view) reason)
         (session-observe-io session :control :data
                             (list :cursor-grid :calibration :challenge nonce
                                   :status (if reference :calibrated :uncalibrated) :reason reason) nil)))))
