@@ -2057,7 +2057,7 @@
   ;; A before-picture may only split an exact send at a form boundary.
   ;; The letter control instead runs after the entire authored scene.
   (when (and (getf e2e :source-hash) (appearance-control-policy-p environment config))
-    (let* ((compare (member (getf environment :terminal) '(:vt100 :common-term :contour)))
+    (let* ((compare (member (getf environment :terminal) '(:vt100 :common-term :contour :wezterm)))
            (width (or compare
                      (and (eq :xterm (getf environment :terminal))
                           (equal "xterm-412" (getf environment :version))))))

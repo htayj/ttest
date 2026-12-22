@@ -167,6 +167,52 @@
              (setf (aref (t::pixel-image-rgba enlarged) 3) 0)
              (false (read-frame enlarged)))))
 
+(define-test doubled-glyph-bearings
+  :parent appearance
+  (let* ((env (list :terminal :wezterm :version "wezterm-0-unstable-2026-11-08"
+                    :package-store t::*wezterm-store* :cell-size '(10 19) :geometry '(24 80)
+                    :render-profile :m3-static :scale 1))
+         (policy '(:terminal :wezterm :terminal-flags (:cursor :steady) :render-profile :m3-static
+                   :foreground "ffffff" :background "000000")))
+    (is eq :fixed-bearing (t::appearance-letter-profile env policy))
+    (dolist (change '((:package-store "/other") (:terminal :kitty) (:scale 2) (:geometry (24 132))
+                      (:version "unverified") (:cell-size (10 20)) (:render-profile :m4-glyph)))
+      (false (t::appearance-letter-profile (append change env) policy)))
+    (false (t::appearance-letter-profile env (list* :background "111111" policy)))
+    (false (t::appearance-letter-profile env (list* :terminal-flags nil policy)))
+    (dolist (id '("dec-vt100/rendering/decswl-draws-single-width-again#demo"
+                  "dec-vt100/rendering/erase-draws-single-width-again#demo"))
+      (true (member :letters (t::selected-appearance-control id env policy '(:source-hash "paired"))))))
+  (loop for test in (subseq t::*appearance-tests* 0 2)
+        for kind in '(:bitmap-double-width :bitmap-double-size)
+        for sy in '(1 2)
+        for enlarged = (appearance-fixture test t)
+        do
+           ;; Each control glyph is a distinct dot. For each enlarged
+           ;; dot keep the same number of blank columns on the left.
+           (loop for col from 1 to 8
+                 for left = (mod col 4)
+                 for start = (* 8 (1- col))
+                 for y = (* sy (mod (floor col 4) 4))
+                 do (dotimes (dy sy)
+                      (dotimes (dx 8)
+                        (glyph-test-dot enlarged '(8 1) (+ start dx) (+ y dy)
+                                        (if (<= left dx (1+ left)) *glyph-test-foreground*
+                                            *glyph-test-background*)))))
+           (flet ((measure (frame) (t::appearance-reading test frame '(4 4) nil :fixed-bearing)))
+             (is eq kind (measure enlarged))
+             (is eq :pass (first (t::appearance-verdict test (measure enlarged))))
+             (false (t::appearance-reading test enlarged '(4 4)))
+             (is eq :single (measure (appearance-fixture test)))
+             (dolist (x '(0 3 7 63))
+               (glyph-test-dot enlarged '(8 1) x 0)
+               (false (measure enlarged))
+               (glyph-test-dot enlarged '(8 1) x 0 *glyph-test-background*))
+             (glyph-test-dot enlarged '(8 1) 1 0 *glyph-test-background*)
+             (false (measure enlarged))
+             (glyph-test-dot enlarged '(8 1) 3 0)
+             (false (measure enlarged)))))
+
 (define-test tall-letters-use-both-rows
   :parent appearance
   (let ((test (second t::*appearance-tests*)))

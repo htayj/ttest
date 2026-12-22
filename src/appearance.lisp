@@ -166,7 +166,7 @@
            ((:single :erase)
             (and (equal id (concatenate 'string (first test) "#demo"))
                  (appearance-reference-p result env *wide-line-control-name* :wide-line)
-                 (if (member (getf env :terminal) '(:vt100 :common-term :contour))
+                 (if (member (getf env :terminal) '(:vt100 :common-term :contour :wezterm))
                      (and (= 3 (length evidence))
                           (appearance-reference-p result env *letter-check-name* :letter-check 2))
                      (= 2 (length evidence)))))
@@ -251,6 +251,34 @@
                               always (and (row-matches-p src dst) (row-matches-p src (1+ dst)))))))
                (loop for y below h always (row-matches-p y y)))))))
 
+;; A renderer can double the glyph bitmap at its original left bearing
+;; with the space to the left of the bitmap unchanged. The normal glyph
+;; alone determines the offset. Compare every pixel, including the blank
+;; tail, without trying different alignments.
+(defun fixed-bearing-doubling-p (normal target cell-width tall background)
+  (let* ((w (pixel-image-width normal)) (h (pixel-image-height normal))
+         (a (pixel-image-rgba normal)) (b (pixel-image-rgba target))
+         (sy (if tall 2 1)) (span (* 2 cell-width)))
+    (and (plusp cell-width) (zerop (mod w cell-width))
+         (= (* 2 w) (pixel-image-width target)) (= (* sy h) (pixel-image-height target))
+         (or (not tall)
+             (multiple-value-bind (top bottom) (letter-row-span normal background)
+               (and top (< (* 2 top) h (* 2 bottom)))))
+         (loop for cell from 0 below w by cell-width
+               for left = (loop for i below cell-width
+                                unless (background-only-p normal background (list (+ cell i) 0 1 h))
+                                  return i)
+               always
+               (if left
+                   (and (or (zerop left)
+                            (background-only-p target background (list (+ (* 2 cell) (- span left)) 0 left (* sy h))))
+                        (loop for y below (* sy h)
+                              always (loop for x below (- span left)
+                                           always (rgba-at-equal-p
+                                                   a b (* 4 (+ (* (floor y sy) w) cell (floor (+ x left) 2)))
+                                                   (* 4 (+ (* 2 y w) (* 2 cell) x))))))
+                   (background-only-p target background (list (* 2 cell) 0 span (* sy h))))))))
+
 ;; FreeType draws a fresh outline for each size. These are the RGBA
 ;; fingerprints of ABCDEFGH produced from the font alone (normal, wide,
 ;; tall). The unit check regenerates all six from the pinned typeface.
@@ -265,6 +293,12 @@
 
 (defun appearance-letter-profile (env policy)
   (let ((profile (getf env :render-profile)))
+    (when (and (eq :wezterm (getf env :terminal)) (equal *wezterm-store* (getf env :package-store))
+               (equal "wezterm-0-unstable-2026-11-08" (getf env :version))
+               (equal '(10 19) (getf env :cell-size)) (equal '(24 80) (getf env :geometry))
+               (eql 1 (getf env :scale)) (steady-appearance-policy-p env policy)
+               (equal "ffffff" (getf policy :foreground)) (equal "000000" (getf policy :background)))
+      (return-from appearance-letter-profile :fixed-bearing))
     (when (and (member profile '(:m3-static :m4-glyph))
                (eq :xterm (getf env :terminal)) (equal "xterm-412" (getf env :version))
                (equal '(10 19) (getf env :cell-size))
@@ -344,6 +378,9 @@
           (cond ((exact-doubling-p letters target tall background)
                  (unless normal (if tall :double-size :double-width)))
                 (normal :single)
+                ((and (eq profile :fixed-bearing)
+                      (fixed-bearing-doubling-p letters target (first size) tall background))
+                 (if tall :bitmap-double-size :bitmap-double-width))
                 ((and reference (equal size '(10 19))
                       (equal (pixels-fingerprint letters) (getf reference :normal))
                       (equal (pixels-fingerprint target) (getf reference (second test))))
@@ -527,8 +564,8 @@
                               (:download :hollow-box) (:reverse :reversed-colours) (:shape :block-then-underline)
                               (:hide :cursor-hidden)))
            (observed (case reading
-                       (:font-double-width :double-width)
-                       (:font-double-size :double-size)
+                       ((:bitmap-double-width :font-double-width) :double-width)
+                       ((:bitmap-double-size :font-double-size) :double-size)
                        (otherwise reading)))
            (note (ecase reading
                    (:single (if tall
@@ -536,6 +573,8 @@
                                 "Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide."))
                    (:double-width "Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.")
                    (:double-size "Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.")
+                   (:bitmap-double-width "Each letter on row 8 starts at its original distance from the left of its cell. Its pixels match row 6 exactly at twice the width.")
+                   (:bitmap-double-size "Each letter across rows 8 and 9 keeps its original left margin. Its pixels match row 6 exactly at twice the width and height.")
                    (:font-double-width "The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width on row 8.")
                    (:font-double-size "The letters match DejaVu Sans Mono pixel for pixel at normal size on row 6 and twice the width and height across rows 8 and 9.")
                    (:restored-width "Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.")
@@ -609,9 +648,9 @@
                            (not (or (getf item :repeat) (getf item :nondeterministic)))
                            (member (getf item :comparison) '(nil :not-tested)))))))
 
-(defun letter-scene-reading (test scene check size)
+(defun letter-scene-reading (test scene check size &optional profile)
   (when (and scene check (pixel-image-size-equal-p scene check))
-    (let ((reading (appearance-reading test scene size)))
+    (let ((reading (appearance-reading test scene size nil profile)))
       (when (and reading
                  (loop for window in '((:cells 1 1 15 80) (:cells 16 9 16 80) (:cells 17 1 24 80))
                        always (pixel-images-equal-p (cell-window-pixels scene window size)
@@ -621,7 +660,7 @@
                                                     (cell-window-pixels check (list :cells 16 j 16 j) size))))
         reading))))
 
-(defun letter-width-reading (test before after check size &optional demo)
+(defun letter-width-reading (test before after check size &optional demo profile)
   ;; A normal Z at column 30 occupies cells 59 and 60 if the line
   ;; stayed wide. Check the entire row against both possibilities.
   (let* ((black '(0 0 0 255))
@@ -629,7 +668,11 @@
          (end (if erase 4 3))
          (line (concatenate 'string "BIG" (make-string 26 :initial-element #\Space) "Z"))
          (rows (append (when demo (list (list 1 (fourth test)))) '((5 :target)))))
-    (flet ((band (image row start stop)
+    (flet ((doubled (normal wide)
+             (or (exact-doubling-p normal wide nil black)
+                 (and (eq :fixed-bearing profile)
+                      (fixed-bearing-doubling-p normal wide (first size) nil black))))
+           (band (image row start stop)
              (cell-window-pixels image (list :cells row start row stop) size)))
       (when (and before after check (positive-integer-list-p size 2)
                  (appearance-layout-p before size (if erase '((5 :target)) rows) black)
@@ -646,11 +689,11 @@
                  (glyph-distinguishable-p
                   (loop for (row col) in '((16 1) (16 2) (16 3) (16 4) (17 1) (17 3) (17 30))
                         collect (band check row col col)))
-                 (exact-doubling-p (band check (if erase 16 17) 1 end) (band before 5 1 (* 2 end)) nil black)
+                 (doubled (band check (if erase 16 17) 1 end) (band before 5 1 (* 2 end)))
                  (background-only-p (band before 5 (1+ (* 2 end)) 80) black))
         (let ((target (band after 5 1 80)))
           (cond ((pixel-images-equal-p (band check 17 1 80) target) :restored-width)
-                ((exact-doubling-p (band check 17 1 40) target nil black) :stayed-wide)))))))
+                ((doubled (band check 17 1 40) target) :stayed-wide)))))))
 
 (defun letter-scene-pair (test primary repeat result path)
   ;; These reader frames have no authored snapshot names or regression
@@ -668,11 +711,14 @@
       (flet ((frame (n)
                (matching-appearance-image (nth n (result-evidence result)) (nth n (result-evidence peer)) env path)))
         (let* ((firmware (eq :vt100 (getf env :terminal)))
+               (profile (and (eq :wezterm (getf env :terminal))
+                             (eq :fixed-bearing (appearance-letter-profile env (appearance-policy primary result path)))
+                             (appearance-letter-profile env (appearance-policy repeat peer path))))
                (size (if firmware '(10 10) (getf env :cell-size))))
           (flet ((sample (n) (if firmware (vt100-video-lines (frame n)) (frame n))))
             (if (letter-width-change id)
-                (letter-width-reading test (sample 0) (sample 1) (sample 2) size)
-                (letter-scene-reading test (sample 0) (sample 1) size))))))))
+                (letter-width-reading test (sample 0) (sample 1) (sample 2) size nil profile)
+                (letter-scene-reading test (sample 0) (sample 1) size profile))))))))
 
 (defun glyph-contradiction-kind (result env)
   (let ((id (result-test-id result)))
@@ -749,7 +795,7 @@
              (let ((before (sample (appearance-reference-image primary repeat result path))))
                (if (= 3 (length (result-evidence result)))
                    (letter-width-reading test before scene
-                                         (sample (appearance-reference-image primary repeat result path 2)) size t)
+                                         (sample (appearance-reference-image primary repeat result path 2)) size t profile)
                    (appearance-restored-width test before scene size profile))))
             (:download
              (or (appearance-reading test scene size level profile)
