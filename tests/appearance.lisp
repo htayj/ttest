@@ -69,6 +69,59 @@
                (loop for y from 1 to 2 do (glyph-test-dot frame (list row (+ col k)) 1 y))))
     (false (t::appearance-reading test frame '(4 4)))))
 
+(defun reversal-fixture (test level reversed)
+  (let* ((light (list level level level 255))
+         (paper (if reversed light *glyph-test-background*))
+         (ink (if reversed *glyph-test-background* light))
+         (image (t::solid-pixel-image 320 96 paper)))
+    (flet ((line (row text)
+             (loop for letter across text for col from 1
+                   unless (char= letter #\Space)
+                     do (dotimes (bit 8)
+                          (when (logbitp bit (char-code letter))
+                            (glyph-test-dot image (list row col) (mod bit 4) (floor bit 4) ink))))))
+      (line 1 (fourth test))
+      (line 6 "NORMAL COLOURS"))
+    image))
+
+(define-test reversal-needs-a-measured-palette
+  :parent appearance
+  (let ((test (find :reverse t::*appearance-tests* :key #'second)))
+    (dolist (level '(170 229 255))
+      (let ((swapped (reversal-fixture test level t))
+            (normal (reversal-fixture test level nil)))
+        (flet ((read-frame (frame &optional (value level))
+                 (t::appearance-reading test frame '(4 4) value)))
+          (is eq :reversed-colours (read-frame swapped))
+          (is eq :normal-colours (read-frame normal))
+          (is eq :pass (first (t::appearance-verdict test (read-frame swapped))))
+          (is eq :fail (first (t::appearance-verdict test (read-frame normal))))
+          (false (read-frame swapped nil))
+          (false (read-frame normal nil))
+          (false (read-frame swapped (1- level)))
+          (false (read-frame normal (1- level)))
+          (false (read-frame (glyph-test-frame '(24 80))))
+          ;; A coloured pixel, transparent ink, a gap filled in, an
+          ;; inconsistent repeated R or a stray mark rejects the scene.
+          (loop for cell in '((1 2) (1 4) (6 7) (6 3) (24 62))
+                for pixel in '((21 19 21 255) (0 0 0 1) (0 0 0 255) (0 0 0 255) (0 0 0 255))
+                for image = (reversal-fixture test level t)
+                do (glyph-test-dot image cell 3 3 pixel)
+                   (false (read-frame image))))))))
+
+(define-test measured-appearance-outranks-a-later-picture
+  :parent appearance
+  (let* ((measurement (t::make-matrix-observation :state :executed :run "a" :kind :pair
+                                                 :paired-appearance t :outcome :fail))
+         (picture (t::make-matrix-observation :state :executed :run "b" :kind :session
+                                             :outcome :visual-unconfirmed))
+         (next (t::make-matrix-observation :state :executed :run "c" :kind :pair
+                                          :paired-appearance t :outcome :pass)))
+    (true (t::matrix-prefer-observation-p measurement picture))
+    (false (t::matrix-prefer-observation-p picture measurement))
+    (true (t::matrix-prefer-observation-p next measurement))
+    (false (t::matrix-prefer-observation-p measurement next))))
+
 (defun appearance-record-fixture ()
   (let* ((test (first t::*appearance-tests*))
          (id (concatenate 'string (first test) "#scored"))

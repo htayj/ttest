@@ -1,13 +1,14 @@
 (in-package #:ttest)
 
 ;; The picture comparison against an approved baseline is a regression
-;; check. It stays separate from these measurements of a relationship
-;; between two parts of the SAME screen. Only use reciprocal, identical
+;; check. It stays separate from measurements against the same screen
+;; or its recorded display settings. Only use reciprocal, identical
 ;; cold-start captures. Never compare one subject's font with another's.
 (defparameter *appearance-tests*
   '(("dec-vt100/rendering/decdwl-doubles-glyph-width" :wide "appearance" "A line of wider letters")
     ("dec-vt100/rendering/decdhl-draws-two-halves" :tall "appearance" "Two rows make one tall line")
-    ("dec-vt220/rendering/decdld-loads-custom-glyph" :download "custom-glyph" "Drawing a small downloaded hollow box")))
+    ("dec-vt220/rendering/decdld-loads-custom-glyph" :download "custom-glyph" "Drawing a small downloaded hollow box")
+    ("dec-vt100/rendering/decscnm-reverses-screen" :reverse "appearance" "Reversing the screen colours")))
 
 (defun appearance-test (result)
   (let ((id (result-behaviour-id result)))
@@ -23,12 +24,18 @@
     (declare (ignore id snapshot))
     (let ((clear '((:csi "2" #\J) (:csi "1;1" #\H)))
           (hide '(:csi "?25" #\l)))
-      (if (eq kind :download)
+      (case kind
+        (:reverse
+         (list (apply #'wire-event :tx clear)
+               (wire-event :tx (list :text title))
+               (wire-event :tx '(:csi "6;1" #\H) '(:text "NORMAL COLOURS") '(:csi "?5" #\h) hide)))
+        (:download
           (list (wire-event :tx '(:c0 :si) '(:esc "(B") (first clear) (second clear) (list :text title)
                             '(:dcs "0;1;0;4;1;1{ @~@@@@@~/NGGGGGN")
                             '(:csi "6;1" #\H) '(:text "ASCII: !!!")
                             '(:csi "8;1" #\H) '(:text "Custom: ") '(:esc "( @") '(:text "!!!") '(:esc "(B")
-                            '(:csi "10;1" #\H) '(:text "Back to ASCII: !!!") hide))
+                            '(:csi "10;1" #\H) '(:text "Back to ASCII: !!!") hide)))
+        (otherwise
           (list (apply #'wire-event :tx clear)
                 (wire-event :tx (list :text title))
                 (apply #'wire-event :tx '(:csi "6;1" #\H) '(:text "ABCDEFGH") '(:csi "8;1" #\H)
@@ -36,7 +43,7 @@
                                  (:wide '((:esc "#6") (:text "ABCDEFGH")))
                                  (:tall '((:esc "#3") (:text "ABCDEFGH")
                                           (:csi "9;1" #\H) (:esc "#4") (:text "ABCDEFGH"))))
-                               (list hide))))))))
+                               (list hide)))))))))
 
 (defun appearance-delivery-p (test result probe)
   ;; The DA1 behind the last write must be answered before the capture.
@@ -172,12 +179,64 @@
                                             mark (cell-window-pixels image (list :cells row col row col) size)))))
         :unchanged-exclamations))))
 
-(defun appearance-reading (test image size)
+(defun appearance-grey-level (run result path)
+  ;; read-run verifies each policy file and its completion receipt. Take
+  ;; the palette from the instance that drew this scene, never a screenshot.
+  (let* ((e2e (run-e2e run))
+         (instance (find (result-test-id result) (getf e2e :instances) :test #'equal
+                         :key (lambda (item) (getf item :case))))
+         (record (find (getf instance :id) (getf e2e :semantic-configs) :test #'equal
+                       :key (lambda (item) (getf item :instance))))
+         (policy (when record
+                   (first (memo-content-forms
+                           (e2e-owned-file-under (uiop:pathname-directory-pathname path) (getf record :path))))))
+         (fg (getf policy :foreground)))
+    (when (and instance (rgb24-string-p fg) (equal "000000" (getf policy :background))
+               (equal (semantic-config-fingerprint policy) (getf (run-environment run) :semantic-config-sha256)))
+      (destructuring-bind (red green blue alpha) (glyph-rgba-color fg)
+        (declare (ignore alpha))
+        (when (and (= red green blue) (plusp red)) red)))))
+
+(defun appearance-letter-colours-p (cell level ink)
+  ;; Each letter must reach the exact ink colour. Antialiasing can use
+  ;; only opaque shades between the two configured endpoints.
+  (loop with rgba = (pixel-image-rgba cell)
+        with found = nil
+        for i from 0 below (length rgba) by 4 for red = (aref rgba i)
+        unless (and (= red (aref rgba (+ i 1)) (aref rgba (+ i 2)))
+                    (<= red level) (= 255 (aref rgba (+ i 3))))
+          return nil
+        when (= red ink) do (setf found t)
+        finally (return found)))
+
+(defun appearance-reversal (test image size background level)
+  (when (typep level '(integer 1 255))
+    (let* ((normal (equal background '(0 0 0 255)))
+           (ink (if normal level 0))
+           (lines (list (list 1 (fourth test)) '(6 "NORMAL COLOURS")))
+           (letters (make-hash-table)))
+      (when (and (or normal (equal background (list level level level 255)))
+                 (appearance-layout-p image size lines background)
+                 (loop for (row text) in lines
+                       always
+                       (loop for letter across text for col from 1
+                             for cell = (cell-window-pixels image (list :cells row col row col) size)
+                             for previous = (gethash letter letters)
+                             always (cond ((char= letter #\Space) t)
+                                          (previous (pixel-images-equal-p cell previous))
+                                          ((appearance-letter-colours-p cell level ink)
+                                           (setf (gethash letter letters) cell)))))
+                 (glyph-distinguishable-p (loop for cell being the hash-values of letters collect cell)))
+        (if normal :normal-colours :reversed-colours)))))
+
+(defun appearance-reading (test image size &optional grey-level)
   (let ((background (pixel-rgba image 0 (1- (pixel-image-height image)))))
-    (when (and (positive-integer-list-p size 2) (equal background '(0 0 0 255))
+    (when (and (positive-integer-list-p size 2)
+               (or (eq :reverse (second test)) (equal background '(0 0 0 255)))
                (loop for offset from 3 below (length (pixel-image-rgba image)) by 4
                      always (= 255 (aref (pixel-image-rgba image) offset))))
       (case (second test)
+        (:reverse (appearance-reversal test image size background grey-level))
         ((:wide :tall) (appearance-letter-size test image size background))
         (:download (appearance-download test image size background))))))
 
@@ -187,13 +246,16 @@
 (defun appearance-verdict (test reading)
   (when reading
     (let* ((tall (eq :tall (second test)))
-           (expected (ecase (second test) (:wide :double-width) (:tall :double-size) (:download :hollow-box)))
+           (expected (ecase (second test) (:wide :double-width) (:tall :double-size)
+                              (:download :hollow-box) (:reverse :reversed-colours)))
            (note (ecase reading
                    (:single (if tall
                                 "Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall."
                                 "Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide."))
                    (:double-width "Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.")
                    (:double-size "Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.")
+                   (:reversed-colours "The entire background took the configured text colour. The title and NORMAL COLOURS are black.")
+                   (:normal-colours "The background stayed black and the text kept its original colour. They should have exchanged colours.")
                    (:unchanged-exclamations "The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides."))))
       (list (if (eq reading expected) :pass :fail) (list :appearance reading) note
             :expected (list :appearance expected) :tier 4))))
@@ -203,5 +265,8 @@
     (loop for result in (run-results primary)
           for test = (appearance-test result)
           for image = (and test (appearance-pair-image test primary repeat result path))
-          for reading = (and image (appearance-reading test image (getf (run-environment primary) :cell-size)))
+          for level = (when (and image (eq :reverse (second test)))
+                        (let ((value (appearance-grey-level primary result path)))
+                          (and value (eql value (appearance-grey-level repeat result path)) value)))
+          for reading = (and image (appearance-reading test image (getf (run-environment primary) :cell-size) level))
           when reading collect (cons (result-test-id result) (appearance-verdict test reading)))))

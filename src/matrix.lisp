@@ -14,7 +14,7 @@
   (groups (make-id-table)) (pins (make-id-table)))
 
 (defstruct matrix-observation
-  standard run path kind state outcome reason required-row paired-row mode-exclusion detail)
+  standard run path kind state outcome reason required-row paired-row paired-appearance mode-exclusion detail)
 
 ;; The report can display the exact observations behind a count without
 ;; holding on to a run, its transcript or its terminal configuration.
@@ -245,6 +245,9 @@
      ;; A two-launch recording can document an early failure without
      ;; measuring every step required for a keyboard family score.
      (cond ((matrix-observation-paired-row item) 5)
+           ;; A more recent picture by itself cannot replace the
+           ;; measurement made on two independently launched instances.
+           ((matrix-observation-paired-appearance item) 4)
            ((and (matrix-observation-required-row item)
                  (eq :pair (matrix-observation-kind item))) 4)
            (t 3)))
@@ -332,6 +335,7 @@
                                  (matrix-mode-exclusion-p entry run repeat result))
             :required-row (not (null (matrix-required-row entry test)))
             :paired-row (matrix-paired-row-p entry test run repeat)
+            :paired-appearance (and (eq kind :pair) (appearance-result-p shown))
             :reason (or (matrix-skipped-grid-note shown)
                         (when (or (unobservable-result-p shown)
                                   (member (result-outcome shown) '(:needs-interaction :not-applicable
