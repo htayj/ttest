@@ -995,7 +995,17 @@
         (is equal "0123456789abcdef!" (subseq (t::grid-row-text grid 24) 63))
         (is equal "https://example.invalid/0123456789abcdef" (aref links 23 78))
         (false (aref links 23 79)))
+      (let ((trailing (format nil "<div style=\"font-family: monospace; white-space: pre;\">~5%X<a href=\"https://example.invalid/a\">B~18%~63@A</a>~A!</div>" "" marker)))
+        (multiple-value-bind (grid links) (t::parse-ghostty-link-dump trailing)
+          (is equal "XB" (t::grid-row-text grid 6))
+          (false (aref links 5 0))
+          (is equal "https://example.invalid/a" (aref links 5 1))
+          (false (aref links 23 62))
+          (is equal "https://example.invalid/0123456789abcdef" (aref links 23 63))
+          (false (aref links 23 79))))
       (dolist (cells (list "<b>A</b>" "A&amp;B" "</a>A" "<a href=\"https://example.invalid/a\">"
+                           "<a href=\"https://example.invalid/a\">A B</a>"
+                           "<a href=\"https://example.invalid/a\"> </a>"
                            "<a href=\"https://example.invalid/a\"></a>" "<a href=\"file:///\">A</a>"
                            (format nil "<a href=\"https://example.invalid/b\">~A</a>" anchor)
                            (format nil "A~%B") (string #\Escape) (make-string 81 :initial-element #\R)))
