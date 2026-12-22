@@ -391,11 +391,14 @@
     (let ((t::*delivery-mutation* :stale-target))
       (false (t::selected-appearance-control id env config e2e)))
     (with-capture-directory (directory)
-      (let* ((t::*glyph-environment* env) (t::*glyph-context* '(:subject "kitty"))
+      (let* ((t::*glyph-environment* (t::glyph-capture-environment env config))
+             (t::*glyph-context* '(:subject "kitty"))
              (t::*appearance-control* :letters)
              (result (t::run-case (capturing-session directory) case probe)))
         (is eq :unobservable (t::result-outcome result))
         (is equal test (t::letter-scene-test result))
+        (is equal ":glyph-scaled needs an integral UTF-8 m4-glyph capture profile"
+            (getf (rest (t::result-observed result)) :note))
         ;; The controller flattens the capture stem into a file name.
         ;; The fake session writes the same stem in subdirectories.
         (dolist (item (t::result-evidence result))
@@ -410,6 +413,28 @@
                 do (setf (t::result-io result) (remove item events))
                    (false (t::appearance-delivery-p test result probe t)))
           (setf (t::result-io result) events))
+        (let* ((environment (pixel-environment-fixture))
+               (source (getf e2e :source-hash))
+               (instance (list :id "a/1" :case id :environment environment :probe probe
+                               :e2e (list :source-hash source :aggregate "a" :replay 1)))
+               (run (t::make-run :id "a" :subject "kitty" :environment environment :results (list result)
+                                 :e2e (list :instances (list instance))))
+               (items (t::result-evidence result)))
+          (setf (getf environment :terminal) :kitty (getf environment :geometry) '(24 80)
+                (getf environment :crop) '(0 0 80 24)
+                (t::result-run-id result) "a" (t::result-subject result) "kitty")
+          (loop for tail on items do
+            (setf (getf (first tail) :sha256) source (getf (first tail) :pixels-sha256) source
+                  (getf (first tail) :capture) (list :settle :stable :crop '(0 0 80 24) :geometry-epoch 3
+                                                    :elapsed-ms 215 :retry-count 4)))
+          (flet ((proven () (t::letter-scene-evidence-p test run result source)))
+            (true (proven))
+            (false (t::letter-scene-evidence-p test run result (make-string 64 :initial-element #\b)))
+            (setf (t::result-evidence result) (reverse items))
+            (false (proven))
+            (setf (t::result-evidence result) items
+                  (getf (getf (second items) :capture) :geometry-epoch) 4)
+            (false (proven))))
         (setf (getf (rest (t::result-observed result)) :report-class) :gate-failed)
         (false (t::letter-scene-test result))))))
 

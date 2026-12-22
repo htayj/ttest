@@ -492,7 +492,10 @@
     (when (and record (eq kind (second test)) (eq :unobservable (result-outcome result))
                (eq :unobservable (result-conformance-outcome result))
                (not (or (result-leaked result) (result-visual result)))
-               (equal record (glyph-scaled-absent ":glyph-scaled needs a calibrated xterm profile"))
+               ;; The static renderer has no glyph environment. A glyph
+               ;; renderer can instead report a missing subject profile.
+               (or (equal record (glyph-scaled-absent ":glyph-scaled needs an integral UTF-8 m4-glyph capture profile"))
+                   (equal record (glyph-scaled-absent ":glyph-scaled needs a calibrated xterm profile")))
                (equal (result-expected result)
                       (list :glyph-scaled
                             (list :block
