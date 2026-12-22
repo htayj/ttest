@@ -2,6 +2,39 @@
 
 (define-test scorecard)
 
+(define-test unobservable-detail-evidence
+  :parent scorecard
+  (let ((result (t::make-result :subject "xterm-220" :outcome :unobservable)))
+    (flet ((explain (type note) (t::unobservable-reason-text result (list type note))))
+      (let ((text (explain :no-attribute-readback
+                           "(:route :print); screen print cannot show the attributes of the blank cell at row 3, column 3; (:route :print)")))
+        (true (search "blank cell at row 3, column 3" text))
+        (false (search ":route" text)))
+      (true (search "DECRQSS" (explain :no-attribute-readback "no route: needs one of :decrqss, :checksum")))
+      (true (search "stored text style" (explain :no-attribute-readback "no route: needs one of :checksum, :grid-attributes")))
+      (true (search "printer output" (explain :no-report-route "printer byte observation is unavailable")))
+      (true (search "link target" (explain :no-link-readback "cell hyperlink metadata is unavailable")))
+      (setf (t::result-behaviour-id result) "dec-vt220/erase/decsel-skips-protected-cells")
+      (true (search "protected against erasure" (explain :no-attribute-readback "screen print cannot show attributes on this terminal")))
+      (setf (t::result-behaviour-id result) "terminal-unicode-core/width/overwrite")
+      (true (search "accent" (explain :no-screen-readback "no route: needs one of :grid")))
+      (setf (t::result-behaviour-id result) "dec-vt102/printer/mc-four-resumes-display")
+      (true (search "EARLIER" (explain :no-screen-readback "no route: needs one of :grid, :checksum")))
+      (setf (t::result-outcome result) :visual-unconfirmed
+            (t::result-conformance result) nil
+            (t::result-behaviour-id result) "dec-vt220/rendering/dectcem-hides-cursor"
+            (t::result-test-id result) "dec-vt220/rendering/dectcem-hides-cursor#demo")
+      (true (search "before the hide request" (explain :no-approved-comparison nil)))
+      (setf (t::result-test-id result) "dec-vt100/rendering/erase-draws-single-width-again#demo")
+      (true (search "whether the row was double width" (explain :no-approved-comparison nil)))))
+  (loop for (note detail) in '((":glyph-scaled needs one of the eight UTF-8 xterm subjects" "eight UTF-8")
+                                (":glyph-scaled needs an integral UTF-8 m4-glyph capture profile" "pixels per cell")
+                                (":glyph-scaled needs controller screenshots, not a grid" "rendered display"))
+        for result = (t::make-result :outcome :unobservable :observed (cons :glyph-scaled (t::glyph-scaled-absent note)))
+        for text = (t::glyph-scaled-result-text result)
+        do (true (search detail text)) (false (search ":glyph-scaled" text))
+           (is eq :unobservable (t::result-outcome result))))
+
 (define-test escaped-input-observation-inlines
   :parent scorecard
   (dolist (observed '((:input :actual #(27 91 57 55 117))

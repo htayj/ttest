@@ -2,6 +2,18 @@
 
 (define-test "report")
 
+(define-test blocked-input-explanations
+  :parent "report"
+  (loop for (subject note part) in '(("foot" "No physical Foot key mapping for :MEDIA-REVERSE with NIL" "reverse playback")
+                                     ("foot" "Controller action capability :ESCAPE-HOLD is unavailable" "count the repeats")
+                                     ("terminal-simulator-vt100" "Controller action capability :RESIZE is unavailable" "resize")
+                                     ("terminal-simulator-vt100" "Controller action capability :PASTE-PRIMARY is unavailable" "primary selection")
+                                     ("common-term" "The owned window does not select core KeyRelease events" "key release")
+                                     ("kitty" "Kitty binds this shortcut to resetting the active terminal" "resetting"))
+        for text = (t::unconfirmed-input-text subject note)
+        do (true (search part text)) (false (search "NIL" text)))
+  (is equal "Input not confirmed." (t::unconfirmed-input-text nil nil)))
+
 (define-test matrix-open-case-links
   :parent "report"
   (let* ((row '(:subject "xterm-102" :standard "ecma-48"
