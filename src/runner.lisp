@@ -551,6 +551,12 @@
 
 (defparameter *blank-style-note* "The style chart cannot show all attributes of a blank cell.")
 
+(defun blank-style-note-p (part)
+  ;; An unsuccessful read-only :via branch includes its route name in
+  ;; the same note part as the observation that stopped it.
+  (or (equal part *blank-style-note*)
+      (equal part (format nil "~A unavailable: ~A" (route-note :grid-attributes) *blank-style-note*))))
+
 (defun expect-chart-grid (grid clauses)
   ;; A bare space cannot show whether a bold or blinking glyph would
   ;; have been drawn. Retain its character check and every other cell.

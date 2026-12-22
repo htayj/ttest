@@ -407,7 +407,8 @@
             ((and (recorded "no route: needs one of :checksum") (consp (result-expected result))
                   (eq :checksum (first (result-expected result))))
              (list :no-report-route note))
-            ((or (recorded *blank-style-note* "attribute expectations skipped: the grid backend reports no attributes"
+            ((or (some #'blank-style-note-p parts)
+                 (recorded "attribute expectations skipped: the grid backend reports no attributes"
                            "no route: needs one of :decrqss, :checksum" "no route: needs one of :checksum"
                            "no route: needs one of :checksum, :grid-attributes"
                            "the grid backend has no attributes for the requested cells")

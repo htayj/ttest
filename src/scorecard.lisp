@@ -1010,7 +1010,7 @@
                 (member "no route: needs one of :grid, :checksum" parts :test #'equal))
            "The test could not read the screen to check that EARLIER stayed in place while output went to the printer.")
           ((eq reason :no-screen-readback) "the test could not read the screen to check this")
-          ((member *blank-style-note* parts :test #'equal)
+          ((some #'blank-style-note-p parts)
            "The screen copy shows a space. Comparing pictures cannot tell whether that blank cell also carries bold or blinking text attributes.")
           ((loop for part in parts
                  when (uiop:string-prefix-p "screen print cannot show the attributes of the blank cell at " part)
