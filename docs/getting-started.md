@@ -219,6 +219,8 @@ The VT420 checksum tests can send a direct request even when startup found no ch
 
 The pinned WezTerm build identifies at level 5. Its parser has no handler for the presentation state request (DECRQPSR). A recorded request for that report with both checks answered establishes that the report is unavailable. WezTerm does have a screen checksum handler, which its default configuration disables. Both tested profiles leave that setting off.
 
+The cursor information report (DECCIR) includes flags for origin mode and a pending wrap. When a prerequisite for checking a flag fails, an isolated launch can still establish whether the terminal supplies the report. This requires an unanswered startup probe, the actual test request, and successful delivery and reset checks on a terminal below level 3 or the pinned WezTerm build. Only the missing report can be scored as unsupported. A reply leaves the flag check blocked.
+
 Two tests give a missing reply a specific meaning. A terminal that identifies at level 3 or higher and answers setting requests must send an empty report for the unknown setting `z`. Omitting that report fails the test. The synchronized output specification defines the absence of mode reporting as lack of support. This requires both an unanswered probe and a missing mode 2026 reply. In each case the terminal must answer the delivery check. A deferred answer during a screen update cannot meet this condition.
 
 The same checks apply to the original bytes in completed recordings. The results view keeps the sealed record intact and requires both halves of a pair to agree.

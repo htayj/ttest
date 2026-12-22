@@ -2766,6 +2766,57 @@
             when (equalp answer (encode-form (list :csi (format nil "?~D;~D$" number status) #\y)))
               return (absent-mode-note number status)))))
 
+(defun blocked-cursor-report-p (entry probe assumed outcome)
+  ;; Only a report *about* the state can be missing independently of
+  ;; how that state was set. Never use its absence to grade a feature
+  ;; that merely uses the report as an observer.
+  (let* ((rule (resolved-behaviour entry))
+         (test (first (resolved-tests entry)))
+         (steps (and test (ttest-case-steps test))))
+    (and (member outcome '(:fail :unsupported :deviant))
+         (member assumed '("dec-vt100/wrap/decawm-pending-wrap"
+                           "dec-vt100/cursor/cup-honours-origin-mode") :test #'equal)
+         (equal (behaviour-id rule) "dec-vt320/reports/deccir-reports-origin-and-wrap-flags")
+         (eq t (behaviour-required rule)) (eq :none (behaviour-detection rule))
+         (null (resolved-context entry)) (null (rest (resolved-tests entry)))
+         (null (getf probe :max-level)) (eq :unanswered (getf probe :decrqpsr))
+         (or *selected-wezterm-reports* (member (getf probe :level) '(1 2)))
+         (assoc :expect-cursor-report steps)
+         (not (or (ttest-case-setup test) (ttest-case-restore test)))
+         (loop for (kind . args) in steps always
+           (case kind
+             (:expect-cursor-report
+              (loop for (key value) on args by #'cddr
+                    always (and (member key '(:origin :pending-wrap :ss2 :ss3)) (member value '(t nil)))))
+             (:send (loop for form in args always
+                      (or (and (eq :text (first form)) (print-readable-text-p (second form)))
+                          (member form '((:esc "N") (:esc "O") (:csi "?7" #\h) (:csi "?6" #\h) (:csi "?6" #\l)
+                                         (:csi "5;10" #\r) (:csi "2" #\J)) :test #'equal)
+                          (and (eq :csi (first form)) (eql #\H (third form))
+                               (every (lambda (c) (or (digit-char-p c) (char= c #\;))) (second form))))))
+             (:snapshot (null args))
+             (:show-observation t))))))
+
+(defun check-blocked-cursor-report (session entry probe assumed outcome)
+  ;; Exercise the authored request on a fresh instance, including its
+  ;; ordinary reset and DA1 checks. A reply cannot prove the flag value
+  ;; when origin or pending wrap failed its prerequisite.
+  (multiple-value-bind (result after)
+      (reset-then-run-case session (first (resolved-tests entry)) probe t nil)
+    (cond ((or (result-leaked result) (eq (result-outcome result) :error)))
+          ((and (eq :unsupported (result-outcome result))
+                (equal '(:no-reply :da1) (result-observed result))
+                (eq :cursor-report (first (result-expected result))))
+           (setf (result-note result)
+                 (concatenate 'string "The prerequisite for checking the flag value did not pass. " (result-note result))))
+          (t
+           (setf (result-outcome result) :unobservable
+                 (result-conformance result) '(:outcome :unobservable :tier 1)
+                 (result-unobservable-reason result) (blocked-reason assumed outcome)
+                 (result-expected result) nil (result-observed result) nil
+                 (result-note result) (assumption-note assumed outcome))))
+    (values (list result) after)))
+
 (defun run-blocked-behaviour (session entry probe assumed outcome &key selected)
   ;; Page memory, for example, can be ruled out by DECRQM even on a
   ;; terminal whose extended cursor report lacks the page number. Never
@@ -3093,10 +3144,16 @@
            (unmet (find-if (lambda (id) (let ((outcome (gethash id outcomes)))
                                            (not (or (eq :pass outcome) (measured-without-report-p id outcome)))))
                           (behaviour-assumes behaviour)))
-           (results (if unmet
-                        (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)
-                        (run-behaviour session entry probe outcomes
-                                       (resolve-subject-version catalog subject) subject))))
+           (results (cond ((not unmet)
+                           (run-behaviour session entry probe outcomes
+                                          (resolve-subject-version catalog subject) subject))
+                          ((and (not initial-probe) (not max-level) (eql 1 (getf e2e :schema))
+                                (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
+                                (not (getf e2e :session-cases))
+                                (session-controller session)
+                                (blocked-cursor-report-p entry probe unmet (gethash unmet outcomes)))
+                           (check-blocked-cursor-report session entry probe unmet (gethash unmet outcomes)))
+                          (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
       (dolist (result results)
         (when (and *screen-origin* (not unmet) (member (result-outcome result) '(:pass :fail)))
           (setf (result-note result)
