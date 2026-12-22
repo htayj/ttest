@@ -286,6 +286,16 @@ else:
 inventory.__globals__['git'] = fake_git
 (root / 'library/large.gif').write_bytes(b'x' * (512 * 1024 + 1))
 assert inventory(root)['oversized_files'] == ['library/large.gif']
+problems = module['storage_problems']
+assert not list(problems(pinned))
+assert list(problems(inventory(root))) == [
+    'site measurement is required', 'library/large.gif exceeds the 524288 byte file limit']
+over = dict(pinned, new_media_budget_ok=False, new_unique_bytes=104857601,
+            site_budget_ok=False, site_bytes=module['SITE_BYTE_LIMIT'] + 1)
+messages = list(problems(over))
+assert len(messages) == 2 and '104857601 new media bytes' in messages[0]
+assert pinned['baseline'] in messages[0] and '104857600 byte limit' in messages[0]
+assert 'site bytes exceed' in messages[1] and 'measurement is required' not in messages[1]
 (root / 'results/link.png').symlink_to(root / 'library/b.png')
 try:
     inventory(root)
@@ -293,7 +303,7 @@ except ValueError:
     pass
 else:
     raise AssertionError('symlink accepted')
-print('evidence inventory checks passed: 17')
+print('evidence inventory checks passed: 22')
 PY
 
 python3 -IB "$root/tests/ci-compare.py" "$work"
