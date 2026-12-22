@@ -8,7 +8,9 @@
   '(("dec-vt100/rendering/decdwl-doubles-glyph-width" :wide "appearance" "A line of wider letters")
     ("dec-vt100/rendering/decdhl-draws-two-halves" :tall "appearance" "Two rows make one tall line")
     ("dec-vt220/rendering/decdld-loads-custom-glyph" :download "custom-glyph" "Drawing a small downloaded hollow box")
-    ("dec-vt100/rendering/decscnm-reverses-screen" :reverse "appearance" "Reversing the screen colours")))
+    ("dec-vt100/rendering/decscnm-reverses-screen" :reverse "appearance" "Reversing the screen colours")
+    ("dec-vt520/rendering/decscusr-selects-visible-shape" :shape ("block" "underline")
+     "A block cursor and an underline cursor")))
 
 (defun appearance-test (result)
   (let ((id (result-behaviour-id result)))
@@ -25,6 +27,10 @@
     (let ((clear '((:csi "2" #\J) (:csi "1;1" #\H)))
           (hide '(:csi "?25" #\l)))
       (case kind
+        (:shape
+         (list (apply #'wire-event :tx clear)
+               (wire-event :tx (list :text title) '(:csi "8;1" #\H) '(:text "Cursor target: [ ]")
+                           '(:csi "8;17" #\H) '(:csi "?25" #\h) '(:csi "2 " #\q))))
         (:reverse
          (list (apply #'wire-event :tx clear)
                (wire-event :tx (list :text title))
@@ -46,24 +52,30 @@
                                (list hide)))))))))
 
 (defun appearance-delivery-p (test result probe)
-  ;; The DA1 behind the last write must be answered before the capture.
-  (let* ((sends (appearance-stimulus test)) (events (case-wire-events result))
-         (later (nthcdr (length sends) events)) (da (getf probe :da1)))
-    (and (stringp da) (da1-level (first (da1-parameters probe)))
-         (every (lambda (event) (eq t (getf event :cleanup)))
-                (nthcdr (length events) (result-io result)))
-         (equalp sends (subseq events 0 (min (length sends) (length events))))
-         (equalp (first later) (wire-event :tx *da1-request*))
-         (every (lambda (event) (eq :rx (first event))) (rest later))
-         (equalp (join-octets (mapcar #'second (rest later)))
-                 (concatenate 'vector #(27 91) (map 'vector #'char-code da))))))
+  ;; Each capture needs its own answered DA1 immediately after the
+  ;; corresponding stimulus. Never let the second reply cover both.
+  (let ((events (case-wire-events result)) (da (getf probe :da1)))
+    (flet ((delivered (sends)
+             (and (loop for event in sends always (equalp event (pop events)))
+                  (equalp (pop events) (wire-event :tx *da1-request*))
+                  (equalp (join-octets (loop while (eq :rx (caar events)) collect (second (pop events))))
+                          (concatenate 'vector #(27 91) (map 'vector #'char-code da))))))
+      (and (stringp da) (da1-level (first (da1-parameters probe)))
+           (every (lambda (event) (eq t (getf event :cleanup)))
+                  (nthcdr (length events) (result-io result)))
+           (delivered (appearance-stimulus test))
+           (or (not (eq :shape (second test))) (delivered (list (wire-event :tx '(:csi "4 " #\q)))))
+           (null events)))))
 
-(defun appearance-evidence-p (test run result other item)
+(defun appearance-evidence-p (test run result other item &optional (index 0))
   (let* ((id (result-test-id result)) (receipt (getf item :repeat))
          (capture (getf item :capture)) (env (run-environment run))
          (instance (find id (getf (run-e2e run) :instances) :test #'equal :key (lambda (i) (getf i :case))))
          (peer (find id (getf (run-e2e other) :instances) :test #'equal :key (lambda (i) (getf i :case))))
-         (source (getf receipt :source-hash)))
+         (source (getf receipt :source-hash))
+         (names (if (listp (third test)) (third test) (list (third test))))
+         (name (nth index names))
+         (evidence (result-evidence result)))
     (and (eq :tty (run-backend run)) (equal env (getf instance :environment))
          (member (getf env :render-profile) '(:m3-static :m4-glyph))
          (equal (getf env :geometry) '(24 80)) (environment-pixels-p env)
@@ -71,12 +83,18 @@
          (eq result (pinned-run-result run (list :id id :behaviour (first test) :source-hash source)))
          (equal test (appearance-test result))
          (let ((visual (result-visual result)))
-           (and (= 2 (length visual)) (eq :rgba-exact (getf (first visual) :method))
-                (every (lambda (v)
-                         (and (equal (third test) (getf v :snapshot))
-                              (eq :visual-unconfirmed (getf v :outcome)))) visual)))
+           (and name (= (* 2 (length names)) (length visual))
+                (loop for snapshot in names for (check frame) on visual by #'cddr
+                      always (and (eq :rgba-exact (getf check :method))
+                                  (equal snapshot (getf check :snapshot)) (equal snapshot (getf frame :snapshot))
+                                  (eq :visual-unconfirmed (getf check :outcome))
+                                  (eq :visual-unconfirmed (getf frame :outcome))))))
          (appearance-delivery-p test result (getf instance :probe))
-         (equal (list item) (result-evidence result))
+         (= (length names) (length evidence)) (eq item (nth index evidence))
+         (stringp (getf item :path))
+         (equal (pathname-name (getf item :path)) (file-name-safe (evidence-stem id name)))
+         (every (lambda (frame)
+                  (eql (getf (getf frame :capture) :geometry-epoch) (getf capture :geometry-epoch))) evidence)
          (eq :png (getf item :kind)) (eq :static (getf item :comparison))
          (eq nil (getf item :nondeterministic :absent))
          (equal (environment-fingerprint env) (getf item :environment-id))
@@ -90,21 +108,21 @@
              (not (or (member :elapsed-ms capture) (member :retry-count capture)))
              (and (>= (getf capture :elapsed-ms 0) 200) (>= (getf capture :retry-count 0) 2)))
          (eq t (getf receipt :cold-start))
-         (equal id (getf receipt :test)) (equal (third test) (getf receipt :snapshot))
+         (equal id (getf receipt :test)) (equal name (getf receipt :snapshot))
          (equal (getf peer :id) (getf receipt :instance))
          (equal (run-id other) (getf receipt :run))
          (equal (getf receipt :hash) (getf item :pixels-sha256)))))
 
-(defun appearance-pair-image (test primary repeat result path)
+(defun appearance-pair-image (test primary repeat result path &optional (index 0))
   ;; In addition to the bundle checks on read, join the two images to
   ;; the exact test, instance, pixel hash, file hash and capture crop.
   (let* ((peer (find (result-test-id result) (run-results repeat) :key #'result-test-id :test #'equal))
-         (a (first (result-evidence result)))
-         (b (and peer (first (result-evidence peer))))
+         (a (nth index (result-evidence result)))
+         (b (and peer (nth index (result-evidence peer))))
          (env (run-environment primary)))
     (when (and a b (equal (run-environment repeat) env)
-               (appearance-evidence-p test primary result repeat a)
-               (appearance-evidence-p test repeat peer primary b)
+               (appearance-evidence-p test primary result repeat a index)
+               (appearance-evidence-p test repeat peer primary b index)
                (equal (getf (getf a :repeat) :source-hash) (getf (getf b :repeat) :source-hash))
                (equal (getf a :pixels-sha256) (getf b :pixels-sha256)))
       (let* ((dir (uiop:pathname-directory-pathname path))
@@ -166,18 +184,21 @@
 (defun appearance-download (test image size background)
   ;; The defined hollow box has ink on every row between top and
   ;; bottom. Require a gap between the exclamation stroke and its dot.
-  (when (appearance-layout-p image size (list (list 1 (fourth test))
-                                               '(6 "ASCII: !!!") '(8 "Custom: !!!") '(10 "Back to ASCII: !!!"))
-                             background)
-    (let* ((mark (cell-window-pixels image '(:cells 6 8 6 8) size))
-           (rows (loop for y below (second size)
-                       unless (background-only-p mark background (list 0 y (first size) 1)) collect y)))
-      (when (and rows (> (1+ (- (car (last rows)) (first rows))) (length rows))
-                 (loop for (row start) in '((6 8) (8 9) (10 16))
-                       always (loop for col from start below (+ start 3)
-                                    always (pixel-images-equal-p
-                                            mark (cell-window-pixels image (list :cells row col row col) size)))))
-        :unchanged-exclamations))))
+  (flet ((scene (line)
+           (appearance-layout-p image size (list (list 1 (fourth test)) '(6 "ASCII: !!!")
+                                                 (list 8 line) '(10 "Back to ASCII: !!!")) background)))
+    (let ((start (cond ((scene "Custom: !!!") 9) ((scene "Custom: X!!!") 10))))
+      (when start
+        (let* ((mark (cell-window-pixels image '(:cells 6 8 6 8) size))
+               (rows (loop for y below (second size)
+                           unless (background-only-p mark background (list 0 y (first size) 1)) collect y)))
+          (when (and rows (> (1+ (- (car (last rows)) (first rows))) (length rows))
+                     (or (= start 9) (not (pixel-images-equal-p mark (cell-window-pixels image '(:cells 8 9 8 9) size))))
+                     (loop for row in '(6 8 10) for first in (list 8 start 16)
+                           always (loop for col from first below (+ first 3)
+                                        always (pixel-images-equal-p
+                                                mark (cell-window-pixels image (list :cells row col row col) size)))))
+            (if (= start 9) :unchanged-exclamations :extra-before-exclamations)))))))
 
 (defun appearance-grey-level (run result path)
   ;; read-run verifies each policy file and its completion receipt. Take
@@ -229,6 +250,46 @@
                  (glyph-distinguishable-p (loop for cell being the hash-values of letters collect cell)))
         (if normal :normal-colours :reversed-colours)))))
 
+(defun appearance-underline-p (cell ink background)
+  ;; A solid, uninterrupted bar in the bottom quarter. Some renderers
+  ;; leave the last inter-character spacing column unpainted.
+  (let* ((w (pixel-image-width cell)) (h (pixel-image-height cell))
+         (rows (loop for y below h unless (background-only-p cell background (list 0 y w 1))
+                       collect y)))
+    (when (and rows (>= (first rows) (ceiling (* 3 h) 4))
+               (= (length rows) (1+ (- (car (last rows)) (first rows)))))
+      (let ((width (if (equal background (pixel-rgba cell (1- w) (first rows))) (1- w) w))
+            ;; A half-covered top edge is possible at fractional
+            ;; thickness. Still require a full line in the block colour.
+            (edge (append (mapcar (lambda (c) (floor c 2)) (subseq ink 0 3)) '(255))))
+        (and (>= width (ceiling (* w 9) 10))
+             (loop for y in rows
+                   for band = (list 0 y width 1)
+                   always (and (or (background-only-p cell ink band)
+                                   (and (rest rows) (= y (first rows)) (background-only-p cell edge band)))
+                               (or (= width w) (equal background (pixel-rgba cell width y))))))))))
+
+(defun appearance-cursor-shape (test first-frame second-frame size)
+  (let ((background '(0 0 0 255))
+        (region '(:cells 8 17 8 17)))
+    (when (and first-frame second-frame (positive-integer-list-p size 2)
+               (pixel-image-size-equal-p first-frame second-frame)
+               (appearance-layout-p first-frame size
+                                    (list (list 1 (fourth test)) '(8 "Cursor target: [X]")) background)
+               (loop for offset from 3 below (length (pixel-image-rgba first-frame)) by 4
+                     always (= 255 (aref (pixel-image-rgba first-frame) offset)))
+               (not (pixel-images-equal-p (cell-window-pixels first-frame '(:cells 8 16 8 16) size)
+                                          (cell-window-pixels first-frame '(:cells 8 18 8 18) size))))
+      (let* ((before (cell-window-pixels first-frame region size))
+             (after (cell-window-pixels second-frame region size))
+             (ink (pixel-rgba before 0 0)))
+        ;; The first request independently witnesses a filled cursor.
+        ;; Nothing outside it may move or change colour between frames.
+        (when (and (not (equal background ink)) (background-only-p before ink)
+                   (= (differing-pixel-count first-frame second-frame) (differing-pixel-count before after)))
+          (cond ((pixel-images-equal-p before after) :still-block)
+                ((appearance-underline-p after ink background) :block-then-underline)))))))
+
 (defun appearance-reading (test image size &optional grey-level)
   (let ((background (pixel-rgba image 0 (1- (pixel-image-height image)))))
     (when (and (positive-integer-list-p size 2)
@@ -247,7 +308,7 @@
   (when reading
     (let* ((tall (eq :tall (second test)))
            (expected (ecase (second test) (:wide :double-width) (:tall :double-size)
-                              (:download :hollow-box) (:reverse :reversed-colours)))
+                              (:download :hollow-box) (:reverse :reversed-colours) (:shape :block-then-underline)))
            (note (ecase reading
                    (:single (if tall
                                 "Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall."
@@ -256,6 +317,9 @@
                    (:double-size "Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.")
                    (:reversed-colours "The entire background took the configured text colour. The title and NORMAL COLOURS are black.")
                    (:normal-colours "The background stayed black and the text kept its original colour. They should have exchanged colours.")
+                   (:block-then-underline "The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.")
+                   (:still-block "The cursor stayed a filled block between the brackets after the request for an underline. The two pictures are identical.")
+                   (:extra-before-exclamations "Four characters appeared after the Custom label. The last three match the ordinary exclamation marks above and below them pixel for pixel. The test requested three hollow boxes.")
                    (:unchanged-exclamations "The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides."))))
       (list (if (eq reading expected) :pass :fail) (list :appearance reading) note
             :expected (list :appearance expected) :tier 4))))
@@ -268,5 +332,10 @@
           for level = (when (and image (eq :reverse (second test)))
                         (let ((value (appearance-grey-level primary result path)))
                           (and value (eql value (appearance-grey-level repeat result path)) value)))
-          for reading = (and image (appearance-reading test image (getf (run-environment primary) :cell-size) level))
+          for size = (getf (run-environment primary) :cell-size)
+          for reading = (when image
+                          (if (eq :shape (second test))
+                              (appearance-cursor-shape test image (appearance-pair-image test primary repeat result path 1)
+                                                       size)
+                              (appearance-reading test image size level)))
           when reading collect (cons (result-test-id result) (appearance-verdict test reading)))))

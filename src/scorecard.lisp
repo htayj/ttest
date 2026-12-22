@@ -1744,7 +1744,7 @@
      (when (some #'appearance-result-p results)
        (let ((pass (find-if (lambda (r) (and (appearance-result-p r) (eq :pass (result-outcome r)))) results)))
          (list (list :paragraph
-                     (inlines "ttest compared the characters within each picture. Two independent launches gave identical pixels."
+                     (inlines "ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture."
                               (when pass (inlines " " (result-note pass))))))))
      (visual-regression-blocks entry)
      (when (and (eq :pass (getf entry :outcome)) (getf entry :visual)
