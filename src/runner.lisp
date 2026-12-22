@@ -1376,7 +1376,12 @@
     (let* ((candidates (remove-if-not (lambda (group) (and (not (via-group-available-p group env))
                                                            (print-substitute-group-p group env)))
                                       groups))
-           (substitute (or (find-if (lambda (group) (member :grid-attributes (route-spec-routes (first group))))
+           ;; These two erase cases have identical clauses in both
+           ;; branches. The checksum branch also requires the surviving
+           ;; B to be plain. The extended print can check that as well.
+           (substitute (or (and (eq session *xterm-space-session*) (member *xterm-space-case* '(:el :ed))
+                                (assoc :checksum candidates))
+                           (find-if (lambda (group) (member :grid-attributes (route-spec-routes (first group))))
                                     candidates)
                            (first candidates))))
       (when substitute
