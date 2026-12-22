@@ -950,6 +950,54 @@
 (defun route-diagnostic-p (part)
   (or (search "no route" part) (search "(:route " part)))
 
+(defun recorded-terminfo-tap (result)
+  ;; A row can contain many chords. Name one only when the last check
+  ;; and the controller's account of this press agree.
+  (when (terminfo-comparison-missing-p result)
+    (let* ((input (rest (result-observed result)))
+           (actions (getf input :actions))
+           (last (last (row-input-events result) 2))
+           (check (second last))
+           (tap (getf check :row-check))
+           (action (getf (first last) :action)))
+      (when (and (eq :unobservable (getf check :outcome))
+                 (equalp (getf input :actual) (getf check :actual))
+                 (consp tap) (eq :kitty-tap (first tap)) (input-expectation-p tap)
+                 (equalp actions (list (first last)))
+                 (eq :press (getf action :kind)) (eq :tap (getf action :event))
+                 (eq (second tap) (getf action :key))
+                 (equal (fourth tap) (getf action :mods))
+                 (equal (seventh tap) (getf action :locks)))
+        tap))))
+
+(defun terminfo-tap-description (tap)
+  (let* ((key (second tap))
+         (modifiers (fourth tap))
+         (names (getf (kitty-tap-reference tap nil (list :schema +keyboard-terminfo-schema+)) :terminfo))
+         (name (first names))
+         (function-key (member key '(:f1 :f2 :f3 :f4 :f5 :f6 :f7 :f8 :f9 :f10 :f11 :f12)))
+         (chord (format nil "~{~A+~}~A"
+                        (loop for mod in modifiers collect (if (eq mod :control) "Ctrl" (string-capitalize mod)))
+                        (cond (function-key (symbol-name key))
+                              ((kitty-keypad-key-p key) (format nil "keypad ~(~A~)" (subseq (symbol-name key) 3)))
+                              (t (string-capitalize (substitute #\Space #\- (symbol-name key))))))))
+    (when (and name (not (rest names)))
+      (cond ((and function-key (eq name :unlisted) (member (kitty-modifier-mask modifiers) '(3 6)))
+             (format nil "The terminfo function key names end at kf63. There is no name in that range for ~A." chord))
+            ((eq :unlisted name) (format nil "The test has no terminfo key name for ~A." chord))
+            (t (format nil "The test could not determine the expected bytes for ~A from the terminfo capability ~A."
+                       chord name))))))
+
+(defun terminfo-gap-text (result)
+  (let ((subject (result-subject result)))
+    (cond ((equal subject "ghostty-vt")
+           "The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.")
+          ((equal subject "common-term")
+           "This run did not pin a terminfo entry for the program inside common-term.")
+          (t (or (let ((tap (recorded-terminfo-tap result)))
+                   (when tap (terminfo-tap-description tap)))
+                 "The test has no terminfo reference for the recorded key.")))))
+
 (defun unobservable-reason-text (result &optional (reason-and-detail (effective-unobservable-reason result)))
   (destructuring-bind (&optional reason detail) reason-and-detail
     (case reason
@@ -963,7 +1011,7 @@
                               (t "the terminal could not report the setting this test checks")))
       (:no-link-readback "the test could not read the link attached to the cell")
       (:stimulus-undelivered "the test could not confirm delivery of the input this check needs")
-      (:no-terminfo "the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord")
+      (:no-terminfo (terminfo-gap-text result))
       (:rows-incomplete "not all required rows were checked")
       (:no-approved-comparison "The picture has not been compared with an approved picture for this terminal.")
       ((:fenced-silence :skipped-report :incomplete-timing :navigation-reference) detail)

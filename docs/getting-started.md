@@ -195,6 +195,8 @@ For normal arrow, Home, End and keypad Begin presses, the runner reads the key i
 
 Older recordings keep their original comparisons. For an entry with a known name, provider and exact file digest, the results view can use the mode switches from that same file to recheck the first press. It checks the mode setup, delivery and received bytes in both launches. A mismatch fails the case. If the first press matches but the original test stopped before later presses, the case stays inconclusive. The one-press Up demo can be complete in a single session. A recheck cannot supply missing measurements for a keyboard family.
 
+The comparison names the key and its terminfo capability when the controller and the recorded input check agree. For example, Shift+Alt+F3 maps to `kf63`, the last numbered function key. Shift+Alt+F4 has no name in that range. The test keeps the recorded bytes without assuming another terminal’s encoding. The common-term recordings have no pinned entry, and the libghostty-vt test calls the library directly without a child process.
+
 Foot uses a virtual keyboard and pointer inside the private headless compositor. An independent receiver checks the key sequence, modifier and lock states, layout switch and pointer events. The check establishes the input route. It cannot establish passive delivery of each key to Foot. On X11 the controller also verifies delivery at the receiving client.
 
 Foot generates repeated keys inside the client. The controller cannot independently count those repeats from a Wayland key press and release, so the Escape hold checks remain unavailable there. The pinned keyboard maps also lack a normal reverse playback key. Sending Rewind would exercise a different protocol code.

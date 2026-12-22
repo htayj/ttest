@@ -335,16 +335,18 @@
         (emit lock :release)))
     (nreverse events)))
 
-(defun resolve-kitty-tap (expectation origin terminfo)
+(defun kitty-tap-reference (expectation origin terminfo)
   (destructuring-bind (kind key flags modifiers &optional cursor-mode fixture locks) expectation
     (declare (ignore kind))
-    (let* ((events (kitty-tap-events key modifiers locks))
-           (cell (apply #'kitty-key-expectation events :flags flags :cursor-mode cursor-mode
-                        :origin origin :terminfo terminfo
-                        (cond ((eq fixture :second-group)
-                               (list :level :group-2 :layout-code (char-code #\z) :base-code (char-code #\y)))
-                              ((kitty-keypad-key-p key)
-                               (list :level (if (member :num-lock locks) :num-lock-on :num-lock-off))))))
-           (forms (mapcar (lambda (bytes) (cons :bytes bytes)) (getf cell :allowed))))
-      (cond ((rest forms) (cons :one-of forms))
-            (forms (first forms))))))
+    (apply #'kitty-key-expectation (kitty-tap-events key modifiers locks)
+           :flags flags :cursor-mode cursor-mode :origin origin :terminfo terminfo
+           (cond ((eq fixture :second-group)
+                  (list :level :group-2 :layout-code (char-code #\z) :base-code (char-code #\y)))
+                 ((kitty-keypad-key-p key)
+                  (list :level (if (member :num-lock locks) :num-lock-on :num-lock-off)))))))
+
+(defun resolve-kitty-tap (expectation origin terminfo)
+  (let* ((cell (kitty-tap-reference expectation origin terminfo))
+         (forms (mapcar (lambda (bytes) (cons :bytes bytes)) (getf cell :allowed))))
+    (cond ((rest forms) (cons :one-of forms))
+          (forms (first forms)))))
