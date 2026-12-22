@@ -2140,9 +2140,12 @@
                            (:expect-cursor (:rows) 1))))
              (make-origin-check :operation :restore))))))
 
+(defun exact-origin-mode-p (session probe origin)
+  (exact-control-reply session probe '(:csi "?6$" #\p)
+                       (if origin '(:csi "?6;1$" #\y) '(:csi "?6;2$" #\y))))
+
 (defun exact-origin-state-p (session probe origin narrow)
-  (and (exact-control-reply session probe '(:csi "?6$" #\p)
-                            (if origin '(:csi "?6;1$" #\y) '(:csi "?6;2$" #\y)))
+  (and (exact-origin-mode-p session probe origin)
        (exact-control-reply session probe '(:dcs "$qr")
                             (if narrow '(:dcs "1$r5;10r") '(:dcs "1$r1;24r")))))
 
@@ -2244,6 +2247,17 @@
          (exact-cursor-control-p session probe (cond ((not narrow) 24) ((eq profile :relative) 6) (t 10)) 8))))
 
 (defun check-timing-margins (session probe narrow)
+  ;; Read the mode before changing anything. Calibrate against both
+  ;; states and verify a transition back to absolute addressing. No
+  ;; reliance on DECSC retaining DECOM when DECRQM can read it directly.
+  (when (eq :answered (getf probe :decrqm))
+    (return-from check-timing-margins
+      (and (unwind-protect
+                (and (exact-origin-mode-p session probe narrow)
+                     (check-region-ends session probe *timing-margins* narrow)
+                     (exact-origin-mode-p session probe t))
+             (session-send session '(:csi "?6" #\l) '(:csi "" #\r) '(:csi "1;1" #\H)))
+           (exact-origin-mode-p session probe nil))))
   ;; Save the current origin mode before setting DECOM for the height
   ;; measurement. Then challenge the saved mode in a six-row region.
   ;; In both coordinate systems only an absolute jump can reach row 24
@@ -3893,7 +3907,9 @@
           (cond (*timing-margins-verified*
                  (setf (result-note result)
                        (join-notes (list (result-note result)
-                                         "Cursor jumps in a six-row region and on the full screen verified the margins and origin mode outside the timed interval. The separate cursor-up test failed."))))
+                                         (if (eq :answered (getf probe :decrqm))
+                                             "Mode reports and cursor jumps verified origin mode and the scrolling region outside the timed interval. The separate cursor-up test failed."
+                                             "Cursor jumps in a six-row region and on the full screen verified the margins and origin mode outside the timed interval. The separate cursor-up test failed.")))))
                 ((and (eq (result-outcome result) :unobservable)
                       (equal (result-note result) (assumption-note *cuu-margin-behaviour* :fail)))
                  (setf (result-unobservable-reason result) (blocked-reason *cuu-margin-behaviour* :fail)))))
@@ -3976,7 +3992,9 @@
                                (when (and *wrap-view* (cursor-view-reference *wrap-view*))
                                  '(:pending-wrap :screen))
                                (when (eq *vt52-address-control* :confirmed) '(:vt52-addressing :cursor))
-                               (when *timing-margins-verified* (list :reset-margins *timing-margins*))
+                               (when *timing-margins-verified*
+                                 (list :reset-margins *timing-margins* :reset-origin
+                                       (if (eq :answered (getf probe :decrqm)) :decrqm :saved)))
                                (when (and *origin-check* (origin-check-confirmed *origin-check*))
                                  (list :origin-reports (origin-check-operation *origin-check*)))
                                (when (and *scroll-check* (scroll-check-confirmed *scroll-check*))

@@ -2616,6 +2616,31 @@
                   (is equal '(nil 1 24 1 1) (list (fake-origin-mode fake) (fake-top fake) (fake-bottom fake)
                                                   (fake-row fake) (fake-col fake))))))))))))
 
+(define-test reported-timing-margins :parent runner
+  (let ((probe '(:geometry (24 80) :da1 "?6c" :decrqm :answered)))
+    (with-test-function (t::session-geometry-dimensions (constantly '(24 80)))
+      (dolist (profile '(:absolute :relative))
+        (let ((t::*timing-margins* profile) (absolute (eq profile :absolute)))
+          (flet ((session (&rest options)
+                   (apply #'make-fake-session :tmux-like absolute :chunk-size 1 :da1 "?6c" options)))
+            (false (t::calibrate-timing-margins (session) probe))
+            (false (t::calibrate-timing-margins (session :decrqm t) (list* :da1 "?1;2c" probe)))
+            (multiple-value-bind (session fake) (session :decrqm t)
+              (true (t::calibrate-timing-margins session probe))
+              ;; Each independent fault can leave a correct-looking
+              ;; home CPR. Neither may be masked by the other check.
+              (dolist (commands '(nil ((:csi "?6" #\h)) ((:csi "5;10" #\r))
+                                  ((:csi "5;10" #\r) (:csi "?6" #\h))))
+                (let ((t::*timing-margins-verified* nil))
+                  (apply #'t::session-send session commands)
+                  (is eq (if commands :unobservable :pass)
+                      (t::perform-steps session '((:send (:csi "1;1" #\H)) (:expect-cursor 1 1))
+                                        '(24 80) t nil (t::default-step-env session '(24 80) t probe)))
+                  (is eq (not commands) t::*timing-margins-verified*)
+                  (is equal '(nil 1 24 1 1)
+                      (list (fake-origin-mode fake) (fake-top fake) (fake-bottom fake)
+                            (fake-row fake) (fake-col fake))))))))))))
+
 (define-test scroll-region-control
   :parent runner
   (let* ((catalog (t::load-catalog (t::system-root)))
