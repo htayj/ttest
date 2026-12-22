@@ -1,8 +1,8 @@
 # Ghostty · st
 
-**297 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/st.card.md)
+**299 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/st.card.md)
 
-[15 failed](#tests-failed) · [11 inconclusive](#tests-inconclusive) · [297 passed](#tests-passed)
+[15 failed](#tests-failed) · [9 inconclusive](#tests-inconclusive) · [299 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -30,7 +30,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (11)
+## Inconclusive (9)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -38,8 +38,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-0e063d982596"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`demo`](_tests-1.md#c-0e063d982596) | Inconclusive · the test could not read the bytes sent to the printer | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-91e10a50d705"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`scored`](_tests-1.md#c-91e10a50d705) | Inconclusive · the test could not read the bytes sent to the printer | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
 | <a id="t-99041e4f9287"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`demo`](_tests-1.md#c-99041e4f9287) | Inconclusive · the test could not read the bytes sent to the printer | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
-| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [st](../../../results/ghostty/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [st](../../../results/ghostty/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Inconclusive · no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored. | [VT100](../../../results/ghostty/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [VT100](../../../results/ghostty/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored. | [VT100](../../../results/ghostty/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
@@ -48,7 +46,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (297)
+## Passed (299)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -156,6 +154,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-4f5440fdd47d"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`set`](_tests-1.md#c-4f5440fdd47d) | Passed | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-a0fa59fbc586"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`reset`](_tests-1.md#c-a0fa59fbc586) | Passed | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-0260f1285c35"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-0260f1285c35) | Passed | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt100-modes-decscnm-is-a-mode) |
+| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Passed | [VT520](../../../results/ghostty/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Passed | [VT520](../../../results/ghostty/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT520](../../../results/ghostty/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
@@ -350,4 +350,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-586597420c0b"></a>[Using character slot G3 for just one character](../../ecma-35/invocation/ss3-invokes-g3-for-one-character/README.md) | [`scored`](_tests-2.md#c-586597420c0b) | Passed | [ECMA-35](../../../results/ghostty/ecma-35.card.md#ecma-35-invocation-ss3-invokes-g3-for-one-character) |
 | <a id="t-befdaeccf789"></a>[Using character slot G3 for just one character](../../ecma-35/invocation/ss3-invokes-g3-for-one-character/README.md) | [`demo`](_tests-2.md#c-befdaeccf789) | Passed | [ECMA-35](../../../results/ghostty/ecma-35.card.md#ecma-35-invocation-ss3-invokes-g3-for-one-character) |
 
-317 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+319 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

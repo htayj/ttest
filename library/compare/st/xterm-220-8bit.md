@@ -1,8 +1,8 @@
 # xterm VT220 (8-bit) · st
 
-**306 of 321 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/st.card.md)
+**308 of 321 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/st.card.md)
 
-[6 failed](#tests-failed) · [9 inconclusive](#tests-inconclusive) · [306 passed](#tests-passed) · [2 not applicable](#tests-excluded)
+[6 failed](#tests-failed) · [7 inconclusive](#tests-inconclusive) · [308 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -21,12 +21,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (9)
+## Inconclusive (7)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [st](../../../results/xterm-220-8bit/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [st](../../../results/xterm-220-8bit/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Inconclusive · no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored. | [VT100](../../../results/xterm-220-8bit/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [VT100](../../../results/xterm-220-8bit/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored. | [VT100](../../../results/xterm-220-8bit/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
@@ -37,7 +35,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (306)
+## Passed (308)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -156,6 +154,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-4f5440fdd47d"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`set`](_tests-1.md#c-4f5440fdd47d) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-a0fa59fbc586"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`reset`](_tests-1.md#c-a0fa59fbc586) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-0260f1285c35"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-0260f1285c35) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt100-modes-decscnm-is-a-mode) |
+| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Passed | [VT520](../../../results/xterm-220-8bit/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Passed | [VT520](../../../results/xterm-220-8bit/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT520](../../../results/xterm-220-8bit/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
@@ -357,4 +357,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-05f7220b7f01"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`da1`](_tests-1.md#c-05f7220b7f01) | Not applicable · identity assertion is for dec-vt102; subject is configured to identify as dec-vt220 |  |
 | <a id="t-222066b05ab0"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`demo`](_tests-1.md#c-222066b05ab0) | Not applicable · identity assertion is for dec-vt102; subject is configured to identify as dec-vt220 |  |
 
-315 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+317 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

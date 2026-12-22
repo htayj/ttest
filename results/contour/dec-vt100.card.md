@@ -522,7 +522,7 @@ Screen measurements for test after-margin-clamp <img src="../media/e4/e48e474503
 
 - Test *home-of-region*: expected the terminal to report the cursor at row 1, column 1; it answered `ESC [ - 3 ; 1 R`
 - Test *after-relative-motion*: expected the terminal to report the cursor at row 3, column 4; it answered `ESC [ - 1 ; 4 R`
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *demo*: expected an answer like `ESC [ 3 ; 4 R`; it answered `ESC [ - 1 ; 4 R`
 
 3 behaviours on this card rely on this one and were not scored: [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode).
 
@@ -530,7 +530,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#demo` 🚫</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -539,7 +539,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 64249b5a39f8787b78b6fbd7dde364521f3fa51db61337602243a67b503b3c2b.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: A cursor report cannot have a negative row.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: A cursor report cannot have a negative row.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: no reply before the sentinel
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: The original demo displayed no answer because the parser discarded the negative row. The wire recording contains a malformed cursor report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>

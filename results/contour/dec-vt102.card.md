@@ -2,7 +2,7 @@
 
 Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 116 behaviours: 83 pass, 19 fail, 14 unobservable. Of the unobservable ones: 7 blocked by another check, 7 not checked yet.
+The newest results recorded outcomes for 116 behaviours: 85 pass, 19 fail, 12 unobservable. Of the unobservable ones: 7 blocked by another check, 5 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 5 verified-provisional; 71 awaiting re-verification; 17 draft.</sub>
 
@@ -87,8 +87,8 @@ This card covers 116 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
 | ✅ pass | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
 | ❌ fail | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
-| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ✅ pass | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
+| ✅ pass | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
 | ❔ not checked yet | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | ❌ fail | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
@@ -2265,7 +2265,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt100-rendering-decscnm-reverses-screen"></a>
 
-## ❔ Reversing the screen colours
+## ✅ Reversing the screen colours
 
 Screen reversal exchanges the foreground and background for the whole page. This demo draws NORMAL COLOURS and then reverses the screen.
 
@@ -2275,22 +2275,19 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 ![Reversing the screen colours on Contour in an isolated X11 window (test demo)](../media/0b/0b6e7f298293922a7d7078129bb4dbe5ab37d4eeb7bf34436f04556e81633b26.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+ttest compared the characters within each picture. Two independent launches gave identical pixels. The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
-<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#scored` incomparable, `dec-vt100/rendering/decscnm-reverses-screen#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#scored` ✅, `dec-vt100/rendering/decscnm-reverses-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T085646Z-34d2`, primary cold run of a paired acquisition, recorded 2026-12-19T08:56:46Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 472cc001fdc5fdf376e2911fd533c6faa124264b8650865f7e67af3dce73a255.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#scored`: The entire background took the configured text colour. The title and NORMAL COLOURS are black.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#demo`: The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -2300,7 +2297,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdwl-doubles-glyph-width"></a>
 
-## ❔ A line of wider letters
+## ✅ A line of wider letters
 
 The same ABCDEFGH text is drawn on two rows. The lower row uses double-width letters; its height stays unchanged.
 
@@ -2312,21 +2309,21 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **Why this could not be scored**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
 - Test *glyph*: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile; not scored.
+
+ttest compared the characters within each picture. Two independent launches gave identical pixels. Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
-<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❔</sub>
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❔</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T085646Z-34d2`, primary cold run of a paired acquisition, recorded 2026-12-19T08:56:46Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 472cc001fdc5fdf376e2911fd533c6faa124264b8650865f7e67af3dce73a255.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#scored`: Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#demo`: Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.
 - Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -2388,7 +2385,7 @@ Screen measurements for test after-margin-clamp <img src="../media/e5/e5926029f4
 
 - Test *home-of-region*: expected the terminal to report the cursor at row 1, column 1; it answered `ESC [ - 3 ; 1 R`
 - Test *after-relative-motion*: expected the terminal to report the cursor at row 3, column 4; it answered `ESC [ - 1 ; 4 R`
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *demo*: expected an answer like `ESC [ 3 ; 4 R`; it answered `ESC [ - 1 ; 4 R`
 
 3 behaviours on this card rely on this one and were not scored: [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode).
 
@@ -2396,7 +2393,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#demo` 🚫</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2405,7 +2402,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 64249b5a39f8787b78b6fbd7dde364521f3fa51db61337602243a67b503b3c2b.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: A cursor report cannot have a negative row.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: A cursor report cannot have a negative row.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: no reply before the sentinel
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: The original demo displayed no answer because the parser discarded the negative row. The wire recording contains a malformed cursor report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3575,9 +3572,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 81.4% (83/102) | 87.9% (102/116) | 116 | 83 | 19 | 0 | 0 | 14 | 0 | 0 |
+| dec-vt102 | 81.7% (85/104) | 89.7% (104/116) | 116 | 85 | 19 | 0 | 0 | 12 | 0 | 0 |
 | dec-vt102 (own) | 75% (9/12) | 75% (12/16) | 16 | 9 | 3 | 0 | 0 | 4 | 0 | 0 |
-| dec-vt100 (own) | 80.4% (37/46) | 85.2% (46/54) | 54 | 37 | 9 | 0 | 0 | 8 | 0 | 0 |
+| dec-vt100 (own) | 81.3% (39/48) | 88.9% (48/54) | 54 | 39 | 9 | 0 | 0 | 6 | 0 | 0 |
 | ecma-48 (own) | 100% (36/36) | 100% (36/36) | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (1/8, n<10) | 80% (8/10) | 10 | 1 | 7 | 0 | 0 | 2 | 0 | 0 |
 
@@ -3585,8 +3582,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 81.4% (83/102) | 87.9% (102/116) | 116 | 83 | 19 | 0 | 0 | 14 | 0 | 0 |
-| cumulative L1 | 81.4% (83/102) | 87.9% (102/116) | 116 | 83 | 19 | 0 | 0 | 14 | 0 | 0 |
+| L1 dec-vt102 | 81.7% (85/104) | 89.7% (104/116) | 116 | 85 | 19 | 0 | 0 | 12 | 0 | 0 |
+| cumulative L1 | 81.7% (85/104) | 89.7% (104/116) | 116 | 85 | 19 | 0 | 0 | 12 | 0 | 0 |
 
 ### Verified-only set
 

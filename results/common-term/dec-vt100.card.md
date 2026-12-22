@@ -2,7 +2,7 @@
 
 common-term, a Common Lisp terminal, running on a private display with its built-in Terminus bitmap font, its own colour palette and its CPU renderer. Screenshots are its own output. common-term declares no standard, so every result here is a cross-check. Asked for its primary device attributes (DA1) it answers CSI ? 1 ; 2 c, which reads as a VT100 with the Advanced Video Option; asked for its secondary device attributes (DA2) it answers CSI &gt; 1 ; 10 ; 0 c, whose first parameter xterm's table reads as a VT220-class terminal. The two replies disagree; both are shown and neither is treated as a claim. Colours are scored as common-term draws them. When asked for its colours it reports different values (it draws dark red as aa0000 but reports 800000, and draws its default text colour as aaaaaa but reports ffffff); the reported values are recorded separately as a finding. The protocol roster does not cover the full DEC or ECMA suites. The separate ECMA-48 cross-check covers cursor-position reports only. The same person owns and maintains ttest and common-term.
 
-The newest results recorded outcomes for 72 behaviours: 65 pass, 2 fail, 5 unobservable. Of the unobservable ones: 5 not checked yet.
+The newest results recorded outcomes for 72 behaviours: 68 pass, 2 fail, 2 unobservable. Of the unobservable ones: 2 not checked yet.
 
 <sub>Verification of the rules themselves: 5 verified; 8 verified-provisional; 47 awaiting re-verification; 12 draft.</sub>
 
@@ -58,9 +58,9 @@ This card covers 72 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
 | ✅ pass | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
 | ✅ pass | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
-| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ✅ pass | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
+| ✅ pass | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
+| ✅ pass | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
 | ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | ❔ not checked yet | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
@@ -1292,7 +1292,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-rendering-decscnm-reverses-screen"></a>
 
-## ❔ Reversing the screen colours
+## ✅ Reversing the screen colours
 
 Screen reversal exchanges the foreground and background for the whole page. This demo draws NORMAL COLOURS and then reverses the screen.
 
@@ -1302,22 +1302,19 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 ![Reversing the screen colours on common-term in an isolated X11 window (test demo)](../media/0d/0d5a09d676482b91f86fde46a3c861d68bd89f353e4d37d91bc8b992dff8a177.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+ttest compared the characters within each picture. Two independent launches gave identical pixels. The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
-<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#scored` incomparable, `dec-vt100/rendering/decscnm-reverses-screen#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#scored` ✅, `dec-vt100/rendering/decscnm-reverses-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T155615Z-aa14`, primary cold run of a paired acquisition, recorded 2026-12-19T15:56:15Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#scored`: The entire background took the configured text colour. The title and NORMAL COLOURS are black.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#demo`: The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -1327,7 +1324,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdwl-doubles-glyph-width"></a>
 
-## ❔ A line of wider letters
+## ✅ A line of wider letters
 
 The same ABCDEFGH text is drawn on two rows. The lower row uses double-width letters; its height stays unchanged.
 
@@ -1339,21 +1336,21 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **Why this could not be scored**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
 - Test *glyph*: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile; not scored.
+
+ttest compared the characters within each picture. Two independent launches gave identical pixels. Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
-<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❔</sub>
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❔</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T155615Z-aa14`, primary cold run of a paired acquisition, recorded 2026-12-19T15:56:15Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#scored`: Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#demo`: Row 8 repeats every pixel column of the letters on row 6 twice, with the same height.
 - Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1364,7 +1361,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdhl-draws-two-halves"></a>
 
-## ❔ Two rows make one tall line
+## ✅ Two rows make one tall line
 
 A top half and bottom half of the same letters are written on adjacent rows. Together they form letters twice the normal height and width.
 
@@ -1376,21 +1373,21 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **Why this could not be scored**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
 - Test *glyph*: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile; not scored.
+
+ttest compared the characters within each picture. Two independent launches gave identical pixels. Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
-<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#scored` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#demo` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❔</sub>
+<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#scored` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#demo` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❔</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T155615Z-aa14`, primary cold run of a paired acquisition, recorded 2026-12-19T15:56:15Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#scored`: Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#demo`: Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down.
 - Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -2192,8 +2189,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 97.0% (65/67) | 93.1% (67/72) | 72 | 65 | 2 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt100 (own) | — | — | 61 | 54 | 2 | 0 | 0 | 5 | 0 | 0 |
+| dec-vt100 | 97.1% (68/70) | 97.2% (70/72) | 72 | 68 | 2 | 0 | 0 | 2 | 0 | 0 |
+| dec-vt100 (own) | — | — | 61 | 57 | 2 | 0 | 0 | 2 | 0 | 0 |
 | ecma-48 (own) | — | — | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — | — | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 

@@ -2,7 +2,7 @@
 
 rxvt-unicode running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 83 behaviours: 52 pass, 18 fail, 13 unobservable. 35 more were measured only in part and are not counted. Of the unobservable ones: 5 blocked by another check, 8 not checked yet.
+The newest results counted 85 behaviours: 53 pass, 20 fail, 12 unobservable. 33 more were measured only in part and are not counted. Of the unobservable ones: 5 blocked by another check, 7 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 74 awaiting re-verification; 13 draft.</sub>
 
@@ -10,7 +10,7 @@ The newest results counted 83 behaviours: 52 pass, 18 fail, 13 unobservable. 35 
 
 Scope: declared claim.
 
-This card covers 83 of the 129 behaviours in [rxvt-unicode (urxvt) own extensions](../../library/made-of.md#rxvt-unicode). 35 more were measured only in part and are not counted. The remaining 11 have not been run on rxvt-unicode in an isolated X11 window for this card.
+This card covers 85 of the 129 behaviours in [rxvt-unicode (urxvt) own extensions](../../library/made-of.md#rxvt-unicode). 33 more were measured only in part and are not counted. The remaining 11 have not been run on rxvt-unicode in an isolated X11 window for this card.
 
 ## Summary
 
@@ -91,9 +91,9 @@ This card covers 83 of the 129 behaviours in [rxvt-unicode (urxvt) own extension
 | ❌ fail | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
 | ✅ pass | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working.<br>*Not all required rows were checked.* |
-| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ✅ pass | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
+| ❌ fail | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
+| ❌ fail | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
 | ❌ fail | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
 | ❌ fail | [Identifying as a VT102](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT102 answers with the code for a VT102. |
@@ -2359,7 +2359,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt100-rendering-decscnm-reverses-screen"></a>
 
-## ❔ Reversing the screen colours
+## ✅ Reversing the screen colours
 
 Screen reversal exchanges the foreground and background for the whole page. This demo draws NORMAL COLOURS and then reverses the screen.
 
@@ -2369,22 +2369,19 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 ![Reversing the screen colours on rxvt-unicode in an isolated X11 window (test scored)](../media/ab/ab59c8b777f6d3325c70de84cba4c866203a2378f42c15288fd69d4b30c5abab.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
+ttest compared the characters within each picture. Two independent launches gave identical pixels. The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
-<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#demo` incomparable, `dec-vt100/rendering/decscnm-reverses-screen#scored` incomparable</sub>
+<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#demo` ✅, `dec-vt100/rendering/decscnm-reverses-screen#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-17T093052Z-bdea`, primary cold run of a paired acquisition, recorded 2026-11-17T09:30:52Z.
 - Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5c2b9ef86acdab989c91098a1dbe5fa210ecf2a56edc123b5fec54439beaf534.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#demo`: The entire background took the configured text colour. The title and NORMAL COLOURS are black.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#scored`: The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -2394,7 +2391,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdwl-doubles-glyph-width"></a>
 
-## ❔ A line of wider letters
+## ❌ A line of wider letters
 
 The same ABCDEFGH text is drawn on two rows. The lower row uses double-width letters; its height stays unchanged.
 
@@ -2404,24 +2401,26 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 ![A line of wider letters on rxvt-unicode in an isolated X11 window (test scored)](../media/4b/4be973403903bc54423c4de79e280a7a6b071e651a70ce8472b8bc3e6bb58b4f.png)
 
-1 required case still lack a current result. This partial selection cannot establish a pass.
+1 required case still lack a current result. A measured failure already settles this rule.
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+- Test *demo*: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
+- Test *scored*: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
 
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
+ttest compared the characters within each picture. Two independent launches gave identical pixels.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
-<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` incomparable</sub>
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` ❌, `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-17T093144Z-855b`, primary cold run of a paired acquisition, recorded 2026-11-17T09:31:44Z.
 - Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5c2b9ef86acdab989c91098a1dbe5fa210ecf2a56edc123b5fec54439beaf534.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#demo`: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#scored`: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -2431,7 +2430,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdhl-draws-two-halves"></a>
 
-## ❔ Two rows make one tall line
+## ❌ Two rows make one tall line
 
 A top half and bottom half of the same letters are written on adjacent rows. Together they form letters twice the normal height and width.
 
@@ -2441,24 +2440,26 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 ![Two rows make one tall line on rxvt-unicode in an isolated X11 window (test scored)](../media/eb/ebb95608ef79340fb553dced089ecb9bb4fb0d17e4fd1a573b2e0b1c1e12b10e.png)
 
-1 required case still lack a current result. This partial selection cannot establish a pass.
+1 required case still lack a current result. A measured failure already settles this rule.
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+- Test *demo*: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
+- Test *scored*: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
 
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
+ttest compared the characters within each picture. Two independent launches gave identical pixels.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
-<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#demo` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#scored` incomparable</sub>
+<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#demo` ❌, `dec-vt100/rendering/decdhl-draws-two-halves#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-17T093235Z-a635`, primary cold run of a paired acquisition, recorded 2026-11-17T09:32:35Z.
 - Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5c2b9ef86acdab989c91098a1dbe5fa210ecf2a56edc123b5fec54439beaf534.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#demo`: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#scored`: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -3631,10 +3632,10 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| rxvt-unicode | 74.3% (52/70) | 84.3% (70/83) | 83 | 52 | 18 | 0 | 0 | 13 | 0 | 0 |
+| rxvt-unicode | 72.6% (53/73) | 85.9% (73/85) | 85 | 53 | 20 | 0 | 0 | 12 | 0 | 0 |
 | rxvt-unicode (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | 46.7% (7/15) | 93.8% (15/16) | 16 | 7 | 8 | 0 | 0 | 1 | 0 | 0 |
-| dec-vt100 (own) | 52.6% (10/19) | 73.1% (19/26) | 26 | 10 | 9 | 0 | 0 | 7 | 0 | 0 |
+| dec-vt100 (own) | 50% (11/22) | 78.6% (22/28) | 28 | 11 | 11 | 0 | 0 | 6 | 0 | 0 |
 | ecma-48 (own) | 100% (31/31) | 86.1% (31/36) | 36 | 31 | 0 | 0 | 0 | 5 | 0 | 0 |
 | dec-vt52 (own) | — (4/5, n<10) | 100% (5/5) | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
 

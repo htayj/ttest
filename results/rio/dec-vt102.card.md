@@ -2,7 +2,7 @@
 
 Rio running on a private display with a fixed font and a fresh configuration, drawn by the software Vulkan driver. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 116 behaviours: 65 pass, 24 fail, 27 unobservable. Of the unobservable ones: 10 blocked by another check, 17 not checked yet.
+The newest results recorded outcomes for 116 behaviours: 65 pass, 26 fail, 25 unobservable. Of the unobservable ones: 10 blocked by another check, 15 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 5 verified-provisional; 71 awaiting re-verification; 17 draft.</sub>
 
@@ -90,8 +90,8 @@ This card covers 116 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ❌ fail | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
 | ❌ fail | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
 | ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❌ fail | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
+| ❌ fail | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
 | ❌ fail | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
 | ❌ fail | [Identifying as a VT102](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT102 answers with the code for a VT102. |
@@ -2366,7 +2366,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdwl-doubles-glyph-width"></a>
 
-## ❔ A line of wider letters
+## ❌ A line of wider letters
 
 The same ABCDEFGH text is drawn on two rows. The lower row uses double-width letters; its height stays unchanged.
 
@@ -2376,23 +2376,28 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 ![A line of wider letters on Rio in an isolated X11 window (test demo)](../media/38/387c50b39404239c433669809a86c4cf96a5b3d85e553307742bd1617367bbf3.png)
 
+**What went wrong**
+
+- Test *scored*: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
+- Test *demo*: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
+
 **Why this could not be scored**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
 - Test *glyph*: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile; not scored.
+
+ttest compared the characters within each picture. Two independent launches gave identical pixels.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
-<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❔</sub>
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` ❌, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` ❌, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❔</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T012338Z-31f1`, primary cold run of a paired acquisition, recorded 2026-12-19T01:23:38Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
 - Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#scored`: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#demo`: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
 - Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -2403,7 +2408,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdhl-draws-two-halves"></a>
 
-## ❔ Two rows make one tall line
+## ❌ Two rows make one tall line
 
 A top half and bottom half of the same letters are written on adjacent rows. Together they form letters twice the normal height and width.
 
@@ -2413,23 +2418,28 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 ![Two rows make one tall line on Rio in an isolated X11 window (test demo)](../media/29/29519195207f42b4595f09a5c275be6e9055ad09e7152292e5b288f379dde1de.png)
 
+**What went wrong**
+
+- Test *scored*: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
+- Test *demo*: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
+
 **Why this could not be scored**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
 - Test *glyph*: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile; not scored.
+
+ttest compared the characters within each picture. Two independent launches gave identical pixels.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
-<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#scored` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#demo` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❔</sub>
+<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#scored` ❌, `dec-vt100/rendering/decdhl-draws-two-halves#demo` ❌, `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❔</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T012338Z-31f1`, primary cold run of a paired acquisition, recorded 2026-12-19T01:23:38Z.
 - Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
 - Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment de16b8099c8b1810e45cf146cc642238e25baa1d0c766995997075b81a0a2af3.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#scored`: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#demo`: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
 - Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -3642,9 +3652,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 73.0% (65/89) | 76.7% (89/116) | 116 | 65 | 24 | 0 | 0 | 27 | 0 | 0 |
+| dec-vt102 | 71.4% (65/91) | 78.4% (91/116) | 116 | 65 | 26 | 0 | 0 | 25 | 0 | 0 |
 | dec-vt102 (own) | 72.7% (8/11) | 68.8% (11/16) | 16 | 8 | 3 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt100 (own) | 66.7% (26/39) | 72.2% (39/54) | 54 | 26 | 13 | 0 | 0 | 15 | 0 | 0 |
+| dec-vt100 (own) | 63.4% (26/41) | 75.9% (41/54) | 54 | 26 | 15 | 0 | 0 | 13 | 0 | 0 |
 | ecma-48 (own) | 100% (31/31) | 86.1% (31/36) | 36 | 31 | 0 | 0 | 0 | 5 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 8 | 0 | 0 | 2 | 0 | 0 |
 
@@ -3652,8 +3662,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 73.0% (65/89) | 76.7% (89/116) | 116 | 65 | 24 | 0 | 0 | 27 | 0 | 0 |
-| cumulative L1 | 73.0% (65/89) | 76.7% (89/116) | 116 | 65 | 24 | 0 | 0 | 27 | 0 | 0 |
+| L1 dec-vt102 | 71.4% (65/91) | 78.4% (91/116) | 116 | 65 | 26 | 0 | 0 | 25 | 0 | 0 |
+| cumulative L1 | 71.4% (65/91) | 78.4% (91/116) | 116 | 65 | 26 | 0 | 0 | 25 | 0 | 0 |
 
 ### Verified-only set
 

@@ -2,7 +2,7 @@
 
 st running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 69 behaviours: 48 pass, 9 fail, 12 unobservable. 29 more were measured only in part and are not counted. Of the unobservable ones: 5 blocked by another check, 7 not checked yet.
+The newest results counted 69 behaviours: 49 pass, 9 fail, 11 unobservable. 29 more were measured only in part and are not counted. Of the unobservable ones: 5 blocked by another check, 6 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 60 awaiting re-verification; 7 draft.</sub>
 
@@ -76,7 +76,7 @@ This card covers 69 of the 109 behaviours in [st (suckless simple terminal)](../
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Erasing part of a line leaves the cursor where it is](#dec-vt100-erase-el-leaves-cursor-in-place) | A program can erase the rest of a line, the start of it, or all of it, for example to clear an old status message before writing a new one.<br>*Not all required rows were checked.* |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line.<br>*Not all required rows were checked.* |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ✅ pass | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
 | ❌ fail | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
 | ✅ pass | [Identifying as a VT102](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT102 answers with the code for a VT102. |
@@ -1868,7 +1868,7 @@ A DEC terminal can turn its whole screen to dark letters on a light background a
 
 <a id="dec-vt100-rendering-decscnm-reverses-screen"></a>
 
-## ❔ Reversing the screen colours
+## ✅ Reversing the screen colours
 
 Screen reversal exchanges the foreground and background for the whole page. This demo draws NORMAL COLOURS and then reverses the screen.
 
@@ -1878,22 +1878,19 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 ![Reversing the screen colours on st in an isolated X11 window (test scored)](../media/2b/2b1d0d0bfde76ef4b16b06c4ce7dd8ebb17335c661d45d5af17efe42306fb599.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
+ttest compared the characters within each picture. Two independent launches gave identical pixels. The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
-<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#demo` incomparable, `dec-vt100/rendering/decscnm-reverses-screen#scored` incomparable</sub>
+<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#demo` ✅, `dec-vt100/rendering/decscnm-reverses-screen#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-17T101117Z-c34f`, primary cold run of a paired acquisition, recorded 2026-11-17T10:11:17Z.
 - Terminal `st 0.9.3` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: ST; 12 pt; renderer X11 Xft; grid 24 × 80; crop 2 2 800 456; environment 4ce8c681e20ff6a6fe46b060e5d8e3517ddf93d5975be277427fc95c713a9ef7.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#demo`: The entire background took the configured text colour. The title and NORMAL COLOURS are black.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#scored`: The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -2983,10 +2980,10 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| st | 84.2% (48/57) | 82.6% (57/69) | 69 | 48 | 9 | 0 | 0 | 12 | 0 | 0 |
+| st | 84.5% (49/58) | 84.1% (58/69) | 69 | 49 | 9 | 0 | 0 | 11 | 0 | 0 |
 | st (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | 69.2% (9/13) | 100% (13/13) | 13 | 9 | 4 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt100 (own) | 61.5% (8/13) | 65% (13/20) | 20 | 8 | 5 | 0 | 0 | 7 | 0 | 0 |
+| dec-vt100 (own) | 64.3% (9/14) | 70% (14/20) | 20 | 9 | 5 | 0 | 0 | 6 | 0 | 0 |
 | ecma-48 (own) | 100% (31/31) | 86.1% (31/36) | 36 | 31 | 0 | 0 | 0 | 5 | 0 | 0 |
 
 ### Verified-only set

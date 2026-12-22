@@ -1,14 +1,14 @@
 # contour · st
 
-**284 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/st.card.md)
+**286 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/st.card.md)
 
-[19 failed](#tests-failed) · [1 unsupported](#tests-unsupported) · [11 inconclusive](#tests-inconclusive) · [8 blocked](#tests-blocked) · [284 passed](#tests-passed)
+[20 failed](#tests-failed) · [9 inconclusive](#tests-inconclusive) · [8 blocked](#tests-blocked) · [286 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (19)
+## Failed (20)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -25,6 +25,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-50089a153f38"></a>[The keypad returns to numbers](../../dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) | [`demo`](_tests-1.md#c-50089a153f38) | Failed · expected the terminal to send `1`; it sent `ESC [ F` | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) |
 | <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Failed · expected the terminal to report the cursor at row 1, column 1; it answered `ESC [ - 3 ; 1 R` | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Failed · expected the terminal to report the cursor at row 3, column 4; it answered `ESC [ - 1 ; 4 R` | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
+| <a id="t-b587dc1ca748"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`demo`](_tests-1.md#c-b587dc1ca748) | Failed · expected an answer like `ESC [ 3 ; 4 R`; it answered `ESC [ - 1 ; 4 R` | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-05f7220b7f01"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`da1`](_tests-1.md#c-05f7220b7f01) | Failed · expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 5 ; 1 ; 3 ; 4 ; 7 ; 9 ; 1 8 ; 2 1 ; 2 2 ; 2 9 ; 5 2 ; 3 1 4 c` | [st](../../../results/contour/st.card.md#dec-vt100-reports-da1-vt100-parameters) |
 | <a id="t-222066b05ab0"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`demo`](_tests-1.md#c-222066b05ab0) | Failed · expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 5 ; 1 ; 3 ; 4 ; 7 ; 9 ; 1 8 ; 2 1 ; 2 2 ; 2 9 ; 5 2 ; 3 1 4 c` | [st](../../../results/contour/st.card.md#dec-vt100-reports-da1-vt100-parameters) |
 | <a id="t-1a75f0283c6a"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`one-line`](_tests-1.md#c-1a75f0283c6a) | Failed · expected the terminal to report the cursor at row 7, column 7; it reported row 1, column 1 | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
@@ -32,17 +33,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-e09e38140aa2"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`demo`](_tests-1.md#c-e09e38140aa2) | Failed · expected the terminal to report the cursor at row 7, column 20; it reported row 1, column 1 | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
 | <a id="t-89a8b1fcf2df"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`no-stops`](_tests-1.md#c-89a8b1fcf2df) | Failed · expected the terminal to report the cursor at row 3, column 80; it reported row 3, column 9 | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-tabs-ht-stops-at-last-column) |
 
-<a id="tests-unsupported"></a>
-
-## Unsupported (1)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-b587dc1ca748"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`demo`](_tests-1.md#c-b587dc1ca748) | Unsupported · the terminal did not answer at all, so it does not support this | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
-
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (11)
+## Inconclusive (9)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -50,8 +43,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-0e063d982596"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`demo`](_tests-1.md#c-0e063d982596) | Inconclusive · the test could not read the bytes sent to the printer | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-91e10a50d705"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`scored`](_tests-1.md#c-91e10a50d705) | Inconclusive · the test could not read the bytes sent to the printer | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
 | <a id="t-99041e4f9287"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`demo`](_tests-1.md#c-99041e4f9287) | Inconclusive · the test could not read the bytes sent to the printer | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
-| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [st](../../../results/contour/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [st](../../../results/contour/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Inconclusive · no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile; not scored. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile; not scored. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
@@ -64,18 +55,18 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-489a35b4136b"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`relative-line`](_tests-1.md#c-489a35b4136b) | Blocked · Required check [Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) was unsupported | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
-| <a id="t-6930f81d6edb"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`clamped-to-region`](_tests-1.md#c-6930f81d6edb) | Blocked · Required check [Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) was unsupported | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
-| <a id="t-a5f1c0ae2ddf"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`demo`](_tests-1.md#c-a5f1c0ae2ddf) | Blocked · Required check [Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) was unsupported | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
-| <a id="t-826f449333b3"></a>[Saving and restoring origin mode](../../dec-vt100/cursor/decsc-saves-origin-mode/README.md) | [`restores-origin-mode-set`](_tests-1.md#c-826f449333b3) | Blocked · Required check [Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) was inconclusive | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-cursor-decsc-saves-origin-mode) |
-| <a id="t-a9d3d0c4a60f"></a>[Saving and restoring origin mode](../../dec-vt100/cursor/decsc-saves-origin-mode/README.md) | [`restores-origin-mode-reset`](_tests-1.md#c-a9d3d0c4a60f) | Blocked · Required check [Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) was inconclusive | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-cursor-decsc-saves-origin-mode) |
-| <a id="t-d42bb5cc9746"></a>[Saving and restoring origin mode](../../dec-vt100/cursor/decsc-saves-origin-mode/README.md) | [`demo`](_tests-1.md#c-d42bb5cc9746) | Blocked · Required check [Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) was inconclusive | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-cursor-decsc-saves-origin-mode) |
-| <a id="t-167bf4a4e1ab"></a>[Setting a scrolling region with origin mode on sends the cursor to the top of the region](../../dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md) | [`origin-mode-set`](_tests-1.md#c-167bf4a4e1ab) | Blocked · Required check [Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) was unsupported | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) |
-| <a id="t-7dd819f75aca"></a>[Setting a scrolling region with origin mode on sends the cursor to the top of the region](../../dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md) | [`demo`](_tests-1.md#c-7dd819f75aca) | Blocked · Required check [Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) was unsupported | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) |
+| <a id="t-489a35b4136b"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`relative-line`](_tests-1.md#c-489a35b4136b) | Blocked · Required check [Cursor reports inside a scrolling region (origin mode)](#t-d8e5b97d88c6) was unsupported at the time. The linked test now shows “Failed” | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
+| <a id="t-6930f81d6edb"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`clamped-to-region`](_tests-1.md#c-6930f81d6edb) | Blocked · Required check [Cursor reports inside a scrolling region (origin mode)](#t-d8e5b97d88c6) was unsupported at the time. The linked test now shows “Failed” | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
+| <a id="t-a5f1c0ae2ddf"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`demo`](_tests-1.md#c-a5f1c0ae2ddf) | Blocked · Required check [Cursor reports inside a scrolling region (origin mode)](#t-d8e5b97d88c6) was unsupported at the time. The linked test now shows “Failed” | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
+| <a id="t-826f449333b3"></a>[Saving and restoring origin mode](../../dec-vt100/cursor/decsc-saves-origin-mode/README.md) | [`restores-origin-mode-set`](_tests-1.md#c-826f449333b3) | Blocked · Required check [Cursor jumps inside a scrolling region (origin mode)](#t-489a35b4136b) was inconclusive. The linked result is from a different run | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-cursor-decsc-saves-origin-mode) |
+| <a id="t-a9d3d0c4a60f"></a>[Saving and restoring origin mode](../../dec-vt100/cursor/decsc-saves-origin-mode/README.md) | [`restores-origin-mode-reset`](_tests-1.md#c-a9d3d0c4a60f) | Blocked · Required check [Cursor jumps inside a scrolling region (origin mode)](#t-489a35b4136b) was inconclusive. The linked result is from a different run | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-cursor-decsc-saves-origin-mode) |
+| <a id="t-d42bb5cc9746"></a>[Saving and restoring origin mode](../../dec-vt100/cursor/decsc-saves-origin-mode/README.md) | [`demo`](_tests-1.md#c-d42bb5cc9746) | Blocked · Required check [Cursor jumps inside a scrolling region (origin mode)](#t-489a35b4136b) was inconclusive. The linked result is from a different run | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-cursor-decsc-saves-origin-mode) |
+| <a id="t-167bf4a4e1ab"></a>[Setting a scrolling region with origin mode on sends the cursor to the top of the region](../../dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md) | [`origin-mode-set`](_tests-1.md#c-167bf4a4e1ab) | Blocked · Required check [Cursor reports inside a scrolling region (origin mode)](#t-d8e5b97d88c6) was unsupported at the time. The linked test now shows “Failed” | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) |
+| <a id="t-7dd819f75aca"></a>[Setting a scrolling region with origin mode on sends the cursor to the top of the region](../../dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md) | [`demo`](_tests-1.md#c-7dd819f75aca) | Blocked · Required check [Cursor reports inside a scrolling region (origin mode)](#t-d8e5b97d88c6) was unsupported at the time. The linked test now shows “Failed” | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) |
 
 <a id="tests-passed"></a>
 
-## Passed (284)
+## Passed (286)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -179,6 +170,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-4f5440fdd47d"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`set`](_tests-1.md#c-4f5440fdd47d) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-a0fa59fbc586"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`reset`](_tests-1.md#c-a0fa59fbc586) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-0260f1285c35"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-0260f1285c35) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-decscnm-is-a-mode) |
+| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-832cbc6012c2"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`immediate-control`](_tests-1.md#c-832cbc6012c2) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing) |
 | <a id="t-bd0c6d75eb46"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`immediate`](_tests-1.md#c-bd0c6d75eb46) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing) |
@@ -364,4 +357,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-586597420c0b"></a>[Using character slot G3 for just one character](../../ecma-35/invocation/ss3-invokes-g3-for-one-character/README.md) | [`scored`](_tests-2.md#c-586597420c0b) | Passed | [ECMA-35](../../../results/contour/ecma-35.card.md#ecma-35-invocation-ss3-invokes-g3-for-one-character) |
 | <a id="t-befdaeccf789"></a>[Using character slot G3 for just one character](../../ecma-35/invocation/ss3-invokes-g3-for-one-character/README.md) | [`demo`](_tests-2.md#c-befdaeccf789) | Passed | [ECMA-35](../../../results/contour/ecma-35.card.md#ecma-35-invocation-ss3-invokes-g3-for-one-character) |
 
-309 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+311 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

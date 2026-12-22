@@ -1,8 +1,8 @@
 # xterm VT102 · st
 
-**303 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/st.card.md)
+**305 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/st.card.md)
 
-[12 failed](#tests-failed) · [8 inconclusive](#tests-inconclusive) · [303 passed](#tests-passed)
+[12 failed](#tests-failed) · [6 inconclusive](#tests-inconclusive) · [305 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -27,14 +27,12 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (8)
+## Inconclusive (6)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-b7b5096e0512"></a>[The British character set shows a pound sign for #](../../dec-vt100/charset/scs-uk-set-shows-pound/README.md) | [`pound`](_tests-1.md#c-b7b5096e0512) | Inconclusive · The cells match neither this terminal's £1£ nor its #1#; this needs a look (see the enlarged picture). | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-charset-scs-uk-set-shows-pound) |
 | <a id="t-c2899be65adb"></a>[The British character set shows a pound sign for #](../../dec-vt100/charset/scs-uk-set-shows-pound/README.md) | [`demo`](_tests-1.md#c-c2899be65adb) | Inconclusive · The cells match neither this terminal's £1ABC nor its #1ABC; this needs a look (see the enlarged picture). | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-charset-scs-uk-set-shows-pound) |
-| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [st](../../../results/xterm-102/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [st](../../../results/xterm-102/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-1.md#c-2a338987290e) | Inconclusive · the test could not read the screen attributes this check needs | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
@@ -42,7 +40,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (303)
+## Passed (305)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -161,6 +159,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-4f5440fdd47d"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`set`](_tests-1.md#c-4f5440fdd47d) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-a0fa59fbc586"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`reset`](_tests-1.md#c-a0fa59fbc586) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-0260f1285c35"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-0260f1285c35) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
+| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T021511Z-d238` |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T021511Z-d238` |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T021511Z-d238` |
@@ -350,4 +350,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-5b333834bc08"></a>[Switching sets does not forget what was loaded](../../ecma-35/designation/designation-survives-locking-shifts/README.md) | [`until-redesignated`](_tests-2.md#c-5b333834bc08) | Passed | ECMA-35 `2026-11-23T174714Z-2580` |
 | <a id="t-4bccaf532471"></a>[Switching sets does not forget what was loaded](../../ecma-35/designation/designation-survives-locking-shifts/README.md) | [`demo`](_tests-2.md#c-4bccaf532471) | Passed | [ECMA-35](../../../results/xterm-102/ecma-35.card.md#ecma-35-designation-designation-survives-locking-shifts) |
 
-317 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+319 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

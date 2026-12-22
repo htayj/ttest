@@ -1,8 +1,8 @@
 # xterm VT102 · urxvt
 
-**349 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/rxvt-unicode.card.md)
+**351 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/rxvt-unicode.card.md)
 
-[18 failed](#tests-failed) · [12 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [349 passed](#tests-passed)
+[18 failed](#tests-failed) · [10 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [351 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -33,14 +33,12 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (12)
+## Inconclusive (10)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-b7b5096e0512"></a>[The British character set shows a pound sign for #](../../dec-vt100/charset/scs-uk-set-shows-pound/README.md) | [`pound`](_tests-1.md#c-b7b5096e0512) | Inconclusive · The cells match neither this terminal's £1£ nor its #1#; this needs a look (see the enlarged picture). | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-charset-scs-uk-set-shows-pound) |
 | <a id="t-c2899be65adb"></a>[The British character set shows a pound sign for #](../../dec-vt100/charset/scs-uk-set-shows-pound/README.md) | [`demo`](_tests-1.md#c-c2899be65adb) | Inconclusive · The cells match neither this terminal's £1ABC nor its #1ABC; this needs a look (see the enlarged picture). | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-charset-scs-uk-set-shows-pound) |
-| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [urxvt](../../../results/xterm-102/rxvt-unicode.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [urxvt](../../../results/xterm-102/rxvt-unicode.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-475e8a8ab7a3"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`scored`](_tests-1.md#c-475e8a8ab7a3) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
 | <a id="t-ef16fc0c0bef"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`demo`](_tests-1.md#c-ef16fc0c0bef) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
 | <a id="t-86c701bef653"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`scored`](_tests-1.md#c-86c701bef653) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
@@ -56,13 +54,13 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Blocked · Required check [Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) failed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Blocked · Required check [Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) failed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Blocked · Required check [Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) failed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Blocked · Required check [Double-width lines hold half as many characters](#t-a3bad24d7565) failed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Blocked · Required check [Double-width lines hold half as many characters](#t-a3bad24d7565) failed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Blocked · Required check [Double-width lines hold half as many characters](#t-a3bad24d7565) failed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 
 <a id="tests-passed"></a>
 
-## Passed (349)
+## Passed (351)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -195,6 +193,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-0260f1285c35"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-0260f1285c35) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-a77266694b62"></a>[Switching to the older VT52 command set](../../dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md) | [`esc-a-moves-up`](_tests-1.md#c-a77266694b62) | Passed | VT100 `2026-11-21T183801Z-17b1` |
 | <a id="t-7ce16306c33a"></a>[Switching to the older VT52 command set](../../dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md) | [`demo`](_tests-1.md#c-7ce16306c33a) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-modes-decanm-reset-enters-vt52-mode) |
+| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-fc432a6c2772"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`glyph`](_tests-1.md#c-fc432a6c2772) | Passed · Counted in the scaled glyph class. The wide letters match the pinned DejaVu Sans Mono drawn twice as wide at unchanged height, pixel for pixel. This compares visible letters, not DEC hardware or how many columns the row accepts. | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
 | <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-1.md#c-cae22d2bc8ff) | Passed · Counted in the scaled glyph class. The rows together look exactly like xterm's own font (the pinned DejaVu Sans Mono) drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This shows the picture matches xterm's font enlarged; it does not show how a DEC terminal draws double-size letters, which row drew which half, or how many columns the rows accept. | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T021511Z-d238` |
@@ -416,4 +416,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-80a40aa156b7"></a>[The VT52 reverse line feed scrolls back at the top](../../dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md) | [`scrolls`](_tests-2.md#c-80a40aa156b7) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) |
 | <a id="t-ec391e6ae6be"></a>[The VT52 reverse line feed scrolls back at the top](../../dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md) | [`demo`](_tests-2.md#c-ec391e6ae6be) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) |
 
-373 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+375 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

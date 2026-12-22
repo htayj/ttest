@@ -1,8 +1,8 @@
 # xterm VT220 (8-bit) · VT100
 
-**293 of 327 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/dec-vt100.card.md)
+**295 of 327 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/dec-vt100.card.md)
 
-[12 failed](#tests-failed) · [4 unsupported](#tests-unsupported) · [15 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [293 passed](#tests-passed) · [2 not applicable](#tests-excluded)
+[12 failed](#tests-failed) · [4 unsupported](#tests-unsupported) · [13 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [295 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -38,12 +38,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (15)
+## Inconclusive (13)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [xterm (VT420)](../../../results/xterm-220-8bit/xterm-terminal.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [xterm (VT420)](../../../results/xterm-220-8bit/xterm-terminal.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-475e8a8ab7a3"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`scored`](_tests-1.md#c-475e8a8ab7a3) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
 | <a id="t-ef16fc0c0bef"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`demo`](_tests-1.md#c-ef16fc0c0bef) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
 | <a id="t-fc432a6c2772"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`glyph`](_tests-1.md#c-fc432a6c2772) | Inconclusive · no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored. | [VT100](../../../results/xterm-220-8bit/dec-vt100.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
@@ -64,13 +62,13 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Blocked · Required check [Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) failed | [VT100](../../../results/xterm-220-8bit/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Blocked · Required check [Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) failed | [VT100](../../../results/xterm-220-8bit/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Blocked · Required check [Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) failed | [VT100](../../../results/xterm-220-8bit/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Blocked · Required check [Double-width lines hold half as many characters](#t-a3bad24d7565) failed | [VT100](../../../results/xterm-220-8bit/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Blocked · Required check [Double-width lines hold half as many characters](#t-a3bad24d7565) failed | [VT100](../../../results/xterm-220-8bit/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Blocked · Required check [Double-width lines hold half as many characters](#t-a3bad24d7565) failed | [VT100](../../../results/xterm-220-8bit/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 
 <a id="tests-passed"></a>
 
-## Passed (293)
+## Passed (295)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -158,6 +156,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-0260f1285c35"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-0260f1285c35) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-a77266694b62"></a>[Switching to the older VT52 command set](../../dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md) | [`esc-a-moves-up`](_tests-1.md#c-a77266694b62) | Passed | VT220 `2026-11-21T221141Z-bace` |
 | <a id="t-7ce16306c33a"></a>[Switching to the older VT52 command set](../../dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md) | [`demo`](_tests-1.md#c-7ce16306c33a) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt100-modes-decanm-reset-enters-vt52-mode) |
+| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Passed | [VT520](../../../results/xterm-220-8bit/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Passed | [VT520](../../../results/xterm-220-8bit/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT520](../../../results/xterm-220-8bit/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
