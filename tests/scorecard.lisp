@@ -625,6 +625,12 @@
         (false (search "prints its screen" plain))
         (false (search "private print file" plain))
         (false (search "cannot read characters above code 255" plain)))
+      (let ((controls (markdown-with :origin-reports :reset :reset-margins :relative :reset-origin :decrqm
+                                     :print-spaces :el :scroll-region :invalid :tty-columns 80
+                                     :cursor-placement :screen :vt52-addressing :cursor)))
+        (dolist (label '("both origin mode" "Mode reports and jumps" "previously printed cell"
+                         "invalid region" "same column count" "Markers in the test window" "Three VT52 cursor jumps"))
+          (true (search label controls))))
       (let ((printed (markdown-with :decrqcra :unanswered
                                     :print '(:calibrated :format :attributed
                                              :attributes (:bold :underline :blink :reverse :invisible)
