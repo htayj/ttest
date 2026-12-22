@@ -298,22 +298,47 @@
     (values (missing-route-outcome (list route) env)
             (no-route-note (list route)))))
 
+(defun read-origin-screen (session)
+  (cond ((and *cursor-view* (eq session (cursor-view-session *cursor-view*)))
+         (cursor-screen-reading *cursor-view*))
+        ((typep (session-transport session) 'tmux-pane-mixin)
+         (session-read-grid session))
+        (t (values nil "No independent screen coordinates"))))
+
+(defun expect-screen-position (session row col)
+  ;; A region-relative cursor assertion denotes a particular physical
+  ;; cell. Measure that cell without asking the broken position reporter.
+  (destructuring-bind (top left) *screen-origin*
+    (let ((target (list (+ top row -1) (+ left col -1))))
+      (multiple-value-bind (grid problem) (read-origin-screen session)
+        (let ((position (and grid (grid-cursor grid))))
+          (cond ((or problem (not position))
+                 (values :unobservable nil (cons :cursor target)
+                         (or problem "The screen reader could not locate the cursor")))
+                ((equal position target)
+                 ;; :show-observation in the example uses the relative pair.
+                 (values :pass (list :cursor row col) (list :cursor row col) nil 2))
+                (t (values :fail (list :grid (cons :cursor position))
+                           (list :grid (cons :cursor target)) "The cursor was in a different screen cell" 2))))))))
+
 (defun expect-cursor (session arguments geometry)
   (unless (= 2 (length arguments))
     (step-fail ":expect-cursor takes ROW and COL, not ~S" arguments))
   (let ((row (resolve-position (first arguments) geometry))
         (col (resolve-position (second arguments) geometry)))
-    (if (not (and row col))
-        (values :unobservable nil (list :cursor (first arguments) (second arguments))
-                "the probe found no geometry to resolve the expected position")
-        (let ((expected (list :cursor row col)))
-          (multiple-value-bind (actual-row actual-col) (session-cpr session)
-            (cond ((null actual-row)
-                   (values :unobservable nil expected "no CPR reply"))
-                  ((and (= row actual-row) (= col actual-col))
-                   (values :pass expected expected))
-                  (t
-                   (values :fail (list :cursor actual-row actual-col) expected))))))))
+    (cond ((not (and row col))
+           (values :unobservable nil (list :cursor (first arguments) (second arguments))
+                   "the probe found no geometry to resolve the expected position"))
+          ((consp *screen-origin*) (expect-screen-position session row col))
+          (t
+           (let ((expected (list :cursor row col)))
+             (multiple-value-bind (actual-row actual-col) (session-cpr session)
+               (cond ((null actual-row)
+                      (values :unobservable nil expected "no CPR reply"))
+                     ((and (= row actual-row) (= col actual-col))
+                      (values :pass expected expected))
+                     (t
+                      (values :fail (list :cursor actual-row actual-col) expected)))))))))
 
 (defun reply-pattern-overlaps-p (pattern sentinel)
   (if (eq (first pattern) :or)
@@ -572,6 +597,17 @@
     (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT [:attrs (ATTRIBUTE…) | :attrs-include (ATTRIBUTE…)]) or (:cursor R C) clauses, not ~S"
                arguments))
   (let ((clauses (mapcar (lambda (clause) (resolve-grid-clause clause (env-geometry env))) arguments)))
+    (when *screen-origin*
+      ;; Never fall back to a relative report or skip the accompanying
+      ;; text checks when the independent observer cannot read the grid.
+      (return-from expect-grid
+        (multiple-value-bind (grid problem) (read-origin-screen session)
+          (if (or problem (not grid) (not (grid-cursor grid)))
+              (values :unobservable nil (cons :grid clauses)
+                      (or problem "The screen reader could not locate the cursor"))
+              (let ((actual (grid-observed-clauses grid clauses)))
+                (values (if (equal actual clauses) :pass :fail)
+                        (cons :grid actual) (cons :grid clauses) nil 2))))))
     (when (and *cursor-view* (eq session (cursor-view-session *cursor-view*))
                (not (env-forced-routes env)) (assoc :cursor clauses)
                (every #'grid-clause-resolved-p clauses))
@@ -2469,10 +2505,13 @@
       (mapc #'visit entries))
     (nreverse order)))
 
+(defun measured-without-report-p (assumed outcome)
+  (and *screen-origin* (eq outcome :fail) (equal assumed *relative-report*)))
+
 (defun unmet-assumption (behaviour outcomes)
   (dolist (assumed (behaviour-assumes behaviour))
     (let ((outcome (gethash assumed outcomes)))
-      (when (and outcome (not (eq outcome :pass)))
+      (when (and outcome (not (eq outcome :pass)) (not (measured-without-report-p assumed outcome)))
         (return (values assumed outcome))))))
 
 (defun below-min-version-p (behaviour version)
@@ -2812,9 +2851,16 @@
            (*selected-link-observer* (selected-link-observer (subject-id subject) (catalog-id standard-id)
                                                             (behaviour-id behaviour) max-level probe environment semantic-config))
            (*selected-link-session* (and *selected-link-observer* session))
+           (origin (and (not *selected-link-observer*) (session-controller session)
+                        (selected-screen-origin entry probe environment e2e outcomes max-level)))
            (*cursor-view* (and (not *selected-link-observer*)
-                               (selected-cursor-view session entry max-level probe environment semantic-config e2e)))
-           (*selected-text-observer* (and (not *selected-link-observer*) (getf e2e :source-hash)
+                               (selected-cursor-view session entry max-level probe environment semantic-config e2e origin)))
+           (*screen-origin* (and origin
+                                 (or *cursor-view*
+                                     (and (typep (session-transport session) 'tmux-pane-mixin)
+                                          (pane-calibration probe)))
+                                 origin))
+           (*selected-text-observer* (and (not *screen-origin*) (not *selected-link-observer*) (getf e2e :source-hash)
                                           (or (not *cursor-view*)
                                               (assoc :cell (rest (assoc :expect-grid
                                                                          (case-steps (first (resolved-tests entry)))))))
@@ -2852,13 +2898,20 @@
            (*glyph-environment* (glyph-capture-environment environment semantic-config))
            (*glyph-context* (list :subject (subject-id subject)
                                   :goldens-directory (merge-pathnames "goldens/" (catalog-root catalog))))
-           (unmet (find-if (lambda (id) (not (eq :pass (gethash id outcomes))))
+           (unmet (find-if (lambda (id) (let ((outcome (gethash id outcomes)))
+                                           (not (or (eq :pass outcome) (measured-without-report-p id outcome)))))
                           (behaviour-assumes behaviour)))
            (results (if unmet
                         (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)
                         (run-behaviour session entry probe outcomes
                                        (resolve-subject-version catalog subject) subject))))
       (dolist (result results)
+        (when (and *screen-origin* (not unmet) (member (result-outcome result) '(:pass :fail)))
+          (setf (result-note result)
+                (join-notes (list (result-note result)
+                                  (if *cursor-view*
+                                      "Measured on two matching screen images without a cursor report"
+                                      "Measured directly in the tmux pane without a cursor report")))))
         (setf (result-subject result) (subject-id subject)
               (result-run-id result) run-id))
       (when e2e

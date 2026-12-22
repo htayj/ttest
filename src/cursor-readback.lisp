@@ -4,8 +4,86 @@
 ;; The cursor image can independently establish an absolute position
 ;; on a calibrated screen without writing to that screen.
 (defstruct cursor-view session case-id size crop epoch reference problem frames (serial 0) firmware-p patterns tab-adapter tab-pairs
-            printer-letters)
+            printer-letters origin-letters)
 (defvar *cursor-view* nil)
+(defvar *screen-origin* nil)
+
+(defparameter *relative-report* "dec-vt100/reports/cpr-honours-origin-mode")
+
+(defun screen-origin-for-steps (steps)
+  ;; Translate the prescribed coordinates to screen cells. Only track
+  ;; the origin specified by the stimulus, never infer margins from CPR
+  ;; or from the position we actually find. A misplaced cursor must fail.
+  (let ((top 1) (left 1) horizontal origin saved position grid)
+    (labels ((command (form)
+               (case (first form)
+                 (:text (and (stringp (second form)) (print-readable-text-p (second form))))
+                 (:repeat (every (lambda (x) (and (eq (first x) :text) (command x))) (cddr form)))
+                 (:esc (cond ((equal form '(:esc "7")) (setf saved (list origin)))
+                             ((and saved (equal form '(:esc "8"))) (setf origin (first saved)) t)))
+                 (:csi
+                  (cond ((equal form '(:csi "?6" #\h)) (setf origin t))
+                        ((equal form '(:csi "?6" #\l)) (setf origin nil) t)
+                        ((equal form '(:csi "?69" #\h)) (setf horizontal t))
+                        ((equal form '(:csi "?69" #\l)) (setf left 1 horizontal nil) t)
+                        ((and horizontal (equal form '(:csi "10;20" #\s))) (setf left 10))
+                        ((and horizontal (equal form '(:csi "30;50" #\s))) (setf left 30))
+                        ((equal form '(:csi "" #\r)) (setf top 1))
+                        ((equal form '(:csi "3;20" #\r)) (setf top 3))
+                        ((member form '((:csi "5;10" #\r) (:csi "5;15" #\r)) :test #'equal) (setf top 5))
+                        ((member form '((:csi "8;9" #\r) (:csi "8;11" #\r)) :test #'equal) (setf top 8))
+                        ((and (stringp (second form)) (every (lambda (c) (find c "0123456789;")) (second form))
+                              (member (third form) '(#\H #\J))))
+                        ;; The two DECSCL tests below require an ignored
+                        ;; request to leave the already selected region intact.
+                        ((member form '((:csi "61\"" #\p) (:csi "69;1\"" #\p) (:csi "!" #\p)) :test #'equal))))))
+             (step-ok (step)
+               (case (first step)
+                 (:send (every #'command (rest step)))
+                 (:expect-cursor
+                  (and origin (not position) (not grid)
+                       (positive-integer-list-p (rest step) 2)
+                       (setf position (list top left))))
+                 (:expect-grid
+                  (and (not grid) (rest step)
+                       (every (lambda (clause)
+                                (and (member (first clause) '(:cursor :cell))
+                                     (positive-integer-list-p (subseq clause 1 3) 2)
+                                     (if (eq :cursor (first clause))
+                                         (and position (= 3 (length clause)))
+                                         (and (= 4 (length clause)) (stringp (fourth clause))
+                                              (print-readable-text-p (fourth clause))))))
+                              (rest step))
+                       (setf grid t)))
+                 ((:show-observation :snapshot) (or position grid)))))
+      (when (and (eq :send (caar steps)) (every #'step-ok steps))
+        (or position (and grid :cells))))))
+
+(defun selected-screen-origin (entry probe environment e2e outcomes cap)
+  ;; Here the report is a way to measure movement. Never apply this to CPR
+  ;; itself, or to a :via group explicitly requiring a particular reply.
+  (let* ((case (first (resolved-tests entry))) (behaviour (resolved-behaviour entry))
+         (id (behaviour-id behaviour)) (assumes (behaviour-assumes behaviour))
+         (direct (member *relative-report* assumes :test #'equal)))
+    (when (and (not cap) (getf e2e :source-hash) (not (resolved-context entry))
+               (not (rest (resolved-tests entry))) (eq :none (behaviour-detection behaviour))
+               (equal '(24 80) (getf probe :geometry)) (equal '(24 80) (getf environment :geometry))
+               (member (getf environment :terminal) '(:alacritty :contour :rio :st :tmux :urxvt))
+               (eq :m3-static (getf environment :render-profile))
+               (every (lambda (required)
+                        (eq (gethash required outcomes) (if (equal required *relative-report*) :fail :pass)))
+                      assumes)
+               (if direct
+                   (member id '("dec-vt100/cursor/cup-honours-origin-mode"
+                                "dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode"
+                                "dec-vt420/margins/decslrm-sets-left-and-right-margins"
+                                "dec-vt420/margins/cup-honours-left-right-margins") :test #'equal)
+                   ;; These downstream checks also need region-relative
+                   ;; positions if the independent CUP check succeeds.
+                   (member id '("dec-vt100/cursor/decsc-saves-origin-mode"
+                                "dec-vt220/level/decscl-ignores-unsupported-level"
+                                "dec-vt220/level/decstr-ignored-at-level-one") :test #'equal)))
+      (screen-origin-for-steps (case-steps case)))))
 
 (defun cursor-view-steps-p (steps)
   ;; In particular, no SGR, reverse video, cursor styling, charset
@@ -135,7 +213,7 @@
          (equal '(10 20) (getf environment :cell-size))
          (glyph-ready-environment-p session '(24 80) (glyph-capture-environment environment config)))))
 
-(defun selected-cursor-view (session entry cap probe environment config e2e)
+(defun selected-cursor-view (session entry cap probe environment config e2e &optional screen-origin)
   (let* ((case (first (resolved-tests entry))) (size (getf environment :cell-size))
          (crop (getf environment :crop)) (terminal (getf environment :terminal))
          (firmware (eq :vt100 terminal))
@@ -157,7 +235,7 @@
                         (eq :m3-static (getf config :render-profile))))
                ;; Kitty already reports the absolute cursor over its socket.
                ;; Only its compressed tabs need the picture.
-               (or printer tabs (and (not (eq terminal :kitty)) (cursor-view-steps-p (case-steps case))))
+               (or printer tabs screen-origin (and (not (eq terminal :kitty)) (cursor-view-steps-p (case-steps case))))
                (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)
                (equal '(24 80) (getf probe :geometry)) (equal '(24 80) (getf environment :geometry))
                (environment-p environment) (environment-pixels-p environment)
@@ -168,6 +246,7 @@
                (not (transport-grid (session-transport session))))
       (make-cursor-view :session session :case-id (ttest-case-id case)
                         :size size :crop crop :firmware-p firmware :tab-adapter tabs :printer-letters printer
+                        :origin-letters (and screen-origin (demo-case-p case) ".")
                         :epoch (session-geometry-epoch session)))))
 
 (defun cursor-view-snapshot (view phase)
@@ -437,15 +516,15 @@
           (setf (gethash tile table) (cons :cursor char)))
   table)
 
-(defun printer-screen-reading (view)
+(defun cursor-screen-reading (view)
   (let ((reference (cursor-view-reference view)))
     (unless reference
-      (return-from printer-screen-reading (values nil (cursor-view-problem view))))
+      (return-from cursor-screen-reading (values nil (or (cursor-view-problem view) "cursor calibration is missing"))))
     (multiple-value-bind (position problem tiles) (cursor-view-read view #'values)
-      (when problem (return-from printer-screen-reading (values nil problem)))
+      (when problem (return-from cursor-screen-reading (values nil problem)))
       ;; Two stable, independently fenced pictures agree, and every
       ;; cell has an exact match. Do not assume that the cursor is
-      ;; parked on a blank, or that the printer got the right text.
+      ;; parked on a blank or that the intended text appeared.
       (let ((rows (make-array 24)))
         (dotimes (row 24)
           (let ((cells (make-array 80)))
@@ -477,8 +556,9 @@
                     (setf space (tiles :space))
                     (session-send session '(:csi "19;41" #\H))
                     (setf marked (tiles :letter))
-                    (when (cursor-view-printer-letters view)
-                      (loop for c across (cursor-view-printer-letters view) unless (find c " A") do
+                    (when (or (cursor-view-printer-letters view) (cursor-view-origin-letters view))
+                      (loop for c across (or (cursor-view-printer-letters view) (cursor-view-origin-letters view))
+                            unless (find c " A") do
                         (multiple-value-bind (line col) (floor (- (char-code c) 33) 47)
                           (let ((row (+ 4 line)))
                             (session-send session (list :csi (format nil "~D;~D" row (1+ col)) #\H))

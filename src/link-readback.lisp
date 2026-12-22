@@ -4,7 +4,7 @@
                 native-sgr-dump calibrate-native-sgr native-sgr-supported-attributes
                 show-observation-arguments-p vt100-grid-frame tab-selection-view read-tab-selection
                 xterm-print-encoding parse-xterm-graphics-print calibrate-xterm-view xterm-verified-print
-                printer-screen-letters printer-screen-view printer-screen-reading))
+                printer-screen-letters printer-screen-view cursor-screen-reading))
 
 (defvar *xterm-print-view* nil)
 (defvar *native-sgr-probe* nil)
@@ -1089,7 +1089,7 @@
 
 (defmethod session-grid-reading :around (transport session)
   (let ((view (printer-screen-view session)))
-    (when view (return-from session-grid-reading (printer-screen-reading view))))
+    (when view (return-from session-grid-reading (cursor-screen-reading view))))
   (when (and (eq session *selected-text-session*) (selected-text-transport-p transport))
     (return-from session-grid-reading (native-text-reading session)))
   (if (and *selected-link-grid* (eq session *selected-link-session*) (selected-link-transport-p transport))
