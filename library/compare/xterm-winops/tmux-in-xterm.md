@@ -12,8 +12,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-97dca36ba33e"></a>[Asking whether the terminal window is open or minimised](../../xterm-winops/winops/xtwinops-11-reports-window-state/README.md) | [`open-window`](_tests-1.md#c-97dca36ba33e) | Unsupported · the terminal did not answer at all, so it does not support this | [window ops](../../../results/tmux-in-xterm/xterm-winops.card.md#xterm-winops-winops-xtwinops-11-reports-window-state) |
-| <a id="t-b71eeebf4b98"></a>[Asking whether the terminal window is open or minimised](../../xterm-winops/winops/xtwinops-11-reports-window-state/README.md) | [`demo`](_tests-1.md#c-b71eeebf4b98) | Unsupported · the terminal did not answer at all, so it does not support this | [window ops](../../../results/tmux-in-xterm/xterm-winops.card.md#xterm-winops-winops-xtwinops-11-reports-window-state) |
+| <a id="t-97dca36ba33e"></a>[Asking whether the terminal window is open or minimised](../../xterm-winops/winops/xtwinops-11-reports-window-state/README.md) | [`open-window`](_tests-1.md#c-97dca36ba33e) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [window ops](../../../results/tmux-in-xterm/xterm-winops.card.md#xterm-winops-winops-xtwinops-11-reports-window-state) |
+| <a id="t-b71eeebf4b98"></a>[Asking whether the terminal window is open or minimised](../../xterm-winops/winops/xtwinops-11-reports-window-state/README.md) | [`demo`](_tests-1.md#c-b71eeebf4b98) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [window ops](../../../results/tmux-in-xterm/xterm-winops.card.md#xterm-winops-winops-xtwinops-11-reports-window-state) |
 
 <a id="tests-passed"></a>
 

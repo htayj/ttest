@@ -32,8 +32,8 @@ This card covers 43 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Making room for characters leaves the cursor where it is](#dec-vt220-edit-ich-leaves-cursor-in-place) | A program can open a gap of blank spaces at the cursor, pushing the rest of the line to the right, and then type into the gap. |
-| ❔ not checked yet | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Selective erase of a line spares protected text](#dec-vt220-erase-decsel-skips-protected-cells) | Like selective erase of the screen, but limited to the line the cursor is on: unprotected text on that line disappears, protected text on it stays, and other lines are not touched.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen.<br>*The recording does not show which cells were protected against erasure. The letters alone cannot establish that.* |
+| ❔ not checked yet | [Selective erase of a line spares protected text](#dec-vt220-erase-decsel-skips-protected-cells) | Like selective erase of the screen, but limited to the line the cursor is on: unprotected text on that line disappears, protected text on it stays, and other lines are not touched.<br>*The recording does not show which cells were protected against erasure. The letters alone cannot establish that.* |
 | ✅ pass | [Ordinary erasing removes protected text too](#dec-vt220-erase-ed-and-el-ignore-protection) | Protecting text only shields it from the special "selective" erase. |
 | ❔ not checked yet | [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state) | When a program saves the cursor, the terminal also remembers whether text written next should be protected from selective erasing.<br>*It relies on “Selective erase of a line spares protected text”, which has not been decided on this terminal yet.* |
 | ✅ pass | [Selective erasing leaves the cursor where it is](#dec-vt220-erase-selective-erase-leaves-cursor-in-place) | Erasing parts of the screen must not move the cursor: a program that clears the rest of a form field expects to keep typing at the same place afterwards. |
@@ -44,10 +44,10 @@ This card covers 43 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ❌ fail | [Eight-bit replies use a one-byte command prefix](#dec-vt220-level-s8c1t-selects-eight-bit-replies) | A terminal can send the same answer with a two-byte command prefix or a one-byte prefix. |
 | ⏸️ blocked by another check | [Seven-bit replies use a two-byte command prefix](#dec-vt220-level-s7c1t-selects-seven-bit-replies) | Not scored: it relies on [“Eight-bit replies use a one-byte command prefix”](#dec-vt220-level-s8c1t-selects-eight-bit-replies), which came out fail on this terminal. |
 | ❌ fail | [The compatibility command chooses the reply prefix](#dec-vt220-level-decscl-pc-selects-reply-form) | A terminal can send the same answer with a two-byte command prefix or a one-byte prefix. |
-| ❔ not checked yet | [Hiding and showing the cursor](#dec-vt220-modes-dectcem-is-a-mode) | Programs that draw animations, progress bars or full-screen pictures often hide the blinking cursor so it does not flicker around the screen, and show it again when they are done.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Switching between national and international alphabets](#dec-vt220-modes-decnrcm-is-a-mode) | VT220s can work with one of several national 7-bit alphabets, in which a few symbols are replaced by letters such as £, Ä or Ø, or with DEC's 8-bit multinational alphabet that has all of them at once.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Hiding the text cursor](#dec-vt220-rendering-dectcem-hides-cursor) | The cursor is positioned between two square brackets and switched off.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [Drawing a small downloaded hollow box](#dec-vt220-rendering-decdld-loads-custom-glyph) | A program can supply its own tiny letter shapes.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❔ not checked yet | [Hiding and showing the cursor](#dec-vt220-modes-dectcem-is-a-mode) | Programs that draw animations, progress bars or full-screen pictures often hide the blinking cursor so it does not flicker around the screen, and show it again when they are done.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
+| ❔ not checked yet | [Switching between national and international alphabets](#dec-vt220-modes-decnrcm-is-a-mode) | VT220s can work with one of several national 7-bit alphabets, in which a few symbols are replaced by letters such as £, Ä or Ø, or with DEC's 8-bit multinational alphabet that has all of them at once.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
+| ❔ not checked yet | [Hiding the text cursor](#dec-vt220-rendering-dectcem-hides-cursor) | The cursor is positioned between two square brackets and switched off.<br>*The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.* |
+| ❔ not checked yet | [Drawing a small downloaded hollow box](#dec-vt220-rendering-decdld-loads-custom-glyph) | A program can supply its own tiny letter shapes.<br>*The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches.* |
 | ❌ fail | [Asking the terminal for its model number and version](#dec-vt220-reports-da2-reply-shape) | Besides asking what kind of device the terminal is, a program can ask a second question: which model it is, which firmware version it runs and which options are fitted. |
 | 🚫 unsupported | [Asking whether a printer is attached](#dec-vt220-reports-dsr-printer-status-answered) | A VT220 has a socket for a local printer, and a program can ask the terminal whether a printer is attached and ready before sending it anything to print. |
 | 🚫 unsupported | [Asking whether the programmable keys are locked](#dec-vt220-reports-dsr-udk-status-answered) | On a VT220 a program can load its own text into the function keys, unless the user has locked them in the terminal's set-up. |
@@ -577,10 +577,10 @@ A program can mark text as protected as it writes it, for example the labels of 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *below*: the test could not read the screen to check this
-- Test *above*: the test could not read the screen to check this
-- Test *all*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *below*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
+- Test *above*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
+- Test *all*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
+- Test *demo*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -615,10 +615,10 @@ Like selective erase of the screen, but limited to the line the cursor is on: un
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *to-end*: the test could not read the screen to check this
-- Test *from-start*: the test could not read the screen to check this
-- Test *whole-line*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *to-end*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
+- Test *from-start*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
+- Test *whole-line*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
+- Test *demo*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1009,8 +1009,8 @@ Programs that draw animations, progress bars or full-screen pictures often hide 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *round-trip*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *round-trip*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1043,8 +1043,8 @@ VT220s can work with one of several national 7-bit alphabets, in which a few sym
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *round-trip*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *round-trip*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1079,8 +1079,8 @@ The cursor is positioned between two square brackets and switched off. The lette
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.
+- Test *demo*: The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.
 
 [Compare with the original](../../library/dec-vt220/rendering/dectcem-hides-cursor/README.md)
 
@@ -1114,8 +1114,8 @@ A program can supply its own tiny letter shapes. This demo supplies a hollow box
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches.
+- Test *demo*: The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches.
 
 [Compare with the original](../../library/dec-vt220/rendering/decdld-loads-custom-glyph/README.md)
 
@@ -1176,8 +1176,8 @@ A VT220 has a socket for a local printer, and a program can ask the terminal whe
 
 **What went wrong**
 
-- Test *answered*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *answered*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1208,8 +1208,8 @@ On a VT220 a program can load its own text into the function keys, unless the us
 
 **What went wrong**
 
-- Test *answered*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *answered*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1240,8 +1240,8 @@ DEC keyboards came in many national layouts, and a program can ask the terminal 
 
 **What went wrong**
 
-- Test *answered*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *answered*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

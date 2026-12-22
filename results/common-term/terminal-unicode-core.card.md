@@ -48,8 +48,8 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What went wrong**
 
-- Test *demo*: the terminal did not answer at all, so it does not support this
-- Test *scored*: the terminal did not answer at all, so it does not support this
+- Test *demo*: The terminal reported that it does not recognise mode ?2027 (DECRQM status 0).
+- Test *scored*: The terminal reported that it does not recognise mode ?2027 (DECRQM status 0).
 
 [Compare with the original](../../library/terminal-unicode-core/width/clusters/README.md)
 
@@ -141,8 +141,8 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal reported that it does not recognise mode ?2027 (DECRQM status 0).
+- Test *demo*: The terminal reported that it does not recognise mode ?2027 (DECRQM status 0).
 
 [Compare with the original](../../library/terminal-unicode-core/width/overwrite/README.md)
 
@@ -170,8 +170,8 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal reported that it does not recognise mode ?2027 (DECRQM status 0).
+- Test *demo*: The terminal reported that it does not recognise mode ?2027 (DECRQM status 0).
 
 [Compare with the original](../../library/terminal-unicode-core/width/vs15/README.md)
 
@@ -199,8 +199,8 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal reported that it does not recognise mode ?2027 (DECRQM status 0).
+- Test *demo*: The terminal reported that it does not recognise mode ?2027 (DECRQM status 0).
 
 [Compare with the original](../../library/terminal-unicode-core/width/vs16/README.md)
 
@@ -228,8 +228,8 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal reported that it does not recognise mode ?2027 (DECRQM status 0).
+- Test *demo*: The terminal reported that it does not recognise mode ?2027 (DECRQM status 0).
 
 [Compare with the original](../../library/terminal-unicode-core/width/zwj/README.md)
 

@@ -37,13 +37,13 @@ This card covers 31 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../lib
 | 🚫 unsupported | [Asking whether new text is protected from erasing](#dec-vt320-reports-decrqss-reports-character-protection) | A program can mark the text it writes as protected, so that a special kind of erase leaves it alone; forms use this to keep their labels while the filled-in fields are cleared. |
 | ✅ pass | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value. |
 | ❌ fail<sub> · not counted: the rule itself is disputed or unsettled</sub> | [The first digit of a settings report says whether the question made sense](#dec-vt320-reports-decrpss-valid-flag-is-zero) | Every answer to a settings question starts with a digit saying whether the question was understood. |
-| ❔ not checked yet | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops.<br>*The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.* |
 | ❌ fail | [Putting back a saved list of tab stops](#dec-vt320-reports-decrsps-restores-tab-stops) | A program that has asked for the list of tab stops can later send the same list back, and the terminal sets exactly those stops again. |
 | 🚫 unsupported | [Asking which set of accented letters the user prefers](#dec-vt320-reports-decrqupss-reports-supplemental-set) | A VT320 has two extra character sets for accented letters and symbols, DEC's own and the international Latin-1 set; the user picks one in the terminal's settings, and DEC's is the factory choice. |
-| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
 
 <a id="ecma-48-cursor-cup"></a>
 
@@ -576,9 +576,9 @@ A program can fence off part of the screen as a scrolling area, so that text scr
 
 **What went wrong**
 
-- Test *three-to-ten*: the terminal did not answer at all, so it does not support this
-- Test *five-to-twenty*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *three-to-ten*: The terminal replied that it cannot report the top and bottom scrolling margins (DECRQSS status 0).
+- Test *five-to-twenty*: The terminal replied that it cannot report the top and bottom scrolling margins (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the top and bottom scrolling margins (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -610,10 +610,10 @@ Text can be written bold, underlined, blinking or in reverse colours, and these 
 
 **What went wrong**
 
-- Test *bold-underline-reverse*: the terminal did not answer at all, so it does not support this
-- Test *blink*: the terminal did not answer at all, so it does not support this
-- Test *normal*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *bold-underline-reverse*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *blink*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *normal*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -674,9 +674,9 @@ A program can mark the text it writes as protected, so that a special kind of er
 
 **What went wrong**
 
-- Test *on*: the terminal did not answer at all, so it does not support this
-- Test *off*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *on*: The terminal replied that it cannot report the character protection setting (DECRQSS status 0).
+- Test *off*: The terminal replied that it cannot report the character protection setting (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the character protection setting (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -767,9 +767,9 @@ Besides the ordinary "where is the cursor" question, a VT320 can send a fuller r
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *mid-screen*: the terminal did not answer a question the test needed to check this
-- Test *bottom-right*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *mid-screen*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *bottom-right*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -829,10 +829,10 @@ The fuller cursor report also says which text styles are switched on for writing
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *bold-underline*: the terminal did not answer a question the test needed to check this
-- Test *blink-reverse*: the terminal did not answer a question the test needed to check this
-- Test *normal*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *bold-underline*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *blink-reverse*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *normal*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -867,8 +867,8 @@ A terminal keeps up to four character sets loaded, such as ordinary letters and 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *g1-line-drawing*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *g1-line-drawing*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -901,9 +901,9 @@ The tab key moves the cursor to the next tab stop, and a program can set and cle
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *three-stops*: the terminal did not answer a question the test needed to check this
-- Test *none*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *three-stops*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
+- Test *none*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -940,7 +940,7 @@ A program that has asked for the list of tab stops can later send the same list 
 
 **Why this could not be scored**
 
-- Test *reported*: the terminal did not answer a question the test needed to check this
+- Test *reported*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -970,8 +970,8 @@ A VT320 has two extra character sets for accented letters and symbols, DEC's own
 
 **What went wrong**
 
-- Test *factory-default*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *factory-default*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1004,8 +1004,8 @@ The full cursor report includes whether newly written text is protected from sel
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *on-and-off*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *on-and-off*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 

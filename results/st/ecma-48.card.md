@@ -32,7 +32,7 @@ This card covers 18 of the 51 behaviours in [ECMA-48 Control Functions for Coded
 | ✅ pass | [Scrolling the screen content up](#ecma-48-scroll-su-moves-content-up) | A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom. |
 | ✅ pass | [Scrolling the screen content down](#ecma-48-scroll-sd-moves-content-down) | A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. |
 | ✅ pass | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. |
-| ❔ not checked yet | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold.<br>*The test could not read the screen attributes this check needs.* |
+| ❔ not checked yet | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold.<br>*The printed copy contains the text but omits the style of each character.* |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 
 <a id="ecma-48-cursor-cup"></a>
@@ -495,11 +495,11 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *code-22*: the test could not read the screen attributes this check needs
-- Test *code-24*: the test could not read the screen attributes this check needs
-- Test *code-25*: the test could not read the screen attributes this check needs
-- Test *code-27*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *code-22*: The printed copy contains the text but omits the style of each character.
+- Test *code-24*: The printed copy contains the text but omits the style of each character.
+- Test *code-25*: The printed copy contains the text but omits the style of each character.
+- Test *code-27*: The printed copy contains the text but omits the style of each character.
+- Test *demo*: The printed copy contains the text but omits the style of each character.
 
 The picture has not been compared with an approved picture for this terminal.
 

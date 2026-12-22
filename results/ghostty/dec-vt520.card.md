@@ -27,13 +27,13 @@ This card covers 23 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | ➖ not-applicable | [Turning to the next page of the terminal's memory](#dec-vt420-pages-np-moves-to-home-of-next-page) | A VT420 keeps several screens' worth of text, called pages, in its memory, and a program can turn to the next page much like turning the page of a book: the cursor goes to the top-left corner of a fresh page and the previous page is kept for later. |
 | ➖ not-applicable | [Turning back to the previous page of the terminal's memory](#dec-vt420-pages-pp-moves-to-home-of-preceding-page) | A VT420 keeps several pages of text in its memory. |
 | ✅ pass | [Asking where the cursor is, including the page](#dec-vt420-reports-decxcpr-reports-page) | Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory. |
-| ❔ not checked yet | [Changing the colours of ordinary text (VT525)](#dec-vt520-colour-decac-assigns-normal-text-colours) | The colour VT525 lets a program choose which two colours ordinary text uses, the letters and the background behind them, out of its sixteen colours.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Colours for bold, underlined or reverse text (VT525)](#dec-vt520-colour-decatc-assigns-attribute-colours) | Older terminals showed bold, underlined, blinking or reverse text in one colour.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Changing the colours of ordinary text (VT525)](#dec-vt520-colour-decac-assigns-normal-text-colours) | The colour VT525 lets a program choose which two colours ordinary text uses, the letters and the background behind them, out of its sixteen colours.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
+| ❔ not checked yet | [Colours for bold, underlined or reverse text (VT525)](#dec-vt520-colour-decatc-assigns-attribute-colours) | Older terminals showed bold, underlined, blinking or reverse text in one colour.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 | ❌ fail | [Asking for the standard cursor shape](#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | A program can choose how the cursor looks: a block or an underline, blinking or steady. |
 | ✅ pass (animation not verified) | [Choosing a block cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-block-styles) | A program can ask for the cursor to be a solid block that either blinks or stays lit. |
 | ✅ pass (animation not verified) | [Choosing an underline cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-underline-styles) | Instead of a solid block, a program can ask for the cursor to be a thin line under the character position, blinking or steady. |
 | 🚫 unsupported | [Keeping the screen when switching between 80 and 132 columns](#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC terminals can switch between 80 and 132 characters per line, and normally wipe the screen when they do. |
-| ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The test needs matching measurements of the block and underline in two independent launches.* |
 | ❌ fail | [Choosing which terminal model to identify as](#dec-vt520-reports-dectid-selects-primary-da-answer) | A VT520 can be told to identify itself as an older DEC model, so that old programs which only recognise, say, a VT102 accept it. |
 | ❌ fail | [Telling programs it is a VT520 when asked for model details](#dec-vt520-reports-da2-identifies-vt520) | Besides the basic identification, a program can ask DEC terminals for a second, more detailed one: the exact model, its firmware version and the keyboard attached. |
 | ✅ pass | [Resetting tab stops to every 8 columns in one step](#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | Tab stops are the columns the cursor jumps to when a tab character arrives. |
@@ -398,8 +398,8 @@ The colour VT525 lets a program choose which two colours ordinary text uses, the
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *normal-text*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *normal-text*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -432,8 +432,8 @@ Older terminals showed bold, underlined, blinking or reverse text in one colour.
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *reverse*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *reverse*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -586,8 +586,8 @@ DEC terminals can switch between 80 and 132 characters per line, and normally wi
 
 **What went wrong**
 
-- Test *keeps-text*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *keeps-text*: The terminal reported that it does not recognise mode ?95 (DECRQM status 0).
+- Test *demo*: The terminal reported that it does not recognise mode ?95 (DECRQM status 0).
 
 [Compare with the original](../../library/dec-vt520/modes/decncsm-keeps-screen-on-column-change/README.md)
 
@@ -623,8 +623,8 @@ Two pictures show the same cursor position between brackets. The first requests 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: The test needs matching measurements of the block and underline in two independent launches.
+- Test *demo*: The test needs matching measurements of the block and underline in two independent launches.
 
 [Compare with the original](../../library/dec-vt520/rendering/decscusr-selects-visible-shape/README.md)
 

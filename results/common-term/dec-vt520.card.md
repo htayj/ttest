@@ -2,7 +2,7 @@
 
 common-term, a Common Lisp terminal, running on a private display with its built-in Terminus bitmap font, its own colour palette and its CPU renderer. Screenshots are its own output. common-term declares no standard, so every result here is a cross-check. Asked for its primary device attributes (DA1) it answers CSI ? 1 ; 2 c, which reads as a VT100 with the Advanced Video Option; asked for its secondary device attributes (DA2) it answers CSI &gt; 1 ; 10 ; 0 c, whose first parameter xterm's table reads as a VT220-class terminal. The two replies disagree; both are shown and neither is treated as a claim. Colours are scored as common-term draws them. When asked for its colours it reports different values (it draws dark red as aa0000 but reports 800000, and draws its default text colour as aaaaaa but reports ffffff); the reported values are recorded separately as a finding. The protocol roster does not cover the full DEC or ECMA suites. The separate ECMA-48 cross-check covers cursor-position reports only. The same person owns and maintains ttest and common-term.
 
-The newest results recorded outcomes for 20 behaviours: 7 pass, 6 fail, 1 unsupported, 4 unobservable, 2 not-applicable. Of the unobservable ones: 3 blocked by another check, 1 not checked yet.
+The newest results recorded outcomes for 20 behaviours: 7 pass, 7 fail, 1 unsupported, 3 unobservable, 2 not-applicable. Of the unobservable ones: 3 blocked by another check.
 
 <sub>Verification of the rules themselves: 1 verified; 17 awaiting re-verification; 2 draft.</sub>
 
@@ -30,7 +30,7 @@ This card covers 20 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | ✅ pass (animation not verified) | [Choosing a block cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-block-styles) | A program can ask for the cursor to be a solid block that either blinks or stays lit. |
 | ✅ pass (animation not verified) | [Choosing an underline cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-underline-styles) | Instead of a solid block, a program can ask for the cursor to be a thin line under the character position, blinking or steady. |
 | 🚫 unsupported | [Keeping the screen when switching between 80 and 132 columns](#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC terminals can switch between 80 and 132 characters per line, and normally wipe the screen when they do. |
-| ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❌ fail | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets. |
 | ❌ fail | [Choosing which terminal model to identify as](#dec-vt520-reports-dectid-selects-primary-da-answer) | A VT520 can be told to identify itself as an older DEC model, so that old programs which only recognise, say, a VT102 accept it. |
 | ❌ fail | [Telling programs it is a VT520 when asked for model details](#dec-vt520-reports-da2-identifies-vt520) | Besides the basic identification, a program can ask DEC terminals for a second, more detailed one: the exact model, its firmware version and the keyboard attached. |
 | ❌ fail | [Resetting tab stops to every 8 columns in one step](#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | Tab stops are the columns the cursor jumps to when a tab character arrives. |
@@ -484,8 +484,8 @@ DEC terminals can switch between 80 and 132 characters per line, and normally wi
 
 **What went wrong**
 
-- Test *keeps-text*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *keeps-text*: The terminal reported that it does not recognise mode ?95 (DECRQM status 0).
+- Test *demo*: The terminal reported that it does not recognise mode ?95 (DECRQM status 0).
 
 [Compare with the original](../../library/dec-vt520/modes/decncsm-keeps-screen-on-column-change/README.md)
 
@@ -503,7 +503,7 @@ DEC terminals can switch between 80 and 132 characters per line, and normally wi
 
 <a id="dec-vt520-rendering-decscusr-selects-visible-shape"></a>
 
-## ❔ A block cursor and an underline cursor
+## ❌ A block cursor and an underline cursor
 
 Two pictures show the same cursor position between brackets. The first requests a steady block; the second requests a steady underline.
 
@@ -517,22 +517,24 @@ Two pictures show the same cursor position between brackets. The first requests 
 
 ![A block cursor and an underline cursor on common-term in an isolated X11 window (test demo)](../media/76/765617755f3eb65385327c2c00586bb540c981519e170656f5b5735f6b7ab51c.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+- Test *scored*: The cursor stayed a filled block between the brackets after the request for an underline. The two pictures are identical.
+- Test *demo*: The cursor stayed a filled block between the brackets after the request for an underline. The two pictures are identical.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
 
 [Compare with the original](../../library/dec-vt520/rendering/decscusr-selects-visible-shape/README.md)
 
-<sub>`dec-vt520/rendering/decscusr-selects-visible-shape` · status draft · tests `dec-vt520/rendering/decscusr-selects-visible-shape#scored` incomparable, `dec-vt520/rendering/decscusr-selects-visible-shape#demo` incomparable</sub>
+<sub>`dec-vt520/rendering/decscusr-selects-visible-shape` · status draft · tests `dec-vt520/rendering/decscusr-selects-visible-shape#scored` ❌, `dec-vt520/rendering/decscusr-selects-visible-shape#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-19T173352Z-047e`, primary cold run of a paired acquisition, recorded 2026-12-19T17:33:52Z.
 - Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5ae8d9688b4a16f69490e955a172a6922e9a0a27be6caa84cc06a04b3d89b56d.
+- Note from test `dec-vt520/rendering/decscusr-selects-visible-shape#scored`: The cursor stayed a filled block between the brackets after the request for an underline. The two pictures are identical.
+- Note from test `dec-vt520/rendering/decscusr-selects-visible-shape#demo`: The cursor stayed a filled block between the brackets after the request for an underline. The two pictures are identical.
 - Picture check for snapshot block: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot block: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot underline: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -660,8 +662,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt520 | 50% (7/14) | 77.8% (14/18) | 20 | 7 | 6 | 0 | 1 | 4 | 2 | 0 |
-| dec-vt520 (own) | — | — | 13 | 2 | 5 | 0 | 1 | 3 | 2 | 0 |
+| dec-vt520 | 46.7% (7/15) | 83.3% (15/18) | 20 | 7 | 7 | 0 | 1 | 3 | 2 | 0 |
+| dec-vt520 (own) | — | — | 13 | 2 | 6 | 0 | 1 | 2 | 2 | 0 |
 | dec-vt320 (own) | — | — | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — | — | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | — | — | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -674,9 +676,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | — (4/5, n<10) | 100% (5/5) | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 (not claimed on the wire) | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | — (2/6, n<10) | 85.7% (6/7) | 7 | 2 | 3 | 0 | 1 | 1 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | — (2/7, n<10) | 100% (7/7) | 7 | 2 | 4 | 0 | 1 | 0 | 0 | 0 |
 | L5 dec-vt520 (not claimed on the wire) | — (0/1, n<10) | 50% (1/2) | 4 | 0 | 1 | 0 | 0 | 1 | 2 | 0 |
-| cumulative L1–L5 | 50% (7/14) | 77.8% (14/18) | 20 | 7 | 6 | 0 | 1 | 4 | 2 | 0 |
+| cumulative L1–L5 | 46.7% (7/15) | 83.3% (15/18) | 20 | 7 | 7 | 0 | 1 | 3 | 2 | 0 |
 
 ### Verified-only set
 

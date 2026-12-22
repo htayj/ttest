@@ -12,8 +12,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-5bb32351f9d7"></a>[Rejecting two conflicting picture identifiers](../../kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix/README.md) | [`scored`](_tests-1.md#c-5bb32351f9d7) | Unsupported · the terminal did not answer at all, so it does not support this | [kitty graphics](../../../results/ghostty-vt/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) |
-| <a id="t-8cafa0638b06"></a>[Rejecting two conflicting picture identifiers](../../kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix/README.md) | [`demo`](_tests-1.md#c-8cafa0638b06) | Unsupported · the terminal did not answer at all, so it does not support this | [kitty graphics](../../../results/ghostty-vt/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) |
+| <a id="t-5bb32351f9d7"></a>[Rejecting two conflicting picture identifiers](../../kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix/README.md) | [`scored`](_tests-1.md#c-5bb32351f9d7) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty graphics](../../../results/ghostty-vt/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) |
+| <a id="t-8cafa0638b06"></a>[Rejecting two conflicting picture identifiers](../../kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix/README.md) | [`demo`](_tests-1.md#c-8cafa0638b06) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [kitty graphics](../../../results/ghostty-vt/kitty-graphics-protocol.card.md#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) |
 
 <a id="tests-inconclusive"></a>
 

@@ -121,11 +121,11 @@ This card covers 115 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
 | ❌ fail | [Inserting or deleting lines outside the scrolling region does nothing](#dec-vt102-edit-il-dl-ignored-outside-scrolling-region) | When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. |
 | ✅ pass | [Insert mode drops what is pushed off the right edge](#dec-vt102-edit-irm-drops-characters-past-right-edge) | In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. |
-| ❔ not checked yet | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print.<br>*The test could not read the bytes sent to the printer.* |
-| ❔ not checked yet | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.<br>*The test could not read the bytes sent to the printer.* |
+| ❔ not checked yet | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
+| ❔ not checked yet | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ❌ fail | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER. |
-| ❔ not checked yet | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside.<br>*The test could not read the bytes sent to the printer.* |
-| ❔ not checked yet | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice.<br>*The test could not read the bytes sent to the printer.* |
+| ❔ not checked yet | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
+| ❔ not checked yet | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ✅ pass | [A full reset turns insert mode off](#dec-vt102-reset-ris-resets-insert-mode) | A full reset puts the terminal back to how it was when it was switched on. |
 
 <a id="ecma-48-controls-bs-moves-back-one-position"></a>
@@ -1927,8 +1927,8 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What went wrong**
 
-- Test *answered*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *answered*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 [Compare with the original](../../library/dec-vt52/reports/esc-z-identifies-as-vt52/README.md)
 
@@ -4022,8 +4022,8 @@ The program writes SCREEN at the top of an otherwise blank 24-row page and reque
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not read the bytes sent to the printer
-- Test *demo*: the test could not read the bytes sent to the printer
+- Test *scored*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
+- Test *demo*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4056,8 +4056,8 @@ Printer-controller mode routes RAW and a carriage-return/line-feed pair to the p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not read the bytes sent to the printer
-- Test *demo*: the test could not read the bytes sent to the printer
+- Test *scored*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
+- Test *demo*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4122,8 +4122,8 @@ OUT is outside a two-row margin region and IN is inside. One print selects only 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not read the bytes sent to the printer
-- Test *demo*: the test could not read the bytes sent to the printer
+- Test *scored*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
+- Test *demo*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4156,8 +4156,8 @@ The same page is printed twice. Form-feed mode is off for the first print and on
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not read the bytes sent to the printer
-- Test *demo*: the test could not read the bytes sent to the printer
+- Test *scored*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
+- Test *demo*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
 
 The picture has not been compared with an approved picture for this terminal.
 

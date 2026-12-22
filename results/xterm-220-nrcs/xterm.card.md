@@ -63,9 +63,9 @@ A physical terminal can have a factory identification number. xterm does not inv
 
 **What went wrong**
 
-- Test *omitted*: the terminal did not answer at all, so it does not support this
-- Test *zero*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *omitted*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *zero*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -12,8 +12,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-7bb3b8100c39"></a>[Asking how big the text area and one character are in pixels](../../xterm-winops/winops/xtwinops-14-16-report-pixel-sizes/README.md) | [`character-cell`](_tests-1.md#c-7bb3b8100c39) | Unsupported · the terminal did not answer at all, so it does not support this | [window ops](../../../results/urxvt/xterm-winops.card.md#xterm-winops-winops-xtwinops-14-16-report-pixel-sizes) |
-| <a id="t-dcbd22ef89c0"></a>[Asking how big the text area and one character are in pixels](../../xterm-winops/winops/xtwinops-14-16-report-pixel-sizes/README.md) | [`demo`](_tests-1.md#c-dcbd22ef89c0) | Unsupported · the terminal did not answer at all, so it does not support this | [window ops](../../../results/urxvt/xterm-winops.card.md#xterm-winops-winops-xtwinops-14-16-report-pixel-sizes) |
+| <a id="t-7bb3b8100c39"></a>[Asking how big the text area and one character are in pixels](../../xterm-winops/winops/xtwinops-14-16-report-pixel-sizes/README.md) | [`character-cell`](_tests-1.md#c-7bb3b8100c39) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [window ops](../../../results/urxvt/xterm-winops.card.md#xterm-winops-winops-xtwinops-14-16-report-pixel-sizes) |
+| <a id="t-dcbd22ef89c0"></a>[Asking how big the text area and one character are in pixels](../../xterm-winops/winops/xtwinops-14-16-report-pixel-sizes/README.md) | [`demo`](_tests-1.md#c-dcbd22ef89c0) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [window ops](../../../results/urxvt/xterm-winops.card.md#xterm-winops-winops-xtwinops-14-16-report-pixel-sizes) |
 
 <a id="tests-passed"></a>
 

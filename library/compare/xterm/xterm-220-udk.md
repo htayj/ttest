@@ -12,9 +12,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-99423c8c96d3"></a>[xterm's unit number is eight zeros](../../xterm/queries/da3-uses-zero-unit-id/README.md) | [`omitted`](_tests-1.md#c-99423c8c96d3) | Unsupported · the terminal did not answer at all, so it does not support this | [xterm extensions](../../../results/xterm-220-udk/xterm.card.md#xterm-queries-da3-uses-zero-unit-id) |
-| <a id="t-e7cddc0c09ee"></a>[xterm's unit number is eight zeros](../../xterm/queries/da3-uses-zero-unit-id/README.md) | [`zero`](_tests-1.md#c-e7cddc0c09ee) | Unsupported · the terminal did not answer at all, so it does not support this | [xterm extensions](../../../results/xterm-220-udk/xterm.card.md#xterm-queries-da3-uses-zero-unit-id) |
-| <a id="t-3db60a3005e9"></a>[xterm's unit number is eight zeros](../../xterm/queries/da3-uses-zero-unit-id/README.md) | [`demo`](_tests-1.md#c-3db60a3005e9) | Unsupported · the terminal did not answer at all, so it does not support this | [xterm extensions](../../../results/xterm-220-udk/xterm.card.md#xterm-queries-da3-uses-zero-unit-id) |
+| <a id="t-99423c8c96d3"></a>[xterm's unit number is eight zeros](../../xterm/queries/da3-uses-zero-unit-id/README.md) | [`omitted`](_tests-1.md#c-99423c8c96d3) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm extensions](../../../results/xterm-220-udk/xterm.card.md#xterm-queries-da3-uses-zero-unit-id) |
+| <a id="t-e7cddc0c09ee"></a>[xterm's unit number is eight zeros](../../xterm/queries/da3-uses-zero-unit-id/README.md) | [`zero`](_tests-1.md#c-e7cddc0c09ee) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm extensions](../../../results/xterm-220-udk/xterm.card.md#xterm-queries-da3-uses-zero-unit-id) |
+| <a id="t-3db60a3005e9"></a>[xterm's unit number is eight zeros](../../xterm/queries/da3-uses-zero-unit-id/README.md) | [`demo`](_tests-1.md#c-3db60a3005e9) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm extensions](../../../results/xterm-220-udk/xterm.card.md#xterm-queries-da3-uses-zero-unit-id) |
 
 <a id="tests-passed"></a>
 

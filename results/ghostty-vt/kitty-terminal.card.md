@@ -25,19 +25,19 @@ This card covers 32 of the 49 behaviours in [kitty, the terminal](../../library/
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Distinguishing shortcuts from typed text](#kitty-keyboard-protocol-keyboard-disambiguated-ascii-chords) | Disambiguation gives shortcuts and Escape explicit reports, so programs can distinguish them from characters with the same legacy bytes. |
 | ✅ pass | [Telling Control-I apart from Tab](#kitty-keyboard-protocol-keyboard-disambiguated-control-i) | Control-I and Tab usually send the same character. |
 | ✅ pass | [Telling Escape apart from the start of a command](#kitty-keyboard-protocol-keyboard-disambiguated-escape) | An Escape key can otherwise look like the beginning of a terminal command. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [When Enter, Tab and Backspace report releases](#kitty-keyboard-protocol-keyboard-editing-key-release-gated) | Turning on event reporting alone does not make the editing keys report releases.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [When Enter, Tab and Backspace report releases](#kitty-keyboard-protocol-keyboard-editing-key-release-gated) | Turning on event reporting alone does not make the editing keys report releases.<br>*The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.* |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Codes for keys that do not type text](#kitty-keyboard-protocol-keyboard-functional-key-codes) | With ambiguous key encodings turned off, the terminal sends the defined code for each function, navigation, editing or media key. |
 | ✅ pass | [Keeping function-key endings distinct](#kitty-keyboard-protocol-keyboard-functional-key-table) | Not every key report ends in the letter u. |
 | ✅ pass | [Keeping main and alternate screen settings separate](#kitty-keyboard-protocol-keyboard-independent-screen-stacks) | A full-screen program has its own saved keyboard settings, separate from the normal screen. |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [The number pad can report its own keys](#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) | The same number-pad key can type a number or act as navigation. |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Traditional Enter, Escape and Tab bytes](#kitty-keyboard-protocol-keyboard-legacy-c0-keys) | Enter, Escape, Backspace, Tab and Space can send a single byte rather than a named key report. |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Which bytes Control shortcuts send](#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | Control changes selected letters, punctuation and digits into control bytes. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in application mode](#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | Application cursor mode changes the bytes of plain arrow, Home and End keys, but not their modified forms.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in application mode](#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | Application cursor mode changes the bytes of plain arrow, Home and End keys, but not their modified forms.<br>*The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.* |
 | ✅ pass | [Keeping Enter usable with disambiguation](#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | Making ambiguous shortcuts distinct should still let Enter submit a command. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional editing-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands.<br>*The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional editing-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde.<br>*The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row.<br>*The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.* |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Traditional shortcuts on printable keys](#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Caps Lock and Num Lock in key reports](#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | An escape-code report can name the active locks.<br>*The two runs did not measure every required step for this rule.* |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [When a modifier reports itself](#kitty-keyboard-protocol-keyboard-modifier-as-key) | Tapping a modifier is normally silent. |
@@ -633,7 +633,7 @@ Disambiguation gives shortcuts and Escape explicit reports, so programs can dist
 
 **Why this could not be scored**
 
-- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *backspace*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -831,7 +831,7 @@ Turning on event reporting alone does not make the editing keys report releases.
 
 **Why this could not be scored**
 
-- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *backspace*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -912,7 +912,7 @@ With ambiguous key encodings turned off, the terminal sends the defined code for
 
 **Why this could not be scored**
 
-- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *backspace*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
 - Test *f26*: this could not be checked
 - Test *f27*: this could not be checked
 - Test *f28*: this could not be checked
@@ -1152,17 +1152,17 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 
 **Why this could not be scored**
 
-- Test *kp-0*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-2*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-3*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-4*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-6*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-7*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-decimal*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-0*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-1*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-2*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-3*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-4*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-5*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-6*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-7*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-8*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-9*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-decimal*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -1249,7 +1249,7 @@ Enter, Escape, Backspace, Tab and Space can send a single byte rather than a nam
 
 **Why this could not be scored**
 
-- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *backspace*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -1410,13 +1410,13 @@ Application cursor mode changes the bytes of plain arrow, Home and End keys, but
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *up*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *down*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *left*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *right*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *home*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *up*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *down*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *left*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *right*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *home*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *end*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *demo*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -1557,13 +1557,13 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *up*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *down*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *left*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *right*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *home*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *up*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *down*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *left*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *right*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *home*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *end*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *demo*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -1641,12 +1641,12 @@ Insert, Delete, Page Up, Page Down and Menu identify themselves with a number an
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *insert*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *delete*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *page-up*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *page-down*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *menu*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *insert*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *delete*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *page-up*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *page-down*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *menu*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *demo*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -1723,19 +1723,19 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *f1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f2*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f3*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f4*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f6*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f7*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f10*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f11*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f12*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f1*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *f2*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *f3*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *f4*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *f5*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *f6*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *f7*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *f8*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *f9*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *f10*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *f11*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *f12*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *demo*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -1817,17 +1817,17 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 **Why this could not be scored**
 
-- Test *kp-0*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-2*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-3*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-4*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-6*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-7*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-decimal*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-0*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-1*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-2*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-3*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-4*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-5*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-6*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-7*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-8*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-9*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
+- Test *kp-decimal*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -3251,8 +3251,8 @@ A picture request cannot name both an exact image and an image number. This tria
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

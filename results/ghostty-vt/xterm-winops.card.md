@@ -67,8 +67,8 @@ A program can ask the terminal how many rows and columns of text fit on the scre
 
 **What went wrong**
 
-- Test *size*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *size*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -135,8 +135,8 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 
 **What went wrong**
 
-- Test *reply-form*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *reply-form*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -203,9 +203,9 @@ A program can ask how many pixels high and wide the text area is, and how big on
 
 **What went wrong**
 
-- Test *text-area*: the terminal did not answer at all, so it does not support this
-- Test *character-cell*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *text-area*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *character-cell*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -273,8 +273,8 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 **What went wrong**
 
-- Test *open-window*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *open-window*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

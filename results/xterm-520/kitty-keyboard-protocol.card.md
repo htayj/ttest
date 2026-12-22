@@ -2,7 +2,7 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT520 (decTerminalID 520), in an 80×24 window. It stands in for a real VT520, which ttest cannot run.
 
-The newest results counted 37 behaviours: 2 pass, 24 fail, 11 unsupported. 1 more was measured only in part and is not counted.
+The newest results counted 35 behaviours: 2 pass, 22 fail, 11 unsupported. 3 more were measured only in part and are not counted.
 
 <sub>Verification of the rules themselves: 24 verified; 14 draft.</sub>
 
@@ -10,7 +10,7 @@ The newest results counted 37 behaviours: 2 pass, 24 fail, 11 unsupported. 1 mor
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 37 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). 1 more was measured only in part and is not counted. The remaining one has not been run on xterm acting as a VT520 for this card.
+This card covers 35 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). 3 more were measured only in part and are not counted. The remaining one has not been run on xterm acting as a VT520 for this card.
 
 ## Summary
 
@@ -34,10 +34,10 @@ This card covers 37 of the 39 behaviours in [kitty comprehensive keyboard protoc
 | ❌ fail | [Which bytes Control shortcuts send](#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | Control changes selected letters, punctuation and digits into control bytes. |
 | ✅ pass | [Arrow keys in application mode](#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | Application cursor mode changes the bytes of plain arrow, Home and End keys, but not their modified forms. |
 | ✅ pass | [Keeping Enter usable with disambiguation](#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | Making ambiguous shortcuts distinct should still let Enter submit a command. |
-| ❌ fail | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands.<br>*The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys. The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.* |
 | ❌ fail | [Traditional editing-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
-| ❌ fail | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F1. The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F2. The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F3. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F4. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F5. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F6. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F7. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F8. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F9. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F10. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F11. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F12.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row.<br>*The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference. The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.* |
 | ❌ fail | [Traditional shortcuts on printable keys](#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. |
 | ❌ fail | [Caps Lock and Num Lock in key reports](#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | An escape-code report can name the active locks. |
 | ❌ fail | [When a modifier reports itself](#kitty-keyboard-protocol-keyboard-modifier-as-key) | Tapping a modifier is normally silent. |
@@ -200,8 +200,8 @@ A program can turn off selected keyboard features without disturbing the others.
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -232,8 +232,8 @@ Two questions go out together. A terminal that understands the keyboard question
 
 **What went wrong**
 
-- Test *scored*: no flags reply within the 100 ms post-DA1 window
-- Test *demo*: no flags reply within the 100 ms post-DA1 window
+- Test *scored*: The terminal answered the device attributes request (DA1). It sent no keyboard flags before that answer or in the next 100 ms.
+- Test *demo*: The terminal answered the device attributes request (DA1). It sent no keyboard flags before that answer or in the next 100 ms.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -572,8 +572,8 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -605,9 +605,7 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 **What went wrong**
 
 - Test *kp-0*: expected the terminal to send `ESC [ 5 7 4 2 5 u`; it sent `ESC [ 2 ~`
-- Test *kp-2*: expected the terminal to send `0x0A`; it sent `ESC [ B`
 - Test *kp-3*: expected the terminal to send `ESC [ 5 7 4 2 2 u`; it sent `ESC [ 6 ~`
-- Test *kp-4*: expected the terminal to send `0x08`; it sent `ESC [ D`
 - Test *kp-6*: expected the terminal to send `ESC [ 5 7 4 1 8 u`; it sent `ESC [ C`
 - Test *kp-7*: expected the terminal to send `ESC [ 5 7 4 2 3 u`; it sent `ESC [ H`
 - Test *kp-8*: expected the terminal to send `ESC [ 5 7 4 1 9 u`; it sent `ESC [ A`
@@ -623,8 +621,10 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 
 **Why this could not be scored**
 
-- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-1*: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
+- Test *kp-2*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Test *kp-4*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Test *kp-5*: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
@@ -638,19 +638,19 @@ Rows expected: 18. Stimuli admitted: 58. Stimuli proven delivered: 58. Rows matc
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/keypad-distinct-identity` · status draft · tests `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-divide` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-multiply` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-subtract` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-add` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-enter` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-equal` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/keypad-distinct-identity` · status draft · tests `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-divide` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-multiply` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-subtract` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-add` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-enter` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-equal` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` ❌</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-20T183830Z-6d59`, primary cold run of a paired acquisition, recorded 2026-12-20T18:38:30Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1601cb9ca0453fc6f42a7b8ce9bb26e281d7d9a872d099ea3c2d23266dd42578.
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1`: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5`: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 53 117))`; input bytes `ESC [ 2 ~ (fail) [hex: 1B 5B 32 7E] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2`: expected `(:INPUT (:BYTES 10))`; input bytes `ESC [ B (fail) [hex: 1B 5B 42] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 50 117))`; input bytes `ESC [ 6 ~ (fail) [hex: 1B 5B 36 7E] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4`: expected `(:INPUT (:BYTES 8))`; input bytes `ESC [ D (fail) [hex: 1B 5B 44] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6`: expected `(:INPUT (:BYTES 27 91 53 55 52 49 56 117))`; input bytes `ESC [ C (fail) [hex: 1B 5B 43] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 51 117))`; input bytes `ESC [ H (fail) [hex: 1B 5B 48] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8`: expected `(:INPUT (:BYTES 27 91 53 55 52 49 57 117))`; input bytes `ESC [ A (fail) [hex: 1B 5B 41] (gui)`
@@ -813,7 +813,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys"></a>
 
-## ❌ Arrow keys in normal mode
+## ❔ Arrow keys in normal mode
 
 Without enhanced key reporting, the arrow, Home and End keys send cursor commands. A modifier adds a number to that command. The demo uses one key tap: Tap Up.
 
@@ -821,16 +821,13 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 *No screenshot was captured for this behaviour in this run.*
 
-**What went wrong**
-
-- Test *down*: expected the terminal to send `0x0A`; it sent `ESC [ B`
-- Test *left*: expected the terminal to send `0x08`; it sent `ESC [ D`
-
 **Why this could not be scored**
 
-- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *down*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Test *left*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Test *end*: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 
-The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 6. Stimuli admitted: 24. Stimuli proven delivered: 24. Rows matched: 3.
 
@@ -842,16 +839,16 @@ Rows expected: 6. Stimuli admitted: 24. Stimuli proven delivered: 24. Rows match
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` ❔</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` ❔</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-20T184137Z-befa`, primary cold run of a paired acquisition, recorded 2026-12-20T18:41:37Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1601cb9ca0453fc6f42a7b8ce9bb26e281d7d9a872d099ea3c2d23266dd42578.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: No pinned terminfo bytes for this key chord
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: expected `(:INPUT (:BYTES 10))`; input bytes `ESC [ B (fail) [hex: 1B 5B 42] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left`: expected `(:INPUT (:BYTES 8))`; input bytes `ESC [ D (fail) [hex: 1B 5B 44] (gui)`
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 
 </details>
 
@@ -910,18 +907,18 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 **Why this could not be scored**
 
-- Test *f1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f2*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f3*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f4*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f6*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f7*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f10*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f11*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f12*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f1*: The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F1.
+- Test *f2*: The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F2.
+- Test *f3*: The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F3.
+- Test *f4*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F4.
+- Test *f5*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F5.
+- Test *f6*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F6.
+- Test *f7*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F7.
+- Test *f8*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F8.
+- Test *f9*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F9.
+- Test *f10*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F10.
+- Test *f11*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F11.
+- Test *f12*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F12.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -959,7 +956,7 @@ Rows expected: 12. Stimuli admitted: 75. Stimuli proven delivered: 75. Rows matc
 
 <a id="kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence"></a>
 
-## ❌ Typing with the keypad in legacy mode
+## ❔ Typing with the keypad in legacy mode
 
 In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row. With Num Lock off it acts like the left arrow instead.
 
@@ -967,17 +964,14 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 *No screenshot was captured for this behaviour in this run.*
 
-**What went wrong**
-
-- Test *kp-2*: expected the terminal to send `0x0A`; it sent `ESC [ B`
-- Test *kp-4*: expected the terminal to send `0x08`; it sent `ESC [ D`
-
 **Why this could not be scored**
 
-- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-1*: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
+- Test *kp-2*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Test *kp-4*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Test *kp-5*: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 
-The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
 Rows expected: 18. Stimuli admitted: 60. Stimuli proven delivered: 60. Rows matched: 14.
 
@@ -989,17 +983,17 @@ Rows expected: 18. Stimuli admitted: 60. Stimuli proven delivered: 60. Rows matc
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-0` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-3` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-6` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-7` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-8` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-9` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-decimal` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-divide` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-multiply` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-subtract` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-add` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-enter` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-equal` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-separator` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-0` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-3` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-6` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-7` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-8` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-9` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-decimal` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-divide` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-multiply` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-subtract` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-add` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-enter` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-equal` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-separator` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-20T184935Z-0dec`, primary cold run of a paired acquisition, recorded 2026-12-20T18:49:35Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1601cb9ca0453fc6f42a7b8ce9bb26e281d7d9a872d099ea3c2d23266dd42578.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5`: No pinned terminfo bytes for this key chord
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2`: expected `(:INPUT (:BYTES 10))`; input bytes `ESC [ B (fail) [hex: 1B 5B 42] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4`: expected `(:INPUT (:BYTES 8))`; input bytes `ESC [ D (fail) [hex: 1B 5B 44] (gui)`
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1`: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5`: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 
 </details>
 
@@ -1284,8 +1278,8 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1316,8 +1310,8 @@ Programs can save settings inside other temporary settings, like putting one boo
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1348,8 +1342,8 @@ A program can enable additional keyboard features without losing those already e
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1380,8 +1374,8 @@ A program can restore its last saved keyboard settings. The demo saves setting 1
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1412,8 +1406,8 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1444,8 +1438,8 @@ Programs can ask which keyboard features are enabled without changing them. The 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1540,8 +1534,8 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1609,8 +1603,8 @@ Restoring more saved keyboard settings than exist should turn all extra features
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1690,8 +1684,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-keyboard-protocol | 5.4% (2/37) | 100% (37/37) | 37 | 2 | 24 | 0 | 11 | 0 | 0 | 0 |
-| kitty-keyboard-protocol (own) | 5.4% (2/37) | 100% (37/37) | 37 | 2 | 24 | 0 | 11 | 0 | 0 | 0 |
+| kitty-keyboard-protocol | 5.7% (2/35) | 100% (35/35) | 35 | 2 | 22 | 0 | 11 | 0 | 0 | 0 |
+| kitty-keyboard-protocol (own) | 5.7% (2/35) | 100% (35/35) | 35 | 2 | 22 | 0 | 11 | 0 | 0 | 0 |
 
 ### Verified-only set
 

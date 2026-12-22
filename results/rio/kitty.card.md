@@ -16,8 +16,8 @@ This card covers 2 of the 49 behaviours in [kitty terminal protocol extensions](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Turning off bold without turning off faint](#kitty-sgr-sgr-221-resets-only-bold) | Bold makes text heavier and faint makes it dimmer.<br>*The terminal could not report the setting this test checks.* |
-| ❔ not checked yet | [Turning off faint without turning off bold](#kitty-sgr-sgr-222-resets-only-faint) | Bold makes text heavier and faint makes it dimmer.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [Turning off bold without turning off faint](#kitty-sgr-sgr-221-resets-only-bold) | Bold makes text heavier and faint makes it dimmer.<br>*The test had no available reader for this report. It did not send a setting (DECRQSS) request.* |
+| ❔ not checked yet | [Turning off faint without turning off bold](#kitty-sgr-sgr-222-resets-only-faint) | Bold makes text heavier and faint makes it dimmer.<br>*The test had no available reader for this report. It did not send a setting (DECRQSS) request.* |
 
 <a id="kitty-sgr-sgr-221-resets-only-bold"></a>
 
@@ -33,8 +33,8 @@ Bold makes text heavier and faint makes it dimmer. A program can combine the two
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the terminal could not report the setting this test checks
-- Test *demo*: the terminal could not report the setting this test checks
+- Test *scored*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
+- Test *demo*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -67,8 +67,8 @@ Bold makes text heavier and faint makes it dimmer. A program can combine the two
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the terminal could not report the setting this test checks
-- Test *demo*: the terminal could not report the setting this test checks
+- Test *scored*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
+- Test *demo*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
 
 The picture has not been compared with an approved picture for this terminal.
 

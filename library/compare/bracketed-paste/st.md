@@ -12,8 +12,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-52efe8c9ab01"></a>[Asking to have pasted text marked as pasted](../../bracketed-paste/modes/bracketed-paste-mode-is-stored/README.md) | [`stored`](_tests-1.md#c-52efe8c9ab01) | Inconclusive · the terminal did not answer a question the test needed to check this | [bracketed paste](../../../results/st/bracketed-paste.card.md#bracketed-paste-modes-bracketed-paste-mode-is-stored) |
-| <a id="t-2cec59b64846"></a>[Asking to have pasted text marked as pasted](../../bracketed-paste/modes/bracketed-paste-mode-is-stored/README.md) | [`demo`](_tests-1.md#c-2cec59b64846) | Inconclusive · the terminal did not answer a question the test needed to check this | [bracketed paste](../../../results/st/bracketed-paste.card.md#bracketed-paste-modes-bracketed-paste-mode-is-stored) |
+| <a id="t-52efe8c9ab01"></a>[Asking to have pasted text marked as pasted](../../bracketed-paste/modes/bracketed-paste-mode-is-stored/README.md) | [`stored`](_tests-1.md#c-52efe8c9ab01) | Inconclusive · The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer. | [bracketed paste](../../../results/st/bracketed-paste.card.md#bracketed-paste-modes-bracketed-paste-mode-is-stored) |
+| <a id="t-2cec59b64846"></a>[Asking to have pasted text marked as pasted](../../bracketed-paste/modes/bracketed-paste-mode-is-stored/README.md) | [`demo`](_tests-1.md#c-2cec59b64846) | Inconclusive · The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer. | [bracketed paste](../../../results/st/bracketed-paste.card.md#bracketed-paste-modes-bracketed-paste-mode-is-stored) |
 
 <a id="tests-passed"></a>
 

@@ -100,8 +100,8 @@ This card covers 83 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
 | ✅ pass · *scaled glyph class* | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
 | ✅ pass · *scaled glyph class* | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The final picture cannot show whether the row was double width before the request to restore normal width.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The final picture cannot show whether the row was double width before the request to restore normal width.* |
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ➖ not-applicable | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | ✅ pass | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
@@ -121,7 +121,7 @@ This card covers 83 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
 | ✅ pass (animation not verified) | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
 | ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
-| ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The test could not read the screen attributes this check needs.* |
+| ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style.* |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop.<br>*Not all required rows were checked.* |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
@@ -2542,7 +2542,7 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 ![Reversing the screen colours on xterm acting as a VT102 (test demo)](../media/0b/0b6e7f298293922a7d7078129bb4dbe5ab37d4eeb7bf34436f04556e81633b26.png)
 
-ttest compared the characters within each picture. Two independent launches gave identical pixels. The entire background took the configured text colour. The title and NORMAL COLOURS are black.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
@@ -2586,8 +2586,8 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
+- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
 
 - Test *glyph*: Counted in the scaled glyph class. The wide letters match the pinned DejaVu Sans Mono drawn twice as wide at unchanged height, pixel for pixel. This compares visible letters, not DEC hardware or how many columns the row accepts.
 
@@ -2632,8 +2632,8 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
+- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
 
 - Test *glyph*: Counted in the scaled glyph class. The rows together look exactly like xterm's own font (the pinned DejaVu Sans Mono) drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This shows the picture matches xterm's font enlarged; it does not show how a DEC terminal draws double-size letters, which row drew which half, or how many columns the rows accept.
 
@@ -2670,7 +2670,7 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
 
@@ -2702,7 +2702,7 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
 
@@ -3278,8 +3278,8 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **Why this could not be scored**
 
-- Test *el*: the test could not read the screen attributes this check needs
-- Test *ed*: the test could not read the screen attributes this check needs
+- Test *el*: The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style.
+- Test *ed*: The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style.
 
 The picture has not been compared with an approved picture for this terminal.
 

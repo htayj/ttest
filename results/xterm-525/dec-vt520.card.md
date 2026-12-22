@@ -229,7 +229,7 @@ This card covers 217 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](
 | ✅ pass (animation not verified) | [Choosing an underline cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-underline-styles) | Instead of a solid block, a program can ask for the cursor to be a thin line under the character position, blinking or steady. |
 | ✅ pass | [Switching the terminal into its VT520 (level 5) mode](#dec-vt520-level-decscl-sixty-five-selects-level-five) | DEC terminals can be told to behave like an older, simpler model, which DEC calls a conformance level; the VT520 adds level 5, its own full feature set. |
 | ✅ pass | [Keeping the screen when switching between 80 and 132 columns](#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC terminals can switch between 80 and 132 characters per line, and normally wipe the screen when they do. |
-| ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The test needs matching measurements of the block and underline in two independent launches.* |
 | ✅ pass | [Choosing which terminal model to identify as](#dec-vt520-reports-dectid-selects-primary-da-answer) | A VT520 can be told to identify itself as an older DEC model, so that old programs which only recognise, say, a VT102 accept it. |
 | ✅ pass | [Telling programs it is a VT520 when asked for model details](#dec-vt520-reports-da2-identifies-vt520) | Besides the basic identification, a program can ask DEC terminals for a second, more detailed one: the exact model, its firmware version and the keyboard attached. |
 | ✅ pass | [Resetting tab stops to every 8 columns in one step](#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | Tab stops are the columns the cursor jumps to when a tab character arrives. |
@@ -772,9 +772,9 @@ A program can open up a given number of empty rows at the cursor's row, pushing 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *by-count*: the terminal refused this by policy
-- Test *no-parameter*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *by-count*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *no-parameter*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/ecma-48/edit/il-inserts-blank-lines/README.md)
 
@@ -805,9 +805,9 @@ A program can delete a given number of rows starting at the cursor's row, pullin
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *by-count*: the terminal refused this by policy
-- Test *no-parameter*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *by-count*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *no-parameter*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/ecma-48/edit/dl-deletes-lines/README.md)
 
@@ -868,8 +868,8 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **Why this could not be scored**
 
-- Test *no-parameter*: the terminal refused this by policy
-- Test *zero-parameter*: the terminal refused this by policy
+- Test *no-parameter*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *zero-parameter*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/ecma-48/erase/ed-zero-erases-to-end-of-screen/README.md)
 
@@ -898,7 +898,7 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **Why this could not be scored**
 
-- Test *erases-before*: the terminal refused this by policy
+- Test *erases-before*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
 
@@ -926,7 +926,7 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **Why this could not be scored**
 
-- Test *erases-all*: the terminal refused this by policy
+- Test *erases-all*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/ecma-48/erase/ed-two-erases-whole-screen/README.md)
 
@@ -954,8 +954,8 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **Why this could not be scored**
 
-- Test *no-parameter*: the terminal refused this by policy
-- Test *zero-parameter*: the terminal refused this by policy
+- Test *no-parameter*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *zero-parameter*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
 
@@ -984,7 +984,7 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **Why this could not be scored**
 
-- Test *erases-before*: the terminal refused this by policy
+- Test *erases-before*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/ecma-48/erase/el-one-erases-from-start-of-line/README.md)
 
@@ -1012,7 +1012,7 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **Why this could not be scored**
 
-- Test *erases-line*: the terminal refused this by policy
+- Test *erases-line*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
 
@@ -1040,8 +1040,8 @@ A program can blank out a given number of characters from the cursor onwards, wi
 
 **Why this could not be scored**
 
-- Test *by-count*: the terminal refused this by policy
-- Test *no-parameter*: the terminal refused this by policy
+- Test *by-count*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *no-parameter*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 One behaviour on this card relies on this one and was not scored: [Erasing "zero" characters erases one](#dec-vt220-erase-ech-zero-parameter-erases-one).
 
@@ -1145,9 +1145,9 @@ A program can make everything on the screen move up by a given number of rows, a
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *by-count*: the terminal refused this by policy
-- Test *no-parameter*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *by-count*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *no-parameter*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 One behaviour on this card relies on this one and was not scored: [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place).
 
@@ -1180,9 +1180,9 @@ A program can make everything on the screen move down by a given number of rows:
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *by-count*: the terminal refused this by policy
-- Test *no-parameter*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *by-count*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *no-parameter*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/ecma-48/scroll/sd-moves-content-down/README.md)
 
@@ -1767,7 +1767,7 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **Why this could not be scored**
 
-- Test *erases*: the terminal refused this by policy
+- Test *erases*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt52/erase/esc-j-erases-to-end-of-screen/README.md)
 
@@ -1796,7 +1796,7 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **Why this could not be scored**
 
-- Test *erases*: the terminal refused this by policy
+- Test *erases*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt52/erase/esc-k-erases-to-end-of-line/README.md)
 
@@ -2156,8 +2156,8 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 **Why this could not be scored**
 
-- Test *cud-at-bottom*: the terminal refused this by policy
-- Test *cuu-at-top*: the terminal refused this by policy
+- Test *cud-at-bottom*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *cuu-at-top*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
 
@@ -2683,10 +2683,10 @@ A program can ask a VT100 for its serial-line settings, such as parity, bits per
 
 **What went wrong**
 
-- Test *unsolicited-allowed*: the terminal did not answer at all, so it does not support this
-- Test *no-parameter*: the terminal did not answer at all, so it does not support this
-- Test *on-request-only*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *unsolicited-allowed*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *no-parameter*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *on-request-only*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 [Compare with the original](../../library/dec-vt100/reports/decreqtparm-reply-shape/README.md)
 
@@ -2740,7 +2740,7 @@ DEC service engineers used a test pattern that fills the whole screen with the l
 
 **Why this could not be scored**
 
-- Test *fills*: the terminal refused this by policy
+- Test *fills*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt100/reset/decaln-fills-screen-with-e/README.md)
 
@@ -2908,10 +2908,10 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 **Why this could not be scored**
 
-- Test *ind*: the terminal refused this by policy
-- Test *nel*: the terminal refused this by policy
-- Test *lf*: the terminal refused this by policy
-- Test *whole-screen*: the terminal refused this by policy
+- Test *ind*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *nel*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *lf*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *whole-screen*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 One behaviour on this card relies on this one and was not scored: [Scrolling stays inside the margin box](#dec-vt420-margins-ind-scrolls-only-margin-box).
 
@@ -2967,8 +2967,8 @@ Reverse index at the top of a scrolling region pushes the region's rows down by 
 
 **Why this could not be scored**
 
-- Test *inside-region*: the terminal refused this by policy
-- Test *whole-screen*: the terminal refused this by policy
+- Test *inside-region*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *whole-screen*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-scrolls-only-the-region/README.md)
 
@@ -3289,8 +3289,8 @@ Commands that delete characters, insert lines or delete lines take a count. DEC 
 **Why this could not be scored**
 
 - Test *dch*: the terminal refused this by policy
-- Test *il*: the terminal refused this by policy
-- Test *dl*: the terminal refused this by policy
+- Test *il*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *dl*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt102/edit/dch-il-dl-zero-means-one/README.md)
 
@@ -3343,8 +3343,8 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 **Why this could not be scored**
 
-- Test *two-lines*: the terminal refused this by policy
-- Test *count-past-bottom-margin*: the terminal refused this by policy
+- Test *two-lines*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *count-past-bottom-margin*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 One behaviour on this card relies on this one and was not scored: [Inserting and deleting lines stays inside the side margins](#dec-vt420-margins-il-dl-stay-inside-margins).
 
@@ -3375,8 +3375,8 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 **Why this could not be scored**
 
-- Test *two-lines*: the terminal refused this by policy
-- Test *count-past-bottom-margin*: the terminal refused this by policy
+- Test *two-lines*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *count-past-bottom-margin*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
@@ -3563,10 +3563,10 @@ A program can mark text as protected as it writes it, for example the labels of 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *below*: the terminal refused this by policy
-- Test *above*: the terminal refused this by policy
-- Test *all*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *below*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *above*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *all*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 One behaviour on this card relies on this one and was not scored: [Erasing a block but keeping protected text](#dec-vt420-rectangles-decsera-skips-protected-cells).
 
@@ -3600,10 +3600,10 @@ Like selective erase of the screen, but limited to the line the cursor is on: un
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *to-end*: the terminal refused this by policy
-- Test *from-start*: the terminal refused this by policy
-- Test *whole-line*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *to-end*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *from-start*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *whole-line*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 2 behaviours on this card rely on this one and were not scored: [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state), [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes).
 
@@ -3637,9 +3637,9 @@ Protecting text only shields it from the special "selective" erase. The ordinary
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *el*: the terminal refused this by policy
-- Test *ed*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *el*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *ed*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt220/erase/ed-and-el-ignore-protection/README.md)
 
@@ -4762,8 +4762,8 @@ A program can ask the terminal for a checksum, a single number computed from the
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *reply-shape*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *reply-shape*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-echoes-request-id/README.md)
 
@@ -4793,9 +4793,9 @@ A checksum is only useful if the same screen contents always give the same numbe
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *equal*: the terminal refused this by policy
-- Test *equal-with-offset*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *equal*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *equal-with-offset*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-same-text-same-sum/README.md)
 
@@ -4826,9 +4826,9 @@ A checksum is only useful if it notices changes. Asked for checksums of two plac
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *differs*: the terminal refused this by policy
-- Test *differs-by-blank*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *differs*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *differs-by-blank*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-one-cell-changes-sum/README.md)
 
@@ -4859,10 +4859,10 @@ A program can open a blank column, or several, down the whole height of the scro
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *insert*: the terminal refused this by policy
-- Test *within-top-bottom-margins*: the terminal refused this by policy
-- Test *outside-margins-ignored*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *insert*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *within-top-bottom-margins*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *outside-margins-ignored*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt420/edit/decic-inserts-columns/README.md)
 
@@ -4894,10 +4894,10 @@ A program can remove a column, or several, down the whole height of the scrollin
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *delete*: the terminal refused this by policy
-- Test *within-top-bottom-margins*: the terminal refused this by policy
-- Test *outside-margins-ignored*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *delete*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *within-top-bottom-margins*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *outside-margins-ignored*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt420/edit/decdc-deletes-columns/README.md)
 
@@ -5111,7 +5111,7 @@ In origin mode a program gives positions relative to the top-left corner of its 
 
 **Why this could not be scored**
 
-- Test *counts-from-margins*: the terminal refused this by policy
+- Test *counts-from-margins*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt420/margins/cup-honours-left-right-margins/README.md)
 
@@ -5320,8 +5320,8 @@ A program can ask the terminal to copy a rectangular block of the screen to anot
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *copy*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *copy*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt420/rectangles/deccra-copies-rectangle/README.md)
 
@@ -5351,8 +5351,8 @@ A program can ask the terminal to fill a rectangular block of the screen with on
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *fill*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *fill*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt420/rectangles/decfra-fills-rectangle/README.md)
 
@@ -5382,8 +5382,8 @@ A program can blank out a rectangular block of the screen, such as the inside of
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *erase*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *erase*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt420/rectangles/decera-erases-rectangle/README.md)
 
@@ -5616,7 +5616,7 @@ This request moves the cursor one column to the right; when the cursor is alread
 
 **Why this could not be scored**
 
-- Test *scrolls-at-right-margin*: the terminal refused this by policy
+- Test *scrolls-at-right-margin*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt420/scroll/decfi-scrolls-left-at-right-margin/README.md)
 
@@ -5644,7 +5644,7 @@ This request moves the cursor one column to the left; when the cursor is already
 
 **Why this could not be scored**
 
-- Test *scrolls-at-left-margin*: the terminal refused this by policy
+- Test *scrolls-at-left-margin*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 [Compare with the original](../../library/dec-vt420/scroll/decbi-scrolls-right-at-left-margin/README.md)
 
@@ -5884,8 +5884,8 @@ Two pictures show the same cursor position between brackets. The first requests 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: The test needs matching measurements of the block and underline in two independent launches.
+- Test *demo*: The test needs matching measurements of the block and underline in two independent launches.
 
 [Compare with the original](../../library/dec-vt520/rendering/decscusr-selects-visible-shape/README.md)
 

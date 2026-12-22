@@ -21,7 +21,7 @@ This card covers 23 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ❌ fail | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
 | ✅ pass | [Moving the cursor up stops at the top of the scrolling region](#dec-vt100-cursor-cuu-stops-at-top-margin) | When a program moves the cursor up by more rows than there are, the terminal stops it instead of wrapping around or scrolling. |
-| ❔ not checked yet | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore.<br>*The test could not read the screen attributes this check needs.* |
+| ❔ not checked yet | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore.<br>*The printed copy contains the text but omits the style of each character.* |
 | ✅ pass | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. |
 | ✅ pass | [Arrow keys switch their reports](#dec-vt100-keyboard-decckm-selects-cursor-encoding) | The four arrow keys send cursor movements in normal mode and application reports in application mode. |
 | ✅ pass | [The keypad can send application reports](#dec-vt100-keyboard-deckpam-selects-application-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. |
@@ -32,16 +32,16 @@ This card covers 23 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ⏸️ blocked by another check | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Not scored: it relies on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out fail on this terminal. |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
+| ❔ not checked yet | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
 | ❌ fail | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode), [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
 | ✅ pass | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | ✅ pass | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 | ✅ pass | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | A full reset makes a VT100 run its power-on self-test, and DEC's guide warns that characters arriving during it are thrown away. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The test could not read the screen attributes this check needs.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*The printed copy contains the text but omits the style of each character.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line.<br>*The printed copy contains the text but omits the style of each character.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The printed copy contains the text but omits the style of each character.* |
 
 <a id="ecma-48-reports-cpr-reply"></a>
 
@@ -231,9 +231,9 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **Why this could not be scored**
 
-- Test *restores-blink*: the test could not read the screen attributes this check needs
-- Test *restores-reverse*: the test could not read the screen attributes this check needs
-- Test *restores-plain*: the test could not read the screen attributes this check needs
+- Test *restores-blink*: The printed copy contains the text but omits the style of each character.
+- Test *restores-reverse*: The printed copy contains the text but omits the style of each character.
+- Test *restores-plain*: The printed copy contains the text but omits the style of each character.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -528,7 +528,7 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **Why this could not be scored**
 
-- Test *glyph*: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored.
+- Test *glyph*: The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
@@ -557,7 +557,7 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **Why this could not be scored**
 
-- Test *glyph*: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored.
+- Test *glyph*: The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
@@ -588,8 +588,8 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *glyph*: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *glyph*: The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group.
+- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
 
@@ -622,9 +622,9 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *ed-two*: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored.
-- Test *ed-zero-from-above*: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *ed-two*: The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group.
+- Test *ed-zero-from-above*: The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group.
+- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
 
@@ -797,8 +797,8 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **Why this could not be scored**
 
-- Test *one-sgr*: the test could not read the screen attributes this check needs
-- Test *separate-sgrs*: the test could not read the screen attributes this check needs
+- Test *one-sgr*: The printed copy contains the text but omits the style of each character.
+- Test *separate-sgrs*: The printed copy contains the text but omits the style of each character.
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
@@ -828,8 +828,8 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **Why this could not be scored**
 
-- Test *after-cup*: the test could not read the screen attributes this check needs
-- Test *after-cr-lf*: the test could not read the screen attributes this check needs
+- Test *after-cup*: The printed copy contains the text but omits the style of each character.
+- Test *after-cr-lf*: The printed copy contains the text but omits the style of each character.
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
@@ -859,8 +859,8 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **Why this could not be scored**
 
-- Test *el*: the test could not read the screen attributes this check needs
-- Test *ed*: the test could not read the screen attributes this check needs
+- Test *el*: The printed copy contains the text but omits the style of each character.
+- Test *ed*: The printed copy contains the text but omits the style of each character.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 

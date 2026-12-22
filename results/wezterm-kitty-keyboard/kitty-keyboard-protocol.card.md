@@ -574,9 +574,10 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 **What went wrong**
 
 - Test *kp-0*: expected the terminal to send `ESC [ 2 ~`; it sent `ESC [ 5 7 4 2 5 ; 1 u`
-- Test *kp-2*: expected the terminal to send `0x0A`; it sent `ESC [ 5 7 4 2 0 ; 1 u`
+- Test *kp-1*: expected the terminal to send `ESC [ F` or `ESC [ 8 ~`; it sent `ESC [ 5 7 4 2 4 ; 1 u`
+- Test *kp-2*: expected the terminal to send `ESC [ B`; it sent `ESC [ 5 7 4 2 0 ; 1 u`
 - Test *kp-3*: expected the terminal to send `ESC [ 6 ~`; it sent `ESC [ 5 7 4 2 2 ; 1 u`
-- Test *kp-4*: expected the terminal to send `0x08`; it sent `ESC [ 5 7 4 1 7 ; 1 u`
+- Test *kp-4*: expected the terminal to send `ESC [ D`; it sent `ESC [ 5 7 4 1 7 ; 1 u`
 - Test *kp-6*: expected the terminal to send `ESC [ C`; it sent `ESC [ 5 7 4 1 8 ; 1 u`
 - Test *kp-7*: expected the terminal to send `ESC [ H` or `ESC [ 7 ~`; it sent `ESC [ 5 7 4 2 3 ; 1 u`
 - Test *kp-8*: expected the terminal to send `ESC [ A`; it sent `ESC [ 5 7 4 1 9 ; 1 u`
@@ -593,8 +594,7 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 
 **Why this could not be scored**
 
-- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-5*: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
@@ -604,19 +604,22 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/keypad-distinct-identity` · status draft · tests `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-divide` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-multiply` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-subtract` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-add` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-enter` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-equal` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/keypad-distinct-identity` · status draft · tests `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-divide` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-multiply` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-subtract` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-add` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-enter` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-equal` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-21T111055Z-884d`, primary cold run of a paired acquisition, recorded 2026-12-21T11:10:55Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 862252080b29441936d287d3bbd4ca445e6a9ae785545760a2945a8e3ff6a288.
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1`: The first key did not match the input bytes from the terminal’s pinned terminfo entry.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2`: The first key did not match the input bytes from the terminal’s pinned terminfo entry.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4`: The first key did not match the input bytes from the terminal’s pinned terminfo entry.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5`: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0`: expected `(:INPUT (:BYTES 27 91 50 126))`; input bytes `ESC [ 5 7 4 2 5 ; 1 u (fail) [hex: 1B 5B 35 37 34 32 35 3B 31 75] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2`: expected `(:INPUT (:BYTES 10))`; input bytes `ESC [ 5 7 4 2 0 ; 1 u (fail) [hex: 1B 5B 35 37 34 32 30 3B 31 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1`: expected `(:INPUT (:ONE-OF (:BYTES 27 91 70) (:BYTES 27 91 56 126)))`; input bytes `ESC [ 5 7 4 2 4 ; 1 u (fail) [hex: 1B 5B 35 37 34 32 34 3B 31 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2`: expected `(:INPUT (:BYTES 27 91 66))`; input bytes `ESC [ 5 7 4 2 0 ; 1 u (fail) [hex: 1B 5B 35 37 34 32 30 3B 31 75] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3`: expected `(:INPUT (:BYTES 27 91 54 126))`; input bytes `ESC [ 5 7 4 2 2 ; 1 u (fail) [hex: 1B 5B 35 37 34 32 32 3B 31 75] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4`: expected `(:INPUT (:BYTES 8))`; input bytes `ESC [ 5 7 4 1 7 ; 1 u (fail) [hex: 1B 5B 35 37 34 31 37 3B 31 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4`: expected `(:INPUT (:BYTES 27 91 68))`; input bytes `ESC [ 5 7 4 1 7 ; 1 u (fail) [hex: 1B 5B 35 37 34 31 37 3B 31 75] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6`: expected `(:INPUT (:BYTES 27 91 67))`; input bytes `ESC [ 5 7 4 1 8 ; 1 u (fail) [hex: 1B 5B 35 37 34 31 38 3B 31 75] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7`: expected `(:INPUT (:ONE-OF (:BYTES 27 91 72) (:BYTES 27 91 55 126)))`; input bytes `ESC [ 5 7 4 2 3 ; 1 u (fail) [hex: 1B 5B 35 37 34 32 33 3B 31 75] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8`: expected `(:INPUT (:BYTES 27 91 65))`; input bytes `ESC [ 5 7 4 1 9 ; 1 u (fail) [hex: 1B 5B 35 37 34 31 39 3B 31 75] (gui)`
@@ -836,15 +839,12 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 **What went wrong**
 
 - Test *up*: expected the terminal to send `ESC [ A`; it sent `ESC [ 1 ; 1 A`
-- Test *down*: expected the terminal to send `0x0A`; it sent `ESC [ 1 ; 1 B`
-- Test *left*: expected the terminal to send `0x08`; it sent `ESC [ 1 ; 1 D`
+- Test *down*: expected the terminal to send `ESC [ B`; it sent `ESC [ 1 ; 1 B`
+- Test *left*: expected the terminal to send `ESC [ D`; it sent `ESC [ 1 ; 1 D`
 - Test *right*: expected the terminal to send `ESC [ C`; it sent `ESC [ 1 ; 1 C`
 - Test *home*: expected the terminal to send `ESC [ H` or `ESC [ 7 ~`; it sent `ESC [ 1 ; 1 H`
+- Test *end*: expected the terminal to send `ESC [ F` or `ESC [ 8 ~`; it sent `ESC [ 1 ; 1 F`
 - Test *demo*: expected the terminal to send `ESC [ A`; it sent `ESC [ 1 ; 1 A`
-
-**Why this could not be scored**
-
-- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
@@ -854,19 +854,22 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-27T112326Z-ebbf`, primary cold run of a paired acquisition, recorded 2026-11-27T11:23:26Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `57a3047647b684b1bea7e24c7fd7c645c4951ec7`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7fdfd41d6be087a88335f893a1797185a0e30a4b70cae9aabd6da029e8963082.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: The first key did not match the input bytes from the terminal’s pinned terminfo entry.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left`: The first key did not match the input bytes from the terminal’s pinned terminfo entry.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: The first key did not match the input bytes from the terminal’s pinned terminfo entry.
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up`: expected `(:INPUT (:BYTES 27 91 65))`; input bytes `ESC [ 1 ; 1 A (fail) [hex: 1B 5B 31 3B 31 41] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: expected `(:INPUT (:BYTES 10))`; input bytes `ESC [ 1 ; 1 B (fail) [hex: 1B 5B 31 3B 31 42] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left`: expected `(:INPUT (:BYTES 8))`; input bytes `ESC [ 1 ; 1 D (fail) [hex: 1B 5B 31 3B 31 44] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: expected `(:INPUT (:BYTES 27 91 66))`; input bytes `ESC [ 1 ; 1 B (fail) [hex: 1B 5B 31 3B 31 42] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left`: expected `(:INPUT (:BYTES 27 91 68))`; input bytes `ESC [ 1 ; 1 D (fail) [hex: 1B 5B 31 3B 31 44] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right`: expected `(:INPUT (:BYTES 27 91 67))`; input bytes `ESC [ 1 ; 1 C (fail) [hex: 1B 5B 31 3B 31 43] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home`: expected `(:INPUT (:ONE-OF (:BYTES 27 91 72) (:BYTES 27 91 55 126)))`; input bytes `ESC [ 1 ; 1 H (fail) [hex: 1B 5B 31 3B 31 48] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: expected `(:INPUT (:ONE-OF (:BYTES 27 91 70) (:BYTES 27 91 56 126)))`; input bytes `ESC [ 1 ; 1 F (fail) [hex: 1B 5B 31 3B 31 46] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo`: expected `(:INPUT (:BYTES 27 91 65))`; input bytes `ESC [ 1 ; 1 A (fail) [hex: 1B 5B 31 3B 31 41] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1002,9 +1005,10 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 **What went wrong**
 
 - Test *kp-0*: expected the terminal to send `ESC [ 2 ~`; it sent `ESC [ 2 ; 1 ~`
-- Test *kp-2*: expected the terminal to send `0x0A`; it sent `ESC [ 1 ; 1 B`
+- Test *kp-1*: expected the terminal to send `ESC [ F` or `ESC [ 8 ~`; it sent `ESC [ 1 ; 1 F`
+- Test *kp-2*: expected the terminal to send `ESC [ B`; it sent `ESC [ 1 ; 1 B`
 - Test *kp-3*: expected the terminal to send `ESC [ 6 ~`; it sent `ESC [ 6 ; 1 ~`
-- Test *kp-4*: expected the terminal to send `0x08`; it sent `ESC [ 1 ; 1 D`
+- Test *kp-4*: expected the terminal to send `ESC [ D`; it sent `ESC [ 1 ; 1 D`
 - Test *kp-6*: expected the terminal to send `ESC [ C`; it sent `ESC [ 1 ; 1 C`
 - Test *kp-7*: expected the terminal to send `ESC [ H` or `ESC [ 7 ~`; it sent `ESC [ 1 ; 1 H`
 - Test *kp-8*: expected the terminal to send `ESC [ A`; it sent `ESC [ 1 ; 1 A`
@@ -1013,8 +1017,7 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 **Why this could not be scored**
 
-- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-5*: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
@@ -1035,19 +1038,22 @@ Rows expected: 18. Stimuli admitted: 11. Stimuli proven delivered: 11. Rows matc
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-0` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-3` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-6` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-7` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-8` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-9` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-decimal` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-0` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-3` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-6` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-7` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-8` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-9` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-decimal` ❌</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-27T151041Z-07db`, primary cold run of a paired acquisition, recorded 2026-11-27T15:10:41Z.
 - Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7fdfd41d6be087a88335f893a1797185a0e30a4b70cae9aabd6da029e8963082.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1`: The first key did not match the input bytes from the terminal’s pinned terminfo entry.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2`: The first key did not match the input bytes from the terminal’s pinned terminfo entry.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4`: The first key did not match the input bytes from the terminal’s pinned terminfo entry.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5`: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-0`: expected `(:INPUT (:BYTES 27 91 50 126))`; input bytes `ESC [ 2 ; 1 ~ (fail) [hex: 1B 5B 32 3B 31 7E] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2`: expected `(:INPUT (:BYTES 10))`; input bytes `ESC [ 1 ; 1 B (fail) [hex: 1B 5B 31 3B 31 42] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1`: expected `(:INPUT (:ONE-OF (:BYTES 27 91 70) (:BYTES 27 91 56 126)))`; input bytes `ESC [ 1 ; 1 F (fail) [hex: 1B 5B 31 3B 31 46] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2`: expected `(:INPUT (:BYTES 27 91 66))`; input bytes `ESC [ 1 ; 1 B (fail) [hex: 1B 5B 31 3B 31 42] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-3`: expected `(:INPUT (:BYTES 27 91 54 126))`; input bytes `ESC [ 6 ; 1 ~ (fail) [hex: 1B 5B 36 3B 31 7E] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4`: expected `(:INPUT (:BYTES 8))`; input bytes `ESC [ 1 ; 1 D (fail) [hex: 1B 5B 31 3B 31 44] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4`: expected `(:INPUT (:BYTES 27 91 68))`; input bytes `ESC [ 1 ; 1 D (fail) [hex: 1B 5B 31 3B 31 44] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-6`: expected `(:INPUT (:BYTES 27 91 67))`; input bytes `ESC [ 1 ; 1 C (fail) [hex: 1B 5B 31 3B 31 43] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-7`: expected `(:INPUT (:ONE-OF (:BYTES 27 91 72) (:BYTES 27 91 55 126)))`; input bytes `ESC [ 1 ; 1 H (fail) [hex: 1B 5B 31 3B 31 48] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-8`: expected `(:INPUT (:BYTES 27 91 65))`; input bytes `ESC [ 1 ; 1 A (fail) [hex: 1B 5B 31 3B 31 41] (gui)`

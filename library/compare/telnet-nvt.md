@@ -7,7 +7,7 @@
 | [GNU Telnet](telnet-nvt/inetutils-telnet.md) | [4/4](telnet-nvt/inetutils-telnet.md) | 0 | 0 | 0 | 0 |
 | [Plink](telnet-nvt/plink-telnet.md) | [2/4](telnet-nvt/plink-telnet.md) | 0 | 0 | 0 | [2](telnet-nvt/plink-telnet.md#tests-blocked) |
 
-The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
 <details><summary>Behaviour scorecards for direct runs</summary>
 

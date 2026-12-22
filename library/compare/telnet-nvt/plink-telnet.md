@@ -12,8 +12,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-2eb258126636"></a>[Return sends a line break](../../telnet-nvt/input/return-sends-nvt-newline/README.md) | [`demo`](_tests-1.md#c-2eb258126636) | Blocked · Input not confirmed. the client's terminal passes Return as a bare carriage return, so no independent newline mapping exists | [Telnet NVT](../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-return-sends-nvt-newline) |
-| <a id="t-c1cbfba8304e"></a>[A reserved byte travels as data](../../telnet-nvt/input/doubles-iac-in-binary-data/README.md) | [`demo`](_tests-1.md#c-c1cbfba8304e) | Blocked · Input not confirmed. the client's terminal does not pass 8-bit input unchanged | [Telnet NVT](../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-doubles-iac-in-binary-data) |
+| <a id="t-2eb258126636"></a>[Return sends a line break](../../telnet-nvt/input/return-sends-nvt-newline/README.md) | [`demo`](_tests-1.md#c-2eb258126636) | Blocked · The client's terminal passes Return as a bare carriage return, so no independent newline mapping exists. | [Telnet NVT](../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-return-sends-nvt-newline) |
+| <a id="t-c1cbfba8304e"></a>[A reserved byte travels as data](../../telnet-nvt/input/doubles-iac-in-binary-data/README.md) | [`demo`](_tests-1.md#c-c1cbfba8304e) | Blocked · The client's terminal does not pass 8-bit input unchanged. | [Telnet NVT](../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-doubles-iac-in-binary-data) |
 
 <a id="tests-passed"></a>
 

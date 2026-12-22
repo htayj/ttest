@@ -6083,7 +6083,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 - Test *scored*: This library does not render the terminal display.
 - Test *demo*: This library does not render the terminal display.
-- Test *glyph*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *glyph*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
@@ -6192,7 +6192,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 - Test *scored*: This library does not render the terminal display.
 - Test *demo*: This library does not render the terminal display.
-- Test *glyph*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *glyph*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
@@ -6261,7 +6261,7 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *glyph*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *glyph*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 - Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
@@ -6329,8 +6329,8 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *ed-two*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
-- Test *ed-zero-from-above*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *ed-two*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
+- Test *ed-zero-from-above*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 - Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
@@ -10402,8 +10402,8 @@ A VT220 has a socket for a local printer, and a program can ask the terminal whe
 
 **What went wrong**
 
-- Test *answered*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *answered*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -10470,8 +10470,8 @@ On a VT220 a program can load its own text into the function keys, unless the us
 
 **What went wrong**
 
-- Test *answered*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *answered*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -10538,8 +10538,8 @@ DEC keyboards came in many national layouts, and a program can ask the terminal 
 
 **What went wrong**
 
-- Test *answered*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *answered*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

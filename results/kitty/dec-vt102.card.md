@@ -121,7 +121,7 @@ This card covers 121 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
 | ✅ pass (animation not verified) | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
 | ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
-| ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The test could not read the screen attributes this check needs.* |
+| ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The screen copy omits the attributes of the cells this test checks.* |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ❌ fail | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ⏸️ blocked by another check | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr), [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | Not scored: they rely on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
@@ -134,11 +134,11 @@ This card covers 121 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
 | ✅ pass | [Inserting or deleting lines outside the scrolling region does nothing](#dec-vt102-edit-il-dl-ignored-outside-scrolling-region) | When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. |
 | ✅ pass | [Insert mode drops what is pushed off the right edge](#dec-vt102-edit-irm-drops-characters-past-right-edge) | In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. |
-| ❔ not checked yet | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print.<br>*The test could not read the bytes sent to the printer.* |
-| ❔ not checked yet | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.<br>*The test could not read the bytes sent to the printer.* |
-| ❔ not checked yet | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER.<br>*The test could not read the screen to check this.* |
-| ❔ not checked yet | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside.<br>*The test could not read the bytes sent to the printer.* |
-| ❔ not checked yet | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice.<br>*The test could not read the bytes sent to the printer.* |
+| ❔ not checked yet | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
+| ❔ not checked yet | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
+| ❔ not checked yet | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER.<br>*The test could not read the screen to check that EARLIER stayed in place while output went to the printer.* |
+| ❔ not checked yet | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
+| ❔ not checked yet | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ✅ pass | [A full reset turns insert mode off](#dec-vt102-reset-ris-resets-insert-mode) | A full reset puts the terminal back to how it was when it was switched on. |
 
 <a id="ecma-48-controls-bs-moves-back-one-position"></a>
@@ -1655,8 +1655,8 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What went wrong**
 
-- Test *answered*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *answered*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2621,7 +2621,7 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 ![Reversing the screen colours on kitty in an isolated X11 window (test demo)](../media/4d/4ddd855b0de314ec8ac3edada0626afd09adee06f2b752726effc7e951fa3014.png)
 
-ttest compared the characters within each picture. Two independent launches gave identical pixels. The entire background took the configured text colour. The title and NORMAL COLOURS are black.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
@@ -2660,9 +2660,9 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **Why this could not be scored**
 
-- Test *glyph*: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile; not scored.
+- Test *glyph*: The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture.
 
-ttest compared the characters within each picture. Two independent launches gave identical pixels.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
@@ -2702,9 +2702,9 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **Why this could not be scored**
 
-- Test *glyph*: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile; not scored.
+- Test *glyph*: The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture.
 
-ttest compared the characters within each picture. Two independent launches gave identical pixels.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
@@ -3266,8 +3266,8 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **Why this could not be scored**
 
-- Test *el*: the test could not read the screen attributes this check needs
-- Test *ed*: the test could not read the screen attributes this check needs
+- Test *el*: The screen copy omits the attributes of the cells this test checks.
+- Test *ed*: The screen copy omits the attributes of the cells this test checks.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3712,8 +3712,8 @@ The program writes SCREEN at the top of an otherwise blank 24-row page and reque
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not read the bytes sent to the printer
-- Test *demo*: the test could not read the bytes sent to the printer
+- Test *scored*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
+- Test *demo*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3746,8 +3746,8 @@ Printer-controller mode routes RAW and a carriage-return/line-feed pair to the p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not read the bytes sent to the printer
-- Test *demo*: the test could not read the bytes sent to the printer
+- Test *scored*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
+- Test *demo*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3780,8 +3780,8 @@ The screen starts with EARLIER. Printer-controller mode sends RAW to the printer
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *scored*: The test could not read the screen to check that EARLIER stayed in place while output went to the printer.
+- Test *demo*: The test could not read the screen to check that EARLIER stayed in place while output went to the printer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3814,8 +3814,8 @@ OUT is outside a two-row margin region and IN is inside. One print selects only 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not read the bytes sent to the printer
-- Test *demo*: the test could not read the bytes sent to the printer
+- Test *scored*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
+- Test *demo*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3848,8 +3848,8 @@ The same page is printed twice. Form-feed mode is off for the first print and on
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not read the bytes sent to the printer
-- Test *demo*: the test could not read the bytes sent to the printer
+- Test *scored*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
+- Test *demo*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
 
 The picture has not been compared with an approved picture for this terminal.
 

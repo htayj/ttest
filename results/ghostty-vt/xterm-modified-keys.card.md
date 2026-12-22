@@ -272,9 +272,9 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What went wrong**
 
-- Test *set-and-query*: the terminal did not answer at all, so it does not support this
-- Test *reset-to-initial*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *set-and-query*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *reset-to-initial*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -2,7 +2,7 @@
 
 Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 39 behaviours: 21 pass, 17 fail, 1 not-applicable.
+The newest results counted 38 behaviours: 21 pass, 16 fail, 1 not-applicable. 1 more was measured only in part and is not counted.
 
 <sub>Verification of the rules themselves: 24 verified; 15 draft.</sub>
 
@@ -10,7 +10,7 @@ The newest results recorded outcomes for 39 behaviours: 21 pass, 17 fail, 1 not-
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers all 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol).
+This card covers 38 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). 1 more was measured only in part and is not counted.
 
 ## Summary
 
@@ -37,7 +37,7 @@ This card covers all 39 behaviours in [kitty comprehensive keyboard protocol (CS
 | ❌ fail | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands. |
 | ❌ fail | [Traditional editing-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde. |
 | ❌ fail | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports. |
-| ❌ fail | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row.<br>*The two runs did not measure every required step for this rule.* |
 | ❌ fail | [Traditional shortcuts on printable keys](#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. |
 | ❌ fail | [Caps Lock and Num Lock in key reports](#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | An escape-code report can name the active locks. |
 | ❌ fail | [When a modifier reports itself](#kitty-keyboard-protocol-keyboard-modifier-as-key) | Tapping a modifier is normally silent. |
@@ -498,9 +498,9 @@ Rows expected: 18. Stimuli admitted: 5. Stimuli proven delivered: 5. Rows matche
 |---|---|---|---|---|
 | `kp-0` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T043325Z-ebef` |
 | `kp-1` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T043629Z-e547` |
-| `kp-2` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T043629Z-e547` |
+| `kp-2` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T043629Z-e547` |
 | `kp-3` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T043629Z-e547` |
-| `kp-4` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T043629Z-e547` |
+| `kp-4` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T043629Z-e547` |
 | `kp-5` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T043629Z-e547` |
 | `kp-6` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T043629Z-e547` |
 | `kp-7` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T043629Z-e547` |
@@ -706,14 +706,14 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 **What went wrong**
 
 - Test *up*: expected the terminal to send `ESC [ 1 ; 2 A`; it sent nothing
-- Test *down*: expected the terminal to send `0x0A`; it sent `ESC [ B`
-- Test *left*: expected the terminal to send `0x08`; it sent `ESC [ D`
 - Test *right*: expected the terminal to send `ESC [ 1 ; 2 C`; it sent nothing
 - Test *home*: expected the terminal to send `ESC [ 1 ; 2 H` or `ESC [ 7 ; 2 ~`; it sent nothing
 
 **Why this could not be scored**
 
-- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *down*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Test *left*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Test *end*: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
@@ -723,17 +723,17 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-27T045446Z-aa66`, primary cold run of a paired acquisition, recorded 2026-11-27T04:54:46Z.
 - Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment e89594fcf810a5281d22535258fc678d9fc7c0dae3b7ca2695a912d2d39b92f1.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up`: expected `(:INPUT (:BYTES 27 91 49 59 50 65))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: expected `(:INPUT (:BYTES 10))`; input bytes `ESC [ B (fail) [hex: 1B 5B 42] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left`: expected `(:INPUT (:BYTES 8))`; input bytes `ESC [ D (fail) [hex: 1B 5B 44] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right`: expected `(:INPUT (:BYTES 27 91 49 59 50 67))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home`: expected `(:INPUT (:ONE-OF (:BYTES 27 91 49 59 50 72) (:BYTES 27 91 55 59 50 126)))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -816,15 +816,15 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 - Test *f1*: the test could not confirm delivery of the input this check needs
 - Test *f2*: the test could not confirm delivery of the input this check needs
-- Test *f4*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f6*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f7*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f10*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f11*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f12*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f4*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F4.
+- Test *f5*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F5.
+- Test *f6*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F6.
+- Test *f7*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F7.
+- Test *f8*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F8.
+- Test *f9*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F9.
+- Test *f10*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F10.
+- Test *f11*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F11.
+- Test *f12*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F12.
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
@@ -859,7 +859,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence"></a>
 
-## ❌ Typing with the keypad in legacy mode
+## ❔ Typing with the keypad in legacy mode
 
 In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row. With Num Lock off it acts like the left arrow instead.
 
@@ -867,47 +867,42 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 *No screenshot was captured for this behaviour in this run.*
 
-- Test *kp-1*: This terminal's own key description (terminfo) has no entry for this chord, so there were no expected bytes to compare.
-- Test *kp-2*: Neither cold run matched the expected response.
-- Test *kp-4*: Neither cold run matched the expected response.
-- Test *kp-5*: This terminal's own key description (terminfo) has no entry for this chord, so there were no expected bytes to compare.
+The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
-**What went wrong**
-
-- Test *kp-2*: expected the terminal to send `0x0A`; it sent `ESC [ B`
-- Test *kp-4*: expected the terminal to send `0x08`; it sent `ESC [ D`
-
-**Why this could not be scored**
-
-- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-
-The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
-
-Rows expected: 18. Stimuli admitted: 48. Stimuli proven delivered: 48. Rows matched: 11.
+Rows expected: 18. Stimuli admitted: 4. Stimuli proven delivered: 4. Rows matched: 1.
 
 **Other recorded cases** These cases come from separate runs. They do not contribute to the rule’s score or delivery counts.
 
 | Case | Result | Capture | Target | Run |
 |---|---|---|---|---|
+| `kp-0` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-1` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-2` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-3` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-4` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-5` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-6` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-7` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-8` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-9` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-decimal` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-divide` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-multiply` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-subtract` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
+| `kp-add` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050157Z-5cd7` |
 | `kp-enter` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050623Z-1138` |
 | `kp-equal` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T050623Z-1138` |
-| `kp-separator` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-12-20T084004Z-6819` |
 | `demo` | ✅ pass | Two launches | kitty-keyboard-protocol | `2026-11-27T050623Z-1138` |
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-0` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-3` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` ❌, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-6` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-7` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-8` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-9` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-decimal` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-divide` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-multiply` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-subtract` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-add` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-separator` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-27T050157Z-5cd7`, primary cold run of a paired acquisition, recorded 2026-11-27T05:01:57Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment e89594fcf810a5281d22535258fc678d9fc7c0dae3b7ca2695a912d2d39b92f1.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5`: No pinned terminfo bytes for this key chord
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2`: expected `(:INPUT (:BYTES 10))`; input bytes `ESC [ B (fail) [hex: 1B 5B 42] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4`: expected `(:INPUT (:BYTES 8))`; input bytes `ESC [ D (fail) [hex: 1B 5B 44] (gui)`
+- Run `2026-12-20T084004Z-6819`, primary cold run of a paired acquisition, recorded 2026-12-20T08:40:04Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 4a5b1dc3396d383c9b521f7896e0ca5a7daa32d0e4744bb2eac66e79dc82629c.
 
 </details>
 
@@ -1556,8 +1551,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-keyboard-protocol | 55.3% (21/38) | 100% (38/38) | 39 | 21 | 17 | 0 | 0 | 0 | 1 | 0 |
-| kitty-keyboard-protocol (own) | 55.3% (21/38) | 100% (38/38) | 39 | 21 | 17 | 0 | 0 | 0 | 1 | 0 |
+| kitty-keyboard-protocol | 56.8% (21/37) | 100% (37/37) | 38 | 21 | 16 | 0 | 0 | 0 | 1 | 0 |
+| kitty-keyboard-protocol (own) | 56.8% (21/37) | 100% (37/37) | 38 | 21 | 16 | 0 | 0 | 0 | 1 | 0 |
 
 ### Verified-only set
 
@@ -1608,7 +1603,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-12-20T084004Z-6819`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-12-20T084004Z-6819`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
 - version (XTVERSION): `contour 0.8.0`
@@ -1711,23 +1706,6 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-11-27T052617Z-94fe`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
-- secondary device attributes (DA2): `>65;800;0c`
-- version (XTVERSION): `contour 0.8.0`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 5
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:answered`
-- xterm policy (OSC 60/61): `(:allowed ("1200;DejaVu Sans Mono;auto;auto;auto;emoji"))`
-- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
-- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-27T050157Z-5cd7`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
 - version (XTVERSION): `contour 0.8.0`
@@ -1878,6 +1856,10 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 | `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#up` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-down` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-up` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5` | unobservable | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#n` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#o` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#t` | fail | missing |

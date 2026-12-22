@@ -12,7 +12,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-595ba50bad76"></a>[Getting the window title back as hexadecimal digits](../../xterm-title/title/xtsmtitle-reports-title-in-hexadecimal/README.md) | [`status-report`](_tests-1.md#c-595ba50bad76) | Inconclusive · the terminal did not answer a question the test needed to check this | [titles](../../../results/contour/xterm-title.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) |
+| <a id="t-595ba50bad76"></a>[Getting the window title back as hexadecimal digits](../../xterm-title/title/xtsmtitle-reports-title-in-hexadecimal/README.md) | [`status-report`](_tests-1.md#c-595ba50bad76) | Inconclusive · The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer. | [titles](../../../results/contour/xterm-title.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) |
 
 <a id="tests-passed"></a>
 

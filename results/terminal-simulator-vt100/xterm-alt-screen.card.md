@@ -102,7 +102,7 @@ While a full-screen program such as an editor runs on the second screen, the she
 
 **Why this could not be scored**
 
-- Test *mode-reported*: the terminal did not answer a question the test needed to check this
+- Test *mode-reported*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 

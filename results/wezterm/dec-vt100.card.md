@@ -27,8 +27,8 @@ This card covers 13 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
+| ❔ not checked yet | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
 | ❌ fail | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | ✅ pass | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 
@@ -363,7 +363,7 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **Why this could not be scored**
 
-- Test *glyph*: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored.
+- Test *glyph*: The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
@@ -392,7 +392,7 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **Why this could not be scored**
 
-- Test *glyph*: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored.
+- Test *glyph*: The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
@@ -423,8 +423,8 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *glyph*: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *glyph*: The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group.
+- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
 
@@ -457,9 +457,9 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *ed-two*: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored.
-- Test *ed-zero-from-above*: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects; not scored.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *ed-two*: The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group.
+- Test *ed-zero-from-above*: The font used for this size comparison is calibrated only for eight UTF-8 xterm configurations. This terminal is outside that group.
+- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
 

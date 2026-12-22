@@ -34,9 +34,9 @@ This card covers 22 of the 39 behaviours in [kitty comprehensive keyboard protoc
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Which bytes Control shortcuts send](#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | Control changes selected letters, punctuation and digits into control bytes. |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in application mode](#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | Application cursor mode changes the bytes of plain arrow, Home and End keys, but not their modified forms.<br>*The two runs did not measure every required step for this rule.* |
 | ✅ pass | [Keeping Enter usable with disambiguation](#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | Making ambiguous shortcuts distinct should still let Enter submit a command. |
-| ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands.<br>*The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys. The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.* |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Traditional editing-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F8. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F9. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F10. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F11. The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F12.* |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row.<br>*The two runs did not measure every required step for this rule.* |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Traditional shortcuts on printable keys](#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Caps Lock and Num Lock in key reports](#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | An escape-code report can name the active locks. |
@@ -506,7 +506,7 @@ Rows expected: 18. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matche
 | Case | Result | Capture | Target | Run |
 |---|---|---|---|---|
 | `kp-0` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142408Z-5c6b` |
-| `kp-1` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142408Z-5c6b` |
+| `kp-1` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142408Z-5c6b` |
 | `kp-2` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142408Z-5c6b` |
 | `kp-3` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142408Z-5c6b` |
 | `kp-4` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142408Z-5c6b` |
@@ -724,7 +724,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys"></a>
 
-## ❌ Arrow keys in normal mode
+## ❔ Arrow keys in normal mode
 
 Without enhanced key reporting, the arrow, Home and End keys send cursor commands. A modifier adds a number to that command. The demo uses one key tap: Tap Up.
 
@@ -736,14 +736,11 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 - Test *left*: Neither cold run matched the expected response.
 - Test *end*: This terminal's own key description (terminfo) has no entry for this chord, so there were no expected bytes to compare.
 
-**What went wrong**
-
-- Test *down*: expected the terminal to send `0x0A`; it sent `ESC [ B`
-- Test *left*: expected the terminal to send `0x08`; it sent `ESC [ D`
-
 **Why this could not be scored**
 
-- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *down*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Test *left*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Test *end*: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -753,16 +750,16 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-27T104317Z-bf9a`, primary cold run of a paired acquisition, recorded 2026-11-27T10:43:17Z.
 - Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `57a3047647b684b1bea7e24c7fd7c645c4951ec7`
 - Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment e2f0d80e34eff22e32081f8a7b5af707b4c98615c40c90c3131f82f536b10146.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: No pinned terminfo bytes for this key chord
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: expected `(:INPUT (:BYTES 10))`; input bytes `ESC [ B (fail) [hex: 1B 5B 42] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left`: expected `(:INPUT (:BYTES 8))`; input bytes `ESC [ D (fail) [hex: 1B 5B 44] (gui)`
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -826,11 +823,11 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 **Why this could not be scored**
 
-- Test *f8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f10*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f11*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f12*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f8*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F8.
+- Test *f9*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F9.
+- Test *f10*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F10.
+- Test *f11*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F11.
+- Test *f12*: The terminfo function key names end at kf63. There is no name in that range for Shift+Alt+F12.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -888,9 +885,9 @@ Rows expected: 18. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matche
 |---|---|---|---|---|
 | `kp-0` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142701Z-135a` |
 | `kp-1` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142701Z-135a` |
-| `kp-2` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142959Z-59d7` |
+| `kp-2` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142959Z-59d7` |
 | `kp-3` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142959Z-59d7` |
-| `kp-4` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142959Z-59d7` |
+| `kp-4` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142959Z-59d7` |
 | `kp-5` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142959Z-59d7` |
 | `kp-6` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142959Z-59d7` |
 | `kp-7` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T142959Z-59d7` |

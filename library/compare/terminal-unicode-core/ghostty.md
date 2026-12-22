@@ -21,8 +21,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-8e88a2f89701"></a>[Moving back replaces a cluster instead of extending it](../../terminal-unicode-core/width/overwrite/README.md) | [`scored`](_tests-1.md#c-8e88a2f89701) | Inconclusive · the test could not read the screen to check this | [Unicode core](../../../results/ghostty/terminal-unicode-core.card.md#terminal-unicode-core-width-overwrite) |
-| <a id="t-e05c1f6435a7"></a>[Moving back replaces a cluster instead of extending it](../../terminal-unicode-core/width/overwrite/README.md) | [`demo`](_tests-1.md#c-e05c1f6435a7) | Inconclusive · the test could not read the screen to check this | [Unicode core](../../../results/ghostty/terminal-unicode-core.card.md#terminal-unicode-core-width-overwrite) |
+| <a id="t-8e88a2f89701"></a>[Moving back replaces a cluster instead of extending it](../../terminal-unicode-core/width/overwrite/README.md) | [`scored`](_tests-1.md#c-8e88a2f89701) | Inconclusive · The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B. | [Unicode core](../../../results/ghostty/terminal-unicode-core.card.md#terminal-unicode-core-width-overwrite) |
+| <a id="t-e05c1f6435a7"></a>[Moving back replaces a cluster instead of extending it](../../terminal-unicode-core/width/overwrite/README.md) | [`demo`](_tests-1.md#c-e05c1f6435a7) | Inconclusive · The test could not read the complete character in the cell. The cursor position cannot show whether the old accent remained on the B. | [Unicode core](../../../results/ghostty/terminal-unicode-core.card.md#terminal-unicode-core-width-overwrite) |
 
 <a id="tests-passed"></a>
 

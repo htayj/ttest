@@ -29,7 +29,7 @@
 | [xterm VT520](rxvt-unicode/xterm-520.md) | [359/380](rxvt-unicode/xterm-520.md) | [12](rxvt-unicode/xterm-520.md#tests-failed) | 0 | [6](rxvt-unicode/xterm-520.md#tests-inconclusive) | [3](rxvt-unicode/xterm-520.md#tests-blocked) |
 | [xterm VT525](rxvt-unicode/xterm-525.md) | [355/380](rxvt-unicode/xterm-525.md) | [12](rxvt-unicode/xterm-525.md#tests-failed) | 0 | [10](rxvt-unicode/xterm-525.md#tests-inconclusive) | [3](rxvt-unicode/xterm-525.md#tests-blocked) |
 
-The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
 <details><summary>Behaviour scorecards for direct runs</summary>
 

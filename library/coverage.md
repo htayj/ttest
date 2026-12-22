@@ -36,10 +36,10 @@ Whole terminals. Each row counts everything the target includes.
 | common-term in an isolated X11 window | [VT52](../results/common-term/dec-vt52.card.md) | 10 | 0 | 0 | 0 | 10 of 10 (100%) | 10 of 10 passed (100%) | no verified behaviours yet |
 | common-term in an isolated X11 window | [VT100](../results/common-term/dec-vt100.card.md) | 111 | 0 | 39 | 2<br><sub>2 not checked yet</sub> | 70 of 111 (63.1%) | 68 of 70 passed (97.1%) | measured 5 of 25 (20%); 5 of 5 passed (too few for a percentage) |
 | common-term in an isolated X11 window | [VT102](../results/common-term/dec-vt102.card.md) | 129 | 0 | 108 | 5<br><sub>5 not checked yet</sub> | 16 of 129 (12.4%) | 14 of 16 passed (87.5%) | measured 3 of 23 (13.0%); 3 of 3 passed (too few for a percentage) |
-| common-term in an isolated X11 window | [VT220](../results/common-term/dec-vt220.card.md) | 164 | 0 | 120 | 9<br><sub>3 blocked by another check, 6 not checked yet</sub> | 35 of 164 (21.3%) | 25 of 35 passed (71.4%) | measured 2 of 23 (8.7%); 2 of 2 passed (too few for a percentage) |
+| common-term in an isolated X11 window | [VT220](../results/common-term/dec-vt220.card.md) | 164 | 0 | 120 | 8<br><sub>3 blocked by another check, 5 not checked yet</sub> | 36 of 164 (22.0%) | 25 of 36 passed (69.4%) | measured 2 of 23 (8.7%); 2 of 2 passed (too few for a percentage) |
 | common-term in an isolated X11 window | [VT320](../results/common-term/dec-vt320.card.md) | 184 | 0 | 153 | 9<br><sub>3 blocked by another check, 6 not checked yet</sub> | 22 of 184 (12.0%) | 15 of 22 passed (68.2%) | measured 5 of 23 (21.7%); 5 of 5 passed (too few for a percentage) |
 | common-term in an isolated X11 window | [VT420](../results/common-term/dec-vt420.card.md) | 221 | 0 | 170 | 11<br><sub>6 blocked by another check, 5 not checked yet</sub> | 40 of 221 (18.1%) | 17 of 40 passed (42.5%) | measured 3 of 23 (13.0%); 3 of 3 passed (too few for a percentage) |
-| common-term in an isolated X11 window | [VT520](../results/common-term/dec-vt520.card.md) | 241 | 2 | 221 | 4<br><sub>3 blocked by another check, 1 not checked yet</sub> | 14 of 239 (5.9%) | 7 of 14 passed (50%) | measured 1 of 23 (4.3%); 1 of 1 passed (too few for a percentage) |
+| common-term in an isolated X11 window | [VT520](../results/common-term/dec-vt520.card.md) | 241 | 2 | 221 | 3<br><sub>3 blocked by another check</sub> | 15 of 239 (6.3%) | 7 of 15 passed (46.7%) | measured 1 of 23 (4.3%); 1 of 1 passed (too few for a percentage) |
 | common-term in an isolated X11 window | [xterm, the terminal](../results/common-term/xterm-terminal.card.md) | 273 | 0 | 272 | 0 | 1 of 273 (0.4%) | 1 of 1 passed (too few for a percentage) | measured 0 of 39 (0%); none passed or failed yet |
 | common-term in an isolated X11 window | [urxvt](../results/common-term/rxvt-unicode.card.md) | 129 | 0 | 128 | 0 | 1 of 129 (0.8%) | 1 of 1 passed (too few for a percentage) | measured 0 of 23 (0%); none passed or failed yet |
 | common-term in an isolated X11 window | [st](../results/common-term/st.card.md) | 109 | 0 | 108 | 0 | 1 of 109 (0.9%) | 1 of 1 passed (too few for a percentage) | measured 0 of 23 (0%); none passed or failed yet |
@@ -84,7 +84,7 @@ Whole terminals. Each row counts everything the target includes.
 | libghostty-vt, Ghostty's terminal library (no window) | [VT320](../results/ghostty-vt/dec-vt320.card.md) | 184 | 1 | 0 | 31<br><sub>10 cannot be checked here, 11 blocked by another check, 10 not checked yet</sub> | 152 of 183 (83.1%) | 117 of 152 passed (77.0%) | measured 23 of 23 (100%); 22 of 23 passed (95.7%) |
 | libghostty-vt, Ghostty's terminal library (no window) | [VT420](../results/ghostty-vt/dec-vt420.card.md) | 221 | 3 | 0 | 36<br><sub>10 cannot be checked here, 13 blocked by another check, 13 not checked yet</sub> | 182 of 218 (83.5%) | 132 of 182 passed (72.5%) | measured 23 of 23 (100%); 22 of 23 passed (95.7%) |
 | libghostty-vt, Ghostty's terminal library (no window) | [VT520](../results/ghostty-vt/dec-vt520.card.md) | 241 | 3 | 0 | 40<br><sub>13 cannot be checked here, 14 blocked by another check, 13 not checked yet</sub> | 198 of 238 (83.2%) | 144 of 198 passed (72.7%) | measured 23 of 23 (100%); 22 of 23 passed (95.7%) |
-| libghostty-vt, Ghostty's terminal library (no window) | [xterm, the terminal](../results/ghostty-vt/xterm-terminal.card.md) | 273 | 3 | 0 | 37<br><sub>7 cannot be checked here, 13 blocked by another check, 17 not checked yet</sub> | 233 of 270 (86.3%) | 158 of 233 passed (67.8%) | measured 39 of 39 (100%); 33 of 39 passed (84.6%) |
+| libghostty-vt, Ghostty's terminal library (no window) | [xterm, the terminal](../results/ghostty-vt/xterm-terminal.card.md) | 273 | 3 | 0 | 37<br><sub>11 cannot be checked here, 13 blocked by another check, 13 not checked yet</sub> | 233 of 270 (86.3%) | 158 of 233 passed (67.8%) | measured 39 of 39 (100%); 33 of 39 passed (84.6%) |
 | libghostty-vt, Ghostty's terminal library (no window) | [urxvt](../results/ghostty-vt/rxvt-unicode.card.md) | 129 | 0 | 0 | 13<br><sub>5 cannot be checked here, 4 blocked by another check, 4 not checked yet</sub> | 116 of 129 (89.9%) | 99 of 116 passed (85.3%) | measured 23 of 23 (100%); 22 of 23 passed (95.7%) |
 | libghostty-vt, Ghostty's terminal library (no window) | [st](../results/ghostty-vt/st.card.md) | 109 | 0 | 0 | 5<br><sub>3 cannot be checked here, 2 not checked yet</sub> | 104 of 109 (95.4%) | 99 of 104 passed (95.2%) | measured 23 of 23 (100%); 22 of 23 passed (95.7%) |
 | libghostty-vt, Ghostty's terminal library (no window) | [kitty, the terminal](../results/ghostty-vt/kitty-terminal.card.md) | 49 | 0 | 0 | 18<br><sub>1 cannot be checked here, 17 for other reasons</sub> | 31 of 49 (63.3%) | 28 of 31 passed (90.3%) | measured 28 of 33 (84.8%); 25 of 28 passed (89.3%) |
@@ -270,7 +270,7 @@ Whole terminals. Each row counts everything the target includes.
 | xterm acting as a VT520 | [VT220](../results/xterm-520/dec-vt220.card.md) | 164 | 2 | 29 | 1<br><sub>1 blocked by another check</sub> | 132 of 162 (81.5%) | 128 of 132 passed (97.0%) | measured 23 of 23 (100%); 23 of 23 passed (100%) |
 | xterm acting as a VT520 | [VT320](../results/xterm-520/dec-vt320.card.md) | 184 | 3 | 34 | 1<br><sub>1 blocked by another check</sub> | 146 of 181 (80.7%) | 142 of 146 passed (97.3%) | measured 23 of 23 (100%); 23 of 23 passed (100%) |
 | xterm acting as a VT520 | [VT420](../results/xterm-520/dec-vt420.card.md) | 221 | 5 | 35 | 1<br><sub>1 blocked by another check</sub> | 180 of 216 (83.3%) | 177 of 180 passed (98.3%) | measured 23 of 23 (100%); 23 of 23 passed (100%) |
-| xterm acting as a VT520 | [VT520](../results/xterm-520/dec-vt520.card.md) | 241 | 5 | 10 | 17<br><sub>1 blocked by another check, 4 not checked yet, 12 for other reasons</sub> | 209 of 236 (88.6%) | 199 of 210 passed (94.8%)<br>The score also counts 1 result for behaviour this target no longer selects; it is not in the other columns. | measured 23 of 23 (100%); 23 of 24 passed (95.8%)<br>The score also counts 1 result for behaviour this target no longer selects; it is not in the other columns.<br>Behaviours this target no longer selects: [`dec-vt100/reports/decreqtparm-reply-shape`](dec-vt100/reports/decreqtparm-reply-shape/README.md). |
+| xterm acting as a VT520 | [VT520](../results/xterm-520/dec-vt520.card.md) | 241 | 5 | 10 | 16<br><sub>1 blocked by another check, 3 not checked yet, 12 for other reasons</sub> | 210 of 236 (89.0%) | 200 of 211 passed (94.8%)<br>The score also counts 1 result for behaviour this target no longer selects; it is not in the other columns. | measured 23 of 23 (100%); 23 of 24 passed (95.8%)<br>The score also counts 1 result for behaviour this target no longer selects; it is not in the other columns.<br>Behaviours this target no longer selects: [`dec-vt100/reports/decreqtparm-reply-shape`](dec-vt100/reports/decreqtparm-reply-shape/README.md). |
 | xterm acting as a VT520 | [xterm, the terminal](../results/xterm-520/xterm-terminal.card.md) | 273 | 2 | 269 | 0 | 2 of 271 (0.7%) | 2 of 2 passed (too few for a percentage) | measured 1 of 39 (2.6%); 1 of 1 passed (too few for a percentage) |
 | xterm acting as a VT520 | [urxvt](../results/xterm-520/rxvt-unicode.card.md) | 129 | 0 | 126 | 1<br><sub>1 not checked yet</sub> | 2 of 129 (1.6%) | 2 of 2 passed (too few for a percentage) | measured 1 of 23 (4.3%); 1 of 1 passed (too few for a percentage) |
 | xterm acting as a VT520 | [st](../results/xterm-520/st.card.md) | 109 | 0 | 106 | 1<br><sub>1 not checked yet</sub> | 2 of 109 (1.8%) | 2 of 2 passed (too few for a percentage) | measured 1 of 23 (4.3%); 1 of 1 passed (too few for a percentage) |
@@ -349,7 +349,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | Contour in an isolated X11 window | [xterm queries](../results/contour/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 3 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | Contour in an isolated X11 window | [window ops](../results/contour/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 4 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | Contour in an isolated X11 window | [kitty own](../results/contour/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| Contour in an isolated X11 window | [kitty keyboard](../results/contour/kitty-keyboard-protocol.card.md) | 39 | 1 | 0 | 0 | 38 of 38 (100%) | 21 of 38 passed (55.3%) | measured 24 of 24 (100%); 19 of 24 passed (79.2%) |
+| Contour in an isolated X11 window | [kitty keyboard](../results/contour/kitty-keyboard-protocol.card.md) | 39 | 1 | 0 | 1 | 37 of 38 (97.4%) | 21 of 37 passed (56.8%) | measured 24 of 24 (100%); 19 of 24 passed (79.2%) |
 | Contour in an isolated X11 window | [kitty graphics](../results/contour/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 2 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 2 of 7 passed (too few for a percentage) |
 | Contour in an isolated X11 window | [sync output](../results/contour/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 3 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | Contour in an isolated X11 window | [in-band resize](../results/contour/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 3 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -391,7 +391,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | Ghostty GUI in an isolated X11 window | [xterm queries](../results/ghostty/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 2 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | Ghostty GUI in an isolated X11 window | [window ops](../results/ghostty/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 3 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | Ghostty GUI in an isolated X11 window | [kitty own](../results/ghostty/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| Ghostty GUI in an isolated X11 window | [kitty keyboard](../results/ghostty/kitty-keyboard-protocol.card.md) | 39 | 0 | 0 | 0 | 39 of 39 (100%) | 24 of 39 passed (61.5%) | measured 24 of 24 (100%); 22 of 24 passed (91.7%) |
+| Ghostty GUI in an isolated X11 window | [kitty keyboard](../results/ghostty/kitty-keyboard-protocol.card.md) | 39 | 0 | 0 | 1 | 38 of 39 (97.4%) | 24 of 38 passed (63.2%) | measured 24 of 24 (100%); 22 of 24 passed (91.7%) |
 | Ghostty GUI in an isolated X11 window | [kitty graphics](../results/ghostty/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 8 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 7 of 7 passed (too few for a percentage) |
 | Ghostty GUI in an isolated X11 window | [sync output](../results/ghostty/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 3 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | Ghostty GUI in an isolated X11 window | [in-band resize](../results/ghostty/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 5 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -456,7 +456,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | Rio in an isolated X11 window | [xterm queries](../results/rio/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 2 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | Rio in an isolated X11 window | [window ops](../results/rio/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 2 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | Rio in an isolated X11 window | [kitty own](../results/rio/kitty.card.md#measured-set) | 2 | 0 | 0 | 2<br><sub>2 not checked yet</sub> | 0 of 2 (0%) | none passed or failed yet | measured 0 of 2 (0%); none passed or failed yet |
-| Rio in an isolated X11 window | [kitty keyboard](../results/rio/kitty-keyboard-protocol.card.md) | 39 | 0 | 0 | 1 | 38 of 39 (97.4%) | 26 of 38 passed (68.4%) | measured 24 of 24 (100%); 23 of 24 passed (95.8%) |
+| Rio in an isolated X11 window | [kitty keyboard](../results/rio/kitty-keyboard-protocol.card.md) | 39 | 0 | 0 | 2 | 37 of 39 (94.9%) | 26 of 37 passed (70.3%) | measured 24 of 24 (100%); 23 of 24 passed (95.8%) |
 | Rio in an isolated X11 window | [kitty graphics](../results/rio/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 8 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 7 of 7 passed (too few for a percentage) |
 | Rio in an isolated X11 window | [sync output](../results/rio/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 1 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | Rio in an isolated X11 window | [in-band resize](../results/rio/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -477,7 +477,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | st in an isolated X11 window | [xterm queries](../results/st/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | st in an isolated X11 window | [window ops](../results/st/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 0 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | st in an isolated X11 window | [kitty own](../results/st/kitty.card.md#measured-set) | 2 | 0 | 0 | 2<br><sub>2 not checked yet</sub> | 0 of 2 (0%) | none passed or failed yet | measured 0 of 2 (0%); none passed or failed yet |
-| st in an isolated X11 window | [kitty keyboard](../results/st/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 1 of 37 passed (2.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| st in an isolated X11 window | [kitty keyboard](../results/st/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 2 | 36 of 39 (92.3%) | 1 of 36 passed (2.8%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | st in an isolated X11 window | [kitty graphics](../results/st/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | st in an isolated X11 window | [sync output](../results/st/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | st in an isolated X11 window | [in-band resize](../results/st/in-band-resize-2048.card.md) | 5 | 0 | 0 | 3<br><sub>3 not checked yet</sub> | 2 of 5 (40%) | 0 of 2 passed (too few for a percentage) | no verified behaviours yet |
@@ -498,7 +498,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | Genuine VT100 firmware (emulated) | [xterm queries](../results/terminal-simulator-vt100/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [window ops](../results/terminal-simulator-vt100/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 0 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [kitty own](../results/terminal-simulator-vt100/kitty.card.md#measured-set) | 2 | 0 | 0 | 2<br><sub>2 not checked yet</sub> | 0 of 2 (0%) | none passed or failed yet | measured 0 of 2 (0%); none passed or failed yet |
-| Genuine VT100 firmware (emulated) | [kitty keyboard](../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 5<br><sub>1 not checked yet, 4 for other reasons</sub> | 33 of 39 (84.6%) | 1 of 33 passed (3.0%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| Genuine VT100 firmware (emulated) | [kitty keyboard](../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 6<br><sub>1 not checked yet, 5 for other reasons</sub> | 32 of 39 (82.1%) | 1 of 32 passed (3.1%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | Genuine VT100 firmware (emulated) | [kitty graphics](../results/terminal-simulator-vt100/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 1<br><sub>1 not checked yet</sub> | 7 of 8 (87.5%) | 0 of 7 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | Genuine VT100 firmware (emulated) | [sync output](../results/terminal-simulator-vt100/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [in-band resize](../results/terminal-simulator-vt100/in-band-resize-2048.card.md) | 5 | 0 | 0 | 3<br><sub>3 not checked yet</sub> | 2 of 5 (40%) | 0 of 2 passed (too few for a percentage) | no verified behaviours yet |
@@ -517,7 +517,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | tmux inside xterm | [xterm queries](../results/tmux-in-xterm/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 1 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | tmux inside xterm | [window ops](../results/tmux-in-xterm/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 3 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | tmux inside xterm | [kitty own](../results/tmux-in-xterm/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| tmux inside xterm | [kitty keyboard](../results/tmux-in-xterm/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 2 of 37 passed (5.4%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| tmux inside xterm | [kitty keyboard](../results/tmux-in-xterm/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 2 | 36 of 39 (92.3%) | 2 of 36 passed (5.6%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | tmux inside xterm | [kitty graphics](../results/tmux-in-xterm/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | tmux inside xterm | [sync output](../results/tmux-in-xterm/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 3 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | tmux inside xterm | [in-band resize](../results/tmux-in-xterm/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -538,7 +538,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | rxvt-unicode in an isolated X11 window | [xterm queries](../results/urxvt/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | rxvt-unicode in an isolated X11 window | [window ops](../results/urxvt/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 3 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | rxvt-unicode in an isolated X11 window | [kitty own](../results/urxvt/kitty.card.md#measured-set) | 2 | 0 | 0 | 2<br><sub>2 not checked yet</sub> | 0 of 2 (0%) | none passed or failed yet | measured 0 of 2 (0%); none passed or failed yet |
-| rxvt-unicode in an isolated X11 window | [kitty keyboard](../results/urxvt/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 2 | 36 of 39 (92.3%) | 2 of 36 passed (5.6%) | measured 24 of 24 (100%); 2 of 24 passed (8.3%) |
+| rxvt-unicode in an isolated X11 window | [kitty keyboard](../results/urxvt/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 4 | 34 of 39 (87.2%) | 2 of 34 passed (5.9%) | measured 24 of 24 (100%); 2 of 24 passed (8.3%) |
 | rxvt-unicode in an isolated X11 window | [kitty graphics](../results/urxvt/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 1<br><sub>1 not checked yet</sub> | 7 of 8 (87.5%) | 0 of 7 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | rxvt-unicode in an isolated X11 window | [sync output](../results/urxvt/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | rxvt-unicode in an isolated X11 window | [in-band resize](../results/urxvt/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -561,7 +561,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | WezTerm in an isolated X11 window | [kitty own](../results/wezterm/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
 | WezTerm in an isolated X11 window | [kitty keyboard](../results/wezterm/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 1 of 37 passed (2.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | WezTerm in an isolated X11 window | [kitty graphics](../results/wezterm/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 2 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 1 of 7 passed (too few for a percentage) |
-| WezTerm in an isolated X11 window | [sync output](../results/wezterm/synchronized-output-2026.card.md) | 3 | 0 | 0 | 2<br><sub>2 not checked yet</sub> | 1 of 3 (33.3%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
+| WezTerm in an isolated X11 window | [sync output](../results/wezterm/synchronized-output-2026.card.md) | 3 | 0 | 0 | 2<br><sub>2 cannot be checked here</sub> | 1 of 3 (33.3%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
 | WezTerm in an isolated X11 window | [in-band resize](../results/wezterm/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | WezTerm in an isolated X11 window | [hyperlinks](../results/wezterm/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 5 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | WezTerm in an isolated X11 window | [wcwidth](../results/wezterm/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 4 of 12 passed (33.3%) | no verified behaviours yet |
@@ -582,7 +582,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | WezTerm with the kitty keyboard protocol turned on | [kitty own](../results/wezterm-kitty-keyboard/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
 | WezTerm with the kitty keyboard protocol turned on | [kitty keyboard](../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 0 | 38 of 39 (97.4%) | 17 of 38 passed (44.7%) | measured 24 of 24 (100%); 16 of 24 passed (66.7%) |
 | WezTerm with the kitty keyboard protocol turned on | [kitty graphics](../results/wezterm-kitty-keyboard/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 2 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 1 of 7 passed (too few for a percentage) |
-| WezTerm with the kitty keyboard protocol turned on | [sync output](../results/wezterm-kitty-keyboard/synchronized-output-2026.card.md) | 3 | 0 | 0 | 2<br><sub>2 not checked yet</sub> | 1 of 3 (33.3%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
+| WezTerm with the kitty keyboard protocol turned on | [sync output](../results/wezterm-kitty-keyboard/synchronized-output-2026.card.md) | 3 | 0 | 0 | 2<br><sub>2 cannot be checked here</sub> | 1 of 3 (33.3%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
 | WezTerm with the kitty keyboard protocol turned on | [in-band resize](../results/wezterm-kitty-keyboard/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | WezTerm with the kitty keyboard protocol turned on | [hyperlinks](../results/wezterm-kitty-keyboard/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 5 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | WezTerm with the kitty keyboard protocol turned on | [wcwidth](../results/wezterm-kitty-keyboard/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 4 of 12 passed (33.3%) | no verified behaviours yet |
@@ -601,7 +601,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | Native xterm in an isolated X11 window | [xterm queries](../results/xterm/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 5 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [window ops](../results/xterm/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 4 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [kitty own](../results/xterm/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| Native xterm in an isolated X11 window | [kitty keyboard](../results/xterm/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 2 of 37 passed (5.4%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| Native xterm in an isolated X11 window | [kitty keyboard](../results/xterm/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 3 | 35 of 39 (89.7%) | 2 of 35 passed (5.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | Native xterm in an isolated X11 window | [kitty graphics](../results/xterm/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | Native xterm in an isolated X11 window | [sync output](../results/xterm/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [in-band resize](../results/xterm/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -622,7 +622,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | xterm acting as a VT102 | [xterm queries](../results/xterm-102/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 4 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT102 | [window ops](../results/xterm-102/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 4 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT102 | [kitty own](../results/xterm-102/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| xterm acting as a VT102 | [kitty keyboard](../results/xterm-102/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 2 of 37 passed (5.4%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| xterm acting as a VT102 | [kitty keyboard](../results/xterm-102/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 3 | 35 of 39 (89.7%) | 2 of 35 passed (5.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | xterm acting as a VT102 | [kitty graphics](../results/xterm-102/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | xterm acting as a VT102 | [sync output](../results/xterm-102/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT102 | [in-band resize](../results/xterm-102/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -643,7 +643,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | xterm acting as a VT220 | [xterm queries](../results/xterm-220/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 4 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT220 | [window ops](../results/xterm-220/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 4 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT220 | [kitty own](../results/xterm-220/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| xterm acting as a VT220 | [kitty keyboard](../results/xterm-220/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 2 of 37 passed (5.4%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| xterm acting as a VT220 | [kitty keyboard](../results/xterm-220/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 3 | 35 of 39 (89.7%) | 2 of 35 passed (5.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | xterm acting as a VT220 | [kitty graphics](../results/xterm-220/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | xterm acting as a VT220 | [sync output](../results/xterm-220/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT220 | [in-band resize](../results/xterm-220/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -664,7 +664,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | xterm acting as an eight-bit VT220 | [xterm queries](../results/xterm-220-8bit/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 4 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as an eight-bit VT220 | [window ops](../results/xterm-220-8bit/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 4 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as an eight-bit VT220 | [kitty own](../results/xterm-220-8bit/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| xterm acting as an eight-bit VT220 | [kitty keyboard](../results/xterm-220-8bit/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 2 of 37 passed (5.4%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| xterm acting as an eight-bit VT220 | [kitty keyboard](../results/xterm-220-8bit/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 3 | 35 of 39 (89.7%) | 2 of 35 passed (5.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | xterm acting as an eight-bit VT220 | [kitty graphics](../results/xterm-220-8bit/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | xterm acting as an eight-bit VT220 | [sync output](../results/xterm-220-8bit/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as an eight-bit VT220 | [in-band resize](../results/xterm-220-8bit/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -683,7 +683,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | xterm requesting an eight-bit German VT220 dialect | [xterm queries](../results/xterm-220-nrcs/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 4 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | xterm requesting an eight-bit German VT220 dialect | [window ops](../results/xterm-220-nrcs/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 4 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | xterm requesting an eight-bit German VT220 dialect | [kitty own](../results/xterm-220-nrcs/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| xterm requesting an eight-bit German VT220 dialect | [kitty keyboard](../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 2 of 37 passed (5.4%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| xterm requesting an eight-bit German VT220 dialect | [kitty keyboard](../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 3 | 35 of 39 (89.7%) | 2 of 35 passed (5.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | xterm requesting an eight-bit German VT220 dialect | [kitty graphics](../results/xterm-220-nrcs/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | xterm requesting an eight-bit German VT220 dialect | [sync output](../results/xterm-220-nrcs/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm requesting an eight-bit German VT220 dialect | [in-band resize](../results/xterm-220-nrcs/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -723,7 +723,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | xterm acting as a VT320 | [xterm queries](../results/xterm-320/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 4 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT320 | [window ops](../results/xterm-320/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 4 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT320 | [kitty own](../results/xterm-320/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| xterm acting as a VT320 | [kitty keyboard](../results/xterm-320/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 2 of 37 passed (5.4%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| xterm acting as a VT320 | [kitty keyboard](../results/xterm-320/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 3 | 35 of 39 (89.7%) | 2 of 35 passed (5.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | xterm acting as a VT320 | [kitty graphics](../results/xterm-320/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | xterm acting as a VT320 | [sync output](../results/xterm-320/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT320 | [in-band resize](../results/xterm-320/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -744,7 +744,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | xterm acting as a VT420 | [xterm queries](../results/xterm-420/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 5 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT420 | [window ops](../results/xterm-420/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 4 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT420 | [kitty own](../results/xterm-420/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| xterm acting as a VT420 | [kitty keyboard](../results/xterm-420/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 2 of 37 passed (5.4%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| xterm acting as a VT420 | [kitty keyboard](../results/xterm-420/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 3 | 35 of 39 (89.7%) | 2 of 35 passed (5.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | xterm acting as a VT420 | [kitty graphics](../results/xterm-420/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | xterm acting as a VT420 | [sync output](../results/xterm-420/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT420 | [in-band resize](../results/xterm-420/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -765,7 +765,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | xterm acting as a VT520 | [xterm queries](../results/xterm-520/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 5 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT520 | [window ops](../results/xterm-520/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 4 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT520 | [kitty own](../results/xterm-520/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| xterm acting as a VT520 | [kitty keyboard](../results/xterm-520/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 2 of 37 passed (5.4%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| xterm acting as a VT520 | [kitty keyboard](../results/xterm-520/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 3 | 35 of 39 (89.7%) | 2 of 35 passed (5.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | xterm acting as a VT520 | [kitty graphics](../results/xterm-520/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | xterm acting as a VT520 | [sync output](../results/xterm-520/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT520 | [in-band resize](../results/xterm-520/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -786,7 +786,7 @@ Documents, protocols and extension sets. Each row counts only what that standard
 | xterm acting as a colour VT525 | [xterm queries](../results/xterm-525/xterm-queries.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 4 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a colour VT525 | [window ops](../results/xterm-525/xterm-winops.card.md) | 4 | 0 | 0 | 0 | 4 of 4 (100%) | 4 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a colour VT525 | [kitty own](../results/xterm-525/kitty.card.md#measured-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 0 of 2 passed (too few for a percentage) |
-| xterm acting as a colour VT525 | [kitty keyboard](../results/xterm-525/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 1 | 37 of 39 (94.9%) | 2 of 37 passed (5.4%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
+| xterm acting as a colour VT525 | [kitty keyboard](../results/xterm-525/kitty-keyboard-protocol.card.md) | 39 | 0 | 1 | 3 | 35 of 39 (89.7%) | 2 of 35 passed (5.7%) | measured 24 of 24 (100%); 1 of 24 passed (4.2%) |
 | xterm acting as a colour VT525 | [kitty graphics](../results/xterm-525/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | xterm acting as a colour VT525 | [sync output](../results/xterm-525/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a colour VT525 | [in-band resize](../results/xterm-525/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -1052,7 +1052,7 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 | Terminal (VT220) | Run / applicable | Shared | Passed | Failed | Unsupported | Unobservable | Refused | Visual | Prerequisite | Unconfirmed | Missing | Errors | N/A |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-dec-vt220--alacritty"></a>Alacritty | 419/472 | 324 | 258 | 101 | 6 | 48 | 0 | 6 | [53](coverage.md#cases-dec-vt220--alacritty--prerequisite) | 0 | 0 | 0 | 3 |
-| <a id="cases-dec-vt220--common-term"></a>common-term | 460/472 | 353 | 397 | 28 | 6 | 23 | 0 | 6 | [12](coverage.md#cases-dec-vt220--common-term--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-dec-vt220--common-term"></a>common-term | 460/472 | 353 | 397 | 30 | 6 | 23 | 0 | 4 | [12](coverage.md#cases-dec-vt220--common-term--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt220--contour"></a>contour | 439/472 | 336 | 371 | 47 | 0 | 13 | 0 | 8 | [33](coverage.md#cases-dec-vt220--contour--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt220--foot"></a>foot | 436/472 | 329 | 319 | 71 | 8 | 32 | 0 | 6 | [36](coverage.md#cases-dec-vt220--foot--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt220--ghostty"></a>Ghostty | 454/472 | 341 | 362 | 67 | 6 | 13 | 0 | 6 | [18](coverage.md#cases-dec-vt220--ghostty--prerequisite) | 0 | 0 | 0 | 3 |
@@ -1113,7 +1113,7 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 | Terminal (VT320) | Run / applicable | Shared | Passed | Failed | Unsupported | Unobservable | Refused | Visual | Prerequisite | Unconfirmed | Missing | Errors | N/A |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-dec-vt320--alacritty"></a>Alacritty | 467/534 | 393 | 267 | 108 | 11 | 75 | 0 | 6 | [67](coverage.md#cases-dec-vt320--alacritty--prerequisite) | 0 | 0 | 0 | 3 |
-| <a id="cases-dec-vt320--common-term"></a>common-term | 513/534 | 428 | 415 | 38 | 11 | 43 | 0 | 6 | [21](coverage.md#cases-dec-vt320--common-term--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-dec-vt320--common-term"></a>common-term | 513/534 | 428 | 415 | 40 | 11 | 43 | 0 | 4 | [21](coverage.md#cases-dec-vt320--common-term--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt320--contour"></a>contour | 487/534 | 413 | 408 | 57 | 1 | 13 | 0 | 8 | [47](coverage.md#cases-dec-vt320--contour--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt320--foot"></a>foot | 489/534 | 404 | 330 | 80 | 13 | 60 | 0 | 6 | [45](coverage.md#cases-dec-vt320--foot--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt320--ghostty"></a>Ghostty | 507/534 | 422 | 381 | 76 | 11 | 33 | 0 | 6 | [27](coverage.md#cases-dec-vt320--ghostty--prerequisite) | 0 | 0 | 0 | 3 |
@@ -1174,7 +1174,7 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 | Terminal (VT420) | Run / applicable | Shared | Passed | Failed | Unsupported | Unobservable | Refused | Visual | Prerequisite | Unconfirmed | Missing | Errors | N/A |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-dec-vt420--alacritty"></a>Alacritty | 554/637 | 434 | 284 | 153 | 18 | 93 | 0 | 6 | [83](coverage.md#cases-dec-vt420--alacritty--prerequisite) | 0 | 0 | 0 | 3 |
-| <a id="cases-dec-vt420--common-term"></a>common-term | 606/637 | 474 | 441 | 95 | 13 | 51 | 0 | 6 | [31](coverage.md#cases-dec-vt420--common-term--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-dec-vt420--common-term"></a>common-term | 606/637 | 474 | 441 | 97 | 13 | 51 | 0 | 4 | [31](coverage.md#cases-dec-vt420--common-term--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt420--contour"></a>contour | 582/637 | 454 | 497 | 63 | 1 | 13 | 0 | 8 | [55](coverage.md#cases-dec-vt420--contour--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt420--foot"></a>foot | 582/637 | 450 | 356 | 125 | 17 | 78 | 0 | 6 | [55](coverage.md#cases-dec-vt420--foot--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt420--ghostty"></a>Ghostty | 602/633 | 468 | 437 | 110 | 16 | 33 | 0 | 6 | [31](coverage.md#cases-dec-vt420--ghostty--prerequisite) | 0 | 0 | 0 | 7 |
@@ -1235,7 +1235,7 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 | Terminal (VT520) | Run / applicable | Shared | Passed | Failed | Unsupported | Unobservable | Refused | Visual | Prerequisite | Unconfirmed | Missing | Errors | N/A |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-dec-vt520--alacritty"></a>Alacritty | 603/688 | 564 | 313 | 160 | 20 | 102 | 0 | 8 | [85](coverage.md#cases-dec-vt520--alacritty--prerequisite) | 0 | 0 | 0 | 7 |
-| <a id="cases-dec-vt520--common-term"></a>common-term | 655/688 | 610 | 474 | 107 | 15 | 51 | 0 | 8 | [33](coverage.md#cases-dec-vt520--common-term--prerequisite) | 0 | 0 | 0 | 7 |
+| <a id="cases-dec-vt520--common-term"></a>common-term | 655/688 | 610 | 474 | 111 | 15 | 51 | 0 | 4 | [33](coverage.md#cases-dec-vt520--common-term--prerequisite) | 0 | 0 | 0 | 7 |
 | <a id="cases-dec-vt520--contour"></a>contour | 635/692 | 592 | 535 | 72 | 1 | 17 | 0 | 10 | [57](coverage.md#cases-dec-vt520--contour--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-dec-vt520--foot"></a>foot | 631/688 | 586 | 390 | 136 | 19 | 78 | 0 | 8 | [57](coverage.md#cases-dec-vt520--foot--prerequisite) | 0 | 0 | 0 | 7 |
 | <a id="cases-dec-vt520--ghostty"></a>Ghostty | 655/688 | 604 | 474 | 118 | 18 | 37 | 0 | 8 | [33](coverage.md#cases-dec-vt520--ghostty--prerequisite) | 0 | 0 | 0 | 7 |
@@ -1256,7 +1256,7 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 | <a id="cases-dec-vt520--xterm-220-udk"></a>xterm VT220 (UDK) | 658/683 | 613 | 503 | 86 | 9 | 46 | 0 | 14 | [25](coverage.md#cases-dec-vt520--xterm-220-udk--prerequisite) | 0 | 0 | 0 | 12 |
 | <a id="cases-dec-vt520--xterm-320"></a>xterm VT320 | 668/683 | 621 | 533 | 102 | 5 | 18 | 0 | 10 | [15](coverage.md#cases-dec-vt520--xterm-320--prerequisite) | 0 | 0 | 0 | 12 |
 | <a id="cases-dec-vt520--xterm-420"></a>xterm VT420 | 676/679 | 627 | 622 | 42 | 2 | 0 | 0 | 10 | [3](coverage.md#cases-dec-vt520--xterm-420--prerequisite) | 0 | 0 | 0 | 16 |
-| <a id="cases-dec-vt520--xterm-520"></a>xterm VT520 | 681/684 | 68 | 640 | 31 | 0 | 0 | 0 | 10 | [3](coverage.md#cases-dec-vt520--xterm-520--prerequisite) | 0 | 0 | 0 | 11 |
+| <a id="cases-dec-vt520--xterm-520"></a>xterm VT520 | 681/684 | 68 | 642 | 31 | 0 | 0 | 0 | 8 | [3](coverage.md#cases-dec-vt520--xterm-520--prerequisite) | 0 | 0 | 0 | 11 |
 | <a id="cases-dec-vt520--xterm-525"></a>xterm VT525 | 677/688 | 619 | 613 | 31 | 0 | 3 | 16 | 14 | [11](coverage.md#cases-dec-vt520--xterm-525--prerequisite) | 0 | 0 | 0 | 7 |
 
 <details><summary>Open cases for VT520</summary>
@@ -1327,7 +1327,7 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 | Terminal (xterm, the terminal) | Run / applicable | Shared | Passed | Failed | Unsupported | Unobservable | Refused | Visual | Prerequisite | Unconfirmed | Missing | Errors | N/A |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | <a id="cases-xterm-terminal--alacritty"></a>Alacritty | 683/766 | 648 | 332 | 178 | 58 | 109 | 0 | 6 | [83](coverage.md#cases-xterm-terminal--alacritty--prerequisite) | 0 | 0 | 0 | 3 |
-| <a id="cases-xterm-terminal--common-term"></a>common-term | 735/766 | 733 | 490 | 141 | 44 | 54 | 0 | 6 | [31](coverage.md#cases-xterm-terminal--common-term--prerequisite) | 0 | 0 | 0 | 3 |
+| <a id="cases-xterm-terminal--common-term"></a>common-term | 735/766 | 733 | 490 | 143 | 44 | 54 | 0 | 4 | [31](coverage.md#cases-xterm-terminal--common-term--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-xterm-terminal--contour"></a>contour | 711/766 | 676 | 588 | 88 | 11 | 16 | 0 | 8 | [55](coverage.md#cases-xterm-terminal--contour--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-xterm-terminal--foot"></a>foot | 711/766 | 676 | 448 | 139 | 40 | 78 | 0 | 6 | [55](coverage.md#cases-xterm-terminal--foot--prerequisite) | 0 | 0 | 0 | 3 |
 | <a id="cases-xterm-terminal--ghostty"></a>Ghostty | 731/762 | 725 | 514 | 131 | 44 | 36 | 0 | 6 | [31](coverage.md#cases-xterm-terminal--ghostty--prerequisite) | 0 | 0 | 0 | 7 |
@@ -1849,30 +1849,30 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 
 | Terminal (kitty, the terminal) | Run / applicable | Shared | Passed | Failed | Unsupported | Unobservable | Refused | Visual | Prerequisite | Unconfirmed | Missing | Errors | N/A |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| <a id="cases-kitty-terminal--alacritty"></a>Alacritty | 342/343 | 336 | 187 | 118 | 16 | 21 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--alacritty--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--alacritty"></a>Alacritty | 342/343 | 336 | 187 | 112 | 16 | 27 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--alacritty--unobserved) | 0 | 0 | 2 |
 | <a id="cases-kitty-terminal--common-term"></a>common-term | 338/343 | 336 | 64 | 177 | 36 | 61 | 0 | 0 | 0 | [5](coverage.md#cases-kitty-terminal--common-term--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--contour"></a>contour | 339/343 | 333 | 188 | 135 | 0 | 16 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-terminal--contour--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--foot"></a>foot | 342/345 | 336 | 192 | 117 | 16 | 17 | 0 | 0 | 0 | [3](coverage.md#cases-kitty-terminal--foot--unobserved) | 0 | 0 | 0 |
-| <a id="cases-kitty-terminal--ghostty"></a>Ghostty | 337/345 | 331 | 206 | 116 | 0 | 15 | 0 | 0 | 0 | [8](coverage.md#cases-kitty-terminal--ghostty--unobserved) | 0 | 0 | 0 |
+| <a id="cases-kitty-terminal--contour"></a>contour | 339/343 | 333 | 188 | 129 | 0 | 22 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-terminal--contour--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--foot"></a>foot | 342/345 | 336 | 192 | 114 | 16 | 20 | 0 | 0 | 0 | [3](coverage.md#cases-kitty-terminal--foot--unobserved) | 0 | 0 | 0 |
+| <a id="cases-kitty-terminal--ghostty"></a>Ghostty | 337/345 | 331 | 206 | 110 | 0 | 21 | 0 | 0 | 0 | [8](coverage.md#cases-kitty-terminal--ghostty--unobserved) | 0 | 0 | 0 |
 | <a id="cases-kitty-terminal--ghostty-vt"></a>libghostty-vt | 320/345 | 0 | 204 | 53 | 2 | 61 | 0 | 0 | 0 | [25](coverage.md#cases-kitty-terminal--ghostty-vt--unobserved) | 0 | 0 | 0 |
 | <a id="cases-kitty-terminal--kitty"></a>kitty | 337/345 | 0 | 248 | 89 | 0 | 0 | 0 | 0 | 0 | [8](coverage.md#cases-kitty-terminal--kitty--unobserved) | 0 | 0 | 0 |
-| <a id="cases-kitty-terminal--rio"></a>rio | 341/345 | 335 | 226 | 94 | 0 | 21 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-terminal--rio--unobserved) | 0 | 0 | 0 |
-| <a id="cases-kitty-terminal--st"></a>st | 342/343 | 336 | 86 | 200 | 38 | 18 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--st--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--terminal-simulator-vt100"></a>VT100 (emulated) | 236/343 | 230 | 48 | 127 | 36 | 25 | 0 | 0 | 0 | [107](coverage.md#cases-kitty-terminal--terminal-simulator-vt100--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--tmux-in-xterm"></a>tmux in xterm | 342/343 | 336 | 87 | 200 | 38 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--tmux-in-xterm--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--urxvt"></a>rxvt-unicode | 342/343 | 336 | 99 | 174 | 36 | 33 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--urxvt--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--wezterm"></a>WezTerm | 339/343 | 333 | 97 | 191 | 34 | 17 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-terminal--wezterm--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--wezterm-kitty-keyboard"></a>wezterm-kitty-keyboard | 342/343 | 336 | 95 | 230 | 12 | 5 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--wezterm-kitty-keyboard--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--xterm"></a>xterm | 342/343 | 336 | 98 | 189 | 38 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--xterm-102"></a>xterm VT102 | 342/343 | 336 | 98 | 189 | 38 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-102--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--xterm-220"></a>xterm VT220 | 342/343 | 336 | 98 | 189 | 38 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-220--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--xterm-220-8bit"></a>xterm VT220 (8-bit) | 342/343 | 336 | 98 | 189 | 38 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-220-8bit--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--xterm-220-nrcs"></a>xterm VT220 (German) | 342/343 | 336 | 98 | 189 | 38 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-220-nrcs--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--xterm-220-udk"></a>xterm VT220 (UDK) | 342/343 | 336 | 78 | 221 | 38 | 5 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-220-udk--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--xterm-320"></a>xterm VT320 | 342/343 | 336 | 98 | 189 | 38 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-320--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--xterm-420"></a>xterm VT420 | 342/343 | 336 | 98 | 189 | 38 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-420--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--xterm-520"></a>xterm VT520 | 342/343 | 336 | 98 | 189 | 38 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-520--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-terminal--xterm-525"></a>xterm VT525 | 342/343 | 336 | 98 | 189 | 38 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-525--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--rio"></a>rio | 341/345 | 335 | 226 | 88 | 0 | 27 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-terminal--rio--unobserved) | 0 | 0 | 0 |
+| <a id="cases-kitty-terminal--st"></a>st | 342/343 | 336 | 85 | 196 | 38 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--st--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--terminal-simulator-vt100"></a>VT100 (emulated) | 236/343 | 230 | 48 | 122 | 36 | 30 | 0 | 0 | 0 | [107](coverage.md#cases-kitty-terminal--terminal-simulator-vt100--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--tmux-in-xterm"></a>tmux in xterm | 342/343 | 336 | 88 | 187 | 38 | 29 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--tmux-in-xterm--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--urxvt"></a>rxvt-unicode | 342/343 | 336 | 99 | 168 | 36 | 39 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--urxvt--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--wezterm"></a>WezTerm | 339/343 | 333 | 97 | 187 | 34 | 21 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-terminal--wezterm--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--wezterm-kitty-keyboard"></a>wezterm-kitty-keyboard | 342/343 | 336 | 95 | 233 | 12 | 2 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--wezterm-kitty-keyboard--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--xterm"></a>xterm | 342/343 | 336 | 98 | 183 | 38 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--xterm-102"></a>xterm VT102 | 342/343 | 336 | 98 | 183 | 38 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-102--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--xterm-220"></a>xterm VT220 | 342/343 | 336 | 98 | 183 | 38 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-220--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--xterm-220-8bit"></a>xterm VT220 (8-bit) | 342/343 | 336 | 98 | 183 | 38 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-220-8bit--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--xterm-220-nrcs"></a>xterm VT220 (German) | 342/343 | 336 | 98 | 183 | 38 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-220-nrcs--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--xterm-220-udk"></a>xterm VT220 (UDK) | 342/343 | 336 | 78 | 222 | 38 | 4 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-220-udk--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--xterm-320"></a>xterm VT320 | 342/343 | 336 | 98 | 183 | 38 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-320--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--xterm-420"></a>xterm VT420 | 342/343 | 336 | 98 | 183 | 38 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-420--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--xterm-520"></a>xterm VT520 | 342/343 | 336 | 98 | 183 | 38 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-520--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-terminal--xterm-525"></a>xterm VT525 | 342/343 | 336 | 98 | 183 | 38 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-terminal--xterm-525--unobserved) | 0 | 0 | 2 |
 
 <details><summary>Open cases for kitty, the terminal</summary>
 
@@ -1909,30 +1909,30 @@ The remaining applicable cases lacked a prerequisite or a confirmed stimulus, ha
 
 | Terminal (kitty keyboard) | Run / applicable | Shared | Passed | Failed | Unsupported | Unobservable | Refused | Visual | Prerequisite | Unconfirmed | Missing | Errors | N/A |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| <a id="cases-kitty-keyboard-protocol--alacritty"></a>Alacritty | 322/323 | 0 | 187 | 118 | 0 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--alacritty--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--alacritty"></a>Alacritty | 322/323 | 0 | 187 | 112 | 0 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--alacritty--unobserved) | 0 | 0 | 2 |
 | <a id="cases-kitty-keyboard-protocol--common-term"></a>common-term | 318/323 | 0 | 64 | 173 | 22 | 59 | 0 | 0 | 0 | [5](coverage.md#cases-kitty-keyboard-protocol--common-term--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--contour"></a>contour | 319/323 | 0 | 184 | 119 | 0 | 16 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-keyboard-protocol--contour--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--foot"></a>foot | 322/325 | 0 | 192 | 113 | 0 | 17 | 0 | 0 | 0 | [3](coverage.md#cases-kitty-keyboard-protocol--foot--unobserved) | 0 | 0 | 0 |
-| <a id="cases-kitty-keyboard-protocol--ghostty"></a>Ghostty | 317/325 | 0 | 190 | 112 | 0 | 15 | 0 | 0 | 0 | [8](coverage.md#cases-kitty-keyboard-protocol--ghostty--unobserved) | 0 | 0 | 0 |
+| <a id="cases-kitty-keyboard-protocol--contour"></a>contour | 319/323 | 0 | 184 | 113 | 0 | 22 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-keyboard-protocol--contour--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--foot"></a>foot | 322/325 | 0 | 192 | 110 | 0 | 20 | 0 | 0 | 0 | [3](coverage.md#cases-kitty-keyboard-protocol--foot--unobserved) | 0 | 0 | 0 |
+| <a id="cases-kitty-keyboard-protocol--ghostty"></a>Ghostty | 317/325 | 0 | 190 | 106 | 0 | 21 | 0 | 0 | 0 | [8](coverage.md#cases-kitty-keyboard-protocol--ghostty--unobserved) | 0 | 0 | 0 |
 | <a id="cases-kitty-keyboard-protocol--ghostty-vt"></a>libghostty-vt | 300/325 | 0 | 192 | 49 | 0 | 59 | 0 | 0 | 0 | [25](coverage.md#cases-kitty-keyboard-protocol--ghostty-vt--unobserved) | 0 | 0 | 0 |
 | <a id="cases-kitty-keyboard-protocol--kitty"></a>kitty | 317/325 | 20 | 228 | 89 | 0 | 0 | 0 | 0 | 0 | [8](coverage.md#cases-kitty-keyboard-protocol--kitty--unobserved) | 0 | 0 | 0 |
-| <a id="cases-kitty-keyboard-protocol--rio"></a>rio | 321/325 | 0 | 210 | 94 | 0 | 17 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-keyboard-protocol--rio--unobserved) | 0 | 0 | 0 |
-| <a id="cases-kitty-keyboard-protocol--st"></a>st | 322/323 | 0 | 86 | 200 | 22 | 14 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--st--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--terminal-simulator-vt100"></a>VT100 (emulated) | 216/323 | 0 | 48 | 127 | 22 | 19 | 0 | 0 | 0 | [107](coverage.md#cases-kitty-keyboard-protocol--terminal-simulator-vt100--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--tmux-in-xterm"></a>tmux in xterm | 322/323 | 0 | 87 | 196 | 22 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--tmux-in-xterm--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--urxvt"></a>rxvt-unicode | 322/323 | 0 | 99 | 174 | 22 | 27 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--urxvt--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--wezterm"></a>WezTerm | 319/323 | 0 | 93 | 187 | 22 | 17 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-keyboard-protocol--wezterm--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--wezterm-kitty-keyboard"></a>wezterm-kitty-keyboard | 322/323 | 0 | 91 | 226 | 0 | 5 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--wezterm-kitty-keyboard--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--xterm"></a>xterm | 322/323 | 0 | 98 | 185 | 22 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--xterm-102"></a>xterm VT102 | 322/323 | 0 | 98 | 185 | 22 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-102--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--xterm-220"></a>xterm VT220 | 322/323 | 0 | 98 | 185 | 22 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-220--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--xterm-220-8bit"></a>xterm VT220 (8-bit) | 322/323 | 0 | 98 | 185 | 22 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-220-8bit--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--xterm-220-nrcs"></a>xterm VT220 (German) | 322/323 | 0 | 98 | 185 | 22 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-220-nrcs--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--xterm-220-udk"></a>xterm VT220 (UDK) | 322/323 | 0 | 78 | 217 | 22 | 5 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-220-udk--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--xterm-320"></a>xterm VT320 | 322/323 | 0 | 98 | 185 | 22 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-320--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--xterm-420"></a>xterm VT420 | 322/323 | 0 | 98 | 185 | 22 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-420--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--xterm-520"></a>xterm VT520 | 322/323 | 0 | 98 | 185 | 22 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-520--unobserved) | 0 | 0 | 2 |
-| <a id="cases-kitty-keyboard-protocol--xterm-525"></a>xterm VT525 | 322/323 | 0 | 98 | 185 | 22 | 17 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-525--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--rio"></a>rio | 321/325 | 0 | 210 | 88 | 0 | 23 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-keyboard-protocol--rio--unobserved) | 0 | 0 | 0 |
+| <a id="cases-kitty-keyboard-protocol--st"></a>st | 322/323 | 0 | 85 | 196 | 22 | 19 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--st--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--terminal-simulator-vt100"></a>VT100 (emulated) | 216/323 | 0 | 48 | 122 | 22 | 24 | 0 | 0 | 0 | [107](coverage.md#cases-kitty-keyboard-protocol--terminal-simulator-vt100--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--tmux-in-xterm"></a>tmux in xterm | 322/323 | 0 | 88 | 183 | 22 | 29 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--tmux-in-xterm--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--urxvt"></a>rxvt-unicode | 322/323 | 0 | 99 | 168 | 22 | 33 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--urxvt--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--wezterm"></a>WezTerm | 319/323 | 0 | 93 | 183 | 22 | 21 | 0 | 0 | 0 | [4](coverage.md#cases-kitty-keyboard-protocol--wezterm--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--wezterm-kitty-keyboard"></a>wezterm-kitty-keyboard | 322/323 | 0 | 91 | 229 | 0 | 2 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--wezterm-kitty-keyboard--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--xterm"></a>xterm | 322/323 | 0 | 98 | 179 | 22 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--xterm-102"></a>xterm VT102 | 322/323 | 0 | 98 | 179 | 22 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-102--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--xterm-220"></a>xterm VT220 | 322/323 | 0 | 98 | 179 | 22 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-220--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--xterm-220-8bit"></a>xterm VT220 (8-bit) | 322/323 | 0 | 98 | 179 | 22 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-220-8bit--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--xterm-220-nrcs"></a>xterm VT220 (German) | 322/323 | 0 | 98 | 179 | 22 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-220-nrcs--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--xterm-220-udk"></a>xterm VT220 (UDK) | 322/323 | 0 | 78 | 218 | 22 | 4 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-220-udk--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--xterm-320"></a>xterm VT320 | 322/323 | 0 | 98 | 179 | 22 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-320--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--xterm-420"></a>xterm VT420 | 322/323 | 0 | 98 | 179 | 22 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-420--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--xterm-520"></a>xterm VT520 | 322/323 | 0 | 98 | 179 | 22 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-520--unobserved) | 0 | 0 | 2 |
+| <a id="cases-kitty-keyboard-protocol--xterm-525"></a>xterm VT525 | 322/323 | 0 | 98 | 179 | 22 | 23 | 0 | 0 | 0 | [1](coverage.md#cases-kitty-keyboard-protocol--xterm-525--unobserved) | 0 | 0 | 2 |
 
 <details><summary>Open cases for kitty keyboard</summary>
 

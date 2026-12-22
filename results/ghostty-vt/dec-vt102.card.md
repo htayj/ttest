@@ -5850,7 +5850,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 - Test *scored*: This library does not render the terminal display.
 - Test *demo*: This library does not render the terminal display.
-- Test *glyph*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *glyph*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
@@ -5959,7 +5959,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 - Test *scored*: This library does not render the terminal display.
 - Test *demo*: This library does not render the terminal display.
-- Test *glyph*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *glyph*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
@@ -6028,7 +6028,7 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *glyph*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *glyph*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 - Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
@@ -6096,8 +6096,8 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *ed-two*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
-- Test *ed-zero-from-above*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *ed-two*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
+- Test *ed-zero-from-above*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 - Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)

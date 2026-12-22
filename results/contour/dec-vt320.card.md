@@ -715,7 +715,7 @@ Every answer to a settings question starts with a digit saying whether the quest
 **What went wrong**
 
 - Test *valid*: expected an answer like `ESC P … ESC \ (ST terminator)`; it answered `ESC P 1 $ r 0 m ESC \`
-- Test *invalid*: the terminal did not answer at all, so it does not support this
+- Test *invalid*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 - Test *demo*: expected an answer like `ESC P … ESC \ (ST terminator)`; it answered `ESC P 1 $ r 0 m ESC \`
 
 The picture has not been compared with an approved picture for this terminal.

@@ -17,18 +17,18 @@ This card covers 17 of the 273 behaviours in [xterm, the terminal (default VT420
 | outcome | behaviour | what it means |
 |---|---|---|
 | ✅ pass | [Asking the terminal whether it is working](#ecma-48-reports-dsr-five-answered-with-status) | A program can ask the terminal whether it is in working order, and the terminal answers with a short coded reply, normally meaning "ready, nothing wrong". |
-| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The test needs two independent captures that can be checked against the terminal’s original text and background colours.* |
 | ❌ fail | [Identifying as a VT420](#dec-vt100-reports-da1-vt100-parameters) | A VT420 answers a device-identification question with 64, followed by numbers for its optional features. |
-| ❔ not checked yet | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside.<br>*The test could not read the bytes sent to the printer.* |
+| ❔ not checked yet | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ❌ fail | [Switching between national and international alphabets](#dec-vt220-modes-decnrcm-is-a-mode) | VT220s can work with one of several national 7-bit alphabets, in which a few symbols are replaced by letters such as £, Ä or Ø, or with DEC's 8-bit multinational alphabet that has all of them at once. |
-| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
 | ❌ fail | [Backspacing from the start of a line into the line above](#xterm-wrap-xtrevwrap-backspace-returns-to-wrapped-line) | When a long command wraps onto a second line, deleting characters with backspace must be able to go back up into the first line. |
 | ✅ pass | [Asking to be told when the window gains or loses focus](#xterm-mouse-modes-focus-event-mode-is-stored) | A program can ask the terminal to tell it when the user switches to or away from the terminal window. |
-| ❔ not checked yet | [Asking for the keyboard setting through the general settings report](#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking for the keyboard setting through the general settings report](#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 | ✅ pass | [Asking to have pasted text marked as pasted](#bracketed-paste-modes-bracketed-paste-mode-is-stored) | Shells and editors can ask the terminal to mark text that is pasted, as opposed to typed, with an invisible code before and after it. |
 | ✅ pass | [Copying to the clipboard from a program, and reading it back](#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard. |
 | ✅ pass | [Changing a colour of the terminal's palette](#xterm-color-control-colour-osc-four-sets-palette-colour) | A program can redefine a colour of the terminal's palette, for example so that "red" becomes a softer shade that suits its theme. |
-| ❔ not checked yet | [Picking any colour by its red, green and blue amounts](#xterm-extended-sgr-color-colour-sgr-38-2-semicolon-direct-colour) | Beyond a palette of fixed colours, a program can ask for any of about sixteen million colours by giving the amounts of red, green and blue, each from 0 to 255.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Picking any colour by its red, green and blue amounts](#xterm-extended-sgr-color-colour-sgr-38-2-semicolon-direct-colour) | Beyond a palette of fixed colours, a program can ask for any of about sixteen million colours by giving the amounts of red, green and blue, each from 0 to 255.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 | ❌ fail | [Leaving the second screen wipes it behind you](#xterm-alt-screen-alt-screen-1047-clears-alternate-screen-on-exit) | One of the ways to switch to the second screen wipes it on the way out. |
 | 🚫 unsupported | [Setting the window title](#xterm-title-title-osc-two-sets-window-title) | A program can give the terminal window a title, the text the desktop shows in the window's title bar and task list. |
 | 🚫 unsupported | [Switching how the screen checksum is worked out](#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) | A terminal can add up the character codes in a rectangle of the screen and report the total, a checksum that test programs use to check what is on the screen. |
@@ -77,8 +77,8 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: The test needs two independent captures that can be checked against the terminal’s original text and background colours.
+- Test *demo*: The test needs two independent captures that can be checked against the terminal’s original text and background colours.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
@@ -140,8 +140,8 @@ OUT is outside a two-row margin region and IN is inside. One print selects only 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not read the bytes sent to the printer
-- Test *demo*: the test could not read the bytes sent to the printer
+- Test *scored*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
+- Test *demo*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -206,8 +206,8 @@ The full cursor report includes whether newly written text is protected from sel
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *on-and-off*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *on-and-off*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -297,8 +297,8 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *reported*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *reported*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -412,9 +412,9 @@ Beyond a palette of fixed colours, a program can ask for any of about sixteen mi
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *direct-foreground*: the terminal did not answer a question the test needed to check this
-- Test *direct-background*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *direct-foreground*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *direct-background*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -478,8 +478,8 @@ A program can give the terminal window a title, the text the desktop shows in th
 
 **What went wrong**
 
-- Test *reported*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *reported*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -510,8 +510,8 @@ A terminal can add up the character codes in a rectangle of the screen and repor
 
 **What went wrong**
 
-- Test *plain-total*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *plain-total*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -542,8 +542,8 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 **What went wrong**
 
-- Test *open-window*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *open-window*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

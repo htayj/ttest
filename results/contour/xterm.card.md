@@ -148,7 +148,7 @@ Some terminal features, such as reading the clipboard or the window title, can b
 
 **What went wrong**
 
-- Test *disallowed*: the terminal did not answer at all, so it does not support this
+- Test *disallowed*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

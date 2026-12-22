@@ -29,7 +29,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-23c093222151"></a>[The shell's text comes back after a full-screen program exits](../../xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit/README.md) | [`mode-reported`](_tests-1.md#c-23c093222151) | Inconclusive · the terminal did not answer a question the test needed to check this | [alt screen](../../../results/terminal-simulator-vt100/xterm-alt-screen.card.md#xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit) |
+| <a id="t-23c093222151"></a>[The shell's text comes back after a full-screen program exits](../../xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit/README.md) | [`mode-reported`](_tests-1.md#c-23c093222151) | Inconclusive · The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer. | [alt screen](../../../results/terminal-simulator-vt100/xterm-alt-screen.card.md#xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit) |
 
 <a id="tests-blocked"></a>
 
@@ -37,7 +37,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-33aabca0fcf8"></a>[Clearing scrollback without clearing the screen](../../xterm-alt-screen/alt-screen/ed-three-erases-saved-lines/README.md) | [`saved-line-cleared`](_tests-1.md#c-33aabca0fcf8) | Blocked · Input not confirmed. No corresponding key on the admitted VT100 simulator keyboard | [alt screen](../../../results/terminal-simulator-vt100/xterm-alt-screen.card.md#xterm-alt-screen-alt-screen-ed-three-erases-saved-lines) |
-| <a id="t-0d720b953dcc"></a>[Clearing scrollback without clearing the screen](../../xterm-alt-screen/alt-screen/ed-three-erases-saved-lines/README.md) | [`demo`](_tests-1.md#c-0d720b953dcc) | Blocked · Input not confirmed. No corresponding key on the admitted VT100 simulator keyboard | [alt screen](../../../results/terminal-simulator-vt100/xterm-alt-screen.card.md#xterm-alt-screen-alt-screen-ed-three-erases-saved-lines) |
+| <a id="t-33aabca0fcf8"></a>[Clearing scrollback without clearing the screen](../../xterm-alt-screen/alt-screen/ed-three-erases-saved-lines/README.md) | [`saved-line-cleared`](_tests-1.md#c-33aabca0fcf8) | Blocked · The VT100 simulator’s tested keyboard map has no corresponding key. | [alt screen](../../../results/terminal-simulator-vt100/xterm-alt-screen.card.md#xterm-alt-screen-alt-screen-ed-three-erases-saved-lines) |
+| <a id="t-0d720b953dcc"></a>[Clearing scrollback without clearing the screen](../../xterm-alt-screen/alt-screen/ed-three-erases-saved-lines/README.md) | [`demo`](_tests-1.md#c-0d720b953dcc) | Blocked · The VT100 simulator’s tested keyboard map has no corresponding key. | [alt screen](../../../results/terminal-simulator-vt100/xterm-alt-screen.card.md#xterm-alt-screen-alt-screen-ed-three-erases-saved-lines) |
 
 Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

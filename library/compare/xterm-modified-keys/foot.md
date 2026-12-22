@@ -23,8 +23,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-538360a2d351"></a>[Asking for the keyboard setting through the general settings report](../../xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss/README.md) | [`reported`](_tests-1.md#c-538360a2d351) | Unsupported · the terminal did not answer at all, so it does not support this | [xterm keys](../../../results/foot/xterm-modified-keys.card.md#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) |
-| <a id="t-02c4bf3dfd14"></a>[Asking for the keyboard setting through the general settings report](../../xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss/README.md) | [`demo`](_tests-1.md#c-02c4bf3dfd14) | Unsupported · the terminal did not answer at all, so it does not support this | [xterm keys](../../../results/foot/xterm-modified-keys.card.md#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) |
+| <a id="t-538360a2d351"></a>[Asking for the keyboard setting through the general settings report](../../xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss/README.md) | [`reported`](_tests-1.md#c-538360a2d351) | Unsupported · The terminal replied that it cannot report the modifyOtherKeys setting (DECRQSS status 0). | [xterm keys](../../../results/foot/xterm-modified-keys.card.md#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) |
+| <a id="t-02c4bf3dfd14"></a>[Asking for the keyboard setting through the general settings report](../../xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss/README.md) | [`demo`](_tests-1.md#c-02c4bf3dfd14) | Unsupported · The terminal replied that it cannot report the modifyOtherKeys setting (DECRQSS status 0). | [xterm keys](../../../results/foot/xterm-modified-keys.card.md#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) |
 
 <a id="tests-passed"></a>
 

@@ -17,15 +17,15 @@ This card covers 16 of the 273 behaviours in [xterm, the terminal (default VT420
 | outcome | behaviour | what it means |
 |---|---|---|
 | ✅ pass | [Asking the terminal whether it is working](#ecma-48-reports-dsr-five-answered-with-status) | A program can ask the terminal whether it is in working order, and the terminal answers with a short coded reply, normally meaning "ready, nothing wrong". |
-| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside.<br>*The test could not read the bytes sent to the printer.* |
-| ❔ not checked yet | [Switching between national and international alphabets](#dec-vt220-modes-decnrcm-is-a-mode) | VT220s can work with one of several national 7-bit alphabets, in which a few symbols are replaced by letters such as £, Ä or Ø, or with DEC's 8-bit multinational alphabet that has all of them at once.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The test needs two independent captures that can be checked against the terminal’s original text and background colours.* |
+| ❔ not checked yet | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
+| ❔ not checked yet | [Switching between national and international alphabets](#dec-vt220-modes-decnrcm-is-a-mode) | VT220s can work with one of several national 7-bit alphabets, in which a few symbols are replaced by letters such as £, Ä or Ø, or with DEC's 8-bit multinational alphabet that has all of them at once.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
+| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
 | ❌ fail | [Backspacing from the start of a line into the line above](#xterm-wrap-xtrevwrap-backspace-returns-to-wrapped-line) | When a long command wraps onto a second line, deleting characters with backspace must be able to go back up into the first line. |
-| ❔ not checked yet | [Asking to be told when the window gains or loses focus](#xterm-mouse-modes-focus-event-mode-is-stored) | A program can ask the terminal to tell it when the user switches to or away from the terminal window.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking to be told when the window gains or loses focus](#xterm-mouse-modes-focus-event-mode-is-stored) | A program can ask the terminal to tell it when the user switches to or away from the terminal window.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
 | ❌ fail | [Changing the spelling of Control-1](#xterm-modified-keys-encoding-format-other-keys-selects-csi-u) | The program selects xterm keyboard level 1 and its alternate report format. |
-| ❔ not checked yet | [Asking to have pasted text marked as pasted](#bracketed-paste-modes-bracketed-paste-mode-is-stored) | Shells and editors can ask the terminal to mark text that is pasted, as opposed to typed, with an invisible code before and after it.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking to have pasted text marked as pasted](#bracketed-paste-modes-bracketed-paste-mode-is-stored) | Shells and editors can ask the terminal to mark text that is pasted, as opposed to typed, with an invisible code before and after it.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
 | 🚫 unsupported | [Copying to the clipboard from a program, and reading it back](#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard. |
 | 🚫 unsupported | [Changing a colour of the terminal's palette](#xterm-color-control-colour-osc-four-sets-palette-colour) | A program can redefine a colour of the terminal's palette, for example so that "red" becomes a softer shade that suits its theme. |
 | ❌ fail | [Leaving the second screen wipes it behind you](#xterm-alt-screen-alt-screen-1047-clears-alternate-screen-on-exit) | One of the ways to switch to the second screen wipes it on the way out. |
@@ -76,8 +76,8 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: The test needs two independent captures that can be checked against the terminal’s original text and background colours.
+- Test *demo*: The test needs two independent captures that can be checked against the terminal’s original text and background colours.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
@@ -109,8 +109,8 @@ OUT is outside a two-row margin region and IN is inside. One print selects only 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not read the bytes sent to the printer
-- Test *demo*: the test could not read the bytes sent to the printer
+- Test *scored*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
+- Test *demo*: The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -143,8 +143,8 @@ VT220s can work with one of several national 7-bit alphabets, in which a few sym
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *round-trip*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *round-trip*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -177,8 +177,8 @@ The full cursor report includes whether newly written text is protected from sel
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *on-and-off*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *on-and-off*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -211,8 +211,8 @@ A program can ask the terminal for a checksum, a single number computed from the
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *reply-shape*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *reply-shape*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -275,8 +275,8 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *stored*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *stored*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -341,8 +341,8 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *stored*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *stored*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -373,9 +373,9 @@ A program running in the terminal, even on another computer over ssh, can put te
 
 **What went wrong**
 
-- Test *clipboard*: the terminal did not answer at all, so it does not support this
-- Test *primary*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *clipboard*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *primary*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -407,9 +407,9 @@ A program can redefine a colour of the terminal's palette, for example so that "
 
 **What went wrong**
 
-- Test *hash-form*: the terminal did not answer at all, so it does not support this
-- Test *rgb-form*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *hash-form*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *rgb-form*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -471,8 +471,8 @@ A program can give the terminal window a title, the text the desktop shows in th
 
 **What went wrong**
 
-- Test *reported*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *reported*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -503,8 +503,8 @@ A terminal can add up the character codes in a rectangle of the screen and repor
 
 **What went wrong**
 
-- Test *plain-total*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *plain-total*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -535,8 +535,8 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 **What went wrong**
 
-- Test *open-window*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *open-window*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

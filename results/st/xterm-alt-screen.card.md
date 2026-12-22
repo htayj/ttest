@@ -18,7 +18,7 @@ This card covers all 6 behaviours in [XTerm alternate screen buffer (47, 1046-10
 |---|---|---|
 | ✅ pass | [Coming back from a full-screen program with the cursor where it was](#xterm-alt-screen-alt-screen-1049-saves-and-restores-cursor) | Full-screen programs such as editors and pagers switch to a separate, second screen while they run and switch back when they exit. |
 | ✅ pass | [A full-screen program starts on an empty second screen](#xterm-alt-screen-alt-screen-1049-clears-alternate-screen-on-entry) | When a full-screen program switches to the second screen, that screen is wiped first. |
-| ❔ not checked yet | [The shell's text comes back after a full-screen program exits](#xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit) | While a full-screen program such as an editor runs on the second screen, the shell's text is kept safe on the first.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [The shell's text comes back after a full-screen program exits](#xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit) | While a full-screen program such as an editor runs on the second screen, the shell's text is kept safe on the first.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
 | ✅ pass | [Leaving the second screen wipes it behind you](#xterm-alt-screen-alt-screen-1047-clears-alternate-screen-on-exit) | One of the ways to switch to the second screen wipes it on the way out. |
 | ✅ pass | [Remembering the cursor position with the screen-switching codes](#xterm-alt-screen-alt-screen-1048-saves-and-restores-cursor) | Some terminal descriptions save and restore the cursor with the same family of codes that switch screens, but without switching. |
 | ❌ fail | [Clearing scrollback without clearing the screen](#xterm-alt-screen-alt-screen-ed-three-erases-saved-lines) | One line scrolls off the top of the screen. |
@@ -93,7 +93,7 @@ While a full-screen program such as an editor runs on the second screen, the she
 
 **Why this could not be scored**
 
-- Test *mode-reported*: the terminal did not answer a question the test needed to check this
+- Test *mode-reported*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 

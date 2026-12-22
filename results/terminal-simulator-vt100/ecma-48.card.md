@@ -57,12 +57,12 @@ This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Chara
 | ❌ fail | [Scrolling the screen content down](#ecma-48-scroll-sd-moves-content-down) | A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. |
 | ✅ pass | [Going to the start of the next row in one step](#ecma-48-scroll-nel-moves-to-start-of-next-line) | A program can move the cursor to the start of the next row with a single code, doing the work of a carriage return and a line feed together. |
 | ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
-| ❔ not checked yet | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text.<br>*The test could not read the screen attributes this check needs.* |
-| ❔ not checked yet | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold.<br>*The test could not read the screen attributes this check needs.* |
+| ❔ not checked yet | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
+| ❔ not checked yet | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
+| ❔ not checked yet | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
+| ❔ not checked yet | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
+| ❔ not checked yet | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
+| ❔ not checked yet | [Switching one text style off](#ecma-48-sgr-sgr-cancel-codes-clear-one-rendition) | A program can switch off just one style, such as underline, while keeping the others, such as bold.<br>*The test could not read the text style through a settings report (DECRQSS) or a screen checksum.* |
 | ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
 | ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
 | ✅ pass | [Removing one tab stop with the short form](#ecma-48-tabs-tbc-no-parameter-means-zero) | When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. |
@@ -1276,8 +1276,8 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-bold*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *sets-bold*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1310,8 +1310,8 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-underline*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *sets-underline*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1346,8 +1346,8 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-blink*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *sets-blink*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1380,8 +1380,8 @@ A program can swap the text and background colours for whatever it writes next, 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-negative-image*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *sets-negative-image*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1416,9 +1416,9 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *zero-parameter*: the test could not read the screen attributes this check needs
-- Test *no-parameter*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *zero-parameter*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *no-parameter*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1454,11 +1454,11 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *code-22*: the test could not read the screen attributes this check needs
-- Test *code-24*: the test could not read the screen attributes this check needs
-- Test *code-25*: the test could not read the screen attributes this check needs
-- Test *code-27*: the test could not read the screen attributes this check needs
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *code-22*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *code-24*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *code-25*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *code-27*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
+- Test *demo*: The test could not read the text style through a settings report (DECRQSS) or a screen checksum.
 
 The picture has not been compared with an approved picture for this terminal.
 

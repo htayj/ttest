@@ -27,22 +27,22 @@ This card covers 31 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../lib
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ❌ fail | [Two ways to switch the keypad](#dec-vt320-keyboard-decnkm-selects-keypad-encoding) | The numeric-keypad mode selects the same application and numeric reports as the older keypad commands. |
-| ❔ not checked yet | [Asking whether a standard switch is on or off](#dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset) | Terminals have on/off switches called modes; insert mode, for example, makes new text push the rest of the line to the right instead of writing over it.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking whether one of DEC's own switches is on or off](#dec-vt320-reports-decrqm-dec-mode-reports-set-or-reset) | Besides the standard switches, DEC terminals have switches of their own, such as automatic wrapping at the end of a line and origin mode, which makes cursor positions count from the top of a scrolling area.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking about a switch the terminal does not have](#dec-vt320-reports-decrqm-unknown-mode-answers-zero) | When a program asks about a switch the terminal has never heard of, the terminal should still answer, saying it does not know that switch.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [A switch the terminal cannot turn on says it is fixed off](#dec-vt320-reports-decrqm-hem-answers-permanently-reset) | Some standard switches describe features a terminal does not have.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking where the scrolling area is](#dec-vt320-reports-decrqss-reports-top-and-bottom-margins) | A program can fence off part of the screen as a scrolling area, so that text scrolls inside it while the lines above and below stay put.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking which text style is switched on](#dec-vt320-reports-decrqss-reports-graphic-rendition) | Text can be written bold, underlined, blinking or in reverse colours, and these styles stay on until switched off.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking whether new text is protected from erasing](#dec-vt320-reports-decrqss-reports-character-protection) | A program can mark the text it writes as protected, so that a special kind of erase leaves it alone; forms use this to keep their labels while the filled-in fields are cleared.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking whether a standard switch is on or off](#dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset) | Terminals have on/off switches called modes; insert mode, for example, makes new text push the rest of the line to the right instead of writing over it.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
+| ❔ not checked yet | [Asking whether one of DEC's own switches is on or off](#dec-vt320-reports-decrqm-dec-mode-reports-set-or-reset) | Besides the standard switches, DEC terminals have switches of their own, such as automatic wrapping at the end of a line and origin mode, which makes cursor positions count from the top of a scrolling area.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
+| ❔ not checked yet | [Asking about a switch the terminal does not have](#dec-vt320-reports-decrqm-unknown-mode-answers-zero) | When a program asks about a switch the terminal has never heard of, the terminal should still answer, saying it does not know that switch.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
+| ❔ not checked yet | [A switch the terminal cannot turn on says it is fixed off](#dec-vt320-reports-decrqm-hem-answers-permanently-reset) | Some standard switches describe features a terminal does not have.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
+| ❔ not checked yet | [Asking where the scrolling area is](#dec-vt320-reports-decrqss-reports-top-and-bottom-margins) | A program can fence off part of the screen as a scrolling area, so that text scrolls inside it while the lines above and below stay put.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
+| ❔ not checked yet | [Asking which text style is switched on](#dec-vt320-reports-decrqss-reports-graphic-rendition) | Text can be written bold, underlined, blinking or in reverse colours, and these styles stay on until switched off.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
+| ❔ not checked yet | [Asking whether new text is protected from erasing](#dec-vt320-reports-decrqss-reports-character-protection) | A program can mark the text it writes as protected, so that a special kind of erase leaves it alone; forms use this to keep their labels while the filled-in fields are cleared.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
+| ❔ not checked yet | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 | 🚫 unsupported<sub> · not counted: the rule itself is disputed or unsettled</sub> | [The first digit of a settings report says whether the question made sense](#dec-vt320-reports-decrpss-valid-flag-is-zero) | Every answer to a settings question starts with a digit saying whether the question was understood. |
-| ❔ not checked yet | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops.<br>*The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.* |
 | ❌ fail | [Putting back a saved list of tab stops](#dec-vt320-reports-decrsps-restores-tab-stops) | A program that has asked for the list of tab stops can later send the same list back, and the terminal sets exactly those stops again. |
 | 🚫 unsupported | [Asking which set of accented letters the user prefers](#dec-vt320-reports-decrqupss-reports-supplemental-set) | A VT320 has two extra character sets for accented letters and symbols, DEC's own and the international Latin-1 set; the user picks one in the terminal's settings, and DEC's is the factory choice. |
-| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
 
 <a id="ecma-48-cursor-cup"></a>
 
@@ -461,9 +461,9 @@ Terminals have on/off switches called modes; insert mode, for example, makes new
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *irm*: the terminal did not answer a question the test needed to check this
-- Test *lnm*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *irm*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *lnm*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -497,9 +497,9 @@ Besides the standard switches, DEC terminals have switches of their own, such as
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *decom*: the terminal did not answer a question the test needed to check this
-- Test *decawm*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *decom*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *decawm*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -533,9 +533,9 @@ When a program asks about a switch the terminal has never heard of, the terminal
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *ansi*: the terminal did not answer a question the test needed to check this
-- Test *dec*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *ansi*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *dec*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -569,9 +569,9 @@ Some standard switches describe features a terminal does not have. Asked about s
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *asked*: the terminal did not answer a question the test needed to check this
-- Test *after-set*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *asked*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *after-set*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -605,9 +605,9 @@ A program can fence off part of the screen as a scrolling area, so that text scr
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *three-to-ten*: the terminal did not answer a question the test needed to check this
-- Test *five-to-twenty*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *three-to-ten*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *five-to-twenty*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -641,10 +641,10 @@ Text can be written bold, underlined, blinking or in reverse colours, and these 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *bold-underline-reverse*: the terminal did not answer a question the test needed to check this
-- Test *blink*: the terminal did not answer a question the test needed to check this
-- Test *normal*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *bold-underline-reverse*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *blink*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *normal*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -707,9 +707,9 @@ A program can mark the text it writes as protected, so that a special kind of er
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *on*: the terminal did not answer a question the test needed to check this
-- Test *off*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *on*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *off*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -743,8 +743,8 @@ When a program asks for a setting the terminal does not know, the terminal shoul
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *unknown-final*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *unknown-final*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -775,9 +775,9 @@ Every answer to a settings question starts with a digit saying whether the quest
 
 **What went wrong**
 
-- Test *valid*: the terminal did not answer at all, so it does not support this
-- Test *invalid*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *valid*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *invalid*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -811,9 +811,9 @@ Besides the ordinary "where is the cursor" question, a VT320 can send a fuller r
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *mid-screen*: the terminal did not answer a question the test needed to check this
-- Test *bottom-right*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *mid-screen*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *bottom-right*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -875,10 +875,10 @@ The fuller cursor report also says which text styles are switched on for writing
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *bold-underline*: the terminal did not answer a question the test needed to check this
-- Test *blink-reverse*: the terminal did not answer a question the test needed to check this
-- Test *normal*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *bold-underline*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *blink-reverse*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *normal*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -913,8 +913,8 @@ A terminal keeps up to four character sets loaded, such as ordinary letters and 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *g1-line-drawing*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *g1-line-drawing*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -947,9 +947,9 @@ The tab key moves the cursor to the next tab stop, and a program can set and cle
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *three-stops*: the terminal did not answer a question the test needed to check this
-- Test *none*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *three-stops*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
+- Test *none*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -986,7 +986,7 @@ A program that has asked for the list of tab stops can later send the same list 
 
 **Why this could not be scored**
 
-- Test *reported*: the terminal did not answer a question the test needed to check this
+- Test *reported*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1016,8 +1016,8 @@ A VT320 has two extra character sets for accented letters and symbols, DEC's own
 
 **What went wrong**
 
-- Test *factory-default*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *factory-default*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1050,8 +1050,8 @@ The full cursor report includes whether newly written text is protected from sel
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *on-and-off*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *on-and-off*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 

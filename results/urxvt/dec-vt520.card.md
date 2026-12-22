@@ -24,11 +24,11 @@ This card covers 20 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | ✅ pass | [Asking the terminal for its model number and version](#dec-vt220-reports-da2-reply-shape) | Besides asking what kind of device the terminal is, a program can ask a second question: which model it is, which firmware version it runs and which options are fitted. |
 | ➖ not-applicable | [Changing the colours of ordinary text (VT525)](#dec-vt520-colour-decac-assigns-normal-text-colours) | The colour VT525 lets a program choose which two colours ordinary text uses, the letters and the background behind them, out of its sixteen colours. |
 | ➖ not-applicable | [Colours for bold, underlined or reverse text (VT525)](#dec-vt520-colour-decatc-assigns-attribute-colours) | Older terminals showed bold, underlined, blinking or reverse text in one colour. |
-| ❔ not checked yet | [Asking for the standard cursor shape](#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | A program can choose how the cursor looks: a block or an underline, blinking or steady.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Choosing a block cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-block-styles) | A program can ask for the cursor to be a solid block that either blinks or stays lit.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Choosing an underline cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-underline-styles) | Instead of a solid block, a program can ask for the cursor to be a thin line under the character position, blinking or steady.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking for the standard cursor shape](#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | A program can choose how the cursor looks: a block or an underline, blinking or steady.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
+| ❔ not checked yet | [Choosing a block cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-block-styles) | A program can ask for the cursor to be a solid block that either blinks or stays lit.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
+| ❔ not checked yet | [Choosing an underline cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-underline-styles) | Instead of a solid block, a program can ask for the cursor to be a thin line under the character position, blinking or steady.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 | 🚫 unsupported | [Keeping the screen when switching between 80 and 132 columns](#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC terminals can switch between 80 and 132 characters per line, and normally wipe the screen when they do. |
-| ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The test needs matching measurements of the block and underline in two independent launches.* |
 | ❌ fail | [Choosing which terminal model to identify as](#dec-vt520-reports-dectid-selects-primary-da-answer) | A VT520 can be told to identify itself as an older DEC model, so that old programs which only recognise, say, a VT102 accept it. |
 | ❌ fail | [Telling programs it is a VT520 when asked for model details](#dec-vt520-reports-da2-identifies-vt520) | Besides the basic identification, a program can ask DEC terminals for a second, more detailed one: the exact model, its firmware version and the keyboard attached. |
 | ❌ fail | [Resetting tab stops to every 8 columns in one step](#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | Tab stops are the columns the cursor jumps to when a tab character arrives. |
@@ -355,9 +355,9 @@ A program can choose how the cursor looks: a block or an underline, blinking or 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *zero*: the terminal did not answer a question the test needed to check this
-- Test *no-parameter*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *zero*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *no-parameter*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -393,9 +393,9 @@ A program can ask for the cursor to be a solid block that either blinks or stays
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *blinking-block*: the terminal did not answer a question the test needed to check this
-- Test *steady-block*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *blinking-block*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *steady-block*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -431,9 +431,9 @@ Instead of a solid block, a program can ask for the cursor to be a thin line und
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *blinking-underline*: the terminal did not answer a question the test needed to check this
-- Test *steady-underline*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *blinking-underline*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *steady-underline*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -493,8 +493,8 @@ DEC terminals can switch between 80 and 132 characters per line, and normally wi
 
 **What went wrong**
 
-- Test *keeps-text*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *keeps-text*: The terminal reported that it does not recognise mode ?95 (DECRQM status 0).
+- Test *demo*: The terminal reported that it does not recognise mode ?95 (DECRQM status 0).
 
 [Compare with the original](../../library/dec-vt520/modes/decncsm-keeps-screen-on-column-change/README.md)
 
@@ -530,8 +530,8 @@ Two pictures show the same cursor position between brackets. The first requests 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: The test needs matching measurements of the block and underline in two independent launches.
+- Test *demo*: The test needs matching measurements of the block and underline in two independent launches.
 
 [Compare with the original](../../library/dec-vt520/rendering/decscusr-selects-visible-shape/README.md)
 

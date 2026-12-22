@@ -18,10 +18,10 @@ This card covers 7 of the 71 behaviours in [XTerm extensions (xterm-originated c
 |---|---|---|
 | ❌ fail | [Three numbers in xterm's model and version answer](#xterm-queries-da2-has-three-parameters) | A program can ask xterm which model it is imitating and which version it runs. |
 | ❌ fail | [xterm's unit number is eight zeros](#xterm-queries-da3-uses-zero-unit-id) | A physical terminal can have a factory identification number. |
-| ❔ not checked yet | [Saving terminal settings and putting them back later](#xterm-modes-xtsave-xtrestore-private-modes) | A program can save the current value of particular terminal settings, change them for its own needs, and put the saved values back when it is done, without knowing what they were.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Saving terminal settings and putting them back later](#xterm-modes-xtsave-xtrestore-private-modes) | A program can save the current value of particular terminal settings, change them for its own needs, and put the saved values back when it is done, without knowing what they were.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
 | 🚫 unsupported | [Asking how many colours are available for pictures](#xterm-queries-xtsmgraphics-answers-in-same-form) | Terminals that can show pictures inside the text keep a set of colour slots for them. |
 | 🚫 unsupported | [Asking which risky features the user has allowed](#xterm-queries-xtqallowed-lists-allowed-features) | Some terminal features, such as reading the clipboard or the window title, can be misused, so users can switch them off. |
-| ❔ not checked yet | [Saving the text style and getting it back later](#xterm-sgr-xtpushsgr-xtpopsgr-restore-attributes) | A program can save the current text style, such as bold or underlined, change it to write something, and then return to exactly the style it had, without having to remember what that style was.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Saving the text style and getting it back later](#xterm-sgr-xtpushsgr-xtpopsgr-restore-attributes) | A program can save the current text style, such as bold or underlined, change it to write something, and then return to exactly the style it had, without having to remember what that style was.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 | ❌ fail | [Backspacing from the start of a line into the line above](#xterm-wrap-xtrevwrap-backspace-returns-to-wrapped-line) | When a long command wraps onto a second line, deleting characters with backspace must be able to go back up into the first line. |
 
 <a id="xterm-queries-da2-has-three-parameters"></a>
@@ -100,9 +100,9 @@ A program can save the current value of particular terminal settings, change the
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *restores-set*: the terminal did not answer a question the test needed to check this
-- Test *restores-reset*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *restores-set*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *restores-reset*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -134,9 +134,9 @@ Terminals that can show pictures inside the text keep a set of colour slots for 
 
 **What went wrong**
 
-- Test *colour-registers*: the terminal did not answer at all, so it does not support this
-- Test *sixel-geometry*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *colour-registers*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *sixel-geometry*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -168,9 +168,9 @@ Some terminal features, such as reading the clipboard or the window title, can b
 
 **What went wrong**
 
-- Test *allowed*: the terminal did not answer at all, so it does not support this
-- Test *disallowed*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *allowed*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *disallowed*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -204,9 +204,9 @@ A program can save the current text style, such as bold or underlined, change it
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *push-all*: the terminal did not answer a question the test needed to check this
-- Test *push-underline-only*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *push-all*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *push-underline-only*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 

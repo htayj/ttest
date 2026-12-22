@@ -29,12 +29,12 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Inserting lines inside a scrolling region](#dec-vt102-edit-il-stays-inside-scrolling-region) | A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. |
 | ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
-| ❔ not checked yet | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen.<br>*The test could not read the screen to check this.* |
+| ❔ not checked yet | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen.<br>*The recording does not show which cells were protected against erasure. The letters alone cannot establish that.* |
 | ❌ fail | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
 | ⏸️ blocked by another check | [An older operating mode does not change the VT420's identity](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Choosing to work as a VT420](#dec-vt420-level-decscl-sixty-four-selects-level-four) | Not scored: they rely on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal. |
-| ❔ not checked yet | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
+| ❔ not checked yet | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
+| ❔ not checked yet | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes.<br>*The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.* |
 | ❌ fail | [Inserting blank columns](#dec-vt420-edit-decic-inserts-columns) | A program can open a blank column, or several, down the whole height of the scrolling area in one request: everything to the right of the cursor column shifts right on every line at once. |
 | ❌ fail | [Deleting columns](#dec-vt420-edit-decdc-deletes-columns) | A program can remove a column, or several, down the whole height of the scrolling area in one request: everything to the right closes up on every line at once. |
 | ❌ fail | [Setting the page width to 80 or 132 columns without clearing the screen](#dec-vt420-geometry-decscpp-selects-132-columns) | A program can ask for a wide screen of 132 columns, for tables and listings with long lines, and for the usual 80 columns again afterwards. |
@@ -454,10 +454,10 @@ A program can mark text as protected as it writes it, for example the labels of 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *below*: the test could not read the screen to check this
-- Test *above*: the test could not read the screen to check this
-- Test *all*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *below*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
+- Test *above*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
+- Test *all*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
+- Test *demo*: The recording does not show which cells were protected against erasure. The letters alone cannot establish that.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -580,8 +580,8 @@ A program can ask the terminal for a checksum, a single number computed from the
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *reply-shape*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *reply-shape*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -614,9 +614,9 @@ A checksum is only useful if the same screen contents always give the same numbe
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *equal*: the terminal did not answer a question the test needed to check this
-- Test *equal-with-offset*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *equal*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *equal-with-offset*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -650,9 +650,9 @@ A checksum is only useful if it notices changes. Asked for checksums of two plac
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *differs*: the terminal did not answer a question the test needed to check this
-- Test *differs-by-blank*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *differs*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *differs-by-blank*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
+- Test *demo*: The test had no available reader for this report. It did not send a screen checksum (DECRQCRA) request.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1448,8 +1448,8 @@ A program can ask the terminal how many lines and columns of the current page ar
 
 **What went wrong**
 
-- Test *extent*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *extent*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 One behaviour on this card relies on this one and was not scored: [Showing more lines on the screen](#dec-vt420-geometry-decsnls-sets-lines-per-screen).
 
@@ -1482,8 +1482,8 @@ Besides the ordinary question "where is the cursor?", a VT420 answers an extende
 
 **What went wrong**
 
-- Test *position-and-page*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *position-and-page*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 2 behaviours on this card rely on this one and were not scored: [Turning to the next page of the terminal's memory](#dec-vt420-pages-np-moves-to-home-of-next-page), [Turning back to the previous page of the terminal's memory](#dec-vt420-pages-pp-moves-to-home-of-preceding-page).
 

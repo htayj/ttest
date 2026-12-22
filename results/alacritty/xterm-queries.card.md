@@ -34,8 +34,8 @@ A terminal can add up the character codes in a rectangle of the screen and repor
 
 **What went wrong**
 
-- Test *plain-total*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *plain-total*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -66,9 +66,9 @@ A program can ask the terminal which program it is and which version it runs, an
 
 **What went wrong**
 
-- Test *no-parameter*: the terminal did not answer at all, so it does not support this
-- Test *zero-parameter*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *no-parameter*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *zero-parameter*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -100,9 +100,9 @@ Instead of trusting a database of terminal descriptions that may be out of date,
 
 **What went wrong**
 
-- Test *colours*: the terminal did not answer at all, so it does not support this
-- Test *terminal-name*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *colours*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *terminal-name*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -134,8 +134,8 @@ When a program asks the terminal about a capability it does not know, the termin
 
 **What went wrong**
 
-- Test *unknown-name*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *unknown-name*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -166,9 +166,9 @@ A program can ask the terminal which styles, such as bold or underline, are used
 
 **What went wrong**
 
-- Test *shared-attributes*: the terminal did not answer at all, so it does not support this
-- Test *nothing-in-common*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *shared-attributes*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *nothing-in-common*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

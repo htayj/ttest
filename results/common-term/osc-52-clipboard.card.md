@@ -16,7 +16,7 @@ This card covers the only behaviour in [OSC 52 Manipulate Selection Data](../../
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Copying to the clipboard from a program, and reading it back](#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Copying to the clipboard from a program, and reading it back](#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard.<br>*The delivery check received no answer, so the test cannot tell whether the request was processed.* |
 
 <a id="osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection"></a>
 
@@ -32,9 +32,9 @@ A program running in the terminal, even on another computer over ssh, can put te
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *clipboard*: the terminal did not answer a question the test needed to check this
-- Test *primary*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *clipboard*: the delivery check received no answer, so the test cannot tell whether the request was processed
+- Test *primary*: the delivery check received no answer, so the test cannot tell whether the request was processed
+- Test *demo*: the delivery check received no answer, so the test cannot tell whether the request was processed
 
 The picture has not been compared with an approved picture for this terminal.
 

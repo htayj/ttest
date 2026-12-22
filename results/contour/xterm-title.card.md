@@ -19,7 +19,7 @@ This card covers all 4 behaviours in [XTerm window and icon titles (OSC 0/1/2, t
 | ✅ pass | [Setting the window title](#xterm-title-title-osc-two-sets-window-title) | A program can give the terminal window a title, the text the desktop shows in the window's title bar and task list. |
 | ✅ pass | [Setting the window title and the icon name together](#xterm-title-title-osc-zero-sets-title-and-icon-label) | Besides the window title, a terminal keeps a second, shorter name for when the window is shown as an icon or in a task list. |
 | ✅ pass | [Saving the window title and putting it back later](#xterm-title-title-title-stack-push-and-pop) | A program that changes the window title, such as an editor showing the file name, can first save the title the shell had set and put it back when it exits. |
-| ❔ not checked yet | [Getting the window title back as hexadecimal digits](#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) | A window title can contain characters that would confuse a program reading the terminal's reply, or that a shell script cannot handle.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Getting the window title back as hexadecimal digits](#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) | A window title can contain characters that would confuse a program reading the terminal's reply, or that a shell script cannot handle.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 
 <a id="xterm-title-title-osc-two-sets-window-title"></a>
 
@@ -114,7 +114,7 @@ A window title can contain characters that would confuse a program reading the t
 
 **Why this could not be scored**
 
-- Test *status-report*: the terminal did not answer a question the test needed to check this
+- Test *status-report*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 

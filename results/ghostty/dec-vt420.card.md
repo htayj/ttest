@@ -1456,8 +1456,8 @@ A program can ask the terminal how many lines and columns of the current page ar
 
 **What went wrong**
 
-- Test *extent*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *extent*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 One behaviour on this card relies on this one and was not scored: [Showing more lines on the screen](#dec-vt420-geometry-decsnls-sets-lines-per-screen).
 
@@ -1517,9 +1517,9 @@ Each VT420 carries a factory-set identification number, and a program can ask fo
 
 **What went wrong**
 
-- Test *unit-id*: the terminal did not answer at all, so it does not support this
-- Test *explicit-zero*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *unit-id*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *explicit-zero*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -29,7 +29,7 @@
 | [xterm VT520](xterm-color-control/xterm-520.md) | [10/10](xterm-color-control/xterm-520.md) | 0 | 0 | 0 | 0 |
 | [xterm VT525](xterm-color-control/xterm-525.md) | [10/10](xterm-color-control/xterm-525.md) | 0 | 0 | 0 | 0 |
 
-The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
 <details><summary>Behaviour scorecards for direct runs</summary>
 

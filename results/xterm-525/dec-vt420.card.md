@@ -57,7 +57,7 @@ This card covers 49 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ✅ pass | [Copying a block of text to another place](#dec-vt420-rectangles-deccra-copies-rectangle) | A program can ask the terminal to copy a rectangular block of the screen to another spot, without sending the text again. |
 | ✅ pass | [Filling a block of the screen with one character](#dec-vt420-rectangles-decfra-fills-rectangle) | A program can ask the terminal to fill a rectangular block of the screen with one repeated character, such as a shading pattern or the background of a window, by sending a single short request instead of every character. |
 | ✅ pass | [Erasing a block of the screen](#dec-vt420-rectangles-decera-erases-rectangle) | A program can blank out a rectangular block of the screen, such as the inside of a window, in one request, leaving everything around it as it was. |
-| ❔ not checked yet | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again.<br>*The test could not read the screen attributes this check needs.* |
+| ❔ not checked yet | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again.<br>*The screen print cannot show the attributes of the blank cell at row 8, column 33. A blank cell can still carry a text style.* |
 | ✅ pass (animation not verified) | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. |
 | ✅ pass | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose. |
 | ✅ pass | [Asking how much of the page is on view](#dec-vt420-reports-decrqde-reports-displayed-extent) | A program can ask the terminal how many lines and columns of the current page are on the screen, which part of the page is showing, and which page it is. |
@@ -444,10 +444,10 @@ A program can mark text as protected as it writes it, for example the labels of 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *below*: the terminal refused this by policy
-- Test *above*: the terminal refused this by policy
-- Test *all*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *below*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *above*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *all*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 One behaviour on this card relies on this one and was not scored: [Erasing a block but keeping protected text](#dec-vt420-rectangles-decsera-skips-protected-cells).
 
@@ -543,8 +543,8 @@ A program can ask the terminal for a checksum, a single number computed from the
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *reply-shape*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *reply-shape*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -577,9 +577,9 @@ A checksum is only useful if the same screen contents always give the same numbe
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *equal*: the terminal refused this by policy
-- Test *equal-with-offset*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *equal*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *equal-with-offset*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -613,9 +613,9 @@ A checksum is only useful if it notices changes. Asked for checksums of two plac
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *differs*: the terminal refused this by policy
-- Test *differs-by-blank*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *differs*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *differs-by-blank*: this terminal’s policy disables the screen checksum request (DECRQCRA)
+- Test *demo*: this terminal’s policy disables the screen checksum request (DECRQCRA)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1300,7 +1300,7 @@ A program can make text that is already on the screen bold, underlined, blinking
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not read the screen attributes this check needs
+- Test *demo*: The screen print cannot show the attributes of the blank cell at row 8, column 33. A blank cell can still carry a text style.
 
 The picture has not been compared with an approved picture for this terminal.
 

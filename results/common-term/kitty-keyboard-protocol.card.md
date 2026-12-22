@@ -32,11 +32,11 @@ This card covers 21 of the 39 behaviours in [kitty comprehensive keyboard protoc
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [The number pad can report its own keys](#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) | The same number-pad key can type a number or act as navigation. |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Traditional Enter, Escape and Tab bytes](#kitty-keyboard-protocol-keyboard-legacy-c0-keys) | Enter, Escape, Backspace, Tab and Space can send a single byte rather than a named key report. |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Which bytes Control shortcuts send](#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | Control changes selected letters, punctuation and digits into control bytes. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in application mode](#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | Application cursor mode changes the bytes of plain arrow, Home and End keys, but not their modified forms.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in application mode](#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | Application cursor mode changes the bytes of plain arrow, Home and End keys, but not their modified forms.<br>*This run did not pin a terminfo entry for the program inside common-term.* |
 | ✅ pass | [Keeping Enter usable with disambiguation](#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | Making ambiguous shortcuts distinct should still let Enter submit a command. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional editing-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The key was delivered, but the pinned terminfo entry provided no expected bytes for this chord.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands.<br>*This run did not pin a terminfo entry for the program inside common-term.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional editing-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde.<br>*This run did not pin a terminfo entry for the program inside common-term.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*This run did not pin a terminfo entry for the program inside common-term.* |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row. |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Traditional shortcuts on printable keys](#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. |
 | ❌ fail<sub> · not counted: the runs did not measure every required step</sub> | [Caps Lock and Num Lock in key reports](#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | An escape-code report can name the active locks. |
@@ -203,8 +203,8 @@ A program can turn off selected keyboard features without disturbing the others.
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -235,8 +235,8 @@ Two questions go out together. A terminal that understands the keyboard question
 
 **What went wrong**
 
-- Test *scored*: no flags reply within the 100 ms post-DA1 window
-- Test *demo*: no flags reply within the 100 ms post-DA1 window
+- Test *scored*: The terminal answered the device attributes request (DA1). It sent no keyboard flags before that answer or in the next 100 ms.
+- Test *demo*: The terminal answered the device attributes request (DA1). It sent no keyboard flags before that answer or in the next 100 ms.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -276,7 +276,7 @@ Disambiguation gives shortcuts and Escape explicit reports, so programs can dist
 
 **Why this could not be scored**
 
-- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *backspace*: This run did not pin a terminfo entry for the program inside common-term.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -386,7 +386,7 @@ Turning on event reporting alone does not make the editing keys report releases.
 
 **Why this could not be scored**
 
-- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *backspace*: This run did not pin a terminfo entry for the program inside common-term.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -469,7 +469,7 @@ With ambiguous key encodings turned off, the terminal sends the defined code for
 
 **Why this could not be scored**
 
-- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *backspace*: This run did not pin a terminfo entry for the program inside common-term.
 - Test *media-reverse*: this could not be checked
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
@@ -580,8 +580,8 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -623,17 +623,17 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 
 **Why this could not be scored**
 
-- Test *kp-0*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-2*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-3*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-4*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-6*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-7*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-decimal*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-0*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-1*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-2*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-3*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-4*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-5*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-6*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-7*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-8*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-9*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-decimal*: This run did not pin a terminfo entry for the program inside common-term.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -690,7 +690,7 @@ Enter, Escape, Backspace, Tab and Space can send a single byte rather than a nam
 
 **Why this could not be scored**
 
-- Test *backspace*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *backspace*: This run did not pin a terminfo entry for the program inside common-term.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -792,13 +792,13 @@ Application cursor mode changes the bytes of plain arrow, Home and End keys, but
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *up*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *down*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *left*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *right*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *home*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *up*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *down*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *left*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *right*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *home*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *end*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *demo*: This run did not pin a terminfo entry for the program inside common-term.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -867,13 +867,13 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *up*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *down*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *left*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *right*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *home*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *end*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *up*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *down*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *left*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *right*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *home*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *end*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *demo*: This run did not pin a terminfo entry for the program inside common-term.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -915,12 +915,12 @@ Insert, Delete, Page Up, Page Down and Menu identify themselves with a number an
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *insert*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *delete*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *page-up*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *page-down*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *menu*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *insert*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *delete*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *page-up*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *page-down*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *menu*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *demo*: This run did not pin a terminfo entry for the program inside common-term.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -961,19 +961,19 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *f1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f2*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f3*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f4*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f6*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f7*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f10*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f11*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *f12*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *demo*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *f1*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *f2*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *f3*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *f4*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *f5*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *f6*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *f7*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *f8*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *f9*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *f10*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *f11*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *f12*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *demo*: This run did not pin a terminfo entry for the program inside common-term.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -1026,17 +1026,17 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 **Why this could not be scored**
 
-- Test *kp-0*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-1*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-2*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-3*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-4*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-5*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-6*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-7*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-8*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-9*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
-- Test *kp-decimal*: the key was delivered, but the pinned terminfo entry provided no expected bytes for this chord
+- Test *kp-0*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-1*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-2*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-3*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-4*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-5*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-6*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-7*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-8*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-9*: This run did not pin a terminfo entry for the program inside common-term.
+- Test *kp-decimal*: This run did not pin a terminfo entry for the program inside common-term.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -1348,8 +1348,8 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1380,8 +1380,8 @@ Programs can save settings inside other temporary settings, like putting one boo
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1412,8 +1412,8 @@ A program can enable additional keyboard features without losing those already e
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1444,8 +1444,8 @@ A program can restore its last saved keyboard settings. The demo saves setting 1
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1476,8 +1476,8 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1508,8 +1508,8 @@ Programs can ask which keyboard features are enabled without changing them. The 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1608,8 +1608,8 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1676,8 +1676,8 @@ Restoring more saved keyboard settings than exist should turn all extra features
 
 **What went wrong**
 
-- Test *scored*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *scored*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

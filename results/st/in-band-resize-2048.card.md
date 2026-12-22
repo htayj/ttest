@@ -16,11 +16,11 @@ This card covers all 5 behaviours in [In-band window resize notifications (DEC 2
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Remembering the resize-report switch](#in-band-resize-2048-modes-resize-mode-is-stored) | Programs can ask for automatic messages whenever the window size changes.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Remembering the resize-report switch](#in-band-resize-2048-modes-resize-mode-is-stored) | Programs can ask for automatic messages whenever the window size changes.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
 | ❌ fail | [Turning size messages on sends the current size](#in-band-resize-2048-reports-resize-enable-notifies) | A program should learn the current window size as soon as it requests automatic size messages. |
 | ❌ fail | [Turning size messages on again sends another message](#in-band-resize-2048-reports-resize-reenable-notifies) | Asking again for size messages should send the current size again, even though the switch is already on. |
-| ❔ not checked yet | [Resizing the window sends its completed new size](#in-band-resize-2048-reports-resize-completion-notifies) | When a window is resized from outside, the program should receive its new usable size after the terminal has applied the change.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Turning size messages off stops automatic updates](#in-band-resize-2048-reports-resize-reset-suppresses) | Turning automatic messages off should stop size-change messages, not stop the terminal answering questions.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Resizing the window sends its completed new size](#in-band-resize-2048-reports-resize-completion-notifies) | When a window is resized from outside, the program should receive its new usable size after the terminal has applied the change.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
+| ❔ not checked yet | [Turning size messages off stops automatic updates](#in-band-resize-2048-reports-resize-reset-suppresses) | Turning automatic messages off should stop size-change messages, not stop the terminal answering questions.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
 
 <a id="in-band-resize-2048-modes-resize-mode-is-stored"></a>
 
@@ -36,8 +36,8 @@ Programs can ask for automatic messages whenever the window size changes. This e
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *stored*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *stored*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -140,8 +140,8 @@ When a window is resized from outside, the program should receive its new usable
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *notification*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *notification*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -177,8 +177,8 @@ Turning automatic messages off should stop size-change messages, not stop the te
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *notification*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *notification*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 

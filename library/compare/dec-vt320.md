@@ -5,7 +5,7 @@
 | Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
 |---|--:|--:|--:|--:|--:|
 | [Alacritty](dec-vt320/alacritty.md) | [267/534](dec-vt320/alacritty.md) | [108](dec-vt320/alacritty.md#tests-failed) | [11](dec-vt320/alacritty.md#tests-unsupported) | [81](dec-vt320/alacritty.md#tests-inconclusive) | [67](dec-vt320/alacritty.md#tests-blocked) |
-| [common-term (cross-check)](dec-vt320/common-term.md) | [415/534](dec-vt320/common-term.md) | [38](dec-vt320/common-term.md#tests-failed) | [11](dec-vt320/common-term.md#tests-unsupported) | [49](dec-vt320/common-term.md#tests-inconclusive) | [21](dec-vt320/common-term.md#tests-blocked) |
+| [common-term (cross-check)](dec-vt320/common-term.md) | [415/534](dec-vt320/common-term.md) | [40](dec-vt320/common-term.md#tests-failed) | [11](dec-vt320/common-term.md#tests-unsupported) | [47](dec-vt320/common-term.md#tests-inconclusive) | [21](dec-vt320/common-term.md#tests-blocked) |
 | [contour](dec-vt320/contour.md) | [408/534](dec-vt320/contour.md) | [57](dec-vt320/contour.md#tests-failed) | [1](dec-vt320/contour.md#tests-unsupported) | [21](dec-vt320/contour.md#tests-inconclusive) | [47](dec-vt320/contour.md#tests-blocked) |
 | [foot](dec-vt320/foot.md) | [330/534](dec-vt320/foot.md) | [80](dec-vt320/foot.md#tests-failed) | [13](dec-vt320/foot.md#tests-unsupported) | [66](dec-vt320/foot.md#tests-inconclusive) | [45](dec-vt320/foot.md#tests-blocked) |
 | [Ghostty](dec-vt320/ghostty.md) | [381/534](dec-vt320/ghostty.md) | [76](dec-vt320/ghostty.md#tests-failed) | [11](dec-vt320/ghostty.md#tests-unsupported) | [39](dec-vt320/ghostty.md#tests-inconclusive) | [27](dec-vt320/ghostty.md#tests-blocked) |
@@ -29,7 +29,7 @@
 | [xterm VT520](dec-vt320/xterm-520.md) | [487/529](dec-vt320/xterm-520.md) | [31](dec-vt320/xterm-520.md#tests-failed) | 0 | [8](dec-vt320/xterm-520.md#tests-inconclusive) | [3](dec-vt320/xterm-520.md#tests-blocked) |
 | [xterm VT525](dec-vt320/xterm-525.md) | [469/529](dec-vt320/xterm-525.md) | [29](dec-vt320/xterm-525.md#tests-failed) | 0 | [22](dec-vt320/xterm-525.md#tests-inconclusive) | [9](dec-vt320/xterm-525.md#tests-blocked) |
 
-The total includes blocked and inconclusive tests. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
+The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
 <details><summary>Behaviour scorecards for direct runs</summary>
 

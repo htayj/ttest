@@ -32,10 +32,10 @@ The basic colours that programs ask for by number, such as "red", look different
 
 **What went wrong**
 
-- Test *colour-one*: the terminal did not answer at all, so it does not support this
-- Test *bel-terminator*: the terminal did not answer at all, so it does not support this
-- Test *colour-two-hundred*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *colour-one*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *bel-terminator*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *colour-two-hundred*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -68,9 +68,9 @@ A program can redefine a colour of the terminal's palette, for example so that "
 
 **What went wrong**
 
-- Test *hash-form*: the terminal did not answer at all, so it does not support this
-- Test *rgb-form*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *hash-form*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *rgb-form*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -102,9 +102,9 @@ Apart from the numbered palette, a terminal has a default text colour and a defa
 
 **What went wrong**
 
-- Test *foreground*: the terminal did not answer at all, so it does not support this
-- Test *background*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *foreground*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *background*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

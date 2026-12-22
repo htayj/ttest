@@ -21,7 +21,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-23c093222151"></a>[The shell's text comes back after a full-screen program exits](../../xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit/README.md) | [`mode-reported`](_tests-1.md#c-23c093222151) | Inconclusive · the terminal did not answer a question the test needed to check this | [alt screen](../../../results/st/xterm-alt-screen.card.md#xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit) |
+| <a id="t-23c093222151"></a>[The shell's text comes back after a full-screen program exits](../../xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit/README.md) | [`mode-reported`](_tests-1.md#c-23c093222151) | Inconclusive · The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer. | [alt screen](../../../results/st/xterm-alt-screen.card.md#xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit) |
 
 <a id="tests-passed"></a>
 

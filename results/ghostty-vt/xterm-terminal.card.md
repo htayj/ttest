@@ -2,7 +2,7 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-The newest results counted 273 behaviours: 158 pass, 52 fail, 23 unsupported, 37 unobservable, 3 not-applicable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 7 cannot be checked here, 13 blocked by another check, 17 not checked yet.
+The newest results counted 273 behaviours: 158 pass, 52 fail, 23 unsupported, 37 unobservable, 3 not-applicable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 11 cannot be checked here, 13 blocked by another check, 13 not checked yet.
 
 <sub>Verification of the rules themselves: 39 verified; 16 verified-provisional; 179 awaiting re-verification; 39 draft; 1 disputed.</sub>
 
@@ -179,26 +179,26 @@ This card covers all 273 behaviours in [xterm, the terminal (default VT420 perso
 | ❌ fail | [A soft reset forgets a saved cursor position](#dec-vt220-reset-decstr-resets-saved-cursor) | A program can save the cursor position and later jump back to it. |
 | ❌ fail | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. |
 | ❌ fail | [Two ways to switch the keypad](#dec-vt320-keyboard-decnkm-selects-keypad-encoding) | The numeric-keypad mode selects the same application and numeric reports as the older keypad commands. |
-| ❔ not checked yet | [Asking whether a standard switch is on or off](#dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset) | Terminals have on/off switches called modes; insert mode, for example, makes new text push the rest of the line to the right instead of writing over it.<br>*The terminal did not answer a question the test needed to check this.* |
+| – cannot be checked here | [Asking whether a standard switch is on or off](#dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset) | Terminals have on/off switches called modes; insert mode, for example, makes new text push the rest of the line to the right instead of writing over it.<br>*This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.* |
 | ✅ pass | [Asking whether one of DEC's own switches is on or off](#dec-vt320-reports-decrqm-dec-mode-reports-set-or-reset) | Besides the standard switches, DEC terminals have switches of their own, such as automatic wrapping at the end of a line and origin mode, which makes cursor positions count from the top of a scrolling area. |
-| ❔ not checked yet | [Asking about a switch the terminal does not have](#dec-vt320-reports-decrqm-unknown-mode-answers-zero) | When a program asks about a switch the terminal has never heard of, the terminal should still answer, saying it does not know that switch.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [A switch the terminal cannot turn on says it is fixed off](#dec-vt320-reports-decrqm-hem-answers-permanently-reset) | Some standard switches describe features a terminal does not have.<br>*The terminal did not answer a question the test needed to check this.* |
+| – cannot be checked here | [Asking about a switch the terminal does not have](#dec-vt320-reports-decrqm-unknown-mode-answers-zero) | When a program asks about a switch the terminal has never heard of, the terminal should still answer, saying it does not know that switch.<br>*This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.* |
+| – cannot be checked here | [A switch the terminal cannot turn on says it is fixed off](#dec-vt320-reports-decrqm-hem-answers-permanently-reset) | Some standard switches describe features a terminal does not have.<br>*This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.* |
 | ✅ pass | [Asking where the scrolling area is](#dec-vt320-reports-decrqss-reports-top-and-bottom-margins) | A program can fence off part of the screen as a scrolling area, so that text scrolls inside it while the lines above and below stay put. |
 | ✅ pass | [Asking which text style is switched on](#dec-vt320-reports-decrqss-reports-graphic-rendition) | Text can be written bold, underlined, blinking or in reverse colours, and these styles stay on until switched off. |
 | 🚫 unsupported | [Asking whether new text is protected from erasing](#dec-vt320-reports-decrqss-reports-character-protection) | A program can mark the text it writes as protected, so that a special kind of erase leaves it alone; forms use this to keep their labels while the filled-in fields are cleared. |
 | ✅ pass | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value. |
 | ❌ fail<sub> · not counted: the rule itself is disputed or unsettled</sub> | [The first digit of a settings report says whether the question made sense](#dec-vt320-reports-decrpss-valid-flag-is-zero) | Every answer to a settings question starts with a digit saying whether the question was understood. |
-| ❔ not checked yet | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops.<br>*The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.* |
 | ❌ fail | [Putting back a saved list of tab stops](#dec-vt320-reports-decrsps-restores-tab-stops) | A program that has asked for the list of tab stops can later send the same list back, and the terminal sets exactly those stops again. |
 | 🚫 unsupported | [Asking which set of accented letters the user prefers](#dec-vt320-reports-decrqupss-reports-supplemental-set) | A VT320 has two extra character sets for accented letters and symbols, DEC's own and the international Latin-1 set; the user picks one in the terminal's settings, and DEC's is the factory choice. |
-| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Asking whether saved-cursor text is protected from erasing](#dec-vt320-reports-deccir-reports-character-protection) | The full cursor report includes whether newly written text is protected from selective erasing.<br>*The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.* |
+| ❔ not checked yet | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes.<br>*The terminal could not report the setting this test checks.* |
 | ❌ fail | [Inserting blank columns](#dec-vt420-edit-decic-inserts-columns) | A program can open a blank column, or several, down the whole height of the scrolling area in one request: everything to the right of the cursor column shifts right on every line at once. |
 | ❌ fail | [Deleting columns](#dec-vt420-edit-decdc-deletes-columns) | A program can remove a column, or several, down the whole height of the scrolling area in one request: everything to the right closes up on every line at once. |
 | ❌ fail | [Setting the page width to 80 or 132 columns without clearing the screen](#dec-vt420-geometry-decscpp-selects-132-columns) | A program can ask for a wide screen of 132 columns, for tables and listings with long lines, and for the usual 80 columns again afterwards. |
@@ -252,7 +252,7 @@ This card covers all 273 behaviours in [xterm, the terminal (default VT420 perso
 | ❌ fail | [Telling Control-Space apart from a zero byte](#xterm-modified-keys-encoding-modify-other-keys-level-two) | The program selects xterm keyboard level 2 and its usual report format. |
 | ❌ fail | [Changing the spelling of Control-1](#xterm-modified-keys-encoding-format-other-keys-selects-csi-u) | The program selects xterm keyboard level 1 and its alternate report format. |
 | 🚫 unsupported | [Asking the keyboard to report Ctrl and Alt combinations in full](#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) | Ordinarily a terminal cannot tell a program about some key combinations, such as Ctrl together with a digit or Ctrl+Shift+a letter. |
-| ❔ not checked yet | [Asking for the keyboard setting through the general settings report](#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings.<br>*The terminal did not answer a question the test needed to check this.* |
+| – cannot be checked here | [Asking for the keyboard setting through the general settings report](#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings.<br>*This version does not implement the xterm keyboard-setting selector. It answered the delivery check; this says nothing about other settings or keyboard input.* |
 | ✅ pass | [Marking pasted text](#bracketed-paste-events-paste-wraps-when-enabled) | A real clipboard paste inserts two leading spaces, paste me, and two trailing spaces. |
 | ✅ pass | [Leaving pasted text unmarked](#bracketed-paste-events-paste-unwrapped-when-disabled) | A real clipboard paste inserts two leading spaces, paste me, and two trailing spaces. |
 | ✅ pass | [Asking to have pasted text marked as pasted](#bracketed-paste-modes-bracketed-paste-mode-is-stored) | Shells and editors can ask the terminal to mark text that is pasted, as opposed to typed, with an invisible code before and after it. |
@@ -6378,7 +6378,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 - Test *scored*: This library does not render the terminal display.
 - Test *demo*: This library does not render the terminal display.
-- Test *glyph*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *glyph*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
@@ -6487,7 +6487,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 - Test *scored*: This library does not render the terminal display.
 - Test *demo*: This library does not render the terminal display.
-- Test *glyph*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *glyph*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
@@ -6556,7 +6556,7 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *glyph*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *glyph*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 - Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
@@ -6624,8 +6624,8 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *ed-two*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
-- Test *ed-zero-from-above*: no route: :glyph-scaled needs controller screenshots, not a grid; not scored.
+- Test *ed-two*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
+- Test *ed-zero-from-above*: This check measures letter sizes in a screenshot. The library provides cells without a rendered display.
 - Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
@@ -10637,8 +10637,8 @@ A VT220 has a socket for a local printer, and a program can ask the terminal whe
 
 **What went wrong**
 
-- Test *answered*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *answered*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -10705,8 +10705,8 @@ On a VT220 a program can load its own text into the function keys, unless the us
 
 **What went wrong**
 
-- Test *answered*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *answered*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -10773,8 +10773,8 @@ DEC keyboards came in many national layouts, and a program can ask the terminal 
 
 **What went wrong**
 
-- Test *answered*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *answered*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -11476,7 +11476,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset"></a>
 
-## ❔ Asking whether a standard switch is on or off
+## – Asking whether a standard switch is on or off
 
 Terminals have on/off switches called modes; insert mode, for example, makes new text push the rest of the line to the right instead of writing over it. A program can ask whether such a switch is on, so that it can change it for a while and afterwards put it back exactly as it found it.
 
@@ -11524,15 +11524,15 @@ Terminals have on/off switches called modes; insert mode, for example, makes new
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *irm*: the terminal did not answer a question the test needed to check this
-- Test *lnm*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *irm*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
+- Test *lnm*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
+- Test *demo*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset/README.md)
 
-<sub>`dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#irm` ❔, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#lnm` ❔, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#irm` –, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#lnm` –, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#demo` –</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11611,7 +11611,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt320-reports-decrqm-unknown-mode-answers-zero"></a>
 
-## ❔ Asking about a switch the terminal does not have
+## – Asking about a switch the terminal does not have
 
 When a program asks about a switch the terminal has never heard of, the terminal should still answer, saying it does not know that switch. Programs use this to find out which switches exist, and a terminal that stays silent leaves them waiting for an answer that never comes.
 
@@ -11659,14 +11659,14 @@ When a program asks about a switch the terminal has never heard of, the terminal
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *ansi*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *ansi*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
+- Test *demo*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqm-unknown-mode-answers-zero/README.md)
 
-<sub>`dec-vt320/reports/decrqm-unknown-mode-answers-zero` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-unknown-mode-answers-zero#ansi` ❔, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#dec` ✅, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqm-unknown-mode-answers-zero` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-unknown-mode-answers-zero#ansi` –, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#dec` ✅, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#demo` –</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11681,7 +11681,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-decrqm-hem-answers-permanently-reset"></a>
 
-## ❔ A switch the terminal cannot turn on says it is fixed off
+## – A switch the terminal cannot turn on says it is fixed off
 
 Some standard switches describe features a terminal does not have. Asked about such a switch, the terminal should say it is off and cannot be turned on, rather than just "off", so a program knows there is no point trying. The VT320 answers this way for switch number 10, which would change the direction in which inserted characters push the rest of the line.
 
@@ -11729,15 +11729,15 @@ Some standard switches describe features a terminal does not have. Asked about s
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *asked*: the terminal did not answer a question the test needed to check this
-- Test *after-set*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *asked*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
+- Test *after-set*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
+- Test *demo*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqm-hem-answers-permanently-reset/README.md)
 
-<sub>`dec-vt320/reports/decrqm-hem-answers-permanently-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-hem-answers-permanently-reset#asked` ❔, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#after-set` ❔, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqm-hem-answers-permanently-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-hem-answers-permanently-reset#asked` –, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#after-set` –, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#demo` –</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11993,9 +11993,9 @@ A program can mark the text it writes as protected, so that a special kind of er
 
 **What went wrong**
 
-- Test *on*: the terminal did not answer at all, so it does not support this
-- Test *off*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *on*: The terminal replied that it cannot report the character protection setting (DECRQSS status 0).
+- Test *off*: The terminal replied that it cannot report the character protection setting (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the character protection setting (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12195,9 +12195,9 @@ Besides the ordinary "where is the cursor" question, a VT320 can send a fuller r
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *mid-screen*: the terminal did not answer a question the test needed to check this
-- Test *bottom-right*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *mid-screen*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *bottom-right*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12267,11 +12267,11 @@ The fuller cursor report also carries flags: whether cursor positions currently 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *pending-ss2*: the terminal did not answer a question the test needed to check this
-- Test *pending-ss3*: the terminal did not answer a question the test needed to check this
-- Test *pending-wrap*: the terminal did not answer a question the test needed to check this
-- Test *origin*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *pending-ss2*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *pending-ss3*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *pending-wrap*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *origin*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12343,10 +12343,10 @@ The fuller cursor report also says which text styles are switched on for writing
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *bold-underline*: the terminal did not answer a question the test needed to check this
-- Test *blink-reverse*: the terminal did not answer a question the test needed to check this
-- Test *normal*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *bold-underline*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *blink-reverse*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *normal*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12417,8 +12417,8 @@ A terminal keeps up to four character sets loaded, such as ordinary letters and 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *g1-line-drawing*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *g1-line-drawing*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12487,9 +12487,9 @@ The tab key moves the cursor to the next tab stop, and a program can set and cle
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *three-stops*: the terminal did not answer a question the test needed to check this
-- Test *none*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *three-stops*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
+- Test *none*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12562,7 +12562,7 @@ A program that has asked for the list of tab stops can later send the same list 
 
 **Why this could not be scored**
 
-- Test *reported*: the terminal did not answer a question the test needed to check this
+- Test *reported*: The terminal answered the delivery check. No tab stop report (DECTABSR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12628,8 +12628,8 @@ A VT320 has two extra character sets for accented letters and symbols, DEC's own
 
 **What went wrong**
 
-- Test *factory-default*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *factory-default*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12698,8 +12698,8 @@ The full cursor report includes whether newly written text is protected from sel
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *on-and-off*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *on-and-off*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No cursor information report (DECCIR) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12768,8 +12768,8 @@ A program can ask the terminal for a checksum, a single number computed from the
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *reply-shape*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *reply-shape*: the terminal could not report the setting this test checks
+- Test *demo*: the terminal could not report the setting this test checks
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12838,9 +12838,9 @@ A checksum is only useful if the same screen contents always give the same numbe
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *equal*: the terminal did not answer a question the test needed to check this
-- Test *equal-with-offset*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *equal*: the terminal could not report the setting this test checks
+- Test *equal-with-offset*: the terminal could not report the setting this test checks
+- Test *demo*: the terminal could not report the setting this test checks
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12910,9 +12910,9 @@ A checksum is only useful if it notices changes. Asked for checksums of two plac
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *differs*: the terminal did not answer a question the test needed to check this
-- Test *differs-by-blank*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *differs*: the terminal could not report the setting this test checks
+- Test *differs-by-blank*: the terminal could not report the setting this test checks
+- Test *demo*: the terminal could not report the setting this test checks
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -14608,8 +14608,8 @@ A program can ask the terminal how many lines and columns of the current page ar
 
 **What went wrong**
 
-- Test *extent*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *extent*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 One behaviour on this card relies on this one and was not scored: [Showing more lines on the screen](#dec-vt420-geometry-decsnls-sets-lines-per-screen).
 
@@ -14678,8 +14678,8 @@ Besides the ordinary question "where is the cursor?", a VT420 answers an extende
 
 **What went wrong**
 
-- Test *position-and-page*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *position-and-page*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -15069,9 +15069,9 @@ Terminals that can show pictures inside the text keep a set of colour slots for 
 
 **What went wrong**
 
-- Test *colour-registers*: the terminal did not answer at all, so it does not support this
-- Test *sixel-geometry*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *colour-registers*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *sixel-geometry*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -15139,9 +15139,9 @@ Some terminal features, such as reading the clipboard or the window title, can b
 
 **What went wrong**
 
-- Test *allowed*: the terminal did not answer at all, so it does not support this
-- Test *disallowed*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *allowed*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *disallowed*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -16387,9 +16387,9 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What went wrong**
 
-- Test *set-and-query*: the terminal did not answer at all, so it does not support this
-- Test *reset-to-initial*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *set-and-query*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *reset-to-initial*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -16411,7 +16411,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss"></a>
 
-## ❔ Asking for the keyboard setting through the general settings report
+## – Asking for the keyboard setting through the general settings report
 
 Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings. Programs that already use that mechanism can read the keyboard setting the same way.
 
@@ -16459,14 +16459,14 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *reported*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *reported*: This version does not implement the xterm keyboard-setting selector. It answered the delivery check; this says nothing about other settings or keyboard input.
+- Test *demo*: This version does not implement the xterm keyboard-setting selector. It answered the delivery check; this says nothing about other settings or keyboard input.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss/README.md)
 
-<sub>`xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss` · status Awaiting re-verification (recorded: verified) · tests `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#reported` ❔, `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#demo` ❔</sub>
+<sub>`xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss` · status Awaiting re-verification (recorded: verified) · tests `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#reported` –, `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#demo` –</sub>
 
 <details><summary>About this capture</summary>
 
@@ -16716,9 +16716,9 @@ A program running in the terminal, even on another computer over ssh, can put te
 
 **What went wrong**
 
-- Test *clipboard*: the terminal did not answer at all, so it does not support this
-- Test *primary*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *clipboard*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *primary*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -17586,8 +17586,8 @@ A program can give the terminal window a title, the text the desktop shows in th
 
 **What went wrong**
 
-- Test *reported*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *reported*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -17654,9 +17654,9 @@ Besides the window title, a terminal keeps a second, shorter name for when the w
 
 **What went wrong**
 
-- Test *icon-label*: the terminal did not answer at all, so it does not support this
-- Test *window-title*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *icon-label*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *window-title*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -17724,8 +17724,8 @@ A program that changes the window title, such as an editor showing the file name
 
 **What went wrong**
 
-- Test *pop-restores*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *pop-restores*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -17792,12 +17792,12 @@ A window title can contain characters that would confuse a program reading the t
 
 **What went wrong**
 
-- Test *hex-report*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *hex-report*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 **Why this could not be scored**
 
-- Test *status-report*: the terminal did not answer a question the test needed to check this
+- Test *status-report*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -17865,8 +17865,8 @@ A terminal can add up the character codes in a rectangle of the screen and repor
 
 **What went wrong**
 
-- Test *plain-total*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *plain-total*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -17996,9 +17996,9 @@ Instead of trusting a database of terminal descriptions that may be out of date,
 
 **What went wrong**
 
-- Test *colours*: the terminal did not answer at all, so it does not support this
-- Test *terminal-name*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *colours*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *terminal-name*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -18066,8 +18066,8 @@ When a program asks the terminal about a capability it does not know, the termin
 
 **What went wrong**
 
-- Test *unknown-name*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *unknown-name*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -18134,9 +18134,9 @@ A program can ask the terminal which styles, such as bold or underline, are used
 
 **What went wrong**
 
-- Test *shared-attributes*: the terminal did not answer at all, so it does not support this
-- Test *nothing-in-common*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *shared-attributes*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *nothing-in-common*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -18204,8 +18204,8 @@ A program can ask the terminal how many rows and columns of text fit on the scre
 
 **What went wrong**
 
-- Test *size*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *size*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -18272,8 +18272,8 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 
 **What went wrong**
 
-- Test *reply-form*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *reply-form*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -18340,9 +18340,9 @@ A program can ask how many pixels high and wide the text area is, and how big on
 
 **What went wrong**
 
-- Test *text-area*: the terminal did not answer at all, so it does not support this
-- Test *character-cell*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *text-area*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *character-cell*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -18410,8 +18410,8 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 **What went wrong**
 
-- Test *open-window*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *open-window*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

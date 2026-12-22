@@ -63,9 +63,9 @@ A physical terminal can have a factory identification number. xterm does not inv
 
 **What went wrong**
 
-- Test *omitted*: the terminal did not answer at all, so it does not support this
-- Test *zero*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *omitted*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *zero*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -158,9 +158,9 @@ Some terminal features, such as reading the clipboard or the window title, can b
 
 **What went wrong**
 
-- Test *allowed*: the terminal did not answer at all, so it does not support this
-- Test *disallowed*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *allowed*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *disallowed*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -192,9 +192,9 @@ A program can save the current text style, such as bold or underlined, change it
 
 **What went wrong**
 
-- Test *push-all*: the terminal did not answer at all, so it does not support this
-- Test *push-underline-only*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *push-all*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *push-underline-only*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 

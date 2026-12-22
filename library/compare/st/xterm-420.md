@@ -25,8 +25,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
-| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The picture has not been compared with an approved picture for this terminal. | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
+| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
+| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 
 <a id="tests-passed"></a>
 

@@ -16,9 +16,9 @@ This card covers all 3 behaviours in [Indexed (88/256) and direct-colour SGR 38/
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Picking text and background colours from a 256-colour palette](#xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour) | The original colour codes offer only eight colours.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Picking any colour by its red, green and blue amounts](#xterm-extended-sgr-color-colour-sgr-38-2-semicolon-direct-colour) | Beyond a palette of fixed colours, a program can ask for any of about sixteen million colours by giving the amounts of red, green and blue, each from 0 to 255.<br>*The terminal did not answer a question the test needed to check this.* |
-| ❔ not checked yet | [Picking colours with the standard colon spelling](#xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours) | The international standard that defines the extended colour codes separates their numbers with colons rather than semicolons, so that a terminal can never mistake a colour amount for a separate style code.<br>*The terminal did not answer a question the test needed to check this.* |
+| ❔ not checked yet | [Picking text and background colours from a 256-colour palette](#xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour) | The original colour codes offer only eight colours.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
+| ❔ not checked yet | [Picking any colour by its red, green and blue amounts](#xterm-extended-sgr-color-colour-sgr-38-2-semicolon-direct-colour) | Beyond a palette of fixed colours, a program can ask for any of about sixteen million colours by giving the amounts of red, green and blue, each from 0 to 255.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
+| ❔ not checked yet | [Picking colours with the standard colon spelling](#xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours) | The international standard that defines the extended colour codes separates their numbers with colons rather than semicolons, so that a terminal can never mistake a colour amount for a separate style code.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 
 <a id="xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour"></a>
 
@@ -34,9 +34,9 @@ The original colour codes offer only eight colours. Most terminals also have a p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *indexed-foreground*: the terminal did not answer a question the test needed to check this
-- Test *indexed-background*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *indexed-foreground*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *indexed-background*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -70,9 +70,9 @@ Beyond a palette of fixed colours, a program can ask for any of about sixteen mi
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *direct-foreground*: the terminal did not answer a question the test needed to check this
-- Test *direct-background*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *direct-foreground*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *direct-background*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -106,10 +106,10 @@ The international standard that defines the extended colour codes separates thei
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *indexed-colon*: the terminal did not answer a question the test needed to check this
-- Test *direct-empty-colour-space*: the terminal did not answer a question the test needed to check this
-- Test *direct-colour-space-zero*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *indexed-colon*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *direct-empty-colour-space*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *direct-colour-space-zero*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
+- Test *demo*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 

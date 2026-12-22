@@ -1432,9 +1432,9 @@ Terminals that can show pictures inside the text keep a set of colour slots for 
 
 **What went wrong**
 
-- Test *colour-registers*: the terminal did not answer at all, so it does not support this
-- Test *sixel-geometry*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *colour-registers*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *sixel-geometry*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1502,9 +1502,9 @@ Some terminal features, such as reading the clipboard or the window title, can b
 
 **What went wrong**
 
-- Test *allowed*: the terminal did not answer at all, so it does not support this
-- Test *disallowed*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *allowed*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *disallowed*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2750,9 +2750,9 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What went wrong**
 
-- Test *set-and-query*: the terminal did not answer at all, so it does not support this
-- Test *reset-to-initial*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *set-and-query*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *reset-to-initial*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3079,9 +3079,9 @@ A program running in the terminal, even on another computer over ssh, can put te
 
 **What went wrong**
 
-- Test *clipboard*: the terminal did not answer at all, so it does not support this
-- Test *primary*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *clipboard*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *primary*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3949,8 +3949,8 @@ A program can give the terminal window a title, the text the desktop shows in th
 
 **What went wrong**
 
-- Test *reported*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *reported*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4017,9 +4017,9 @@ Besides the window title, a terminal keeps a second, shorter name for when the w
 
 **What went wrong**
 
-- Test *icon-label*: the terminal did not answer at all, so it does not support this
-- Test *window-title*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *icon-label*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *window-title*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4087,8 +4087,8 @@ A program that changes the window title, such as an editor showing the file name
 
 **What went wrong**
 
-- Test *pop-restores*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *pop-restores*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4155,12 +4155,12 @@ A window title can contain characters that would confuse a program reading the t
 
 **What went wrong**
 
-- Test *hex-report*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *hex-report*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 **Why this could not be scored**
 
-- Test *status-report*: the terminal did not answer a question the test needed to check this
+- Test *status-report*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4228,8 +4228,8 @@ A terminal can add up the character codes in a rectangle of the screen and repor
 
 **What went wrong**
 
-- Test *plain-total*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *plain-total*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4359,9 +4359,9 @@ Instead of trusting a database of terminal descriptions that may be out of date,
 
 **What went wrong**
 
-- Test *colours*: the terminal did not answer at all, so it does not support this
-- Test *terminal-name*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *colours*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *terminal-name*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4429,8 +4429,8 @@ When a program asks the terminal about a capability it does not know, the termin
 
 **What went wrong**
 
-- Test *unknown-name*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *unknown-name*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4497,9 +4497,9 @@ A program can ask the terminal which styles, such as bold or underline, are used
 
 **What went wrong**
 
-- Test *shared-attributes*: the terminal did not answer at all, so it does not support this
-- Test *nothing-in-common*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *shared-attributes*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *nothing-in-common*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4567,8 +4567,8 @@ A program can ask the terminal how many rows and columns of text fit on the scre
 
 **What went wrong**
 
-- Test *size*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *size*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4635,8 +4635,8 @@ A program can ask how many rows and columns of text would fit if the terminal wi
 
 **What went wrong**
 
-- Test *reply-form*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *reply-form*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4703,9 +4703,9 @@ A program can ask how many pixels high and wide the text area is, and how big on
 
 **What went wrong**
 
-- Test *text-area*: the terminal did not answer at all, so it does not support this
-- Test *character-cell*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *text-area*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *character-cell*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4773,8 +4773,8 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 **What went wrong**
 
-- Test *open-window*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *open-window*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

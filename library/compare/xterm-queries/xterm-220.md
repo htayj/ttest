@@ -12,8 +12,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-15df344c3c3a"></a>[Switching how the screen checksum is worked out](../../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md) | [`plain-total`](_tests-1.md#c-15df344c3c3a) | Unsupported · the terminal did not answer at all, so it does not support this | [xterm queries](../../../results/xterm-220/xterm-queries.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) |
-| <a id="t-f553162412ca"></a>[Switching how the screen checksum is worked out](../../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md) | [`demo`](_tests-1.md#c-f553162412ca) | Unsupported · the terminal did not answer at all, so it does not support this | [xterm queries](../../../results/xterm-220/xterm-queries.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) |
+| <a id="t-15df344c3c3a"></a>[Switching how the screen checksum is worked out](../../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md) | [`plain-total`](_tests-1.md#c-15df344c3c3a) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm queries](../../../results/xterm-220/xterm-queries.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) |
+| <a id="t-f553162412ca"></a>[Switching how the screen checksum is worked out](../../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md) | [`demo`](_tests-1.md#c-f553162412ca) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm queries](../../../results/xterm-220/xterm-queries.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) |
 
 <a id="tests-passed"></a>
 

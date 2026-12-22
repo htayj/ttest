@@ -34,8 +34,8 @@ A terminal can add up the character codes in a rectangle of the screen and repor
 
 **What went wrong**
 
-- Test *plain-total*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *plain-total*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -147,9 +147,9 @@ A program can ask the terminal which styles, such as bold or underline, are used
 
 **What went wrong**
 
-- Test *shared-attributes*: the terminal did not answer at all, so it does not support this
-- Test *nothing-in-common*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *shared-attributes*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *nothing-in-common*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

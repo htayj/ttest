@@ -130,9 +130,9 @@ Ordinarily a terminal cannot tell a program about some key combinations, such as
 
 **What went wrong**
 
-- Test *set-and-query*: the terminal did not answer at all, so it does not support this
-- Test *reset-to-initial*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *set-and-query*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *reset-to-initial*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -164,8 +164,8 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What went wrong**
 
-- Test *reported*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *reported*: The terminal replied that it cannot report the modifyOtherKeys setting (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the modifyOtherKeys setting (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 

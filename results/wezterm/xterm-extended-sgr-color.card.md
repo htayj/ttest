@@ -32,9 +32,9 @@ The original colour codes offer only eight colours. Most terminals also have a p
 
 **What went wrong**
 
-- Test *indexed-foreground*: the terminal did not answer at all, so it does not support this
-- Test *indexed-background*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *indexed-foreground*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *indexed-background*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -66,9 +66,9 @@ Beyond a palette of fixed colours, a program can ask for any of about sixteen mi
 
 **What went wrong**
 
-- Test *direct-foreground*: the terminal did not answer at all, so it does not support this
-- Test *direct-background*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *direct-foreground*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *direct-background*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -100,10 +100,10 @@ The international standard that defines the extended colour codes separates thei
 
 **What went wrong**
 
-- Test *indexed-colon*: the terminal did not answer at all, so it does not support this
-- Test *direct-empty-colour-space*: the terminal did not answer at all, so it does not support this
-- Test *direct-colour-space-zero*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *indexed-colon*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *direct-empty-colour-space*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *direct-colour-space-zero*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 

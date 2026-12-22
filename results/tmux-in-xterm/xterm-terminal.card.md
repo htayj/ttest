@@ -36,9 +36,9 @@ The original colour codes offer only eight colours. Most terminals also have a p
 
 **What went wrong**
 
-- Test *indexed-foreground*: the terminal did not answer at all, so it does not support this
-- Test *indexed-background*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *indexed-foreground*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *indexed-background*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -70,9 +70,9 @@ Beyond a palette of fixed colours, a program can ask for any of about sixteen mi
 
 **What went wrong**
 
-- Test *direct-foreground*: the terminal did not answer at all, so it does not support this
-- Test *direct-background*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *direct-foreground*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *direct-background*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -104,10 +104,10 @@ The international standard that defines the extended colour codes separates thei
 
 **What went wrong**
 
-- Test *indexed-colon*: the terminal did not answer at all, so it does not support this
-- Test *direct-empty-colour-space*: the terminal did not answer at all, so it does not support this
-- Test *direct-colour-space-zero*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *indexed-colon*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *direct-empty-colour-space*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *direct-colour-space-zero*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the current text style (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -140,8 +140,8 @@ A program can give the terminal window a title, the text the desktop shows in th
 
 **What went wrong**
 
-- Test *reported*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *reported*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -172,9 +172,9 @@ Besides the window title, a terminal keeps a second, shorter name for when the w
 
 **What went wrong**
 
-- Test *icon-label*: the terminal did not answer at all, so it does not support this
-- Test *window-title*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *icon-label*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *window-title*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -206,8 +206,8 @@ A program that changes the window title, such as an editor showing the file name
 
 **What went wrong**
 
-- Test *pop-restores*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *pop-restores*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -238,9 +238,9 @@ A window title can contain characters that would confuse a program reading the t
 
 **What went wrong**
 
-- Test *hex-report*: the terminal did not answer at all, so it does not support this
-- Test *status-report*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *hex-report*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *status-report*: The terminal replied that it cannot report whether it reports titles in hexadecimal (DECRQSS status 0).
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 

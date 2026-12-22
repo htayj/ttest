@@ -23,7 +23,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-1767e38c9860"></a>[Asking which risky features the user has allowed](../../xterm/queries/xtqallowed-lists-allowed-features/README.md) | [`disallowed`](_tests-1.md#c-1767e38c9860) | Unsupported · the terminal did not answer at all, so it does not support this | [xterm extensions](../../../results/contour/xterm.card.md#xterm-queries-xtqallowed-lists-allowed-features) |
+| <a id="t-1767e38c9860"></a>[Asking which risky features the user has allowed](../../xterm/queries/xtqallowed-lists-allowed-features/README.md) | [`disallowed`](_tests-1.md#c-1767e38c9860) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm extensions](../../../results/contour/xterm.card.md#xterm-queries-xtqallowed-lists-allowed-features) |
 
 <a id="tests-passed"></a>
 

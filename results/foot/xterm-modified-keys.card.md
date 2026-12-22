@@ -150,8 +150,8 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 **What went wrong**
 
-- Test *reported*: the terminal did not answer at all, so it does not support this
-- Test *demo*: the terminal did not answer at all, so it does not support this
+- Test *reported*: The terminal replied that it cannot report the modifyOtherKeys setting (DECRQSS status 0).
+- Test *demo*: The terminal replied that it cannot report the modifyOtherKeys setting (DECRQSS status 0).
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -131,7 +131,7 @@ A window title can contain characters that would confuse a program reading the t
 
 **Why this could not be scored**
 
-- Test *status-report*: the terminal did not answer a question the test needed to check this
+- Test *status-report*: The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
