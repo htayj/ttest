@@ -549,6 +549,8 @@
                       (cons (list row col) (svref cells (1- col)))) into styles
           finally (return (checksum-observed-clauses grid styles clauses)))))
 
+(defparameter *blank-style-note* "The style chart cannot show all attributes of a blank cell.")
+
 (defun expect-chart-grid (grid clauses)
   ;; A bare space cannot show whether a bold or blinking glyph would
   ;; have been drawn. Retain its character check and every other cell.
@@ -558,7 +560,7 @@
                                     (clause-without-attributes clause) clause)))
          (partial (not (equal checked clauses)))
          (observed (grid-attribute-clauses grid checked))
-         (note (and partial "The style chart cannot show all attributes of a blank cell.")))
+         (note (and partial *blank-style-note*)))
     (cond ((not observed) (values :unobservable nil (cons :grid clauses) "Incomplete style chart"))
           ((not (equal checked observed))
            (values :fail (cons :grid observed) (cons :grid checked) note 2))
