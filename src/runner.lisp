@@ -1743,6 +1743,28 @@
 (defvar *executing-case-id* nil)
 (defvar *case-evidence* nil)
 (defvar *case-visual* nil)
+(defvar *measure-cursor-hide* nil)
+(defparameter *cursor-hide-control-name* "cursor-grid-visible-1")
+(defparameter *cursor-hide-step*
+  '(:send (:csi "8;1" #\H) (:text "Cursor target: [ ]") (:csi "8;17" #\H) (:csi "?25" #\l)))
+
+(defun cursor-hide-policy-p (environment config)
+  (let ((adapter (getf environment :terminal))
+        (profile (getf environment :render-profile))
+        (flags (getf config :terminal-flags)))
+    (and (member profile '(:m3-static :m4-glyph)) (eq profile (getf config :render-profile))
+         (eq adapter (getf config :terminal))
+         (case adapter
+           (:tmux (eq :render-profile (getf flags :cursor-blink-owner)))
+           (:wezterm (eq :steady (getf flags :cursor)))
+           (otherwise (steady-cursor-policy-p adapter flags))))))
+
+(defun measure-cursor-hide-p (id environment config e2e)
+  (and (member id '("dec-vt220/rendering/dectcem-hides-cursor#scored"
+                    "dec-vt220/rendering/dectcem-hides-cursor#demo") :test #'equal)
+       (getf e2e :source-hash)
+       (cursor-hide-policy-p environment config)))
+
 (defvar *rgb-placement-environment* nil)
 (defvar *rgb-placement-reference* nil)
 (defvar *rgb-placement-evidence* nil)
@@ -1753,7 +1775,7 @@
 
 (defun perform-steps (session steps geometry required &optional case
                       (env (default-step-env session geometry required (list :geometry geometry))))
-  (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes
+  (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes cursor-reference
         conformance-p visual decided shown deferred-snapshot (routes '()))
     (flet ((snapshot (arguments &optional next-step)
              (multiple-value-bind (items capture-note deferred)
@@ -1781,6 +1803,16 @@
                       (show-observation session (rest test-step) shown geometry))
                      ((eq kind :snapshot)
                       (snapshot (rest test-step) (first later)))
+                     ((and *measure-cursor-hide* case (not decided) (equal test-step *cursor-hide-step*))
+                      ;; Preserve the command order. Photograph the blank
+                      ;; between the brackets immediately before DECTCEM.
+                      ;; A cursor already absent cannot prove a hide.
+                      (perform-step session (butlast test-step) env)
+                      (multiple-value-bind (items problem)
+                          (perform-snapshot session (list :name *cursor-hide-control-name*) case)
+                        (setf cursor-reference items)
+                        (when problem (push problem capture-notes)))
+                      (perform-step session (cons :send (last test-step)) env))
                      ((eq kind :expect-golden)
                       (multiple-value-bind (observation items)
                           (handler-case (observe-golden session case (rest test-step))
@@ -1820,7 +1852,7 @@
         (snapshot nil)
         (setf *case-evidence* evidence *case-visual* (reverse visual))))
     (when *rgb-placement-presentation* (push *rgb-placement-presentation* visual))
-    (setf evidence (append evidence *glyph-case-evidence* (reverse *rgb-placement-evidence*)))
+    (setf evidence (append evidence cursor-reference *glyph-case-evidence* (reverse *rgb-placement-evidence*)))
     (let ((capture-note (join-notes (reverse capture-notes)))
           (route-notes (join-notes (reverse routes))))
       (if (and skipped (eq outcome :pass) (null expected))
@@ -2546,7 +2578,9 @@
                    (not (nth-value 1 (gethash (car pair) outcomes))))
         (step-fail "invalid or duplicate prerequisite outcome ~S" pair))
       (setf (gethash (car pair) outcomes) (cdr pair)))
-    (let* ((*rgb-placement-environment* (and (rgb-placement-case-p case-id)
+    (let* ((*measure-cursor-hide* (and (not (resolved-context entry)) (session-controller session)
+                                       (measure-cursor-hide-p case-id environment semantic-config e2e)))
+           (*rgb-placement-environment* (and (rgb-placement-case-p case-id)
                                                (rgb-placement-scope run-id session environment semantic-config e2e)))
            (*selected-link-observer* (selected-link-observer (subject-id subject) (catalog-id standard-id)
                                                             (behaviour-id behaviour) max-level probe environment semantic-config))

@@ -920,6 +920,7 @@
                         ("terminal-simulator-vt100" "vt100-grid-challenge-2" :vt100-challenge)
                         ("xterm" "cursor-grid-space-1" :cursor-space)
                         ("foot" "cursor-grid-letter-2" :cursor-letter)
+                        ("st" "cursor-grid-visible-1" :cursor-visible)
                         ("st" "cursor-grid-ink-3" :cursor-ink)
                         ("xterm-102" "cursor-grid-cleared-3" :cursor-cleared)
                         ("common-term" "cursor-grid-before-4" :cursor-before)

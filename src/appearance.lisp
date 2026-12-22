@@ -8,6 +8,7 @@
   '(("dec-vt100/rendering/decdwl-doubles-glyph-width" :wide "appearance" "A line of wider letters")
     ("dec-vt100/rendering/decdhl-draws-two-halves" :tall "appearance" "Two rows make one tall line")
     ("dec-vt220/rendering/decdld-loads-custom-glyph" :download "custom-glyph" "Drawing a small downloaded hollow box")
+    ("dec-vt220/rendering/dectcem-hides-cursor" :hide "appearance" "Hiding the text cursor")
     ("dec-vt100/rendering/decscnm-reverses-screen" :reverse "appearance" "Reversing the screen colours")
     ("dec-vt520/rendering/decscusr-selects-visible-shape" :shape ("block" "underline")
      "A block cursor and an underline cursor")))
@@ -27,6 +28,10 @@
     (let ((clear '((:csi "2" #\J) (:csi "1;1" #\H)))
           (hide '(:csi "?25" #\l)))
       (case kind
+        (:hide
+         (list (apply #'wire-event :tx clear)
+               (wire-event :tx (list :text title))
+               (wire-event :tx '(:csi "8;1" #\H) '(:text "Cursor target: [ ]") '(:csi "8;17" #\H))))
         (:shape
          (list (apply #'wire-event :tx clear)
                (wire-event :tx (list :text title) '(:csi "8;1" #\H) '(:text "Cursor target: [ ]")
@@ -64,8 +69,34 @@
            (every (lambda (event) (eq t (getf event :cleanup)))
                   (nthcdr (length events) (result-io result)))
            (delivered (appearance-stimulus test))
-           (or (not (eq :shape (second test))) (delivered (list (wire-event :tx '(:csi "4 " #\q)))))
+           (case (second test)
+             (:shape (delivered (list (wire-event :tx '(:csi "4 " #\q)))))
+             (:hide (delivered (list (wire-event :tx '(:csi "?25" #\l)))))
+             (otherwise t))
            (null events)))))
+
+(defun appearance-capture-p (item id name env)
+  (let ((capture (getf item :capture)))
+    (and (eq :png (getf item :kind)) (stringp (getf item :path))
+         (equal (pathname-name (getf item :path)) (file-name-safe (evidence-stem id name)))
+         (sha256-string-p (getf item :sha256)) (sha256-string-p (getf item :pixels-sha256))
+         (eq :stable (getf capture :settle)) (not (getf capture :stability-excluded))
+         (equal (getf env :crop) (getf capture :crop))
+         (typep (getf capture :geometry-epoch) '(integer 0))
+         ;; The Wayland adapter checks three identical frames over
+         ;; 200 ms itself, without writing the X11 loop counters.
+         (if (and (eq :foot (getf env :terminal)) (eq :sway (getf env :display)))
+             (not (or (member :elapsed-ms capture) (member :retry-count capture)))
+             (and (>= (getf capture :elapsed-ms 0) 200) (>= (getf capture :retry-count 0) 2))))))
+
+(defun visible-cursor-reference-p (result env)
+  ;; Both launches must supply the extra frame from their own instance.
+  ;; It is measurement evidence only, never an authored snapshot.
+  (let* ((evidence (result-evidence result)) (item (second evidence)))
+    (and (= 2 (length evidence)) (eq :cursor-visible (reader-frame-role result item))
+         (appearance-capture-p item (result-test-id result) *cursor-hide-control-name* env)
+         (equal (pathname-directory (getf item :path)) (pathname-directory (getf (first evidence) :path)))
+         (not (getf item :repeat)) (member (getf item :comparison) '(nil :not-tested)))))
 
 (defun appearance-evidence-p (test run result other item &optional (index 0))
   (let* ((id (result-test-id result)) (receipt (getf item :repeat))
@@ -90,28 +121,33 @@
                                   (eq :visual-unconfirmed (getf check :outcome))
                                   (eq :visual-unconfirmed (getf frame :outcome))))))
          (appearance-delivery-p test result (getf instance :probe))
-         (= (length names) (length evidence)) (eq item (nth index evidence))
-         (stringp (getf item :path))
-         (equal (pathname-name (getf item :path)) (file-name-safe (evidence-stem id name)))
+         (eq item (nth index evidence))
+         (appearance-capture-p item id name env)
+         (if (eq (second test) :hide)
+             (visible-cursor-reference-p result env)
+             (= (length names) (length evidence)))
          (every (lambda (frame)
                   (eql (getf (getf frame :capture) :geometry-epoch) (getf capture :geometry-epoch))) evidence)
-         (eq :png (getf item :kind)) (eq :static (getf item :comparison))
+         (eq :static (getf item :comparison))
          (eq nil (getf item :nondeterministic :absent))
          (equal (environment-fingerprint env) (getf item :environment-id))
-         (sha256-string-p (getf item :sha256)) (sha256-string-p (getf item :pixels-sha256))
-         (eq :stable (getf capture :settle)) (not (getf capture :stability-excluded))
-         (equal (getf env :crop) (getf capture :crop))
-         (typep (getf capture :geometry-epoch) '(integer 0))
-         ;; The Wayland adapter checks three identical frames over
-         ;; 200 ms itself, without writing the X11 loop counters.
-         (if (and (eq :foot (getf env :terminal)) (eq :sway (getf env :display)))
-             (not (or (member :elapsed-ms capture) (member :retry-count capture)))
-             (and (>= (getf capture :elapsed-ms 0) 200) (>= (getf capture :retry-count 0) 2)))
          (eq t (getf receipt :cold-start))
          (equal id (getf receipt :test)) (equal name (getf receipt :snapshot))
          (equal (getf peer :id) (getf receipt :instance))
          (equal (run-id other) (getf receipt :run))
          (equal (getf receipt :hash) (getf item :pixels-sha256)))))
+
+(defun matching-appearance-image (a b env path)
+  (when (equal (getf a :pixels-sha256) (getf b :pixels-sha256))
+    (let* ((dir (uiop:pathname-directory-pathname path))
+           (one (checked-media-path dir (getf a :path) (getf a :sha256)))
+           (two (checked-media-path dir (getf b :path) (getf b :sha256)))
+           (image (load-pixel-image one)))
+      (when (and (equal (getf a :pixels-sha256) (pixels-fingerprint image))
+                 (or (equal (getf a :sha256) (getf b :sha256))
+                     (pixel-images-equal-p image (load-pixel-image two)))
+                 (equal (cddr (getf env :crop)) (list (pixel-image-width image) (pixel-image-height image))))
+        image))))
 
 (defun appearance-pair-image (test primary repeat result path &optional (index 0))
   ;; In addition to the bundle checks on read, join the two images to
@@ -123,17 +159,8 @@
     (when (and a b (equal (run-environment repeat) env)
                (appearance-evidence-p test primary result repeat a index)
                (appearance-evidence-p test repeat peer primary b index)
-               (equal (getf (getf a :repeat) :source-hash) (getf (getf b :repeat) :source-hash))
-               (equal (getf a :pixels-sha256) (getf b :pixels-sha256)))
-      (let* ((dir (uiop:pathname-directory-pathname path))
-             (one (checked-media-path dir (getf a :path) (getf a :sha256)))
-             (two (checked-media-path dir (getf b :path) (getf b :sha256)))
-             (image (load-pixel-image one)))
-        (when (and (equal (getf a :pixels-sha256) (pixels-fingerprint image))
-                   (or (equal (getf a :sha256) (getf b :sha256))
-                       (pixel-images-equal-p image (load-pixel-image two)))
-                   (equal (cddr (getf env :crop)) (list (pixel-image-width image) (pixel-image-height image))))
-          image)))))
+               (equal (getf (getf a :repeat) :source-hash) (getf (getf b :repeat) :source-hash)))
+      (matching-appearance-image a b env path))))
 
 (defun appearance-layout-p (image size rows background)
   ;; Check every cell, including the blank gaps and everything outside
@@ -200,7 +227,7 @@
                                                 mark (cell-window-pixels image (list :cells row col row col) size)))))
             (if (= start 9) :unchanged-exclamations :extra-before-exclamations)))))))
 
-(defun appearance-grey-level (run result path)
+(defun appearance-policy (run result path)
   ;; read-run verifies each policy file and its completion receipt. Take
   ;; the palette from the instance that drew this scene, never a screenshot.
   (let* ((e2e (run-e2e run))
@@ -210,10 +237,14 @@
                        :key (lambda (item) (getf item :instance))))
          (policy (when record
                    (first (memo-content-forms
-                           (e2e-owned-file-under (uiop:pathname-directory-pathname path) (getf record :path))))))
-         (fg (getf policy :foreground)))
-    (when (and instance (rgb24-string-p fg) (equal "000000" (getf policy :background))
+                           (e2e-owned-file-under (uiop:pathname-directory-pathname path) (getf record :path)))))))
+    (when (and instance policy
                (equal (semantic-config-fingerprint policy) (getf (run-environment run) :semantic-config-sha256)))
+      policy)))
+
+(defun appearance-grey-level (run result path)
+  (let* ((policy (appearance-policy run result path)) (fg (getf policy :foreground)))
+    (when (and (rgb24-string-p fg) (equal "000000" (getf policy :background)))
       (destructuring-bind (red green blue alpha) (glyph-rgba-color fg)
         (declare (ignore alpha))
         (when (and (= red green blue) (plusp red)) red)))))
@@ -287,7 +318,10 @@
         ;; Nothing outside it may move or change colour between frames.
         (when (and (not (equal background ink)) (background-only-p before ink)
                    (= (differing-pixel-count first-frame second-frame) (differing-pixel-count before after)))
-          (cond ((pixel-images-equal-p before after) :still-block)
+          (cond ((eq :hide (second test))
+                 (cond ((background-only-p after background) :cursor-hidden)
+                       ((pixel-images-equal-p before after) :cursor-visible)))
+                ((pixel-images-equal-p before after) :still-block)
                 ((appearance-underline-p after ink background) :block-then-underline)))))))
 
 (defun appearance-reading (test image size &optional grey-level)
@@ -308,7 +342,8 @@
   (when reading
     (let* ((tall (eq :tall (second test)))
            (expected (ecase (second test) (:wide :double-width) (:tall :double-size)
-                              (:download :hollow-box) (:reverse :reversed-colours) (:shape :block-then-underline)))
+                              (:download :hollow-box) (:reverse :reversed-colours) (:shape :block-then-underline)
+                              (:hide :cursor-hidden)))
            (note (ecase reading
                    (:single (if tall
                                 "Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall."
@@ -319,10 +354,21 @@
                    (:normal-colours "The background stayed black and the text kept its original colour. They should have exchanged colours.")
                    (:block-then-underline "The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.")
                    (:still-block "The cursor stayed a filled block between the brackets after the request for an underline. The two pictures are identical.")
+                   (:cursor-hidden "The filled cursor was visible between the brackets before the hide request. Only that cell changed and it became blank.")
+                   (:cursor-visible "The filled cursor was still visible between the brackets after the hide request. The two pictures are identical.")
                    (:extra-before-exclamations "Four characters appeared after the Custom label. The last three match the ordinary exclamation marks above and below them pixel for pixel. The test requested three hollow boxes.")
                    (:unchanged-exclamations "The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides."))))
       (list (if (eq reading expected) :pass :fail) (list :appearance reading) note
             :expected (list :appearance expected) :tier 4))))
+
+(defun before-hide-image (primary repeat result path)
+  ;; appearance-pair-image checked the scene and both reference frames.
+  ;; Recheck the steady cursor policy and compare the references directly.
+  (let ((env (run-environment primary))
+        (other (find (result-test-id result) (run-results repeat) :key #'result-test-id :test #'equal)))
+    (when (and other (cursor-hide-policy-p env (appearance-policy primary result path))
+               (cursor-hide-policy-p env (appearance-policy repeat other path)))
+      (matching-appearance-image (second (result-evidence result)) (second (result-evidence other)) env path))))
 
 (defun reviewed-appearance-verdicts (primary repeat path)
   (when (and repeat (some #'appearance-test (run-results primary)) (row-replay-pair-p primary repeat))
@@ -334,8 +380,9 @@
                           (and value (eql value (appearance-grey-level repeat result path)) value)))
           for size = (getf (run-environment primary) :cell-size)
           for reading = (when image
-                          (if (eq :shape (second test))
-                              (appearance-cursor-shape test image (appearance-pair-image test primary repeat result path 1)
-                                                       size)
-                              (appearance-reading test image size level)))
+                          (case (second test)
+                            (:shape (appearance-cursor-shape test image
+                                                            (appearance-pair-image test primary repeat result path 1) size))
+                            (:hide (appearance-cursor-shape test (before-hide-image primary repeat result path) image size))
+                            (otherwise (appearance-reading test image size level))))
           when reading collect (cons (result-test-id result) (appearance-verdict test reading)))))

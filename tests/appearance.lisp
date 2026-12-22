@@ -185,6 +185,59 @@
     (glyph-test-dot cell '(1 1) 3 17 '(42 86 56 255))
     (false (t::appearance-underline-p cell ink *glyph-test-background*))))
 
+(define-test hide-needs-a-visible-cursor
+  :parent appearance
+  (let* ((test (find :hide t::*appearance-tests* :key #'second))
+         (filled (shape-fixture test '(0 1 2 3)))
+         (blank (shape-fixture test nil)))
+    (flet ((check (before after) (t::appearance-cursor-shape test before after '(4 4))))
+      (is eq :cursor-hidden (check filled blank))
+      (is eq :pass (first (t::appearance-verdict test (check filled blank))))
+      (is eq :cursor-visible (check filled filled))
+      (is eq :fail (first (t::appearance-verdict test (check filled filled))))
+      (false (check nil blank))
+      (false (check blank blank))
+      (false (check filled (shape-fixture test '(3))))
+      (glyph-test-dot blank '(5 7) 1 1)
+      (false (check filled blank)))))
+
+(define-test hide-observer-scope
+  :parent appearance
+  (let* ((id "dec-vt220/rendering/dectcem-hides-cursor#scored")
+         (env '(:terminal :kitty :render-profile :m3-static))
+         (config '(:terminal :kitty :render-profile :m3-static :terminal-flags (:cursor :steady)))
+         (e2e (list :source-hash (make-string 64 :initial-element #\a))))
+    (true (t::measure-cursor-hide-p id env config e2e))
+    (false (t::measure-cursor-hide-p "other#scored" env config e2e))
+    (false (t::measure-cursor-hide-p id env config nil))
+    (false (t::measure-cursor-hide-p id env nil e2e))
+    (false (t::measure-cursor-hide-p id env (list* :terminal :wezterm config) e2e))
+    (false (t::measure-cursor-hide-p id env (list* :terminal-flags '(:cursor :blink) config) e2e))
+    (false (t::measure-cursor-hide-p id (list* :render-profile :m3-blink env)
+                                    (list* :render-profile :m3-blink config) e2e)))
+  (with-capture-directory (directory)
+    (let* ((test (find :hide t::*appearance-tests* :key #'second))
+           (case (runner-case "dec-vt220/rendering/dectcem-hides-cursor#demo"
+                              '((:send (:csi "2" #\J) (:csi "1;1" #\H))
+                                (:send (:text "Hiding the text cursor"))
+                                (:send (:csi "8;1" #\H) (:text "Cursor target: [ ]")
+                                       (:csi "8;17" #\H) (:csi "?25" #\l))
+                                (:expect-golden :name "appearance" :region (:cells 8 1 8 30) :method :rgba-exact)
+                                (:snapshot :name "appearance"))))
+           (probe '(:geometry (24 80) :da1 "?6c")))
+      (dolist (active '(nil t))
+        (let* ((t::*measure-cursor-hide* active)
+               (result (t::run-case (capturing-session directory) case probe)))
+          (is eq :visual-unconfirmed (t::result-outcome result))
+          (is = (if active 2 1) (length (t::result-evidence result)))
+          (is = 2 (length (t::result-visual result)))
+          (true (search "--demo-appearance.png" (getf (first (t::result-evidence result)) :path)))
+          (if active
+              (progn
+                (true (search "--demo-cursor-grid-visible-1.png" (getf (second (t::result-evidence result)) :path)))
+                (true (t::appearance-delivery-p test result probe)))
+              (false (t::appearance-delivery-p test result probe))))))))
+
 (defun appearance-record-fixture (&optional (test (first t::*appearance-tests*)))
   (let* ((id (concatenate 'string (first test) "#scored"))
          (names (if (listp (third test)) (third test) (list (third test))))
@@ -256,6 +309,32 @@
         (false (check))
         (setf (getf (getf last :repeat) :snapshot) "underline"
               (getf (getf last :capture) :geometry-epoch) 4)
+        (false (check))))))
+
+(define-test cursor-reference-stays-with-its-own-case
+  :parent appearance
+  (multiple-value-bind (test run result other item)
+      (appearance-record-fixture (find :hide t::*appearance-tests* :key #'second))
+    (let* ((id (t::result-test-id result))
+           (name (format nil "~A.png" (t::file-name-safe (t::evidence-stem id t::*cursor-hide-control-name*))))
+           (before (list :kind :png :path name :comparison :not-tested
+                         :capture (copy-list (getf item :capture))
+                         :sha256 (getf item :sha256) :pixels-sha256 (getf item :pixels-sha256))))
+      (flet ((check () (t::appearance-evidence-p test run result other item)))
+        (false (check))
+        (setf (t::result-io result)
+              (append (t::result-io result)
+                      (list (report-event :tx '(:csi "?25" #\l)) (report-event :tx t::*da1-request*)
+                            (report-event :rx '(:csi "?65;1" #\c)))))
+        (false (check))
+        (setf (t::result-evidence result) (list item before))
+        (true (check))
+        (is equal (list item) (t::presentation-evidence result))
+        (setf (getf before :path) (concatenate 'string "elsewhere/" name))
+        (false (check))
+        (setf (getf before :path) name (getf (getf before :capture) :geometry-epoch) 7)
+        (false (check))
+        (setf (getf (getf before :capture) :geometry-epoch) 3 (getf (getf before :capture) :retry-count) 0)
         (false (check))))))
 
 (define-test same-screen-evidence

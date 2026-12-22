@@ -133,7 +133,9 @@ The [overview](../README.md) shows **tests passed / applicable tests**. Select a
 
 In **Blocked**, follow **Required check** to the prerequisite on the same terminal. Follow another link if that check was itself blocked. The page identifies cases where the current prerequisite result comes from a different run or has changed since the dependent test was skipped. A newer prerequisite result cannot show how a skipped test would have behaved.
 
-Some draft picture tests have a directly measurable result. The report checks the commands and delivery replies, matches the named captures to their terminal settings and requires identical pixels from two independent launches. For example, the cursor test must first show a filled block. The second picture must show a thin underline in that cell, with every pixel outside it unchanged. An unchanged block fails. A missing cursor or a change elsewhere leaves the comparison inconclusive. These measurements leave the recorded pictures and the separate regression baseline review intact.
+Some draft picture tests have a directly measurable result. The report checks the commands and delivery replies, matches the named captures to their terminal settings and requires identical pixels from two independent launches.
+
+Both cursor tests need a visible block between the brackets to start. Changing its shape must leave a thin underline in the same cell. Hiding a steady cursor must leave that cell blank. The runner saves a reference picture just before the hide request and keeps it with the measurement evidence. In either test, an unchanged block fails. A missing starting cursor or any change outside its cell leaves the comparison inconclusive. The example pictures and the separate regression baseline review stay intact.
 
 The [coverage report](../library/coverage.md#case-coverage) tracks execution separately. Each nonzero prerequisite, unconfirmed input, missing record or error count links to its case IDs and any recorded reasons. Coverage excludes level-limited runs. A historical whole run with a level limit can still appear on a direct scorecard when it is the only source for a behaviour.
 

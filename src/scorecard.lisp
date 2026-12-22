@@ -1167,6 +1167,7 @@
     (:cursor-letter "cursor on A")
     (:cursor-ink "cursor on a printed character")
     (:cursor-cleared "cleared screen")
+    (:cursor-visible "cursor between the brackets before the hide request")
     (:cursor-before "before reading the screen")
     (:cursor-after "after reading the screen")))
 
