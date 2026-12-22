@@ -1876,11 +1876,60 @@
 
 (defun letter-scene-kind (id)
   (cond ((equal id "dec-vt100/rendering/decdwl-doubles-glyph-width#glyph") :wide)
-        ((equal id "dec-vt100/rendering/decdhl-draws-two-halves#glyph") :tall)))
+        ((equal id "dec-vt100/rendering/decdhl-draws-two-halves#glyph") :tall)
+        ((equal id "dec-vt100/rendering/decswl-draws-single-width-again#glyph") :single)
+        ((member id '("dec-vt100/rendering/erase-draws-single-width-again#ed-two"
+                      "dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above") :test #'equal)
+         :erase)))
+
+(defun letter-width-change (id)
+  (case (letter-scene-kind id)
+    (:single '((:csi "5;1" #\H) (:esc "#5") (:csi "5;30" #\H) (:text "Z")))
+    (:erase
+     (append (if (uiop:string-suffix-p id "#ed-two")
+                 '((:csi "2" #\J))
+                 '((:csi "4;1" #\H) (:csi "0" #\J)))
+             '((:csi "5;1" #\H) (:text "BIG") (:csi "5;30" #\H) (:text "Z"))))))
+
+(defun letter-width-steps-p (case change)
+  ;; The skipped atlas branch includes a send. Only execute the exact
+  ;; transition between its two visible, same-row assertions.
+  (let ((word (if (eq :single (letter-scene-kind (ttest-case-id case))) "BIG" "WIDE")))
+    (equal (case-steps case)
+           (list (list :send '(:csi "2" #\J) '(:csi "5;1" #\H) '(:esc "#6") (list :text word))
+                 (list :via
+                       (list :glyph-scaled
+                             (list :witness-glyph (list :row 5 word :scale :double-width))
+                             (cons :send change)
+                             '(:expect-glyph (:row 5 :spans ((1 "BIG") (30 "Z")) :scale :single
+                                              :versus (:stayed-wide) :about :visible))))))))
+
+(defun capture-width-change (session case change)
+  ;; Request independent normal letters only after recording the entire
+  ;; transition. In particular the first image has to show wide letters.
+  (when (letter-width-steps-p case change)
+    (let ((items nil))
+      (flet ((capture (name)
+               (multiple-value-bind (frame note) (perform-snapshot session (list :name name) case)
+                 (setf items (append items frame))
+                 (when (or note (null frame)) (return-from capture-width-change (values items note))))))
+        (unwind-protect
+             (progn
+               (session-send session '(:csi "?25" #\l))
+               (capture *wide-line-control-name*)
+               (apply #'session-send session change)
+               (capture *letter-scene-name*)
+               (session-send session '(:csi "16;1" #\H) '(:text "WIDE") '(:csi "17;1" #\H)
+                             '(:text "BIG") '(:csi "17;30" #\H) '(:text "Z") '(:csi "24;1" #\H))
+               (capture *letter-check-name*)
+               items)
+          (session-send session '(:csi "?25" #\h)))))))
 
 (defun capture-letter-scene (session case)
   ;; Leave the atlas result alone. A reader can separately compare the
   ;; actual rows, provided a fresh draw outside them leaves them intact.
+  (let ((change (letter-width-change (ttest-case-id case))))
+    (when change (return-from capture-letter-scene (capture-width-change session case change))))
   (unwind-protect
        (progn
          (session-send session '(:csi "?25" #\l))

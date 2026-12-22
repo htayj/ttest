@@ -714,6 +714,44 @@
                 (:erase-below 4 1) (:write 5 1 "BIG") (:write 5 30 "Z"))
               *scaled-test-wide*)))
 
+(define-test width-change-captures
+  :parent appearance
+  (loop for (sample) in (cddr (scaled-test-catalogue-cases))
+        for suffix in '("decswl-draws-single-width-again#glyph" "erase-draws-single-width-again#ed-two"
+                        "erase-draws-single-width-again#ed-zero-from-above")
+        for id = (concatenate 'string "dec-vt100/rendering/" suffix)
+        for case = (runner-case id (t::case-steps sample) :geometry '(24 80))
+        do (with-capture-directory (directory)
+             (let* ((env '(:terminal :contour :render-profile :m3-static))
+                    (config '(:terminal :contour :render-profile :m3-static :terminal-flags (:cursor :steady)))
+                    (probe '(:geometry (24 80) :da1 "?6c"))
+                    (t::*glyph-environment* (t::glyph-capture-environment env config))
+                    (t::*glyph-context* '(:subject "contour"))
+                    (t::*appearance-control* (t::selected-appearance-control id env config '(:source-hash "test")))
+                    (result (t::run-case (capturing-session directory) case probe))
+                    (test (t::letter-scene-test result))
+                    (items (t::result-evidence result))
+                    (events (t::result-io result)))
+               (is eq :letters t::*appearance-control*)
+               (true (t::letter-width-steps-p case (t::letter-width-change id)))
+               (false (t::letter-width-steps-p case '((:csi "2" #\J))))
+               ;; An absent atlas stays absent on disk. The paired reader
+               ;; needs the before, after and independent control captures.
+               (is eq :unobservable (t::result-outcome result))
+               (true test)
+               (dolist (item items)
+                 (let ((path (getf item :path)))
+                   (setf (getf item :path) (t::file-name-safe (subseq path (1+ (position #\/ path)))))))
+               (is equal '(:wide-line :letter-scene :letter-check)
+                   (mapcar (lambda (item) (t::reader-frame-role result item)) items))
+               (true (t::appearance-delivery-p test result probe t))
+               (loop for event in events unless (getf event :cleanup)
+                     do (setf (t::result-io result) (remove event events :test #'eq))
+                        (false (t::appearance-delivery-p test result probe t)))
+               (setf (t::result-io result) events
+                     (getf (rest (t::result-observed result)) :report-class) :gate-failed)
+               (false (t::letter-scene-test result))))))
+
 (defun scaled-test-timeline-of (case)
   (multiple-value-bind (clause witness) (t::glyph-scaled-case-parts case)
     (t::glyph-scaled-check-payload clause witness '(24 80) (t::glyph-scaled-case-items case))))

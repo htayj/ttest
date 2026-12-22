@@ -466,6 +466,42 @@
         (setf (getf (rest (t::result-observed result)) :report-class) :gate-failed)
         (false (t::letter-scene-test result))))))
 
+(define-test width-change-comparison
+  :parent appearance
+  (labels ((draw (image row column word scale)
+             (loop for letter across word for col from column
+                   for n = (position letter "WIDEBGZ")
+                   do (dotimes (x scale)
+                        (glyph-test-dot image (list row 1) (+ x (* scale (+ (* (1- col) 4) (mod n 4)))) (floor n 4)))))
+           (frame (scale &optional controls)
+             (let ((image (glyph-test-frame '(24 80))))
+               (draw image 5 1 "BIG" scale)
+               (draw image 5 30 "Z" scale)
+               (when controls
+                 (draw image 16 1 "WIDE" 1)
+                 (draw image 17 1 "BIG" 1)
+                 (draw image 17 30 "Z" 1))
+               image)))
+    (loop for test in (last t::*appearance-tests* 2) for word in '("BIG" "WIDE")
+          do (loop for scale in '(1 2) for reading in '(:restored-width :stayed-wide)
+                   for before = (glyph-test-frame '(24 80))
+                   for after = (frame scale) for check = (frame scale t)
+                   do (flet ((measure () (t::letter-width-reading test before after check '(4 4))))
+                        (false (measure))
+                        (draw before 5 1 word 1)
+                        (false (measure))
+                        (setf before (glyph-test-frame '(24 80)))
+                        (draw before 5 1 word 2)
+                        (is eq reading (measure))
+                        (false (t::letter-width-reading test before after after '(4 4)))
+                        (false (t::letter-width-reading test before after (frame (- 3 scale) t) '(4 4)))
+                        (dolist (image (list before after check))
+                          (glyph-test-dot image '(5 71) 2 2)
+                          (false (measure))
+                          (glyph-test-dot image '(5 71) 2 2 *glyph-test-background*))
+                        (glyph-test-dot check '(16 2) 3 3)
+                        (false (measure)))))))
+
 (define-test wide-line-reference-captures
   :parent appearance
   (let* ((env '(:terminal :xterm :version "xterm-412" :render-profile :m3-static))

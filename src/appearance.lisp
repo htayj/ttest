@@ -70,7 +70,8 @@
 (defun appearance-delivery-p (test result probe &optional letters)
   ;; Each capture needs its own answered DA1 immediately after the
   ;; corresponding stimulus. Never let the second reply cover both.
-  (let ((events (case-wire-events result)) (da (getf probe :da1)))
+  (let ((events (case-wire-events result)) (da (getf probe :da1))
+        (change (and letters (letter-width-change (result-test-id result)))))
     (flet ((delivered (sends)
              (and (loop for event in sends always (equalp event (pop events)))
                   (equalp (pop events) (wire-event :tx *da1-request*))
@@ -79,8 +80,18 @@
       (and (stringp da) (da1-level (first (da1-parameters probe)))
            (every (lambda (event) (eq t (getf event :cleanup)))
                   (nthcdr (length events) (result-io result)))
-           (delivered (appearance-stimulus test letters))
-           (case (if letters :letters (second test))
+           (delivered
+            (if change
+                (list (wire-event :tx '(:csi "2" #\J) '(:csi "5;1" #\H) '(:esc "#6")
+                                  (list :text (if (eq :single (second test)) "BIG" "WIDE")))
+                      (wire-event :tx '(:csi "?25" #\l)))
+                (appearance-stimulus test letters)))
+           (case (cond (change :restore) (letters :letters) (t (second test)))
+             (:restore
+              (and (delivered (list (apply #'wire-event :tx change)))
+                   (delivered (list (wire-event :tx '(:csi "16;1" #\H) '(:text "WIDE") '(:csi "17;1" #\H)
+                                                '(:text "BIG") '(:csi "17;30" #\H) '(:text "Z") '(:csi "24;1" #\H))))
+                   (equalp (pop events) (wire-event :tx '(:csi "?25" #\h)))))
              (:letters
               (and (delivered (list (wire-event :tx '(:csi "16;1" #\H) '(:text "HGFEDCBA") '(:csi "24;1" #\H))))
                    (equalp (pop events) (wire-event :tx '(:csi "?25" #\h)))))
@@ -501,8 +512,8 @@
       (matching-appearance-image (second (result-evidence result)) (second (result-evidence other)) env path))))
 
 (defun letter-scene-test (result)
-  ;; Only the two visible comparisons with an absent atlas. Never
-  ;; override a failed calibration, an experiment or a restore witness.
+  ;; Only visible comparisons with an absent atlas. Never override a
+  ;; failed calibration, an experiment or an existing atlas verdict.
   (let* ((kind (letter-scene-kind (result-test-id result)))
          (test (and kind (assoc (result-behaviour-id result) *appearance-tests* :test #'equal)))
          (record (and test (glyph-scaled-result-observation result))))
@@ -515,18 +526,21 @@
                    (equal record (glyph-scaled-absent ":glyph-scaled needs a calibrated xterm profile")))
                (equal (result-expected result)
                       (list :glyph-scaled
-                            (list :block
-                                  (append '((:row 6 "ABCDEFGH") (:row 7 ""))
-                                          (ecase kind
-                                            (:wide '((:row 8 "ABCDEFGH" :scale :double-width)))
-                                            (:tall '((:row 8 "ABCDEFGH" :scale :top)
-                                                     (:row 9 "ABCDEFGH" :scale :bottom)))))
-                                  :versus '(:single :spaced) :about :visible :attribute-before-write t))))
+                            (if (member kind '(:single :erase))
+                                '(:row 5 :spans ((1 "BIG") (30 "Z")) :scale :single :versus (:stayed-wide) :about :visible)
+                                (list :block
+                                      (append '((:row 6 "ABCDEFGH") (:row 7 ""))
+                                              (ecase kind
+                                                (:wide '((:row 8 "ABCDEFGH" :scale :double-width)))
+                                                (:tall '((:row 8 "ABCDEFGH" :scale :top)
+                                                         (:row 9 "ABCDEFGH" :scale :bottom)))))
+                                      :versus '(:single :spaced) :about :visible :attribute-before-write t)))))
       test)))
 
 (defun letter-scene-evidence-p (test run result source)
   (let* ((id (result-test-id result)) (env (run-environment run))
          (instance (find id (getf (run-e2e run) :instances) :test #'equal :key (lambda (i) (getf i :case))))
+         (change (letter-width-change id))
          (items (result-evidence result)))
     (and test (equal test (letter-scene-test result))
          (eq :tty (run-backend run)) (equal env (getf instance :environment))
@@ -534,15 +548,16 @@
          (equal '(24 80) (getf env :geometry)) (sha256-string-p source)
          (eq result (pinned-run-result run (list :id id :behaviour (first test) :source-hash source)))
          (appearance-delivery-p test result (getf instance :probe) t)
-         (= 2 (length items))
-         (loop for item in items for role in '(:letter-scene :letter-check)
-               for name in (list *letter-scene-name* *letter-check-name*)
+         (= (if change 3 2) (length items))
+         (loop for item in items
+               for role in (if change '(:wide-line :letter-scene :letter-check) '(:letter-scene :letter-check))
+               for name in (append (when change (list *wide-line-control-name*)) (list *letter-scene-name* *letter-check-name*))
                always (and (eq role (reader-frame-role result item)) (appearance-capture-p item id name env)
+                           (equal (pathname-directory (getf (first items) :path)) (pathname-directory (getf item :path)))
+                           (eql (getf (getf (first items) :capture) :geometry-epoch)
+                                (getf (getf item :capture) :geometry-epoch))
                            (not (or (getf item :repeat) (getf item :nondeterministic)))
-                           (member (getf item :comparison) '(nil :not-tested))))
-         (equal (pathname-directory (getf (first items) :path)) (pathname-directory (getf (second items) :path)))
-         (eql (getf (getf (first items) :capture) :geometry-epoch)
-              (getf (getf (second items) :capture) :geometry-epoch)))))
+                           (member (getf item :comparison) '(nil :not-tested)))))))
 
 (defun letter-scene-reading (test scene check size)
   (when (and scene check (pixel-image-size-equal-p scene check))
@@ -556,9 +571,36 @@
                                                     (cell-window-pixels check (list :cells 16 j 16 j) size))))
         reading))))
 
+(defun letter-width-reading (test before after check size)
+  ;; A normal Z at column 30 occupies cells 59 and 60 if the line
+  ;; stayed wide. Check the entire row against both possibilities.
+  (let* ((black '(0 0 0 255))
+         (erase (eq :erase (second test)))
+         (end (if erase 4 3))
+         (line (concatenate 'string "BIG" (make-string 26 :initial-element #\Space) "Z")))
+    (flet ((band (image row start stop)
+             (cell-window-pixels image (list :cells row start row stop) size)))
+      (when (and before after check (positive-integer-list-p size 2)
+                 (appearance-layout-p before size '((5 :target)) black)
+                 (appearance-layout-p after size '((5 :target)) black)
+                 (appearance-layout-p check size (list '(5 :target) '(16 "WIDE") (list 17 line)) black)
+                 (loop for i from 3 below (length (pixel-image-rgba check)) by 4
+                       always (= 255 (aref (pixel-image-rgba check) i)))
+                 (pixel-images-equal-p (band after 5 1 80) (band check 5 1 80))
+                 ;; Check every control glyph. I occurs in both words.
+                 (pixel-images-equal-p (band check 16 2 2) (band check 17 2 2))
+                 (glyph-distinguishable-p
+                  (loop for (row col) in '((16 1) (16 2) (16 3) (16 4) (17 1) (17 3) (17 30))
+                        collect (band check row col col)))
+                 (exact-doubling-p (band check (if erase 16 17) 1 end) (band before 5 1 (* 2 end)) nil black)
+                 (background-only-p (band before 5 (1+ (* 2 end)) 80) black))
+        (let ((target (band after 5 1 80)))
+          (cond ((pixel-images-equal-p (band check 17 1 80) target) :restored-width)
+                ((exact-doubling-p (band check 17 1 40) target nil black) :stayed-wide)))))))
+
 (defun letter-scene-pair (test primary repeat result path)
   ;; These reader frames have no authored snapshot names or regression
-  ;; receipts. Verify both complete captures in both cold instances.
+  ;; receipts. Verify every complete capture in both cold instances.
   (let* ((id (result-test-id result))
          (peer (find id (run-results repeat) :key #'result-test-id :test #'equal))
          (instance (find id (getf (run-e2e primary) :instances) :key (lambda (i) (getf i :case)) :test #'equal))
@@ -571,7 +613,9 @@
                (steady-appearance-policy-p env (appearance-policy repeat peer path)))
       (flet ((frame (n)
                (matching-appearance-image (nth n (result-evidence result)) (nth n (result-evidence peer)) env path)))
-        (letter-scene-reading test (frame 0) (frame 1) (getf env :cell-size))))))
+        (if (letter-width-change id)
+            (letter-width-reading test (frame 0) (frame 1) (frame 2) (getf env :cell-size))
+            (letter-scene-reading test (frame 0) (frame 1) (getf env :cell-size)))))))
 
 (defun reviewed-appearance-verdicts (primary repeat path)
   (when (and repeat (or (some #'appearance-test (run-results primary))
