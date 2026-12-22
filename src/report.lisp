@@ -3479,7 +3479,7 @@
 
 ;; Compare only identical tests. The group also covers setup, overrides and
 ;; prerequisite definitions. A different definition gets its own row.
-(defstruct compared-test sample anchor page (by-subject (make-id-table)))
+(defstruct compared-test sample result-anchor chart-anchor page (by-subject (make-id-table)))
 
 (defun comparison-test-key (test)
   (list (matrix-test-id test) (matrix-test-group test)))
@@ -3494,12 +3494,16 @@
           (let* ((key (comparison-test-key test))
                  (line (gethash key index)))
             (unless line
-              (let ((anchor (concatenate 'string "t-" (subseq (scope-digest key) 0 12))))
-                (when (gethash anchor anchors)
-                  (error "Duplicate test anchor ~A" anchor))
-                (setf line (make-compared-test :sample test :anchor anchor
+              ;; GitHub can leave a new Markdown file scrolled to the top
+              ;; when the fragment is unchanged across the navigation.
+              (let ((id (subseq (scope-digest key) 0 12)))
+                (when (gethash id anchors)
+                  (error "Duplicate test anchor ~A" id))
+                (setf line (make-compared-test :sample test
+                                               :result-anchor (concatenate 'string "t-" id)
+                                               :chart-anchor (concatenate 'string "c-" id)
                                                :page (1+ (floor (hash-table-count index) *tests-per-comparison*)))
-                      (gethash anchor anchors) t
+                      (gethash id anchors) t
                       (gethash key index) line)
                 (push line ordered)))
             (let ((cells (compared-test-by-subject line)))
@@ -3524,7 +3528,7 @@
     (when test
       (destructuring-bind (key mark label) (assoc (test-section test) *test-marks*)
         (let ((title (format nil "~A · ~A" (comparison-subject-name subject) label)))
-          (inlines (list :link (test-page-target row (compared-test-anchor line))
+          (inlines (list :link (test-page-target row (compared-test-result-anchor line))
                          (list :span (list :class (format nil "test-~(~A~)" key) :title title :label title) mark))))))))
 
 (defun test-chart-document (standard rows lines page total)
@@ -3563,7 +3567,10 @@
                                                 (list :link (test-page-target row) (comparison-subject-name (getf row :subject)))))))
              (loop for line in lines
                    for test = (compared-test-sample line)
-                   collect (cons (inlines (list :anchor (compared-test-anchor line)) (test-behaviour-link test)
+                   collect (cons (inlines (list :anchor (compared-test-chart-anchor line))
+                                          ;; Keep previously published links to this chart working.
+                                          (list :anchor (compared-test-result-anchor line))
+                                          (test-behaviour-link test)
                                           " " (list :code (test-slug-text (matrix-test-id test))))
                                  (loop for row in rows collect (compared-test-cell row line))))
              :class "test-chart" :row-headers t :repeat-header 12))
@@ -3647,10 +3654,10 @@
                (mapcar #'inlines '("Behaviour" "Test" "Result" "Recorded for"))
                (loop for test in tests
                      for line = (gethash (comparison-test-key test) index)
-                     for anchor = (compared-test-anchor line)
                      for detail = (test-detail-inlines row test)
-                     collect (list (inlines (list :anchor anchor) (test-behaviour-link test))
-                                   (inlines (list :link (list :by-test (getf row :standard) (compared-test-page line) anchor)
+                     collect (list (inlines (list :anchor (compared-test-result-anchor line)) (test-behaviour-link test))
+                                   (inlines (list :link (list :by-test (getf row :standard) (compared-test-page line)
+                                                             (compared-test-chart-anchor line))
                                                   (list :code (test-slug-text (matrix-test-id test)))))
                                    (inlines label (when detail " · ") detail)
                                    (test-source-inlines row test links)))
