@@ -1,5 +1,86 @@
 (in-package #:ttest)
 
+;; xterm 412 print.c:printLine starts attr at zero for *every* cell.
+;; A nonzero stored ATTRIBUTES mask on a graphic triggers send_SGR.
+;; misc.c:xtermFormatSGR writes "0" for protection alone. Other SGR
+;; attributes can mask it, so admit only plain ASCII and DECSCA here.
+;; This checks stored bits. A separate text assertion tests erasure.
+(defun xterm-protection-steps-p (steps)
+  (let ((marked nil) (requested nil))
+    (labels ((plain (form)
+               (case (first form)
+                 (:text (print-readable-text-p (second form)))
+                 (:esc (member (second form) '("7" "8") :test #'equal))
+                 (:csi
+                  (let ((params (second form)))
+                    (case (third form)
+                      (#\q (cond ((equal params "1\"") (setf marked t))
+                                 ((member params '("0\"" "2\"") :test #'equal) t)))
+                      (#\H (every (lambda (c) (find c "0123456789;")) params))
+                      ((#\K #\J) (member params '("2" "?" "?0" "?1" "?2") :test #'equal))
+                      (#\{ (and (uiop:string-suffix-p params "$")
+                                (every (lambda (c) (find c "0123456789;")) (subseq params 0 (1- (length params)))))))))))
+             (readable (clause)
+               (if (and (eq (first clause) :cell) (equal (nthcdr 4 clause) '(:attrs (:protected))))
+                   (and marked (native-text-clause-p (subseq clause 0 4) nil)
+                        (not (equal (fourth clause) " ")) (setf requested t))
+                   (native-text-clause-p clause nil))))
+      (and (every (lambda (step)
+                    (case (first step)
+                      (:send (every #'plain (rest step)))
+                      (:expect-grid (every #'readable (rest step)))
+                      (:snapshot t)))
+                  steps)
+           requested))))
+
+(defun selected-xterm-protection (session entry cap probe environment config e2e)
+  (let ((print (print-calibration probe)) (case (first (resolved-tests entry))))
+    (and (eq :xterm (getf environment :terminal))
+         (equal (second (assoc :xterm *link-pins*)) (getf environment :package-store))
+         (getf e2e :source-hash) (not cap) (not (resolved-context entry))
+         (not (decrqcra-calibration probe))
+         (equal "XTerm(412)" (getf probe :xtversion))
+         (equal '(24 80) (getf probe :geometry)) (eql 24 (getf print :rows))
+         (eq :attributed (getf print :format)) (getf print :attributes)
+         (equal (canonical-data '(:enabled t :attributes 1 :form-feed nil :extent t :raw-chars t))
+                (canonical-data (getf config :printer-policy)))
+         (xterm-protection-steps-p (case-steps case))
+         session)))
+
+(defun calibrate-xterm-protection (session)
+  ;; Print identical characters with and without the flag. Include
+  ;; column 1, adjacent flags, unmarked neighbours and a fresh nonce.
+  ;; No selective erase, save, restore or rectangle commands are involved.
+  (let ((text (concatenate 'string "ABCDE" (print-nonce))))
+    (labels ((read-page ()
+               (multiple-value-bind (dump problem) (session-print-screen session)
+                 (unless problem (parse-print-dump dump 24 :attributed :protection t))))
+             (clear ()
+               (session-send session '(:csi "0\"" #\q) '(:csi "2" #\J) '(:csi "1;1" #\H)))
+             (write-plain ()
+               (session-send session '(:csi "0\"" #\q) '(:csi "1;1" #\H) (list :text text)
+                             '(:csi "1;1" #\H)))
+             (matches (lines expected)
+               (and lines
+                    (loop for row across lines for number from 1
+                          always (and (null (second row))
+                                      (equal (coerce (first row) 'list) (and (= number 1) expected)))))))
+      (let* ((plain (map 'list (lambda (c) (list (string c))) text))
+             (flagged (loop for cell in plain for col from 1
+                            collect (if (member col '(1 3 4)) (append cell '(:protected)) cell))))
+        (unwind-protect
+             (progn
+               (clear)
+               (write-plain)
+               (unless (matches (read-page) plain) (return-from calibrate-xterm-protection nil))
+               (session-send session '(:csi "1\"" #\q) '(:text "A") '(:csi "1;3" #\H) '(:text "CD")
+                             '(:csi "0\"" #\q) '(:csi "1;1" #\H))
+               (unless (matches (read-page) flagged) (return-from calibrate-xterm-protection nil))
+               (write-plain)
+               (unless (matches (read-page) plain) (return-from calibrate-xterm-protection nil)))
+          (clear))
+        (matches (read-page) nil)))))
+
 ;; Only use Media Copy for a character grid the case already offers.
 ;; In particular, keep the separate glyph oracles and their admission
 ;; rules. UTF-8 xterm already has a reviewed route for :glyph cases.

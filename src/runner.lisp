@@ -1878,6 +1878,12 @@
                      (setf (getf *glyph-scaled-case-state* :s0-note) (format nil "glyph S0 failed: ~A" condition))))))))
     ;; Calibrate the offered grid first. If it is absent, establish
     ;; the visual baseline only after the calibration screen was cleared.
+    (when (eq session *xterm-protection-candidate*)
+      (unless (calibrate-xterm-protection session)
+        (return-from perform-case
+          (values :unobservable nil nil "screen print cannot show the protected attribute: calibration failed"
+                  2 nil '(:outcome :unobservable :tier 2) nil)))
+      (setf *xterm-protection-session* session))
     (when (and *cursor-view* (eq session (cursor-view-session *cursor-view*)))
       (calibrate-cursor-view *cursor-view*))
     (when (and *selected-text-observer* (eq session *selected-text-session*))
@@ -2461,6 +2467,9 @@
                                           (selected-text-observer (subject-id subject) entry max-level probe
                                                                   environment semantic-config)))
            (*selected-text-session* (and *selected-text-observer* session))
+           (*xterm-protection-candidate*
+             (selected-xterm-protection session entry max-level probe environment semantic-config e2e))
+           (*xterm-protection-session* nil)
            (*xterm-print-view*
              (when (and (eq :xterm (first *selected-text-observer*)) (eq :8-bit (fifth *selected-text-observer*)))
                (make-cursor-view :session session :case-id case-id :size (getf environment :cell-size)
@@ -2528,6 +2537,7 @@
                                  (list :native-text (first *selected-text-observer*)))
                                (when (eq :xterm (first *selected-text-observer*))
                                  (list :print-encoding (fifth *selected-text-observer*)))
+                               (when *xterm-protection-session* '(:print-protection :xterm-412))
                                (when *native-absolute-cursor* (list :absolute-cursor *native-absolute-cursor*))
                                (when (and *cursor-view* (cursor-view-reference *cursor-view*))
                                  (cond ((cursor-view-printer-letters *cursor-view*) '(:printer-grid :ascii))

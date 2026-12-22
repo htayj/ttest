@@ -552,6 +552,11 @@
 (defun print-readable-text-p (text)
   (every (lambda (character) (<= #x20 (char-code character) #x7e)) text))
 
+;; The protected reading is scoped to a single calibrated ASCII case.
+;; Other prints retain the ordinary interpretation of a bare SGR reset.
+(defvar *xterm-protection-candidate* nil)
+(defvar *xterm-protection-session* nil)
+
 (defun print-unreadable-note (session clauses calibration)
   (dolist (clause clauses)
     (destructuring-bind (kind &rest arguments) clause
@@ -566,6 +571,8 @@
         (when (clause-attributes-tail-p clause)
           (cond ((null (getf calibration :attributes))
                  (return "screen print cannot show attributes on this terminal"))
+                ((and *xterm-protection-session* (eq session *xterm-protection-session*)
+                      (equal attributes '(:protected)) (not (string= text " "))) nil)
                 ((member :protected attributes)
                  (return "screen print cannot show the protected attribute"))
                 ((print-case-sent-p session #'protection-set-control-p)
@@ -661,7 +668,7 @@
         (t (attribute-set (loop for token in (rest pending)
                                 collect (cdr (assoc token *print-attribute-codes* :test #'string=)))))))
 
-(defun print-line-cells (content attributed)
+(defun print-line-cells (content attributed &optional protection)
   (let ((cells (make-array 0 :adjustable t :fill-pointer 0)) (pending nil) (shifted nil) (index 0)
         (size (length content)))
     (labels ((fail () (return-from print-line-cells (values nil nil t)))
@@ -675,7 +682,8 @@
                                               (subseq content (+ index 2) stop)))
                             (fail))
                           (let ((tokens (readback-split (map 'string #'code-char (subseq content (+ index 2) stop)) #\;)))
-                            (unless (string= "0" (first tokens)) (fail))
+                            (unless (and (string= "0" (first tokens)) (or (not protection) (null (rest tokens))))
+                              (fail))
                             (setf pending tokens index (1+ stop)))))
                        ((and attributed (member octet '(14 15)))
                         (setf shifted (= octet 14) index (1+ index)))
@@ -684,8 +692,11 @@
                        ((> octet 126) (unknown (length cells)))
                        (t
                         (let ((text (string (code-char octet))))
-                          (vector-push-extend (cons text (if attributed (print-cell-attributes text pending) :unknown))
-                                              cells)
+                          (vector-push-extend
+                           (cons text (cond ((and protection pending (/= octet 32)) '(:protected))
+                                            (attributed (print-cell-attributes text pending))
+                                            (t :unknown)))
+                           cells)
                           (setf pending nil index (1+ index)))))))
       (when pending (fail))
       (values cells nil nil))))
@@ -702,8 +713,12 @@
            (when (and (>= (length body) 4) (equalp #(27 91 48 109) (subseq body (- (length body) 4))))
              (subseq body 0 (- (length body) 4)))))))
 
-(defun parse-print-dump (octets rows format)
+(defun parse-print-dump (octets rows format &key protection)
   (let ((attributed (eq format :attributed)) (lines '()) (start 0))
+    (when (and protection
+               (or (not attributed)
+                   (find-if (lambda (b) (not (or (<= 32 b 126) (member b '(10 13 27))))) octets)))
+      (return-from parse-print-dump (values nil "screen print failed: protection needs an attributed ASCII page")))
     (unless (and (plusp (length octets)) (= 10 (aref octets (1- (length octets)))))
       (return-from parse-print-dump (values nil "screen print failed: the dump does not end with a line feed")))
     (loop for end = (position 10 octets :start start)
@@ -718,10 +733,11 @@
     (values (coerce (loop for line in lines
                           for row from 1
                           collect (let ((content (print-line-content line attributed)))
-                                    (unless content
+                                    (unless (and content (or (not protection) (equalp line #(13))
+                                                              (= 53 (aref line 2))))
                                       (return-from parse-print-dump
                                         (values nil (format nil "screen print failed: row ~D of the dump is malformed" row))))
-                                    (multiple-value-bind (cells unknown-from malformed) (print-line-cells content attributed)
+                                    (multiple-value-bind (cells unknown-from malformed) (print-line-cells content attributed protection)
                                       (when malformed
                                         (return-from parse-print-dump
                                           (values nil (format nil "screen print failed: row ~D of the dump is malformed" row))))
@@ -772,8 +788,13 @@
             (push clause checked))
           (multiple-value-bind (reading note kind) (print-observe-clause lines clause)
             (cond (reading (push reading observed) (push clause checked))
-                  ((and (eq kind :blank-attributes) (not (assoc :cursor clauses)))
-                   (unless missing (setf missing note)))
+                  ((and (eq kind :blank-attributes)
+                        (or (not (assoc :cursor clauses)) (not (string= " " (fourth clause)))))
+                   (unless missing (setf missing note))
+                   ;; The text is visible even if the flags are not.
+                   (unless (string= " " (fourth clause))
+                     (push (list :cell (second clause) (third clause) " ") observed)
+                     (push (subseq clause 0 4) checked)))
                   (t (return-from print-grid-clauses (values nil note)))))))
     (cond ((not missing) (values (nreverse observed) nil))
           ((equal observed checked) (values nil missing))
@@ -782,7 +803,9 @@
 (defun print-grid (session clauses calibration rows)
   (multiple-value-bind (dump problem) (session-print-screen session)
     (when problem (return-from print-grid (values nil problem)))
-    (multiple-value-bind (lines parse-problem) (parse-print-dump dump rows (getf calibration :format))
+    (multiple-value-bind (lines parse-problem)
+        (parse-print-dump dump rows (getf calibration :format)
+                          :protection (eq session *xterm-protection-session*))
       (when parse-problem (return-from print-grid (values nil parse-problem)))
       (print-grid-clauses lines clauses session))))
 

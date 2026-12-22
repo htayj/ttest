@@ -1841,7 +1841,7 @@
     (t (format nil "found by ~(~A~)" source))))
 
 (defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :native-text
-                                   :native-sgr :text-graphics :absolute-cursor :print-encoding :printer-grid :policy :max-level))
+                                   :native-sgr :text-graphics :absolute-cursor :print-encoding :print-protection :printer-grid :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -1970,9 +1970,11 @@
                      (:utf-8
                       "For these xterm character checks, ttest reads the visible rows from a private screen print. It verifies literal UTF-8 line-drawing characters and a pound sign against plain ASCII, then checks a cleared screen.")
                      (otherwise
-                      (print-route-sentence (getf probe :print)
-                                            (and (member (getf probe :native-text) '(:st :urxvt))
-                                                 (equal (getf probe :text-graphics) *print-text-graphics*)))))
+                      (if (eq :xterm-412 (getf probe :print-protection))
+                          "For plain text protection checks, ttest prints the same letters before, during and after changing their protection flags. On xterm 412 an extra reset before an otherwise plain letter identifies its stored flag. The text remaining after an erase is checked separately."
+                          (print-route-sentence (getf probe :print)
+                                                (and (member (getf probe :native-text) '(:st :urxvt))
+                                                     (equal (getf probe :text-graphics) *print-text-graphics*))))))
                    (pane-route-sentence (getf probe :pane))
                    (native-dump-route-sentence (getf probe :native-dump))
                    (native-sgr-route-sentence (getf probe :native-sgr))
