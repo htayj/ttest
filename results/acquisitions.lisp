@@ -7875,3 +7875,8 @@
 ("xterm-220-udk/pairs/2026-12-22T141403Z-6926/run.lisp" :pair :cross-check)
 ("xterm-220-udk/pairs/2026-12-22T141516Z-a385/run.lisp" :pair :cross-check)
 ("xterm-320/pairs/2026-12-22T141604Z-b59b/run.lisp" :pair :cross-check)
+("contour/pairs/2026-12-22T141719Z-fa43/run.lisp" :pair :cross-check)
+("rio/pairs/2026-12-22T141822Z-3f06/run.lisp" :pair :cross-check)
+("xterm-102/pairs/2026-12-22T141919Z-9b7a/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-22T142500Z-48f6/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-22T143319Z-c126/run.lisp" :pair :cross-check)
