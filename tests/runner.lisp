@@ -3470,6 +3470,43 @@
           (is equal '(:end :start) (mapcar (lambda (mark) (getf mark :event))
                                             (t::controller-phase-trace controller))))))))
 
+(define-test preflight-input-quiet-period
+  :parent runner
+  (let ((time 0) (reads 0))
+    (flet ((read-chunk (chunks timeout)
+             (incf time timeout)
+             (or (cdr (assoc (incf reads) chunks)) #())))
+      (with-test-function (t::deadline-after (lambda (seconds) (+ time seconds)))
+        (with-test-function (t::seconds-until (lambda (end) (max 0 (- end time))))
+          (with-test-function (t::transport-read #'read-chunk)
+            (is equalp #() (t::e2e-preflight-input-bytes nil #()))
+            (true (<= 0.19 time 0.23))
+            (setf time 0 reads 0)
+            (fail (t::e2e-preflight-input-bytes '((9 . #(65))) #()) t::protocol-error)
+            (setf time 0 reads 0)
+            (is equalp #(97 98) (t::e2e-preflight-input-bytes '((35 . #(97)) (43 . #(98))) #(97 98)))
+            (true (<= 1.05 time 1.09))
+            (setf time 0 reads 0)
+            (fail (t::e2e-preflight-input-bytes '((1 . #(97)) (9 . #(98))) #(97)) t::protocol-error)
+            (setf time 0 reads 0)
+            (fail (t::e2e-preflight-input-bytes nil #(97)) t::protocol-error)
+            (true (<= 2.99 time 3.03))))))))
+
+(define-test vt100-preflight-ruler
+  :parent runner
+  (multiple-value-bind (session fake) (make-fake-session)
+    (t::e2e-draw-preflight-ruler session :vt100)
+    (let ((writes (map 'list #'second (t::session-transcript session))))
+      (is = 204 (length writes))
+      (is = 46 (count-if (lambda (write) (find (char-code #\H) write)) writes)))
+    (loop for row from 1 to 24 do
+      (loop for col from 1 to 80
+            when (or (member row '(1 24)) (member col '(1 80)))
+              do (is equal (cons #\Space (if (oddp (if (member row '(1 24)) col row)) #x20 0))
+                     (fake-cell fake row col))))
+    (is = 23 (fake-row fake))
+    (is = 80 (fake-col fake))))
+
 (define-test preflight-child-failure-records-reason-and-wire-tail
   :parent runner
   (with-capture-directory (directory)

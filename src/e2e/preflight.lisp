@@ -112,6 +112,37 @@
 (defun e2e-vt100-park-forms ()
   (list (glyph-cup-form *glyph-vt100-calibration-cursor*)))
 
+(defun e2e-preflight-input-bytes (transport expected)
+  ;; The VT100 paste stage sends no gesture and admits no paste route.
+  ;; Its quiet period starts at the acknowledgement. Waiting three
+  ;; seconds for a first byte here would always exhaust the deadline.
+  (let ((bytes (make-array 0 :element-type '(unsigned-byte 8) :adjustable t :fill-pointer 0))
+        (end (deadline-after 3))
+        (quiet (when (zerop (length expected)) (deadline-after 0.2))))
+    (loop for chunk = (transport-read transport 0.02) do
+      (when (plusp (length chunk))
+        (when (> (+ (length bytes) (length chunk)) 256) (control-fail "Preflight input overflow"))
+        (map nil (lambda (byte) (vector-push-extend byte bytes)) chunk)
+        (setf quiet (deadline-after 0.2)))
+      (when (or (zerop (seconds-until end)) (and quiet (zerop (seconds-until quiet)))) (return)))
+    (unless (equalp expected bytes) (control-fail "Preflight input mismatch"))
+    bytes))
+
+(defun e2e-draw-preflight-ruler (session adapter)
+  (let ((vt100 (eq adapter :vt100)))
+    (flet ((square (row col white)
+             ;; At 9600 baud, let each space advance to the next cell
+             ;; on the two horizontal edges. Address the start of every
+             ;; row and both endpoints of each vertical edge explicitly.
+             (let ((style (cond ((not vt100) (list :csi (if white "48;2;255;255;255" "48;2;0;0;0") #\m))
+                                (white '(:csi "7" #\m))
+                                (t '(:csi "0" #\m)))))
+               (if (and vt100 (member row '(1 24)) (> col 1))
+                   (session-send session style '(:text " "))
+                   (session-send session (list :csi (format nil "~D;~D" row col) #\H) style '(:text " "))))))
+      (dolist (row '(1 24)) (loop for col from 1 to 80 do (square row col (oddp col))))
+      (loop for row from 2 below 24 do (dolist (col '(1 80)) (square row col (oddp row)))))))
+
 (defun e2e-preflight-child (controller adapter transport)
   (admission-child (getf (find-e2e-adapter adapter) :admission-policy) controller adapter transport))
 
@@ -137,15 +168,7 @@
                (multiple-value-bind (replies seen) (session-query session nil)
                  (unless (and seen (null replies)) (control-fail "Unclean preflight input boundary")))
                (exchange stage)
-               (let ((bytes (make-array 0 :element-type '(unsigned-byte 8) :adjustable t :fill-pointer 0))
-                     (end (deadline-after 3)) (quiet nil))
-                 (loop for chunk = (transport-read transport 0.02) do
-                   (when (plusp (length chunk))
-                     (when (> (+ (length bytes) (length chunk)) 256) (control-fail "Preflight input overflow"))
-                     (map nil (lambda (byte) (vector-push-extend byte bytes)) chunk)
-                     (setf quiet (deadline-after 0.2)))
-                   (when (or (zerop (seconds-until end)) (and quiet (zerop (seconds-until quiet)))) (return)))
-                 (unless (equalp expected bytes) (control-fail "Preflight input mismatch"))
+               (let ((bytes (e2e-preflight-input-bytes transport expected)))
                  (exchange (concatenate 'string stage "-result") (control-json-object "bytes" bytes)))
                (unless (zerop (length (transport-read transport 0.1))) (control-fail "Late preflight input"))
                (multiple-value-bind (replies seen) (session-query session nil)
@@ -184,14 +207,7 @@
       (when vt100 (apply #'session-send session (e2e-vt100-park-forms)))
       (unless (session-cpr session) (control-fail "Preflight blank write did not settle"))
       (exchange "blank")
-      (flet ((square (row col white)
-               (session-send session (list :csi (format nil "~D;~D" row col) #\H)
-                             (cond ((not vt100) (list :csi (if white "48;2;255;255;255" "48;2;0;0;0") #\m))
-                                   (white '(:csi "7" #\m))
-                                   (t '(:csi "0" #\m)))
-                             '(:text " "))))
-        (dolist (row '(1 24)) (loop for col from 1 to 80 do (square row col (oddp col))))
-        (loop for row from 2 below 24 do (dolist (col '(1 80)) (square row col (oddp row)))))
+      (e2e-draw-preflight-ruler session adapter)
       (session-send session '(:csi "0" #\m) '(:csi "3;3" #\H) '(:text "M3 ruler calibration"))
       (when vt100 (apply #'session-send session (e2e-vt100-park-forms)))
       (unless (session-cpr session) (control-fail "Preflight ruler write did not settle"))
