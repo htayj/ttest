@@ -39,6 +39,7 @@
   :parent "guide"
   (let ((catalog (t::load-catalog)))
     (dolist (slug '("functional-key-codes" "keypad-distinct-identity" "legacy-cursor-key-mode"
+                    "legacy-c0-keys" "legacy-ctrl-ascii-map" "legacy-text-modifier-matrix"
                     "legacy-functional-editing-keys" "legacy-functional-f1-f12" "lock-modifier-bits"))
       (let* ((id (format nil "kitty-keyboard-protocol/keyboard/~A" slug))
              (resolved (resolved-entry catalog "kitty-keyboard-protocol" id))
@@ -48,11 +49,19 @@
                                            when (and (consp form) (eq :text (first form))
                                                      (search "Kitty reference bytes: " (second form)))
                                              collect (subseq (second form) (length "Kitty reference bytes: ")))))
-             (sent (second (find "Terminal sends" (second block) :key #'first :test #'equal))))
+             (reply (find "Terminal sends" (second block) :key #'first :test #'equal)))
         (is eq :exchange (first block))
         (true (find-if (lambda (row) (uiop:string-prefix-p "Person presses" (first row))) (second block)) "~A" id)
+        (is equal "Kitty’s reference encoding" (third reply) "~A" id)
+        (is equal (if (equal slug "legacy-cursor-key-mode")
+                      "Switch the cursor keys to application mode" "Use normal cursor keys")
+            (third (first (second block))) "~A" id)
+        (is equal (cond ((equal slug "functional-key-codes") "Give ambiguous key presses distinct codes")
+                        ((uiop:string-prefix-p "legacy-" slug) "Turn off the kitty keyboard extensions")
+                        (t "Send an escape code for every key"))
+            (third (second (second block))) "~A" id)
         (is string= (remove #\Space (first reference))
-            (remove #\Space sent) "~A" id)))))
+            (remove #\Space (second reply)) "~A" id)))))
 
 (define-test guide-keeps-the-step-being-tested
   :parent "guide"

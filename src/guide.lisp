@@ -418,6 +418,13 @@ requests them. Never complete a partial series with another recording."
   (not (or (member (first form) '(:text :repeat :decscl))
            (and (eq :csi (first form)) (member (third form) '(#\H #\J))))))
 
+(defun guide-keyboard-command (form)
+  (cond ((equal form '(:csi "?1" #\l)) "Use normal cursor keys")
+        ((equal form '(:csi "?1" #\h)) "Switch the cursor keys to application mode")
+        ((equal form '(:csi "=0" #\u)) "Turn off the kitty keyboard extensions")
+        ((equal form '(:csi "=1" #\u)) "Give ambiguous key presses distinct codes")
+        ((equal form '(:csi "=8" #\u)) "Send an escape code for every key")))
+
 (defun separate-reports (row)
   (let* ((bytes (second row)) (found (and bytes (search " + ESC" bytes))))
     (if found
@@ -426,10 +433,12 @@ requests them. Never complete a partial series with another recording."
         (list row))))
 
 (defun guide-input-row (expectation repeats)
-  (let ((expectation (case (first expectation)
-                       (:kitty-tap (or (resolve-kitty-tap expectation t nil) expectation))
-                       (:escape-hold (escape-hold-expectation (second expectation) repeats))
-                       (t expectation))))
+  ;; The demo illustrates kitty's own encoding. Other terminals can have
+  ;; different reference bytes for the same legacy key in terminfo.
+  (let* ((reference (and (eq :kitty-tap (first expectation)) (resolve-kitty-tap expectation t nil)))
+         (expectation (cond (reference)
+                            ((eq :escape-hold (first expectation)) (escape-hold-expectation (second expectation) repeats))
+                            (t expectation))))
     ;; Illustrate one legal spelling when the same gesture has several
     ;; encodings. An optional notification needs both possible outcomes.
     (when (and (eq :one-of (first expectation))
@@ -440,7 +449,8 @@ requests them. Never complete a partial series with another recording."
     (case (first expectation)
       (:bytes (if (rest expectation)
                   (list "Terminal sends"
-                        (escaped-input-octets (coerce (rest expectation) '(vector (unsigned-byte 8)))) nil)
+                        (escaped-input-octets (coerce (rest expectation) '(vector (unsigned-byte 8))))
+                        (when reference "Kitty’s reference encoding"))
                   (list "Terminal sends" nil "nothing")))
       (:utf8 (list "Terminal sends" (second expectation) nil))
       (:reports (list "Terminal sends" (format nil "~{~A~^, then ~}" (mapcar #'human-pattern (rest expectation))) nil))
@@ -449,7 +459,8 @@ requests them. Never complete a partial series with another recording."
 (defun guide-step-rows (step &optional (repeats 0))
   (case (first step)
     (:send (loop for form in (rest step)
-                 when (guide-shown-command-p form) collect (list "Program sends" (guide-sequence-text form) nil)))
+                 when (guide-shown-command-p form)
+                   collect (list "Program sends" (guide-sequence-text form) (guide-keyboard-command form))))
     (:input (let ((held (find :hold-on (rest step) :key (lambda (action) (and (eq :press (first action))
                                                                               (getf (cddr action) :event))))))
               (mapcan (lambda (action) (guide-step-rows action (if held 1 0))) (rest step))))
@@ -549,7 +560,7 @@ requests them. Never complete a partial series with another recording."
       (list :exchange (tidy-exchange rows (or (resolved-you-should-see resolved)
                                              (resolved-explain resolved) (compare-row-title resolved)))
             (inlines '(:strong "Illustration.")
-                     " Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.")))))
+                     " ESC stands for the escape byte (0x1B). Spaces separate the bytes.")))))
 
 (defun guide-pictures (catalog cards resolved library-directory)
   "Return a list of picture blocks and the text describing the correct result."

@@ -53,21 +53,24 @@
            (10 "A <- A covers this dot: row 24 inside the region is row 10")
            (15 "Correct answer:      row 6, column 2")
            (16 "Terminal answered:   row 6, column 2"))
-  :caption "Left-hand numbers mark screen rows and omit blank rows. Level 1 ignores DECSTR, keeping the rows 5-to-10 scrolling region and origin mode active so row 24 clamps onto screen row 10.")
+  :caption "The numbers on the left count from the top of the screen. The terminal counts from the top of the scrolling region, so it reports row 6 for screen row 10."
+  :see "Rows 5 to 10 still form a scrolling region after the soft reset. A jump to row 24 stops at the bottom of that region. The program writes A there and the cursor moves one column to the right.")
 
 (illustration "dec-vt220/rendering/decdld-loads-custom-glyph"
   :screen ((1 "Drawing a small downloaded hollow box")
            (6 "ASCII: !!!")
            (8 "Custom: ▯▯▯")
            (10 "Back to ASCII: !!!"))
-  :caption "Left-hand numbers mark screen rows and omit blank rows. Each sample transmits !!!, while row 8 designates the DECDLD soft font mapping exclamation marks to a 7-by-10 hollow rectangle.")
+  :caption "The program sends the same three exclamation marks on all three rows. Only row 8 uses the downloaded font."
+  :see "Three hollow boxes appear between two rows of exclamation marks. Each box starts as a pattern of seven dots across and ten dots high.")
 
 (illustration "dec-vt220/reset/decstr-turns-autowrap-off"
   :screen ((1 "A soft reset turns automatic wrapping off")
            (3 "Wrapping was on; after a soft reset ABCDE was written from column 77.")
            (5 "With wrapping off this row ends ABCE, at the far right ->                   ABCE")
            (6 ". <- this dot stays: E must not wrap onto this row"))
-  :caption "Left-hand numbers mark screen rows and omit blank rows. DECSTR disables auto-wrap, placing D in column 80 and overwriting column 80 with E.")
+  :caption "D and E both land in column 80. If wrapping were still on, E would replace the dot on row 6."
+  :see "The program writes ABCDE starting in column 77. Row 5 ends with ABCE and the dot at the start of the next row stays visible.")
 
 (illustration "dec-vt320/reports/decrpss-valid-flag-is-zero"
   :exchange (("Program sends" "ESC P $ q m ESC \\" "Queries the active SGR text rendition")
@@ -84,7 +87,8 @@
            (6 "Correct answer:      DECRQSS \"1,|\" answered \"1;3;4,|\"")
            (7 "Terminal answered:   DECRQSS \"1,|\" answered \"1;3;4,|\"")
            (9 (:yellow-on-blue "This line was written after the change and should be yellow on blue.")))
-  :caption "Left-hand numbers mark screen rows and omit blank rows. Exact yellow and blue shades follow the emulator's 16-colour palette.")
+  :caption "The two numbers after the first 1 select the text and background colours. The shades depend on the terminal’s palette."
+  :see "The terminal reports colour 3 for the letters and colour 4 for the background. The text on row 9 should appear in yellow on blue.")
 
 (illustration "dumb/output/auto-margin-wraps"
   :screen ((1 "A0123456789012345678901234567890123456789012345678901234567890123456789012345678")
@@ -101,18 +105,18 @@
 (illustration "telnet-nvt/negotiation/refuses-unsupported-option"
   :exchange (("Server sends" "FF FD 63" "IAC DO 99 asks the client to enable option 99")
              ("Client answers" "FF FC 63" "IAC WONT 99 declines the unsupported option"))
-  :caption "Octets appear in hexadecimal, where FF is IAC and 63 is decimal 99.")
+  :caption "The bytes are in hexadecimal. FF introduces a command. Both messages end in 63, the number for option 99.")
 
 (illustration "telnet-nvt/input/return-sends-nvt-newline"
-  :exchange (("Person types" nil "Characters, Return, then further characters")
-             ("Client sends" "text 0D 0A text" "Separates the two lines with the two-byte NVT CR LF newline"))
-  :caption "The carriage-return and line-feed octets appear in hexadecimal as 0D and 0A.")
+  :exchange (("Person types" nil "Some text, Return, then more text")
+             ("Client sends" "text 0D 0A text" "One press of Return sends two bytes"))
+  :caption "In hexadecimal, 0D is a carriage return and 0A is a line feed.")
 
 (illustration "telnet-nvt/input/doubles-iac-in-binary-data"
-  :exchange (("Client receives as input" "text FF text" "Input contains a single data byte 255")
-             ("Client sends" "text FF FF text" "Doubles FF on the wire so it travels as data")
-             ("Server reads" "text FF text" "Collapses the FF FF pair back into one byte 255"))
-  :caption "Octets appear in hexadecimal. A lone FF byte on the wire introduces a Telnet command.")
+  :exchange (("Client receives as input" "text FF text" "The input contains a single byte with value 255")
+             ("Client sends" "text FF FF text" "The client repeats that byte")
+             ("Server reads" "text FF text" "The server converts the pair back into one byte"))
+  :caption "FF is hexadecimal for 255. Telnet reserves that byte for commands, so it takes two copies to send it as data.")
 
 (illustration "kitty-keyboard-protocol/keyboard/detect-before-da1"
   :exchange (("Program sends" "ESC [ ? u" "Queries active kitty keyboard flags")
