@@ -371,6 +371,8 @@ Some keyboard shortcuts affect the terminal window itself. Alacritty opens searc
 
 The matrix planner gives selected tab, window, split and editor shortcuts two fresh launches each on the private X11 display. The terminal can start a small [helper](../scripts/e2e-shortcut.py) as its default program or editor. An editor launch must name that instance’s own configuration file. The helper never edits it. The controller checks the original key events, the new process and its separate foreground terminal, then waits for the helper to exit. The original program must still be running on its original terminal, with the original size and focus restored. It supplies the bytes for the comparison. A shortcut that consumes the key can therefore fail a test that expects input.
 
+In Ghostty, displaying the tab bar can resize the original terminal after the new program exits. The controller samples the terminal size for half a second and restarts that interval if the size changes. The original window, focus and cursor checks must still pass.
+
 On the private display, WezTerm’s Ctrl+Shift+M test also checks the original window immediately after the tap and again before cleanup. If the window disappears, moves or loses focus, the controller rejects the measurement. Shortcuts that close the test program remain blocked.
 
 Before continuing a session after a key press, the controller taps an unmodified `a` and checks that the application receives exactly byte 97. A search field or input method can intercept keys even when the terminal still answers cursor reports. The check is recorded separately from the test transcript. If it fails, the session stops and the batch must be rerun in smaller groups or isolated launches.

@@ -350,7 +350,7 @@
    :sha256 "d7d53e0289376d7c49e3cc9d40469a3e0389feed4001aaabb8cb293fa2aacf43"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph" "foot"))
   ("src/e2e/x11-input.lisp"
-   :sha256 "83ddf7fed9e538c58544373826453a1a4cafe37e1ba1aeab5a232c2ac7b5d3ab"
+   :sha256 "ebcc234a27c3fe0f91f48162db2eb3bea9bf04e1e586c70adc1cf369d1070265"
    :class :explicit :routes ("bell:9term" "bell:acme" "bitmap-cpu" "dump:bell-transcript" "dump:bell-typed" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "vt100:flat" "x11:static-union"))
   ("src/encoding.lisp"
    :sha256 "5cfb0d4c9c4d7473708d733ec0cf8781a88478f1b7a03a154a255d0ab175d225"
@@ -521,7 +521,7 @@
    :sha256 "261c417a4eed2f5f3437ad4b53795bec7c913e35b855d6107385fc17b1f817d4"
    :class :cadr-live-files-only :routes ("cadr:live_files"))
   ("tests/script-harnesses.sh"
-   :sha256 "cbe5b48131912a992bf19e59fb8b8eee2b71baa0044155e98fbf9c2c86762f9d"
+   :sha256 "c1f00dc1950184098362343912b4377634ee8c1b79e12607df28c622fecf602d"
    :class :cadr-live-files-only :routes ("cadr:live_files"))
   ("tests/serve-peer.py"
    :sha256 "c8f64eca5861d41ca010227e175718710025263ef4880fbaf8507e05d2296834"

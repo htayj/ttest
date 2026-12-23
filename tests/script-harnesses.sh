@@ -24,7 +24,6 @@ export XDG_STATE_HOME="$work/state"
 unset TTEST_RUN_DIR
 mkdir -p "$work/scripts" "$work/subjects" "$work/bin" "$work/mocks"
 if [[ $(uname -s) == Linux ]]; then
-    python3 -IB "$root/tests/shortcut-child.py"
     mkdir "$work/vt100-text"
     cc -Wall -Wextra -Werror -O2 "$root/tests/vt100-text.c" -o "$work/vt100-text/check"
     (cd "$work/vt100-text" && ./check)

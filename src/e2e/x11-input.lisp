@@ -835,6 +835,18 @@
            (tty-fd-dimensions fd))
       (sb-posix:close fd))))
 
+(defun e2e-wait-shortcut-size (original device size pause)
+  ;; Ghostty's tab bar can resize the original PTY *after* the new
+  ;; program exits. A single matching read can precede the first resize.
+  ;; Restart the interval on every change. PAUSE enforces the deadline
+  ;; of the whole shortcut, including process exit and focus recovery.
+  (loop with settled = nil
+        do (cond ((not (equal size (e2e-shortcut-tty-size original device)))
+                  (setf settled nil))
+                 ((not settled) (setf settled (deadline-after 1/2)))
+                 ((zerop (seconds-until settled)) (return t)))
+           (funcall pause)))
+
 (defun e2e-x11-verified-shortcut-tap (adapter context action window)
   (let* ((ack (e2e-x11-action adapter context action))
          (observation (getf ack :observed))
@@ -899,6 +911,8 @@
           (loop while (e2e-process-live-p child) do (pause))
           (unless (and (e2e-process-live-p original) (equal challenge (uiop:read-file-string finished)))
             (control-fail "Shortcut process did not finish normally"))
+          (when (eq adapter :ghostty)
+            (e2e-wait-shortcut-size original device size #'pause))
           (loop until (and (equal size (e2e-shortcut-tty-size original device))
                            (equal (list (e2e-x11-check-window context)) (e2e-x11-owned-windows context pid class)))
                 do (pause))
