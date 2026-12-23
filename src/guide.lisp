@@ -252,18 +252,17 @@ requests them. Never complete a partial series with another recording."
                    (list (number 7 6) (number 9 8))))))))))
 
 (defun guide-picture-block (item target poster alt caption directory)
-  (append (list :image target alt :caption caption
+  (append (list :image target alt :caption caption :enlarge t
                 :size (and directory
                            (picture-size (merge-pathnames (uiop:parse-unix-namestring (getf item :path)) directory))))
           (and (eq :gif (getf item :kind)) poster (list :poster poster))))
 
 (defun guide-capture-caption (item name &optional stand-in)
   (inlines (if (eq :svg (getf item :kind))
-               "Rendered from the recorded screen cells of "
-               "Captured from ")
+               "Drawn from screen cells recorded by "
+               (if stand-in "Passing demo with " "Passing demo on "))
            (list :strong name)
-           (and stand-in ", used here as the reference stand-in")
-           " on a passing test run."))
+           (if stand-in " as a stand-in." ".")))
 
 (defun guide-display-discrepancy-p (subject id)
   ;; Each declaration documents a VT100 cursor check that passes even

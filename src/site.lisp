@@ -80,7 +80,7 @@ body {
 a { color: var(--link); text-underline-offset: 0.15em; }
 a:visited { color: var(--link-visited); }
 
-a:focus-visible, summary:focus-visible, .table-wrap:focus-visible {
+a:focus-visible, summary:focus-visible, .table-wrap:focus-visible, .capture-frame:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
   border-radius: 2px;
@@ -510,6 +510,31 @@ img {
 }
 
 figcaption { margin-top: 0.35rem; color: var(--muted); font-size: 0.9rem; font-style: italic; }
+.capture figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0 0 0.35rem;
+}
+.capture label { display: none; }
+@media screen {
+  @supports selector(figure:has(input:checked)) {
+    .capture label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 2rem;
+      color: var(--fg);
+      cursor: pointer;
+      font-style: normal;
+    }
+    .capture input { margin: 0; width: 1rem; height: 1rem; cursor: pointer; }
+    .capture :is(input, .capture-frame) { scroll-margin-top: 7rem; }
+    .capture:has(input:checked) .capture-frame { overflow-x: auto; }
+    .capture:has(input:checked) img { max-width: none; min-width: 60rem; }
+  }
+}
 
 details {
   margin: 1rem 0;

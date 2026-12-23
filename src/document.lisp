@@ -259,8 +259,8 @@
                          do (terpri stream) (start-table)
                        do (write-string (markdown-table-row row resolver) stream)))))))
         (:image
-         (destructuring-bind (target alt &key caption poster size) arguments
-           (declare (ignore poster size))
+         (destructuring-bind (target alt &key caption poster size enlarge) arguments
+           (declare (ignore poster size enlarge))
            (format nil "![~A](~A)~%~@[~%*~A*~%~]"
                    (markdown-text alt) (funcall resolver target)
                    (and caption (text caption)))))
@@ -482,6 +482,33 @@
         (inlines (list :code bytes) " " (list :span '(:class "meaning") meaning))
         (inlines (and bytes (list :code bytes)) (and bytes meaning ". ") meaning))))
 
+(defun render-html-image (resolver target alt &key caption poster size enlarge)
+  (let ((source (html-escape (funcall resolver target)))
+        (label (html-escape alt))
+        (description (and caption (render-html-inlines caption resolver))))
+    (with-output-to-string (stream)
+      (flet ((image (url &optional class)
+               (format stream "<img~@[ class=\"~A\"~] src=\"~A\" alt=\"~A\"~@[ width=\"~D\"~]~@[ height=\"~D\"~] loading=\"lazy\">"
+                       class url label (first size) (second size))))
+        ;; Keep the control above the frame so enlarging a capture leaves the
+        ;; switch in place. Only the frame scrolls, even in a long guide.
+        (if enlarge
+            (format stream "<figure class=\"capture\"><figcaption>~@[<span>~A</span>~]<label><input type=\"checkbox\"> Enlarge image</label></figcaption><div class=\"capture-frame\">"
+                    description)
+            (write-string "<figure>" stream))
+        (if poster
+            (progn
+              (image source "motion")
+              (image (html-escape (funcall resolver poster)) "motion-poster")
+              (write-string "<details class=\"motion-play\"><summary>Play the animation</summary>" stream)
+              (image source)
+              (write-string "</details>" stream))
+            (image source))
+        (if enlarge
+            (write-string "</div>" stream)
+            (when description (format stream "<figcaption>~A</figcaption>" description)))
+        (format stream "</figure>~%")))))
+
 (defun render-html-block (block resolver)
   (destructuring-bind (kind &rest arguments) block
     (flet ((text (content) (render-html-inlines content resolver)))
@@ -505,17 +532,7 @@
          (destructuring-bind (header rows &key align class row-headers repeat-header) arguments
            (declare (ignore repeat-header))
            (render-html-table header rows align resolver :class class :row-headers row-headers)))
-        (:image
-         (destructuring-bind (target alt &key caption poster size) arguments
-           (let ((source (html-escape (funcall resolver target)))
-                 (size (format nil "~@[ width=\"~D\"~]~@[ height=\"~D\"~]" (first size) (second size))))
-             (if poster
-                 (format nil "<figure><img class=\"motion\" src=\"~A\" alt=\"~A\"~A loading=\"lazy\"><img class=\"motion-poster\" src=\"~A\" alt=\"~A\"~A loading=\"lazy\"><details class=\"motion-play\"><summary>Play the animation</summary><img src=\"~A\" alt=\"~A\"~A loading=\"lazy\"></details>~@[<figcaption>~A</figcaption>~]</figure>~%"
-                         source (html-escape alt) size (html-escape (funcall resolver poster)) (html-escape alt) size
-                         source (html-escape alt) size
-                         (and caption (text caption)))
-                 (format nil "<figure><img src=\"~A\" alt=\"~A\"~A loading=\"lazy\">~@[<figcaption>~A</figcaption>~]</figure>~%"
-                         source (html-escape alt) size (and caption (text caption)))))))
+        (:image (apply #'render-html-image resolver arguments))
         (:video
          (destructuring-bind (target label) arguments
            (format nil "<figure><video controls preload=\"metadata\" src=\"~A\" aria-label=\"~A\"></video><figcaption>~A</figcaption></figure>~%"
