@@ -224,6 +224,14 @@
 
 (define-test guide-animations-load-lazily
   :parent "guide"
+  (with-results-directory (root)
+    (let ((file (merge-pathnames "frame.svg" root)))
+      (t::write-text-file file "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"816\" height=\"496\"></svg>")
+      (is equal '(816 496) (t::picture-size file))
+      (t::write-text-file file "<svg width=\"100%\" height=\"496\"></svg>")
+      (false (t::picture-size file))
+      (t::write-text-file file "<svg height=\"42\"><rect width=\"500\"/></svg>")
+      (false (t::picture-size file))))
   (let ((html (t::render-html-block '(:image "a.gif" "blink" :poster "a.png" :size (640 384)) #'identity)))
     (is = 3 (site-count-substrings "loading=\"lazy\"" html))
     (is = 3 (site-count-substrings "width=\"640\" height=\"384\"" html))))

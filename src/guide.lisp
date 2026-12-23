@@ -221,18 +221,33 @@ requests them. Never complete a partial series with another recording."
                unless item return nil
                collect item))))
 
+(defun grid-svg-size (header)
+  ;; WRITE-GRID-SVG writes both pixel dimensions on the opening tag.
+  ;; Ignore other formats, including lengths expressed as percentages.
+  (let ((end (or (position #\> header) (length header))))
+    (flet ((dimension (key)
+             (let* ((at (search key header :end2 end))
+                    (start (and at (+ at (length key))))
+                    (stop (and start (position #\" header :start start :end end))))
+               (when (and stop (< start stop) (every #'digit-char-p (subseq header start stop)))
+                 (parse-integer header :start start :end stop)))))
+      (let ((width (dimension " width=\"")) (height (dimension " height=\"")))
+        (when (and (plusp (or width 0)) (plusp (or height 0))) (list width height))))))
+
 ;; The size keeps the page from moving under a deep link while pictures load.
 (defun picture-size (path)
   (let ((path (and path (probe-file path))))
     (when path
       (with-open-file (stream path :element-type '(unsigned-byte 8))
-        (let* ((head (make-array 24 :element-type '(unsigned-byte 8) :initial-element 0))
+        (let* ((head (make-array 128 :element-type '(unsigned-byte 8) :initial-element 0))
                (length (read-sequence head stream)))
           (flet ((starts (&rest octets) (equalp octets (coerce (subseq head 0 (length octets)) 'list)))
                  (number (&rest indexes) (reduce (lambda (sum index) (+ (* 256 sum) (aref head index)))
                                                  indexes :initial-value 0)))
-            (cond ((and (= length 24) (starts 137 80 78 71 13 10 26 10))
+            (cond ((and (>= length 24) (starts 137 80 78 71 13 10 26 10))
                    (list (number 16 17 18 19) (number 20 21 22 23)))
+                  ((starts 60 115 118 103 32)
+                   (grid-svg-size (map 'string #'code-char (subseq head 0 length))))
                   ((and (>= length 10) (starts 71 73 70 56))
                    (list (number 7 6) (number 9 8))))))))))
 
