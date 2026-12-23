@@ -44,7 +44,11 @@
   (format nil "0~{;~D~}" (loop for n in '(1 4 7 5) for i from 0 when (logbitp i mask) collect n)))
 
 (defun style-chart-index (mask letter)
-  (+ (* 80 (+ 19 (floor mask 4))) (* 18 (mod mask 4)) (* 2 letter)))
+  ;; Erase can leave reverse video all the way to the bottom. Keep its
+  ;; controls above the stimulus so cleanup never touches that area.
+  (if *reverse-erase-rows*
+      (+ (* 80 (floor mask 8)) (* 7 (mod mask 8)) (* 2 letter))
+      (+ (* 80 (+ 19 (floor mask 4))) (* 18 (mod mask 4)) (* 2 letter))))
 
 (defun style-chart-letters (grid positions)
   ;; The fixed W control is present even if the only requested character
@@ -58,27 +62,38 @@
     (nreverse letters)))
 
 (defun style-chart-row (letters)
-  (string-right-trim " " (format nil "~4{~18A~}" (make-list 4 :initial-element (format nil "~{~A ~}" letters)))))
+  (let ((group (format nil "~{~A ~}" letters)))
+    (string-right-trim " " (if *reverse-erase-rows*
+                               (format nil "~8{~7A~}" (make-list 8 :initial-element group))
+                               (format nil "~4{~18A~}" (make-list 4 :initial-element group))))))
 
 (defun check-style-chart-text (before after &optional letters nonce adapter)
   (loop for row from 1 to 24
         for original = (grid-row-text before row)
-        for expected = (cond ((< row 20) original)
+        for spare = (if *reverse-erase-rows* (<= row 2) (>= row 20))
+        for expected = (cond ((not spare) original)
                              ((not letters) "")
+                             ((and *reverse-erase-rows* (= row 1))
+                              (format nil "~60A~A" (style-chart-row letters) nonce))
+                             (*reverse-erase-rows* (if (= (chart-mask-count adapter) 16)
+                                                      (style-chart-row letters) ""))
                              ((= row 24) nonce)
                              ((>= row (+ 20 (floor (chart-mask-count adapter) 4))) "")
                              (t (style-chart-row letters)))
-        unless (and (or (< row 20) (equal original ""))
+        unless (and (or (not spare) (equal original ""))
                     (equal expected (grid-row-text after row)))
           do (grid-readback-fail "unexpected text on row ~D during the style check" row)))
 
 (defun draw-style-chart (session letters marker adapter)
   (dotimes (mask (chart-mask-count adapter))
-    (session-send session (list :csi (format nil "~D;~D" (+ 20 (floor mask 4)) (1+ (* 18 (mod mask 4)))) #\H))
+    (multiple-value-bind (row col) (floor (style-chart-index mask 0) 80)
+      (session-send session (list :csi (format nil "~D;~D" (1+ row) (1+ col)) #\H)))
     (dolist (letter letters)
       (session-send session (list :csi (chart-style-code mask) #\m) (list :text letter)
                     '(:csi "0" #\m) '(:text " "))))
-  (session-send session '(:csi "24;1" #\H) (list :text marker) '(:csi "24;24" #\H)))
+  (if *reverse-erase-rows*
+      (session-send session '(:csi "1;61" #\H) (list :text marker) '(:csi "2;79" #\H))
+      (session-send session '(:csi "24;1" #\H) (list :text marker) '(:csi "24;24" #\H))))
 
 (defun style-chart-tile (frame index &optional adapter)
   (pixel-image-rgba
@@ -239,8 +254,11 @@
                         printed))
          (letters (append (style-chart-letters original printed) (when *reverse-erase-rows* '(" "))))
          (nonce (print-nonce)))
-    ;; Erase leaves the cursor on a target. The controls park it at
-    ;; (24,24) during both observations and the saved image must return.
+    ;; Erase leaves the cursor on a target. Both observations take
+    ;; place with the cursor parked next to the controls.
+    (when (and *reverse-erase-rows*
+               (or (> (length letters) 3) (some (lambda (pos) (< (first pos) 3)) positions)))
+      (grid-readback-fail "insufficient room for the erase controls"))
     (when (and (not *reverse-erase-rows*) (member cursor positions :test #'equal))
       (grid-readback-fail "the cursor covers a requested style cell"))
     (check-style-chart-text original original)
@@ -254,12 +272,15 @@
              ;; temporarily so both blink states are distinguishable.
              (when foot (session-send session '(:osc "11;#676767")))
              (draw-style-chart session letters nonce adapter)
-             (unless (equal '(24 24) (multiple-value-list (session-cpr session)))
+             (unless (equal (if *reverse-erase-rows* '(2 79) '(24 24)) (multiple-value-list (session-cpr session)))
                (grid-readback-fail "cursor missed the end of the style controls"))
              (check-style-chart-text original (native-text-dump session :style-chart nonce) letters nonce adapter)
              (multiple-value-bind (bright dim) (chart-phases view adapter)
                (setf decoded (decode-style-grid adapter original positions letters bright dim))))
-        (session-send session '(:csi "0" #\m) '(:csi "20;1" #\H) '(:csi "0" #\J))
+        (if *reverse-erase-rows*
+            (session-send session '(:csi "0" #\m) '(:csi "1;1" #\H) '(:csi "2" #\K)
+                          '(:csi "2;1" #\H) '(:csi "2" #\K))
+            (session-send session '(:csi "0" #\m) '(:csi "20;1" #\H) '(:csi "0" #\J)))
         (when foot (session-send session '(:osc "111")))
         (session-send session '(:esc "8")))
       (unless (equal cursor (multiple-value-list (session-cpr session)))

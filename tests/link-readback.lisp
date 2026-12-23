@@ -2324,9 +2324,17 @@
     (fail (t::style-chart-letters blank '((1 1))) t::grid-readback-error)))
 
 (define-test chart-reverse-spaces :parent runner
+  (let ((t::*reverse-erase-rows* '(3 4)))
+    (is = 0 (t::style-chart-index 0 0))
+    (is = 53 (t::style-chart-index 7 2))
+    (is = 80 (t::style-chart-index 8 0))
+    (is = 133 (t::style-chart-index 15 2))
+    (is equal "W B    W B    W B    W B    W B    W B    W B    W B"
+        (t::style-chart-row '("W" "B" " "))))
   (dolist (adapter '(:st :foot :rio))
     (destructuring-bind (w h) (t::chart-cell-size adapter)
-      (let* ((bg (if (eq adapter :foot) 103 0)) (fg (if (eq adapter :st) 229 255))
+      (let* ((t::*reverse-erase-rows* '(3 4))
+             (bg (if (eq adapter :foot) 103 0)) (fg (if (eq adapter :st) 229 255))
              (a (t::solid-pixel-image (* 80 w) (* 24 h) (list bg bg bg 255)))
              (b (t::solid-pixel-image (* 80 w) (* 24 h) (list bg bg bg 255)))
              (plain (t::style-chart-index 0 2)) (reverse (t::style-chart-index 4 2)))
