@@ -349,6 +349,8 @@
                   ./flake.nix
                   ./flake.lock
                   ./nix/common-term-engine-child.lisp
+                  # The VT100 cursor check verifies the recorded glyph profile.
+                  ./nix/terminal-simulator-flat.shader
                   (fileset.maybeMissing ./goldens)
                   (fileset.maybeMissing ./README.md)
                   (fileset.maybeMissing ./results)
@@ -420,6 +422,7 @@
                   ./flake.nix
                   ./flake.lock
                   ./nix/common-term-engine-child.lisp
+                  ./nix/terminal-simulator-flat.shader
                   (fileset.maybeMissing ./goldens)
                   ./scripts/check-site.sh
                   (fileset.maybeMissing ./results)
