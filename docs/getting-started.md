@@ -382,6 +382,10 @@ The mode 2048 notification test asks for a mode report before it resizes the win
 
 For glyph tests the planner requests the calibrated capture profile where available. Some terminals can receive the complete drawing sequence but lack an approved raster comparison. Those tests can be exercised and still have an unobservable result. The run count measures execution. It does not establish that the picture was correct.
 
+The VT100 simulator and its host both use Ctrl+S and Ctrl+Q to pause and resume serial traffic. For an isolated keyboard test the runner temporarily disables the host’s stop and start characters. It checks the settings before and after each tap. The tap must reach the focused window and the actual input must include DC3 (19) or DC1 (17). A missing control byte leaves the comparison inconclusive.
+
+After a Ctrl+S measurement, cleanup sends Ctrl+Q to the same window and checks for a separate DC1. This byte never enters the comparison. The runner restores and verifies the original settings even when the test fails. The normal delivery and reset checks still apply.
+
 Some keyboard shortcuts affect the terminal window itself. Alacritty opens search on Ctrl+Shift+F and changes font size on Ctrl+=. WezTerm opens Quick Select on Ctrl+Shift+Space. The controller leaves these bindings in effect during each test. During cleanup it dismisses local overlays or resets the font and verifies the original geometry.
 
 The matrix planner gives selected tab, window, split and editor shortcuts two fresh launches each on the private X11 display. The terminal can start a small [helper](../scripts/e2e-shortcut.py) as its default program or editor. An editor launch must name that instance’s own configuration file. The helper never edits it. The controller checks the original key events, the new process and its separate foreground terminal, then waits for the helper to exit. The original program must still be running on its original terminal, with the original size and focus restored. It supplies the bytes for the comparison. A shortcut that consumes the key can therefore fail a test that expects input.

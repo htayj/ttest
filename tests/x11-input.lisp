@@ -324,7 +324,7 @@
                (is eq :ok (getf (t::e2e-action :vt100 nil (list :kind :press :key key :mods mods :event :tap))
                                 :status)))
       (loop for (key mods) in '((:f7 nil) (:f9 nil) (:f11 nil) (:f11 (:control)) (:scroll-lock nil)
-                                (:media-reverse nil) (:a (:hyper)) (:s (:control :shift)) (:q (:control)))
+                                (:media-reverse nil) (:a (:hyper)) (:s (:control :super)))
             do (false (t::e2e-extended-key-mapped-p :vt100 key mods))
                (is eq :unavailable
                    (getf (t::e2e-action :vt100 nil (list :kind :press :key key :mods mods)) :status)))
@@ -343,6 +343,33 @@
           (nreverse taps)))
     (false t::*e2e-x11-tap-hold-ms*)
     (false t::*e2e-x11-modifier-settle-ms*))
+  (let ((context (t::make-e2e-context :x11-case-stimuli '((:q (:control) nil) (:s (:control :alt) nil)))))
+    (with-test-function (t::e2e-x11-action
+                         (lambda (adapter context action)
+                           (declare (ignore adapter context action)) '(:status :ok)))
+      (dolist (action '((:kind :press :key :q :mods (:control) :event :tap)
+                        (:kind :press :key :s :mods (:control :alt) :event :tap)))
+        (is eq :ok (getf (t::e2e-action :vt100 context action) :status))
+        (is eq :unavailable (getf (t::e2e-action :vt100 nil action) :status))
+        (dolist (change '((:event :down) (:mods (:control :shift)) (:locks (:caps-lock))))
+          (is eq :unavailable (getf (t::e2e-action :vt100 context (append change action)) :status)))))
+    (let ((releases nil))
+      (with-test-function (t::e2e-x11-action
+                           (lambda (adapter context action)
+                             (declare (ignore adapter context action)) '(:status :ok)))
+        (with-test-function (t::e2e-x11-call-with-preserved-locks
+                             (lambda (context thunk) (declare (ignore context)) (funcall thunk)))
+          (with-test-function (t::e2e-x11-perform-action
+                               (lambda (adapter context action)
+                                 (declare (ignore adapter context))
+                                 (push action releases) '(:status :ok)))
+            ;; The last accepted tap was Ctrl+Alt+S. Even if the input
+            ;; comparison failed, only its first cleanup may resume it.
+            (t::e2e-action :vt100 context '(:kind :release-all))
+            (t::e2e-action :vt100 context '(:kind :finish-input))
+            (is equal '((:kind :press :key :q :mods (:control) :event :tap)) releases)))))
+    (is eq :serial-flow-control
+        (t::e2e-adapter-isolation :vt100 (t::make-ttest-case :steps '((:input (:press :q :mods (:control))))))))
   (is equal '("f9")
       (mapcar (lambda (problem) (getf problem :case))
               (t::e2e-key-stimulus-problems :vt100

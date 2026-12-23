@@ -1522,6 +1522,7 @@
 (defvar *record-row-checks* nil)
 (defvar *kitty-tap-origin* nil)
 (defvar *kitty-tap-terminfo* nil)
+(defvar *vt100-flow-taps* nil)
 
 (defun input-step-action (step)
   (destructuring-bind (kind &rest arguments) step
@@ -1649,7 +1650,24 @@
     (unless count (control-fail "Escape expectation without an observed physical hold"))
     (escape-hold-expectation (second expectation) count)))
 
+(defun vt100-single-flow-tap (steps)
+  (when (and (= 2 (length steps)) (eq :press (caar steps)))
+    (let* ((action (input-step-action (first steps))) (key (getf action :key)) (mods (getf action :mods)))
+      (when (equal (second steps) (list :expect-input (list :kitty-tap key 0 mods)))
+        (vt100-flow-tap-byte action)))))
+
 (defun perform-input-block (session steps env)
+  (let ((transport (session-transport session)))
+    (when (and (typep transport 'tty-transport) (tty-transport-flow-control transport)
+               (loop for (kind key . options) in steps
+                     thereis (and (eq kind :press) (vt100-flow-key-p key (getf options :mods)))))
+      (let ((byte (and *vt100-flow-taps* *record-row-checks* (vt100-single-flow-tap steps))))
+        (unless byte
+          (let ((reason "The VT100 serial line reserves Ctrl+S and Ctrl+Q for flow control"))
+            (return-from perform-input-block
+              (values :unobservable (list :input :outcome :unobservable :reason reason) (list :input) reason 1))))
+        (return-from perform-input-block
+          (call-with-vt100-flow-tap session byte (lambda () (perform-measured-input-block session steps env)))))))
   (let ((*press-only-observation*
           (if (or (eq :requires-x-release *press-only-observation*)
                   (and (eq :press *press-only-observation*) (some #'press-only-release-step-p steps)))
@@ -4381,6 +4399,15 @@
                                               (eq :osc8 (fifth *selected-text-observer*)))
                                           (selected-link-stimulus (first (resolved-tests entry)) session)))
            (*kitty-tap-terminfo* (getf e2e :terminfo))
+           (*vt100-flow-taps*
+             (and (session-controller session) (not initial-probe) (not max-level)
+                  (not *delivery-mutation*) (isolated-vt100-p subject-id environment semantic-config e2e)
+                  (member (behaviour-id behaviour)
+                          '("kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map"
+                            "kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix") :test #'equal)
+                  (let ((flags (getf semantic-config :terminal-flags)))
+                    (and (eq :tty-ixon (getf flags :flow-control))
+                         (equal "1" (getf flags :vt100-xonxoff)) (eql 9600 (getf flags :line-rate))))))
            (*press-only-observation*
              (press-only-observation semantic-config (behaviour-id behaviour)
                                      (and (eq :core-press-only (getf (getf semantic-config :input-policy) :key-selection))

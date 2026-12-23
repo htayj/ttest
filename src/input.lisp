@@ -246,6 +246,56 @@
         ack)
     (error (condition) (setf (input-transaction-failure transaction) :error) (error condition))))
 
+(defun vt100-flow-key-p (key modifiers)
+  (and (member key '(:q :s)) (member :control modifiers)))
+
+(defun vt100-flow-tap-byte (action)
+  (when (and (eq :press (getf action :kind)) (eq :tap (getf action :event))
+             (null (getf action :locks))
+             (member (getf action :mods) '((:control) (:control :alt) (:control :shift)) :test #'equal))
+    (case (getf action :key) (:q #x11) (:s #x13))))
+
+(defvar *vt100-flow-byte* nil)
+(defparameter *vt100-resume-action* '(:kind :press :key :q :mods (:control) :event :tap))
+
+(defun call-with-vt100-flow-tap (session byte measure)
+  ;; common/pty.c checks the slave's VSTART and VSTOP three times per
+  ;; simulated second. Disable both while the host is quiet. IXON stays
+  ;; set, so restoring the original characters also restores throttling.
+  ;; A delay is not proof that the simulator noticed. Require the actual
+  ;; DC1 or DC3 on the wire before accepting a comparison.
+  (let* ((fd (tty-open-fd (session-transport session)))
+         (saved (sb-posix:tcgetattr fd))
+         (raw (sb-posix:tcgetattr fd))
+         (chars (sb-posix:termios-cc raw)))
+    (flet ((check (stage expected)
+             (let* ((current (sb-posix:tcgetattr fd)) (cc (sb-posix:termios-cc current)))
+               (unless (and (logtest sb-posix:ixon (sb-posix:termios-iflag current))
+                            (not (logtest (logior sb-posix:icanon sb-posix:echo sb-posix:isig)
+                                          (sb-posix:termios-lflag current)))
+                            (= (sb-posix:termios-iflag current) (sb-posix:termios-iflag saved))
+                            (= (sb-posix:termios-lflag current) (sb-posix:termios-lflag saved))
+                            (equalp cc (sb-posix:termios-cc expected)))
+                 (control-fail "Unexpected VT100 tty settings at ~A" stage))
+               (session-observe-io session :control :data
+                                   (list :vt100-flow stage :ixon t :vstart (aref cc sb-posix:vstart)
+                                         :vstop (aref cc sb-posix:vstop)) nil))))
+      (unless (and (= #x11 (aref chars sb-posix:vstart)) (= #x13 (aref chars sb-posix:vstop)))
+        (control-fail "VT100 input did not start with XON/XOFF enabled"))
+      (check :before saved)
+      (setf (aref chars sb-posix:vstart) 0 (aref chars sb-posix:vstop) 0
+            (sb-posix:termios-cc raw) chars)
+      (unwind-protect
+           (progn
+             (sb-posix:tcsetattr fd sb-posix:tcsanow raw)
+             (sleep 1)
+             (check :tap raw)
+             (multiple-value-prog1 (let ((*vt100-flow-byte* byte)) (funcall measure))
+               (check :after raw)))
+        (sb-posix:tcsetattr fd sb-posix:tcsanow saved)
+        (sleep 0.7)
+        (check :restored saved)))))
+
 (defvar *kitty-reset-input* nil)
 
 (defun kitty-reset-action-p (action)
@@ -310,16 +360,40 @@
          (pixels (input-measured-pixels session))
          (missing-pixels (and (eq (first expectation) :resize-report)
                              (eq (getf (cdddr expectation) :pixels) :measured) (null pixels)))
+         (missing-flow (and *vt100-flow-byte* (not (find *vt100-flow-byte* actual))))
          (outcome (or (input-transaction-failure transaction)
-                      (cond ((or missing-pixels (null expectation)) :unobservable)
+                      (cond ((or missing-flow missing-pixels (null expectation)) :unobservable)
                             ((match-input expectation actual :pixels pixels) :pass)
                             (t :fail)))))
     (declare (ignore reconciled))
     (setf (fill-pointer (input-transaction-buffer transaction)) 0
           (input-transaction-max-bytes transaction) 65536)
     (when (eq outcome :fail) (setf (input-transaction-failure transaction) :fail))
-    (list :outcome outcome :expected expectation :actual actual
-          :actions (reverse (input-transaction-actions transaction)) :timeout-ms timeout-ms :quiet-ms quiet-ms)))
+    (append (list :outcome outcome :expected expectation :actual actual
+                  :actions (reverse (input-transaction-actions transaction)) :timeout-ms timeout-ms :quiet-ms quiet-ms)
+            (when missing-flow
+              (list :reason "The serial input did not confirm delivery of the flow control byte")))))
+
+(defun vt100-resume-p (transaction)
+  (and (eql #x13 *vt100-flow-byte*)
+       (session-controller (input-transaction-session transaction))
+       (let ((tap (first (input-transaction-actions transaction))))
+         (and (eq :ok (getf (getf tap :ack) :status))
+              (eql #x13 (vt100-flow-tap-byte (getf tap :action)))))))
+
+(defun check-vt100-resume (transaction ack)
+  ;; The comparison is closed and its bytes have been consumed. Require
+  ;; a separately delivered Ctrl+Q and only its DC1 in the cleanup buffer.
+  (let* ((session (input-transaction-session transaction))
+         (actual (copy-seq (input-transaction-buffer transaction)))
+         (observed (getf ack :observed)))
+    (session-observe-io session :control :data
+                        (list :vt100-flow :resume :action *vt100-resume-action* :ack ack :actual actual) t)
+    (unless (and (eq :ok (getf ack :status)) (eq t (getf observed :focus))
+                 (equal "q" (getf (getf observed :stimulus) :action-key))
+                 (eq t (getf (getf observed :delivery) :proved)) (equalp #(17) actual))
+      (control-fail "Could not verify Ctrl+Q after the VT100 Ctrl+S tap"))
+    (setf (fill-pointer (input-transaction-buffer transaction)) 0)))
 
 (defun session-input-end (transaction)
   (when (input-transaction-ended-p transaction)
@@ -333,14 +407,16 @@
                (setf (input-transaction-cleaning-p transaction) t (input-transaction-max-bytes transaction) 65536)
                (when (and (input-transaction-holds transaction) (not (input-transaction-failure transaction)))
                  (setf leaked t reason "Held input escaped the block"))
-               (let ((ack (input-dispatch transaction
-                                          (list :kind (if (or leaked (input-transaction-holds transaction)
-                                                             (member (input-transaction-failure transaction) '(:fail :error)))
-                                                          :release-all :finish-input)))))
+               (let* ((resume (vt100-resume-p transaction))
+                      (ack (input-dispatch transaction
+                                           (list :kind (if (or leaked (input-transaction-holds transaction)
+                                                              (member (input-transaction-failure transaction) '(:fail :error)))
+                                                           :release-all :finish-input)))))
                  (unless (eq (getf ack :status) :ok)
-                   (setf leaked t reason (or (getf ack :reason) "Input cleanup unavailable"))))
-               (setf (input-transaction-last-activity transaction) (get-internal-real-time))
-               (input-collect-quiet transaction 1000 100)
+                   (setf leaked t reason (or (getf ack :reason) "Input cleanup unavailable")))
+                 (setf (input-transaction-last-activity transaction) (get-internal-real-time))
+                 (input-collect-quiet transaction 1000 (if resume 300 100))
+                 (when resume (check-vt100-resume transaction ack)))
                (when (plusp (length (input-transaction-buffer transaction)))
                  (setf leaked t reason (or reason "Late input arrived after the final segment")))
                (unless leaked

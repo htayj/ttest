@@ -1301,6 +1301,7 @@
          (result (pinned-run-result run (list :id id :behaviour (behaviour-id behaviour)
                                               :source-hash (e2e-case-source-hash (make-resolved :behaviour behaviour) case)))))
     (when (and result (eq :fail (result-conformance-outcome result)) (not (assumption-note-p (result-note result)))
+               (or (not (equal (run-subject run) "terminal-simulator-vt100")) (vt100-flow-evidence-p result))
                (not (result-leaked result)) (<= (result-conformance-tier result) 2))
       (let ((events (row-input-events result)) (ordinal 0) (samples nil))
         (loop for step in (row-input-plan case)

@@ -340,6 +340,8 @@
                      "input injection is unavailable" "the client has no controlled input route"
                      "the client's terminal settings could not be read"
                      "the client's terminal settings changed during input"
+                     "The serial input did not confirm delivery of the flow control byte"
+                     "The VT100 serial line reserves Ctrl+S and Ctrl+Q for flow control"
                      "the marked terminal input route cannot deliver this stimulus"
                      "the client's terminal passes Return as a bare carriage return, so no independent newline mapping exists"
                      "the client's terminal does not pass 8-bit input unchanged") :test #'equal)

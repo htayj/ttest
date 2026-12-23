@@ -2,6 +2,57 @@
 
 (define-test row-coverage)
 
+(define-test (row-coverage serial-control-receipts)
+  (let ((valid '((:vt100-flow :before :ixon t :vstart 17 :vstop 19)
+                 (:vt100-flow :tap :ixon t :vstart 0 :vstop 0)
+                 (:action (:kind :press :key :q :mods (:control) :event :tap))
+                 (:row-check (:kitty-tap :q 0 (:control)) :actual #(17))
+                 (:vt100-flow :after :ixon t :vstart 0 :vstop 0)
+                 (:vt100-flow :restored :ixon t :vstart 17 :vstop 19))))
+    (flet ((confirmed (items)
+             (t::vt100-flow-evidence-p
+              (t::make-result :io (loop for item in items collect (list :direction :control :data item))))))
+      (true (confirmed valid))
+      (true (confirmed '((:action (:kind :press :key :q :mods (:shift) :event :tap)))))
+      (false (confirmed (subseq valid 2 4)))
+      (false (confirmed (butlast valid)))
+      (false (confirmed (append (subseq valid 0 3)
+                                '((:row-check (:kitty-tap :q 0 (:control)) :actual #()))
+                                (nthcdr 4 valid))))
+      (false (confirmed (substitute '(:vt100-flow :tap :ixon nil :vstart 0 :vstop 0)
+                                    (second valid) valid :test #'equal)))))
+  (let* ((tap '(:action (:kind :press :key :s :mods (:control) :event :tap)
+                :ack (:observed (:stimulus (:instance "i" :ordinal 3) :delivery (:window 9)))))
+         (ack '(:status :ok
+                :observed (:focus t
+                           :stimulus (:instance "i" :ordinal 3 :action-key "q"
+                                      :keys (("control" "control-left" 37) ("key" "q" 24))
+                                      :events ((37 1) (24 1) (24 0) (37 0)))
+                           :delivery (:window 9 :proved t :complete t :unexpected 0
+                                      :events ((37 1 101 1 0 0) (24 1 102 1 4 0) (24 0 103 1 4 0) (37 0 104 1 4 0))
+                                      :deliveries ((0 9 9 0 0 0 101) (1 9 9 4 0 0 102)
+                                                   (2 9 9 4 0 0 103) (3 9 9 4 0 0 104))))))
+         (proof (list :vt100-flow :resume :action t::*vt100-resume-action* :ack ack :actual #(17))))
+    (flet ((complete (resume &optional (cleanup t))
+             (let ((items (list '(:vt100-flow :before :ixon t :vstart 17 :vstop 19)
+                                '(:vt100-flow :tap :ixon t :vstart 0 :vstop 0)
+                                tap '(:row-check (:kitty-tap :s 0 (:control)) :actual #(19))
+                                resume '(:vt100-flow :after :ixon t :vstart 0 :vstop 0)
+                                '(:vt100-flow :restored :ixon t :vstart 17 :vstop 19))))
+               (t::vt100-flow-evidence-p
+                (t::make-result :io (loop for item in items when item
+                                         collect (list :direction :control :data item
+                                                       :cleanup (and cleanup (eq item resume)))))))))
+      (true (complete proof))
+      (false (complete proof nil))
+      (false (complete nil))
+      (false (complete (substitute #(17 17) #(17) proof :test #'equalp)))
+      (false (complete (subst "other" "i" proof :test #'equal)))
+      (false (complete (subst 4 3 proof)))
+      (false (complete (subst 8 9 proof)))
+      (false (complete (subst nil :action-key proof)))
+      (false (complete (subst "s" "q" proof :test #'equal))))))
+
 (define-test (row-coverage disjoint-rows-require-compatible-repeats)
   (let ((id "a/keys/family"))
     (flet ((source (name test &key (policy "same") (matched t) (paired t) (proved t))

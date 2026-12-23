@@ -290,7 +290,7 @@
    :sha256 "110cd93e89a291398070ed04ae4830532a40cdef309a9919f1163ebc891f9983"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/adapters/vt100.lisp"
-   :sha256 "3308112142ad325e117f6cc140e93082d474f9ccb79d0caae7f057bad7d687d2"
+   :sha256 "28428098f71dc7dc9cbbb858d230c864fa51892c4580268ecdc9b9273d6c30d7"
    :class :explicit :routes ("dump:m4-glyph" "vt100:flat"))
   ("src/e2e/adapters/wezterm.lisp"
    :sha256 "f063c7ad9b5d793e1e0e0a01ed7c1db2f96fdbbc0bb0aeca7900ad664f84d803"
@@ -362,7 +362,7 @@
    :sha256 "18ea9d7ce2b7a3414db5ea5f6b10f5671826dd31c703488d395e8357c4084e94"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/input.lisp"
-   :sha256 "5f33ebe7305343e51d40098abdc08404bd18b183535bacbe8217fd67e7cb127d"
+   :sha256 "b0b22667b2f4b70224e981424e84bc1076741186aebcb7438c6f45f91f31e673"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/link-readback.lisp"
    :sha256 "a837fafa7ae75249d03ce80812887f8a14824ce0988b464ae21a0939468268d6"
@@ -386,13 +386,13 @@
    :sha256 "a7e70a3cc23e98b5efb1522e8570d6d08a8f2995e5f8b976e591402acab1e367"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/results.lisp"
-   :sha256 "f35c94165d7f9bb999e0251500fede72d1f8eaed6957ca24745193465d2e5092"
+   :sha256 "7796baccc34746fc623b73c6257cec2b56851beba4a4b055e6e98afc54d37afc"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/rgb-placement.lisp"
    :sha256 "e0b56af05463e1c7f040de020b50bb08cdac058148ebce82ae27976ac2700c9e"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/runner.lisp"
-   :sha256 "8bc0a70c020efd559f6feaea18845ff463967da0ff283a3f464e419233d9e33c"
+   :sha256 "e7c3be6e9b7921e7a695be14f7efea25ec9363f7ca6b6637391bd0ce31dde02d"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/serve.lisp"
    :sha256 "de00ca85cd2cdb612d12bf7772d541a3a48d928dc5b05d4bade7621e00cf19b6"

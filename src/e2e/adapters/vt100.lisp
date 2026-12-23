@@ -4,7 +4,9 @@
 
 (defmethod e2e-adapter-isolation ((adapter (eql :vt100)) case)
   ;; The simulator uses its own keyboard, independent of X11 keymaps.
-  (when (direct-status-case-p case) :status-request))
+  (cond ((direct-status-case-p case) :status-request)
+        ((loop for (key mods) in (case-key-stimuli case) thereis (vt100-flow-key-p key mods))
+         :serial-flow-control)))
 
 (defparameter *e2e-vt100-inset* 5)
 
@@ -25,11 +27,12 @@
 ;; terminal-simulator 0fe6abf, vt100/keyboard.c:keymap and common/sdl.c:special_key.
 ;; F7 is Line Feed, F9 enters SET-UP and F11 is handled by the simulator
 ;; (Ctrl+F11 exits it). Scroll Lock toggles NO SCROLL. Never send these
-;; as ordinary function keys. XON/XOFF are consumed by the admitted tty.
+;; as ordinary function keys. Ctrl+Q/S require a separate raw input check.
 (defun e2e-vt100-key-problem (key mods)
   (cond ((not (subsetp mods '(:shift :control :alt :super)))
          "The VT100 simulator has no mapping for this modifier")
-        ((and (member key '(:s :q)) (member :control mods))
+        ((and (vt100-flow-key-p key mods)
+              (not (vt100-flow-tap-byte (list :kind :press :key key :mods mods :event :tap))))
          "The VT100 serial line reserves Ctrl+S and Ctrl+Q for flow control")
         ((not (or (assoc key *kitty-us-text-keys*)
                   (member key '(:space :backspace :tab :enter :escape :delete
@@ -242,15 +245,34 @@
   (or (e2e-vt100-key-problem (getf action :key) (getf action :mods))
       ;; vt100/main.c sets Caps Lock to 0x7e unless -C is requested.
       ;; keyboard.c maps KP_COMMA to 0x61. No scan code maps Num Lock.
-      (cond ((not (eq :tap (getf action :event :tap)))
+      (cond ((and (vt100-flow-key-p (getf action :key) (getf action :mods))
+                  (not (vt100-flow-tap-byte action)))
+             "Only an isolated Ctrl+Q or Ctrl+S tap can use the serial input check")
+            ((not (eq :tap (getf action :event :tap)))
              "The VT100 simulator admits only key taps")
             ((member :num-lock (getf action :locks))
              "The VT100 simulator keyboard has no Num Lock key")
             ((and (getf action :locks) (not (equal '(:caps-lock) (getf action :locks))))
              "The VT100 simulator has no mapping for this lock gesture"))))
 
+(defun e2e-vt100-finish-input (context action)
+  (let ((resume (e2e-context-value context :vt100-resume))
+        (ack (e2e-x11-action :vt100 context action)))
+    (setf (e2e-context-value context :vt100-resume) nil)
+    (if (and resume (eq :ok (getf ack :status)))
+        ;; The firmware still remembers Ctrl+S. Resume it before the
+        ;; resynchronization and reset traffic. This cleanup belongs to
+        ;; the preceding tap, with its own XRecord proof and the same
+        ;; ordinal. It is never a stimulus for the next assertion.
+        (let ((*e2e-x11-modifier-settle-ms* (getf *e2e-vt100-input-policy* :modifier-settle-ms))
+              (*e2e-x11-tap-hold-ms* (getf *e2e-vt100-input-policy* :tap-hold-ms)))
+          (e2e-x11-call-with-preserved-locks
+           context (lambda () (e2e-x11-perform-action :vt100 context *vt100-resume-action*))))
+        ack)))
+
 (defmethod e2e-action ((adapter (eql :vt100)) context action)
   (case (getf action :kind)
+    ((:finish-input :release-all) (e2e-vt100-finish-input context action))
     ((:paste :resize :keyboard-fixture)
      '(:status :unavailable :observed nil :reason "The VT100 simulator has no admitted route for this action"))
     (:mouse
@@ -260,6 +282,10 @@
     (:press
      (let ((mods (getf action :mods))
            (problem (e2e-press-problem adapter action)))
+       (when (and (vt100-flow-key-p (getf action :key) mods)
+                  (not (and context (member (list (getf action :key) mods nil)
+                                            (e2e-context-value context :x11-case-stimuli) :test #'equal))))
+         (setf problem "The VT100 serial tap is not in this case"))
        (if problem
            (list :status :unavailable :observed nil :reason problem)
            ;; SDL sends its own Escape prefix for Alt or GUI and waits
@@ -274,7 +300,10 @@
                    (+ (getf *e2e-vt100-input-policy* :tap-hold-ms)
                       (if (intersection mods '(:alt :super))
                           (getf *e2e-vt100-input-policy* :altmode-ms) 0))))
-             (e2e-x11-action adapter context action)))))
+             (let ((ack (e2e-x11-action adapter context action)))
+               (when (and (eql #x13 (vt100-flow-tap-byte action)) (eq :ok (getf ack :status)))
+                 (setf (e2e-context-value context :vt100-resume) t))
+               ack)))))
     (otherwise (e2e-x11-action adapter context action))))
 
 (defun e2e-vt100-colors ()
