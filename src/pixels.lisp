@@ -219,26 +219,38 @@
       (error "PNG exceeds pixel limits or is not 8-bit"))
     (let* ((png (pngload:load-file path :flatten t))
            (data (pngload:data png))
-           (channels (/ (length data) (* width height)))
-           (gray-scale (if (eq :greyscale (pngload:color-type png))
-                           (/ 255 (1- (ash 1 (pngload:bit-depth png)))) 1))
-           (rgba (make-array (* width height 4) :element-type '(unsigned-byte 8))))
+           (channels (/ (length data) (* width height))))
+      (unless (and (= width (pngload:width png)) (= height (pngload:height png))
+                   (= (pngload:bit-depth header) (pngload:bit-depth png)))
+        (error "PNG dimensions or depth changed while reading"))
       (unless (member channels '(1 2 3 4)) (error "Invalid PNG channels"))
-      (dotimes (pixel (* width height))
-        (let ((source (* pixel channels)) (target (* pixel 4)))
-          (dotimes (channel 3)
-            (setf (aref rgba (+ target channel))
-                  (* gray-scale (aref data (+ source (if (<= channels 2) 0 channel))))))
-          (setf (aref rgba (+ target 3))
-                (if (evenp channels) (aref data (+ source (1- channels))) 255))))
-      (make-pixel-image :width width :height height :rgba rgba))))
+      ;; PNGLOAD already returns a fresh, flat RGBA buffer for the
+      ;; usual controller screenshots. Only convert other formats.
+      (when (and (= channels 4) (eq :truecolour-alpha (pngload:color-type png))
+                 (typep data 'octet-vector))
+        (return-from load-pixel-image (make-pixel-image :width width :height height :rgba data)))
+      (let ((gray-scale (if (eq :greyscale (pngload:color-type png))
+                            (/ 255 (1- (ash 1 (pngload:bit-depth png)))) 1))
+            (rgba (make-array (* width height 4) :element-type 'octet)))
+        (dotimes (pixel (* width height))
+          (let ((source (* pixel channels)) (target (* pixel 4)))
+            (dotimes (channel 3)
+              (setf (aref rgba (+ target channel))
+                    (* gray-scale (aref data (+ source (if (<= channels 2) 0 channel))))))
+            (setf (aref rgba (+ target 3))
+                  (if (evenp channels) (aref data (+ source (1- channels))) 255))))
+        (make-pixel-image :width width :height height :rgba rgba)))))
 
-(defun pixel-region (image region)
+(defun checked-pixel-region (image region)
   (destructuring-bind (x y width height) region
     (unless (and (every #'integerp region) (<= 0 x) (<= 0 y) (plusp width) (plusp height)
                  (<= (+ x width) (pixel-image-width image))
                  (<= (+ y height) (pixel-image-height image)))
-      (error "Pixel region is outside the image"))
+      (error "Pixel region is outside the image")))
+  region)
+
+(defun pixel-region (image region)
+  (destructuring-bind (x y width height) (checked-pixel-region image region)
     (let ((data (make-array (* width height 4) :element-type '(unsigned-byte 8))))
       (dotimes (row height)
         (let ((start (* 4 (+ x (* (+ y row) (pixel-image-width image))))))
@@ -359,10 +371,19 @@
   t)
 
 (defun pixel-image-nonblank-p (image background &optional region)
-  (let ((data (pixel-image-rgba (if region (pixel-region image region) image))))
-    (loop for offset from 0 below (length data) by 4
-          thereis (loop for channel below 4
-                        thereis (/= (aref data (+ offset channel)) (nth channel background))))))
+  ;; Read the original rows in place. The calibration ruler alone
+  ;; checks over two hundred small rectangles on every launch.
+  (let ((data (coerce (pixel-image-rgba image) 'octet-vector))
+        (stride (* 4 (pixel-image-width image))))
+    (destructuring-bind (red green blue alpha) background
+      (declare (type octet red green blue alpha))
+      (destructuring-bind (x y width height)
+          (if region (checked-pixel-region image region)
+              (list 0 0 (pixel-image-width image) (pixel-image-height image)))
+        (loop repeat height for start from (+ (* stride y) (* 4 x)) by stride
+              thereis (loop for i from start below (+ start (* width 4)) by 4
+                            thereis (or (/= red (aref data i)) (/= green (aref data (+ i 1)))
+                                        (/= blue (aref data (+ i 2))) (/= alpha (aref data (+ i 3))))))))))
 
 (defun settle-pixel-capture (acquire &key (settle :stable) (nonblank t) region
                                          (background '(0 0 0 255))

@@ -102,7 +102,30 @@
       (let ((image (t::load-pixel-image path)))
         (is = 4 (t::pixel-image-width image))
         (is = 4 (t::pixel-image-height image))
-        (is equalp (t::pixel-image-rgba (pixel-fixture 4 4)) (t::pixel-image-rgba image))))))
+        (is equalp (t::pixel-image-rgba (pixel-fixture 4 4)) (t::pixel-image-rgba image))
+        ;; Two loads are independent even if neither needs conversion.
+        (let ((other (t::load-pixel-image path)))
+          (setf (aref (t::pixel-image-rgba image) 3) 0)
+          (is = 255 (aref (t::pixel-image-rgba other) 3))
+          (is = 255 (aref (t::pixel-image-rgba (t::load-pixel-image path)) 3)))))))
+
+(define-test blank-region-stride
+  :parent pixels
+  (let* ((color '(7 104 205 33))
+         (image (t::solid-pixel-image 7 5 color))
+         (data (t::pixel-image-rgba image))
+         (region '(2 1 3 2)))
+    (false (t::pixel-image-nonblank-p image color))
+    (loop for y below 5 do
+      (loop for x below 7 do
+        (loop for i from (* 4 (+ x (* 7 y))) repeat 4 do
+          (incf (aref data i))
+          (is eq (and (<= 2 x 4) (<= 1 y 2)) (t::pixel-image-nonblank-p image color region))
+          (true (t::pixel-image-nonblank-p image color))
+          (decf (aref data i)))))
+    (dolist (bad '((-1 0 1 1) (0 0 0 1) (0 0 1 0) (2 1 6 2) (2 1 3 5) (2 1 1/2 1)))
+      (fail (t::pixel-image-nonblank-p image color bad))
+      (fail (t::pixel-region image bad)))))
 
 (define-test decoded-subbyte-grayscale
   :parent pixels

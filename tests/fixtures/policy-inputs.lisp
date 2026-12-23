@@ -380,7 +380,7 @@
    :sha256 "0b31638523b512374dafdff94bbd84f231b2421e7d422a1294fd6a57ff6bf764"
    :class :explicit :routes ("dump:m3-static" "foot" "x11:static-union"))
   ("src/pixels.lisp"
-   :sha256 "84f5fa33f03301a8020d5db43835e917ba9d30d93222919ef7c80c8dea3bedfa"
+   :sha256 "6275bb832ee50c4dd1c6a200e8ab4c6a41348ee460536f9a78f01e51aa3bc0cb"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/reader.lisp"
    :sha256 "a7e70a3cc23e98b5efb1522e8570d6d08a8f2995e5f8b976e591402acab1e367"
