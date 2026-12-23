@@ -5,6 +5,8 @@
 (defmethod e2e-adapter-isolation ((adapter (eql :vt100)) case)
   ;; The simulator uses its own keyboard, independent of X11 keymaps.
   (cond ((direct-status-case-p case) :status-request)
+        ((loop for (nil nil nil event) in (case-key-stimuli case) thereis (member event '(:hold-on :hold-off)))
+         :escape-hold)
         ((loop for (key mods) in (case-key-stimuli case) thereis (vt100-flow-key-p key mods))
          :serial-flow-control)))
 
@@ -19,6 +21,12 @@
 (defparameter *e2e-vt100-input-policy*
   '(:focus :x11 :mouse :x11 :paste nil :repeat nil :layout :us :caps-lock nil :num-lock nil
     :tap-hold-ms 100 :altmode-ms 50 :modifier-settle-ms 50))
+
+(defun e2e-vt100-input-policy (context)
+  (let ((policy (copy-list *e2e-vt100-input-policy*)))
+    (when (e2e-context-value context :escape-hold)
+      (setf (getf policy :repeat) '(:key :escape :observer :xrecord)))
+    policy))
 
 (defun e2e-vt100-flags (context)
   (append (copy-tree *e2e-vt100-template*)
@@ -106,7 +114,7 @@
                        :font-features '(:package-defaults t) :font-size 10 :dpi 96 :scale 1 :palette nil
                        :foreground "bdbdbd" :background "000000" :geometry '(24 80) :locale "C.UTF-8"
                        :keyboard-layout "us" :render-profile :m4-glyph :terminal-flags (e2e-vt100-flags context)
-                       :render-policy render :input-policy (copy-list *e2e-vt100-input-policy*)
+                       :render-policy render :input-policy (e2e-vt100-input-policy context)
                        :printer-policy '(:enabled nil) :printer-helper nil :helper-pins helpers
                        :glyph-profile-sha256 (vt100-glyph-profile-sha256 (e2e-vt100-chart-fingerprint) shader))))
       (setf data (e2e-portable-policy-data data)
@@ -124,7 +132,7 @@
                           (set-difference *semantic-config-fields* *semantic-transient-fields*))
                    (sha256-string-p (getf data :adapter-rev)) (equal (getf data :adapter-rev) (getf data :template-rev))
                    (equal (getf data :terminal-flags) (e2e-vt100-flags context))
-                   (equal (getf data :input-policy) *e2e-vt100-input-policy*)
+                   (equal (getf data :input-policy) (e2e-vt100-input-policy context))
                    (equal (getf data :font-files) (list (list "vt100" (getf current :sha256))))
                    (equal (getf data :font-faces) '("23-018E2-00")) (equal (getf data :font-features) '(:package-defaults t))
                    (vt100-profile-metrics-p data) (null (getf data :palette))
@@ -297,6 +305,15 @@
     (:press
      (let ((mods (getf action :mods))
            (problem (e2e-press-problem adapter action)))
+       ;; VT100 Technical Manual 4.4.9.5 excludes Escape from firmware
+       ;; repeat. XRecord counts the key events delivered to the SDL
+       ;; window. common/sdl.c drops repeat keydowns before the ROM.
+       (when (and (eq :escape (getf action :key)) (null mods) (null (getf action :locks))
+                  (member (getf action :event) '(:hold-on :hold-off))
+                  context (e2e-context-value context :escape-hold)
+                  (member (list :escape nil nil (getf action :event))
+                          (e2e-context-value context :x11-case-stimuli) :test #'equal))
+         (setf problem nil))
        (when (and (vt100-flow-key-p (getf action :key) mods)
                   (not (and context (eq (getf action :key) (e2e-context-value context :vt100-serial-key))
                             (member (list (getf action :key) mods nil)

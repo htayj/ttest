@@ -72,7 +72,7 @@
                             *vt100-serial-refusal*
                             (e2e-press-problem adapter action))
           when (and problem
-                    (not (and (eq adapter :foot) (e2e-escape-hold-p adapter case)
+                    (not (and (member adapter '(:foot :vt100)) (e2e-escape-hold-p adapter case)
                               (member event '(:hold-on :hold-off))))
                     (not (and isolated-shortcut (eq key (e2e-isolated-shortcut-key adapter case))
                               (e2e-x11-shortcut-p action '(:control :shift))

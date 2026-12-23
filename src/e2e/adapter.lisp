@@ -56,9 +56,9 @@
 (defun e2e-adapter-route (adapter)
   (getf (find-e2e-adapter adapter) :route :pty-child))
 
-(defun e2e-foot-hold-plan-p (plan)
-  ;; Foot repeats in the client. Enable the timer observer only on the
-  ;; two dedicated, unmodified Escape cases in their own compositor.
+(defun e2e-repeat-event-plan-p (plan)
+  ;; Only the two dedicated, unmodified Escape cases may use the
+  ;; simulator's host repeat control or Foot's client timer observer.
   (let ((id (getf plan :id)) (keys (getf plan :key-stimuli)))
     (cond ((equal id "kitty-keyboard-protocol/keyboard/repeat-event#scored")
            (equal keys '((:escape nil nil :hold-off) (:escape nil nil :hold-on))))
@@ -71,8 +71,11 @@
          (eq :pty-child (getf spec :route))
          (eq :vt (getf spec :admission-policy))
          (case (getf spec :display)
-           (:x11 (not (member adapter '(:common-term :vt100))))
-           (:wayland (and (eq adapter :foot) (e2e-foot-hold-plan-p plan)))))))
+           (:x11 (case adapter
+                   (:common-term nil)
+                   (:vt100 (e2e-repeat-event-plan-p plan))
+                   (otherwise t)))
+           (:wayland (and (eq adapter :foot) (e2e-repeat-event-plan-p plan)))))))
 
 (defun find-e2e-adapter (name)
   (or (gethash name *e2e-adapters*) (control-fail "Unknown E2E adapter ~S" name)))

@@ -250,14 +250,25 @@
 
 (defvar *e2e-preflight-ascii* nil)
 
-(defun e2e-vt100-input-proofs (proofs)
+(defun e2e-vt100-input-proofs (proofs &optional context)
   ;; The simulator is an owned X11 window. The independent receiver
   ;; measures focus, pointer coordinates and buttons on this display.
   ;; Its successful paste and resize say nothing about the fixed SDL
   ;; terminal, which has no paste gesture or external resize contract.
-  (loop for key in '(:key :focus :mouse :mouse-pixel)
-        for evidence = (getf proofs key)
-        when evidence append (list key evidence)))
+  (let ((holds (getf proofs :escape-hold)))
+    (append (loop for key in '(:key :focus :mouse :mouse-pixel)
+                  for evidence = (getf proofs key)
+                  when evidence append (list key evidence))
+            ;; The repeat cases also calibrate both settings on the
+            ;; receiver and a delivery target on the terminal itself.
+            (when (and context (e2e-context-value context :escape-hold)
+                       (e2e-context-value context :x11-hold-target)
+                       (= 2 (length holds))
+                       (loop for event in '(:hold-off :hold-on) for ack in holds
+                             always (measured-escape-hold-count
+                                     (list :action (list :kind :press :key :escape :event event)
+                                           :ack ack))))
+              (list :escape-hold holds)))))
 
 (defmethod admission-host ((policy (eql :vt)) controller adapter context plan)
   (let* ((deadline (deadline-after 90)) (vt100 (eq adapter :vt100))
@@ -332,7 +343,7 @@
                                                    ((>= (count :configure records :key (lambda (r) (getf r :type))) 2)
                                                     records)
                                                    (t (control-fail "Preflight has no native geometry transitions"))))))))
-                        (when vt100 (setf proofs (e2e-vt100-input-proofs proofs)))
+                        (when vt100 (setf proofs (e2e-vt100-input-proofs proofs context)))
                         (setf (getf proofs :screenshot) images
                               (getf proofs :printer) (e2e-context-value context :printer-proof))
                         (multiple-value-bind (environment semantic raw) (e2e-observed-environment adapter context)

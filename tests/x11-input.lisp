@@ -1204,6 +1204,35 @@
       (false (t::match-input expected (subseq bytes 0 (1- (length bytes)))))
       (false (t::match-input expected (concatenate 'vector bytes #(0)))))))
 
+(define-test (x11-input vt100-held-escape)
+  (let* ((scored '(:id "kitty-keyboard-protocol/keyboard/repeat-event#scored" :escape-hold t
+                   :key-stimuli ((:escape nil nil :hold-off) (:escape nil nil :hold-on))))
+         (demo '(:id "kitty-keyboard-protocol/keyboard/repeat-event#demo" :escape-hold t
+                 :key-stimuli ((:escape nil nil :hold-on))))
+         (on '(:kind :press :key :escape :event :hold-on))
+         (off '(:kind :press :key :escape :event :hold-off))
+         (context (t::make-e2e-context :escape-hold t :x11-case-stimuli (getf demo :key-stimuli))))
+    (true (t::e2e-escape-hold-p :vt100 scored))
+    (true (t::e2e-escape-hold-p :vt100 demo))
+    (false (t::e2e-key-stimulus-problems :vt100 (list scored demo)))
+    (dolist (bad (list (list* :id "wrong" demo) (list* :escape-hold nil demo)
+                       (list* :key-stimuli '((:escape (:shift) nil :hold-on)) demo)))
+      (false (t::e2e-escape-hold-p :vt100 bad))
+      (true (t::e2e-key-stimulus-problems :vt100 (list bad))))
+    (is equal '(:key :escape :observer :xrecord) (getf (t::e2e-vt100-input-policy context) :repeat))
+    (with-test-function (t::e2e-x11-action (lambda (adapter context action)
+                                             (declare (ignore adapter context))
+                                             (list :status :ok :action action)))
+      (is equal on (getf (t::e2e-action :vt100 context on) :action))
+      (dolist (bad (list off (list* :mods '(:shift) on) (list* :locks '(:caps-lock) on)
+                         (list* :key :x on)))
+        (is eq :unavailable (getf (t::e2e-action :vt100 context bad) :status)))
+      (setf (t::e2e-context-value context :x11-case-stimuli) (getf scored :key-stimuli))
+      (is equal off (getf (t::e2e-action :vt100 context off) :action))
+      (setf (t::e2e-context-value context :escape-hold) nil)
+      (false (getf (t::e2e-vt100-input-policy context) :repeat))
+      (is eq :unavailable (getf (t::e2e-action :vt100 context on) :status)))))
+
 (define-test (x11-input held-escape-destination-and-repeats)
   (dolist (adapter '(:xterm :tmux :st :urxvt :kitty :ghostty :alacritty :wezterm :contour :rio))
     (true (t::e2e-escape-hold-p adapter '(:escape-hold t)))
@@ -1264,6 +1293,23 @@
                                              :delivery (list :proved proved :complete t :unexpected unexpected
                                                              :repeats repeats :repeat-deliveries deliveries
                                                              :request-times ticks)))))))
+
+(define-test (x11-input vt100-hold-admission)
+  (let* ((context (t::make-e2e-context :escape-hold t :x11-hold-target '(77 2 16)))
+         (off (getf (x11-hold-ack :event :hold-off :repeats 0 :fixture-keycode nil) :ack))
+         (on (getf (x11-hold-ack) :ack)))
+    (flet ((proof (&rest acks)
+             (t::e2e-vt100-input-proofs
+              (list :resize t :paste-primary t :escape-hold acks) context)))
+      (is equal (list :escape-hold (list off on)) (proof off on))
+      (false (proof on off))
+      (false (proof off))
+      (false (proof off (getf (x11-hold-ack :proved nil) :ack)))
+      (setf (t::e2e-context-value context :escape-hold) nil)
+      (false (proof off on))
+      (setf (t::e2e-context-value context :escape-hold) t
+            (t::e2e-context-value context :x11-hold-target) nil)
+      (false (proof off on)))))
 
 (define-test (x11-input escape-hold-route-negatives)
   (false (t::input-action-problem '(:press :escape :mods () :event :hold-on)))
