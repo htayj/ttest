@@ -3740,6 +3740,79 @@
              (:snapshot (null args))
              (:show-observation t))))))
 
+(defparameter *vt520-da2-expectation*
+  '(:expect-reply (:csi :private ">" :params ((:one-of 64 65) :int (:one-of 0 1)) :final #\c)))
+
+(defun blocked-da2-report-p (entry probe assumed outcome)
+  ;; The required VT520 model reply is stricter than the general DA2
+  ;; shape. Both cases ask the same question, without changing modes.
+  (let* ((rule (resolved-behaviour entry)) (test (first (resolved-tests entry)))
+         (steps (and test (ttest-case-steps test))))
+    (and (member outcome '(:fail :unsupported))
+         (equal assumed "dec-vt220/reports/da2-reply-shape")
+         (equal (behaviour-assumes rule) (list assumed))
+         (equal (behaviour-id rule) "dec-vt520/reports/da2-identifies-vt520")
+         (eq t (behaviour-required rule)) (eq :none (behaviour-detection rule))
+         (null (resolved-context entry)) (null (rest (resolved-tests entry)))
+         (null (getf probe :max-level)) (eql 1 (getf probe :level))
+         (member (getf probe :da1) '("?6c" "?1;0c") :test #'equal)
+         (null (getf probe :da2)) (equal '(24 80) (getf probe :geometry))
+         test (not (or (ttest-case-setup test) (ttest-case-restore test)))
+         (case (ttest-case-slug test)
+           (:da2 (equal steps (list '(:send (:csi ">" #\c)) *vt520-da2-expectation*)))
+           (:demo
+            (let ((send (second steps)) (show (fourth steps)))
+              (and (equal (first steps) '(:send (:csi "2" #\J) (:csi "" #\H)))
+                   (eq (first send) :send) (= (length send) 14)
+                   (loop for (position text) on (rest send) by #'cddr
+                         for row in '(1 3 4 5 7 10)
+                         always (and (equal position (list :csi (format nil "~D;1" row) #\H))
+                                     (eq (first text) :text) (= 2 (length text))
+                                     (print-readable-text-p (second text)) (< (length (second text)) 80)))
+                   (equal (car (last send)) '(:csi ">" #\c))
+                   (equal (third steps) *vt520-da2-expectation*)
+                   (eq :show-observation (first show))
+                   (show-observation-arguments-p (rest show))
+                   (equal '(8 1) (getf (rest show) :at))
+                   (stringp (getf (rest show) :label)) (print-readable-text-p (getf (rest show) :label))
+                   (equal (nthcdr 4 steps) '((:send (:csi "12;1" #\H)) (:snapshot))))))))))
+
+(defun negative-da2-reply-p (test result probe)
+  ;; DA1 cannot fence a DA2 query. Check the exact CPR at the end of
+  ;; the last caption (or home), then separately verify DA1 on reset.
+  (let* ((demo (eq (ttest-case-slug test) :demo))
+         (steps (ttest-case-steps test))
+         (events (case-wire-events result))
+         (cleanup (nthcdr (length events) (result-io result)))
+         (da (getf probe :da1))
+         (id (concatenate 'vector #(27 91) (map 'vector #'char-code da)))
+         (caption (when demo (second (first (last (second steps) 2)))))
+         (cpr (if demo (list :csi (format nil "10;~D" (1+ (length caption))) #\R) '(:csi "1;1" #\R))))
+    (and (not (result-leaked result))
+         (equal (result-expected result) (cons :reply (rest *vt520-da2-expectation*)))
+         (every (lambda (item) (eq t (getf item :cleanup))) cleanup)
+         (equalp (join-octets (loop for item in cleanup when (eq :rx (getf item :direction))
+                                     collect (getf item :octets)))
+                 (join-octets (list (encode-form '(:csi "24;80" #\R)) id)))
+         (loop for (kind . forms) in steps while (eq kind :send)
+               always (equalp (pop events) (apply #'wire-event :tx forms)))
+         (equalp (pop events) (wire-event :tx *cpr-request*))
+         (multiple-value-bind (bytes tail) (reply-before-marker events (encode-form cpr))
+           (and bytes
+                (if demo
+                    (and (equalp (first tail)
+                                 (wire-event :tx '(:csi "8;1" #\H)
+                                             (list :text (concatenate 'string (getf (rest (fourth steps)) :label)
+                                                                      (observation-text (result-observed result))))))
+                         (equalp (second tail) (wire-event :tx '(:csi "12;1" #\H)))
+                         (equalp (third tail) (wire-event :tx *da1-request*))
+                         (equalp (multiple-value-list (reply-before-marker (nthcdr 3 tail) id)) '(#() nil)))
+                    (null tail))
+                (case (result-outcome result)
+                  (:unsupported (and (zerop (length bytes)) (equal '(:no-reply) (result-observed result))))
+                  (:fail (and (equalp bytes id)
+                              (equal (list :reply (concatenate 'string "CSI " da)) (result-observed result))))))))))
+
 (defun blocked-level-report-p (entry probe assumed outcome)
   ;; A failed DECSCL reset prevents checking the selected level. A
   ;; terminal can still explicitly refuse the DECSCL status request.
@@ -3789,10 +3862,16 @@
 
 (defun check-blocked-report (session entry probe assumed outcome)
   ;; Exercise the authored request on a fresh instance, including its
-  ;; ordinary reset and DA1 checks. Only availability can be decided.
+  ;; ordinary reset and DA1 checks. Never pass a blocked case here.
   (multiple-value-bind (result after)
       (reset-then-run-case session (first (resolved-tests entry)) probe t nil)
     (cond ((or (result-leaked result) (eq (result-outcome result) :error)))
+          ((and (blocked-da2-report-p entry probe assumed outcome)
+                (negative-da2-reply-p (first (resolved-tests entry)) result probe))
+           (setf (result-note result)
+                 (if (eq (result-outcome result) :fail)
+                     "The secondary identification request returned the primary identity before the cursor reply."
+                     "The cursor reply arrived with no answer to the secondary identification request.")))
           ((and (eq :unsupported (result-outcome result))
                 (equal '(:no-reply :da1) (result-observed result))
                 (eq :cursor-report (first (result-expected result))))
@@ -4388,6 +4467,7 @@
                                 (not (getf e2e :session-cases))
                                 (session-controller session)
                                 (or (blocked-cursor-report-p entry probe unmet (gethash unmet outcomes))
+                                    (blocked-da2-report-p entry probe unmet (gethash unmet outcomes))
                                     (blocked-level-report-p entry probe unmet (gethash unmet outcomes))))
                            (check-blocked-report session entry probe unmet (gethash unmet outcomes)))
                           (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
