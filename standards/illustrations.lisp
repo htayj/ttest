@@ -2,7 +2,15 @@
 ;; passing terminal capture. :screen lists numbered rows of a display transcript
 ;; and :exchange lists actor, bytes, and explanation triples. :caption explains
 ;; what to look for, and :see overrides :you-should-see when the catalogue text
-;; refers to a live recording.
+;; refers to a live recording. A :legend also accompanies a passing capture.
+
+(illustration "kitty-graphics-protocol/graphics/opaque-rgb-placement"
+  :legend t
+  :screen ("        Column 10 Column 20 Column 30"
+           "        ↓         ↓         ↓"
+           ("Row 12  " (:red "Red") "       " (:green "Green") "     " (:blue "Blue")))
+  :caption "Each arrow marks the top left corner of a square. Only the squares appear on the terminal."
+  :see "Three solid squares, each 16 pixels across and 16 pixels high, start on row 12. Red starts in column 10, green in column 20 and blue in column 30. The rest of the screen stays blank.")
 
 (illustration "synchronized-output-2026/rendering/sync-holds-until-explicit-release"
   :screen (("Before     " (:sync-wait "WAIT"))

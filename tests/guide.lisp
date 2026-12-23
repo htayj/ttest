@@ -201,6 +201,28 @@
     (false (t::guide-terminal-pictures catalog cards resolved "Big Z" nil))
     (false (t::guide-display-discrepancy-p "terminal-simulator-vt100" "dec-vt100/lines/decdwl-halves-line-width"))))
 
+(define-test guide-shows-only-the-finished-rgb-screen-alongside-its-key
+  :parent "guide"
+  (let* ((catalog (t::load-catalog))
+         (id "kitty-graphics-protocol/graphics/opaque-rgb-placement")
+         (resolved (resolved-entry catalog "kitty-graphics-protocol" id))
+         (test (concatenate 'string id "#demo"))
+         (frames (loop for name in '("placement-checkpoint" "rgb-reference" "rgb-proof" "rgb-blocks")
+                       collect (list :kind :png :path (format nil "~A.png" (t::file-name-safe (t::evidence-stem test name))))))
+         (demo (t::make-result :test-id test :behaviour-id id :outcome :pass
+                               :observed '(:rgb-placement) :evidence frames))
+         (entry (list :id id :results (list demo) :status :verified :outcome :pass))
+         (run (t::make-run :subject "kitty" :backend :tty))
+         (scored (list :score (list :behaviours (list entry)) :run run :directory "results/paired/"))
+         (cards (list (list :rows (list (cons id scored))))))
+    (let ((blocks (t::guide-pictures catalog cards resolved nil)))
+      (is equal '(:screen :image) (mapcar #'first blocks))
+      (is equal (getf (fourth frames) :path) (third (second (second blocks)))))
+    (setf (t::result-evidence demo) (butlast frames))
+    (let ((blocks (t::guide-pictures catalog cards resolved nil)))
+      (is equal '(:screen) (mapcar #'first blocks))
+      (true (search "Column 30" (t::render-markdown-block (first blocks) #'identity))))))
+
 (define-test guide-keeps-named-views-together
   :parent "guide"
   (let* ((catalog (t::load-catalog))

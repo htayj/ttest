@@ -411,6 +411,17 @@ main:has(.page-nav) > p, main:has(.page-nav) details > p { max-width: 46rem; }
 .illustration .sync-wait { color: white; background: #ad2222; }
 .illustration .sync-done { color: black; background: #5ebc54; }
 .illustration .one-cell { display: inline-block; width: 1ch; white-space: nowrap; }
+.illustration :is(.red, .green, .blue) { display: inline-block; vertical-align: top; }
+.illustration :is(.red, .green, .blue)::before {
+  content: \"\";
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin-bottom: 0.35rem;
+}
+.illustration .red::before { background: #f00; }
+.illustration .green::before { background: #0f0; }
+.illustration .blue::before { background: #00f; }
 .exchange { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 .exchange svg { flex: 1 1 20rem; max-width: min(100%, 26rem); height: auto; }
 .exchange ol { flex: 1 1 15rem; min-width: 0; margin: 0; padding-left: 1.5rem; }
