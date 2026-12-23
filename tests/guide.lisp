@@ -134,6 +134,24 @@
                 (getf key :screen))))))
     (is = 4 checked)))
 
+(define-test guide-boxes-match-the-downloaded-dots
+  :parent "guide"
+  (let* ((catalog (t::load-catalog))
+         (id "dec-vt220/rendering/decdld-loads-custom-glyph")
+         (demo (t::guide-demo-test catalog (resolved-entry catalog "dec-vt220" id)))
+         (download (second (find :dcs (rest (first (t::case-steps demo))) :key #'first)))
+         (key (gethash id (t::guide-data-illustrations (t::catalog-guide-data catalog))))
+         (boxes (last (getf key :screen) 5)))
+    ;; Each character in the enlargement shows two dots in one column.
+    ;; The download encodes the first six dots and the last four separately.
+    (destructuring-bind (top bottom) (uiop:split-string (subseq download (1+ (position #\@ download))) :separator "/")
+      (dotimes (x 7)
+        (let ((bits (+ (- (char-code (char top x)) 63)
+                       (ash (- (char-code (char bottom x)) 63) 6))))
+          (dotimes (n 3)
+            (is = bits (loop for row in boxes for shift from 0 by 2
+                             sum (ash (position (char row (+ 4 (* 9 n) x)) " ▀▄█") shift)))))))))
+
 (define-test guide-exchanges-keep-their-directions-and-bytes
   :parent "guide"
   (let ((diagram (t::exchange-svg '(("Client receives as input" "FF" nil)

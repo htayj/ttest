@@ -57,10 +57,17 @@
   :see "Rows 5 to 10 still form a scrolling region after the soft reset. A jump to row 24 stops at the bottom of that region. The program writes A there and the cursor moves one column to the right.")
 
 (illustration "dec-vt220/rendering/decdld-loads-custom-glyph"
-  :screen ((1 "Drawing a small downloaded hollow box")
-           (6 "ASCII: !!!")
+  :screen ((6 "ASCII: !!!")
            (8 "Custom: ▯▯▯")
-           (10 "Back to ASCII: !!!"))
+           (10 "Back to ASCII: !!!")
+           ""
+           "    Row 8 enlarged"
+           ""
+           "    █▀▀▀▀▀█  █▀▀▀▀▀█  █▀▀▀▀▀█"
+           "    █     █  █     █  █     █"
+           "    █     █  █     █  █     █"
+           "    █     █  █     █  █     █"
+           "    █▄▄▄▄▄█  █▄▄▄▄▄█  █▄▄▄▄▄█")
   :caption "The program sends the same three exclamation marks on all three rows. Only row 8 uses the downloaded font."
   :see "Three hollow boxes appear between two rows of exclamation marks. Each box starts as a pattern of seven dots across and ten dots high.")
 
