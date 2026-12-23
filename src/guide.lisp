@@ -593,7 +593,7 @@ requests them. Never complete a partial series with another recording."
                (push (list :link (list :by-test standard page (compared-test-chart-anchor line))
                            (if (gethash id links)
                                (format nil "Next ~D test~:P" count)
-                               (format nil "Compare terminals on ~D test~:P" count)))
+                               (format nil "Compare ~As on ~D test~:P" (comparison-subject-noun standard) count)))
                      (gethash id links))))
     links))
 
@@ -704,6 +704,7 @@ requests them. Never complete a partial series with another recording."
                 (when behaviours (list '(:link "#behaviours" "Behaviours")))
                 (list (if tests
                           (list :link "#results" "Results"
-                                (list :span '(:class "terminal-count") (format nil " for ~D terminal~:P" (length tests))))
+                                (list :span '(:class "terminal-count")
+                                      (format nil " for ~D ~A~P" (length tests) (comparison-subject-noun standard-id) (length tests))))
                           '(:link "#results" "Results"))))
         :context (comparison-target-name standard-id)))

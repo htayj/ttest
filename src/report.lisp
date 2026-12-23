@@ -605,7 +605,9 @@
 (defun behaviour-location (behaviour-id)
   (list* "library" (split-path behaviour-id)))
 
-(defparameter *compare-link-text* "compare terminals")
+(defun comparison-subject-noun (standard)
+  ;; Telnet tests the client that carries the connection to a remote host.
+  (if (equal standard "telnet-nvt") "client" "terminal"))
 
 (defparameter *compare-marks*
   '((:pass . "✅") (:fail . "❌") (:unsupported . "🚫") (:undecided . "❔") (:not-applicable . "➖")))
@@ -687,7 +689,7 @@
                                                            (list :sub (list :code standard-id))
                                                            (when compare-p
                                                              (inlines " · " (list :link (list :compare standard-id "results")
-                                                                                  *compare-link-text*))))
+                                                                                  (format nil "compare ~As" (comparison-subject-noun standard-id))))))
                                        :id standard-id)
                                  (standard-closure-block catalog standard-id (length rows))
                                  (when rows
@@ -3067,7 +3069,7 @@
 (defun test-overview-table (catalog cards survey standards)
   (let ((subjects (run-subjects cards)))
     (list :table
-          (cons (inlines (if (equal standards '("telnet-nvt")) "Client" "Terminal"))
+          (cons (inlines (string-capitalize (comparison-subject-noun (first standards))))
                 (loop for id in standards
                       for name = (comparison-target-name id)
                       collect (inlines (list :span (list :title (standard-display-name catalog id))
@@ -3108,7 +3110,7 @@
                  (push (test-overview-table catalog cards rows standards) blocks)))
     (append
      (list (list :paragraph
-                 (inlines '(:strong "Tests passed / applicable tests") ". Select a score for that terminal’s results or a column heading to compare terminals. "
+                 (inlines '(:strong "Tests passed / applicable tests") ". Select a score to see individual tests. Select a column heading for an illustrated guide and a comparison table. "
                           '(:link "#test-counts" "How to read the scores") "."))
            (list :paragraph (join-inlines (nreverse links) " · ")))
      (nreverse blocks)
@@ -4016,28 +4018,30 @@
 
 (defun compare-test-blocks (rows)
   (when rows
-    (list
-     (list :paragraph
-           (inlines (when (some (lambda (row) (getf row :tests)) rows)
-                      (inlines (list :strong (list :link (list :by-test (getf (first rows) :standard) 1)
-                                                   "Compare individual tests"))
-                               " · "))
-                    '(:link (:overview) "All targets")
-                    ". Select a terminal for its results or a count to see those tests."))
-     (list :table (mapcar #'inlines '("Terminal" "Passed / applicable" "Failed" "Unsupported"
-                                       "Inconclusive" "Blocked"))
-           (loop for row in rows
-                 collect (list* (inlines (list :link (test-page-target row)
-                                               (comparison-subject-name (getf row :subject))))
-                                (inlines (list :link (test-page-target row) (test-fraction row)))
-                                (loop for key in '(:failed :unsupported :inconclusive :blocked)
-                                      collect (comparison-count-link row key))))
-           :align '(:left :right :right :right :right :right)
-           :class "test-totals" :row-headers t)
-     (list :paragraph
-           (inlines "The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. "
-                    "A blocked test lacked a prerequisite, confirmed input or a usable run. "
-                    "An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.")))))
+    (let* ((standard (getf (first rows) :standard))
+           (noun (comparison-subject-noun standard)))
+      (list
+       (list :paragraph
+             (inlines (when (some (lambda (row) (getf row :tests)) rows)
+                        (inlines (list :strong (list :link (list :by-test standard 1)
+                                                     "Compare individual tests"))
+                                 " · "))
+                      '(:link (:overview) "All targets")
+                      ". Select a " noun " for its results or a count to see those tests."))
+       (list :table (mapcar #'inlines (list (string-capitalize noun) "Passed / applicable" "Failed" "Unsupported"
+                                         "Inconclusive" "Blocked"))
+             (loop for row in rows
+                   collect (list* (inlines (list :link (test-page-target row)
+                                                 (comparison-subject-name (getf row :subject))))
+                                  (inlines (list :link (test-page-target row) (test-fraction row)))
+                                  (loop for key in '(:failed :unsupported :inconclusive :blocked)
+                                        collect (comparison-count-link row key))))
+             :align '(:left :right :right :right :right :right)
+             :class "test-totals" :row-headers t)
+       (list :paragraph
+             (inlines "The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. "
+                      "A blocked test lacked a prerequisite, confirmed input or a usable run. "
+                      "An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded."))))))
 
 ;; Compare only identical tests. The group also covers setup, overrides and
 ;; prerequisite definitions. A different definition gets its own row.
@@ -4101,7 +4105,7 @@
             (list :paragraph
                   (inlines (list :link (list :compare standard "results") "Compare totals") " · "
                            '(:link (:overview) "All targets")
-                           ". Select a mark to open the exact result on that terminal."))
+                           ". Select a mark to open the exact result on that " (comparison-subject-noun standard) "."))
             (list :paragraph
                   (inlines (join-inlines
                             (loop for (nil mark word) in *test-marks* collect (inlines (list :strong mark) " " word))
@@ -4312,6 +4316,7 @@
 
 (defun test-results-document (row cards links index)
   (let* ((subject (getf row :subject)) (standard (getf row :standard))
+         (noun (comparison-subject-noun standard))
          (name (comparison-target-name standard))
          (title (format nil "~A · ~A" (comparison-subject-name subject) name))
          (applicable (matrix-applicable row))
@@ -4328,7 +4333,7 @@
        (list :paragraph
              (inlines (list :strong (if (zerop applicable) "No applicable tests."
                                         (format nil "~D of ~D applicable tests passed." (getf row :passed) applicable)))
-                      " " (list :link (list :compare standard "results") (format nil "Compare terminals on ~A" name))
+                      " " (list :link (list :compare standard "results") (format nil "Compare ~As on ~A" noun name))
                       " · " '(:link (:overview) "All targets")
                       (when (and card (getf card :card))
                         (inlines " · " (list :link (card-target card) "Behaviour scorecard")))))
@@ -4340,14 +4345,14 @@
                                                  (format nil "~D ~A" count (string-downcase label))))
                            " · "))
        (list :paragraph
-             (inlines "Select a test to compare it across terminals. "
+             (inlines "Select a test to compare it across " noun "s. "
                       '(:em "Recorded for") " links to the source scorecard when it includes that run.")))
       (loop for (key label) in *test-sections*
             append (test-section-blocks row key label (nreverse (gethash key sections)) links index))
       (list (list :paragraph
                   (inlines (when (plusp (getf row :shared))
-                             (format nil "~D test~:P used identical checks recorded for another target on this terminal with the same setup. "
-                                     (getf row :shared)))
+                             (format nil "~D test~:P used identical checks recorded for another target on this ~A with the same setup. "
+                                     (getf row :shared) noun))
                            "Behaviour scorecards group tests and apply separate rules for a conformance verdict. "
                            (list :link (list :overview "test-counts") "How to read the results") ".")))))))
 
@@ -4382,7 +4387,7 @@
         (t (multiple-value-bind (class reason) (compare-cell-class entry)
              (inlines (list :link (card-target card (behaviour-anchor id)) (compare-cell-text class reason)))))))
 
-(defun compare-legend-inlines (route-gaps)
+(defun compare-legend-inlines (route-gaps noun)
   (inlines (format nil "~{~A~^ · ~}."
                    (loop for (class text) in '((:pass "passed") (:fail "failed") (:unsupported "not supported")
                                                (:not-applicable "does not apply")
@@ -4391,7 +4396,7 @@
            (when (some #'identity route-gaps)
              (inlines " " *route-gap-mark* " cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total."))
            " A blank cell has no result on that behaviour scorecard. The last row, “" *compare-footer-label*
-           "”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply."))
+           "”, shows how many applicable behaviours gave a definite result for each " noun "."))
 
 (defun compare-scorecard-blocks (catalog cards standard-id)
   (multiple-value-bind (role projection) (standard-role catalog standard-id)
@@ -4409,19 +4414,18 @@
                                   (setf (gethash (getf entry :id) table) entry))))
                             columns))
            (route-gaps (mapcar (lambda (card) (selected-route-gaps catalog card projection)) columns))
+           (noun (comparison-subject-noun standard-id))
            (name (standard-display-name catalog standard-id)))
       (when columns
         (list
          (list :paragraph
-               (inlines "Each row is one behaviour that the " name
-                        " scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the "
+               (inlines "Each row covers one behaviour in " name
+                        ". The columns follow the order of the "
                         '(:link (:overview) "overview")
-                        ". A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the "
+                        ". Select a mark to open the " noun "’s scorecard at that behaviour, or the behaviour’s name to open its page in the "
                         '(:link (:library) "behaviour library")
-                        (if (some #'identity route-gaps)
-                            ". No result is taken from another terminal or another standard."
-                            ". Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.")))
-         (list :paragraph (compare-legend-inlines route-gaps))
+                        ". Each result comes from that " noun "’s own scorecard for this standard."))
+         (list :paragraph (compare-legend-inlines route-gaps noun))
          (list :table
                (cons (inlines "behaviour")
                      (loop for card in columns
@@ -4463,7 +4467,7 @@
            (name (standard-display-name catalog standard-id))
            (guide (gethash standard-id (guide-data-guides (catalog-guide-data catalog)))))
       (make-document
-       :title (format nil "~A · Compare terminals" (comparison-target-name standard-id))
+       :title (format nil "~A · Compare ~As" (comparison-target-name standard-id) (comparison-subject-noun standard-id))
        :blocks
        (append
         (list (list :heading 1 (inlines name))
@@ -4477,7 +4481,8 @@
               (scorecards
                (list (list :disclosure (inlines "Compare whole behaviours from direct runs")
                            (cons (list :paragraph
-                                       (inlines "A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards."))
+                                       (inlines "A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same "
+                                                (comparison-subject-noun standard-id) " ran for other standards."))
                                  scorecards))))))))))
 
 (defun compare-documents (catalog cards compared &key library-directory)
